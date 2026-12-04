@@ -141,6 +141,17 @@ the same backfill as arrow navigation. `onInputKeyDown` runs at the editor.
 `onKeyDown` and `onKeyUp` receive the events that bubble to the root.
 [Keyboard comparison](../../../tests/reference/ant-design-select-platform-keys-observation.json)
 
+Navigation uses the list visibility at the start of keydown. When
+`onInputKeyDown` opens a closed list, the next arrow key moves through it.
+When the hook replaces suggestions in an open list, navigation uses the new
+options. The same event reaches the original root `onKeyDown` listener.
+Removing the field during the hook ends selection and can dispatch native blur.
+
+Holding Enter confirms at most once before keyup or editor blur. Tab can still
+confirm the active suggestion and keep focus in the editor. Confirming without
+an active suggestion requests close after `onKeyDown`.
+[Keyboard dispatch and confirmation measurements](../../../tests/reference/ant-design-auto-complete-keyboard-observation.json)
+
 Escape reaches the root `onKeyDown` before an open option list closes.
 Stopping propagation at the editor keeps the popup open. When `popupRender`
 omits the option list, navigation leaves the popup open and `onActive` stays

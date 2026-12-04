@@ -5983,6 +5983,20 @@
           "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
         },
         {
+          "id": "keyboard-dispatch",
+          "title": "AutoComplete keyboard dispatch, confirmation, and synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/browser/auto-complete/auto-complete-keyboard.spec.ts",
+            "tests/browser/fixtures/ant-design-auto-complete-keyboard-capture.mjs",
+            "tests/reference/ant-design-auto-complete-keyboard-observation.json",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 / rc-select 1.10.1 captures cover held Enter with Tab confirmation, confirmation without an active row, and owner opening, closing, replacing suggestions, or removing the field from onInputKeyDown. An in-flight key keeps its original visibility and root callback and navigates using the current option list. Removal stops selection. The native default editor and snippet issue a single Enter open request, and native blur remains observable during removal."
+        },
+        {
           "id": "platform-option-keys",
           "title": "macOS Ctrl+N and Ctrl+P navigation and editor keyboard callbacks",
           "state": "supported",

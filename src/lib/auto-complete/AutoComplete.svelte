@@ -890,68 +890,106 @@
 
     if (!componentDestroyed) preview = undefined;
   }
+  const editorKeydowns = new WeakMap<KeyboardEvent, {
+    visible: boolean;
+    onKeyDown: typeof onKeyDown;
+  }>();
   const editorEscapes = new WeakSet<KeyboardEvent>();
+
+  function takeEditorKeydown(event: KeyboardEvent) {
+    const started = editorKeydowns.get(event);
+    editorKeydowns.delete(event);
+    return started;
+  }
+
+  function isEditorOpenKey(event: KeyboardEvent) {
+    if (event.ctrlKey || event.altKey || event.metaKey || !event.keyCode) {
+      return false;
+    }
+
+    return event.code !== 'Semicolon' && event.code !== 'Equal' && !/^F(?:[1-9]|1[0-2])$/.test(event.key)
+      && !['Escape', 'Shift', 'Backspace', 'Tab', 'Meta', 'OS', 'Alt', 'Control', 'CapsLock',
+        'ContextMenu', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key);
+  }
+
+  function confirmActiveOption(
+    event: KeyboardEvent,
+    rows: readonly SelectOptionListItem<Entry>[],
+    index: number
+  ) {
+    const option = rows[index]?.item;
+    if (!option || option.group || option.data.disabled) {
+      scheduleClose();
+      return;
+    }
+
+    event.preventDefault();
+    choose(option);
+  }
+
   function handleKeydown(event: KeyboardEvent) {
+    if (componentDestroyed) {
+      return;
+    }
+
+    // A committed owner update applies to the list, while this key keeps its original root action.
+    const wasVisible = visible;
+    editorKeydowns.set(event, { visible: wasVisible, onKeyDown });
+    const { key } = event;
+    const arrow = key === 'ArrowDown' || key === 'ArrowUp';
+    const textarea = editor instanceof HTMLTextAreaElement;
     const alreadyPrevented = event.defaultPrevented;
-    if (visible && !(editor instanceof HTMLTextAreaElement)
-      && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+    if (wasVisible && !textarea && arrow) {
       event.preventDefault();
     }
     onInputKeyDown?.(event);
-    if (alreadyPrevented || event.isComposing || blocked || readonly || visible && event.cancelBubble) {
+    if (componentDestroyed || alreadyPrevented || event.isComposing || blocked || readonly
+      || (wasVisible && event.cancelBubble)) {
       return;
     }
-    if (visible && customPopup && !menuElement) {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') event.preventDefault();
+    if (!wasVisible && arrow) {
+      if (!textarea) requestOpen(true);
       return;
     }
-    const platformOffset = visible ? selectPlatformKeyOffset(event) : 0;
+    if (wasVisible && customPopup && !menuElement) {
+      if (arrow) event.preventDefault();
+      return;
+    }
+
+    if ((!wasVisible && (key === 'Enter' || key === ' ')) || isEditorOpenKey(event)) {
+      requestOpen(true);
+    }
+    if (componentDestroyed || !wasVisible || blocked || readonly) {
+      return;
+    }
+
+    const platformOffset = selectPlatformKeyOffset(event);
     if (platformOffset) {
       moveActive(optionList.items, active, platformOffset);
       return;
     }
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (!visible) {
-        if (!(editor instanceof HTMLTextAreaElement))
-          requestOpen(true);
-        return;
-      }
+    if (arrow) {
       event.preventDefault();
-      moveActive(optionList.items, active, event.key === 'ArrowUp' ? -1 : 1);
+      moveActive(optionList.items, active, key === 'ArrowUp' ? -1 : 1);
     }
-    else if ((event.key === 'Enter' || event.key === 'Tab') && visible && !enterLock) {
-      const option = optionList.items[active]?.item;
-      if (event.key === 'Enter')
-        enterLock = true;
-      if (option && !option.group && !option.data.disabled) {
-        event.preventDefault();
-        choose(option);
-      }
-      else {
-        requestOpen(false);
-      }
+    else if ((key === 'Enter' && !enterLock) || key === 'Tab') {
+      if (key === 'Enter') enterLock = true;
+      confirmActiveOption(event, optionList.items, active);
     }
-    else if (event.key === 'Escape' && visible) {
+    else if (key === 'Escape') {
       editorEscapes.add(event);
-    }
-    else if ((event.key === 'Enter' || event.key === ' ') && !visible) {
-      requestOpen(true);
-    }
-    else if (!event.ctrlKey && !event.altKey && !event.metaKey && event.keyCode
-      && event.code !== 'Semicolon' && event.code !== 'Equal' && !/^F(?:[1-9]|1[0-2])$/.test(event.key)
-      && !['Escape', 'Shift', 'Backspace', 'Tab', 'Meta', 'OS', 'Alt', 'Control', 'CapsLock',
-        'ContextMenu', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
-      requestOpen(true);
     }
   }
   function defaultRootKeydown(event: KeyboardEvent) {
+    const started = takeEditorKeydown(event);
+    const notify = started ? started.onKeyDown : onKeyDown;
     if (!editorEscapes.delete(event)) {
-      onKeyDown?.(event);
+      notify?.(event);
       return;
     }
 
     preview = undefined;
-    dismissSelectEditorEscape(event, onKeyDown, () => {
+    dismissSelectEditorEscape(event, notify, () => {
       if (!componentDestroyed) requestOpen(false);
     });
   }
@@ -991,12 +1029,12 @@
     }
   }
 
-  function scheduleBlurClose() {
+  function scheduleBlurClose(owner?: HTMLElement) {
     if (componentDestroyed) {
       return false;
     }
 
-    const selector = root;
+    const selector = owner ?? root;
     if (!selector?.isConnected) {
       return false;
     }
@@ -1173,16 +1211,19 @@
   }
   function componentRootBlur(event: FocusEvent) {
     // The default root uses the same teardown guard as merged custom callbacks.
-    if ((event.currentTarget as Element | null)?.isConnected === false || isPopupEvent(event)) {
+    const owner = event.currentTarget;
+    if ((owner instanceof Element && !owner.isConnected) || isPopupEvent(event)) {
       return;
     }
     const state = committedComponentState;
+    // Focusout can reach the native root while its reactive state is being disposed.
+    const selector = owner instanceof HTMLElement ? owner : undefined;
     focused = false;
     enterLock = false;
     preview = undefined;
     if (state.visible && popupPress?.pressRegion(state.popup) !== 'content'
       && !(event.relatedTarget instanceof Node && state.popup?.contains(event.relatedTarget))
-      && !scheduleBlurClose()) {
+      && !scheduleBlurClose(selector)) {
       scheduleClose();
     }
     if (!state.blocked) {
@@ -1213,21 +1254,25 @@
   }
   function componentRootKeydown(event: KeyboardEvent) {
     const state = committedComponentState;
-    if (cancelledComponentInputKeys.has(event)) {
-      state.onKeyDown?.(event);
+    const started = takeEditorKeydown(event);
+    const notify = started ? started.onKeyDown : state.onKeyDown;
+    if (componentDestroyed || cancelledComponentInputKeys.delete(event)) {
+      notify?.(event);
       return;
     }
-    const enter = event.key === 'Enter', space = event.key === ' ';
-    if ((enter || space) && !state.visible) requestComponentOpen(true, state.visible);
-    if (state.visible && (!enter || !enterLock) && !space) {
+
+    const wasVisible = started?.visible ?? state.visible;
+    const enter = event.key === 'Enter';
+    const space = event.key === ' ';
+    if ((enter || space) && !wasVisible) requestComponentOpen(true);
+    if (wasVisible && !state.blocked && !state.readonly && (!enter || !enterLock) && !space) {
       if (enter) enterLock = true;
       if (state.customPopup && !menuElement) {
-        state.onKeyDown?.(event);
+        notify?.(event);
         return;
       }
       const rows = state.rows;
-      const canUsePlatformKey = !state.blocked && !state.readonly && !event.isComposing;
-      const platformOffset = canUsePlatformKey ? selectPlatformKeyOffset(event) : 0;
+      const platformOffset = event.isComposing ? 0 : selectPlatformKeyOffset(event);
       if (platformOffset) {
         moveActive(rows, state.active, platformOffset);
       }
@@ -1235,14 +1280,7 @@
         moveActive(rows, state.active, event.key === 'ArrowUp' ? -1 : 1);
       }
       else if (enter || event.key === 'Tab') {
-        const option = rows[state.active]?.item;
-        if (option && !option.group && !option.data.disabled) {
-          event.preventDefault();
-          choose(option);
-        }
-        else {
-          requestComponentOpen(false, state.visible);
-        }
+        confirmActiveOption(event, rows, state.active);
       }
       else if (event.key === 'Escape') {
         event.stopPropagation();
@@ -1250,7 +1288,7 @@
         scheduleClose();
       }
     }
-    state.onKeyDown?.(event);
+    notify?.(event);
   }
   function componentRootKeyup(event: KeyboardEvent) {
     if (event.key === 'Enter') enterLock = false;
@@ -1259,22 +1297,27 @@
   let componentComposing = false;
   const cancelledComponentInputKeys = new WeakSet<KeyboardEvent>();
   function componentInputKeydown(event: KeyboardEvent) {
+    if (componentDestroyed) {
+      return;
+    }
+
     const state = committedComponentState;
+    editorKeydowns.set(event, { visible: state.visible, onKeyDown: state.onKeyDown });
     const rawTextarea = customInput?.registration instanceof HTMLTextAreaElement;
-    if (!rawTextarea && state.visible && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) event.preventDefault();
+    if (!rawTextarea && state.visible && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+      event.preventDefault();
+    }
     onInputKeyDown?.(event);
-    if (event.isComposing || componentComposing || state.blocked || state.readonly) {
+    const current = committedComponentState;
+    if (componentDestroyed || event.isComposing || componentComposing || current.blocked || current.readonly) {
       cancelledComponentInputKeys.add(event);
       return;
     }
     if (rawTextarea && !state.visible && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       return;
     }
-    if (!event.ctrlKey && !event.altKey && !event.metaKey && event.keyCode
-      && event.code !== 'Semicolon' && event.code !== 'Equal' && !/^F(?:[1-9]|1[0-2])$/.test(event.key)
-      && !['Escape', 'Shift', 'Backspace', 'Tab', 'Meta', 'OS', 'Alt', 'Control', 'CapsLock',
-        'ContextMenu', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
-      requestComponentOpen(true, state.visible);
+    if (isEditorOpenKey(event)) {
+      requestComponentOpen(true);
     }
   }
   function componentInputPaste(event: ClipboardEvent) {
