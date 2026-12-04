@@ -244,8 +244,8 @@
     }
   }
 
-  function handleLeave() {
-    if (sourceTouch && touched) {
+  function handleLeave(event: PointerEvent) {
+    if (event.pointerType === 'touch' || sourceTouch && touched) {
       return;
     }
 

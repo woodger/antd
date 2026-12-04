@@ -23994,7 +23994,7 @@
         },
         {
           "id": "owned-popup-interaction",
-          "title": "Hover and selection inside an owned portal",
+          "title": "Hover, touch, and selection inside an owned portal",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -24004,9 +24004,10 @@
             "tests/browser/popup/overlay-owned-popup.spec.ts",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-capture.mjs",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json",
+            "tests/reference/ant-design-overlay-touch-portal-observation.json",
             "docs/reference/components/popover.md"
           ],
-          "note": "Two Ant Design 6.6.8 captures compare pointer movement and option selection in a Select mounted in a separate portal. Hover dismissal only starts outside both surfaces. In a shared shadow root with a zero delay, the owner sees one close request on each actual exit and can keep the panel open. The native unique opt-in uses the same popup boundary. It compares with the separate React Popover surface because React Popover always uses a separate panel."
+          "note": "Two Ant Design 6.6.8 captures compare pointer movement and selection in a Select mounted in a separate portal. Two real-touch captures per profile at 984592267de88fbf9cdaecc96a56629e721c709d show React keeping the panel visible through an inside tap. With a zero leave delay and a rejecting owner, React requests closure on the compatibility mouseout when a tap on a list option is followed by a tap on the trigger or outside. Svelte sends one request for each enabled touch dismissal and applies the hover delay on actual hover exits, including in a shared shadow root. The native unique opt-in uses the same popup boundary. React Popover uses a separate panel."
         },
         {
           "id": "visibility-callback-owner",
@@ -27165,7 +27166,7 @@
         },
         {
           "id": "owned-popup-interaction",
-          "title": "Hover and selection inside an owned portal",
+          "title": "Hover, touch, and selection inside an owned portal",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -27175,9 +27176,10 @@
             "tests/browser/popup/overlay-owned-popup.spec.ts",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-capture.mjs",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json",
+            "tests/reference/ant-design-overlay-touch-portal-observation.json",
             "docs/reference/components/tooltip.md"
           ],
-          "note": "Two Ant Design 6.6.8 captures compare a portaled Select in both separate and shared Tooltip panels, delayed hover exit, and physical selection followed by an outside click. Ownership follows the child popup's anchor when the list and panel are DOM siblings. In the shared source trace, moving or clicking outside keeps the owner open. The rc-trigger 3.10.1 UniqueProvider renders its panel without the trigger's hover and outside-press handlers. Svelte retains shared-panel dismissal and sends the close request on a genuine exit."
+          "note": "Two Ant Design 6.6.8 captures compare a portaled Select in separate and shared Tooltip panels, delayed hover exit, and selection followed by an outside click. Ownership follows the child popup's anchor when the list and panel are DOM siblings. Repeated real-touch runs at 984592267de88fbf9cdaecc96a56629e721c709d preserve inside interactions in React. The separate React panel can report two close requests for one tap when a zero-delay leave and the dismissal action both reach a rejecting owner. Svelte sends one request for each enabled touch dismissal. The rc-trigger 3.10.1 UniqueProvider has no popup hover or outside-press handlers. Svelte's shared panel continues to dismiss on an outside press or a genuine hover exit."
         },
         {
           "id": "visibility-callback-owner",
@@ -30803,7 +30805,7 @@
         },
         {
           "id": "owned-popup-interaction",
-          "title": "Hover and selection inside an owned portal",
+          "title": "Hover, touch, and selection inside an owned portal",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -30813,9 +30815,10 @@
             "tests/browser/popup/overlay-owned-popup.spec.ts",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-capture.mjs",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json",
+            "tests/reference/ant-design-overlay-touch-portal-observation.json",
             "docs/reference/components/popconfirm.md"
           ],
-          "note": "Two Ant Design 6.6.8 captures use a Select in the confirmation description. Hovering and selecting from the separate list keep the confirmation visible. A real outside movement or click dismisses the panel. The native unique opt-in keeps the Popconfirm open during selection and reports the close on an outside press, as the separate React panel does."
+          "note": "Two Ant Design 6.6.8 captures use a Select in the confirmation description. Hovering, tapping, and selecting from the separate list keep the confirmation visible. Repeated real-touch runs at 984592267de88fbf9cdaecc96a56629e721c709d show duplicate close requests in React when a compatibility mouseout follows a tap with a zero leave delay and the owner declines closure. Svelte requests closure once per enabled touch dismissal, including with a shared panel. An empty hideAction keeps the panel open on an outside tap, and a subsequent genuine mouse exit follows the configured hover action."
         },
         {
           "id": "visibility-callback-owner",

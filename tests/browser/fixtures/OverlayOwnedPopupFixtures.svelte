@@ -1,11 +1,13 @@
 <script lang="ts">
   import { ConfigProvider, Popconfirm, Popover, Select, Tooltip } from '@woodger/antd';
   import {
-    overlayOwnedPopupCases, overlayOwnedPopupShadowHostId, type OverlayOwnedPopupCase
+    overlayOwnedPopupCases, overlayOwnedPopupShadowHostId, overlayOwnedPopupTouchCases,
+    type OverlayOwnedPopupCase
   } from './overlay-owned-popup-cases';
 
   const selected = new URLSearchParams(location.search).get('sample');
-  const profile: OverlayOwnedPopupCase = overlayOwnedPopupCases.find(item => item.id === selected)
+  const cases = [...overlayOwnedPopupCases, ...overlayOwnedPopupTouchCases];
+  const profile: OverlayOwnedPopupCase = cases.find(item => item.id === selected)
     ?? overlayOwnedPopupCases[0];
   const options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
   let open = $state(false);
@@ -19,7 +21,9 @@
     trigger: triggerActions,
     placement: 'bottom' as const,
     destroyOnHidden: true,
-    mouseEnterDelay: 0,
+    showAction: profile.showAction,
+    hideAction: profile.hideAction,
+    mouseEnterDelay: profile.enterDelay ?? 0,
     mouseLeaveDelay: profile.leaveDelay,
     classNames: { root: 'owned-overlay-panel' },
     getPopupContainer,

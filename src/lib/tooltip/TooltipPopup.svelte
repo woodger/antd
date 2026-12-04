@@ -464,7 +464,8 @@
       if (event.pointerType !== 'touch')
         onHoverChange?.(true);
     }} onpointerleave={event => {
-      if (!isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
+      if (event.pointerType !== 'touch'
+        && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
         onHoverChange?.(false);
       }
     }} onclick={semanticProps?.onPopupClick}

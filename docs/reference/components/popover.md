@@ -65,10 +65,13 @@ combined with hover or focus, the first click pins the open
 card and the next closes it.
 
 An owned popup such as a Select list counts as inside the Popover,
-including with `unique={true}` and a separate list portal. Hover and
-selection keep the panel open. The hover delay starts after leaving
-both surfaces. Separate panels also support this in a shared shadow root.
-[Portal interaction reference](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json)
+including with `unique={true}` and a separate list portal. Hovering,
+tapping inside, or selecting an option keeps the panel open. A mouse
+exit from both surfaces starts the hover delay. With touch dismissal
+enabled, a tap on the trigger or outside sends a single close request
+even if the owner declines it. Separate panels support this in a
+shared shadow root.
+[Pointer measurements](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json) · [Touch measurements](../../../tests/reference/ant-design-overlay-touch-portal-observation.json)
 
 In that mode, opening by click, Enter, or Space moves focus to
 the first accessible control in the content. The surface

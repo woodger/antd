@@ -272,7 +272,8 @@
     if (event.pointerType !== 'touch') view?.onHoverChange?.(true);
   }}
   onpointerleave={event => {
-    if (!isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
+    if (event.pointerType !== 'touch'
+      && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
       view?.onHoverChange?.(false);
     }
   }}

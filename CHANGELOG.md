@@ -129,6 +129,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Honor controlled visibility when a Tooltip, Popover, or Popconfirm owner declines a request.
 - Keep separate Tooltip, Popover, and Popconfirm panels open while using their portaled child popups.
 - Keep shared Tooltip, Popover, and Popconfirm panels open during hover and selection in owned portals.
+- Keep Tooltip, Popover, and Popconfirm open during taps inside their panels or owned portals.
+  Send one request for each enabled touch dismissal.
 - Keep Dropdown and Menu commands consistent when callbacks replace settings or remove the menu.
 - Keep Menu submenu title and open callbacks in order through synchronous owner updates.
 - Cancel stale Menu keyboard focus requests when their target is replaced.

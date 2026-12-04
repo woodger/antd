@@ -650,8 +650,8 @@
     }
   }
 
-  function handleLeave() {
-    if (sourceTouch && touched) {
+  function handleLeave(event: PointerEvent) {
+    if (event.pointerType === 'touch' || sourceTouch && touched) {
       return;
     }
 
@@ -934,7 +934,8 @@
       if (event.pointerType !== 'touch')
         handlePopupHover(true);
     }} onpointerleave={event => {
-      if (!isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
+      if (event.pointerType !== 'touch'
+        && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
         handlePopupHover(false);
       }
     }} onfocusin={handlePopupFocus}

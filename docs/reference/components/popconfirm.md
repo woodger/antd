@@ -201,6 +201,8 @@ including the confirmation title, description, and icon slots.
 
 Popconfirm supports click opening and all 12 Tooltip placements,
 as well as hover, focus, context menu, and independent action props.
-Hovering or selecting from a portaled list opened by its content keeps
-Popconfirm open, including when `unique={true}` uses the shared panel.
-[Portal interaction reference](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json)
+Hovering, tapping, or selecting from a portaled list opened by its
+content keeps Popconfirm open, including when `unique={true}` uses the
+shared panel. A touch dismissal allowed by the configured actions
+issues one close request.
+[Pointer measurements](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json) · [Touch measurements](../../../tests/reference/ant-design-overlay-touch-portal-observation.json)

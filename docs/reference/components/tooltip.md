@@ -111,10 +111,12 @@ preserves focus. Escape and outside click close it. After
 Escape it stays hidden until another hover or focus. Inside
 Modal, the first Escape closes Tooltip and the next closes Modal.
 
-In a separate tooltip panel, a popup opened by its content remains
-inside the hover and click boundary even when it uses a different
-portal. The hover delay starts when the pointer leaves both surfaces.
-[Portal interaction reference](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json)
+A popup opened by tooltip content counts as inside the separate or
+shared panel, even when it uses its own portal. A mouse exit from both
+surfaces starts the hover delay. A tap inside either surface keeps
+the tooltip open. A touch dismissal allowed by the configured actions
+sends one close request, including when the owner declines it.
+[Pointer measurements](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json) · [Touch measurements](../../../tests/reference/ant-design-overlay-touch-portal-observation.json)
 
 `showAction` and `hideAction` independently replace open and
 close actions from `trigger`, including with `trigger=[]`.

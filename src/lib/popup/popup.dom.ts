@@ -128,7 +128,7 @@ export function watchPortaledPopupLeave(surface: HTMLElement, root: Node, onLeav
     }
   }
 
-  return watchPopupMouseLeave(surface, root, ownsTarget, leavePortal);
+  return watchPopupMouseLeave(surface, root, ownsTarget, leavePortal, { ignoreTouch: true });
 }
 
 // Starts measurement and returns one handle for popup updates and cleanup.
