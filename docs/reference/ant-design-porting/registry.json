@@ -1944,9 +1944,13 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/layout/layout.ssr.test.ts",
-            "tests/browser/layout/layout.spec.ts"
+            "tests/browser/layout/layout.spec.ts",
+            "tests/browser/layout/sider-trigger.spec.ts",
+            "tests/browser/fixtures/ant-design-sider-trigger-capture.mjs",
+            "tests/package/layout/sider-trigger.ssr.test.ts",
+            "tests/reference/ant-design-sider-trigger.json"
           ],
-          "note": "Trigger — нативная кнопка; trigger Snippet содержит пассивное содержимое, trigger=null позволяет собственный внешний control. Нулевая ширина делает children inert с переносом фокуса; DOM и черновики сохраняются."
+          "note": "Trigger — нативная кнопка с пассивным содержимым из текста, чисел, snippets и вложенных списков. React SSR сверяет обычный и zero-width trigger, пустой и скрытый варианты, stock glyph и вложенную разметку. trigger=null позволяет собственный внешний control. Нулевая ширина делает children inert с переносом фокуса; DOM и черновики сохраняются. Browser checks сохраняют кнопку, фокус и клавиатурные callbacks при обновлениях содержимого."
         },
         {
           "id": "sider-icon-prefix",

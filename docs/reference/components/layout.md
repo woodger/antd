@@ -46,14 +46,17 @@ calculated properties replace matching keys in their original order.
 
 `collapsed` supports binding. `onCollapse(next, source)` is called on a click
 or responsive change with `source` set to `clickTrigger` or `responsive`.
-The children's DOM and drafts persist. `trigger` accepts a passive string,
-number, or Snippet inside the native button. `null` hides the button. Use
-`null` and an external control that updates `bind:collapsed` for a custom
-interactive trigger. `reverseArrow` reverses the arrow and changes the side
+The children's DOM and drafts persist. `trigger` accepts passive text, numbers,
+Snippets, and nested lists inside the native button. A direct `false`, `0`,
+or `''` uses the stock glyph. `true` and an empty list keep the button and its
+accessible label with empty content. `null` hides the button. Use `null` and an
+external control that updates `bind:collapsed` for a custom interactive trigger.
+`reverseArrow` reverses the arrow and changes the side
 of the zero-width trigger. `collapsedWidth=0` creates a special toggle. At
 an actual width of zero, the children become `inert`, and focus moves from
 them to the trigger or a nearby accessible control. This is a Svelte
 accessibility adaptation. React Sider leaves hidden focus targets active.
+[React server capture](../../../tests/reference/ant-design-sider-trigger.json)
 
 The built-in arrows and the zero-width trigger icon use
 `ConfigProvider.iconPrefixCls`. The stock arrow follows direction, collapse

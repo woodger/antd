@@ -49,6 +49,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support Slider's `vertical` prop in single and range mode.
 - Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.
 - Expose `supportServerRender` to Upload and Dragger semantic callbacks.
+- Render composed content in the normal and zero-width Layout Sider triggers.
 
 ### Fixed
 

@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { GridBreakpoint } from '../grid/grid.types';
+import type { RenderEmptyContent } from '../types';
 import type { CSSStyle } from '../style/inline-style.types';
 
 /** Native Layout section with additional HTML attributes. */
@@ -43,7 +44,8 @@ export interface LayoutSiderProps extends LayoutSectionProps {
   breakpoint?: GridBreakpoint;
   /** @defaultValue 'dark' */
   theme?: 'light' | 'dark';
-  trigger?: Snippet | string | number | null | false;
+  /** Passive button content. `null` hides the trigger. */
+  trigger?: RenderEmptyContent;
   zeroWidthTriggerStyle?: CSSStyle;
   expandLabel?: string;
   collapseLabel?: string;

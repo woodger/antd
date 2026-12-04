@@ -12,6 +12,7 @@
   import { serializeCssProperties } from '../style/inline-style.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { focusAfterNotice } from '../notice/notice.dom';
+  import RenderContent from '../RenderContent.svelte';
   import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import { ruRU } from '../types';
   import type { LayoutCollapseType, LayoutSiderProps } from './layout.types';
@@ -222,8 +223,7 @@
           : `${componentPrefix}-trigger`}
       style={zeroTrigger ? triggerStyle : `width:${actualWidth}`}
       onclick={() => collapse(!selected, 'clickTrigger')}>
-      {#if typeof trigger === 'function'}{@render trigger()}
-      {:else if trigger}{trigger}
+      {#if trigger}<RenderContent value={trigger} />
       {:else}<OutlinedIcon name={triggerIcon} />{/if}
     </button>
   {/if}

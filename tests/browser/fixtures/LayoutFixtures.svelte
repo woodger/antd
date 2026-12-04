@@ -15,6 +15,20 @@
   let mounted = $state(true);
   let hiddenTrigger = $state(false);
   let custom = $state(false);
+  const triggerModes = [
+    'snippet', 'true', 'emptyList', 'empty', 'false', 'zero', 'text', 'nested'
+  ] as const;
+  let triggerMode = $state<typeof triggerModes[number]>('snippet');
+  const triggerContent = $derived({
+    snippet: trigger,
+    true: true,
+    emptyList: [],
+    empty: '',
+    false: false,
+    zero: 0,
+    text: 'Custom label',
+    nested: ['More ', [detail, false, null, 0]]
+  }[triggerMode]);
   let reverse = $state(false);
   let dark = $state(false);
   let compact = $state(false);
@@ -24,6 +38,7 @@
 </script>
 
 {#snippet trigger()}<span>Custom trigger</span>{/snippet}
+{#snippet detail()}<strong data-label="yes">details</strong>{/snippet}
 
 <section id="layout-fixture" aria-label="Layout fixture">
   <h2>Layout</h2>
@@ -45,6 +60,9 @@
     type="checkbox"
     bind:checked={compact}
   /> Compact layout theme</label>
+  {#if custom}<label>Sider trigger content<select bind:value={triggerMode}>
+    {#each triggerModes as value}<option {value}>{value}</option>{/each}
+  </select></label>{/if}
   <ConfigProvider theme={{ mode: dark ? 'dark' : 'light', compact }}>
     <form
       aria-label="Layout form"
@@ -69,7 +87,7 @@
           collapsible
           theme={siderTheme}
           reverseArrow={reverse}
-          trigger={hiddenTrigger ? null : custom ? trigger : undefined}
+          trigger={hiddenTrigger ? null : custom ? triggerContent : undefined}
           onCollapse={(collapsed, type) => { changes = [...changes, { collapsed, type }]; }}
           onBreakpoint={broken => { breaks = [...breaks, broken]; }}
           styles={{ body: 'padding:8px' }}

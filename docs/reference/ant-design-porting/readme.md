@@ -493,6 +493,12 @@ defaults and state selectors to the root. Header, Content, and Footer use
 the same template with their role selectors. Scoped defaults are added only
 for standalone sections.
 
+Sider accepts composed trigger content for the regular and zero-width buttons.
+The React server capture checks the stock glyph, an intentionally empty
+trigger, a hidden trigger, and a nested label with authored markup. Chromium
+checks the native button's keyboard activation and preserves focus and drafts
+when the content changes. [React server capture](../../../tests/reference/ant-design-sider-trigger.json)
+
 The color-picker recipe extracts the trigger, palette, sliders, inputs,
 presets, and compact styles. Color-picker-prefix produces the same 94 rules
 as a CSS data module. Owner scopes are isolated by local and shared prefix.
