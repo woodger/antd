@@ -30987,6 +30987,22 @@
           "note": "Title and description use the recursive content renderer and supply the native dialog name and description. Empty arrays keep their section. Public types retain the required title. Separate hidden snapshots retain the array structure for fresh=false, with the selected Snippet kept mounted. React 6.6.8 frames cover forceRender, closed replacement with and without fresh, reopening, a retained editor and the grouped panel. Strict hydration preserves the edited field and its DOM, and Escape with destruction clears the draft before a new mount."
         },
         {
+          "id": "content-producers",
+          "title": "Content-producing callbacks for Popconfirm title and description",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popconfirm/popconfirm.types.ts",
+            "tests/browser/fixtures/ant-design-popconfirm-producer-capture.mjs",
+            "tests/reference/ant-design-popconfirm-producer-reference.json",
+            "tests/browser/popconfirm/popconfirm-producer.spec.ts",
+            "tests/package/popconfirm/popconfirm-producer.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Two identical Ant Design React 6.6.8 captures cover the first browser mount, forceRender, retained closed content with and without fresh, and remount after destroyOnHidden. Five DOM-free source profiles defer both producers, including forceRender and initial open. Native SSR retains its hidden shell. The rendered result determines title and description presence, including zero, a true empty section, and absent sections. Removing a produced title leaves confirmation available and removes its ARIA reference. Browser checks cover a retained or reset draft, focus, action order, strict hydration and the shared panel."
+        },
+        {
           "id": "global-prefix-cls",
           "title": "Общий ConfigProvider.prefixCls",
           "state": "supported",

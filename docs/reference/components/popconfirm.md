@@ -67,6 +67,19 @@ Svelte Snippets, and nested readonly arrays. An empty title string
 disables the card. The title supplies the dialog name and the
 description supplies its accessible description.
 [Rendering arrays and retaining content](popover.md#title-and-content)
+
+Both properties accept `{ render: () => content }`. Popconfirm calls these
+functions when the panel mounts in the browser, on first open or with
+`forceRender`. The functions stay deferred during SSR. A retained hidden
+panel keeps its last result by default and reads current results with
+`fresh`. After `destroyOnHidden` removes the content, the next read waits
+for it to mount again.
+
+A function can return `0`, return `true` for an empty section, or omit a
+section with `false`, `null`, `undefined`, or `''`. The confirmation buttons
+remain available when a function omits the title.
+[React measurements](../../../tests/reference/ant-design-popconfirm-producer-reference.json)
+
 `icon` accepts decorative Button content, including nested readonly arrays
 of strings, numbers, and Svelte Snippets. `undefined` renders the upstream
 filled exclamation circle with the nearest `ConfigProvider.iconPrefixCls`.

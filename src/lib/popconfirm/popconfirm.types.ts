@@ -8,6 +8,7 @@ import type {
   PopoverTrigger
 } from '../popover/popover.types';
 import type { AdjustOverflow, TooltipArrow, TooltipColor, TooltipProps } from '../tooltip/tooltip.types';
+import type { ContentRenderer } from '../types';
 
 export interface PopconfirmSlots<Value = string> extends PopoverSlots<Value> {
   icon?: Value;
@@ -88,8 +89,10 @@ export interface PopconfirmProps<
   prefixCls?: string;
   /** Forwarded to the outer Popover. Defaults to its prefix plus -open. */
   openClassName?: string;
-  title: Exclude<PopoverContent, boolean>;
-  description?: Exclude<PopoverContent, boolean> | null;
+  /** Required confirmation heading. A producer runs when the panel is mounted in the browser. */
+  title: Exclude<PopoverContent, boolean> | ContentRenderer;
+  /** Produces the optional description at the same point as a title producer. */
+  description?: PopconfirmProps['title'] | null;
   /** Decorative content. undefined leaves a standard icon. */
   icon?: ButtonContent;
   /** Maintenances bind:open. */
