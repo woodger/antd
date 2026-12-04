@@ -19417,10 +19417,13 @@
             "tests/browser/fixtures/UploadSemanticScope.svelte",
             "tests/browser/fixtures/UploadSemanticFixtures.svelte",
             "tests/browser/fixtures/ant-design-upload-semantic-reference.json",
+            "tests/browser/fixtures/UploadServerRenderFixture.svelte",
+            "tests/browser/fixtures/ant-design-upload-server-render-capture.mjs",
+            "tests/reference/ant-design-upload-server-render.json",
             "tests/package/upload/upload-semantic.ssr.test.ts",
             "docs/reference/components/upload.md"
           ],
-          "note": "Local classNames/styles поддерживают object и callbacks для root/list/item/trigger; styles используют нативные CSS strings. Callback получает raw props без bindable DOM refs и resolved listType/type/multiple/hasControlInside/disabled/showUploadList; raw prefixCls сохраняется. Root оформляет wrapper, item — inner row внутри Tooltip/originNode, style остаётся на trigger после semantic trigger style. Root CSS variables наследуются trigger вместо повторного vendor default; local trigger variables сохраняют приоритет. 16 raw UMD cases и пять transitions задают classes/CSS/callback defaults, list types, drag/disabled/hidden/error и 120px/140px variable scopes. Updates сохраняют controller, wrapper/item/trigger/input DOM и внешний draft/focus/selection. Motion остаётся отдельным gap."
+          "note": "Local classNames/styles поддерживают object и callbacks для root/list/item/trigger; styles используют нативные CSS strings. Callback получает raw props без bindable DOM refs и resolved listType/type/multiple/hasControlInside/disabled/showUploadList/supportServerRender; raw prefixCls сохраняется. Root оформляет wrapper, item — inner row внутри Tooltip/originNode, style остаётся на trigger после semantic trigger style. Root CSS variables наследуются trigger вместо повторного vendor default; local trigger variables сохраняют приоритет. 16 raw UMD cases и пять transitions задают classes/CSS/callback defaults, list types, drag/disabled/hidden/error и 120px/140px variable scopes. Updates сохраняют controller, wrapper/item/trigger/input DOM и внешний draft/focus/selection. React SSR подтверждает true по умолчанию и сохранение file input и authored trigger при обоих значениях supportServerRender в Upload и Dragger. Локальные и provider callbacks получают resolved flag. Browser updates сохраняют фокус, input и активный запрос. Motion остаётся отдельным gap."
         },
         {
           "id": "provider-config",

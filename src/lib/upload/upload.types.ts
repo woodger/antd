@@ -122,6 +122,7 @@ export interface UploadSemanticInfo<T = unknown> {
     type: 'select' | 'drag';
     multiple: boolean;
     hasControlInside: boolean;
+    supportServerRender: boolean;
     disabled: boolean;
     showUploadList: NonNullable<UploadProps<T>['showUploadList']>;
   };
@@ -193,6 +194,11 @@ export interface UploadProps<T = unknown> extends Omit<
   openFileDialogOnClick?: boolean;
   /** @defaultValue true */
   hasControlInside?: boolean;
+  /**
+   * Upstream setting exposed to semantic callbacks. Both values keep the server-rendered input.
+   * @defaultValue true
+   */
+  supportServerRender?: boolean;
   /** @defaultValue true */
   showUploadList?: boolean | UploadListOptions<T>;
   /** @defaultValue 'text' */

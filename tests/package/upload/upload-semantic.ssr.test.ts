@@ -1,8 +1,14 @@
 import { render } from 'svelte/server';
-import { describe, expect, it, vi } from 'vitest';
+import type { ComponentProps } from 'svelte';
+import { Upload, type UploadProps, type UploadSemanticInfo } from '@woodger/antd';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import registry from '../../porting-registry';
 import reference from '../../browser/fixtures/ant-design-upload-semantic-reference.json';
+import serverReference from '../../reference/ant-design-upload-server-render.json';
 import UploadSemanticScope from '../../browser/fixtures/UploadSemanticScope.svelte';
+import UploadServerRenderFixture, {
+  settings
+} from '../../browser/fixtures/UploadServerRenderFixture.svelte';
 
 describe('Upload semantic slots', () => {
   it('pins local slots, callback defaults and variable priority to the upstream revision', () => {
@@ -56,4 +62,42 @@ describe('Upload semantic slots', () => {
       vi.useRealTimers();
     }
   });
+});
+
+describe('Upload server render prop', () => {
+  it('types the prop and passes a resolved boolean to the semantic callbacks', () => {
+    expect(serverReference.reference).toMatchObject({
+      version: registry.upstream.version,
+      revision: registry.upstream.revision,
+      archiveSha256: registry.upstream.archiveSha256,
+      repeat: 2
+    });
+    expectTypeOf<ComponentProps<typeof Upload>['supportServerRender']>()
+      .toEqualTypeOf<boolean | undefined>();
+    expectTypeOf<ComponentProps<typeof Upload.Dragger>['supportServerRender']>()
+      .toEqualTypeOf<UploadProps['supportServerRender']>();
+    expectTypeOf<UploadSemanticInfo['props']['supportServerRender']>().toEqualTypeOf<boolean>();
+  });
+
+  for (const initialSetting of settings) {
+    it(`preserves React server markup and semantic props with ${initialSetting}`, () => {
+      const expected = serverReference.results[initialSetting];
+      const { body } = render(UploadServerRenderFixture, { props: { initialSetting } });
+
+      for (const component of ['upload', 'dragger']) {
+        const host = `<section data-upload-server-case="${component}">`;
+        const [, content] = body.split(host);
+        const markup = content?.split('</section>')[0] ?? '';
+
+        expect(markup).toContain(expected.providerClass);
+        expect(markup).toContain(expected.localClass);
+        expect(markup).toContain(expected.providerStyle);
+        expect(markup).toContain(expected.localStyle);
+        expect(markup.match(/<input\b[^>]*\btype="file"/g) ?? []).toHaveLength(expected.fileInputs);
+        expect(markup.match(/data-upload-server-trigger="yes"/g) ?? [])
+          .toHaveLength(expected.authoredTriggers);
+        expect(/\bsupportserverrender\s*=/i.test(markup)).toBe(expected.nativeAttribute);
+      }
+    });
+  }
 });

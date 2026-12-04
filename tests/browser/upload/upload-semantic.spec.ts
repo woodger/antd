@@ -1,5 +1,7 @@
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-upload-semantic-reference.json' with { type: 'json' };
+import serverReference from '../../reference/ant-design-upload-server-render.json'
+  with { type: 'json' };
 import { snapshotUploadSemantics } from '../upload-semantic-metrics';
 
 for (const [index, entry] of reference.cases.entries()) {
@@ -10,6 +12,49 @@ for (const [index, entry] of reference.cases.entries()) {
 
     await expect.poll(() => page.evaluate(snapshotUploadSemantics)).toEqual(entry.result);
   });
+}
+
+for (const component of ['upload', 'dragger']) {
+  test(`Changing the Upload server render setting keeps the ${component} request and focus`,
+    async ({ page }) => {
+      await page.goto('/?fixture=upload-semantic');
+      await page.getByRole('checkbox', { name: 'Upload server render sample' }).check();
+
+      const host = page.locator(`[data-upload-server-case=${component}]`);
+      const root = host.locator('[data-ant-upload-root]');
+      const trigger = host.locator(component === 'upload' ? '.ant-upload-select' : '.ant-upload-drag');
+      const button = host.locator('[data-upload-server-trigger]');
+      const input = host.locator('input[type=file]');
+      const chooser = page.getByRole('combobox', { name: 'Upload server render setting' });
+      const requests = page.locator('[data-upload-server-requests]');
+      const savedInput = await input.elementHandle();
+
+      await input.setInputFiles({
+        name: 'pending.txt', mimeType: 'text/plain', buffer: Buffer.from('file content')
+      });
+      await expect(requests).toHaveText('request:pending.txt');
+      await button.focus();
+
+      for (const setting of ['omitted', 'false', 'undefined', 'true'] as const) {
+        const expected = serverReference.results[setting];
+        const [, providerValue] = expected.providerStyle.split(':');
+        const [, localValue] = expected.localStyle.split(':');
+
+        await chooser.evaluate((node: HTMLSelectElement, value) => {
+          node.value = value;
+          node.dispatchEvent(new Event('change', { bubbles: true }));
+        }, setting);
+
+        await expect(root).toContainClass(`${expected.providerClass} ${expected.localClass}`);
+        await expect(root).toHaveCSS('--upload-provider-server', providerValue);
+        await expect(trigger).toHaveCSS('--upload-local-server', localValue);
+        await expect(input).toHaveCount(expected.fileInputs);
+        expect(await input.evaluate((node, previous) => node === previous, savedInput)).toBe(true);
+        await expect(button).toBeFocused();
+        await expect(host.getByText('pending.txt', { exact: true })).toBeVisible();
+        await expect(requests).toHaveText('request:pending.txt');
+      }
+    });
 }
 
 test('Upload semantic updates preserve the wrapper, item, trigger, input and outside draft',

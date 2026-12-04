@@ -306,9 +306,15 @@ An unfinished request is canceled.
 `list`, `item`, and `trigger`. Class names and CSS styles
 are strings. Both props take a callback with `{props}` containing
 supplied props and resolved `listType`, `type`, `multiple`,
-`hasControlInside`, `disabled`, and `showUploadList`. The
+`hasControlInside`, `disabled`, `showUploadList`, and `supportServerRender`. The
 callback gets the original `prefixCls` and does not receive
 bindable DOM refs.
+
+`supportServerRender` defaults to `true` on Upload and Dragger. Local and
+`ConfigProvider.upload` callbacks receive the resolved value. Both settings
+keep the authored trigger and native file input in the server markup, as in
+Ant Design 6.6.8. Changing the flag preserves the input, focus, and pending
+requests. [React server capture](../../../tests/reference/ant-design-upload-server-render.json)
 
 `root` styles the wrapper. `item` styles the inner row, including
 inside an error Tooltip and in `itemRender`'s `originNode`. Plain

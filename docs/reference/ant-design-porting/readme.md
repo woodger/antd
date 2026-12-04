@@ -614,6 +614,11 @@ variables. The callback receives original props without bindable DOM refs
 and separate resolved defaults. Ordinary style stays on the trigger. Root
 variables inherit through the internal theme bridge.
 
+The React server capture also checks `supportServerRender` for Upload and
+Dragger. Local and provider callbacks see `true` by default and retain explicit
+`false`. Both values render the authored trigger and file input on the server.
+[React server capture](../../../tests/reference/ant-design-upload-server-render.json)
+
 ConfigProvider.upload sets shared class, style, slots, accept, customRequest,
 and progress. Thirteen raw cases, four progress samples, and four live
 transitions check whole-record inheritance and reset, sibling scopes, and

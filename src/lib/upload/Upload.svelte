@@ -48,6 +48,7 @@
     maxCount,
     openFileDialogOnClick = true,
     hasControlInside = true,
+    supportServerRender = true,
     showUploadList = true,
     listType = 'text',
     locale,
@@ -112,6 +113,7 @@
     type,
     multiple,
     hasControlInside,
+    supportServerRender,
     disabled: blocked,
     showUploadList
   } });
