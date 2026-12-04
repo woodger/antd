@@ -98,6 +98,12 @@ target with the current `open` at the deadline and uses the current
 `onOpenChange`.
 [Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
+With `trigger="hover"`, tapping the trigger requests the opposite of
+its current visibility once, on `touchstart`. An owner can decline
+either request. A tap inside an owned child popup follows the same
+dismissal rules as a tap inside the panel. Mouse hover uses the
+configured delays.
+
 An owned popup, such as a Select list opened from `popupRender`,
 belongs to Dropdown's hover and click area even in a separate portal.
 Hover dismissal starts when the pointer leaves the panel and its
@@ -286,10 +292,10 @@ arrow geometry, event order, RTL, delays, and dismissal.
 Interaction comparisons also cover touch, delayed hover, menu
 scroll, and autofocus. [Interaction comparison](../../../tests/browser/fixtures/ant-design-dropdown-interactions-reference.json)
 
-With `trigger="hover"` and both delays set to zero, the recorded React
-touch sequence requests opening and closing on the first tap and opens
-on the second. The Svelte sequence sends its first close request when
-the tap returns from the open Select list to the trigger.
+On the first tap with zero hover delays, Ant Design React 6.6.8 opens
+on a touch-generated `pointerover` and closes on `touchstart`. Svelte
+uses the single request per tap observed with the default React delays.
+Mouse hover can open the panel after touch closes it.
 [Touch fallback observation](../../../tests/reference/ant-design-dropdown-hover-touch-observation.json)
 
 Built-in Menu measurements cover controlled closing, multiple

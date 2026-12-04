@@ -57,21 +57,38 @@ export function isPopupFocusWithin(scope: HTMLElement, target: EventTarget | nul
   return false;
 }
 
-/** Reports mouse leave across the popup's owned surfaces. The caller controls the hover delay. */
+/** Reports mouse leave across owned surfaces, optionally excluding touch compatibility events. */
 export function watchPopupMouseLeave(
   surface: HTMLElement,
   root: Node,
   ownsTarget: (target: Node) => boolean,
-  onLeave: (event: MouseEvent, origin: Node) => void
+  onLeave: (event: MouseEvent, origin: Node) => void,
+  { ignoreTouch = false }: { ignoreTouch?: boolean } = {}
 ) {
   const document = surface.ownerDocument;
   const shadow = root instanceof ShadowRoot ? root : undefined;
-  const removeDocument = on(document, 'mouseout', leave);
-  const removeShadow = shadow && on(shadow, 'mouseout', leave);
+  const targets = shadow ? [document, shadow] : [document];
+  let touchPointer = false;
+  const remove = targets.map(target => on(target, 'mouseout', leave));
+
+  if (ignoreTouch) {
+    const capture = { capture: true };
+    for (const target of targets) {
+      remove.push(on(target, 'pointerover', trackPointer, capture));
+      remove.push(on(target, 'pointerout', trackPointer, capture));
+    }
+  }
+
+  // A tap's compatibility mouseout follows its native pointer events.
+  function trackPointer(event: Event) {
+    if (event instanceof PointerEvent) {
+      touchPointer = event.pointerType === 'touch';
+    }
+  }
 
   // The shadow listener observes local transitions before retargeting and owns their delivery.
   function leave(event: Event) {
-    if (!(event instanceof MouseEvent)) {
+    if (touchPointer || !(event instanceof MouseEvent)) {
       return;
     }
 
@@ -91,8 +108,9 @@ export function watchPopupMouseLeave(
   }
 
   return () => {
-    removeDocument();
-    removeShadow?.();
+    for (const dispose of remove) {
+      dispose();
+    }
   };
 }
 

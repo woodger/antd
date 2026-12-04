@@ -486,7 +486,9 @@
     }
 
     const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
-    return watchPopupMouseLeave(surface, root, ownsInteractionTarget, handlePortaledHoverEnd);
+    return watchPopupMouseLeave(surface, root, ownsInteractionTarget, handlePortaledHoverEnd, {
+      ignoreTouch: true
+    });
   });
 
   onDestroy(() => {
@@ -760,7 +762,11 @@
     }
   }
 
-  function handleLeave() {
+  function handleLeave(event: PointerEvent) {
+    if (event.pointerType === 'touch') {
+      return;
+    }
+
     hovered = false;
     requestHoverClose();
   }
@@ -772,13 +778,24 @@
   }
 
   function handleTouchStart() {
-    if (!alignPoint || !supports('hover') || supports('click') || visible || isTriggerDisabled()) {
+    if (!supports('hover') || supports('click') || isTriggerDisabled()) {
+      return;
+    }
+
+    if (visible) {
+      // With contextMenu, the click action handles dismissal after the touch.
+      if (!alignPoint) {
+        close('trigger');
+      }
       return;
     }
 
     clicked = true;
     dismissed = false;
     request(true);
+    if (active && !visible) {
+      clicked = false;
+    }
   }
 
   function handleClick(event: MouseEvent) {
@@ -846,6 +863,10 @@
   }
 
   function leavePopup(surface: HTMLElement, event: PointerEvent) {
+    if (event.pointerType === 'touch') {
+      return;
+    }
+
     hoveredSurfaces.delete(surface);
     if (event.relatedTarget instanceof Node && ownsInteractionTarget(event.relatedTarget)) {
       return;

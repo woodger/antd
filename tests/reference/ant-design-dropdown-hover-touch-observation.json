@@ -196,5 +196,159 @@
         ]
       }
     ]
+  },
+  "reactEventAudit": {
+    "setup": "Open the verified React and Ant Design bundles in two fresh 1200 × 1000 Chromium touch contexts per profile. Render a button in a hover-only Dropdown with motion disabled and destroyOnHidden. Record window.event.type inside onOpenChange before accepting the request, and sample 240 ms after each action.",
+    "requestFields": [
+      "open",
+      "source",
+      "originatingEvent"
+    ],
+    "zeroDelay": {
+      "settings": "Both delays zero. The same three taps match with a controlled menu, mobile emulation, custom content with a portaled Select, and uncontrolled visibility.",
+      "steps": {
+        "tap-1": {
+          "pointeroverType": "touch",
+          "open": false,
+          "requests": [
+            [
+              true,
+              "trigger",
+              "pointerover"
+            ],
+            [
+              false,
+              "trigger",
+              "touchstart"
+            ]
+          ]
+        },
+        "tap-2": {
+          "pointeroverType": "touch",
+          "open": true,
+          "requests": [
+            [
+              true,
+              "trigger",
+              "touchstart"
+            ]
+          ]
+        },
+        "tap-3": {
+          "pointeroverType": "touch",
+          "open": false,
+          "requests": [
+            [
+              false,
+              "trigger",
+              "touchstart"
+            ]
+          ]
+        }
+      }
+    },
+    "defaultDelay": {
+      "settings": "Use the default delays and accept each request. After three trigger taps, explicitly open, tap outside, and move a mouse onto the trigger.",
+      "steps": {
+        "tap-1": {
+          "pointeroverType": "touch",
+          "open": true,
+          "requests": [
+            [
+              true,
+              "trigger",
+              "touchstart"
+            ]
+          ]
+        },
+        "tap-2": {
+          "pointeroverType": "touch",
+          "open": false,
+          "requests": [
+            [
+              false,
+              "trigger",
+              "touchstart"
+            ]
+          ]
+        },
+        "tap-3": {
+          "pointeroverType": "touch",
+          "open": true,
+          "requests": [
+            [
+              true,
+              "trigger",
+              "touchstart"
+            ]
+          ]
+        },
+        "outside": {
+          "pointeroverType": "touch",
+          "open": false,
+          "requests": [
+            [
+              false,
+              "trigger",
+              "mousedown"
+            ]
+          ]
+        },
+        "mouse": {
+          "pointeroverType": "mouse",
+          "open": false,
+          "requests": []
+        }
+      }
+    },
+    "rejectedOpen": {
+      "settings": "Both delays zero. The controlled owner keeps the panel closed.",
+      "steps": {
+        "tap-1": {
+          "pointeroverType": "touch",
+          "open": false,
+          "requests": [
+            [
+              true,
+              "trigger",
+              "pointerover"
+            ],
+            [
+              true,
+              "trigger",
+              "touchstart"
+            ]
+          ]
+        },
+        "tap-2": {
+          "pointeroverType": "touch",
+          "open": false,
+          "requests": [
+            [
+              true,
+              "trigger",
+              "touchstart"
+            ]
+          ]
+        }
+      }
+    },
+    "ownerInitiallyOpen": {
+      "settings": "Both delays zero. Start open and accept each request.",
+      "steps": {
+        "tap-1": {
+          "pointeroverType": "touch",
+          "open": false,
+          "requests": [
+            [
+              false,
+              "trigger",
+              "touchstart"
+            ]
+          ]
+        }
+      }
+    },
+    "triggerSource": "@rc-component/trigger 3.10.1 adds touch actions to hover without a click action. The pointer-enter wrapper accepts the initial touch pointer. The touchstart handler cancels the pending hover timer, then toggles from the current open state. When the hover delay is zero, that state already reflects the first request. The touched ref suppresses subsequent hover until a click action resets it."
   }
 }

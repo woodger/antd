@@ -3612,15 +3612,18 @@
         {
           "id": "hover-touch-fallback",
           "title": "Touch fallback for a hover-only trigger",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/dropdown/dropdown.spec.ts",
+            "tests/browser/dropdown/dropdown-owned-popup.spec.ts",
             "tests/browser/fixtures/DropdownOwnedPopupFixtures.svelte",
             "tests/reference/ant-design-dropdown-hover-touch-observation.json",
             "docs/reference/components/dropdown.md"
           ],
-          "note": "Two Ant Design 6.6.8 runs and two Svelte runs reproduce the touch sequence with hover only and zero delays. The React owner receives an open and a close on the first tap and opens on the second. Svelte stays closed through both taps. Opening from the owner allows selection in the separately portaled list and a close request on the subsequent trigger tap in both engines. This records the observed fallback sequence and leaves the first-tap close for a separate audit."
+          "note": "Two runs per profile with Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) trace the first zero-delay hover-only tap to an open request on a touch pointerover and a close request on touchstart. A controlled owner that declines opening receives two open requests during this first tap. Default delays yield one request on touchstart. With Svelte, each tap gives one trigger request at either delay and touching an owned popup keeps the panel open. A rejected outside close receives one request from the press. Pointer events identify and suppress the later compatibility mouseout from the option, in both document and shared shadow portals. The next genuine mouse departure still requests closure. The separate mixed hover and click or contextMenu behavior is covered by the interaction tests."
         },
         {
           "id": "placement-and-context",
