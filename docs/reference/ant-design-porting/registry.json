@@ -6655,7 +6655,23 @@
             "tests/browser/autocomplete-close-reference.ts",
             "tests/browser/auto-complete/auto-complete-close.spec.ts"
           ],
-          "note": "Antd6.6.8/rc-select1.10.1: optionRender — Svelte Snippet с полным flattened entry/data identity и абсолютным info.index; группы, filtering и virtual window сохраняются. LabelRender — обычный чистый producer с ordered label/value/key/disabled/title и nullish raw-value fallback; empty combobox value не вызывает его. Текст editor остаётся raw value, стандартный прозрачный display DOM сохраняется, custom input подавляет только этот DOM. Title выбирается из literal raw option title/label, затем display item, внешний title перекрывает оба. TagRender остаётся в raw semantic props и не вызывается. Закрытый посещённый popup исполняет новый renderer со старой коллекцией; Source lock удерживает только items; отдельная синхронизация combobox query сохраняет проверенный порядок active/open после прямого клика, клика после наведения и Enter. Reopen принимает текущие данные. Callback/data/result graphs и реальные diagnostics не урезаются; ReactElement/Svelte Snippet и transient React callback-ref notifications хранятся раздельно с полными authored public node specifications, DOM identity и точной Native mount/disposal boundary. Source7 owners/60actions+14SSR и дополнительные2/10+16SSR независимо повторены побайтно; все прежние478 эталонов сохранены. Все9 browser owner trajectories проверяют полный CSSOM/геометрию/paint, aliases/props/producers/events/refs и 1000ms disposal silence; SSR30 не создаёт DOM/browser resources. Custom input получает исходный input class, textarea отражает controlled value в defaultValue/text, внешний title остаётся также на корне. Существующие Native names/ARIA/caret/HTML-input attributes и default-value reset сохраняются. Три отдельные Native browser проверки подтверждают uncontrolled/controlled/cancelled textarea reset, FormData, defaultValue/text, неизменные editor/method refs и отсутствие лишних callbacks после reset/unmount. Дополнительный Original control из6 owners различает direct pointer, settled hover и Enter при virtual false/true без DOM чтения внутри callbacks/effects: прямой клик сохраняет active Beta, остальные жесты снимают active после close; полные38MB first/repeat byte-identical,482 предшествующих эталона сохранены. Порядок public onActive/open проверяется отдельно от CSS и скрытых SR neighbors."
+          "note": "Antd6.6.8/rc-select1.10.1: optionRender Snippet получает полный flattened entry/data identity и абсолютный info.index; группы, filtering и virtual window сохраняются. LabelRender — обычный чистый producer с ordered label/value/key/disabled/title и nullish raw-value fallback; empty combobox value не вызывает его. Текст editor остаётся raw value, стандартный прозрачный display DOM сохраняется, custom input подавляет только этот DOM. Title выбирается из literal raw option title/label, затем display item, внешний title перекрывает оба. TagRender остаётся в raw semantic props и не вызывается. Закрытый посещённый popup исполняет новый renderer со старой коллекцией; Source lock удерживает только items; отдельная синхронизация combobox query сохраняет проверенный порядок active/open после прямого клика, клика после наведения и Enter. Reopen принимает текущие данные. Callback/data/result graphs и реальные diagnostics не урезаются; ReactElement/Svelte Snippet и transient React callback-ref notifications хранятся раздельно с полными authored public node specifications, DOM identity и точной Native mount/disposal boundary. Source7 owners/60actions+14SSR и дополнительные2/10+16SSR независимо повторены побайтно; все прежние478 эталонов сохранены. Все9 browser owner trajectories проверяют полный CSSOM/геометрию/paint, aliases/props/producers/events/refs и 1000ms disposal silence; SSR30 не создаёт DOM/browser resources. Custom input получает исходный input class, textarea отражает controlled value в defaultValue/text, внешний title остаётся также на корне. Существующие Native names/ARIA/caret/HTML-input attributes и default-value reset сохраняются. Три отдельные Native browser проверки подтверждают uncontrolled/controlled/cancelled textarea reset, FormData, defaultValue/text, неизменные editor/method refs и отсутствие лишних callbacks после reset/unmount. Дополнительный Original control из6 owners различает direct pointer, settled hover и Enter при virtual false/true без DOM чтения внутри callbacks/effects: прямой клик сохраняет active Beta, остальные жесты снимают active после close; полные38MB first/repeat byte-identical,482 предшествующих эталона сохранены. Порядок public onActive/open проверяется отдельно от CSS и скрытых SR neighbors."
+        },
+        {
+          "id": "option-render-producer",
+          "title": "Computed option content in AutoComplete",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "tests/browser/fixtures/ant-design-select-option-producer-capture.mjs",
+            "tests/reference/ant-design-select-option-producer-reference.json",
+            "tests/browser/select/select-option-producer.spec.ts",
+            "tests/package/select/select-option-producer.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Repeated Ant Design React 6.6.8 observations cover nested produced nodes, zero, empty results, default content restoration, and selection through Enter. Filtering recalculates the flat index and preserves the raw option identity. Virtual rows produce data when mounted, including a tail option found through search. The editor, focused text selection, and active option stay intact through live results, and strict hydration keeps the editor. No option producer runs in SSR, including with open=true."
         },
         {
           "id": "icon-rendering",
@@ -14455,7 +14471,7 @@
         },
         {
           "id": "option-render",
-          "title": "OptionRender Snippet для плоских options",
+          "title": "Option render Snippets and content-producing callbacks",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -14467,9 +14483,13 @@
             "tests/browser/fixtures/SelectOptionRenderFixtures.svelte",
             "tests/browser/fixtures/ant-design-select-option-render-reference.json",
             "tests/browser/select/select-option-render.spec.ts",
-            "tests/package/select/select-option-render.ssr.test.ts"
+            "tests/package/select/select-option-render.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-select-option-producer-capture.mjs",
+            "tests/reference/ant-design-select-option-producer-reference.json",
+            "tests/browser/select/select-option-producer.spec.ts",
+            "tests/package/select/select-option-producer.ssr.test.ts"
           ],
-          "note": "Пассивный Snippet получает FlattenOption metadata и info.index после filter/sort: key/value/label, data текущей выдачи с owner identity обычных leaves и groupOption=false для плоских пунктов. Source key использует literal key/value, затем flattened index; 0/empty string/bigint сохраняются; extras доступны как unknown. Limit-disabled UI не подменяет raw data/disabled; synthetic и missing selected tags получают собственные временные records. Default/empty/alternate renderers, single/multiple/tags, selected labels, native buttons, FormData/reset/keyboard/focus и live renderer replacement сохранены. Closed SSR не вызывает Snippet. Raw 16 UMD cases pinned to rc-select study 1.10.1. Native DOM использует raw row key, отдельно от mapped selected value. Группы/fieldNames и option attrs подключены raw-option-data; остальные semantic/render API остаются gaps."
+          "note": "Пассивный Snippet и producer получают FlattenOption metadata и info.index после filter/sort: key/value/label, data текущей выдачи с owner identity обычных leaves и groupOption=false для плоских пунктов. Source key использует literal key/value, затем flattened index; 0/empty string/bigint сохраняются; extras доступны как unknown. Limit-disabled UI не подменяет raw data/disabled; synthetic и missing selected tags получают собственные временные records. Default/empty/alternate renderers, single/multiple/tags, selected labels, native buttons, FormData/reset/keyboard/focus и live renderer replacement сохранены. SSR не вызывает renderer. Raw 16 UMD metadata cases pinned to rc-select study 1.10.1. Two additional matching Select and AutoComplete captures cover nested results, zero, empty selections, filtered indices, virtual mounting, and keyboard selection with the original label. Native DOM использует raw row key, отдельно от mapped selected value. Группы/fieldNames и option attrs подключены raw-option-data; остальные semantic/render API остаются gaps."
         },
         {
           "id": "placeholder-content",

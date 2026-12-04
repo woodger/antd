@@ -86,6 +86,17 @@ export interface SelectFlattenOption<
   group?: boolean;
 }
 
+type SelectOptionRenderArguments<Value extends string | number, OptionType extends object> = [
+  option: SelectFlattenOption<Value, OptionType>,
+  info: { index: number; }
+];
+
+/** A Snippet or a value-producing callback for a leaf option in the current list. */
+export type SelectOptionRender<Value extends string | number, OptionType extends object> =
+  Snippet<SelectOptionRenderArguments<Value, OptionType>> | {
+    render: (...args: SelectOptionRenderArguments<Value, OptionType>) => RenderEmptyContent;
+  };
+
 /** The names of the original options fields; empty strings use standard names. */
 export interface SelectFieldNames {
   value?: string;
@@ -238,10 +249,7 @@ export interface SelectProps<
   /** Pure display renderer; returned Snippet render as Svelte content. */
   labelRender?: (info: SelectLabelRenderInfo<Mode extends 'tags' ? Value | string : Value>) => RenderEmptyContent;
   /** Passive content of the item; the selected label and native option button are saved. */
-  optionRender?: Snippet<[
-    SelectFlattenOption<Mode extends 'tags' ? Value | string : Value, OptionType>,
-    { index: number }
-  ]>;
+  optionRender?: SelectOptionRender<Mode extends 'tags' ? Value | string : Value, OptionType>;
   mode?: Mode;
   /** Manageable visibility; onOpenChange provides request. Maintained bind:open. */
   open?: boolean;

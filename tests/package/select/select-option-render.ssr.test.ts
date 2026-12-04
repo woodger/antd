@@ -1,4 +1,5 @@
-import { Select, type SelectFlattenOption, type SelectProps } from '@woodger/antd';
+import { Select, type RenderEmptyContent, type SelectFlattenOption, type SelectProps }
+  from '@woodger/antd';
 import { createRawSnippet, type Snippet } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
@@ -21,12 +22,16 @@ describe('Select optionRender public package', () => {
   });
 
   it('publishes typed scalar or tags renderer values with raw extra fields', () => {
+    type Producer<Value extends string | number> = {
+      render: (option: SelectFlattenOption<Value>, info: { index: number; }) => RenderEmptyContent;
+    };
     expectTypeOf<SelectProps<number>['optionRender']>()
-      .toEqualTypeOf<Snippet<[SelectFlattenOption<number>, { index: number }]> | undefined>();
+      .toEqualTypeOf<Snippet<[SelectFlattenOption<number>, { index: number }]> | Producer<number>
+        | undefined>();
     expectTypeOf<SelectProps<number, 'tags'>['optionRender']>()
       .toEqualTypeOf<Snippet<[
         SelectFlattenOption<number | string>, { index: number }
-      ]> | undefined>();
+      ]> | Producer<number | string> | undefined>();
     expectTypeOf<SelectFlattenOption<number>['data']['desc']>().toEqualTypeOf<unknown>();
     const options: SelectProps<number>['options'] = [{ value: 0, key: '', label: 'Zero' }];
 

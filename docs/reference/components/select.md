@@ -526,8 +526,9 @@ native handlers follow the popover's physical DOM path.
 
 ## Option content
 
-`optionRender` supplies a passive Snippet inside the existing
-native option button. It receives `(option, { index })` with
+`optionRender` accepts either a Snippet or
+`{ render: (option, { index }) => content }` for the contents of the
+native option button. Both receive `(option, { index })` with
 key, value, raw label, the current result record in `data`,
 and `groupOption=true` for group children or `false` for flat
 items. Group headings skip the renderer. Keys follow the
@@ -554,8 +555,9 @@ button availability and leaves raw `disabled` in `data` intact.
 Synthetic tags and selected values outside options receive
 the corresponding temporary object. Selected labels, token
 matching, callbacks, and FormData use the existing data
-independently of the Snippet. An empty renderer leaves a
-selectable option without content. Native option buttons
+independently of the renderer. A producer can return nested arrays,
+Snippets, or `0`. Empty results leave a selectable option without content.
+Native option buttons
 cannot contain nested interactive controls.
 
 Changing or removing the renderer in an open list preserves
@@ -564,6 +566,7 @@ not call `optionRender`. Native value keys and option
 styling are retained. Groups, `fieldNames`, and raw option
 attributes use the shared data pipeline. Semantic slots are
 described below. [16 upstream cases](../../../tests/browser/fixtures/ant-design-select-option-render-reference.json) ·
+[Computed option measurements](../../../tests/reference/ant-design-select-option-producer-reference.json) ·
 [Browser tests](../../../tests/browser/select/select-option-render.spec.ts) · [SSR and types](../../../tests/package/select/select-option-render.ssr.test.ts)
 
 ## Popup and semantic styling

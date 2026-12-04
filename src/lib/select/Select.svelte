@@ -96,6 +96,7 @@
   } from './select-editor-focus.dom';
 
   type RawValue = Value | string;
+  type OptionValue = Mode extends 'tags' ? RawValue : Value;
   type Row = SelectDataRow<RawValue, OptionType>;
   type OptionSnapshot = SelectOptionSnapshot<OptionType>;
 
@@ -463,9 +464,6 @@
   let placeholderAriaHidden = $derived(placeholderText !== undefined || placeholder == null || undefined);
   let selectedLabelScope = $derived(labelFeatures || labelFeaturesUsed
     || typeof selected?.label === 'function' || Array.isArray(selected?.label));
-  let renderOption = $derived(optionRender as Snippet<[
-    SelectFlattenOption<RawValue, OptionType>, { index: number }
-  ]> | undefined);
 
   // Calls labelRender while resolving displayValues, before reading disabled from the cache.
   function createDisplayValue(item: SelectValueItem<RawValue>) {
@@ -484,8 +482,9 @@
     return typeof title === 'string' || typeof title === 'number' ? String(title) : undefined;
   }
 
-  function getRenderOption(option: Row): SelectFlattenOption<RawValue, OptionType> {
-    return option as SelectFlattenOption<RawValue, OptionType>;
+  /** Preserves the leaf record and the value type of the selected mode. */
+  function getRenderOption(option: Row): SelectFlattenOption<OptionValue, OptionType> {
+    return option as SelectFlattenOption<OptionValue, OptionType>;
   }
   $effect(() => {
     cachedData = selectionData;
@@ -2697,7 +2696,10 @@
             }}
           onclick={event => chooseFromRow(option, event.currentTarget)}
         >
-          <span class={`${prefix}-item-option-content`}>{#if renderOption}{@render renderOption(getRenderOption(option), { index })}{:else}<RenderContent value={content as RenderEmptyContent} />{/if}</span>{#if menuIcon.visible}<span {...{ class: `${prefix}-item-option-state`, unselectable: 'on', 'aria-hidden': 'true', style: 'user-select: none;', onmousedown: menuMouseDown }}>{#if menuIcon.fallback}<span class={`${prefix}-item-option-state-icon`}><RenderContent value={menuIcon.content} /></span>{:else}<RenderContent value={menuIcon.content} />{/if}</span>{/if}
+          <span class={`${prefix}-item-option-content`}>{#if typeof optionRender === 'function'}{@render optionRender(
+              getRenderOption(option), { index }
+            )}{:else if optionRender}<RenderContent value={optionRender.render(getRenderOption(option), { index })} />
+            {:else}<RenderContent value={content as RenderEmptyContent} />{/if}</span>{#if menuIcon.visible}<span {...{ class: `${prefix}-item-option-state`, unselectable: 'on', 'aria-hidden': 'true', style: 'user-select: none;', onmousedown: menuMouseDown }}>{#if menuIcon.fallback}<span class={`${prefix}-item-option-state-icon`}><RenderContent value={menuIcon.content} /></span>{:else}<RenderContent value={menuIcon.content} />{/if}</span>{/if}
         </button>
         {/if}
       {/snippet}

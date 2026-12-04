@@ -213,13 +213,14 @@ scopes, custom Input and TextArea, and filled and disabled Input.
 
 FieldNames and generic AutoCompleteProps<OptionType> use the shared data layer.
 Free text stays a string. Raw OptionType needs no literal value or label and
-gets no added canonical fields. OptionRender is a snippet receiving a flattened
-option and { index }, as in Select. Index is absolute, including group
-headings and entries outside the virtual window. The renderer changes option
+gets no added canonical fields. `optionRender` accepts a Snippet or
+`{ render: (option, { index }) => content }`, as in Select. The index includes
+group headings and entries outside the virtual window. The renderer changes option
 content while preserving raw option, selected label, title, and filtering.
 After the list has been opened, a closed list applies a new renderer to cached
 options. Its next opening takes current options. SSR leaves optionRender
-inactive. [Shared option data](select.md#option-data-and-fieldnames)
+inactive. [Shared option data](select.md#option-data-and-fieldnames) ·
+[Computed option measurements](../../../tests/reference/ant-design-select-option-producer-reference.json)
 
 LabelRender is a pure function with Select metadata. Null and undefined fall
 back to raw value. It also works in SSR. The standard editor keeps a string

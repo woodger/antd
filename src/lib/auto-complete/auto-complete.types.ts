@@ -5,7 +5,7 @@ import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
 import type { SelectComponents } from '../select/select-components.types';
 import type {
-  SelectClassNames, SelectFieldNames, SelectFlattenOption, SelectLabelRenderInfo, SelectPopupAlign,
+  SelectClassNames, SelectFieldNames, SelectLabelRenderInfo, SelectOptionRender, SelectPopupAlign,
   SelectPopupRender, SelectProps, SelectRef, SelectSemanticValue, SelectStyle, SelectStyles, SelectTagInfo
 } from '../select/select.types';
 
@@ -126,7 +126,7 @@ export interface AutoCompleteProps<
   /** Field names for original options and one level of groups. */
   fieldNames?: SelectFieldNames;
   /** Passive leaf content. Metadata and absolute index reflect the current flattened list. */
-  optionRender?: Snippet<[SelectFlattenOption<string, OptionType>, { index: number }]>;
+  optionRender?: SelectOptionRender<string, OptionType>;
   /** Pure display producer. The editor retains the original string value. */
   labelRender?: (info: SelectLabelRenderInfo<string>) => RenderEmptyContent;
   /** Passed to semantic metadata. Combobox mode does not call the tag renderer. */

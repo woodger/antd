@@ -1628,6 +1628,7 @@
     class={[`${prefix}-item ${prefix}-item-group`, entry.data.className as string | undefined]}
     {title} {@attach info.attach}><RenderContent value={content} /></div>
   {:else}
+    {@const optionForRender = entry as SelectFlattenOption<string, OptionType>}
     {@const rowStyle = createSelectStyle(() => mergeSelectStyle(semantics.styles.popup.listItem, entry.data.style))}
     {@const initialRowStyle = untrack(rowStyle.initialStyle)}
     {@const menuIcon = resolveSelectMenuIcon(menuItemSelectedIcon, config.select?.menuItemSelectedIcon, null,
@@ -1666,7 +1667,8 @@
         }}
       onclick={() => choose(entry)}>
       <span class={componentTheme.className ? `${prefix}-item-option-content` : undefined}>
-        {#if optionRender}{@render optionRender(entry as SelectFlattenOption<string, OptionType>, { index })}
+        {#if typeof optionRender === 'function'}{@render optionRender(optionForRender, { index })}
+        {:else if optionRender}<RenderContent value={optionRender.render(optionForRender, { index })} />
         {:else}<RenderContent value={content} />{/if}
       </span>{#if menuIcon.visible}<span {...{ class: `${prefix}-item-option-state`, unselectable: 'on', 'aria-hidden': 'true', style: 'user-select: none;', onmousedown: menuMouseDown }}>{#if menuIcon.fallback}<span class={`${prefix}-item-option-state-icon`}><RenderContent value={menuIcon.content} /></span>{:else}<RenderContent value={menuIcon.content} />{/if}</span>{/if}
     </button>
