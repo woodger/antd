@@ -3,48 +3,12 @@ import type { Locator, Page } from '@playwright/test';
 import {
   tabsMoreShadowHostId, type TabsMorePointerProfile
 } from '../fixtures/tabs-more-runtime-presets.ts';
+import { prepareShadowPortal } from '../popup/popup-shadow-fixture.ts';
 
 type Boundary = 'mouseover' | 'mouseout';
 interface PointerLog {
   requests: boolean[];
   boundaries: Partial<Record<Boundary, boolean[]>>;
-}
-
-/** Provides a common shadow root with an unrelated target and the same component CSS. */
-async function prepareShadowPortal(page: Page) {
-  await page.evaluate(id => {
-    const app = document.getElementById('app');
-    if (!app) {
-      throw new Error('The More fixture has no application root');
-    }
-
-    const host = document.createElement('div');
-    host.id = id;
-    const root = host.attachShadow({ mode: 'open' });
-    const portal = document.createElement('div');
-    portal.setAttribute('data-more-portal', '');
-    const outside = document.createElement('button');
-    outside.type = 'button';
-    outside.textContent = 'Outside in More shadow';
-    outside.style.position = 'fixed';
-    outside.style.left = '1040px';
-    outside.style.top = '820px';
-    const styles = document.createElement('div');
-    root.append(styles, app, portal, outside);
-    document.body.append(host);
-
-    /** Includes styles installed when the two lazy popup contents first render. */
-    function mirrorStyles() {
-      const sourceStyles = document.head.querySelectorAll('style');
-      const copied = Array.from(sourceStyles, style => style.cloneNode(true));
-      styles.replaceChildren(...copied);
-    }
-
-    mirrorStyles();
-    const observer = new MutationObserver(mirrorStyles);
-    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
-    window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
-  }, tabsMoreShadowHostId);
 }
 
 /** Observes the callback before a reactive render can update the fixture's output. */
@@ -218,7 +182,11 @@ export async function observeTabsMorePointer(page: Page, profile: TabsMorePointe
   }
   if (profile.action === 'portaled-hover') {
     if (profile.shadowPortal) {
-      await prepareShadowPortal(page);
+      await prepareShadowPortal(page, {
+        hostId: tabsMoreShadowHostId,
+        containerAttribute: 'data-more-portal',
+        outsideLabel: 'Outside in More shadow'
+      });
     }
     // Opening with the pointer already outside isolates the popup's hover boundary.
     await button.dispatchEvent('click');

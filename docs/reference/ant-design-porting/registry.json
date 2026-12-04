@@ -3601,9 +3601,13 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/dropdown/Dropdown.svelte",
-            "tests/browser/dropdown/dropdown.spec.ts"
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/dropdown/dropdown.spec.ts",
+            "tests/browser/dropdown/dropdown-owned-popup.spec.ts",
+            "tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json",
+            "tests/browser/fixtures/ant-design-dropdown-owned-popup-capture.mjs"
           ],
-          "note": "Как rc-trigger 3.10.1, pointer leave запрашивает закрытие при наличии hover без contextMenu. Внешне открытое меню с click или пустым массивом trigger сохраняет видимость и не вызывает onOpenChange при уходе указателя. Задержки и закрытие contextMenu описаны в placement-and-context."
+          "note": "Как rc-trigger 3.10.1, pointer leave запрашивает закрытие при наличии hover без contextMenu. Внешне открытое меню с click или пустым массивом trigger сохраняет видимость и не вызывает onOpenChange при уходе указателя. Задержки и закрытие contextMenu описаны в placement-and-context. Two matching Ant Design 6.6.8 captures record 26 states across five profiles. A portaled Select inside popupRender belongs to the parent hover and outside press boundary. The profiles cover immediate and delayed leave, a rejected close, a shared shadow root, selection, and focus."
         },
         {
           "id": "placement-and-context",

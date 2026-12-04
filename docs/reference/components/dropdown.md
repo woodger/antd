@@ -98,6 +98,12 @@ target with the current `open` at the deadline and uses the current
 `onOpenChange`.
 [Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
+An owned popup, such as a Select list opened from `popupRender`,
+belongs to Dropdown's hover and click area even in a separate portal.
+Hover dismissal starts when the pointer leaves the panel and its
+owned popups. This also works when both surfaces share a shadow root.
+[Portal interaction reference](../../../tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json)
+
 `contextMenu` opens the menu on right-click or a keyboard context
 menu event. Repeating it moves the open panel to the new point.
 An ordinary trigger click, scrolling the trigger's or panel's

@@ -6,7 +6,9 @@
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { encodeDomIdKey } from '../dom-id';
-  import { connectPopup, getPopupActiveElement, isPopupFocusWithin } from '../popup/popup.dom';
+  import {
+    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave
+  } from '../popup/popup.dom';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { getTooltipDelay } from '../tooltip/tooltip.engine';
   import { getPopupPlacement, type PopupFlipCache } from '../popup/popup-position.engine';
@@ -491,7 +493,10 @@
 
     const root = portalTarget?.getRootNode() ?? surface.getRootNode();
     const removeMouseOver = on(surface, 'mouseover', enterPopup);
-    const removeMouseOut = actions.hide.has('hover') ? watchPopupLeave(surface, root) : undefined;
+    const removeMouseOut = actions.hide.has('hover')
+      ? watchPopupMouseLeave(
+        surface, root, target => isMorePopupTarget(surface, target), event => hover(false, event)
+      ) : undefined;
 
     return () => {
       removeMouseOver();
@@ -642,38 +647,6 @@
     }
 
     hover(true, event);
-  }
-
-  function watchPopupLeave(surface: HTMLElement, root: Node) {
-    const document = surface.ownerDocument;
-    const shadow = root instanceof ShadowRoot ? root : undefined;
-    const removeDocument = on(document, 'mouseout', leave);
-    const removeShadow = shadow && on(shadow, 'mouseout', leave);
-
-    // An owned popup may live outside the More surface. The shadow listener also observes
-    // transitions retargeted to the same host before they would reach the document.
-    function leave(event: Event) {
-      if (!(event instanceof MouseEvent)) {
-        return;
-      }
-
-      const path = event.composedPath();
-      if (event.currentTarget === document && shadow && path.includes(shadow)) {
-        return;
-      }
-
-      const origin = path[0] ?? event.target;
-      if (!isMorePopupTarget(surface, origin) || isMorePopupTarget(surface, event.relatedTarget)) {
-        return;
-      }
-
-      hover(false, event);
-    }
-
-    return () => {
-      removeDocument();
-      removeShadow?.();
-    };
   }
 
   function optionId(key: string) {

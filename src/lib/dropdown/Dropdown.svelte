@@ -10,7 +10,10 @@
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
   import { useForm } from '../form/form-context';
-  import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
+  import {
+    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave,
+    type PopupConnection
+  } from '../popup/popup.dom';
   import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
   import { createDropdownPosition, dropdownFitVariables } from './dropdown-position.dom';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
@@ -421,7 +424,7 @@
         canProject: () => !transitionName || !designTokens.state.token.motion || reducedMotion
       },
       preserveFocus: false,
-      isRelatedTarget: ownsNestedTarget,
+      isRelatedTarget: ownsInteractionTarget,
       onPlacement: (_, current) => updatePlacement(current),
       onDismiss: handleDismiss,
       onVisibilityChange: (next) => {
@@ -473,6 +476,16 @@
     if (expanded && alignPoint && source && surface) {
       return connectPointDismissal(source, surface);
     }
+  });
+
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !expanded || alignPoint || !supports('hover')) {
+      return;
+    }
+
+    const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
+    return watchPopupMouseLeave(surface, root, ownsInteractionTarget, handlePortaledHoverEnd);
   });
 
   onDestroy(() => {
@@ -732,8 +745,13 @@
 
   function handleLeave() {
     hovered = false;
-    if (!alignPoint && supports('hover') && !wanted())
+    requestHoverClose();
+  }
+
+  function requestHoverClose() {
+    if (!alignPoint && supports('hover') && !wanted()) {
       request(false, getTooltipDelay(mouseLeaveDelay));
+    }
   }
 
   function handleTouchStart() {
@@ -812,10 +830,17 @@
 
   function leavePopup(surface: HTMLElement, event: PointerEvent) {
     hoveredSurfaces.delete(surface);
-    if (event.relatedTarget instanceof Node && ownsMenuTarget(event.relatedTarget)) return;
+    if (event.relatedTarget instanceof Node && ownsInteractionTarget(event.relatedTarget)) {
+      return;
+    }
 
-    if (!alignPoint && supports('hover') && !wanted()) {
-      request(false, getTooltipDelay(mouseLeaveDelay));
+    requestHoverClose();
+  }
+
+  function handlePortaledHoverEnd(_event: MouseEvent, origin: Node) {
+    // The panel and registered submenus already report pointer leave on their own surfaces.
+    if (!ownsMenuTarget(origin)) {
+      requestHoverClose();
     }
   }
 
@@ -832,6 +857,16 @@
 
   function ownsMenuTarget(target: Node) {
     return Boolean(popup?.contains(target)) || ownsNestedTarget(target);
+  }
+
+  function ownsInteractionTarget(target: Node) {
+    if (ownsMenuTarget(target)) {
+      return true;
+    }
+
+    const surface = popup;
+    return surface !== undefined && target instanceof Element
+      && isPopupFocusWithin(surface, target);
   }
 
   function focusedInPopup() {

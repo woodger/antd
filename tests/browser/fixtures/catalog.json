@@ -685,6 +685,11 @@
     "root": "dropdown-lifecycle-fixture"
   },
   {
+    "id": "dropdown-owned-popup",
+    "module": "./DropdownOwnedPopupFixtures.svelte",
+    "root": "dropdown-owned-popup-fixture"
+  },
+  {
     "id": "dropdown-appearance",
     "module": "./DropdownAppearanceFixtures.svelte",
     "root": "dropdown-appearance-fixture"

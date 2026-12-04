@@ -1,5 +1,6 @@
-// Connects the popover to and manages its position, visibility, and. Interaction stack belongs to
-// the document. Connection holder protects retarget.
+// Connects popovers to their anchors and handles positioning, visibility, and interactions.
+// The stack belongs to the document. The connection identity protects retargeted surfaces.
+import { on } from 'svelte/events';
 import {
   getTooltipPosition,
   type TooltipPosition,
@@ -54,6 +55,45 @@ export function isPopupFocusWithin(scope: HTMLElement, element: Element | null):
   }
 
   return false;
+}
+
+/** Reports mouse leave across the popup's owned surfaces. The caller controls the hover delay. */
+export function watchPopupMouseLeave(
+  surface: HTMLElement,
+  root: Node,
+  ownsTarget: (target: Node) => boolean,
+  onLeave: (event: MouseEvent, origin: Node) => void
+) {
+  const document = surface.ownerDocument;
+  const shadow = root instanceof ShadowRoot ? root : undefined;
+  const removeDocument = on(document, 'mouseout', leave);
+  const removeShadow = shadow && on(shadow, 'mouseout', leave);
+
+  // The shadow listener observes local transitions before retargeting and owns their delivery.
+  function leave(event: Event) {
+    if (!(event instanceof MouseEvent)) {
+      return;
+    }
+
+    const path = event.composedPath();
+    if (event.currentTarget === document && shadow && path.includes(shadow)) {
+      return;
+    }
+
+    const origin = path[0] ?? event.target;
+    const destination = event.relatedTarget;
+    if (!(origin instanceof Node) || !ownsTarget(origin)
+      || destination instanceof Node && ownsTarget(destination)) {
+      return;
+    }
+
+    onLeave(event, origin);
+  }
+
+  return () => {
+    removeDocument();
+    removeShadow?.();
+  };
 }
 
 // Starts measurement and returns one handle for popup updates and cleanup.
