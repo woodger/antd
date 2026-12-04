@@ -95,9 +95,9 @@ selects the nearest allowed unit 300 ms after manual scrolling. Aligning
 columns on open or after a `pickerValue` change leaves the editor and its
 draft unchanged. [Alignment measurements](../../../tests/reference/ant-design-clock-alignment-observation.json)
 
-Selection changes and panel removal
-clear animation frames, scroll listeners, and delayed callbacks. Closing
-cancels a pending scroll selection as the panel starts to leave.
+Selection changes discard obsolete alignment work. Closing releases the time
+columns' scroll listeners, animation frames, and pending scroll selections
+as the panel starts to leave. The hidden panel stays mounted for reopening.
 
 Reopening a built-in time column restores its manual scroll when the selected
 time unit, template unit, and options match. A changed column with a matching

@@ -517,9 +517,8 @@ all 47 fields of `en_US` with unmodified React behavior. The
 manifest contains two independent CSR runs, each with four
 owners, 122 actions, and 126 states, plus eight closed SSR
 serializations per run. Complete source parts are kept in gzip.
-These comparisons retain the documented adaptation boundaries
-for React's retained popup, native input focus hooks, and
-Svelte Snippet lifecycle. [Render hook tests](../../../tests/browser/picker/date-picker-render-hooks.spec.ts) ·
+These comparisons record the native input focus hooks and the
+lifecycle of Svelte snippets. [Render hook tests](../../../tests/browser/picker/date-picker-render-hooks.spec.ts) ·
 [React reference](../../../tests/browser/fixtures/ant-design-date-picker-render-hooks-facts.json) · [Upstream manifest](../../../tests/browser/fixtures/ant-design-date-picker-render-hooks-source-manifest.json)
 
 Preset and transition captures contain 19 profiles, 181 actions,
@@ -528,9 +527,8 @@ each profile. The complete raw parts are retained without
 transformation. These comparisons use the native `HTMLInput` focus and
 blur handlers and the third `onCalendarChange` argument `{source}`. The
 composite focus callbacks are checked in the [focus tests](../../../tests/browser/picker/picker-focus.spec.ts).
-The removable native popup and Snippet lifecycle adapt the
-retained React popup. Browser tests record these boundaries
-separately. In 13 transition profiles, the initial unfocused
+Both pickers keep the visited popup mounted and hidden between openings.
+In 13 transition profiles, the initial unfocused
 caret at the end of the text has direction `none` in Svelte
 and `forward` in React. After interaction, direction is compared
 strictly. [Upstream preset captures](../../../tests/browser/fixtures/ant-design-date-picker-presets-source-manifest.json) ·
@@ -924,13 +922,21 @@ An explicit `undefined` or empty string turns off the named transition.
 `ConfigProvider.theme.token.motion` set to `false` skips the active
 animation after preparing the panel.
 
-The panel handles `appear`, `enter`, and `leave`. On close, the panel
-becomes inert and is removed after leave. Built-in calendars and time columns
-keep the last displayed period, mode, and selection during leave. Updates to
-the owner's values reach the editor immediately and the panel on reopen.
-Reopening during leave keeps the same panel and footer state. Reopening
-after removal creates a new panel. rc-trigger retains its visited panel
-after leave. [Closing view measurements](../../../tests/reference/ant-design-picker-leave-view-reference.json)
+The panel handles `appear`, `enter`, and `leave`. A closed picker mounts its
+panel on the first opening. Closing makes the panel inert. After leave, it
+stays mounted and hidden, and it releases positioning resources. Built-in
+calendars and time columns keep the displayed period, mode, and selection
+during leave. Reopening reuses the panel and preserves footer input text
+and selection while the portal target stays the same. Owner value updates
+reach the editor immediately. The panel applies the current value, locale,
+and render hook props on reopen. Mounted Svelte snippets keep their
+reactive dependencies.
+[Closing view measurements](../../../tests/reference/ant-design-picker-leave-view-reference.json) ·
+[Popup retention measurements](../../../tests/reference/ant-design-picker-popup-retention-reference.json)
+
+An inline panel inside an HTML form moves outside that form after leave.
+Footer controls that inherit their form owner stay out of submission and
+native validation until reopening returns the panel to its original position.
 
 When the owner sets `open={false}` after a datetime panel selection,
 `needConfirm` restores the accepted value and reports the draft reset.

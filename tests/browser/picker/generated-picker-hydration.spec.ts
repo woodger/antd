@@ -80,7 +80,7 @@ async function verifyGeneratedPickerHydration(page: Page, profile: GeneratedPick
 
       const expected = ['13:10:18', '16:10:18', '14:26:40'];
       await expect(start).toHaveValue(expected.join(','));
-      await expect(popup).toHaveCount(0);
+      await expect(popup).toHaveAttribute('hidden');
       const log = JSON.parse(await page.locator('#generated-events').innerText()) as unknown[][];
       expect(log.find(event => event[0] === 'change')).toEqual([
         'change', [
@@ -94,7 +94,7 @@ async function verifyGeneratedPickerHydration(page: Page, profile: GeneratedPick
       await hours.getByText('16', { exact: true }).click();
       await popup.locator('.ant-picker-ok button').click();
       await expect(start).toHaveValue('16:10:18');
-      await expect(popup).toHaveCount(0);
+      await expect(popup).toHaveAttribute('hidden');
       const log = JSON.parse(await page.locator('#generated-events').innerText()) as unknown[][];
       expect(log.find(event => event[0] === 'change')).toEqual([
         'change', {

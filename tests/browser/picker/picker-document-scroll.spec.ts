@@ -55,7 +55,9 @@ async function exposeBottom(page: Page, action: Locator, height: number) {
 /** Closes from outside the top layer and brings the editor back to its initial viewport. */
 async function closePicker(page: Page) {
   await page.locator('#picker-scroll-outside').click();
-  await expect(page.locator(panel)).toHaveCount(0);
+  const popup = page.locator(panel);
+  await expect(popup).toHaveAttribute('hidden');
+  await expect(popup).not.toHaveAttribute('data-picker-document-scroll');
   await page.evaluate(() => scrollTo(0, 0));
 }
 
@@ -130,7 +132,8 @@ test('DatePicker commits a bottom-row date after viewport resize', async ({ page
   await confirm.click();
 
   await expect(input).toHaveValue('2026-05-29');
-  await expect(popup).toHaveCount(0);
+  await expect(popup).toHaveAttribute('hidden');
+  await expect(popup).not.toHaveAttribute('data-picker-document-scroll');
   await expect.poll(() => scrollRange(page)).toBe(0);
 });
 

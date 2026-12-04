@@ -224,22 +224,26 @@ test('picker portals copy resolved aliases and release removed variables', async
 
 for (const component of ['date', 'date-range', 'time', 'time-range']) {
   test(
-    `${component} keeps the native conditional lifetime when closing a portal`,
+    `${component} retains the shadow portal and its content across reopening`,
     async ({ page }) => {
       await open(page, `${component}-local-shadow`);
-      await page.locator('[data-picker-count]').evaluate(node => (node as HTMLElement).click());
+      const popup = page.locator(surface);
+      const original = await popup.elementHandle();
+      const counter = page.locator('[data-picker-count]');
+      await counter.evaluate(node => (node as HTMLElement).click());
 
-      await expect(page.locator('[data-picker-count]')).toHaveText('1');
+      await expect(counter).toHaveText('1');
 
       await entries(page).first().press('Escape');
 
-      await expect(page.locator(surface)).toHaveCount(0);
+      await expect(popup).toHaveAttribute('hidden');
+      await expect(popup).toHaveAttribute('inert');
+      expect(await popup.evaluate((node, old) => node === old, original)).toBe(true);
       await entries(page).first().click();
 
-      await expect(page.locator(surface)).toBeVisible();
-      // Native panel is removed when closed; retained state rc-trigger remains a separate space.
-      await expect(page.locator('[data-picker-count]')).toHaveText('0');
-      await expect(page.locator(surface)).toHaveCount(1);
+      await expect(popup).toBeVisible();
+      await expect(counter).toHaveText('1');
+      expect(await popup.evaluate((node, old) => node === old, original)).toBe(true);
     }
   );
 
@@ -259,7 +263,7 @@ for (const component of ['date', 'date-range', 'time', 'time-range']) {
         await entries(page).nth(1).press('Enter');
       }
 
-      await expect(page.locator(surface)).toHaveCount(0);
+      await expect(page.locator(surface)).toHaveAttribute('hidden');
       await expect(entries(page).first()).toHaveValue(start);
       if (range) await expect(entries(page).nth(1)).toHaveValue(end);
       expect(await page.locator('#picker-container-form').evaluate(node =>

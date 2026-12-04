@@ -26,7 +26,7 @@ export const weekBoundaries = Object.freeze({
   singleCalendarInfo: 'Source Single calendar info {}; Native exactly {source:"date"}.',
   singleEmptyCalendar: 'Source Single reset undefined/undefined/{}; Native null/empty-string/{source:"date"}.',
   focusAndRefs: 'Source composite handle changes; Native control/root remain separate and stable. Native full-button panel keyboard/focus contract is retained; no Source handle/getter is synthesized.',
-  closedPopup: 'Source retains hidden popup DOM; Native conditionally removes it. Only visible panel state is compared.',
+  closedPopup: 'Both engines retain a visited popup after close. Panel content is compared while visible.',
   afterCall: 'Complete immediate reads stay raw. React/Svelte scheduler prefixes are not a settled-state equality claim.',
   producers: 'Every actual invocation/cursor/argument/return is retained; renderer invocation counts are not equated.'
 });

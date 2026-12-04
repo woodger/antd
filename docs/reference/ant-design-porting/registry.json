@@ -9282,13 +9282,15 @@
             "docs/reference/components/date-picker.md",
             "tests/reference/ant-design-picker-popup-motion-reference.json",
             "tests/reference/ant-design-picker-leave-view-reference.json",
+            "tests/reference/ant-design-picker-popup-retention-reference.json",
             "tests/browser/picker/picker-leave-view.spec.ts",
             "tests/browser/picker/picker-popup-motion.spec.ts",
             "tests/browser/picker/picker-popup-motion-hydration.spec.ts",
+            "tests/browser/picker/picker-popup-retention.spec.ts",
             "tests/package/picker/picker-popup-motion.ssr.test.ts",
             "tests/package/picker/picker-popup-motion.types.ts"
           ],
-          "note": "DatePicker и RangePicker используют appear, enter и leave с исходными фазами CSS Ant Design 6.6.8. Имя по умолчанию берётся из общего prefixCls. Собственное undefined и пустая строка отключают именованный переход. Токен motion=false пропускает активную анимацию после prepare. Два совпавших прогона опубликованного UMD покрывают восемь сценариев для четырёх компонент. При верхнем открытии используется slide-down с сохранением существующего выбора стороны в Svelte. В Svelte панель становится inert при закрытии, удаляется после leave, сохраняет DOM при прерывании leave и гидратирует скрытую SSR-оболочку. Six repeated date and datetime traces verify that the built-in view keeps its last period, mode, selected dates and time rows during leave while editor values reflect the owner. Reopen uses the updated view."
+          "note": "DatePicker и RangePicker используют appear, enter и leave с исходными фазами CSS Ant Design 6.6.8. Имя по умолчанию берётся из общего prefixCls. Собственное undefined и пустая строка отключают именованный переход. Токен motion=false пропускает активную анимацию после prepare. Два совпавших прогона опубликованного UMD покрывают восемь сценариев для четырёх компонентов. При верхнем открытии используется slide-down с сохранением существующего выбора стороны в Svelte. При закрытии панель становится inert и остаётся скрытой после leave. Six repeated date and datetime traces verify the last built-in period, mode, selection and time rows during leave. Four repeated 6.6.8 profiles at 984592267de88fbf9cdaecc96a56629e721c709d check the same panel, footer text and selection across a complete close, current owner values on reopen, and cleanup on unmount. Newly supplied cellRender is applied when the panel opens. Inline panels move outside an enclosing form after leave to preserve FormData and native validity. Strict hydration reuses the hidden SSR shell."
         },
         {
           "id": "datetime-owner-close-draft",
@@ -9305,11 +9307,14 @@
         },
         {
           "id": "global-parity",
-          "title": "Full trigger and retained popup lifecycle",
+          "title": "Full trigger geometry and closed content updates",
           "state": "partial",
           "requiredForV1": false,
-          "evidence": ["docs/reference/components/date-picker.md"],
-          "note": "Токены, prefix, семантика, геометрия и фазы CSS перенесены отдельными этапами. rc-trigger сохраняет посещённую панель. Svelte удаляет её после leave и гидратирует скрытую оболочку при начальном open. Сохраняются отдельные различия в геометрии и жизненном цикле rc-trigger."
+          "evidence": [
+            "docs/reference/components/date-picker.md",
+            "tests/reference/ant-design-picker-popup-retention-reference.json"
+          ],
+          "note": "Токены, prefix, семантика, геометрия и фазы CSS перенесены отдельными этапами. Посещённая панель остаётся в DOM после leave, при начальном open гидратируется скрытая оболочка. Остаются различия алгоритма позиционирования и границ обновления закрытого содержимого. Замкнутые реактивные значения смонтированных Svelte snippets сохраняют собственный жизненный цикл."
         },
         {
           "id": "component-config",
@@ -9370,7 +9375,7 @@
             "tests/browser/picker/picker-container.spec.ts",
             "tests/package/picker/picker-container.ssr.test.ts"
           ],
-          "note": "54 эталона официального UMD задают local → ConfigProvider fallback, undefined/nesting/theme reset, div.ant-picker trigger и defaultOpen с учётом нулевой/положительной арности getter. Исходные offset=4 с округлением координат вниз при scale=1, min-width selector и default bottomRight в RTL перенесены в общие single/range cores. Новый callback с прежним контейнером сохраняет panel/editor DOM, draft, state, focus/selection; смена самого DOM target пересоздаёт panel, как React portal. Поддержаны ShadowRoot со стилями потребителя, native refs/cleanup и SSR без вызова getter. Dayjs, точность/UTC, FormData и машины подтверждения сохранены; native conditional panel по-прежнему удаляется при закрытии, в отличие от retained popup rc-trigger."
+          "note": "54 эталона официального UMD задают local → ConfigProvider fallback, undefined/nesting/theme reset, div.ant-picker trigger и defaultOpen с учётом нулевой/положительной арности getter. Исходные offset=4 с округлением координат вниз при scale=1, min-width selector и default bottomRight в RTL перенесены в общие single/range cores. Новый callback с прежним контейнером сохраняет panel/editor DOM, draft, state, focus/selection; смена самого DOM target пересоздаёт panel, как React portal. Поддержаны ShadowRoot со стилями потребителя, native refs/cleanup и SSR без вызова getter. Dayjs, точность/UTC, FormData и машины подтверждения сохранены. Скрытая панель остаётся в своём контейнере до размонтирования пикера или смены DOM target."
         },
         {
           "id": "popup-portal-geometry",
@@ -16682,13 +16687,15 @@
             "docs/reference/components/time-range-picker.md",
             "tests/reference/ant-design-picker-popup-motion-reference.json",
             "tests/reference/ant-design-picker-leave-view-reference.json",
+            "tests/reference/ant-design-picker-popup-retention-reference.json",
             "tests/browser/picker/picker-leave-view.spec.ts",
             "tests/browser/picker/picker-popup-motion.spec.ts",
             "tests/browser/picker/picker-popup-motion-hydration.spec.ts",
+            "tests/browser/picker/picker-popup-retention.spec.ts",
             "tests/package/picker/picker-popup-motion.ssr.test.ts",
             "tests/package/picker/picker-popup-motion.types.ts"
           ],
-          "note": "TimePicker и TimeRangePicker наследуют transitionName и фазы DatePicker. Эталон проверяет пользовательские keyframes и CSS transition, смену имени при открытой панели, прерванный leave, фокус редактора и стабильные координаты во время transform. Svelte сохраняет свою семантику подтверждения, отмены и удаления панели, а также DOM при строгой гидратации. Three repeated clock traces verify the last selected rows during leave while editor values update or a draft is dismissed. The reopened panel shows the accepted time."
+          "note": "TimePicker и TimeRangePicker наследуют transitionName и фазы DatePicker. Эталон проверяет пользовательские keyframes и CSS transition, смену имени при открытой панели, прерванный leave, фокус редактора и стабильные координаты во время transform. Три повторённых сценария проверяют последние выбранные строки во время leave, подтверждение и отмену. После закрытия панель сохраняет DOM, состояние футера и позицию прокрутки. Работу прокрутки и измерений закрытой панели прекращаем. При открытии обновляются принятое время и переданные render hooks. Два прогона Ant Design 6.6.8 при 984592267de88fbf9cdaecc96a56629e721c709d фиксируют закрытие и переоткрытие обоих пикеров времени. Строгая гидратация сохраняет DOM."
         },
         {
           "id": "structured-preset-labels",
@@ -16976,14 +16983,15 @@
         },
         {
           "id": "advanced-api",
-          "title": "Retained time picker panels and development diagnostics",
-          "state": "missing",
+          "title": "Time picker render lifecycle and development diagnostics",
+          "state": "partial",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/time-picker.md",
-            "docs/reference/components/time-range-picker.md"
+            "docs/reference/components/time-range-picker.md",
+            "tests/reference/ant-design-picker-popup-retention-reference.json"
           ],
-          "note": "Standalone multiple и общий выбор в DatePicker.TimePicker и фабричном Picker.TimePicker покрыты features standalone-multiple-selection и DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. The public placement, alignment, portal and transition options forwarded by rc-picker 1.12.2 are tracked under popup-alignment, portal geometry, and popup-motion. React diagnostics и различия retained popup lifecycle остаются для отдельного сравнения. Стили принимают CSS-строки и объекты. Пользовательская разметка передаётся через Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
+          "note": "Standalone multiple и общий выбор в DatePicker.TimePicker и фабричном Picker.TimePicker покрыты features standalone-multiple-selection и DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. The public placement, alignment, portal and transition options forwarded by rc-picker 1.12.2 are tracked under popup-alignment, portal geometry, and popup-motion. Панель и футер сохраняются после закрытия. Диагностика и границы обновлений внутри скрытых Svelte snippets остаются отдельными вопросами. Стили принимают CSS-строки и объекты. Пользовательская разметка передаётся через Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
         },
         {
           "id": "confirmation-button",
@@ -17018,7 +17026,7 @@
             "tests/browser/picker/picker-container.spec.ts",
             "tests/package/picker/picker-container.ssr.test.ts"
           ],
-          "note": "54 эталона официального UMD задают local → ConfigProvider fallback, undefined/nesting/theme reset, div.ant-picker trigger и defaultOpen с учётом нулевой/положительной арности getter. Исходные offset=4 с округлением координат вниз при scale=1, min-width selector и default bottomRight в RTL перенесены в общие single/range cores. Новый callback с прежним контейнером сохраняет panel/editor DOM, draft, state, focus/selection; смена самого DOM target пересоздаёт panel, как React portal. Поддержаны ShadowRoot со стилями потребителя, native refs/cleanup и SSR без вызова getter. Dayjs, точность/UTC, FormData и машины подтверждения сохранены; native conditional panel по-прежнему удаляется при закрытии, в отличие от retained popup rc-trigger."
+          "note": "54 эталона официального UMD задают local → ConfigProvider fallback, undefined/nesting/theme reset, div.ant-picker trigger и defaultOpen с учётом нулевой/положительной арности getter. Исходные offset=4 с округлением координат вниз при scale=1, min-width selector и default bottomRight в RTL перенесены в общие single/range cores. Новый callback с прежним контейнером сохраняет panel/editor DOM, draft, state, focus/selection; смена самого DOM target пересоздаёт panel, как React portal. Поддержаны ShadowRoot со стилями потребителя, native refs/cleanup и SSR без вызова getter. Dayjs, точность/UTC, FormData и машины подтверждения сохранены. Скрытая панель остаётся в своём контейнере до размонтирования пикера или смены DOM target."
         },
         {
           "id": "popup-portal-geometry",

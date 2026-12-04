@@ -89,7 +89,7 @@
     use12Hours: config.use12Hours ?? /[aA]/.test(format.replace(/\[[^\]]*\]/g, ''))
   }));
   let root: HTMLDivElement;
-  const scrollValues = new WeakMap<Element, string>();
+  let scrollValues = new WeakMap<Element, string>();
   const alignedPositions = new WeakMap<HTMLUListElement, number>();
   const scrollSelections = new WeakMap<
     HTMLUListElement, ReturnType<typeof createTimeColumnScrollSelection>
@@ -179,7 +179,7 @@
       scrollMemory.delete(unit);
     }
   }
-  // The parent records scroll position before removing the popup. The cache holds no DOM nodes.
+  // The parent records scroll while the panel is still laid out.
   export function captureScroll() {
     for (const column of root?.querySelectorAll<HTMLUListElement>(':scope > div > ul') ?? []) {
       rememberColumn(column);
@@ -188,6 +188,12 @@
     }
   }
   $effect(() => {
+    if (!scrollActive) {
+      // Hiding or moving the column can reset its physical scroll offset.
+      scrollValues = new WeakMap();
+      return;
+    }
+
     void value;
     if (scrollMemory) {
       void selectedValue;

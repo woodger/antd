@@ -90,6 +90,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply Menu mode changes together with their open keys and restore the last inline disclosure.
 - Toggle a Breadcrumb menu from its arrow independently of the title action.
 - Apply Button's Chinese label spacing when one snippet renders several nodes.
+- Preserve panel contents and footer input state when date and time pickers close
+  and reopen.
 
 ## [0.1.5]
 

@@ -19,6 +19,7 @@ type Dictionary = Record<string, unknown>;
 export interface DatePickerPresetsIdentityProof {
   sourceToNative: Map<number, number>;
   nativeToSource: Map<number, number>;
+  nativePopup?: number;
 }
 export interface DatePickerPresetsDisposalTrace {
   operations: Array<{
@@ -423,6 +424,12 @@ export function verifyDatePickerPresetsPoint(
   assert(sourceInvalid === 'false' || sourceInvalid === 'true');
   assert.equal(invalid === 'true', sourceInvalid === 'true');
   assert.deepEqual(physicalFocus(native, prefix), physicalFocus(source, prefix));
+  assert.equal(native.popups.length, source.popups.length, label + ' visited popup count');
+  for (const { node } of native.popups) {
+    proof.nativePopup ??= node.identity;
+    assert.equal(node.identity, proof.nativePopup, label + ' retained popup identity');
+    assert(node.connected);
+  }
   if (native.owner.open) {
     assert.equal(native.popups.filter(popup => popup.visible).length, 1);
     assert.equal(source.popups.filter(popup => popup.visible).length, 1);
@@ -432,9 +439,12 @@ export function verifyDatePickerPresetsPoint(
     verifyDatePickerPresetsPhysical(native, source, label, renderer);
   }
   else {
-    // The previous Native popup is removed; Source preserves hidden tree rc-trigger.
-    assert.equal(native.popups.length, 0);
     assert(source.popups.every(popup => !popup.visible));
+    for (const { node, visible } of native.popups) {
+      assert.equal(visible, false);
+      assert.equal(attribute(node, 'hidden'), '');
+      assert.equal(attribute(node, 'inert'), '');
+    }
   }
   if (sample.id === 'static-validity') {
     verifyDatePickerPresetsValidationOrder(native.owner, source.owner, sample);

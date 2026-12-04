@@ -57,6 +57,7 @@ for (const { sample, input, open, scrolled, reopened } of reference.react) {
     await page.locator('#' + (sample.endpoint ?? 'start')).click();
     await page.clock.runFor(500);
     await expectFrame(page, column, open);
+    const original = await popup.elementHandle();
 
     const wheel = column.evaluate(node => new Promise<{ trusted: boolean; delta: number }>(resolve => {
       node.addEventListener('wheel', event => {
@@ -73,16 +74,16 @@ for (const { sample, input, open, scrolled, reopened } of reference.react) {
     await expectFrame(page, column, scrolled);
 
     await updateOwner(page, 'close');
-    // Keep the native removal boundary while matching the reopened position.
-    await expect(popup).toHaveCount(0);
+    await expect(popup).toHaveAttribute('hidden');
     if (sample.update) {
       await updateOwner(page, sample.update);
-      await expect(popup).toHaveCount(0);
+      await expect(popup).toHaveAttribute('hidden');
     }
 
     const endpoint = sample.reopen ?? sample.endpoint ?? 'start';
     await page.locator('#' + endpoint).click();
     await page.clock.runFor(500);
     await expectFrame(page, column, reopened);
+    expect(await popup.evaluate((node, previous) => node === previous, original)).toBe(true);
   });
 }

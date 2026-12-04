@@ -1,0 +1,1242 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "verifiedBundles": "tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json",
+    "browser": "158.0.8127.88",
+    "repeat": 2,
+    "svelteBaselineCommit": "0bf7cd1e4da060086641023cf56c27c1aead4d9b"
+  },
+  "setup": {
+    "fixture": "tests/browser/fixtures/PickerPopupMotionFixtures.svelte",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "settings": "Controlled open and value, motion disabled. RangePicker and TimePicker use a custom container. Each picker starts closed.",
+    "actions": "Open by the owner, edit the footer and set its caret to [2, 6]. For time panels, scroll the minute column to 112 px. Close and reopen. Close again, set a different controlled value, reopen, then close and unmount the picker.",
+    "cellRenderActions": "Open and close once. While closed, supply a new cell renderer along with a different controlled value. Count renderer calls before and after reopening. Both passes match within each engine."
+  },
+  "cases": [
+    {
+      "name": "retained-date",
+      "cellRenderCalls": {
+        "react": { "whileClosed": 0, "afterReopen": 126 },
+        "svelteAfter": { "whileClosed": 0, "afterReopen": 84 }
+      },
+      "react": [
+        {
+          "step": "initial",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": null,
+          "sameFooter": null,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15"
+          ],
+          "requests": []
+        },
+        {
+          "step": "edited",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "footer",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15"
+          ],
+          "requests": []
+        },
+        {
+          "step": "closed",
+          "popup": true,
+          "visible": false,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15"
+          ],
+          "requests": []
+        },
+        {
+          "step": "updated-while-closed",
+          "popup": true,
+          "visible": false,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-08-21"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened-with-new-value",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-08-21"
+          ],
+          "requests": []
+        },
+        {
+          "step": "removed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [],
+          "requests": []
+        }
+      ],
+      "svelteBefore": [
+        {
+          "step": "initial",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": null,
+          "sameFooter": null,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15"
+          ],
+          "requests": []
+        },
+        {
+          "step": "edited",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "footer",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15"
+          ],
+          "requests": []
+        },
+        {
+          "step": "closed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": "Initial draft",
+          "caret": [
+            0,
+            0
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15"
+          ],
+          "requests": []
+        },
+        {
+          "step": "updated-while-closed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-08-21"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened-with-new-value",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": "Initial draft",
+          "caret": [
+            0,
+            0
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-08-21"
+          ],
+          "requests": []
+        },
+        {
+          "step": "removed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [],
+          "requests": []
+        }
+      ]
+    },
+    {
+      "name": "retained-range",
+      "cellRenderCalls": {
+        "react": { "whileClosed": 0, "afterReopen": 336 },
+        "svelteAfter": { "whileClosed": 0, "afterReopen": 168 }
+      },
+      "react": [
+        {
+          "step": "initial",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": null,
+          "sameFooter": null,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15",
+            "2024-06-19"
+          ],
+          "requests": []
+        },
+        {
+          "step": "edited",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "footer",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15",
+            "2024-06-19"
+          ],
+          "requests": []
+        },
+        {
+          "step": "closed",
+          "popup": true,
+          "visible": false,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15",
+            "2024-06-19"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15",
+            "2024-06-19"
+          ],
+          "requests": []
+        },
+        {
+          "step": "updated-while-closed",
+          "popup": true,
+          "visible": false,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-08-21",
+            "2024-08-29"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened-with-new-value",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-08-21",
+            "2024-08-29"
+          ],
+          "requests": []
+        },
+        {
+          "step": "removed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [],
+          "requests": []
+        }
+      ],
+      "svelteBefore": [
+        {
+          "step": "initial",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": null,
+          "sameFooter": null,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15",
+            "2024-06-19"
+          ],
+          "requests": []
+        },
+        {
+          "step": "edited",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [],
+          "active": "footer",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15",
+            "2024-06-19"
+          ],
+          "requests": []
+        },
+        {
+          "step": "closed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15",
+            "2024-06-19"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": true,
+          "footer": "Initial draft",
+          "caret": [
+            0,
+            0
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-06-15",
+            "2024-06-19"
+          ],
+          "requests": []
+        },
+        {
+          "step": "updated-while-closed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-08-21",
+            "2024-08-29"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened-with-new-value",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": true,
+          "footer": "Initial draft",
+          "caret": [
+            0,
+            0
+          ],
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "2024-08-21",
+            "2024-08-29"
+          ],
+          "requests": []
+        },
+        {
+          "step": "removed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [],
+          "requests": []
+        }
+      ]
+    },
+    {
+      "name": "retained-time",
+      "cellRenderCalls": {
+        "react": { "whileClosed": 0, "afterReopen": 432 },
+        "svelteAfter": { "whileClosed": 0, "afterReopen": 288 }
+      },
+      "react": [
+        {
+          "step": "initial",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": null,
+          "sameFooter": null,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "edited",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            364,
+            112,
+            980
+          ],
+          "active": "footer",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "closed",
+          "popup": true,
+          "visible": false,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            0,
+            0,
+            0
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            364,
+            112,
+            980
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "updated-while-closed",
+          "popup": true,
+          "visible": false,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            0,
+            0,
+            0
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "18:44:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened-with-new-value",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            504,
+            1232,
+            980
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "18:44:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "removed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [],
+          "requests": []
+        }
+      ],
+      "svelteBefore": [
+        {
+          "step": "initial",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": null,
+          "sameFooter": null,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "edited",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": true,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            364,
+            112,
+            980
+          ],
+          "active": "footer",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "closed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": true,
+          "footer": "Initial draft",
+          "caret": [
+            0,
+            0
+          ],
+          "scroll": [
+            364,
+            112,
+            980
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "updated-while-closed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "18:44:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened-with-new-value",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": true,
+          "footer": "Initial draft",
+          "caret": [
+            0,
+            0
+          ],
+          "scroll": [
+            504,
+            1232,
+            980
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "18:44:35"
+          ],
+          "requests": []
+        },
+        {
+          "step": "removed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [],
+          "requests": []
+        }
+      ]
+    },
+    {
+      "name": "retained-time-range",
+      "cellRenderCalls": {
+        "react": { "whileClosed": 0, "afterReopen": 576 },
+        "svelteAfter": { "whileClosed": 0, "afterReopen": 288 }
+      },
+      "react": [
+        {
+          "step": "initial",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": null,
+          "sameFooter": null,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35",
+            "15:24:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "edited",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            364,
+            112,
+            980
+          ],
+          "active": "footer",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35",
+            "15:24:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "closed",
+          "popup": true,
+          "visible": false,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            0,
+            0,
+            0
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35",
+            "15:24:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            364,
+            112,
+            980
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35",
+            "15:24:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "updated-while-closed",
+          "popup": true,
+          "visible": false,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            0,
+            0,
+            0
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "18:44:35",
+            "20:36:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened-with-new-value",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            504,
+            1232,
+            980
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "18:44:35",
+            "20:36:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "removed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [],
+          "requests": []
+        }
+      ],
+      "svelteBefore": [
+        {
+          "step": "initial",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": null,
+          "sameFooter": null,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35",
+            "15:24:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "edited",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": true,
+          "sameFooter": true,
+          "portal": false,
+          "footer": "Edited footer",
+          "caret": [
+            2,
+            6
+          ],
+          "scroll": [
+            364,
+            112,
+            980
+          ],
+          "active": "footer",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35",
+            "15:24:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "closed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35",
+            "15:24:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": "Initial draft",
+          "caret": [
+            0,
+            0
+          ],
+          "scroll": [
+            364,
+            112,
+            980
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "13:21:35",
+            "15:24:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "updated-while-closed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "18:44:35",
+            "20:36:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "reopened-with-new-value",
+          "popup": true,
+          "visible": true,
+          "inert": false,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": "Initial draft",
+          "caret": [
+            0,
+            0
+          ],
+          "scroll": [
+            504,
+            1232,
+            980
+          ],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [
+            "18:44:35",
+            "20:36:40"
+          ],
+          "requests": []
+        },
+        {
+          "step": "removed",
+          "popup": false,
+          "visible": false,
+          "inert": null,
+          "samePopup": false,
+          "sameFooter": false,
+          "portal": false,
+          "footer": null,
+          "caret": null,
+          "scroll": [],
+          "active": "BODY",
+          "transitionClasses": [],
+          "values": [],
+          "requests": []
+        }
+      ]
+    }
+  ]
+}

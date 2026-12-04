@@ -112,7 +112,8 @@ for (const sample of pickerPortalCases) {
 
     expect(await popup.evaluate((node, old) => node === old, original)).toBe(true);
     await input.press('Escape');
-    await expect(popup).toHaveCount(0);
+    await expect(popup).toHaveAttribute('hidden');
+    expect(await popup.evaluate((node, old) => node === old, original)).toBe(true);
     await expect(input).toBeFocused();
   });
 }
@@ -155,7 +156,7 @@ for (const [name, first, next, key] of [
     await selected.press('Escape');
 
     await expect(input).toBeFocused();
-    await expect(popup).toHaveCount(0);
+    await expect(popup).toHaveAttribute('hidden');
     await expect(page.getByLabel('Portal picker changes')).toHaveText('0');
   });
 }
@@ -228,7 +229,8 @@ for (const [name, fromBottom] of [['date-scale', false], ['time-scale', true]] a
     expect(Math.abs(edge(closing) - edge(settled))).toBeLessThan(1);
     await popup.dispatchEvent('animationend', { bubbles: true });
     await page.evaluate(advanceTreeSelectMotionFrames, 4);
-    await expect(popup).toHaveCount(0);
+    await expect(popup).toHaveAttribute('hidden');
+    await expect(popup).toHaveAttribute('inert');
 
     /** The slide preserves the horizontal edge closest to the trigger. */
     function edge(box: { y: number; height: number; }) {

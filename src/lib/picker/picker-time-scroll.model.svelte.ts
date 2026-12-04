@@ -1,4 +1,4 @@
-// Keeps built-in clock positions across a popup close without retaining its DOM or listeners.
+// Keeps built-in clock positions while closed surfaces release their scroll controllers.
 import { untrack } from 'svelte';
 import type { DatePickerMode } from './date-picker.types';
 

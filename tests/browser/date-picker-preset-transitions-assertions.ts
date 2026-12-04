@@ -46,7 +46,7 @@ export const datePickerPresetTransitionBoundaries = Object.freeze({
   receiver: 'Source public callback receiver is undefined; actual pre-existing Native props-function receiver is a non-null object',
   calendarInfo: 'Source calendar info is {}; actual Native calendar info remains exactly {source:"date"} for this frozen axis',
   control: 'Source composite handles/methods change across renders; Native component and focus/blur methods remain stable',
-  closedPopup: 'Source retains hidden stale popup DOM; Native removes it; compare current state/ledgers/input/form while closed',
+  closedPopup: 'A visited popup stays mounted and hidden in both engines. Native also makes it inert. Current state and form values come from the editor.',
   headers: 'Compare actual month/year button leaf text separately; retain complete header text/HTML including whitespace',
   timeRows: 'Read actual Native column aria-label and button aria-label/text; Source data-type/data-value are never injected',
   pureProducers: 'Validate complete actual producer ledgers locally; do not synthesize Source calls or assert equal render multiplicity',
@@ -61,6 +61,7 @@ export interface DatePickerPresetTransitionProof {
   nativeToSourceDate: Map<number, number>;
   nativeRoot?: number;
   nativeInput?: number;
+  nativePopup?: number;
   nativeControl?: number;
   nativeFocus?: number;
   nativeBlur?: number;
@@ -697,6 +698,12 @@ export function verifyDatePickerPresetTransitionPoint(
     physicalFocus(source, prefix),
     label + '/physical focus target'
   );
+  assert.equal(native.popups.length, source.popups.length, label + '/visited popup count');
+  for (const { node } of native.popups) {
+    proof.nativePopup ??= node.identity;
+    assert.equal(node.identity, proof.nativePopup, label + '/retained popup identity');
+    assert(node.connected);
+  }
   if (source.owner.open) {
     assert.equal(native.popups.filter(popup => popup.visible).length, 1);
     assert.equal(source.popups.filter(popup => popup.visible).length, 1);
@@ -714,14 +721,15 @@ export function verifyDatePickerPresetTransitionPoint(
     assert.deepEqual(native.presets.map(node => node.text), source.presets.map(node => node.text));
   }
   else {
-    assert.equal(native.popups.length, 0);
-    assert.equal(native.cells.length, 0);
-    assert.equal(native.calendarHeaders.length, 0);
-    assert.equal(native.timeColumns.length, 0);
-    assert(
-      source.popups.every(popup => !popup.visible),
-      'Source hidden retained DOM is not current Native DOM'
-    );
+    for (const { node, visible } of native.popups) {
+      assert.equal(visible, false);
+      assert.equal(attr(node, 'hidden'), '');
+      assert.equal(attr(node, 'inert'), '');
+    }
+    assert(source.popups.every(popup => !popup.visible));
+    assert.equal(native.cells.length, source.cells.length);
+    assert.equal(native.calendarHeaders.length, source.calendarHeaders.length);
+    assert.equal(native.timeColumns.length, source.timeColumns.length);
   }
 }
 export function verifyDatePickerPresetTransitionActionEvidence(native: unknown, source: unknown) {
