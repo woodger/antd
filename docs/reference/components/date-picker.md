@@ -933,13 +933,11 @@ animation after preparing the panel.
 
 The panel handles `appear`, `enter`, and `leave`. A closed picker mounts its
 panel on the first opening. Closing makes the panel inert. After leave, it
-stays mounted and hidden, and it releases positioning resources. Built-in
-calendars and time columns keep the displayed period, mode, and selection
-during leave. Reopening reuses the panel and preserves footer input text
-and selection while the portal target stays the same. Owner value updates
-reach the editor immediately. The panel applies the current value, locale,
-and render hook props on reopen. Mounted Svelte snippets keep their
-reactive dependencies.
+stays mounted with the picker's `*-dropdown-hidden` class and releases
+positioning resources. Built-in calendars and time columns keep the displayed
+period, mode, and selection during leave and while hidden. Reopening reuses
+the panel and preserves footer input text and selection while the portal
+target stays the same. Owner value updates reach the editor immediately.
 [Closing view measurements](../../../tests/reference/ant-design-picker-leave-view-reference.json) ·
 [Popup retention measurements](../../../tests/reference/ant-design-picker-popup-retention-reference.json)
 
@@ -956,3 +954,22 @@ An initially open picker renders its hidden panel shell on the server.
 The client makes it visible after hydration. The tests check the panel
 and editor DOM identities, caret, callback order, and placement during
 motion. [Browser comparison](../../../tests/browser/picker/picker-popup-motion.spec.ts) · [Strict hydration](../../../tests/browser/picker/picker-popup-motion-hydration.spec.ts) · [Package SSR](../../../tests/package/picker/picker-popup-motion.ssr.test.ts)
+
+#### Retained panel content
+
+While closed, all four pickers retain the confirmation state, replacement
+panel values and locale, rendered time restrictions, and the inner container's
+semantic class and style. A range also retains the layout for the displayed
+picker mode and direction. Those inputs refresh when the panel reopens.
+
+The popup and panel prefix, popup root and footer styles, calendar cell
+styles, and confirmation button snippet and label follow the current context.
+A new `disabledDate` applies immediately to built-in calendar cells and the
+calendar's Today or Now action. Mounted Svelte snippets keep their own
+reactive dependencies.
+
+On reopen, Svelte revalidates the selection against the latest rules.
+Ant Design 6.6.8 can retain an enabled OK button when the same selection
+has since become unavailable.
+[React measurements](../../../tests/reference/ant-design-picker-retained-render-reference.json) ·
+[Browser comparison](../../../tests/browser/picker/picker-retained-render.spec.ts)

@@ -86,6 +86,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   the panel is taller than the viewport.
 - Align date and time panels under CSS zoom and document transforms, including
   tall panels opened in a scaled body portal.
+- Keep the last rendered values, confirmation state, and container styling in
+  closed date and time panels. Apply the hidden popup class and keep the
+  popup and footer context live.
 - Align ArrowUp on an open list with no active option in Select and AutoComplete.
   Enter closes a single Select when the active row cannot be selected.
 - Keep AutoComplete navigation and key callbacks consistent through synchronous

@@ -163,6 +163,10 @@ confirmation. A panel can request a calendar mode through onModeChange.
 Use TimePickerProps<DatePickerMode> for an owner with those transitions.
 The default TimePickerProps mode type is 'time'. [Panel context](date-picker.md#custom-panels)
 
+TimePicker and TimeRangePicker keep the last displayed column restrictions and
+confirmation state while closed. Reopening applies the current rules.
+[Retained panel content](date-picker.md#retained-panel-content)
+
 When a replacement time panel selects a value, the `panel` date request
 uses its initiating handler even if `onCalendarChange` replaces the handlers
 or removes the field.

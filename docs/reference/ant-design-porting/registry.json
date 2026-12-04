@@ -9338,6 +9338,22 @@
           "note": "DatePicker и RangePicker используют appear, enter и leave с исходными фазами CSS Ant Design 6.6.8. Имя по умолчанию берётся из общего prefixCls. Собственное undefined и пустая строка отключают именованный переход. Токен motion=false пропускает активную анимацию после prepare. Два совпавших прогона опубликованного UMD покрывают восемь сценариев для четырёх компонентов. При верхнем открытии используется slide-down с сохранением существующего выбора стороны в Svelte. При закрытии панель становится inert и остаётся скрытой после leave. Six repeated date and datetime traces verify the last built-in period, mode, selection and time rows during leave. Four repeated 6.6.8 profiles at 984592267de88fbf9cdaecc96a56629e721c709d check the same panel, footer text and selection across a complete close, current owner values on reopen, and cleanup on unmount. Newly supplied cellRender is applied when the panel opens. Inline panels move outside an enclosing form after leave to preserve FormData and native validity. Strict hydration reuses the hidden SSR shell."
         },
         {
+          "id": "popup-retained-render",
+          "title": "Render inputs and live context in a closed picker",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-retained-render-capture.mjs",
+            "tests/reference/ant-design-picker-retained-render-reference.json",
+            "tests/browser/picker/picker-retained-render.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two identical captures from Ant Design 6.6.8 and rc-picker 1.12.2 cover 25 date, time, datetime, and range profiles. Closed panels keep their displayed value and view, confirmation state, replacement inputs, inner semantic styling, and range direction and picker mode. The retained popup uses the upstream hidden class. The editor, picker prefix, calendar disabledDate, and footer context follow owner updates. Mounted Svelte snippets keep their ambient reactivity. Svelte revalidates an unchanged selection on reopen when a rule makes it unavailable. The React capture retains an enabled confirmation button in those profiles."
+        },
+        {
           "id": "datetime-owner-close-draft",
           "title": "Datetime draft reset and submission during a controlled close",
           "state": "supported",
@@ -9352,15 +9368,16 @@
         },
         {
           "id": "global-parity",
-          "title": "Full trigger geometry and closed content updates",
+          "title": "Remaining trigger geometry and render differences",
           "state": "partial",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/date-picker.md",
             "tests/reference/ant-design-picker-popup-retention-reference.json",
-            "tests/reference/ant-design-picker-document-plane-reference.json"
+            "tests/reference/ant-design-picker-document-plane-reference.json",
+            "tests/reference/ant-design-picker-retained-render-reference.json"
           ],
-          "note": "Токены, prefix, семантика, геометрия и фазы CSS перенесены отдельными этапами. Геометрия портала по умолчанию проверена при CSS zoom, transform и прокрутке высокой панели. Посещённая панель остаётся в DOM после leave, при начальном open гидратируется скрытая оболочка. Остаются различия алгоритма позиционирования, в том числе с пользовательскими переходами, и границ обновления закрытого содержимого. Замкнутые реактивные значения смонтированных Svelte snippets сохраняют собственный жизненный цикл."
+          "note": "Токены, prefix, семантика, геометрия и фазы CSS перенесены отдельными этапами. Геометрия портала по умолчанию проверена при CSS zoom, transform и прокрутке высокой панели. Посещённая панель остаётся в DOM после leave, при начальном open гидратируется скрытая оболочка. Сверенные границы обновления закрытой панели описаны в popup-retained-render. Остаются различия алгоритма позиционирования, в том числе с пользовательскими переходами. Замкнутые реактивные значения смонтированных Svelte snippets сохраняют собственный жизненный цикл."
         },
         {
           "id": "component-config",
@@ -17045,6 +17062,22 @@
           "note": "Nine repeated Ant Design 6.6.8 traces cover the single clock and both time range endpoints, a field switch, an unrelated hour change, option changes with and without a matching row, and enabling changeOnScroll while closed. Chromium matches the open and reopened minute row options, offset, field values, focus and events. Programmatic restoration leaves the draft unchanged after the scroll selection timeout. Two additional runs at 984592267de88fbf9cdaecc96a56629e721c709d verify the offset when an owner closes before the scroll event. They also record stale React calendar callbacks when the owner closes before the 300 ms timeout or reopens during leave. Svelte cancels the pending selection on close and resumes selection only on a new scroll. The complete source callback sequences are retained."
         },
         {
+          "id": "popup-retained-render",
+          "title": "Retained clock columns and live popup context",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-retained-render-capture.mjs",
+            "tests/reference/ant-design-picker-retained-render-reference.json",
+            "tests/browser/picker/picker-retained-render.spec.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "The shared DatePicker capture checks TimePicker and TimeRangePicker with owner updates between close and reopen. Time restrictions, selection, confirmation state, replacement panel inputs, and inner container styling keep their last rendered values while hidden. The editor and popup root and footer context continue to update. The current rules are applied on reopen, including Svelte's revalidation of an unchanged selection."
+        },
+        {
           "id": "advanced-api",
           "title": "Time picker render lifecycle and development diagnostics",
           "state": "partial",
@@ -17052,9 +17085,10 @@
           "evidence": [
             "docs/reference/components/time-picker.md",
             "docs/reference/components/time-range-picker.md",
-            "tests/reference/ant-design-picker-popup-retention-reference.json"
+            "tests/reference/ant-design-picker-popup-retention-reference.json",
+            "tests/reference/ant-design-picker-retained-render-reference.json"
           ],
-          "note": "Standalone multiple и общий выбор в DatePicker.TimePicker и фабричном Picker.TimePicker покрыты features standalone-multiple-selection и DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. The public placement, alignment, portal and transition options forwarded by rc-picker 1.12.2 are tracked under popup-alignment, portal geometry, and popup-motion. Панель и футер сохраняются после закрытия. Диагностика и границы обновлений внутри скрытых Svelte snippets остаются отдельными вопросами. Стили принимают CSS-строки и объекты. Пользовательская разметка передаётся через Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
+          "note": "Standalone multiple и общий выбор в DatePicker.TimePicker и фабричном Picker.TimePicker покрыты features standalone-multiple-selection и DatePicker multiple-time-selection. Свой тип даты доступен через DatePicker.generatePicker, включая RangePicker с picker=time. Каталог языка перенесён в ConfigProvider locale-catalog. The public placement, alignment, portal and transition options forwarded by rc-picker 1.12.2 are tracked under popup-alignment, portal geometry, and popup-motion. Хранение панели и обновление её входов описаны в popup-retained-render. Смонтированные Svelte snippets сохраняют собственную реактивность. Диагностика остаётся отдельным вопросом. Стили принимают CSS-строки и объекты. Пользовательская разметка передаётся через Svelte snippets. Переполненный 32-bit step вызывает RangeError вместо бесконечного цикла upstream."
         },
         {
           "id": "confirmation-button",

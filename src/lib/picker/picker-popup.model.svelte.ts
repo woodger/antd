@@ -35,6 +35,18 @@ export function retainPickerPanelView<View extends object>(open: () => boolean, 
   return () => view;
 }
 
+/** Retains a panel slot's input at its render site, including lazy owner validation. */
+export function retainPickerRenderValue<Value>(open: () => boolean, read: () => Value) {
+  let previous: { value: Value } | undefined;
+  return () => {
+    if (open() || !previous) {
+      previous = { value: read() };
+    }
+
+    return previous.value;
+  };
+}
+
 /** Separates panel events from selector events when the panel is mounted inside it. */
 export function pickerSelectorEventPath(event: MouseEvent, popup?: HTMLElement) {
   const path = event.composedPath();
