@@ -581,8 +581,14 @@ For example, `info.refs?.checkout?.submit()` submits the mounted checkout form.
 The handle follows the form through model and host changes.
 
 Events reach the nearest provider first, then enclosing providers, then the
-form's own callback. Successful submission uses the same values snapshot for
-these callbacks, including any unregistered values kept by the Svelte model.
+form's own callback. A field or finish notification uses the provider listeners
+installed when delivery begins. Synchronous listener replacements apply to
+subsequent notifications, including a field notification after `onValuesChange`.
+Each provider reads its registered forms and refs when its listener runs.
+[React observations](../../tests/reference/ant-design-form-provider-events-reference.json)
+
+Successful submission uses the same values snapshot for these callbacks,
+including any unregistered values kept by the Svelte model.
 Calling `form.submit(onFinish)` on a mounted model also notifies providers and
 uses the supplied callback. Validation errors and obsolete results leave
 `onFormFinish` uncalled.

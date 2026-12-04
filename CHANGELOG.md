@@ -77,6 +77,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   records when an input or selection callback changes the settings.
 - Scroll overflowing Tabs with either wheel axis and allow page scrolling
   when all tab headers fit.
+- Keep the current Form.Provider notification with its original listeners when
+  an inner listener changes the settings of an enclosing provider.
 
 ## [0.1.5]
 

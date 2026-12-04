@@ -312,12 +312,14 @@
 
   function notifyFieldsChange(changedFields: FormFieldSnapshot[], allFields: FormFieldSnapshot[]) {
     const listener = onFieldsChange;
-    provider?.notifyChange(formName, changedFields);
+    const notifyProviders = provider?.captureChangeHandler();
+    notifyProviders?.(formName, changedFields);
     listener?.(changedFields, allFields);
   }
 
   function notifyProviderFinish(values: Values) {
-    provider?.notifyFinish(formName, values);
+    const notifyProviders = provider?.captureFinishHandler();
+    notifyProviders?.(formName, values);
   }
 
   function handleSubmit(event: SubmitEvent & { currentTarget: EventTarget & HTMLElement; }) {
