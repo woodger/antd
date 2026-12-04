@@ -401,6 +401,11 @@ touch gesture leaves the menu open. Selecting an option in
 a nested popup keeps More open even when that popup uses
 a separate portal.
 
+With hover dismissal, the pointer can move between More and
+its nested popup in the document or in a shared shadow root.
+Leaving both surfaces requests closure once at the configured
+`mouseLeaveDelay`.
+
 A close action of `focus` fires on button blur even when focus enters the
 popup, as in upstream Trigger. When blur has no next focus target,
 More waits for focus and removal to settle before requesting closure.
@@ -636,8 +641,10 @@ follow the recorded reference.
 precedence, independent actions and touch, `visible=undefined`,
 and motion phases against 33 UMD references. It also checks
 `autoDestroy` after leave, reversal, motion updates, and
-portal cleanup. Five additional profiles record callback delivery
+portal cleanup. Nine additional profiles record callback delivery
 during hover, outside dismissal, and selection in a portaled Select.
+These cover moving between the two surfaces, leaving them inside
+and outside a shared shadow root, and an owner declining closure.
 [React pointer capture](../../../tests/browser/fixtures/ant-design-tabs-more-pointer-reference.json) ·
 [Browser tests](../../../tests/browser/tabs/tabs-more-runtime.spec.ts)
 

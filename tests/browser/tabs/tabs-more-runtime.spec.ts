@@ -194,7 +194,7 @@ for (const profile of tabsMorePointerProfiles) {
   test(`More pointer delivery matches the official source for ${profile.name}`, async ({ page }) => {
     await page.getByLabel('More runtime reference', { exact: true }).selectOption(profile.name);
 
-    const observed = await observeTabsMorePointer(page, profile.action);
+    const observed = await observeTabsMorePointer(page, profile);
 
     expect(observed).toEqual(pointerReference.cases[profile.name]);
   });

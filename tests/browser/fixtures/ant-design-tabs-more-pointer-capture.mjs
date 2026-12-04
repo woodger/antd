@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
-import { tabsMorePointerProfiles } from './tabs-more-runtime-presets.ts';
+import { tabsMorePointerProfiles, tabsMoreShadowHostId } from './tabs-more-runtime-presets.ts';
 import { observeTabsMorePointer } from '../tabs/tabs-more-pointer-driver.ts';
 
 /** Mounts the verified React package with the raw More options used by the Svelte fixture. */
@@ -13,12 +13,19 @@ async function mount(page, scripts, profile) {
     await page.addScriptTag({ content });
   }
 
-  const actual = await page.evaluate(profile => {
+  const actual = await page.evaluate(({ profile, shadowHostId }) => {
     const { React, ReactDOM, antd } = window;
     const { createElement: element, useState } = React;
     const items = Array.from({ length: 10 }, (_, index) => ({
       key: String(index), label: `Tab ${index + 1}`, disabled: index === 2
     }));
+
+    /** Looks up the author-supplied container after the driver creates the host. */
+    function portaledContainer(trigger) {
+      const document = trigger.ownerDocument;
+      const shadow = document.getElementById(shadowHostId)?.shadowRoot;
+      return shadow?.querySelector('[data-more-portal]') ?? document.body;
+    }
 
     /** Accepts visibility only in the controlled profiles and mirrors the portaled editor. */
     function Fixture() {
@@ -29,18 +36,19 @@ async function mount(page, scripts, profile) {
         ...(profile.controlled ? { visible } : {})
       };
       if (profile.undefinedEnterDelay) more.mouseEnterDelay = undefined;
+      if (profile.shadowPortal) more.getPopupContainer = portaledContainer;
       if (profile.externalNestedPortal) {
         more.overlay = element(antd.Select, {
           'aria-label': 'Portaled More choice', virtual: false, value, style: { width: 150 },
           options: [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }],
-          getPopupContainer: trigger => trigger.ownerDocument.body,
+          getPopupContainer: portaledContainer,
           onChange: setValue
         });
       }
 
       /** Signals delivery without relying on when either framework updates the DOM. */
       more.onVisibleChange = next => {
-        if (profile.controlled) setVisible(next);
+        if (profile.controlled && (next || !profile.rejectClose)) setVisible(next);
         document.dispatchEvent(new CustomEvent('tabs-more-visibility-request', { detail: next }));
       };
 
@@ -54,7 +62,7 @@ async function mount(page, scripts, profile) {
     const root = ReactDOM.createRoot(document.getElementById('app'));
     ReactDOM.flushSync(() => root.render(element(Fixture)));
     return antd.version;
-  }, profile);
+  }, { profile, shadowHostId: tabsMoreShadowHostId });
 
   assert.equal(actual, antDesignReactReference.version);
 }
@@ -75,7 +83,7 @@ async function capture(browser, scripts) {
 
     try {
       await mount(page, scripts, profile);
-      cases[profile.name] = await observeTabsMorePointer(page, profile.action);
+      cases[profile.name] = await observeTabsMorePointer(page, profile);
       assert.deepEqual(errors, [], profile.name);
     }
     finally {

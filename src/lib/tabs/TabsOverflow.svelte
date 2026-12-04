@@ -423,7 +423,7 @@
         preserveFocus: false,
         // Dropdown dismisses on mouse events and includes child popups mounted in other portals.
         outsideEvents: 'mouse',
-        isRelatedTarget: target => target instanceof Element && isPopupFocusWithin(surface, target),
+        isRelatedTarget: target => isMorePopupTarget(surface, target),
         allowOffscreenAnchor: Boolean(requestedPoint),
         getPosition(anchor) {
           if (parent !== surface.parentNode) {
@@ -467,12 +467,7 @@
           shown = next;
         }
       });
-      const removeMouseOver = on(surface, 'mouseover', event => hoverFromMouse(true, event));
-      const removeMouseOut = on(surface, 'mouseout', event => hoverFromMouse(false, event));
-
       return () => {
-        removeMouseOver();
-        removeMouseOut();
         stopWatch?.();
         alignment.clearProjection();
         disconnect();
@@ -486,6 +481,22 @@
         }
       }
     }
+  });
+
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !present) {
+      return;
+    }
+
+    const root = portalTarget?.getRootNode() ?? surface.getRootNode();
+    const removeMouseOver = on(surface, 'mouseover', enterPopup);
+    const removeMouseOut = actions.hide.has('hover') ? watchPopupLeave(surface, root) : undefined;
+
+    return () => {
+      removeMouseOver();
+      removeMouseOut?.();
+    };
   });
 
   $effect(() => {
@@ -618,6 +629,51 @@
     }
 
     hover(next, event);
+  }
+
+  function isMorePopupTarget(surface: HTMLElement, target: EventTarget | null | undefined) {
+    return target instanceof Element && isPopupFocusWithin(surface, target);
+  }
+
+  function enterPopup(event: MouseEvent & { currentTarget: HTMLElement }) {
+    const surface = event.currentTarget;
+    if (!present || isMorePopupTarget(surface, event.relatedTarget)) {
+      return;
+    }
+
+    hover(true, event);
+  }
+
+  function watchPopupLeave(surface: HTMLElement, root: Node) {
+    const document = surface.ownerDocument;
+    const shadow = root instanceof ShadowRoot ? root : undefined;
+    const removeDocument = on(document, 'mouseout', leave);
+    const removeShadow = shadow && on(shadow, 'mouseout', leave);
+
+    // An owned popup may live outside the More surface. The shadow listener also observes
+    // transitions retargeted to the same host before they would reach the document.
+    function leave(event: Event) {
+      if (!(event instanceof MouseEvent)) {
+        return;
+      }
+
+      const path = event.composedPath();
+      if (event.currentTarget === document && shadow && path.includes(shadow)) {
+        return;
+      }
+
+      const origin = path[0] ?? event.target;
+      if (!isMorePopupTarget(surface, origin) || isMorePopupTarget(surface, event.relatedTarget)) {
+        return;
+      }
+
+      hover(false, event);
+    }
+
+    return () => {
+      removeDocument();
+      removeShadow?.();
+    };
   }
 
   function optionId(key: string) {
@@ -873,7 +929,7 @@
           && `${dropdownPrefix}-rtl`,
         more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
       ]} style={initialStyle}
-      onpointerenter={event => hover(true, event)} onpointerleave={event => hover(false, event)}
+      onpointerenter={enterPopup}
       onclickcapture={captureOverlayClick} onclick={notifyOverlayClick}>
       {#if rendered && more?.arrow}
         <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>

@@ -154,6 +154,219 @@
         "visible": true,
         "value": "b"
       }
+    ],
+    "hover-nested-portal-zero": [
+      {
+        "step": "select-open",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "child",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "parent",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "child-again",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "outside",
+        "requests": [
+          true,
+          false
+        ],
+        "visible": false,
+        "nestedVisible": false,
+        "value": "a"
+      }
+    ],
+    "hover-nested-portal-delay": [
+      {
+        "step": "select-open",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "child",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "parent",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "child-again",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "outside",
+        "requests": [
+          true,
+          false
+        ],
+        "visible": false,
+        "nestedVisible": false,
+        "value": "a"
+      }
+    ],
+    "hover-nested-portal-reject": [
+      {
+        "step": "select-open",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "child",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "parent",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "child-again",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "outside",
+        "requests": [
+          true,
+          false
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      }
+    ],
+    "hover-nested-shared-shadow": [
+      {
+        "step": "select-open",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "child",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "parent",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "child-again",
+        "requests": [
+          true
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "outside",
+        "requests": [
+          true,
+          false
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "child-after-rejection",
+        "requests": [
+          true,
+          false
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      },
+      {
+        "step": "outside-document",
+        "requests": [
+          true,
+          false,
+          false
+        ],
+        "visible": true,
+        "nestedVisible": true,
+        "value": "a"
+      }
     ]
   }
 }

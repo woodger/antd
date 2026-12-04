@@ -121,6 +121,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Use the current open state when delayed overlay requests run, and align Dropdown hover timing with Ant Design.
 - Deliver zero-delay Tabs overflow requests during the trigger event, honor outside context menus, and keep More open when selecting from nested portals.
 - Let Card tabs inherit their provider size when `tabProps.size` is explicitly undefined.
+- Keep Tabs More open while hovering an owned popup in a separate portal.
 - Keep Dropdown and Menu commands consistent when callbacks replace settings or remove the menu.
 - Keep Menu submenu title and open callbacks in order through synchronous owner updates.
 - Cancel stale Menu keyboard focus requests when their target is replaced.
