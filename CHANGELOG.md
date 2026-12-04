@@ -79,6 +79,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   when all tab headers fit.
 - Keep the current Form.Provider notification with its original listeners when
   an inner listener changes the settings of an enclosing provider.
+- Select the Form finish callback after validation, and complete that notification
+  when a provider changes or removes the form during delivery.
 
 ## [0.1.5]
 

@@ -10113,16 +10113,20 @@
             "docs/reference/forms.md",
             "tests/browser/fixtures/FormEventsFixtures.svelte",
             "tests/browser/fixtures/FormProviderEventsFixtures.svelte",
+            "tests/browser/fixtures/FormSubmitFinishFixtures.svelte",
             "tests/browser/fixtures/ant-design-form-events-observation.json",
             "tests/browser/fixtures/ant-design-form-provider-events-capture.mjs",
+            "tests/browser/fixtures/ant-design-form-submit-finish-capture.mjs",
             "tests/browser/form/form-events.spec.ts",
             "tests/browser/form/form-events-hydration.spec.ts",
             "tests/browser/form/form-provider-events.spec.ts",
+            "tests/browser/form/form-submit-finish.spec.ts",
             "tests/reference/ant-design-form-provider-events-reference.json",
+            "tests/reference/ant-design-form-submit-finish-reference.json",
             "tests/package/form/form-events.ssr.test.ts",
             "tests/package/form/form-events.types.ts"
           ],
-          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6) receives value, field, and validation events and forwards descendant fields and successful submissions through nested providers in inside-out order. The nested provider comparison covers synchronous listener replacement, addition, and removal. Each dispatch selects its listeners together, and each listener receives the registry current at its invocation. Svelte controls use changeFieldValue, while programmatic setters stay silent. Existing submit passes the full model snapshot and marks fields touched. The firstValidationFinished and duplicatePreviousUnmounted observations show two upstream defects: reject the first validator after a second edit has validated successfully to see the rejection reported against the newer value, or unmount a previous form from its own subtree to see the same-name peer disappear from the ancestor registry. Svelte suppresses the stale completion and retains live registrations."
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6) receives value, field, and validation events and forwards descendant fields and successful submissions through nested providers in inside-out order. The nested provider comparison covers synchronous listener replacement, addition, and removal. Each dispatch selects its listeners together, and each listener receives the registry current at its invocation. Form selects onFinish after successful validation, alongside the provider chain, and completes the active notification even if a provider replaces or removes the form. Svelte controls use changeFieldValue, while programmatic setters stay silent. Existing submit passes the full model snapshot and marks fields touched. The firstValidationFinished and duplicatePreviousUnmounted observations show two upstream defects: reject the first validator after a second edit has validated successfully to see the rejection reported against the newer value, or unmount a previous form from its own subtree to see the same-name peer disappear from the ancestor registry. Svelte suppresses the stale completion and retains live registrations."
         },
         {
           "id": "field-triggers-and-dependencies",

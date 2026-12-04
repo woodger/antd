@@ -7,7 +7,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { provideForm } from './form-context';
   import { useFormProvider } from './form-provider-context';
-  import { getFormHooks } from './form-internal';
+  import { getFormHooks, prepareFormFinish } from './form-internal';
   import { provideFormList } from './form-list-context';
   import { provideFormItemStatus, useFormItemStatusContext } from './form-item-status';
   import { provideFormFeedback, useFormFeedback } from './form-feedback-context';
@@ -339,15 +339,33 @@
 
     const submittedForm = form;
     const hasModelHooks = Boolean(getFormHooks(submittedForm));
-    const finish = onFinish;
-    const result = await submittedForm.submit((values) => {
-      if (active && form === submittedForm) {
-        if (!hasModelHooks) {
-          notifyProviderFinish(values);
-        }
-        return finish?.(values);
+    const requestedFinish = hasModelHooks ? onFinish : undefined;
+
+    // Verify the owner before any provider callback can change the attachment.
+    function captureFinish(finish: FormProps<Values>['onFinish']) {
+      if (!active || form !== submittedForm) {
+        return;
       }
-    });
+
+      if (hasModelHooks) {
+        return finish;
+      }
+
+      // A structural model delegates success to this callback, including its provider notification.
+      return (values: Values) => {
+        notifyProviderFinish(values);
+        return finish?.(values);
+      };
+    }
+
+    // A model override can invoke the delegated callback itself with the request's handler.
+    function complete(values: Values) {
+      const finish = captureFinish(hasModelHooks ? requestedFinish : onFinish);
+      return finish?.(values);
+    }
+    complete[prepareFormFinish] = () => captureFinish(onFinish);
+
+    const result = await submittedForm.submit(complete);
 
     if (!active || form !== submittedForm) {
       return;

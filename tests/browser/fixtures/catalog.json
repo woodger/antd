@@ -214,6 +214,11 @@
     "root": "form-provider-events-fixture"
   },
   {
+    "id": "form-submit-finish",
+    "module": "./FormSubmitFinishFixtures.svelte",
+    "root": "form-submit-finish-fixture"
+  },
+  {
     "id": "form-lifecycle",
     "module": "./FormLifecycleFixtures.svelte",
     "root": "form-lifecycle-fixture"

@@ -701,8 +701,17 @@ model that requires an explicit submission callback. Read the supplied model
 from `current` or the snippet's `form`. Before mount and outside a Form, the
 contextual handle is undefined.
 
-Submitting with `<Button htmlType="submit">` inside Form calls onFinish after
-successful validation. Field errors go to onFinishFailed. Errors from
+After successful validation, Form selects the current `onFinish` and notifies
+its providers. The selected callback runs even if a provider replaces it or
+unmounts the form during that notification. This applies to native submit,
+including from `<Button htmlType="submit">`, `ref.submit()`, and the attached
+model's `submit()`.
+[React observations](../../tests/reference/ant-design-form-submit-finish-reference.json)
+
+An override of the model's `submit` that invokes the delegated callback
+itself uses the Form listener from the original request.
+
+Field errors go to onFinishFailed. Errors from
 onFinish go to onError and appear in a shared message. Form sets novalidate
 so its own rules control validation. Native submit is intercepted at the
 owning Form and respects its disabled state. A programmatic submission still

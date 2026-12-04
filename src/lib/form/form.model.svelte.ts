@@ -3,7 +3,8 @@
 import { tick, untrack } from 'svelte';
 import { FormValidationError } from './FormValidationError';
 import {
-  setFormHooks, type FormCallbackProvider, type FormFieldRegistration, type FormRemovalPath
+  prepareFormFinish, setFormHooks, type FormCallbackProvider, type FormFieldRegistration,
+  type FormRemovalPath, type FormSubmitCallback
 } from './form-internal';
 import { focusFormField, getFormFieldElement, scrollFormField } from './form-field.dom';
 import { readFormControlValue } from './form-control.engine';
@@ -1345,7 +1346,9 @@ export function createForm<Values extends FormValues>({
     return submit;
   }
 
-  async function submitWithFinish(onFinish: FormSubmitHandler<Values>): Promise<SubmissionResult<Values>> {
+  async function submitWithFinish(
+    onFinish: FormSubmitCallback<Values>
+  ): Promise<SubmissionResult<Values>> {
     if (isSubmitting) {
       return { status: 'busy' };
     }
@@ -1366,10 +1369,13 @@ export function createForm<Values extends FormValues>({
         const error = new FormValidationError<Values>(result, {}, true);
         return { status: 'invalid', error };
       }
+
+      const prepare = onFinish[prepareFormFinish];
+      const finish = prepare ? prepare() : onFinish;
       if (callbacks && callbacks === currentCallbackProvider()) {
         callbacks()?.onProviderFinish?.(result);
       }
-      await onFinish(result);
+      await finish?.(result);
 
       return { status: 'success' };
     }

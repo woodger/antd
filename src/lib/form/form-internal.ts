@@ -42,6 +42,15 @@ export type FormCallbackProvider<Values extends FormValues> = () => (
   }
 ) | undefined;
 
+/** Marks the callback delegated by Form so the model can select it before provider delivery. */
+export const prepareFormFinish = Symbol('ant-design-prepare-form-finish');
+
+export type FormSubmitCallback<Values extends FormValues> = NonNullable<
+  FormProps<Values>['onFinish']
+> & {
+  [prepareFormFinish]?: () => FormProps<Values>['onFinish'];
+};
+
 export interface FormHooks<Values extends FormValues> {
   readonly resetKey: object;
   setInitialValues(initialValues: PartialFormValues<Values> | undefined, seed: boolean): void;
