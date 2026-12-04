@@ -276,6 +276,13 @@ between a Tooltip and a card, the same `div` changes role from
 `unique={false}` keeps a standalone Tooltip. The option is also
 available in `Slider.tooltip` and `Typography.ellipsis.tooltip`.
 
+A list opened by content in the shared panel belongs to the same hover
+and click area, including when Select renders it in a separate portal.
+The recorded React 6.6.8 shared Tooltip stays open after moving or clicking
+outside this setup. The Svelte shared panel honors enabled close actions
+when the pointer leaves both surfaces or presses outside them.
+[Shared portal comparison](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json)
+
 A member receives `onOpenChange` at the usual trigger handling
 stage. The group then applies its own `mouseEnterDelay` and
 `mouseLeaveDelay`, as in Ant Design 6.6.8. The shared panel owns

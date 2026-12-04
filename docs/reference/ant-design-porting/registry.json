@@ -23983,13 +23983,14 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/popover/Popover.svelte",
+            "src/lib/tooltip/TooltipUniquePopup.svelte",
             "src/lib/popup/popup.dom.ts",
             "tests/browser/popup/overlay-owned-popup.spec.ts",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-capture.mjs",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json",
             "docs/reference/components/popover.md"
           ],
-          "note": "Two Ant Design 6.6.8 captures compare pointer movement and option selection in a Select mounted in a separate portal. Hover dismissal only starts outside both surfaces. In a shared shadow root with a zero delay, the owner sees one close request on each actual exit and can keep the panel open. This coverage is for separate Popover panels."
+          "note": "Two Ant Design 6.6.8 captures compare pointer movement and option selection in a Select mounted in a separate portal. Hover dismissal only starts outside both surfaces. In a shared shadow root with a zero delay, the owner sees one close request on each actual exit and can keep the panel open. The native unique opt-in uses the same popup boundary. It compares with the separate React Popover surface because React Popover always uses a separate panel."
         },
         {
           "id": "visibility-callback-owner",
@@ -27153,13 +27154,14 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/tooltip/TooltipUniquePopup.svelte",
             "src/lib/popup/popup.dom.ts",
             "tests/browser/popup/overlay-owned-popup.spec.ts",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-capture.mjs",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json",
             "docs/reference/components/tooltip.md"
           ],
-          "note": "Two Ant Design 6.6.8 captures for a separate Tooltip panel compare a portaled Select, the delayed hover exit, and a selection followed by an outside click. Ownership follows the child popup's anchor when the list and the Tooltip panel are DOM siblings."
+          "note": "Two Ant Design 6.6.8 captures compare a portaled Select in both separate and shared Tooltip panels, delayed hover exit, and physical selection followed by an outside click. Ownership follows the child popup's anchor when the list and panel are DOM siblings. In the shared source trace, moving or clicking outside keeps the owner open. The rc-trigger 3.10.1 UniqueProvider renders its panel without the trigger's hover and outside-press handlers. Svelte retains shared-panel dismissal and sends the close request on a genuine exit."
         },
         {
           "id": "visibility-callback-owner",
@@ -30791,12 +30793,13 @@
           "evidence": [
             "src/lib/popconfirm/Popconfirm.svelte",
             "src/lib/popover/Popover.svelte",
+            "src/lib/tooltip/TooltipUniquePopup.svelte",
             "tests/browser/popup/overlay-owned-popup.spec.ts",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-capture.mjs",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json",
             "docs/reference/components/popconfirm.md"
           ],
-          "note": "Two Ant Design 6.6.8 captures use a Select in the confirmation description. Hovering and selecting from the separate list keep the confirmation visible. A real outside movement or click dismisses the panel. The separate Popover surface owns these interactions for Popconfirm."
+          "note": "Two Ant Design 6.6.8 captures use a Select in the confirmation description. Hovering and selecting from the separate list keep the confirmation visible. A real outside movement or click dismisses the panel. The native unique opt-in keeps the Popconfirm open during selection and reports the close on an outside press, as the separate React panel does."
         },
         {
           "id": "visibility-callback-owner",

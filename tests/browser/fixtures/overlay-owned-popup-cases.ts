@@ -8,6 +8,7 @@ export interface OverlayOwnedPopupCase {
   leaveDelay: number;
   rejectClose?: boolean;
   sharedShadow?: boolean;
+  shared?: boolean;
 }
 
 export const overlayOwnedPopupCases = [
@@ -20,5 +21,10 @@ export const overlayOwnedPopupCases = [
   {
     id: 'popover-shadow-rejection', kind: 'popover', action: 'hover', leaveDelay: 0,
     sharedShadow: true, rejectClose: true
-  }
+  },
+  { id: 'shared-tooltip-hover', kind: 'tooltip', action: 'hover', leaveDelay: 0.1, shared: true },
+  { id: 'shared-tooltip-click', kind: 'tooltip', action: 'click', leaveDelay: 0.1, shared: true },
+  { id: 'shared-popover-hover', kind: 'popover', action: 'hover', leaveDelay: 0.1, shared: true },
+  { id: 'shared-popover-click', kind: 'popover', action: 'click', leaveDelay: 0.1, shared: true },
+  { id: 'shared-popconfirm-click', kind: 'popconfirm', action: 'click', leaveDelay: 0.1, shared: true }
 ] as const satisfies readonly OverlayOwnedPopupCase[];

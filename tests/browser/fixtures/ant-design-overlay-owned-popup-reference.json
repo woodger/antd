@@ -294,6 +294,171 @@
           false
         ]
       }
+    ],
+    "shared-tooltip-hover": [
+      {
+        "step": "open",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "child",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "parent",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "child-again",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "outside",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": []
+      }
+    ],
+    "shared-tooltip-click": [
+      {
+        "step": "open",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "step": "select-child",
+        "panel": true,
+        "list": true,
+        "value": "b",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "step": "outside",
+        "panel": true,
+        "list": true,
+        "value": "b",
+        "requests": [
+          true
+        ]
+      }
+    ],
+    "shared-popover-hover": [
+      {
+        "step": "open",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "child",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "parent",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "child-again",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "outside",
+        "panel": false,
+        "list": false,
+        "value": "a",
+        "requests": [
+          false
+        ]
+      }
+    ],
+    "shared-popover-click": [
+      {
+        "step": "open",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "step": "select-child",
+        "panel": true,
+        "list": true,
+        "value": "b",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "step": "outside",
+        "panel": false,
+        "list": false,
+        "value": "b",
+        "requests": [
+          true,
+          false
+        ]
+      }
+    ],
+    "shared-popconfirm-click": [
+      {
+        "step": "open",
+        "panel": true,
+        "list": true,
+        "value": "a",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "step": "select-child",
+        "panel": true,
+        "list": true,
+        "value": "b",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "step": "outside",
+        "panel": false,
+        "list": false,
+        "value": "b",
+        "requests": [
+          true,
+          false
+        ]
+      }
     ]
   }
 }

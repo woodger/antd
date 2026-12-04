@@ -18,12 +18,29 @@ async function mount(page, scripts, profile) {
     const { createElement: element, useState } = React;
     const options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
     const components = { tooltip: antd.Tooltip, popover: antd.Popover, popconfirm: antd.Popconfirm };
+    const opensChild = Boolean(profile.shared && profile.action === 'click');
 
     /** Shares a portal root with the overlay without putting the Select list inside the panel. */
     function getPopupContainer(trigger) {
       const document = trigger.ownerDocument;
       const shadow = document.getElementById(hostId)?.shadowRoot;
       return shadow?.querySelector('[data-owned-overlay-portal]') ?? document.body;
+    }
+
+    /** Holds the child list open after the editor requests it, even in cached shared content. */
+    function Choice({ value, onChange }) {
+      const [open, setOpen] = useState(!opensChild);
+
+      /** Keeps the selection frame visible for the parent boundary comparison. */
+      function keepChildOpen(next) {
+        if (next) setOpen(true);
+      }
+
+      return element(antd.Select, {
+        'aria-label': 'Portaled choice', open, virtual: false, value, options,
+        style: { width: 150 }, onChange, getPopupContainer,
+        onOpenChange: opensChild ? keepChildOpen : undefined
+      });
     }
 
     /** Opens through the owner or trigger and records whether the overlay accepted a pointer. */
@@ -40,10 +57,7 @@ async function mount(page, scripts, profile) {
 
       const content = element('div', { style: { width: 190 } },
         element('button', { type: 'button', id: 'owned-overlay-inset' }, 'Overlay inset'),
-        element('div', null, element(antd.Select, {
-          'aria-label': 'Portaled choice', open: true, virtual: false, value, options,
-          style: { width: 150 }, onChange: setValue, getPopupContainer
-        })));
+        element('div', null, element(Choice, { value, onChange: setValue })));
       const bodies = {
         tooltip: { title: content }, popover: { content },
         popconfirm: { title: 'Confirm', description: content }
@@ -54,7 +68,9 @@ async function mount(page, scripts, profile) {
         classNames: { root: 'owned-overlay-panel' }, getPopupContainer, onOpenChange,
         ...bodies[profile.kind]
       };
-      return element(antd.ConfigProvider, { theme: { token: { motion: false } } },
+      return element(antd.ConfigProvider, {
+        theme: { token: { motion: false } }, tooltip: profile.shared ? { unique: true } : undefined
+      },
         element('button', { type: 'button', id: 'owned-overlay-open', onClick: () => setOpen(true) },
           'Open by owner'),
         element('button', { type: 'button', id: 'owned-overlay-outside' }, 'Outside overlay'),
@@ -86,7 +102,8 @@ async function capture(browser, scripts) {
 
     try {
       await mount(page, scripts, profile);
-      cases[profile.id] = await observeOverlayOwnedPopup(page, profile);
+      const usesSharedSurface = profile.shared && profile.kind === 'tooltip';
+      cases[profile.id] = await observeOverlayOwnedPopup(page, profile, usesSharedSurface);
       assert.deepEqual(errors, [], profile.id);
     }
     finally {

@@ -59,27 +59,34 @@ async function observeHover(page: Page, option: Locator, profile: OverlayOwnedPo
     moves.push({ step: 'outside-document', point: { x: 1100, y: 900 } });
   }
 
+  const settleDelay = profile.leaveDelay * (profile.shared ? 2 : 1);
   for (const { step, point } of moves) {
     await page.mouse.move(point.x, point.y);
-    states.push(await snapshot(page, step, profile.leaveDelay));
+    states.push(await snapshot(page, step, settleDelay));
   }
   return states;
 }
 
 /** Measures selection before the genuine outside press dismisses the panel. */
-async function observeClick(page: Page, option: Locator) {
+async function observeClick(page: Page, option: Locator, profile: OverlayOwnedPopupCase) {
+  if (profile.shared) {
+    await option.hover();
+  }
+
   const point = await center(option);
   const states = [await snapshot(page, 'open')];
   await page.mouse.click(point.x, point.y);
   states.push(await snapshot(page, 'select-child'));
 
   await page.locator('#owned-overlay-outside').click();
-  states.push(await snapshot(page, 'outside'));
+  states.push(await snapshot(page, 'outside', profile.shared ? profile.leaveDelay * 2 : 0));
   return states;
 }
 
 /** Sets up the trigger and asserts that the visible child is physically portaled. */
-export async function observeOverlayOwnedPopup(page: Page, profile: OverlayOwnedPopupCase) {
+export async function observeOverlayOwnedPopup(
+  page: Page, profile: OverlayOwnedPopupCase, expectsSharedSurface = false
+) {
   if (profile.sharedShadow) {
     await prepareShadowPortal(page, {
       hostId: overlayOwnedPopupShadowHostId,
@@ -95,14 +102,23 @@ export async function observeOverlayOwnedPopup(page: Page, profile: OverlayOwned
   }
   else {
     await page.locator('#owned-overlay-trigger').click();
+    if (profile.shared) {
+      await page.getByRole('combobox', { name: 'Portaled choice', exact: true }).click();
+    }
   }
 
   const option = page.getByRole('option', { name: 'Beta', exact: true });
   await option.waitFor();
+  const sharedSurface = await page.locator('.owned-overlay-panel:visible').evaluate(node =>
+    Array.from(node.classList).some(name => name.endsWith('-unique-controlled')));
+  if (sharedSurface !== expectsSharedSurface) {
+    throw new Error('Expected the overlay to use the configured surface');
+  }
+
   if (await option.evaluate(node => Boolean(node.closest('.owned-overlay-panel')))) {
     throw new Error('Expected the Select to use a separate portal');
   }
 
   return profile.action === 'hover'
-    ? observeHover(page, option, profile) : observeClick(page, option);
+    ? observeHover(page, option, profile) : observeClick(page, option, profile);
 }
