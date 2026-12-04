@@ -286,6 +286,12 @@ arrow geometry, event order, RTL, delays, and dismissal.
 Interaction comparisons also cover touch, delayed hover, menu
 scroll, and autofocus. [Interaction comparison](../../../tests/browser/fixtures/ant-design-dropdown-interactions-reference.json)
 
+With `trigger="hover"` and both delays set to zero, the recorded React
+touch sequence requests opening and closing on the first tap and opens
+on the second. The Svelte sequence sends its first close request when
+the tap returns from the open Select list to the trigger.
+[Touch fallback observation](../../../tests/reference/ant-design-dropdown-hover-touch-observation.json)
+
 Built-in Menu measurements cover controlled closing, multiple
 selection, and styling. [Menu measurements](../../../tests/browser/fixtures/ant-design-dropdown-menu-reference.json)
 

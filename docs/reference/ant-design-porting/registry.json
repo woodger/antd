@@ -3610,6 +3610,19 @@
           "note": "Как rc-trigger 3.10.1, pointer leave запрашивает закрытие при наличии hover без contextMenu. Внешне открытое меню с click или пустым массивом trigger сохраняет видимость и не вызывает onOpenChange при уходе указателя. Задержки и закрытие contextMenu описаны в placement-and-context. Two matching Ant Design 6.6.8 captures record 45 states across eleven profiles. A portaled Select inside popupRender belongs to the parent hover and outside press boundary. On return to the trigger, a zero-delay departure requests closing before entry requests opening. A rejected close retains the panel and receives just the close request. A delayed enter leaves the panel closed until its deadline, and entry cancels a delayed close. The profiles include a shared shadow root and the corresponding departure from the main panel."
         },
         {
+          "id": "hover-touch-fallback",
+          "title": "Touch fallback for a hover-only trigger",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "tests/browser/fixtures/DropdownOwnedPopupFixtures.svelte",
+            "tests/reference/ant-design-dropdown-hover-touch-observation.json",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Two Ant Design 6.6.8 runs and two Svelte runs reproduce the touch sequence with hover only and zero delays. The React owner receives an open and a close on the first tap and opens on the second. Svelte stays closed through both taps. Opening from the owner allows selection in the separately portaled list and a close request on the subsequent trigger tap in both engines. This records the observed fallback sequence and leaves the first-tap close for a separate audit."
+        },
+        {
           "id": "placement-and-context",
           "title": "Контекстное открытие и расширенное размещение панели",
           "state": "supported",

@@ -1,0 +1,200 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "browser": "158.0.8127.88",
+    "repeat": 2,
+    "verifiedBundles": "tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json",
+    "svelteCommit": "a9a2dee1f61f458ade7c68ebb41e046a891cdbec"
+  },
+  "profile": {
+    "fixture": "/?fixture=dropdown-owned-popup&sample=return-from-child",
+    "viewport": {
+      "width": 1200,
+      "height": 1000
+    },
+    "hasTouch": true,
+    "trigger": [
+      "hover"
+    ],
+    "mouseEnterDelay": 0,
+    "mouseLeaveDelay": 0,
+    "destroyOnHidden": true,
+    "motion": false,
+    "owner": "Accepts every onOpenChange request.",
+    "settle": "Sample after two animation frames.",
+    "steps": {
+      "closed": "Read the initial state.",
+      "tap-trigger": "Tap #owned-trigger.",
+      "tap-trigger-again": "Tap #owned-trigger again.",
+      "tap-option": "Activate #owned-open without moving the pointer. Tap the Beta option.",
+      "return-from-option": "Tap #owned-trigger.",
+      "tap-outside": "Activate #owned-open again. Tap #owned-outside."
+    }
+  },
+  "observations": {
+    "react": [
+      {
+        "step": "closed",
+        "open": false,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "tap-trigger",
+        "open": false,
+        "value": "a",
+        "requests": [
+          [
+            true,
+            "trigger"
+          ],
+          [
+            false,
+            "trigger"
+          ]
+        ]
+      },
+      {
+        "step": "tap-trigger-again",
+        "open": true,
+        "value": "a",
+        "requests": [
+          [
+            true,
+            "trigger"
+          ],
+          [
+            false,
+            "trigger"
+          ],
+          [
+            true,
+            "trigger"
+          ]
+        ]
+      },
+      {
+        "step": "tap-option",
+        "open": true,
+        "value": "b",
+        "requests": [
+          [
+            true,
+            "trigger"
+          ],
+          [
+            false,
+            "trigger"
+          ],
+          [
+            true,
+            "trigger"
+          ]
+        ]
+      },
+      {
+        "step": "return-from-option",
+        "open": false,
+        "value": "b",
+        "requests": [
+          [
+            true,
+            "trigger"
+          ],
+          [
+            false,
+            "trigger"
+          ],
+          [
+            true,
+            "trigger"
+          ],
+          [
+            false,
+            "trigger"
+          ]
+        ]
+      },
+      {
+        "step": "tap-outside",
+        "open": false,
+        "value": "b",
+        "requests": [
+          [
+            true,
+            "trigger"
+          ],
+          [
+            false,
+            "trigger"
+          ],
+          [
+            true,
+            "trigger"
+          ],
+          [
+            false,
+            "trigger"
+          ],
+          [
+            false,
+            "trigger"
+          ]
+        ]
+      }
+    ],
+    "svelte": [
+      {
+        "step": "closed",
+        "open": false,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "tap-trigger",
+        "open": false,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "tap-trigger-again",
+        "open": false,
+        "value": "a",
+        "requests": []
+      },
+      {
+        "step": "tap-option",
+        "open": true,
+        "value": "b",
+        "requests": []
+      },
+      {
+        "step": "return-from-option",
+        "open": false,
+        "value": "b",
+        "requests": [
+          [
+            false,
+            "trigger"
+          ]
+        ]
+      },
+      {
+        "step": "tap-outside",
+        "open": false,
+        "value": "b",
+        "requests": [
+          [
+            false,
+            "trigger"
+          ],
+          [
+            false,
+            "trigger"
+          ]
+        ]
+      }
+    ]
+  }
+}
