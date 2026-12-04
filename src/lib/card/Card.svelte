@@ -206,10 +206,10 @@
         {#if cardHasContent(extra)}<div class={[`${prefixCls}-extra`, classes.extra]}
           style={inlineStyleText(slots.extra) || undefined}>{@render value(extra)}</div>{/if}
       </div>
-      {#if tabList}<Tabs {...tabProps} data-ant-card-head-tabs items={tabs}
+      {#if tabList}<Tabs size={mergedSize === 'small' ? 'small' : 'large'} {...tabProps}
+        data-ant-card-head-tabs items={tabs}
         bind:activeKey={readTabKey, writeTabKey} defaultActiveKey={defaultActiveTabKey ?? tabProps.defaultActiveKey}
-        {tabBarExtraContent} size={tabProps.size ?? (mergedSize === 'small' ? 'small' : 'large')}
-        class={`${prefixCls}-head-tabs`} onChange={onTabChange} />{/if}
+        {tabBarExtraContent} class={`${prefixCls}-head-tabs`} onChange={onTabChange} />{/if}
     </div>
   {/if}
   {#if cardHasContent(cover)}<div class={[`${prefixCls}-cover`, classes.cover]}

@@ -114,11 +114,16 @@ the body is removed. Meta outside Card omits standalone styles, as upstream does
 TabList supplies Tabs headers, and Card children still render the body.
 Selection supports bind:activeTabKey and onTabChange. DefaultActiveTabKey,
 including the empty string, takes precedence over tabProps.defaultActiveKey.
-Label supplies the heading, including explicit null or undefined. Card size sets
-large or small tabs, and tabProps.size overrides it. Card owns items, class,
-onChange, and tabBarExtraContent. Other supported tabProps pass through.
+Label supplies the heading, including explicit null or undefined. Card uses
+small tabs in small cards and large tabs otherwise. When present,
+`tabProps.size` overrides that choice. An explicit `undefined` lets Tabs use
+the provider size or its usual default. [Tab size reference](../../../tests/reference/ant-design-card-tab-size-reference.json)
+
+Card owns items, class, onChange, and tabBarExtraContent. Other supported
+tabProps pass through.
 This includes the overflow popup namespace in `tabProps.more.prefixCls`
 and the navigation direction in `tabProps.direction`.
+
 The top-level `activeTabKey` takes precedence over `tabProps.activeKey`,
 including when the top-level key is an empty string. Clicking another tab
 requests a change through `onTabChange`. A controlled selection follows the

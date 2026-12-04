@@ -21601,15 +21601,22 @@
         },
         {
           "id": "global-config",
-          "title": "Full React Tabs API",
-          "state": "missing",
+          "title": "Card tabProps delegation to Tabs",
+          "state": "partial",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/card/Card.svelte",
+            "src/lib/card/card.types.ts",
             "tests/browser/fixtures/ant-design-card-css-object-reference.json",
             "tests/browser/card/card-descriptions-css-object.spec.ts",
-            "tests/package/card/card-descriptions-css-object.ssr.test.ts"
+            "tests/package/card/card-descriptions-css-object.ssr.test.ts",
+            "tests/reference/ant-design-card-tab-size-reference.json",
+            "tests/browser/fixtures/ant-design-card-tab-size-capture.mjs",
+            "tests/browser/card/card-tab-owner.spec.ts",
+            "tests/package/card/card-tab-owner.ssr.test.ts",
+            "docs/reference/components/card.md"
           ],
-          "note": "Card.tabProps передаёт поддерживаемые Svelte Tabs props, включая editable/renderTabBar/overflow, container, semantic и motion настройки. Полный React Tabs/Trigger API остаётся отдельным аудитом семейства Tabs; prefixCls Card/Grid/Meta перенесён отдельной feature. Слоты и прямые стили Card и Meta принимают CSS-объекты. Замеры 6.6.8 подтверждают приоритеты, очистку свойств и восстановление значений провайдера."
+          "note": "Card forwards the current Svelte Tabs props, including editing, renderTabBar, More, container, semantic styles and motion. Card supplies items, head-tabs class, onTabChange, and tabBarExtraContent. Two DOM-free 6.6.8 captures agree on eight size profiles. Omitting the nested size uses Card's small or large default, and an explicit undefined delegates to Tabs and ConfigProvider. Package SSR matches the reference, and live size changes keep the selected tab, its DOM node and focus. The Tabs family records the remaining React adapters and gaps. Card/Grid/Meta prefixes are covered separately. Card and Meta semantic and direct styles accept CSS objects; the pinned measurements cover precedence, clearing properties and restoring provider values."
         },
         {
           "id": "inherited-variants",
