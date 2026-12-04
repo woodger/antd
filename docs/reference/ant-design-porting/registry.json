@@ -4033,7 +4033,7 @@
         },
         {
           "id": "expand-icon-content",
-          "title": "Direct expand icon content and inheritance through nested submenus",
+          "title": "Direct and state-driven expand icons with submenu inheritance",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -4044,9 +4044,13 @@
             "tests/browser/fixtures/ant-design-menu-expand-content-reference.json",
             "tests/browser/menu/menu-expand-content.spec.ts",
             "tests/package/menu/menu-expand-content.ssr.test.ts",
+            "tests/reference/ant-design-menu-icon-render-reference.json",
+            "tests/browser/fixtures/ant-design-menu-icon-render-capture.mjs",
+            "tests/browser/menu/menu-icon-render.spec.ts",
+            "tests/package/menu/menu-icon-render.ssr.test.ts",
             "docs/reference/components/menu.md"
           ],
-          "note": "Официальный UMD 6.6.8 проверяет приоритет форм renderer/false/null перед прямым содержимым, вложенные branch overrides, пустой массив, false и стандартную стрелку для 0/true/пустой строки. Direct content рендерится без обёртки в Menu, прежний Snippet сохраняет slot. Native explicit branch null скрывает свой значок и сохраняет наследование у потомков; Source null наследует также на текущей ветке. Dropdown сохраняет свою стрелку без menu.expandIcon и декоративное имя при явном содержимом. В LTR/RTL проверены обновление, focus, Enter и onOpenChange, пакетный SSR проверяет вложенные ветки."
+          "note": "Официальный UMD 6.6.8 проверяет приоритет форм renderer/false/null перед прямым содержимым, вложенные branch overrides, пустой массив, false и стандартную стрелку для 0/true/пустой строки. Объект с render вычисляет содержимое из текущего состояния ветки. Возврат 0 отображается, пустые результаты оставляют место значка пустым. Direct content и результат render выводятся без обёртки в Menu, прежний Snippet сохраняет slot. Native explicit branch null скрывает свой значок и сохраняет наследование у потомков; Source null наследует также на текущей ветке. Dropdown сохраняет свою стрелку без menu.expandIcon и декоративное имя при явном содержимом. Проверены LTR inline, RTL Dropdown, обновление, фокус, Enter, onOpenChange, пакетный SSR и строгая hydration."
         },
         {
           "id": "modes-popup",
@@ -4271,9 +4275,12 @@
             "tests/browser/fixtures/MenuItemIconFixtures.svelte",
             "tests/browser/menu/menu-item-icon.spec.ts",
             "tests/package/menu/menu-item-icon.ssr.test.ts",
+            "tests/reference/ant-design-menu-icon-render-reference.json",
+            "tests/browser/menu/menu-icon-render.spec.ts",
+            "tests/package/menu/menu-icon-render.ssr.test.ts",
             "docs/reference/components/menu.md"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-menu 1.5.0. 15 профилей в двух побайтно одинаковых UMD-прогонах. ItemIcon следует за подписью и extra. Основной icon и expandIcon работают независимо. SubMenu использует nullish наследование, пункт — truthy приоритет. Проверены inline и More, скаляры, пустые значения, выбранный ключ, локальный disabled в metadata. Глобальная блокировка всех строк сохраняет прежний Native контракт. Обновление Menu.itemIcon сохраняет сфокусированный пункт. Props значка не выводятся в HTML."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-menu 1.5.0. ItemIcon следует за подписью и extra. Основной icon и expandIcon работают независимо. SubMenu использует nullish наследование, пункт — truthy приоритет. Проверены inline и More, скаляры, пустые значения, выбранный ключ, локальный disabled в metadata. Объект с render сохраняет приоритет при любом результате callback. Два повторяемых UMD-прогона в inline Menu и Dropdown фиксируют вычисляемое содержимое, приоритет локального, унаследованного и корневого значков, смену selection и focus. Глобальная блокировка всех строк сохраняет прежний Native контракт. Props значка не выводятся в HTML."
         },
         {
           "id": "collapsed-tooltip",

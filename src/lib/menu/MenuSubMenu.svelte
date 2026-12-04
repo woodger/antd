@@ -4,7 +4,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import type { MenuEntry } from './menu.engine';
-  import { menuSubMenu } from './menu.engine';
+  import { isMenuIconRenderer, menuSubMenu } from './menu.engine';
   import type { MenuExpandIconInfo, MenuTheme } from './menu.types';
   import { provideMenu, useMenu, type MenuContext } from './menu-context';
   import { getMenuPopupAlignment } from './menu-popup-align.engine';
@@ -31,6 +31,7 @@
   import { prefixedIconClass } from '../icon/icon-prefix.engine';
   import { leftIconPath, rightIconPath } from '../icon/outline-icon-paths';
   import RenderContent from '../RenderContent.svelte';
+  import type { RenderEmptyContent } from '../types';
 
   let {
     entry,
@@ -546,6 +547,11 @@
   }
 </style>
 
+{#snippet expandContent(content: RenderEmptyContent)}
+  {#if dropdown}<span aria-hidden="true"><RenderContent value={content} /></span>
+  {:else}<RenderContent value={content} />{/if}
+{/snippet}
+
 <li bind:this={row} data-ant-menu-prefix={dropdown ? undefined : context.prefixCls}
   data-ant-menu-root-prefix={dropdown ? undefined : context.rootPrefixCls}
   data-ant-menu-icon-prefix={dropdown ? undefined : context.iconPrefixCls}
@@ -620,9 +626,10 @@
       class={`${context.prefixCls}-title-content`}><RenderContent value={item.label} /></span>{/if}{#if hasArrow}
       {#if typeof expandIcon === 'function'}<span class={`${context.prefixCls}-submenu-expand-icon`}
         aria-hidden="true">{@render expandIcon(iconInfo)}</span>
+      {:else if isMenuIconRenderer(expandIcon)}
+        {@render expandContent(expandIcon.render(iconInfo))}
       {:else if expandIcon && typeof expandIcon !== 'boolean'}
-        {#if dropdown}<span aria-hidden="true"><RenderContent value={expandIcon} /></span>
-        {:else}<RenderContent value={expandIcon} />{/if}
+        {@render expandContent(expandIcon)}
       {:else if expandIcon !== false && expandIcon !== null}
         {#if dropdown}
           {@const name = rtl ? 'left' : 'right'}

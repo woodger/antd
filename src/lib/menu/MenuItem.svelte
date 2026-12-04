@@ -1,7 +1,7 @@
 <script lang="ts">
   // Owns the row node, its focus, and the lifetime of its tooltip.
   import { on } from 'svelte/events';
-  import { hasMenuExtra, menuItem, type MenuEntry } from './menu.engine';
+  import { hasMenuExtra, isMenuIconRenderer, menuItem, type MenuEntry } from './menu.engine';
   import { useMenu } from './menu-context';
   import { getDropdownCommandAttributes, isDropdownMenuKey } from '../dropdown/dropdown.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
@@ -231,11 +231,11 @@
       <span class={`${context.prefixCls}-item-label`}><RenderContent value={item.label} /></span><span
         class={`${context.prefixCls}-item-extra`}><RenderContent value={item.extra} /></span>
     {:else}<RenderContent value={item.label} />{/if}
-  </span>{#if typeof trailingIcon === 'function'}{@render trailingIcon({
-    ...item,
-    eventKey: entry.key,
-    isSelected: selected
-  })}{:else if Array.isArray(trailingIcon)}<RenderContent value={trailingIcon} />
+  </span>{#if typeof trailingIcon === 'function' || isMenuIconRenderer(trailingIcon)}
+    {@const info = { ...item, eventKey: entry.key, isSelected: selected }}
+    {#if typeof trailingIcon === 'function'}{@render trailingIcon(info)}
+    {:else}<RenderContent value={trailingIcon.render(info)} />{/if}
+  {:else if Array.isArray(trailingIcon)}<RenderContent value={trailingIcon} />
   {:else if trailingIcon && typeof trailingIcon !== 'boolean'}{trailingIcon}{/if}{#if !locked && context.tooltip !== false && (showTooltip || tooltipMounted)}
   <MenuItemTooltip {element} {item} firstLevel={!entry.parent} {connectClick} />
 {/if}
