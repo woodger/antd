@@ -2188,6 +2188,11 @@
     "root": "slider-scalar-fixture"
   },
   {
+    "id": "slider-start-point",
+    "module": "./SliderStartPointFixture.svelte",
+    "root": "slider-start-point-fixture"
+  },
+  {
     "id": "slider-owner",
     "module": "./SliderOwnerFixture.svelte",
     "root": "slider-owner-fixture"

@@ -53,8 +53,21 @@ mark, step, min, or max in the original tie-breaking order.
 `step=null` allows only marks and endpoints, even without
 marks. `dots` adds visual divisions without restricting the value.
 `included=false` hides the track and active marks and dots.
-`track=false` hides only the track. A mark accepts text, a number,
-a Snippet, a nested read-only array of these values, or `{ label, style }`
+`track=false` hides only the track.
+
+`startPoint` sets the filled track's origin in value units and
+defaults to `min`. A Slider from `-100` to `100` with
+`startPoint={0}` fills between zero and the selected value.
+A finite origin can lie between steps or beyond the rail.
+Marks and dots still reflect the selected value from `min`.
+Range tracks connect neighboring handles. Changing the origin
+updates the drawing while the native input keeps its value and
+an active gesture continues.
+[React comparisons](../../../tests/reference/ant-design-slider-start-point-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-start-point.spec.ts)
+
+A mark accepts text, a number, a Snippet, a nested read-only array
+of these values, or `{ label, style }`
 with any of those labels and CSS text or an object.
 Both `dotStyle` and `activeDotStyle` accept these style formats or
 a function of the dot value. The active layer follows the base dot style.

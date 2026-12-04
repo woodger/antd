@@ -15681,6 +15681,22 @@
           "note": "Scalar marks/dots, step=null, included/track, mark snippets/styles, orientation, handle ARIA и первый элемент disabled/tabIndex arrays. При marks/null-step используется общий rc-slider offset/key engine; без marks сохранён прежний точный native grid. OnChange(number) идёт перед bind update, onValueChange после; native completion/cancellation/reset/FormData и input event contracts сохраняются. Общий scalar/range semantic resolver применяет provider slots/style → local slots/style. Callbacks видят исходные props с разрешённым disabled, ConfigProvider.slider применён к обоим режимам с source nested record replacement. 30 официальных UMD-сценариев фиксирует styles/ARIA/marks/dots и keyboard/pointer onChange transitions в RTL/обеих ориентациях; live marks/styles сохраняют DOM/owner/focus и callback silence. Marks — native buttons вместо span; disabled input исключён из Tab независимо от его DOM tabIndex, пустой tabIndex=[] сохраняет native programmatic focus. AutoFocus/ref, rich snippets, native reset и focused removal проверяются отдельно. Source completion lifecycle и React diagnostics остаются открыты. Scalar hover описан в scalar-handle-hover. Отображаемые scalar marks/dots подключают существующий native preset bridge range; plain numeric appearance сохранён. Light/dark/green без source-темы также сверяются с UMD; Source scopes не получают native color overrides."
         },
         {
+          "id": "scalar-track-start-point",
+          "title": "Scalar Slider track origin",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/slider.types.ts",
+            "docs/reference/components/slider.md",
+            "tests/browser/fixtures/ant-design-slider-start-point-capture.mjs",
+            "tests/reference/ant-design-slider-start-point-reference.json",
+            "tests/browser/slider/slider-start-point.spec.ts",
+            "tests/package/slider/slider-scalar.ssr.test.ts"
+          ],
+          "note": "The published SliderProps export inherits startPoint from rc-slider 1.1.1. Ant Design 6.6.8 delegates it to the scalar track. Two matching UMD captures cover 16 profiles and 20 frames, including zero, a point above the handle, an off-grid origin, origins beyond either bound, both orientations, RTL and reverse. The segment and aggregate use the interval between the finite origin and selected value. Marks, dots, range segments and native form values retain their own coordinates. Local track styles take precedence. Changing the origin during a held key preserves the focused input and completes the original value change. Package SSR checks the public scalar and range types and generated geometry."
+        },
+        {
           "id": "structured-mark-content",
           "title": "Structured labels для Slider marks",
           "state": "supported",

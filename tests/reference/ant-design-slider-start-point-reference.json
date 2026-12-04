@@ -1,0 +1,688 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 720
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "default",
+        "value": 40
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              0,
+              70
+            ]
+          ],
+          "aggregate": [
+            [
+              0,
+              70
+            ]
+          ],
+          "values": [
+            40
+          ],
+          "marks": [
+            "-50",
+            "0",
+            "40"
+          ],
+          "activeDots": 15,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "zero",
+        "value": 40,
+        "startPoint": 0
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              50,
+              20
+            ]
+          ],
+          "aggregate": [
+            [
+              50,
+              20
+            ]
+          ],
+          "values": [
+            40
+          ],
+          "marks": [
+            "-50",
+            "0",
+            "40"
+          ],
+          "activeDots": 15,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "above-value",
+        "value": -30,
+        "startPoint": 20
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              35,
+              25
+            ]
+          ],
+          "aggregate": [
+            [
+              35,
+              25
+            ]
+          ],
+          "values": [
+            -30
+          ],
+          "marks": [
+            "-50"
+          ],
+          "activeDots": 8,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "equal",
+        "value": 20,
+        "startPoint": 20
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              60,
+              0
+            ]
+          ],
+          "aggregate": [
+            [
+              60,
+              0
+            ]
+          ],
+          "values": [
+            20
+          ],
+          "marks": [
+            "-50",
+            "0"
+          ],
+          "activeDots": 13,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "rtl",
+        "value": -30,
+        "startPoint": 40,
+        "rtl": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              30,
+              35
+            ]
+          ],
+          "aggregate": [
+            [
+              30,
+              35
+            ]
+          ],
+          "values": [
+            -30
+          ],
+          "marks": [
+            "-50"
+          ],
+          "activeDots": 8,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "reverse-rtl",
+        "value": 60,
+        "startPoint": 0,
+        "rtl": true,
+        "reverse": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              50,
+              30
+            ]
+          ],
+          "aggregate": [
+            [
+              50,
+              30
+            ]
+          ],
+          "values": [
+            60
+          ],
+          "marks": [
+            "-50",
+            "0",
+            "40"
+          ],
+          "activeDots": 17,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "vertical",
+        "value": 30,
+        "startPoint": 0,
+        "vertical": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              35,
+              15
+            ]
+          ],
+          "aggregate": [
+            [
+              35,
+              15
+            ]
+          ],
+          "values": [
+            30
+          ],
+          "marks": [
+            "-50",
+            "0"
+          ],
+          "activeDots": 14,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "vertical-reverse",
+        "value": -20,
+        "startPoint": 20,
+        "vertical": true,
+        "reverse": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              40,
+              20
+            ]
+          ],
+          "aggregate": [
+            [
+              40,
+              20
+            ]
+          ],
+          "values": [
+            -20
+          ],
+          "marks": [
+            "-50"
+          ],
+          "activeDots": 9,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "off-grid",
+        "value": 40,
+        "startPoint": 13
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              56.5,
+              13.5
+            ]
+          ],
+          "aggregate": [
+            [
+              56.5,
+              13.5
+            ]
+          ],
+          "values": [
+            40
+          ],
+          "marks": [
+            "-50",
+            "0",
+            "40"
+          ],
+          "activeDots": 15,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "beyond-max",
+        "value": 40,
+        "startPoint": 140
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              70,
+              50
+            ]
+          ],
+          "aggregate": [
+            [
+              70,
+              50
+            ]
+          ],
+          "values": [
+            40
+          ],
+          "marks": [
+            "-50",
+            "0",
+            "40"
+          ],
+          "activeDots": 15,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "below-min",
+        "value": -40,
+        "startPoint": -120
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              -10,
+              40
+            ]
+          ],
+          "aggregate": [
+            [
+              -10,
+              40
+            ]
+          ],
+          "values": [
+            -40
+          ],
+          "marks": [
+            "-50"
+          ],
+          "activeDots": 7,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "range",
+        "value": [
+          -30,
+          50,
+          80
+        ],
+        "startPoint": 140
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              35,
+              40
+            ],
+            [
+              75,
+              15
+            ]
+          ],
+          "aggregate": [
+            [
+              35,
+              55
+            ]
+          ],
+          "values": [
+            -30,
+            50,
+            80
+          ],
+          "marks": [
+            "0",
+            "40",
+            "80"
+          ],
+          "activeDots": 12,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "track-hidden",
+        "value": 40,
+        "startPoint": 0,
+        "track": false
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [],
+          "aggregate": [],
+          "values": [
+            40
+          ],
+          "marks": [
+            "-50",
+            "0",
+            "40"
+          ],
+          "activeDots": 15,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "excluded",
+        "value": 40,
+        "startPoint": 0,
+        "included": false
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [],
+          "aggregate": [],
+          "values": [
+            40
+          ],
+          "marks": [],
+          "activeDots": 0,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "style-override",
+        "value": 40,
+        "startPoint": 0,
+        "override": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              50,
+              24
+            ]
+          ],
+          "aggregate": [
+            [
+              50,
+              20
+            ]
+          ],
+          "values": [
+            40
+          ],
+          "marks": [
+            "-50",
+            "0",
+            "40"
+          ],
+          "activeDots": 15,
+          "focused": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "live",
+        "value": 20,
+        "startPoint": 0,
+        "live": true
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "segment": [
+            [
+              50,
+              10
+            ]
+          ],
+          "aggregate": [
+            [
+              50,
+              10
+            ]
+          ],
+          "values": [
+            20
+          ],
+          "marks": [
+            "-50",
+            "0"
+          ],
+          "activeDots": 13,
+          "focused": false,
+          "events": []
+        },
+        {
+          "step": "keydown",
+          "segment": [
+            [
+              50,
+              15
+            ]
+          ],
+          "aggregate": [
+            [
+              50,
+              15
+            ]
+          ],
+          "values": [
+            30
+          ],
+          "marks": [
+            "-50",
+            "0"
+          ],
+          "activeDots": 14,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              30
+            ]
+          ]
+        },
+        {
+          "step": "move-origin",
+          "segment": [
+            [
+              35,
+              30
+            ]
+          ],
+          "aggregate": [
+            [
+              35,
+              30
+            ]
+          ],
+          "values": [
+            30
+          ],
+          "marks": [
+            "-50",
+            "0"
+          ],
+          "activeDots": 14,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              30
+            ]
+          ]
+        },
+        {
+          "step": "keyup",
+          "segment": [
+            [
+              35,
+              30
+            ]
+          ],
+          "aggregate": [
+            [
+              35,
+              30
+            ]
+          ],
+          "values": [
+            30
+          ],
+          "marks": [
+            "-50",
+            "0"
+          ],
+          "activeDots": 14,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        },
+        {
+          "step": "reset-origin",
+          "segment": [
+            [
+              0,
+              65
+            ]
+          ],
+          "aggregate": [
+            [
+              0,
+              65
+            ]
+          ],
+          "values": [
+            30
+          ],
+          "marks": [
+            "-50",
+            "0"
+          ],
+          "activeDots": 14,
+          "focused": true,
+          "events": [
+            [
+              "change",
+              30
+            ],
+            [
+              "complete",
+              30
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -59,6 +59,8 @@ export interface SliderRangeProps extends Omit<
   /** @defaultValue true */
   included?: boolean;
   track?: boolean;
+  /** Scalar track origin. Range tracks connect adjacent handles. */
+  startPoint?: number;
   /** @defaultValue true */
   allowCross?: boolean;
   /** True uses step; at step=null, the points are pushed out to the neighboring marks. */

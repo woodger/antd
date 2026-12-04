@@ -43,6 +43,8 @@ export interface SliderSingleProps extends Omit<
   /** @defaultValue true */
   included?: boolean;
   track?: boolean;
+  /** Anchor of the filled track in value units. Defaults to min. */
+  startPoint?: number;
   disabled?: boolean | readonly boolean[] | null;
   /** @defaultValue 'horizontal' */
   orientation?: 'horizontal' | 'vertical';

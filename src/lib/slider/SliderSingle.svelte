@@ -61,6 +61,7 @@
     dots,
     included = true,
     track,
+    startPoint,
     orientation: orientationProp,
     vertical,
     autoFocus,
@@ -179,12 +180,18 @@
   let position = $derived(direction === 'rtl' || direction === 'btt'
     ? 100 - percentage
     : percentage);
-  let trackStart = $derived(direction === 'rtl' || direction === 'btt' ? 100 - percentage : 0);
-  let trackGeometry = $derived(orientation === 'horizontal'
-    ? `left:${trackStart}%;`
-      + `width:${percentage}%`
-    : `top:${trackStart}%;`
-      + `height:${percentage}%`);
+  let trackGeometry = $derived.by(() => {
+    const anchor = typeof startPoint === 'number' && Number.isFinite(startPoint)
+      ? getSliderRatio(startPoint, options, 'unbounded') * 100
+      : 0;
+    const start = Math.min(anchor, percentage);
+    const end = Math.max(anchor, percentage);
+    const inset = direction === 'rtl' || direction === 'btt' ? 100 - end : start;
+    const length = end - start;
+
+    return orientation === 'horizontal' ? `left:${inset}%;width:${length}%`
+      : `top:${inset}%;height:${length}%`;
+  });
   let labelledBy = $derived(indexed(ariaLabelledByForHandle) ?? attributes['aria-labelledby']
     ?? (indexed(ariaLabelForHandle) != null || attributes['aria-label'] != null
       ? undefined : field?.labelledBy));

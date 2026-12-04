@@ -62,18 +62,21 @@ export function normalizeSliderValue(value: number | undefined, options: SliderO
   return gridValue(grid, grid.index);
 }
 
-// Provides a fraction of the range for the track. Dividing in half does not overflow span.
-export function getSliderRatio(value: number, options: SliderOptions): number {
+/** Computes a rail position, including an explicit track origin outside the bounds. */
+export function getSliderRatio(
+  value: number, options: SliderOptions, mode: 'bounded' | 'unbounded' = 'bounded'
+): number {
   if (options.min === options.max) {
     return 0;
   }
 
   const span = options.max - options.min;
+  // Halving the terms keeps a span with extreme finite bounds representable.
   const ratio = Number.isFinite(span)
     ? (value - options.min) / span
     : (value / 2 - options.min / 2) / (options.max / 2 - options.min / 2);
 
-  return Math.max(0, Math.min(1, ratio));
+  return mode === 'unbounded' ? ratio : Math.max(0, Math.min(1, ratio));
 }
 
 // Combines the physical axis with reverse and RTL for the direction of growth of value.

@@ -122,7 +122,8 @@
     && !draggingDelete && !tooltipDismissed && props.tooltip?.open !== false
     && (Boolean(props.tooltip?.open) || hovered >= 0 || focused >= 0 || locked));
   const owned = new Set([
-    'range', 'min', 'max', 'step', 'marks', 'dots', 'included', 'track', 'allowCross', 'pushable',
+    'range', 'min', 'max', 'step', 'marks', 'dots', 'included', 'track', 'startPoint',
+    'allowCross', 'pushable',
     'disabled', 'orientation', 'vertical', 'reverse', 'keyboard', 'autoFocus', 'autofocus',
     'onValueChange', 'onChange', 'onChangeComplete',
     'onFocus', 'onBlur', 'tabIndex', 'ariaLabelForHandle', 'ariaLabelledByForHandle',
