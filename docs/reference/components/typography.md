@@ -93,6 +93,9 @@ Native CSS ellipsis first needs a hover measurement. JavaScript ellipsis
 is measured independently of the Tooltip trigger.
 [Lifecycle comparison](../../../tests/reference/ant-design-typography-tooltip-lifecycle-observation.json)
 
+`ellipsis.tooltip.onPopupClick` receives clicks that bubble to the separate
+ellipsis tooltip. [Popup click rules](./tooltip.md#popup-clicks)
+
 Scalar children and arrays provide exact text boundaries for SSR. A
 Snippet in an array remains an atomic item. A plain-text children Snippet
 is detected through the DOM after mount. During JavaScript truncation and

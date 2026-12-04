@@ -260,6 +260,9 @@ Hidden content is available in `afterOpenChange(false)`. With
 `destroyOnHidden` and no `forceRender`, it is removed after
 the callback. [Tooltip motion rules](tooltip.md#opening-and-closing-completion)
 
+`onPopupClick` receives clicks that bubble from the content to a separate
+Popover panel. [Popup click rules](tooltip.md#popup-clicks)
+
 `arrow` and `autoAdjustOverflow` accept the same object settings
 as Tooltip and pass through Popconfirm and
 `AvatarGroup.max.popover`. Context menu and color follow the

@@ -907,7 +907,7 @@
       if (event.pointerType !== 'touch')
         handlePopupHover(true);
     }} onpointerleave={() => handlePopupHover(false)} onfocusin={handlePopupFocus}
-    onfocusout={handlePopupBlur} onclick={popconfirm?.onPopupClick}
+    onfocusout={handlePopupBlur} onclick={popconfirm?.onPopupClick ?? props.onPopupClick}
     onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined}

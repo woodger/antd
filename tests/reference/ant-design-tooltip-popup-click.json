@@ -1,0 +1,646 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1040,
+      "height": 760
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "tooltip",
+        "kind": "tooltip"
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal text",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            "text",
+            true
+          ],
+          [
+            "popup",
+            "first",
+            "prevent text",
+            true,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            "text",
+            false
+          ],
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal text",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "updated",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "updated",
+            "normal text",
+            false,
+            true,
+            0
+          ]
+        ],
+        "customizedContainer": false,
+        "sharedSurface": false
+      }
+    },
+    {
+      "profile": {
+        "id": "tooltip-portal",
+        "kind": "tooltip",
+        "portal": true
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal text",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            "text",
+            true
+          ],
+          [
+            "popup",
+            "first",
+            "prevent text",
+            true,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            "text",
+            false
+          ],
+          [
+            "content",
+            "updated",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "updated",
+            "normal text",
+            false,
+            true,
+            0
+          ]
+        ],
+        "customizedContainer": true,
+        "sharedSurface": false
+      }
+    },
+    {
+      "profile": {
+        "id": "tooltip-shared",
+        "kind": "tooltip",
+        "shared": true
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            "text",
+            true
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            "text",
+            false
+          ],
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ]
+        ],
+        "customizedContainer": false,
+        "sharedSurface": true
+      }
+    },
+    {
+      "profile": {
+        "id": "tooltip-opt-out",
+        "kind": "tooltip",
+        "shared": true,
+        "separate": true
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal text",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            "text",
+            true
+          ],
+          [
+            "popup",
+            "first",
+            "prevent text",
+            true,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            "text",
+            false
+          ],
+          [
+            "content",
+            "updated",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "updated",
+            "normal text",
+            false,
+            true,
+            0
+          ]
+        ],
+        "customizedContainer": false,
+        "sharedSurface": false
+      }
+    },
+    {
+      "profile": {
+        "id": "popover",
+        "kind": "popover"
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal text",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            "text",
+            true
+          ],
+          [
+            "popup",
+            "first",
+            "prevent text",
+            true,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            "text",
+            false
+          ],
+          [
+            "content",
+            "updated",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "updated",
+            "normal text",
+            false,
+            true,
+            0
+          ]
+        ],
+        "customizedContainer": false,
+        "sharedSurface": false
+      }
+    },
+    {
+      "profile": {
+        "id": "popover-shared",
+        "kind": "popover",
+        "shared": true
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            "text",
+            true
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            "text",
+            false
+          ],
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ]
+        ],
+        "customizedContainer": false,
+        "sharedSurface": true
+      }
+    },
+    {
+      "profile": {
+        "id": "typography",
+        "kind": "typography"
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal text",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            "text",
+            true
+          ],
+          [
+            "popup",
+            "first",
+            "prevent text",
+            true,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            "text",
+            false
+          ],
+          [
+            "content",
+            "updated",
+            "normal",
+            "text",
+            false
+          ],
+          [
+            "popup",
+            "updated",
+            "normal text",
+            false,
+            true,
+            0
+          ]
+        ],
+        "customizedContainer": false,
+        "sharedSurface": false
+      }
+    },
+    {
+      "profile": {
+        "id": "slider-single",
+        "kind": "slider",
+        "slider": "single"
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            25,
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal 25",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            25,
+            true
+          ],
+          [
+            "popup",
+            "first",
+            "prevent 25",
+            true,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            25,
+            false
+          ],
+          [
+            "content",
+            "updated",
+            "normal",
+            25,
+            false
+          ],
+          [
+            "popup",
+            "updated",
+            "normal 25",
+            false,
+            true,
+            0
+          ]
+        ],
+        "customizedContainer": false,
+        "sharedSurface": false
+      }
+    },
+    {
+      "profile": {
+        "id": "slider-active-range",
+        "kind": "slider",
+        "slider": "active-range"
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            75,
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal 75",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            75,
+            true
+          ],
+          [
+            "popup",
+            "first",
+            "prevent 75",
+            true,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            75,
+            false
+          ],
+          [
+            "content",
+            "updated",
+            "normal",
+            75,
+            false
+          ],
+          [
+            "popup",
+            "updated",
+            "normal 75",
+            false,
+            true,
+            0
+          ]
+        ],
+        "customizedContainer": false,
+        "sharedSurface": false
+      }
+    },
+    {
+      "profile": {
+        "id": "slider-pinned-range",
+        "kind": "slider",
+        "slider": "pinned-range"
+      },
+      "observed": {
+        "events": [
+          [
+            "content",
+            "first",
+            "normal",
+            25,
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal 25",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "prevent",
+            25,
+            true
+          ],
+          [
+            "popup",
+            "first",
+            "prevent 25",
+            true,
+            true,
+            0
+          ],
+          [
+            "content",
+            "first",
+            "stop",
+            25,
+            false
+          ],
+          [
+            "content",
+            "first",
+            "normal",
+            75,
+            false
+          ],
+          [
+            "popup",
+            "first",
+            "normal 75",
+            false,
+            true,
+            0
+          ],
+          [
+            "content",
+            "updated",
+            "normal",
+            25,
+            false
+          ],
+          [
+            "popup",
+            "updated",
+            "normal 25",
+            false,
+            true,
+            0
+          ]
+        ],
+        "customizedContainer": false,
+        "sharedSurface": false
+      }
+    }
+  ]
+}

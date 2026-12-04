@@ -106,6 +106,8 @@ export interface TooltipProps {
   /** @defaultValue false */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Receives a native click that bubbles to the standalone popup after the content handlers. */
+  onPopupClick?: (event: MouseEvent) => void;
   /** Is called after the application of visibility and the completion of its CSS motion. */
   afterOpenChange?: (open: boolean) => void;
   /** Name CSSMotion; an empty string disables animation. By default zoom-big-fast. */
@@ -170,6 +172,7 @@ export interface SliderTooltipConfig {
   open?: boolean;
   /** Requests a change to the Tooltip. Slider or its owner supplies the displayed state. */
   onOpenChange?: TooltipProps['onOpenChange'];
+  onPopupClick?: TooltipProps['onPopupClick'];
   /** Runs for each separate tooltip after its actual enter or leave finishes. */
   afterOpenChange?: TooltipProps['afterOpenChange'];
   motion?: TooltipProps['motion'];

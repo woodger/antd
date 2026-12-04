@@ -54,6 +54,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Render text, numbers, and nested content in Image loading placeholders.
 - Support the full `status` type on Select, AutoComplete, TreeSelect, Cascader,
   InputNumber, Mentions, date and time pickers, and Space.Addon.
+- Support `onPopupClick` on separate Tooltip and Popover panels, including
+  the tooltips used by Slider and Typography.
 
 ### Fixed
 

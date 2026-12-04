@@ -78,6 +78,7 @@ export interface PopoverProps {
   /** @defaultValue false */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  onPopupClick?: TooltipProps['onPopupClick'];
   /** Is called after the application of visibility and the completion of its CSS motion. */
   afterOpenChange?: TooltipProps['afterOpenChange'];
   /** Name CSSMotion; an empty string disables animation. By default zoom-big. */

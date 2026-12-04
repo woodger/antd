@@ -27032,6 +27032,23 @@
           "note": "AfterOpenChange следует после DOM/CSS motion и до удаления destroyOnHidden content. Внешний open, отклонённая запись через bind:open, defaultOpen, forced mount и прерывание проверены в 19 профилях UMD. Tooltip использует zoom-big-fast (100 мс по умолчанию). Typography передаёт общие motion props; Slider сохраняет свой lifecycle. Пользовательский motionName задаёт классы фаз и deadline. Theme motion и reduced motion отключают анимацию; SSR сохраняет скрытый native shell."
         },
         {
+          "id": "popup-click",
+          "title": "Delegated clicks on standalone popup surfaces",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/tooltip.types.ts",
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/popover/Popover.svelte",
+            "tests/browser/fixtures/ant-design-tooltip-popup-click-capture.mjs",
+            "tests/reference/ant-design-tooltip-popup-click.json",
+            "tests/browser/tooltip/tooltip-popup-click.spec.ts",
+            "tests/package/tooltip/tooltip-popup-click.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Tooltip forwards onPopupClick to the standalone popup, as @rc-component/tooltip 1.5.2 forwards it to the rc-trigger popup. Popover, Typography ellipsis, and all three Slider tooltip modes use the same delegated contract. Ten twice-repeated React 6.6.8 profiles measure child-first event order, preventDefault, stopPropagation, popup currentTarget, keyboard activation, a custom portal, and live callback replacement. Shared panels deliver clicks to their authored content. The React shared panel retains the original content listener in these profiles. Svelte Snippet listeners remain reactive. Popconfirm can route onPopupClick through its shared panel under its documented contract. SSR types expose MouseEvent and rendering leaves the callback idle."
+        },
+        {
           "id": "unique-provider",
           "title": "Общая панель Tooltip.UniqueProvider",
           "state": "supported",

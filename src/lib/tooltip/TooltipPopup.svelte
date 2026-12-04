@@ -435,7 +435,10 @@
 </style>
 
 {#if prefixCss && (!grouped || group?.owner === owner)}<ThemeScopeStyle css={prefixCss}
-  scope={`tooltip-prefix:${prefix}`} />{/if}{#if !grouped}<span bind:this={popup} {id} role="tooltip" popover="manual" hidden dir={config.direction}
+  scope={`tooltip-prefix:${prefix}`} />{/if}{#if !grouped}<!-- svelte-ignore
+  a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions
+  (The popup observes clicks bubbling from its content.) --><span
+  bind:this={popup} {id} role="tooltip" popover="manual" hidden dir={config.direction}
   inert={motion.leaving || undefined}
   data-ant-tooltip="" data-ant-placement={classPlacement} data-ant-overlay-motion={motion.zoom}
   data-ant-tooltip-inline={!container || undefined} class={[
@@ -447,7 +450,7 @@
   onpointerenter={(event) => {
       if (event.pointerType !== 'touch')
         onHoverChange?.(true);
-    }} onpointerleave={() => onHoverChange?.(false)}
+    }} onpointerleave={() => onHoverChange?.(false)} onclick={semanticProps?.onPopupClick}
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={arrowStyle} aria-hidden="true"></span>{/if}

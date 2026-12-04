@@ -201,6 +201,9 @@ request reads the current `open` and `tooltip.onOpenChange` when its
 timer fires. The owner can install the listener during the delay.
 [Delayed listener comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
+`tooltip.onPopupClick` receives clicks that reach a separate tooltip panel
+in single, active range, and pinned range modes. [Popup click rules](./tooltip.md#popup-clicks)
+
 A blur with a new focus target handles the close request during the event.
 A blur without a target uses the rendered close settings and checks that the
 handle is still mounted in a microtask. A removed handle drops its request.

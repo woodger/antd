@@ -226,6 +226,22 @@ pinned React UMD, each measured twice.
 [Reference](../../../tests/browser/fixtures/ant-design-overlay-motion-reference.json) · [Browser scenarios](../../../tests/browser/popup/overlay-motion.spec.ts) ·
 [SSR test](../../../tests/package/popup/overlay-motion.ssr.test.ts)
 
+## Popup clicks
+
+`onPopupClick` receives the native `MouseEvent` when a click bubbles to a
+separate popup. `event.currentTarget` is the popup element. Content handlers
+run first, so a call to `preventDefault()` is visible in the callback, and
+`stopPropagation()` stops the click before it reaches the popup. Members
+of a shared group use their own panel when `unique={false}`, including
+the popup click callback. The shared panel handles clicks through its
+authored content.
+
+Popover, `Slider.tooltip`, and `Typography.ellipsis.tooltip` support the
+callback. In the shared panel, Svelte Snippets keep their live event handlers.
+The React 6.6.8 measurements show the first content handler after an update
+to an already open shared popup.
+[React measurements](../../../tests/reference/ant-design-tooltip-popup-click.json)
+
 ## Shared tooltip for multiple triggers
 
 ```svelte
