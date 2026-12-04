@@ -50,6 +50,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Render composed file-list details and action graphics in Upload and Dragger.
 - Accept composed content in Upload and Dragger triggers.
 - Render composed node icons and switcher graphics in Tree and DirectoryTree.
+- Accept composed drag handles in Tree and DirectoryTree.
 - Render nested Splitter panel content and custom bar icons.
 - Support Slider's `vertical` prop in single and range mode.
 - Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.

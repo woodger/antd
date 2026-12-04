@@ -428,12 +428,17 @@ skips empty and invisible ranges and keeps expansion available.
 `draggable` enables HTML5 drag and drop in Tree and DirectoryTree.
 It takes a boolean, a predicate of the original data node, or
 `{ nodeDraggable, icon }`. A false predicate disables the row's
-drag start and drop handlers as upstream. The default is the
-Holder icon. `icon: false` removes the handle, and a Snippet
-replaces its content even when empty. Interactive handle
-content retains its controls and focus. Clicking a regular
-handle returns focus to the tree root. Draggable rows have
-`tabindex=-1` and add no tree Tab stops.
+drag start and drop handlers. The handle's `icon` accepts text,
+numbers, nested arrays, and Snippets. `icon: false` removes
+the handle. Other falsy values use the Holder icon. An empty
+array or a blank Snippet keeps an empty handle. The handle uses
+the switcher width by default.
+
+Interactive handle content retains its controls and focus.
+Clicking a regular handle returns focus to the tree root.
+Draggable rows have `tabindex=-1`. A drag can complete after
+the owner hides its handle. [Published React handle measurements](../../../tests/reference/ant-design-tree-drag-handle-reference.json) ·
+[Browser and hydration tests](../../../tests/browser/tree/tree-drag-handle.spec.ts)
 
 `allowDrop({ dragNode, dropNode, dropPosition })` receives original
 data objects and relative position -1, 0, or 1. Position depends

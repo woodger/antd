@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type { VirtualScrollAlign } from '../virtual-list/virtual-list.engine';
 import type { VirtualScrollOffset, VirtualScrollOffsetInfo } from '../virtual-list/virtual-list.types';
 import type { TreeMotionConfig } from './tree-motion.types';
@@ -110,9 +111,9 @@ export type TreeIconContent<Data extends object = TreeDataNode> =
 
 /** Predicate receives the original data; false disables both drag and drop on the line like Source. */
 export type TreeDraggableFn<Data extends object = TreeDataNode> = (node: Data) => boolean;
-/** False hides; handle snippet replaces Holder icon, including blank content. */
 export interface TreeDraggableConfig<Data extends object = TreeDataNode> {
-  icon?: Snippet | false | null;
+  /** False hides the handle. Other falsy values use the Holder icon. */
+  icon?: RenderEmptyContent;
   nodeDraggable?: TreeDraggableFn<Data>;
 }
 export type TreeDraggable<Data extends object = TreeDataNode> =

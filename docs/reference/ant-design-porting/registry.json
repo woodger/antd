@@ -27970,9 +27970,12 @@
             "tests/browser/tree/tree-drag.spec.ts",
             "tests/browser/tree/tree-drag-native.spec.ts",
             "tests/package/tree/tree-drag.ssr.test.ts",
+            "tests/reference/ant-design-tree-drag-handle-reference.json",
+            "tests/browser/fixtures/ant-design-tree-drag-handle-capture.mjs",
+            "tests/browser/tree/tree-drag-handle.spec.ts",
             "docs/reference/components/tree.md"
           ],
-          "note": "Draggable boolean/function/config, raw generic nodeDraggable/allowDrop, icon=false и opaque snippets, фиксированный Ant indicator, cross-level positions, RTL и captured indent. Predicate=false отключает drag и drop строки; disabled запрещает начало, targets ограничивает allowDrop. Нативные DragEvent callbacks сохраняют canonical key/state и original data, fieldNames/zero/bigint. DragNode хранит state начала drag и исходную data-ссылку, независимо от мутаций callback snapshots; dragNodesKeys собираются на начало. Uncontrolled Tree сворачивает source без onExpand; Directory сохраняет controlled wrapper. 800 ms hover вызывает onExpand, добавляя только существующую ветку с детьми; controlled ключи остаются у владельца. Данные переставляет потребитель. Native buttons, keyboard/focus, refs, themes, virtual windows и реальные mouse drags сохранены. Ant wrapper перезаписывает inherited rc dropIndicatorRender; no-op prop не добавлен. Collapse/appear motion учитывается отдельно."
+          "note": "Draggable boolean/function/config, raw generic nodeDraggable/allowDrop, icon=false и вложенное содержимое ручки, фиксированный Ant indicator, cross-level positions, RTL и captured indent. Predicate=false отключает drag и drop строки; disabled запрещает начало, targets ограничивает allowDrop. Нативные DragEvent callbacks сохраняют canonical key/state и original data, fieldNames/zero/bigint. DragNode хранит state начала drag и исходную data-ссылку, независимо от мутаций callback snapshots; dragNodesKeys собираются на начало. Uncontrolled Tree сворачивает source без onExpand; Directory сохраняет controlled wrapper. 800 ms hover вызывает onExpand, добавляя только существующую ветку с детьми; controlled ключи остаются у владельца. Данные переставляет потребитель. Native buttons, keyboard/focus, refs, themes, virtual windows и реальные mouse drags сохранены. Два одинаковых прогона UMD 6.6.8 дают 26 состояний ручки и проверяют настоящий drop после её скрытия посреди drag. Гидратация сохраняет фокус и события вложенной кнопки. Ant wrapper перезаписывает inherited rc dropIndicatorRender; no-op prop не добавлен. Collapse/appear motion учитывается отдельно."
         },
         {
           "id": "extended-api",

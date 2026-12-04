@@ -2,6 +2,7 @@
   // Coordinates visible nodes, expansion, checked state, and keyboard focus. Events get node data
   // from the current index.
   import { onDestroy, tick, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getTreePrefixCss } from './tree-prefix.engine';
@@ -144,6 +145,9 @@
   const generated = $props.id();
   let index = $derived(buildTreeEntities(treeData, fieldNames));
   let blocked = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
+  let dragHandleIcon = $derived(
+    draggable && typeof draggable === 'object' ? draggable.icon : undefined
+  );
   let selectorTabIndex = $derived(tabindex !== undefined ? tabindex : tabIndex);
   let context = $derived(_componentConfig ? config.tree : undefined);
   let semanticProps = $derived<TreeProps<Data>>({
@@ -811,11 +815,10 @@
         !end && `${componentPrefix}-indent-unit-start`,
         end && `${componentPrefix}-indent-unit-end`
       ]}></span>{/each}</span>
-    {#if draggable && !(typeof draggable === 'object' && draggable.icon === false)}
-      <span data-ant-tree-drag-handle class={`${componentPrefix}-draggable-icon`}>
-        {#if typeof draggable === 'object' && draggable.icon}{@render draggable.icon()}
-        {:else}<TreeIcon name="holder" />{/if}
-      </span>
+    {#if draggable && dragHandleIcon !== false}
+      <span data-ant-tree-drag-handle class={`${componentPrefix}-draggable-icon`}>{#if dragHandleIcon}
+        <RenderContent value={dragHandleIcon} />
+      {:else}<TreeIcon name="holder" />{/if}</span>
     {/if}
     {@render nodeSwitcher(entry, node, isLeaf)}
     {#if hasCheck}<button type="button" data-ant-tree-checkbox role="checkbox" tabindex="-1" aria-checked={node.halfChecked ? 'mixed' : node.checked} aria-labelledby={`${nodeId(entry.key)}-title`} disabled={unavailable || entry.node.disableCheckbox} class={[
