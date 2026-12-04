@@ -1326,6 +1326,11 @@
     "root": "image-semantics-fixture"
   },
   {
+    "id": "image-preview-content",
+    "module": "./ImagePreviewContentFixtures.svelte",
+    "root": "image-preview-content-fixture"
+  },
+  {
     "id": "image-container",
     "module": "./ImageContainerFixtures.svelte",
     "root": "image-container-fixture"

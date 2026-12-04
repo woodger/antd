@@ -5,12 +5,17 @@ import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-l
 import type { CSSStyle } from '../style/inline-style.types';
 import type { ImagePreviewGroupSemanticProps } from './image-preview-group.types';
 import type {
-  ImageConfig, ImagePreviewConfig, ImageSemantic, ImageSemanticProps, ImageSlots
+  ImageConfig, ImageCoverConfig, ImagePreviewConfig, ImageSemantic, ImageSemanticProps, ImageSlots
 } from './image.types';
 
 const popupKeys = ['root', 'mask', 'body', 'footer', 'actions', 'close'] as const;
 const progressKeys = ['root', 'content', 'rail', 'indicator'] as const;
 type PreviewAppearance = Pick<ImagePreviewConfig, 'mask' | 'closeIcon'>;
+
+/** Separates cover placement options from nested arrays of authored content. */
+export function isImageCoverConfig(cover: ImagePreviewConfig['cover']): cover is ImageCoverConfig {
+  return cover !== null && typeof cover === 'object' && !Array.isArray(cover);
+}
 
 /** Inherits unset preview appearance fields and preserves an explicit native closeIcon=null. */
 export function resolveImagePreviewAppearance(

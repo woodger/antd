@@ -22664,6 +22664,26 @@
           "note": "Twelve Ant Design 6.6.8 UMD cases establish the actionsRender info.icons buttons, render order, zoom bounds, group navigation and RTL glyphs. Svelte exposes the same controls as snippets, with previous and next available for groups of at least two images. The effective preview supplies built-in artwork. Top-level group icons replace that artwork in child-opened preview=false mode, with omitted, explicit undefined and partial records handled as in the source. Built-in navigation uses prev/next without deprecated left/right aliases."
         },
         {
+          "id": "preview-content",
+          "title": "Composed thumbnail cover and preview close content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/Image.svelte",
+            "src/lib/image/ImagePreview.svelte",
+            "src/lib/image/image.types.ts",
+            "src/lib/image/image-semantic.engine.ts",
+            "tests/browser/fixtures/ant-design-image-preview-content-capture.mjs",
+            "tests/reference/ant-design-image-preview-content.json",
+            "tests/package/image/image-preview-content.ssr.test.ts",
+            "tests/browser/image/image-preview-content.spec.ts",
+            "tests/browser/fixtures/image-preview-content-hydration.client.ts",
+            "tests/browser/fixtures/image-preview-content-hydration.server.ts",
+            "docs/reference/components/image.md"
+          ],
+          "note": "React 6.6.8 SSR captures cover markup, including direct zero, nested labels, hidden covers, and placement options. The React delegate treats the options object as a child when coverNode is omitted or zero. Svelte treats these cases as a placed empty or zero-valued cover. Chromium compares close controls in Image and PreviewGroup for stock artwork, empty and composed content, explicit false, and ConfigProvider overrides. The existing native null override hides the close control while the React wrapper delegates to the provider or default icon. Content changes preserve the thumbnail and focused close button. Strict hydration retains the authored cover and the thumbnail nodes and verifies open and close callbacks."
+        },
+        {
           "id": "preview-icon-prefix",
           "title": "Inherited icon namespace for Image and PreviewGroup controls",
           "state": "supported",

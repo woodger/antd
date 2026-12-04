@@ -1,7 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLImgAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { GetContainer } from '../types';
+import type { GetContainer, RenderEmptyContent } from '../types';
 import type { ImagePreviewGroupSemanticProps } from './image-preview-group.types';
 
 export interface ImageTransform {
@@ -74,6 +74,13 @@ export interface ImagePreviewRenderInfo {
   image: ImageInfo;
   actions: ImagePreviewActions;
 }
+
+/** Positions authored content on the thumbnail's preview cover. */
+export interface ImageCoverConfig {
+  coverNode?: RenderEmptyContent;
+  placement?: 'top' | 'bottom' | 'center';
+}
+
 /** Viewer settings: visibility, conversions, focus trap and render snippets. */
 export interface ImagePreviewConfig {
   /** Overrides the image source in the viewer. */
@@ -98,10 +105,12 @@ export interface ImagePreviewConfig {
   movable?: boolean;
   focusTrap?: boolean;
   mask?: boolean | { enabled?: boolean; blur?: boolean; closable?: boolean; };
-  closeIcon?: Snippet | boolean | null;
+  /** Passive button content. False and null hide the close button. */
+  closeIcon?: RenderEmptyContent;
   /** Accepted by Ant Design's preview config, whose wrapper supplies the built-in artwork. */
   icons?: ImagePreviewIcons;
-  cover?: boolean | Snippet | { coverNode?: Snippet; placement?: 'top' | 'bottom' | 'center'; };
+  /** Passive thumbnail content or placement options. False hides the cover. */
+  cover?: RenderEmptyContent | ImageCoverConfig;
   zIndex?: number;
   /** Snippet receives the original action bar and viewer context. */
   actionsRender?: Snippet<[Snippet, ImagePreviewRenderInfo]>;

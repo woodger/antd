@@ -63,10 +63,17 @@ Preview configuration includes src, alt, open, onOpenChange, afterOpenChange,
 motionName, cover, closeIcon, mask, focusTrap, movable, wheel, scaleStep, minScale,
 maxScale, and onTransform. Open remains controlled when onOpenChange is omitted.
 Without open, the component owns state.
-Programmatic open changes leave onOpenChange untouched. Cover accepts a boolean,
-snippet, or { coverNode, placement }, with top, bottom, and center placement.
-As in the 6.6.8 runtime, default cover=true creates an empty hover surface.
-CloseIcon accepts a boolean, null, or snippet. False and null hide the button.
+Programmatic open changes leave onOpenChange untouched. `preview.cover`
+accepts passive strings, numbers, snippets, and nested lists. An object with
+`coverNode` and `placement` positions the same content at the top, bottom,
+or center. The default cover is empty, `false` hides it, and `0` renders as
+text. In React 6.6.8, a placement-only object or an object with `coverNode: 0`
+causes an invalid-child error. Svelte renders the empty or zero-valued cover.
+
+`preview.closeIcon` accepts the same content for Image and Image.PreviewGroup.
+`true`, `0`, and an empty string select the stock glyph. An empty list keeps
+the accessible close button with empty content. Explicit `false` or `null`
+hides it. [React cover and close control measurements](../../../tests/reference/ant-design-image-preview-content.json)
 
 `preview.src` and `preview.alt` set the preview source and description. The
 thumbnail keeps its own source and description. Omit `preview.alt` to reuse

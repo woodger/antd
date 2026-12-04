@@ -23,6 +23,7 @@
     connectImagePreviewMotion, type ImagePreviewMotionFrame, type ImagePreviewMotionSettings
   } from './image-preview-motion.dom';
   import { checkImageSource } from './image-status.dom';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { createDialogContainer } from '../dialog/dialog-container.model.svelte.js';
   import { getDialogActiveElement } from '../dialog/dialog-focus.dom';
@@ -553,8 +554,8 @@
         <button type="button" class={[`${previewPrefix}-close`, classNames?.close]}
           style={inlineStyleText(styles?.close) || undefined}
           aria-label={context.locale.closeText} onclick={requestClose}>
-          {#if typeof appearance.closeIcon === 'function'}
-            {@render appearance.closeIcon()}
+          {#if appearance.closeIcon && appearance.closeIcon !== true}
+            <RenderContent value={appearance.closeIcon} />
           {:else if artwork.close}
             {@render artwork.close()}
           {/if}

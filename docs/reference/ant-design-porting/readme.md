@@ -380,6 +380,12 @@ the entire viewer namespace, including the empty string. CSS is scoped to
 the base and viewer pair. Separate public upstream counterparts show the
 styled result. Raw measurements preserve the upstream stylesheet omission.
 
+Image uses the same content renderer for thumbnail covers and native close
+controls. The React reference captures cover placement during SSR and checks
+local and inherited close content in both preview modes. The capture retains
+the source invalid-child cases for placement-only and zero-valued cover options.
+[Image content measurements](../../../tests/reference/ant-design-image-preview-content.json)
+
 Dropdown-prefix produces 77 trigger, menu, arrow, and status rules without
 rc-motion or upstream title flex:auto. The existing native label flex and
 min-width are preserved. Runtime separates Dropdown and menu owner namespaces

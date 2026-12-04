@@ -3,14 +3,17 @@
   // image selection.
   import { onDestroy, untrack } from 'svelte';
   import type {
-    ImageProps, ImagePreviewConfig, ImageElementData, ImageSemanticProps
+    ImageProps, ImageCoverConfig, ImagePreviewConfig, ImageElementData, ImageSemanticProps
   } from './image.types';
   import { useConfig } from '../config-provider/config-context';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { getImagePrefixCss } from './image-prefix.engine';
   import type { ImagePoint } from './image-preview.engine';
-  import { resolveImagePreviewAppearance, resolveImageSemantics } from './image-semantic.engine';
+  import {
+    isImageCoverConfig, resolveImagePreviewAppearance, resolveImageSemantics
+  } from './image-semantic.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useImageGroup } from './image-group-context';
@@ -56,6 +59,10 @@
     ...config
   });
   let appearance = $derived(resolveImagePreviewAppearance(config, context.image?.preview));
+  const cover = $derived.by<ImageCoverConfig>(() => {
+    const value = config.cover;
+    return isImageCoverConfig(value) ? value : { coverNode: value };
+  });
   let resolvedFallback = $derived(fallback ?? context.image?.fallback);
   let semanticProps = $derived<ImageSemanticProps>({
     ...attributes,
@@ -272,16 +279,10 @@
     {#if canPreview && config.cover !== false}
       <div class={[
         `${componentPrefix}-cover`,
-        `${componentPrefix}-cover-${typeof config.cover === 'object'
-          ? config.cover.placement ?? 'center'
-          : 'center'}`,
+        `${componentPrefix}-cover-${cover.placement ?? 'center'}`,
         semantics.classes.cover
       ]} style={semantics.styles.cover} aria-hidden="true">
-        {#if typeof config.cover === 'function'}
-          {@render config.cover()}
-        {:else if typeof config.cover === 'object' && config.cover.coverNode}
-          {@render config.cover.coverNode()}
-        {/if}
+        <RenderContent value={cover.coverNode} />
       </div>
     {/if}
   </svelte:element>
