@@ -970,6 +970,11 @@
     "root": "layout-suffix-fixture"
   },
   {
+    "id": "sider-owner",
+    "module": "./SiderOwnerFixture.svelte",
+    "root": "sider-owner-fixture"
+  },
+  {
     "id": "descriptions",
     "module": "./DescriptionsFixtures.svelte",
     "root": "descriptions-fixture"

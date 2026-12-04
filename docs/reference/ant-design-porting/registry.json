@@ -1953,6 +1953,21 @@
           "note": "Trigger — нативная кнопка с пассивным содержимым из текста, чисел, snippets и вложенных списков. React SSR сверяет обычный и zero-width trigger, пустой и скрытый варианты, stock glyph и вложенную разметку. trigger=null позволяет собственный внешний control. Нулевая ширина делает children inert с переносом фокуса; DOM и черновики сохраняются. Browser checks сохраняют кнопку, фокус и клавиатурные callbacks при обновлениях содержимого."
         },
         {
+          "id": "sider-owner",
+          "title": "Controlled Sider collapse and in-flight callback order",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/layout/LayoutSider.svelte",
+            "src/lib/layout/layout.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-sider-owner-capture.mjs",
+            "tests/browser/fixtures/SiderOwnerFixture.svelte",
+            "tests/browser/layout/sider-owner.spec.ts",
+            "tests/reference/ant-design-sider-owner-reference.json"
+          ],
+          "note": "Ten independently repeated Ant Design 6.6.8 profiles compare real viewport changes and trigger actions. The supplied collapsed value controls width, releasing control clears the local value, and uncontrolled choices survive owner prop updates. The original onCollapse completes the action after onBreakpoint replaces or clears callbacks, changes the media query, accepts the value, or unmounts Sider. Svelte binding cases verify rejection, early acceptance without duplicate writes, and completion after the setter replaces or unmounts the owner. SSR applies the supplied state before media subscriptions."
+        },
+        {
           "id": "sider-icon-prefix",
           "title": "Inherited icon namespace and artwork for the built-in Sider triggers",
           "state": "supported",

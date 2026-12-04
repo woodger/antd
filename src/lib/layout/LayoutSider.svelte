@@ -21,6 +21,7 @@
     children,
     prefixCls,
     collapsed = $bindable<boolean | undefined>(),
+    collapsed: providedCollapsed,
     defaultCollapsed = false,
     collapsible = false,
     reverseArrow = false,
@@ -50,8 +51,10 @@
   const componentTheme = useComponentTheme('Layout');
   const layout = useLayout();
   const id = $props.id();
-  const initial = untrack(() => defaultCollapsed);
-  let selected = $derived(collapsed ?? initial);
+  let internalCollapsed = $state<boolean | undefined>(untrack(() => defaultCollapsed));
+  let previousProvidedCollapsed = untrack(() => providedCollapsed);
+  const selected = $derived(providedCollapsed ?? internalCollapsed);
+  const responsiveBreakpoint = $derived(breakpoint);
   let below = $state(false);
   let body = $state<HTMLDivElement>();
   let button = $state<HTMLButtonElement>();
@@ -117,11 +120,19 @@
   );
   provideSider({
     get collapsed() {
-      return selected;
+      return Boolean(selected);
     }
   });
   onDestroy(() => {
     active = false;
+  });
+  $effect.pre(() => {
+    const next = providedCollapsed;
+    // rc-util resets its internal value when the owner releases control.
+    if (previousProvidedCollapsed !== undefined && next === undefined) {
+      internalCollapsed = undefined;
+    }
+    previousProvidedCollapsed = next;
   });
   $effect(() => untrack(() => layout?.register(id)));
   $effect(() => {
@@ -155,25 +166,48 @@
     });
   });
   $effect(() => {
-    const key = breakpoint;
+    // Replacing callbacks through a prop spread keeps the current media subscription.
+    const key = responsiveBreakpoint;
     if (!key) {
       return;
     }
-    return untrack(() => connectSiderBreakpoint(window, key, broken => {
-      const previous = selected;
-      below = broken;
-      onBreakpoint?.(broken);
-      if (previous !== broken)
-        collapse(broken, 'responsive');
-    }));
+    return untrack(() => connectSiderBreakpoint(window, key, handleBreakpoint));
   });
 
-  function collapse(next: boolean, source: LayoutCollapseType) {
+  function handleBreakpoint(broken: boolean) {
     if (!active) {
       return;
     }
-    collapsed = next;
-    onCollapse?.(next, source);
+    const previous = selected;
+    const notify = onCollapse;
+    below = broken;
+    onBreakpoint?.(broken);
+
+    if (previous !== broken) {
+      requestCollapse(broken, 'responsive', notify);
+    }
+  }
+
+  function handleTrigger() {
+    if (active) requestCollapse(!selected, 'clickTrigger', onCollapse);
+  }
+
+  function requestCollapse(
+    next: boolean,
+    source: LayoutCollapseType,
+    notify: LayoutSiderProps['onCollapse']
+  ) {
+    if (active && selected !== next) {
+      const uncontrolled = providedCollapsed === undefined;
+      collapsed = next;
+      // The bound setter can reject the assignment or take control during delivery.
+      if (active && uncontrolled && providedCollapsed === undefined && collapsed === next) {
+        internalCollapsed = next;
+      }
+    }
+
+    // The original request can finish after a callback has replaced or removed the owner.
+    notify?.(next, source);
   }
 </script>
 
@@ -222,7 +256,7 @@
             : 'left'}`
           : `${componentPrefix}-trigger`}
       style={zeroTrigger ? triggerStyle : `width:${actualWidth}`}
-      onclick={() => collapse(!selected, 'clickTrigger')}>
+      onclick={handleTrigger}>
       {#if trigger}<RenderContent value={trigger} />
       {:else}<OutlinedIcon name={triggerIcon} />{/if}
     </button>

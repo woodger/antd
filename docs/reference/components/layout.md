@@ -44,8 +44,20 @@ calculated properties replace matching keys in their original order.
 `null` or `''` clears a value from an earlier authored layer.
 [Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-layout-css-object-reference.json) · [Browser and hydration test](../../../tests/browser/layout/layout-css-object.spec.ts)
 
-`collapsed` supports binding. `onCollapse(next, source)` is called on a click
-or responsive change with `source` set to `clickTrigger` or `responsive`.
+`collapsed` controls the displayed state and supports binding. The trigger
+and breakpoint request changes through `onCollapse(next, source)` with
+`clickTrigger` or `responsive`. The controlled value determines the width
+until the owner accepts a request. `defaultCollapsed` sets the initial
+local state. Removing a defined `collapsed` prop returns the Sider to
+its expanded state.
+
+A breakpoint reports `onBreakpoint` before requesting collapse. Sider
+completes the request with the value and `onCollapse` callback captured
+at the start of the action, including when the owner replaces the callback
+or removes the Sider. A binding receives the requested value before
+`onCollapse`. When `onBreakpoint` already supplied that value, the request
+finishes without a second binding assignment. [React measurements](../../../tests/reference/ant-design-sider-owner-reference.json)
+
 The children's DOM and drafts persist. `trigger` accepts passive text, numbers,
 Snippets, and nested lists inside the native button. A direct `false`, `0`,
 or `''` uses the stock glyph. `true` and an empty list keep the button and its
@@ -65,6 +77,7 @@ and sidebar draft. [React icon measurements](../../../tests/reference/ant-design
 
 `breakpoint` subscribes to one `MediaQueryList`, reports the initial and
 updated state through `onBreakpoint`, and calls `onCollapse` when needed.
+Sider keeps that subscription while the owner updates other props.
 The listener is cleaned up when the breakpoint changes or the component
 unmounts, and late events are ignored. The thresholds come from
 `Sider.tsx`: `xs=479.98`, `sm=575.98`, `md=767.98`, `lg=991.98`,
