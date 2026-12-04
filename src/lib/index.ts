@@ -200,6 +200,7 @@ export type {
   TreeBasicDataNode,
   TreeFieldDataNode,
   TreeTitleContent,
+  TreeIconContent,
   TreeSemanticName,
   TreeClassNames,
   TreeStyles,

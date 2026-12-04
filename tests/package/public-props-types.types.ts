@@ -1,3 +1,4 @@
+import type { Snippet } from 'svelte';
 import { expectTypeOf } from 'vitest';
 import type {
   Alert, CascaderAutoProps, CascaderPanelAutoProps, CheckableTag, CheckableTagGroup,
@@ -40,7 +41,10 @@ expectTypeOf<TableColumnProps>().toEqualTypeOf<
 
 type Folder = { key: string; path: string };
 type TreeSwitcher = GetProp<typeof Tree<Folder>, 'switcherIcon'>;
-expectTypeOf<TreeNodeProps<Folder>>().toEqualTypeOf<Parameters<TreeSwitcher>[0]>();
+type TreeSwitcherSnippet = Extract<TreeSwitcher, Snippet<[TreeNodeProps<Folder>]>>;
+type TreeSwitcherRenderer = Extract<TreeSwitcher, { render: unknown }>['render'];
+expectTypeOf<TreeNodeProps<Folder>>().toEqualTypeOf<Parameters<TreeSwitcherSnippet>[0]>();
+expectTypeOf<TreeNodeProps<Folder>>().toEqualTypeOf<Parameters<TreeSwitcherRenderer>[0]>();
 expectTypeOf<TreeUseTreeConfig>().toEqualTypeOf<NonNullable<Parameters<typeof createTree>[1]>>();
 expectTypeOf<DraggerProps<{ url: string }>>()
   .toEqualTypeOf<GetProps<typeof UploadDragger<{ url: string }>>>();

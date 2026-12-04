@@ -28156,7 +28156,7 @@
         },
         {
           "id": "node-renderers-hover",
-          "title": "Switcher отдельных узлов, leaf snippets и hover callbacks",
+          "title": "Node icons, switcher content and hover callbacks",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -28168,9 +28168,13 @@
             "tests/browser/tree-node-renderers-metrics.ts",
             "tests/browser/tree/tree-node-renderers.spec.ts",
             "tests/package/tree/tree-node-renderers.ssr.test.ts",
+            "tests/reference/ant-design-tree-graphics-reference.json",
+            "tests/browser/fixtures/ant-design-tree-graphics-capture.mjs",
+            "tests/browser/tree/tree-graphics.spec.ts",
+            "tests/package/tree/tree-graphics.ssr.test.ts",
             "docs/reference/components/tree.md"
           ],
-          "note": "TreeDataNode.switcherIcon перекрывает общий Ant switcher, loading и leaf line; действует также на листья. Общий renderer уступает loading, showLine.showLeafIcon принимает snippet и не возвращается к fallback при пустом содержимом. Snippet получает вычисленный isLeaf; данные onMouseEnter/onMouseLeave сохраняют исходный флаг и актуальные состояния, disabled не отключает hover, pointer на switcher не вызывает node content callback. 14 исходных UMD6.6.8 / rc-tree1.4.0 конфигураций повторены побайтно: text/element/empty, loading, RTL/local prefix и DirectoryTree; snapshots включают callback order, renderer flags, содержимое, font-size и text-align switcher. Сброс native button styles не перекрывает source центрирование switcher; content сохраняет text-align:inherit. Native controls/ARIA, class/value/refs и DOM/focus сохраняются. Snippets остаются opaque Svelte content без ReactElement cloning; пустой snippet сохраняет native wrapper, React-specific false-return removal не является отдельным Native snippet API. Расширенный virtual/drag/motion API остаётся отдельным объёмом. Исходное retained-node disposal observation подтверждает отсутствие hover после unmount. Native guard не публикует callbacks от удержанного detached DOM."
+          "note": "TreeDataNode.switcherIcon перекрывает общий Ant switcher, loading и leaf line; действует также на листья. Общий renderer уступает loading; showLine.showLeafIcon принимает вложенные данные или Snippet. Snippet получает вычисленный isLeaf; данные onMouseEnter/onMouseLeave сохраняют исходный флаг и актуальные состояния, disabled не отключает hover, pointer на switcher не вызывает node content callback. 14 исходных UMD6.6.8 / rc-tree1.4.0 конфигураций фиксируют text/element/empty, loading, RTL/local prefix, DirectoryTree, callbacks и CSS. Два одинаковых прогона добавляют 20 состояний icon и switcher, включая zero, null, empty-array, render, изменение isLeaf во время загрузки и её завершение. У собственного render=false скрывается pointer switcher с сохранением клавиатурного раскрытия. Пустой Snippet держит Svelte-контейнер и свои классы. Native controls и focus покрыты в браузере и при строгой гидратации. Retained-node disposal observation подтверждает отсутствие hover после unmount."
         },
         {
           "id": "data-model-get-path",

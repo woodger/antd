@@ -236,13 +236,29 @@ RTL and prefix, and schema changes.
 [27 raw UMD scenarios and an observation](../../../tests/browser/fixtures/ant-design-tree-fields-reference.json) ·
 [Browser tests](../../../tests/browser/tree/tree-fields.spec.ts) · [SSR tests](../../../tests/package/tree/tree-fields.ssr.test.ts) · [Typed records](../../../tests/browser/fixtures/TreeGenericFields.svelte)
 
-`TreeDataNode.switcherIcon` sets the switcher for a node, including a
-leaf, and takes precedence over the shared renderer, lines, and
-loading icon. The shared `switcherIcon` applies to branches after
-loading. `showLine.showLeafIcon` also accepts a Snippet. Renderers
-receive calculated `isLeaf`. An empty Snippet leaves the native
-switcher without content. Snippet classes and content are kept
-without cloning React elements. `onMouseEnter` and `onMouseLeave`
+`icon`, `switcherIcon`, and `showLine.showLeafIcon` accept text,
+numbers, nested arrays, and Snippets. Use `{ render: (node) => content }`
+to compute a value from the current node. Branch and leaf switcher
+renderers receive the calculated `isLeaf`.
+
+A truthy `TreeDataNode.switcherIcon` takes precedence over the shared
+renderer, lines, and loading graphic. A node's `render` result of
+`false` hides its pointer switcher. The branch still responds to
+keyboard expansion. A shared `switcherIcon` applies to branches
+after loading. Its `undefined` result uses the default, and `0`
+renders as text. An empty Snippet retains the switcher and its
+authored classes.
+
+Use a Snippet in `switcherLoadingIcon` to supply custom loading
+markup. Scalar and array values keep the standard spinner.
+DirectoryTree uses its folder and file icons when `icon` is
+undefined. With `icon={null}`, the standard node icon slot is empty.
+
+[Published React graphics measurements](../../../tests/reference/ant-design-tree-graphics-reference.json) ·
+[Browser and hydration tests](../../../tests/browser/tree/tree-graphics.spec.ts) ·
+[Package SSR tests](../../../tests/package/tree/tree-graphics.ssr.test.ts)
+
+`onMouseEnter` and `onMouseLeave`
 receive `{event,node}` when entering or leaving row content,
 including disabled rows. Hovering the switcher is outside the row
 content. The event node keeps the original `isLeaf` and current

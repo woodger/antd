@@ -11,6 +11,7 @@
     TreeDataNode,
     TreeKey,
     TreeEventNode,
+    TreeIconContent,
     TreeCheckedKeys,
     TreeScrollConfig
   } from './tree.types';
@@ -376,6 +377,13 @@
   function leaf(entry: Entry) {
     return treeLeaf(entry.node, Boolean(loadData), actualLoaded.includes(entry.key), fieldNames);
   }
+  /** Computes value-based icons and leaves Snippets for the renderer. */
+  function resolveIcon(content: TreeIconContent<Data>, node: TreeEventNode<Data>) {
+    if (typeof content === 'object' && content !== null && 'render' in content) {
+      return content.render(node);
+    }
+    return content;
+  }
   function setActive(key: TreeKey | null) {
     if (active === key) {
       return;
@@ -694,6 +702,59 @@
   [data-ant-tree-checkbox]:focus-visible { outline:2px solid var(--ant-color-primary); }
   [data-ant-tree-switcher]:focus-visible { outline:2px solid var(--ant-color-primary); }
 </style>
+{#snippet nodeSwitcher(entry: Entry, node: TreeEventNode<Data>, isLeaf: boolean)}
+  {@const switcherNode = { ...node, isLeaf }}
+  {@const own = entry.node.switcherIcon}
+  {@const ownContent = own ? resolveIcon(own, switcherNode) : undefined}
+  {#snippet graphic()}
+    {#if own}<TreeTitle value={ownContent} node={switcherNode} />
+    {:else if node.loading}
+      {#if typeof switcherLoadingIcon === 'function'}{@render switcherLoadingIcon(node)}
+      {:else}<TreeIcon name="loading" class={`${componentPrefix}-switcher-loading-icon`} />{/if}
+    {:else if isLeaf}
+      {#if showLine}
+        {@const leafIcon = typeof showLine === 'object' ? showLine.showLeafIcon : undefined}
+        {#if leafIcon === true}<TreeIcon name="file" class={`${componentPrefix}-switcher-line-icon`} />
+        {:else if leafIcon}<TreeTitle value={resolveIcon(leafIcon, switcherNode)} node={switcherNode} />
+        {:else}<span class={`${componentPrefix}-switcher-leaf-line`}></span>{/if}
+      {/if}
+    {:else}
+      {@const content = resolveIcon(switcherIcon, switcherNode)}
+      {#if content !== undefined}<TreeTitle value={content} node={switcherNode} />
+      {:else if showLine}<TreeIcon name={node.expanded ? 'minus-square' : 'plus-square'}
+        class={`${componentPrefix}-switcher-line-icon`} />
+      {:else}<TreeIcon name="caret-down" class={`${componentPrefix}-switcher-icon`} />{/if}
+    {/if}
+  {/snippet}
+  {#if ownContent !== false}
+    {#if isLeaf}<span data-ant-tree-switcher class={[
+        `${componentPrefix}-switcher`,
+        `${componentPrefix}-switcher-noop`,
+        classes.itemSwitcher
+      ]} style={slots.itemSwitcher} aria-hidden="true">{@render graphic()}</span>
+    {:else}<button type="button" data-ant-tree-switcher tabindex="-1" class={[
+        `${componentPrefix}-switcher`,
+        `${componentPrefix}-switcher_${node.expanded ? 'open' : 'close'}`,
+        classes.itemSwitcher
+      ]} style={slots.itemSwitcher} aria-label={node.expanded
+        ? config.locale.tree?.collapse ?? 'Collapse'
+        : config.locale.tree?.expand ?? 'Expand'} aria-expanded={node.expanded}
+      onmousedown={rowMouseDown} onclick={event => expand(entry, event)}>{@render graphic()}</button>{/if}
+  {/if}
+{/snippet}
+{#snippet nodeIcon(entry: Entry, node: TreeEventNode<Data>, isLeaf: boolean)}
+  {#if showIcon || loadData && node.loading}
+    {@const content = showIcon ? entry.node.icon || icon : undefined}
+    {@const state = isLeaf ? 'docu' : node.expanded ? 'open' : 'close'}
+    <span class={[
+      `${componentPrefix}-iconEle`,
+      `${componentPrefix}-icon__${content ? 'customize' : state}`,
+      node.loading && !content && `${componentPrefix}-icon_loading`,
+      classes.itemIcon
+    ]} style={slots.itemIcon}>{#if content}<TreeTitle value={resolveIcon(content, node)}
+      {node} />{/if}</span>
+  {/if}
+{/snippet}
 {#snippet row(entry: Entry, nested = false)}
   {@const node = eventNode(entry)}
   {@const title = getTreeNodeTitle<Data>(entry.node, fieldNames, titleRender)}
@@ -756,18 +817,7 @@
         {:else}<TreeIcon name="holder" />{/if}
       </span>
     {/if}
-    {#if isLeaf}<span data-ant-tree-switcher class={[`${componentPrefix}-switcher ${componentPrefix}-switcher-noop`, classes.itemSwitcher]} style={slots.itemSwitcher} aria-hidden="true">{#if entry.node.switcherIcon}{@render entry.node.switcherIcon({ ...node, isLeaf })}{:else if showLine}{#if typeof showLine === 'object' && typeof showLine.showLeafIcon === 'function'}{@render showLine.showLeafIcon({ ...node, isLeaf })}{:else if typeof showLine === 'object' && showLine.showLeafIcon}<TreeIcon name="file" class={`${componentPrefix}-switcher-line-icon`} />{:else}<span class={`${componentPrefix}-switcher-leaf-line`}></span>{/if}{/if}</span>
-    {:else}<button type="button" data-ant-tree-switcher tabindex="-1" class={[
-        `${componentPrefix}-switcher`,
-        `${componentPrefix}-switcher_${node.expanded ? 'open' : 'close'}`,
-        classes.itemSwitcher
-      ]} style={slots.itemSwitcher} aria-label={node.expanded
-          ? config.locale.tree?.collapse ?? 'Collapse'
-          : config.locale.tree?.expand ?? 'Expand'} aria-expanded={node.expanded} onmousedown={rowMouseDown} onclick={event => expand(entry, event)}>{#if entry.node.switcherIcon}{@render entry.node.switcherIcon({ ...node, isLeaf })}{:else if node.loading}{#if switcherLoadingIcon}{@render switcherLoadingIcon(node)}{:else}<TreeIcon name="loading" class={`${componentPrefix}-switcher-loading-icon`} />{/if}{:else if switcherIcon}{@render switcherIcon({ ...node, isLeaf })}{:else}<TreeIcon name={showLine
-            ? (node.expanded ? 'minus-square' : 'plus-square')
-            : 'caret-down'} class={showLine
-            ? `${componentPrefix}-switcher-line-icon`
-            : `${componentPrefix}-switcher-icon`} />{/if}</button>{/if}
+    {@render nodeSwitcher(entry, node, isLeaf)}
     {#if hasCheck}<button type="button" data-ant-tree-checkbox role="checkbox" tabindex="-1" aria-checked={node.halfChecked ? 'mixed' : node.checked} aria-labelledby={`${nodeId(entry.key)}-title`} disabled={unavailable || entry.node.disableCheckbox} class={[
         `${componentPrefix}-checkbox`,
         node.checked && `${componentPrefix}-checkbox-checked`,
@@ -792,13 +842,7 @@
             onRightClick({ event, node });
           }
         }}>
-      {#if showIcon || loadData && node.loading}<span class={[
-          `${componentPrefix}-iconEle`,
-          `${componentPrefix}-icon__${showIcon && (entry.node.icon || icon) ? 'customize' : isLeaf ? 'docu' : node.expanded ? 'open' : 'close'}`,
-          node.loading && !(showIcon && (entry.node.icon || icon))
-            && `${componentPrefix}-icon_loading`,
-          classes.itemIcon
-        ]} style={slots.itemIcon}>{#if showIcon && entry.node.icon}{@render entry.node.icon(node)}{:else if showIcon && icon}{@render icon(node)}{/if}</span>{/if}
+      {@render nodeIcon(entry, node, isLeaf)}
       <span id={`${nodeId(entry.key)}-title`} class={[`${componentPrefix}-title`, classes.itemTitle]} style={slots.itemTitle}>{#if typeof title === 'function'}{@render title(entry.node)}{:else}<TreeTitle value={title} node={entry.node} />{/if}</span>
       {#if draggable && !entry.node.disabled && drag.target?.dragOverNodeKey === entry.key}
         <span class={`${componentPrefix}-drop-indicator`} style={drag.indicatorStyle}
