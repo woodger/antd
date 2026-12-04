@@ -14788,12 +14788,15 @@
             "tests/reference/ant-design-choice-popup-padding-observation.json",
             "tests/reference/ant-design-choice-popup-content-observation.json",
             "tests/browser/select/select-press-events.spec.ts",
+            "tests/browser/select/select-option-focus.spec.ts",
+            "tests/browser/fixtures/ant-design-select-option-focus-reference.json",
+            "tests/browser/fixtures/ant-design-select-option-focus-capture.mjs",
             "tests/browser/popup/choice-popup-padding.spec.ts",
             "tests/browser/popup/choice-popup-content.spec.ts",
             "tests/package/select/select-press-events.ssr.test.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Pinned React traces cover the standard input, an authored textarea, nested popups, affixes, clear, an empty menu, a custom footer, a replacement root, and touch. The public press follows opening logic at the selector and precedes selection in the native popover. A nested option activation stays out of the selector click even when onChange detaches the popup. Native events still bubble to authored root handlers according to DOM placement. Tests also cover native cancellation, controlled opening rejection, callback replacement, and SSR. Seven repeated popup padding profiles verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility. Authored content retains its native click and takes focus within the open popup. Moving focus into the popup clears uncontrolled multiple search, and leaving the popup defers close."
+          "note": "Pinned React traces cover the standard input, an authored textarea, nested popups, affixes, clear, an empty menu, a custom footer, a replacement root, and touch. The public press follows opening logic at the selector and precedes selection in the native popover. A nested option activation stays out of the selector click even when onChange detaches the popup. Native events still bubble to authored root handlers according to DOM placement. Tests also cover native cancellation, controlled opening rejection, callback replacement, and SSR. Seven repeated popup padding profiles verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility. Authored content retains its native click and takes focus within the open popup. Moving focus into the popup clears uncontrolled multiple search, and leaving the popup defers close. Two matching Ant Design 6.6.8 runs in each of the three selection modes confirm that pressing an option keeps either the editor or the external control focused. Activating a focused native option still returns focus to the standard editor."
         },
         {
           "id": "selection-callback-owner",

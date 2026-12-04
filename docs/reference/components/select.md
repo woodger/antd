@@ -498,9 +498,11 @@ DOM boundary.
 `onMouseDown` reports a press at the standard selector after opening
 logic, and inside the popover content before option selection. A selector
 press that closes the menu reports the press before the close. Mouse and
-touch selection keep focus in the editor. Focusable content supplied by
-`popupRender` can receive focus, and native editor handlers keep their
-own targets and cancellation.
+touch selection preserve the current focus. An explicitly focused native
+option returns focus to the standard editor on selection. Focusable content
+supplied by `popupRender` can receive focus, and native editor handlers keep
+their own targets and cancellation.
+[Option focus reference](../../../tests/browser/fixtures/ant-design-select-option-focus-reference.json)
 
 A press on authored popup content can blur the editor and still deliver
 the content's click with the panel open. In `multiple` mode, moving focus

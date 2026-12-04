@@ -22,7 +22,7 @@
   import type { SelectOptionListItem, SelectOptionListRenderInfo } from './select-option-list.types';
   import { createSelectActive } from './select-active.model.svelte';
   import { dismissSelectEditorEscape, selectPlatformKeyOffset } from './select-keyboard.dom';
-  import { connectPopup } from '../popup/popup.dom';
+  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
@@ -1606,9 +1606,16 @@
     chosenValue: RawValue | undefined;
     data: OptionType | undefined;
     usesCustomComponent: boolean;
+    restoreEditorFocus: boolean;
   };
 
-  function choose(option: Row | undefined) {
+  function chooseFromRow(option: Row, row: HTMLButtonElement) {
+    // An option press preserves the current focus. A focused native row may disappear on selection.
+    const focused = getPopupActiveElement(row);
+    choose(option, row.contains(focused));
+  }
+
+  function choose(option: Row | undefined, restoreEditorFocus = true) {
     if (resolvedDisabled || option && (option.group || option.value === undefined
       || isSelectOptionDisabled(option.data.disabled, selectedKeys.has(option.value), countReached))) {
       return;
@@ -1616,7 +1623,13 @@
     const usesCustomComponent = Boolean(rootSlot || inputSlot);
     const chosenValue = option?.value;
     const data = chosenValue === undefined ? undefined : optionData(chosenValue);
-    const choice = { hasOption: Boolean(option), chosenValue, data, usesCustomComponent };
+    const choice = {
+      hasOption: Boolean(option),
+      chosenValue,
+      data,
+      usesCustomComponent,
+      restoreEditorFocus: restoreEditorFocus && !usesCustomComponent
+    };
 
     if (multiple) {
       chooseMultiple(choice);
@@ -1626,7 +1639,7 @@
     chooseSingle(choice);
   }
 
-  function chooseMultiple({ hasOption, chosenValue, data, usesCustomComponent }: SelectionChoice) {
+  function chooseMultiple({ hasOption, chosenValue, data, restoreEditorFocus }: SelectionChoice) {
     const next = new Set(selectedValues);
     const clearQuery = tagMode && !hasOption && Boolean(search);
     const onClearSearch = clearQuery ? searchCallback : undefined;
@@ -1663,12 +1676,18 @@
       internalSearch = '';
     }
     onClearSearch?.('');
-    if (!usesCustomComponent) {
+    if (restoreEditorFocus) {
       control?.focus();
     }
   }
 
-  function chooseSingle({ hasOption, chosenValue, data, usesCustomComponent }: SelectionChoice) {
+  function chooseSingle({
+    hasOption,
+    chosenValue,
+    data,
+    usesCustomComponent,
+    restoreEditorFocus
+  }: SelectionChoice) {
     const changed = chosenValue !== selectedRaw;
     const callback = onChange as
       ((value: unknown, option: OptionSnapshot | undefined) => void) | undefined;
@@ -1721,7 +1740,9 @@
     }
     else {
       setOpen(false);
-      control?.focus();
+      if (restoreEditorFocus) {
+        control?.focus();
+      }
     }
   }
 
@@ -2560,7 +2581,7 @@
               if (typeof handler === 'function') handler(event);
               if (!rowDisabled && index !== activeIndex) activate(index);
             }}
-          onclick={() => choose(option)}
+          onclick={event => chooseFromRow(option, event.currentTarget)}
         >
           <span class={`${prefix}-item-option-content`}>{#if renderOption}{@render renderOption(getRenderOption(option), { index })}{:else}<RenderContent value={content as RenderEmptyContent} />{/if}</span>{#if menuIcon.visible}<span {...{ class: `${prefix}-item-option-state`, unselectable: 'on', 'aria-hidden': 'true', style: 'user-select: none;', onmousedown: menuMouseDown }}>{#if menuIcon.fallback}<span class={`${prefix}-item-option-state-icon`}><RenderContent value={menuIcon.content} /></span>{:else}<RenderContent value={menuIcon.content} />{/if}</span>{/if}
         </button>
