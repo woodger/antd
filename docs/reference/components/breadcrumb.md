@@ -87,12 +87,18 @@ upstream. Nested items use the Dropdown menu entry contract.
 default. `dropdownIcon` resolves from the local prop, then
 `ConfigProvider.breadcrumb.dropdownIcon`, then the standard arrow.
 `null` and `undefined` fall through, `false` hides it, and `0` renders.
+With a click trigger, the arrow toggles the menu on its own. The
+title link handles navigation and the title control runs `onClick`.
+The `-overlay-link` class covers the full trigger. Dropdown aligns
+to that area and returns focus to the title control when Escape
+closes the menu.
 Native links support Enter, Space, callbacks, typeahead, and disabled
 state. Selection, `preventDefault`, and popup behavior follow
 Dropdown. Theme, compact mode, and RTL come from ConfigProvider.
 [Structured content tests](../../../tests/browser/breadcrumb/breadcrumb-content.spec.ts)
 [Dropdown menu](dropdown.md) ·
 [React reference](../../../tests/reference/ant-design-breadcrumb-menu-reference.json) ·
+[React trigger traces](../../../tests/reference/ant-design-breadcrumb-trigger-reference.json) ·
 [Browser checks](../../../tests/browser/breadcrumb/breadcrumb-menu.spec.ts)
 
 The standard arrow follows `ConfigProvider.iconPrefixCls` and uses the global

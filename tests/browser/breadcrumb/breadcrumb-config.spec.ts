@@ -77,7 +77,8 @@ test('Breadcrumb configured icon updates preserve the open native menu and its k
     await page.getByRole('combobox', { name: 'Breadcrumb config preset', exact: true })
       .selectOption('context-defaults');
     const root = page.locator('.breadcrumb-config-main .ant-breadcrumb');
-    const trigger = root.getByRole('link', { name: 'Section C', exact: true });
+    const trigger = root.getByRole('link', { name: 'Section', exact: true });
+    await expect(root.locator('.ant-breadcrumb-overlay-link')).toHaveText(/^Section\s*C$/);
     await trigger.focus();
     await trigger.press('ArrowDown');
     const entry = page.getByRole('menuitem', { name: 'Menu entry', exact: true });
@@ -94,5 +95,5 @@ test('Breadcrumb configured icon updates preserve the open native menu and its k
 
     await expect(page.getByLabel('Configured Breadcrumb menu clicks', { exact: true })).toHaveText('1');
     await expect(entry).toBeHidden();
-    await expect(root.getByRole('link', { name: 'Section U', exact: true })).toBeFocused();
+    await expect(trigger).toBeFocused();
   });

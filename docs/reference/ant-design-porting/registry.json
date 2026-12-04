@@ -3327,9 +3327,13 @@
             "src/lib/dropdown/dropdown.ssr.test.ts",
             "tests/browser/breadcrumb/breadcrumb.spec.ts",
             "tests/browser/dropdown/dropdown.spec.ts",
-            "tests/browser/breadcrumb/breadcrumb-alignment.spec.ts"
+            "tests/browser/breadcrumb/breadcrumb-alignment.spec.ts",
+            "tests/browser/breadcrumb/breadcrumb-menu.spec.ts",
+            "tests/browser/fixtures/ant-design-breadcrumb-trigger-capture.mjs",
+            "tests/reference/ant-design-breadcrumb-trigger-reference.json",
+            "tests/package/breadcrumb/breadcrumb-menu.ssr.test.ts"
           ],
-          "note": "Dropdown получает нативный href/target/rel вместо вложенного interactive label. Нативные кнопки вместо clickable span без href. Custom itemRender перенаправляет программный возврат фокуса из overlay span в первый доступный нативный control без дополнительной остановки Tab; общий Dropdown не меняется."
+          "note": "Команды Dropdown получают нативный href/target/rel. Нативные кнопки вместо clickable span без href. Два прогона UMD 6.6.8 сверяют щелчки по обычной и пользовательской стрелкам и по заголовку, href и порядок callbacks. Стрелка отдельно открывает меню у ссылки и кнопки с обработчиком. Dropdown выравнивает popup по общей области, а ARIA и возврат фокуса привязаны к заголовку. Custom itemRender перенаправляет программный возврат фокуса из overlay span в первый доступный нативный control без дополнительной остановки Tab."
         },
         {
           "id": "global-config",
@@ -3364,7 +3368,7 @@
             "tests/browser/fixtures/ant-design-breadcrumb-metrics.json",
             "docs/reference/theme-context.md"
           ],
-          "note": "Семь defaults, aliases и отдельные algorithms, zero/undefined/negative, runtime CSS lengths и custom CSS prefix/hash. Scoped declarations и 34 computed metric sets для 17 тем: LTR/RTL root, ссылки/иконки/разделители/последний пункт, overlay/стрелка, hover/focus и Dropdown links. Девять дополнительных сочетаний rich title, default/SVG/anticon/text dropdownIcon, последнего пункта и semantic color. Нативный trigger-link сохраняется: отдельный span текста воспроизводит независимые от стрелки color/padding/margins исходной вложенной ссылки. Semantic/plain styles сохраняют приоритет; Dropdown/Menu scopes отделяют aliases popup, автоматическая высота его ссылок перекрывает ancestor Breadcrumb height. Обновления сохраняют DOM/focus, navigation и callbacks; native-only темы и существующие Svelte contracts сохранены."
+          "note": "Семь defaults, aliases и отдельные algorithms, zero/undefined/negative, runtime CSS lengths и custom CSS prefix/hash. Scoped declarations и 34 computed metric sets для 17 тем: LTR/RTL root, ссылки/иконки/разделители/последний пункт, overlay/стрелка, hover/focus и Dropdown links. Девять дополнительных сочетаний rich title, default/SVG/anticon/text dropdownIcon, последнего пункта и semantic color. Ссылка заголовка и стрелка получают независимые color/padding/margins. Semantic/plain styles сохраняют приоритет; Dropdown/Menu scopes отделяют aliases popup, автоматическая высота его ссылок перекрывает ancestor Breadcrumb height. Обновления сохраняют DOM/focus, navigation и callbacks; native-only темы и существующие Svelte contracts сохранены."
         },
         {
           "id": "link-decoration-reset",

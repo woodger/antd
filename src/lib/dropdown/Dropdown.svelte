@@ -107,6 +107,7 @@
   let isOpen = $derived(providedOpen === undefined ? internalOpen : providedOpen ?? initialDefault);
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
+  let positionAnchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
   let list = $state<HTMLUListElement>();
   const registeredMenus = new Set<DropdownMenuView>();
@@ -280,15 +281,28 @@
       return;
     }
 
+    let observed: Element | undefined;
+    const alignToWrapper = 'data-ant-dropdown-align-to-wrapper';
+
     const update = () => {
       const triggerNode = element.firstElementChild ?? element;
+      if (triggerNode !== observed) {
+        observer.disconnect();
+        observer.observe(element, { childList: true });
+        if (triggerNode !== element) {
+          observer.observe(triggerNode, { attributeFilter: [alignToWrapper] });
+        }
+        observed = triggerNode;
+      }
+
+      // A composite trigger positions the panel against the whole wrapper, with ARIA on its control.
+      positionAnchor = triggerNode.hasAttribute(alignToWrapper) ? element : triggerNode;
       anchor = triggerNode;
       ref = triggerNode;
     };
 
-    update();
     const observer = new MutationObserver(update);
-    observer.observe(element, { childList: true });
+    update();
     return () => {
       observer.disconnect();
       ref = undefined;
@@ -354,7 +368,7 @@
 
   $effect(() => {
     const surface = popup;
-    const source = anchor;
+    const source = positionAnchor;
     if (!surface || !source || !presented) {
       return;
     }

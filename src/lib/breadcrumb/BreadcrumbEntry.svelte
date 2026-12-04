@@ -32,6 +32,13 @@
   const usesDefaultIcons = $derived(config.iconPrefixCls === defaultIconPrefix);
   let attributes = $derived(breadcrumbAttributes(entry.item));
   let menu = $derived(breadcrumbDropdownMenu(entry.item.menu, entry.href));
+  const separateArrow = $derived(Boolean(entry.item.menu && !itemRender
+    && (entry.href !== undefined || entry.item.onClick)));
+  const triggerClass = $derived([
+    'breadcrumb-dropdown-trigger',
+    separateArrow && `${prefixCls}-overlay-link`,
+    entry.item.dropdownProps?.class
+  ].filter(Boolean).join(' '));
 </script>
 
 <style>
@@ -48,25 +55,21 @@
     outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
     outline-offset: 1px;
   }
+  /* The enclosing trigger supplies the padding when the title and arrow are siblings. */
+  button[data-ant-dropdown-align-to-wrapper] { padding: 0; }
   /* The Svelte Dropdown wrapper preserves the baseline of adjacent items. */
   [data-ant-breadcrumb-item] > :global(.breadcrumb-dropdown-trigger) { vertical-align: baseline; }
+  /* The overlay's negative margins must leave room for the title and arrow on one line. */
+  [data-ant-breadcrumb-item]
+    > :global(.breadcrumb-dropdown-trigger:has(> [data-ant-dropdown-align-to-wrapper])) {
+    max-width: none;
+  }
   /* Keep the stock size and baseline with prebuilt styles as well. */
   [data-ant-breadcrumb-item] :global(.breadcrumb-arrow) {
     margin-inline-start: var(--ant-margin-xxs);
     font-size: var(--ant-font-size-icon);
     vertical-align: baseline;
   }
-  /* Upstream, the link text and arrow inherit their colors from different elements. */
-  :global(.ant-breadcrumb-source-theme) a[data-ant-breadcrumb-overlay] { color: inherit; }
-  :global(.ant-breadcrumb-source-theme) a[data-ant-breadcrumb-overlay] > .breadcrumb-overlay-title {
-    color: var(--ant-breadcrumb-link-color);
-    display: inline-block;
-    box-sizing: border-box;
-    height: var(--ant-font-height);
-    padding: 0 var(--ant-padding-xxs);
-    margin-inline: calc(var(--ant-margin-xxs) * -1);
-  }
-  :global(.ant-breadcrumb-source-theme) a[data-ant-breadcrumb-overlay]:hover, :global(.ant-breadcrumb-source-theme) a[data-ant-breadcrumb-overlay]:hover > .breadcrumb-overlay-title { color: var(--ant-breadcrumb-link-hover-color); }
   :global(.ant-breadcrumb-source-theme) [data-ant-breadcrumb-item] :global(.breadcrumb-arrow) {
     vertical-align: -0.125em;
   }
@@ -79,7 +82,7 @@
   .breadcrumb-overlay-title > :global(svg + :is(span, a)) {
     margin-inline-start: var(--ant-margin-xxs);
   }
-  :global(.ant-breadcrumb-source-theme) :is(a, button)[data-ant-breadcrumb-overlay] > :global(svg) {
+  :global(.ant-breadcrumb-source-theme) button[data-ant-breadcrumb-overlay] > :global(svg) {
     display: inline;
     vertical-align: baseline;
     margin-block-end: 0;
@@ -99,6 +102,11 @@
   <span class="breadcrumb-overlay-title" class:breadcrumb-default-icons={usesDefaultIcons}>{@render value(entry.title)}</span>
 {/snippet}
 {#snippet link(overlay: boolean)}
+  {@const linkClasses = [
+    `${prefixCls}-link`,
+    overlay && `${prefixCls}-overlay-link`,
+    entry.item.class
+  ]}
   {#if itemRender}
     {#if overlay}<span class={`${prefixCls}-overlay-link`} data-ant-breadcrumb-overlay tabindex="-1"
       onfocus={event => {
@@ -107,20 +115,18 @@
       }}>{@render itemRender(entry.item, params, routes, entry.paths)}{@render arrow()}</span>
     {:else}{@render itemRender(entry.item, params, routes, entry.paths)}{/if}
   {:else if entry.href !== undefined}
-    <a {...attributes} href={entry.href} class={[
-        `${prefixCls}-link`,
-        overlay && `${prefixCls}-overlay-link`,
-        entry.item.class
-      ]} data-ant-breadcrumb-overlay={overlay || undefined} onclick={entry.item.onClick}>{#if overlay}{@render overlayTitle()}{@render arrow()}{:else}{@render value(entry.title)}{/if}</a>
+    <a {...attributes} href={entry.href} class={linkClasses}
+      data-ant-breadcrumb-overlay={overlay || undefined}
+      data-ant-dropdown-align-to-wrapper={separateArrow || undefined}
+      onclick={entry.item.onClick}>{#if overlay}{@render overlayTitle()}{@render arrow()}{:else}{@render value(entry.title)}{/if}</a>
   {:else if overlay || entry.item.onClick}
-    <button {...attributes} type="button" class={[
-        `${prefixCls}-link`,
-        overlay && `${prefixCls}-overlay-link`,
-        entry.item.class
-      ]} data-ant-breadcrumb-overlay={overlay || undefined} onclick={entry.item.onClick}>{#if overlay}{@render overlayTitle()}{@render arrow()}{:else}{@render value(entry.title)}{/if}</button>
-  {:else}<span {...attributes} class={[`${prefixCls}-link`, entry.item.class]}>{@render value(entry.title)}</span>{/if}
+    <button {...attributes} type="button" class={linkClasses}
+      data-ant-breadcrumb-overlay={overlay || undefined}
+      data-ant-dropdown-align-to-wrapper={separateArrow || undefined}
+      onclick={entry.item.onClick}>{#if overlay}{@render overlayTitle()}{@render arrow()}{:else}{@render value(entry.title)}{/if}</button>
+  {:else}<span {...attributes} class={linkClasses}>{@render value(entry.title)}</span>{/if}
 {/snippet}
 <li class={[`${prefixCls}-item`, classes.item]} style={styles.item} data-ant-breadcrumb-item>
   {#if entry.item.menu}<Dropdown placement="bottom" {...entry.item.dropdownProps} {menu}
-    class={['breadcrumb-dropdown-trigger', entry.item.dropdownProps?.class].filter(Boolean).join(' ')}>{@render link(true)}</Dropdown>{:else}{@render link(false)}{/if}
+    class={triggerClass}>{@render link(!separateArrow)}{#if separateArrow}{@render arrow()}{/if}</Dropdown>{:else}{@render link(false)}{/if}
 </li>
