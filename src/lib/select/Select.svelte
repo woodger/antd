@@ -938,6 +938,27 @@
     return getEnabledIndex(listItems, current, direction);
   }
 
+  // The unset index stands immediately before the first slot in the open list's cycle.
+  function moveActiveOption(direction: 'next' | 'previous') {
+    const rows = optionList.items;
+    const current = activeIndex === -1 && direction === 'previous' ? rows.length - 1 : activeIndex;
+    const next = getEnabledIndex(rows, current, direction);
+    activate(next, true);
+  }
+
+  // An unsuccessful single confirmation closes the list without clearing the accepted value.
+  function confirmActiveOption() {
+    const row = optionList.items[activeIndex];
+    if (row && !row.group && !row.disabled && row.item.value !== undefined) {
+      choose(row.item);
+      return;
+    }
+
+    if (!multiple) {
+      setOpen(false);
+    }
+  }
+
   function registerRoot(registration: SelectRootRegistration<RootElement>) {
     const current = { registration };
     customRoot = current;
@@ -1882,11 +1903,7 @@
     const platformOffset = expanded ? selectPlatformKeyOffset(event) : 0;
     if (platformOffset) {
       if (!customPopup || menuElement) {
-        const rows = optionList.items;
-        // An unset index starts at -1 on the cyclic list in rc-select.
-        const current = activeIndex === -1 ? rows.length - 1 : activeIndex;
-        const direction = platformOffset === 1 ? 'next' : 'previous';
-        activate(getEnabledIndex(rows, current, direction), true);
+        moveActiveOption(platformOffset === 1 ? 'next' : 'previous');
       }
       return;
     }
@@ -1908,7 +1925,7 @@
         openList(event.key === 'ArrowUp' ? 'last' : 'first');
       }
       else {
-        activate(enabledIndex(activeIndex, event.key === 'ArrowUp' ? 'previous' : 'next'), true);
+        moveActiveOption(event.key === 'ArrowUp' ? 'previous' : 'next');
       }
     }
     else if ((event.key === 'Home' || event.key === 'End') && expanded) {
@@ -1926,6 +1943,9 @@
           enterLocked = true;
           choose(filtered[activeIndex]);
         }
+      }
+      else if (isEnter) {
+        confirmActiveOption();
       }
       else if (activeIndex >= 0) {
         choose(filtered[activeIndex]);

@@ -336,6 +336,15 @@ microtask keep only the last callback. After unmount it is
 skipped. Existing native values, forms, controlled search on
 close, and synchronous blur are preserved.
 
+When an open list has no active option, ArrowUp starts one row before the
+last row in the cycle and continues past group headings and disabled options.
+A changed query or row count resets activation. Reordering the same number
+of rows with the same query keeps the active index. Enter in a single Select
+closes the list if there is no selectable active row and retains the accepted
+value. After an uncontrolled search with no matches, this calls
+`onOpenChange(false)`, `onSearch('')`, then `onActive(null)`.
+[React keyboard measurements](../../../tests/reference/ant-design-select-active-keys-reference.json)
+
 On macOS, `Ctrl+N` and `Ctrl+P` move through enabled options in an open list.
 They keep focus on the editor and leave the browser's default key handling
 available. The shortcuts also apply to AutoComplete and custom editors.

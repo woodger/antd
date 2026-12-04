@@ -5888,9 +5888,11 @@
           "requiredForV1": true,
           "evidence": [
             "tests/package/auto-complete/auto-complete.ssr.test.ts",
-            "tests/browser/auto-complete/auto-complete.spec.ts"
+            "tests/browser/auto-complete/auto-complete.spec.ts",
+            "tests/browser/select/select-active-keys.spec.ts",
+            "tests/reference/ant-design-select-active-keys-reference.json"
           ],
-          "note": "Combobox с произвольным текстом, disabled/group skip, ArrowUp/Down, Enter/Tab выбор, Escape; IME Enter не выбирает. Backfill меняет preview без change/search. DefaultActiveFirstOption=false по runtime rc-select, prefix match активируется отдельно. Custom input задаётся children(control) Snippet с attributes/register; focus/blur/nativeElement/inputElement. Публичные режимы старого Select сохранены."
+          "note": "Combobox с произвольным текстом, disabled/group skip, ArrowUp/Down, Enter/Tab выбор, Escape; IME Enter не выбирает. Backfill меняет preview без change/search. DefaultActiveFirstOption=false по runtime rc-select, prefix match активируется отдельно. Custom input задаётся children(control) Snippet с attributes/register; focus/blur/nativeElement/inputElement. Публичные режимы старого Select сохранены. Two React 6.6.8 captures verify the cycle from an unset active row, value previews, and the original callbacks after confirmation with the default and replacement editors."
         },
         {
           "id": "contexts-popup",
@@ -13938,9 +13940,13 @@
           "requiredForV1": true,
           "evidence": [
             "tests/browser/input/input-select.spec.ts",
-            "tests/browser/select/multiple-select.spec.ts"
+            "tests/browser/select/multiple-select.spec.ts",
+            "tests/browser/fixtures/SelectActiveKeysFixture.svelte",
+            "tests/browser/fixtures/ant-design-select-active-keys-capture.mjs",
+            "tests/browser/select/select-active-keys.spec.ts",
+            "tests/reference/ant-design-select-active-keys-reference.json"
           ],
-          "note": ""
+          "note": "Ant Design 6.6.8 and rc-select 1.10.1. Repeated captures cover arrow traversal in open single, multiple, tags, and AutoComplete lists with initial, filtered, reordered, and shortened options. Single Enter with an unset, empty, or disabled active row closes the list while keeping the accepted value. Multiple Enter keeps an open list when no option can be selected."
         },
         {
           "id": "forms",

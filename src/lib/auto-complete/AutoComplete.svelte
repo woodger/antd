@@ -917,9 +917,7 @@
         return;
       }
       event.preventDefault();
-      const rows = optionList.items;
-      const up = event.key === 'ArrowUp';
-      moveActive(rows, active < 0 && up ? rows.length : active, up ? -1 : 1);
+      moveActive(optionList.items, active, event.key === 'ArrowUp' ? -1 : 1);
     }
     else if ((event.key === 'Enter' || event.key === 'Tab') && visible && !enterLock) {
       const option = optionList.items[active]?.item;
@@ -1234,8 +1232,7 @@
         moveActive(rows, state.active, platformOffset);
       }
       else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        const up = event.key === 'ArrowUp';
-        moveActive(rows, state.active < 0 && up ? rows.length : state.active, up ? -1 : 1);
+        moveActive(rows, state.active, event.key === 'ArrowUp' ? -1 : 1);
       }
       else if (enter || event.key === 'Tab') {
         const option = rows[state.active]?.item;

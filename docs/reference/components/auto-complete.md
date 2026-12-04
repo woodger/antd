@@ -134,6 +134,8 @@ and IME Enter skips selection. Backfill temporarily changes display text
 until confirmation. Rc-select runtime defaults defaultActiveFirstOption to
 false, although the Ant Design table says true. A nonempty query can still
 activate the first prefix match. Home and End remain native input keys.
+ArrowUp from an open list with no active row follows the Select option cycle.
+[Select reference](select.md)
 On macOS, `Ctrl+N` and `Ctrl+P` move through the open suggestions and use
 the same backfill as arrow navigation. `onInputKeyDown` runs at the editor.
 `onKeyDown` and `onKeyUp` receive the events that bubble to the root.

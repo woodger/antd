@@ -83,6 +83,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   when a provider changes or removes the form during delivery.
 - Keep date and time panel controls reachable by scrolling the document when
   the panel is taller than the viewport.
+- Align ArrowUp on an open list with no active option in Select and AutoComplete.
+  Enter closes a single Select when the active row cannot be selected.
 
 ## [0.1.5]
 

@@ -122,6 +122,11 @@
     "root": "select-platform-keys-fixture"
   },
   {
+    "id": "select-active-keys",
+    "module": "./SelectActiveKeysFixture.svelte",
+    "root": "select-active-keys-fixture"
+  },
+  {
     "id": "selection-icon-prefix",
     "module": "./SelectionIconPrefixFixtures.svelte",
     "root": "selection-icon-prefix-fixture"
