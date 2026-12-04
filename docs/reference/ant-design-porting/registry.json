@@ -33168,6 +33168,23 @@
           "note": "ConfigProvider.tooltip/popover/popconfirm: class/style, object/function classNames/styles, arrow, trigger и mouseEnter/LeaveDelay. Undefined наследует объект, явный record, включая {}, заменяет его целиком. Локальные trigger/delays приоритетнее, 0 и [] сохранены; boolean arrow меняет show, сохраняя унаследованный pointAtCenter. Новая component config включает source hover defaults и source geometry для Tooltip/Popover; Popconfirm default click. Без этой config сохранены native hover/focus и четыре boolean placement. Tooltip context не попадает во внутренние поверхности Popover/Popconfirm; Popover context участвует в наружной поверхности Popconfirm по исходным слоям. Перенесены semantic root/container/arrow/title/content/icon и callbacks с разрешёнными defaults и входным open владельца, rootClassName и текущие semantic styles; CSS задаётся строками. Provider class/style относятся к popup, прежние local class/style остаются у wrapper. Root CSS следует после координат и обновляется без сброса theme/portal variables, DOM, draft, selection или focus. Source trigger события hover/focus/click/contextMenu, повторное contextMenu и click hide проверены по 18 event traces, slots/priority/nested replacement/reactive config — по 60 UMD-сценариям. Slider и AvatarGroup наследуют настройки; SSR остаётся скрытым и без DOM/timers. Tooltip.unique, arbitrary prefix CSS, fresh/motion и полный rc-trigger API остаются в работе; общий аудит семейств не завершён. Ellipsis Tooltip Typography также наследует trigger/delays, включая local 0/[] и nested record replacement; 23 UMD-сценария и 21 event trace фиксируют callbacks, source timing и raw open при отсутствии усечения. Lazy SSR и native DOM/измерения Typography сохранены."
         },
         {
+          "id": "tooltip-unique-config",
+          "title": "Shared tooltip groups from ConfigProvider",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/config-provider/ConfigProvider.svelte",
+            "src/lib/tooltip/tooltip.types.ts",
+            "src/lib/tooltip/TooltipUniqueProvider.svelte",
+            "tests/browser/fixtures/ant-design-config-tooltip-unique-capture.mjs",
+            "tests/reference/ant-design-config-tooltip-unique.json",
+            "tests/browser/config-provider/tooltip-unique.spec.ts",
+            "tests/package/tooltip/tooltip-unique.ssr.test.ts",
+            "docs/reference/config-provider.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures cover the public tooltip.unique setting. Local true creates a shared panel for Tooltip and delegated Rate hints. Nested providers with omitted or false settings use the parent group, and nested true starts a distinct group. A Tooltip with unique=false uses its own portal. Switching the provider flag remounts its descendants. Updating the tooltip record with the flag still true retains the focused editor and draft. React keeps the previous ConfigProvider tooltip class on the open shared panel in this update. Svelte applies the current class to its existing shared panel. SSR keeps the panel lazy and strict hydration retains the original focused editor and selection."
+        },
+        {
           "id": "divider-theme-tokens",
           "title": "Исходные Divider component tokens и локальные alias overrides",
           "state": "supported",

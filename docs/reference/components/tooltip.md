@@ -235,6 +235,12 @@ pinned React UMD, each measured twice.
 </Tooltip.UniqueProvider>
 ```
 
+`<ConfigProvider tooltip={{ unique: true }}>` also creates a group.
+Changing `tooltip.class` within an existing group updates its open panel in place.
+The React 6.6.8 comparison observes the old class on the current shared panel
+after the provider class changes. [Provider scope rules](../config-provider.md#components-and-inheritance) ·
+[React comparison](../../../tests/reference/ant-design-config-tooltip-unique.json)
+
 The nearest provider shows one shared panel without an arrow.
 When the trigger changes, the panel retains its DOM node while
 the background animates to the new position and size. The

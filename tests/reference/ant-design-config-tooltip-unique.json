@@ -1,0 +1,141 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "scopes": [
+    {
+      "panels": [
+        {
+          "title": "outer",
+          "shared": true,
+          "arrow": false,
+          "requestedContainer": false,
+          "revised": false
+        }
+      ],
+      "samePanel": true
+    },
+    {
+      "panels": [
+        {
+          "title": "inherited",
+          "shared": true,
+          "arrow": false,
+          "requestedContainer": false,
+          "revised": false
+        }
+      ],
+      "samePanel": true
+    },
+    {
+      "panels": [
+        {
+          "title": "replaced",
+          "shared": true,
+          "arrow": false,
+          "requestedContainer": false,
+          "revised": false
+        }
+      ],
+      "samePanel": true
+    },
+    {
+      "panels": [
+        {
+          "title": "rate",
+          "shared": true,
+          "arrow": false,
+          "requestedContainer": false,
+          "revised": false
+        }
+      ],
+      "samePanel": true
+    },
+    {
+      "panels": [
+        {
+          "title": "inner",
+          "shared": true,
+          "arrow": false,
+          "requestedContainer": false,
+          "revised": false
+        },
+        {
+          "title": "outer",
+          "shared": true,
+          "arrow": false,
+          "requestedContainer": false,
+          "revised": false
+        },
+        {
+          "title": "standalone",
+          "shared": false,
+          "arrow": true,
+          "requestedContainer": true,
+          "revised": false
+        }
+      ],
+      "samePanel": true
+    }
+  ],
+  "toggle": {
+    "initial": [
+      {
+        "title": "toggle",
+        "shared": false,
+        "arrow": true,
+        "requestedContainer": true,
+        "revised": false
+      }
+    ],
+    "frames": [
+      {
+        "panels": [
+          {
+            "title": "toggle",
+            "shared": true,
+            "arrow": false,
+            "requestedContainer": false,
+            "revised": false
+          }
+        ],
+        "editor": {
+          "retained": false,
+          "focused": false,
+          "value": "initial"
+        }
+      },
+      {
+        "panels": [
+          {
+            "title": "toggle",
+            "shared": true,
+            "arrow": false,
+            "requestedContainer": false,
+            "revised": false
+          }
+        ],
+        "editor": {
+          "retained": true,
+          "focused": true,
+          "value": "while enabled"
+        }
+      },
+      {
+        "panels": [
+          {
+            "title": "toggle",
+            "shared": false,
+            "arrow": true,
+            "requestedContainer": true,
+            "revised": true
+          }
+        ],
+        "editor": {
+          "retained": false,
+          "focused": false,
+          "value": "initial"
+        }
+      }
+    ]
+  }
+}

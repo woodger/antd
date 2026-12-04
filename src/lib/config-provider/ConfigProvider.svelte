@@ -80,6 +80,7 @@
   import { getGridMediaCss, getGridMediaScope } from '../grid/grid-style.engine';
   import { getIconPrefixCss } from '../icon/icon-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import TooltipUniqueProvider from '../tooltip/TooltipUniqueProvider.svelte';
   import type { ComponentSize, CSPConfig, Variant, Locale, ThemeConfig } from '../types';
   import type { AntDesignLocale } from '../locale.types';
   import { resolveProviderLocale } from './locale.engine';
@@ -712,5 +713,10 @@
   dir={config.direction}
   style={[designTokens.style, style].filter(Boolean).join(';') || undefined}
 >
-  {@render children()}
+  <!-- Each local opt-in creates a group. Other providers inherit the surrounding group. -->
+  {#if tooltip?.unique}
+    <TooltipUniqueProvider {children} />
+  {:else}
+    {@render children()}
+  {/if}
 </div>

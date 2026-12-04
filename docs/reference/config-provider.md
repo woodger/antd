@@ -23,6 +23,13 @@ the button itself, it gets the class `save-button`.
 use its viewer slots, mask, and close icon defaults. A nested provider with an
 explicit `image` object replaces the inherited record. [Image configuration](components/image.md#semantics-and-provider-defaults)
 
+Set `tooltip={{ unique: true }}` to share a tooltip panel within this provider.
+A nested provider with its own `unique: true` creates an independent group.
+Nested providers that omit the option or pass `unique: false` use the enclosing
+group. An individual Tooltip can opt out with `unique={false}`. Enabling or
+disabling a local group remounts that provider's children.
+[Shared Tooltip behavior](components/tooltip.md#shared-tooltip-for-multiple-triggers)
+
 The shared prefix applies to App, Layout, LayoutSider, LayoutHeader, LayoutContent,
 LayoutFooter, Statistic and its Timer, QRCode, Timeline, Steps, Divider, Flex,
 Segmented, Avatar, AvatarGroup, Badge, BadgeRibbon, Tag, CheckableTag,

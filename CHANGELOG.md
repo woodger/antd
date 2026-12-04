@@ -47,6 +47,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Render composed affixes and icons in Input, Mentions, and the date and time pickers.
 - Render nested Splitter panel content and custom bar icons.
 - Support Slider's `vertical` prop in single and range mode.
+- Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.
 
 ### Fixed
 

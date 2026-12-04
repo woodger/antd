@@ -73,6 +73,8 @@ export interface TooltipConfig {
   trigger?: TooltipTrigger | readonly TooltipTrigger[];
   mouseEnterDelay?: number;
   mouseLeaveDelay?: number;
+  /** Creates a new shared tooltip group within this ConfigProvider. */
+  unique?: boolean;
 }
 
 /** Hint with configurable events, bind:open and an accessible description trigger. */
