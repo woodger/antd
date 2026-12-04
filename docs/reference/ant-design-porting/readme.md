@@ -371,6 +371,12 @@ rc-motion. Runtime separates local classes from the shared cmp-mentions
 variable namespace and Form feedback selector. Native measurement, triggers,
 clear, ARIA, and popup lifecycle are preserved.
 
+Mentions selection recognizes the complete `split` before the mention and
+when comparing the suffix. Two captures of React 6.6.8 record the duplicated
+or damaged separators. The browser regression compares text, focus, UTF-16
+selection offsets, and callback order for keyboard and pointer selection.
+[Mentions selection reference](../../../tests/reference/ant-design-mentions-split.json)
+
 Image-prefix produces 48 thumbnail, cover, viewer, and action rules without
 progress and rc-motion. Runtime changes the base Image namespace and preserves
 canonical token variables and native dialog, focus, and movement selectors.

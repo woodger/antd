@@ -44,6 +44,37 @@ export function buildMentionMenuRows(options: readonly MentionsOption[]): Mentio
   return rows;
 }
 
+/** Counts reusable text after the caret without consuming part of a separator. */
+function getSuffixOverlap(existingSuffix: string, suggestedSuffix: string, split: string) {
+  if (split && existingSuffix.startsWith(split)) {
+    return 0;
+  }
+
+  const overlapLimit = Math.min(existingSuffix.length, suggestedSuffix.length);
+  let matchedLength = 0;
+  let separatorEnd = 0;
+  while (matchedLength < overlapLimit) {
+    if (
+      matchedLength >= separatorEnd &&
+      split.length > 1 &&
+      existingSuffix.startsWith(split, matchedLength)
+    ) {
+      separatorEnd = matchedLength + split.length;
+    }
+
+    const existingCharacter = existingSuffix[matchedLength];
+    const suggestedCharacter = suggestedSuffix[matchedLength];
+    if (existingCharacter.toLowerCase() !== suggestedCharacter.toLowerCase()) {
+      break;
+    }
+
+    matchedLength++;
+  }
+
+  return matchedLength < separatorEnd ? separatorEnd - split.length : matchedLength;
+}
+
+/** Inserts the selected value with complete separators and a UTF-16 caret offset. */
 export function replaceMention(
   text: string,
   { location, prefix, target, selectionStart, split }: {
@@ -55,25 +86,21 @@ export function replaceMention(
   }
 ) {
   let before = text.slice(0, location);
-  if (before[before.length - split.length] === split)
-    before = before.slice(0, before.length - split.length);
-  if (before)
-    before += split;
-
-  let rest = text.slice(selectionStart);
-  const overlap = target.slice(selectionStart - location - prefix.length);
-  if (rest[0] && rest[0] !== split) {
-    for (let index = 0; index < overlap.length; index++) {
-      if ((rest[index] ?? '').toLowerCase() !== (overlap[index] ?? '').toLowerCase()) {
-        rest = rest.slice(index);
-        break;
-      }
-      if (index === overlap.length - 1)
-        rest = rest.slice(overlap.length);
-    }
+  if (split && before.endsWith(split)) {
+    before = before.slice(0, -split.length);
   }
-  if (rest.slice(0, split.length) === split)
+  if (before) {
+    before += split;
+  }
+
+  const existingSuffix = text.slice(selectionStart);
+  const suggestedSuffix = target.slice(selectionStart - location - prefix.length);
+  const suffixOverlap = getSuffixOverlap(existingSuffix, suggestedSuffix, split);
+  let rest = existingSuffix.slice(suffixOverlap);
+  if (split && rest.startsWith(split)) {
     rest = rest.slice(split.length);
+  }
+
   const head = `${before}${prefix}${target}${split}`;
   return { text: head + rest, selection: head.length };
 }

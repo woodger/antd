@@ -72,6 +72,14 @@ gets original option data without React's key suffix. The separate
 `Mentions.getMentions`. It extracts nonempty tokens at the start of
 each split segment without adding markup.
 
+Selection matches a complete `split` on either side of the mention. An
+existing separator between text segments is reused. A separator at the caret
+ends the suffix comparison. Farther into the suffix, a separator can match
+part of the selected value as a whole. An empty `split` still allows matching
+unfinished text at the caret.
+React 6.6.8 checks one character at these boundaries, which can duplicate
+or damage a multi-character separator. [React selection measurements](../../../tests/reference/ant-design-mentions-split.json)
+
 When `onChange` synchronously replaces options, prefixes, or callbacks,
 the current choice completes with the original option, prefix, and
 `onSelect`. The handler also runs if the owner removes the field during

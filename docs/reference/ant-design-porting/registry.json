@@ -12859,6 +12859,20 @@
           "note": "Four twice-repeated React and prior Svelte observations cover mouse and Enter selection when onChange replaces the options, prefix and callback or removes the textarea. The original callback runs after onChange with the original option and prefix. When the editor remains mounted, the text, focus and caret match React."
         },
         {
+          "id": "selection-split-delimiters",
+          "title": "Full separator boundaries during Mentions selection",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/mentions.engine.ts",
+            "tests/browser/fixtures/ant-design-mentions-split-capture.mjs",
+            "tests/reference/ant-design-mentions-split.json",
+            "tests/browser/mentions/mentions-split.spec.ts",
+            "docs/reference/components/mentions.md"
+          ],
+          "note": "Twelve independently repeated React 6.6.8 profiles exercise custom split strings, a UTF-16 separator, existing and absent delimiters, repeated delimiters, and case-insensitive replacement. The original code compares one character with the entire split. It duplicates a separator to the left and can consume part of one to the right as though it belonged to the suggestion. Svelte matches full delimiters and reuses a separator within a suggestion only if it matches in full. The corrected output preserves authored separators, suffix text, and UTF-16 caret positions. Browser tests compare the actual text and callback payload, order, focus, and editor identity."
+        },
+        {
           "id": "native-multiline-edits",
           "title": "Native multiline input and change notifications",
           "state": "supported",
