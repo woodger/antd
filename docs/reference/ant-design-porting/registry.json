@@ -5997,6 +5997,20 @@
           "note": "Two matching Ant Design 6.6.8 / rc-select 1.10.1 captures cover held Enter with Tab confirmation, confirmation without an active row, and owner opening, closing, replacing suggestions, or removing the field from onInputKeyDown. An in-flight key keeps its original visibility and root callback and navigates using the current option list. Removal stops selection. The native default editor and snippet issue a single Enter open request, and native blur remains observable during removal."
         },
         {
+          "id": "backfill-preview",
+          "title": "AutoComplete keyboard preview across close, reopen, and option updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/browser/auto-complete/auto-complete-keyboard.spec.ts",
+            "tests/browser/fixtures/ant-design-auto-complete-keyboard-capture.mjs",
+            "tests/reference/ant-design-auto-complete-keyboard-observation.json",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) and rc-select 1.10.1 restore a keyboard preview after Escape, native blur, controlled reopening, and temporarily empty results. With query draft and preview beta, replacing the option with gamma while closed makes React show beta while Enter confirms gamma. Disabling beta also leaves its preview visible. Assigning controlled value remote during the preview still displays beta, including after reopening. Svelte only displays previews for selectable current options and clears the preview when the controlled value changes. Captures also cover empty values, edits, clear, pointer activation, and live backfill settings."
+        },
+        {
           "id": "platform-option-keys",
           "title": "macOS Ctrl+N and Ctrl+P navigation and editor keyboard callbacks",
           "state": "supported",

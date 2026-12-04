@@ -88,6 +88,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   Enter closes a single Select when the active row cannot be selected.
 - Keep AutoComplete navigation and key callbacks consistent through synchronous
   editor updates. Tab can confirm a suggestion while Enter is held.
+- Restore AutoComplete's keyboard preview on reopening when its suggestion is still selectable.
 - Keep the controlled Sider width and complete breakpoint requests with the original callback.
 - Apply Menu mode changes together with their open keys and restore the last inline disclosure.
 - Toggle a Breadcrumb menu from its arrow independently of the title action.

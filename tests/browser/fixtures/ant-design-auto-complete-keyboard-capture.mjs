@@ -3,9 +3,8 @@ import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
-import {
-  autoCompleteKeyboardOptions, autoCompleteKeyboardProfiles, autoCompleteReplacementOptions, observeAutoCompleteKeyboard
-} from '../auto-complete/auto-complete-keyboard-driver.ts';
+import { autoCompleteKeyboardOptions, autoCompleteKeyboardProfiles, observeAutoCompleteKeyboard, settleBackfillFrames }
+  from '../auto-complete/auto-complete-keyboard-driver.ts';
 
 const { version, revision, archives } = antDesignReactReference;
 const viewport = { width: 960, height: 640 };
@@ -18,7 +17,7 @@ async function mountReact(page, scripts, profile, editor) {
   await page.setContent('<main id="mount"></main>');
   for (const content of scripts) await page.addScriptTag({ content });
 
-  const actualVersion = await page.evaluate(({ profile, editor, initialOptions, nextOptions }) => {
+  const actualVersion = await page.evaluate(({ profile, editor, optionSets }) => {
     const { React, ReactDOM, antd } = window;
     const { createElement: h, useState } = React;
     const events = [];
@@ -28,8 +27,15 @@ async function mountReact(page, scripts, profile, editor) {
     function Fixture() {
       const [ownerRevision, setRevision] = useState(0);
       const [mounted, setMounted] = useState(true);
-      const [open, setOpen] = useState(profile.controlledOpen);
-      const options = ownerRevision && profile.ownerAction === 'replace' ? nextOptions : initialOptions;
+      const [owner, setOwner] = useState({});
+      const preset = ownerRevision && profile.ownerAction === 'replace' ? 'replacement' : profile.options ?? 'standard';
+      const options = optionSets[owner.options ?? preset];
+      // The source's absolute replacement editor needs a line box when it has a value.
+      const styles = editor === 'component' && profile.defaultValue !== undefined
+        ? { content: { minHeight: '1lh' } } : undefined;
+      window.updateAutoCompleteKeyboardOwner = update => {
+        ReactDOM.flushSync(() => setOwner(current => ({ ...current, ...update })));
+      };
 
       /** Applies the component's public hook during the native keydown. */
       function onInputKeyDown(event) {
@@ -42,7 +48,9 @@ async function mountReact(page, scripts, profile, editor) {
 
         ReactDOM.flushSync(() => {
           setRevision(1);
-          if (action === 'open' || action === 'close') setOpen(action === 'open');
+          if (action === 'open' || action === 'close') {
+            setOwner(current => ({ ...current, open: action === 'open' }));
+          }
           if (action === 'remove') setMounted(false);
         });
       }
@@ -52,10 +60,14 @@ async function mountReact(page, scripts, profile, editor) {
           id: 'keyboard-editor',
           'aria-label': 'Suggestions',
           style: { width: 240 },
+          styles,
           options,
-          open,
-          backfill: true,
+          open: owner.open ?? profile.controlledOpen,
+          backfill: owner.backfill ?? true,
           defaultActiveFirstOption: profile.firstActive,
+          defaultValue: profile.defaultValue,
+          value: owner.value ?? profile.value,
+          allowClear: profile.allowClear ? { label: 'Clear' } : undefined,
           virtual: false,
           components: editor === 'component' ? { input: 'input' } : undefined,
           onInputKeyDown,
@@ -66,6 +78,7 @@ async function mountReact(page, scripts, profile, editor) {
           onSelect: value => events.push(['select', ownerRevision, value]),
           onOpenChange: value => events.push(['open', ownerRevision, value]),
           onBlur: () => events.push(['blur', ownerRevision]),
+          onClear: () => events.push(['clear', ownerRevision]),
           showSearch: { onSearch: value => events.push(['search', ownerRevision, value]) }
         }),
         h('button', { id: 'keyboard-outside', type: 'button' }, 'Outside'));
@@ -74,7 +87,7 @@ async function mountReact(page, scripts, profile, editor) {
     const root = ReactDOM.createRoot(document.getElementById('mount'));
     ReactDOM.flushSync(() => root.render(h(Fixture)));
     return antd.version;
-  }, { profile, editor, initialOptions: autoCompleteKeyboardOptions, nextOptions: autoCompleteReplacementOptions });
+  }, { profile, editor, optionSets: autoCompleteKeyboardOptions });
   assert.equal(actualVersion, version);
 }
 
@@ -106,7 +119,12 @@ try {
     }
 
     const [standard, replacement] = traces;
-    assert.deepEqual(replacement, standard, profile.id);
+    if (profile.recordKeyEvents === false) {
+      assert.deepEqual(settleBackfillFrames(replacement), settleBackfillFrames(standard), profile.id);
+    }
+    else {
+      assert.deepEqual(replacement, standard, profile.id);
+    }
     const key = JSON.stringify(profile.id);
     const lines = standard.map(frame => '      ' + JSON.stringify(frame));
     records.push(`    ${key}: [\n${lines.join(',\n')}\n    ]`);

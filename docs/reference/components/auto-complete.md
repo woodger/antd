@@ -130,12 +130,20 @@ may be longer than the limit.
 [React editor length measurements](../../../tests/reference/ant-design-choice-editor-length-reference.json)
 
 Arrow keys skip unavailable options. Enter or Tab selects the active option,
-and IME Enter skips selection. Backfill temporarily changes display text
-until confirmation. Rc-select runtime defaults defaultActiveFirstOption to
+and IME Enter skips selection. Rc-select runtime defaults defaultActiveFirstOption to
 false, although the Ant Design table says true. A nonempty query can still
 activate the first prefix match. Home and End remain native input keys.
 ArrowUp from an open list with no active row follows the Select option cycle.
 [Select reference](select.md)
+
+`backfill` previews a keyboard suggestion while the list is open. Closing
+shows the query again. Reopening restores the preview when that option is
+still selectable. Typing, clearing, confirming, or changing the controlled
+value resets the preview. An empty option leaves the query visible until
+confirmed. Confirmation uses the active option, which a pointer hover can
+change independently of the keyboard preview.
+[Backfill measurements](../../../tests/reference/ant-design-auto-complete-keyboard-observation.json)
+
 On macOS, `Ctrl+N` and `Ctrl+P` move through the open suggestions and use
 the same backfill as arrow navigation. `onInputKeyDown` runs at the editor.
 `onKeyDown` and `onKeyUp` receive the events that bubble to the root.

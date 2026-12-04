@@ -302,7 +302,6 @@
     void semantics;
     return { mounted, content: popupRender ? popupRender(menu) : menu };
   });
-  let count = $derived(entries.length);
   let hydrated = $state(false);
   let visible = $derived(
     hydrated
@@ -312,8 +311,17 @@
     && (entries.length > 0 || Boolean(notFoundContent))
   );
   let active = $state(-1);
-  let preview = $state<string>();
-  let searchText = $derived(visible && preview !== undefined ? preview : text);
+  let keyboardPreview = $state<string>();
+  let searchText = $derived.by(() => {
+    const candidate = keyboardPreview;
+    if (!visible || candidate === undefined || candidate === '') {
+      return text;
+    }
+
+    // The preview survives closing and can outlive the options that produced it.
+    const available = entries.some(entry => !entry.group && entry.value === candidate && !entry.data.disabled);
+    return available ? candidate : text;
+  });
   let focused = $state(false);
   let resolvedSuffix = $derived(resolveSelectSuffix({ suffix,
     suffixIcon: Object.hasOwn(componentProps, 'suffixIcon') ? suffixIcon : null,
@@ -495,7 +503,7 @@
     const next = { value, open };
     if (next.value !== previous.value) {
       innerValue = next.value;
-      preview = undefined;
+      keyboardPreview = undefined;
     }
     if (next.open !== previous.open) {
       cancelClearClose();
@@ -504,14 +512,7 @@
     previous = next;
   });
   $effect(() => {
-    void text;
-    void count;
-    const expanded = visible;
-    untrack(() => {
-      preview = undefined;
-      if (expanded)
-        mounted = true;
-    });
+    if (visible) mounted = true;
   });
   $effect(() => {
     if (!popupVisible || !popup || !root) {
@@ -638,15 +639,15 @@
     active = index;
     const entry = optionList.items[index]?.item;
     notifyActive(entry?.value ?? null);
-    if (keyboard) optionList.scrollActive(index);
+    if (keyboard) {
+      optionList.scrollActive(index);
+      if (backfill && entry?.value !== undefined) keyboardPreview = entry.value;
+    }
   }
 
   function moveActive(rows: readonly SelectOptionListItem<Entry>[], index: number, offset: -1 | 1) {
     const entries = rows.map(row => row.item);
     activate(autoCompleteNext(entries, index, offset), true);
-    if (backfill) {
-      preview = optionList.items[active]?.item.value;
-    }
   }
 
   function reservePointerUpdate() {
@@ -787,7 +788,7 @@
   }
 
   function editQuery(next: string, componentInput = false) {
-    preview = undefined;
+    keyboardPreview = undefined;
     if (next !== text) {
       const search = searchConfig;
       const notifySearch = search.onSearch;
@@ -851,7 +852,7 @@
       return;
     }
 
-    preview = undefined;
+    keyboardPreview = undefined;
     scheduleClose(Boolean(pendingPointerUpdate));
     if (!overridden) editor?.focus({ preventScroll: true });
   }
@@ -888,7 +889,7 @@
       notifySearch?.call(search, '');
     }
 
-    if (!componentDestroyed) preview = undefined;
+    if (!componentDestroyed) keyboardPreview = undefined;
   }
   const editorKeydowns = new WeakMap<KeyboardEvent, {
     visible: boolean;
@@ -988,7 +989,6 @@
       return;
     }
 
-    preview = undefined;
     dismissSelectEditorEscape(event, notify, () => {
       if (!componentDestroyed) requestOpen(false);
     });
@@ -998,7 +998,6 @@
     const state = committedComponentState;
     focused = false;
     enterLock = false;
-    preview = undefined;
     const target = event.relatedTarget;
     const press = componentDestroyed ? undefined : popupPress?.pressRegion(state.popup);
     if (press !== 'content' && (!state.customPopup || !(target instanceof Node && state.popup?.contains(target)))) {
@@ -1023,7 +1022,6 @@
     }
     focused = false;
     enterLock = false;
-    preview = undefined;
     if (popupPress?.pressRegion(popup) !== 'content' && !scheduleBlurClose()) {
       requestOpen(false);
     }
@@ -1100,7 +1098,7 @@
     queueMicrotask(() => {
       if (!event.defaultPrevented && editor?.isConnected) {
         innerValue = defaultValue;
-        preview = undefined;
+        keyboardPreview = undefined;
         innerOpen = false;
         editor.value = text;
       }
@@ -1220,7 +1218,6 @@
     const selector = owner instanceof HTMLElement ? owner : undefined;
     focused = false;
     enterLock = false;
-    preview = undefined;
     if (state.visible && popupPress?.pressRegion(state.popup) !== 'content'
       && !(event.relatedTarget instanceof Node && state.popup?.contains(event.relatedTarget))
       && !scheduleBlurClose(selector)) {
@@ -1238,7 +1235,6 @@
     if (componentInputBlurBlocked) {
       focused = false;
       enterLock = false;
-      preview = undefined;
       return;
     }
     componentRootBlur(event);
@@ -1284,7 +1280,6 @@
       }
       else if (event.key === 'Escape') {
         event.stopPropagation();
-        preview = undefined;
         scheduleClose();
       }
     }
