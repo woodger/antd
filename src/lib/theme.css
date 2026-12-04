@@ -132,13 +132,19 @@
   --ant-layout-light-trigger-color: var(--ant-color-text);
 }
 
-/* SSR cannot inspect the snippet. CSS identifies a direct Sider before client registration. */
-.ant-layout:not([data-ant-has-sider='false']):has(> .ant-layout-sider) { flex-direction: row; }
-.ant-layout:not([data-ant-has-sider='false']):has(> .ant-layout-sider) > .ant-layout,
-.ant-layout:not([data-ant-has-sider='false']):has(> .ant-layout-sider) > .ant-layout-content { width: 0; }
+/* Keep the SSR fallback specific to Sider when a section uses the same class. */
+.ant-layout:not([data-ant-has-sider='false']):has(> .ant-layout-sider:not(:where([data-ant-layout-part]))) {
+  flex-direction: row;
+}
+.ant-layout:not([data-ant-has-sider='false']):has(> .ant-layout-sider:not(:where([data-ant-layout-part])))
+  > :is(.ant-layout, .ant-layout-content) {
+  width: 0;
+}
 [data-ant-layout-root]:not([data-ant-has-sider='false']):has(> [data-ant-layout-sider]) { flex-direction: row; }
-[data-ant-layout-root]:not([data-ant-has-sider='false']):has(> [data-ant-layout-sider]) > [data-ant-layout-root],
-[data-ant-layout-root]:not([data-ant-has-sider='false']):has(> [data-ant-layout-sider]) > [data-ant-layout-part='content'] { width: 0; }
+[data-ant-layout-root]:not([data-ant-has-sider='false']):has(> [data-ant-layout-sider])
+  > :is([data-ant-layout-root], [data-ant-layout-part='layout'], [data-ant-layout-part='content']) {
+  width: 0;
+}
 
 .ant-svelte-theme[data-ant-theme='dark'] {
   color-scheme: dark;

@@ -57,6 +57,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support `onPopupClick` on separate Tooltip and Popover panels, including
   the tooltips used by Slider and Typography.
 - Support `startPoint` as the origin of a scalar Slider's filled track.
+- Support `suffixCls` on Layout sections, including live changes to the class and section styles.
 
 ### Fixed
 

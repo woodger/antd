@@ -123,6 +123,14 @@ container prefix leaves the section prefixes independent. The shared
 `ConfigProvider.prefixCls` applies to Layout and all sections. A literal local
 prefix takes precedence. The remaining CSS, SSR, and focus rules also apply.
 
+`suffixCls` selects the class under the shared Layout prefix. For example,
+`<LayoutHeader suffixCls="content">` keeps the `header` tag and uses the
+content class and styles. An omitted prop uses the section's usual suffix.
+An explicit empty string or `undefined` selects the base Layout class.
+A literal `prefixCls` takes precedence. The Layout container consumes the
+setting and keeps its base class. The sidebar layout tracks Sider components
+independently of the class on a section. [React measurements](../../../tests/reference/ant-design-layout-suffix-reference.json)
+
 Original prefix collisions involving Layout, Sider, variable classes, and
 the retained CSS cache are recorded in the [raw reference](../../../tests/browser/fixtures/ant-design-layout-prefix-reference.json).
 Native markers protect the measured roles and neighboring scopes. Expected

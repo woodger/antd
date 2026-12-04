@@ -2085,6 +2085,24 @@
           "note": "Layout.prefixCls и LayoutSider.prefixCls поддерживаются независимо, empty string использует ближайший ConfigProvider prefix (ant по умолчанию). Классы root/states/body/trigger следуют своему prefix, --ant-layout-* / ant-layout-css-var и Menu namespace сохраняются. CSS data module layout-prefix воспроизводит 35 flat rules; runtime выбирает Layout или Sider, state selectors имеют own marker, variable defaults zero specificity. Native SSR :has fallback использует data markers независимо от классов. Тридцать два unmodified UMD cases в независимых документах и четыре transitions в отдельном документе фиксируют LTR/RTL, single/both/default prefixes, collapsed/zero/reverse/light, aliases, nested records, semantic priority и tokens. DOM/ids/aria-controls, keyboard, drafts/selection/focus, inert, collapse, explicit owner focus и legacy dark compact сохраняются; внутренний focus не зависит от обновления публичного ref. Header/Content/Footer принимают literal prefixCls без дополнительного suffix, empty/default/shared prefixes сохраняют свою роль. Template выбирает selectors секции, изолирует shared names по part marker; fallback variables/border-box получают только standalone-секции, wrapped sections наследуют variables и parent style без новых declarations. Двадцать четыре paired Source cases в независимых документах сохраняют raw custom-prefix defect и отдельные default-role baselines: normal/standalone/sibling, LTR/RTL, default/empty/shared/variable aliases, component tokens, parent CSS-variable overrides, local styles, parent prefix и dark/compact algorithms. Text scope Source использует официальный getDesignToken(config) для согласования с native provider. Raw custom/header/footer failures и upstream standalone gaps не копируются. Default legacy standalone, reactive DOM/control identity, drafts/selection/focus, SSR variables и native tags проверяются отдельно. Общий ConfigProvider.prefixCls остаётся отдельным gap; component config/themes сохранены. Без новых dependencies и script/config changes."
         },
         {
+          "id": "section-suffix",
+          "title": "Layout suffixCls on Header, Content, and Footer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/layout/Layout.svelte",
+            "src/lib/layout/LayoutPart.svelte",
+            "src/lib/layout/layout.types.ts",
+            "src/lib/theme.css",
+            "tests/browser/fixtures/ant-design-layout-suffix-capture.mjs",
+            "tests/browser/fixtures/LayoutSuffixFixture.svelte",
+            "tests/browser/layout/layout-suffix.spec.ts",
+            "tests/package/layout/layout-suffix.ssr.test.ts",
+            "tests/reference/ant-design-layout-suffix-reference.json"
+          ],
+          "note": "Repeated Ant Design 6.6.8 browser and server captures cover omitted, empty and own undefined suffixes, aliases of the three section styles, the base class, custom names, and local and provider prefix precedence. In React an authored Sider class alone leaves the parent column layout. Svelte preserves that behavior while retaining the existing section styling for literal prefixCls overrides. Live updates preserve the native tag, editor identity, focus, draft, and selection."
+        },
+        {
           "id": "native-style-shorthand-reset",
           "title": "Preservation of shorthand after removing a local longhand",
           "state": "partial",

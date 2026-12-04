@@ -965,6 +965,11 @@
     "root": "layout-section-prefix-fixture"
   },
   {
+    "id": "layout-suffix",
+    "module": "./LayoutSuffixFixture.svelte",
+    "root": "layout-suffix-fixture"
+  },
+  {
     "id": "descriptions",
     "module": "./DescriptionsFixtures.svelte",
     "root": "descriptions-fixture"

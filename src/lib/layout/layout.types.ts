@@ -11,6 +11,8 @@ export interface LayoutSectionProps extends Omit<
 > {
   /** Local CSS prefix; the empty string uses prefix of the nearest ConfigProvider. */
   prefixCls?: string;
+  /** Class suffix for Header, Content, and Footer. An own empty or undefined suffix uses the base class. */
+  suffixCls?: string | undefined;
   children?: Snippet;
   class?: string;
   rootClassName?: string;
@@ -28,7 +30,7 @@ export type LayoutConfig = Pick<LayoutProps, 'class' | 'style'>;
 export type LayoutCollapseType = 'clickTrigger' | 'responsive';
 export type LayoutSiderSemanticSlots<Value = string> = Partial<Record<'root' | 'body', Value>>;
 /** Side section Layout with collapse, chopping breakpoint and trigger. */
-export interface LayoutSiderProps extends LayoutSectionProps {
+export interface LayoutSiderProps extends Omit<LayoutSectionProps, 'suffixCls'> {
   /** Maintenances bind:collapsed. */
   collapsed?: boolean;
   /** @defaultValue false */
