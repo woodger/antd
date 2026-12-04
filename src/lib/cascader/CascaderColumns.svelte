@@ -148,7 +148,9 @@
   {:else}<RenderContent value={label} />{/if}
 {/snippet}
 {#snippet rowLabel(row: CascaderRow<OptionType>)}
-  {#if search && searchRender}
+  {#if 'searchLabel' in row}
+    <RenderContent value={row.searchLabel} />
+  {:else if search && searchRender}
     {@render searchRender(search, row.options, prefixCls, fields)}
   {:else if search}
     {#each row.options as option, index}{#if index > 0}{' / '}{/if}{@render
@@ -169,10 +171,11 @@
         {@const pending = loading.includes(row.key)}
         {@const current = activeKey === null
           ? row.option[fields.value] === active[0] : row.key === activeKey}
-        {@const originalLabel = row.option[fields.label]}
         {@const hasLabelTitle = !search || typeof optionRender !== 'object'}
+        {@const originalLabel = hasLabelTitle ? row.option[fields.label] : undefined}
+        {@const titleContent = 'searchLabel' in row ? row.searchLabel : originalLabel}
         {@const title = typeof row.option.title === 'string' ? row.option.title
-          : hasLabelTitle && typeof originalLabel === 'string' ? originalLabel : undefined}
+          : typeof titleContent === 'string' ? titleContent : undefined}
         <li {...optionAttributes(row.option, 'data-')} role="presentation" class={[
           `${prefixCls}-menu-item`,
           !row.leaf && `${prefixCls}-menu-item-expand`,

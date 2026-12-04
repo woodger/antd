@@ -7110,6 +7110,23 @@
           "note": "Two matching React 6.6.8 captures cover single, multiple, and Panel. The descriptors preserve authored option identity, origin search highlighting, and selection from a visually empty row. Display producers keep the full selected path, scalar title, tag truncation, and original return value for maxTagPlaceholder. Svelte provides undefined for missing options, retains raw options in search, and includes initially open rows in SSR. Strict hydration checks both produced nodes, editor identity, and keyboard selection."
         },
         {
+          "id": "search-label-producer",
+          "title": "Value-producing search result renderer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.engine.ts",
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/CascaderColumns.svelte",
+            "tests/browser/fixtures/ant-design-cascader-search-producer-capture.mjs",
+            "tests/reference/ant-design-cascader-search-producer-reference.json",
+            "tests/browser/cascader/cascader-search-producer.spec.ts",
+            "tests/package/cascader/cascader-search-producer.ssr.test.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "React 6.6.8 and Svelte call the producer at each matching path, including closed SSR, with original options, the popup prefix, and mapped key. An unsorted limit stops traversal. A sorted search prepares all matching labels before sorting and slicing. Zero and nested markup reach the row, string results supply its title, and an empty option renderer retains keyboard selection and the original change payload. The existing Snippet contract keeps originNode separate from the raw option."
+        },
+        {
           "id": "component-input",
           "title": "Replacement editor inside the Cascader control",
           "state": "supported",

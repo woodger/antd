@@ -69,7 +69,15 @@ type CascaderDisplayRender<OptionType extends CascaderOptionData> =
 /** Searches full paths and manages the search text through showSearch. */
 export interface CascaderSearchConfig<OptionType extends CascaderOptionData = CascaderOption> {
   filter?: (search: string, path: OptionType[], fields: CascaderFieldNames) => boolean;
-  render?: Snippet<[string, OptionType[], string, Required<CascaderFieldNames>]>;
+  /** A producer resolves each matching path in traversal order before any sort. */
+  render?: Snippet<[string, OptionType[], string, Required<CascaderFieldNames>]> | {
+    render: (
+      search: string,
+      path: OptionType[],
+      prefixCls: string,
+      fields: Required<CascaderFieldNames> & { key: string; }
+    ) => RenderEmptyContent;
+  };
   sort?: (
     first: OptionType[],
     second: OptionType[],

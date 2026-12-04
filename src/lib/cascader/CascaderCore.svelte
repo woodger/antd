@@ -311,12 +311,21 @@
   let rawOpen = $derived(open ?? internalOpen);
   let inputValue = $derived(canSearch
     && (!isMultiple || rawOpen || searchConfig.autoClearSearchValue === false) ? search : '');
+  let hasSearchProducer = $derived(typeof searchConfig.render === 'object');
   let rows = $derived(searchCascader(
-    search, options, fields, searchConfig, changeOnSelect || isMultiple
+    search, options, fields, searchConfig, changeOnSelect || isMultiple,
+    hasSearchProducer ? cascaderPrefix : undefined
   ));
   let emptyOptions = $derived(!(search ? rows : options).length);
   let suppressed = $derived(notFoundContent !== undefined && !notFoundContent && emptyOptions);
-  let visible = $derived(panel || rawOpen && !blocked && !suppressed);
+  let visible = $derived.by(() => {
+    // Source prepares produced search labels even before the menu mounts.
+    if (hasSearchProducer) {
+      void rows;
+    }
+
+    return panel || rawOpen && !blocked && !suppressed;
+  });
   let popupVisible = $derived(!panel && visible);
   let mounted = $state(untrack(() => defaultOpen || open === true));
   let shown = $state(false);
@@ -1683,8 +1692,8 @@
 {/snippet}
 {#snippet menus()}
   <CascaderColumns prefixCls={cascaderPrefix} {columns} {active} {search} {searchCursor}
-    searchRender={searchConfig.render} {optionId}
-    {fields} checked={checks.checked} half={checks.half} loading={loadingKeys}
+    searchRender={typeof searchConfig.render === 'function' ? searchConfig.render : undefined}
+    {optionId} {fields} checked={checks.checked} half={checks.half} loading={loadingKeys}
     multiple={isMultiple} disabled={blocked} hover={expandTrigger === 'hover'} {rtl}
     expandIcon={expand} loadingIcon={loadingNode} {optionRender} id={listId}
     label={attributes['aria-label'] ?? (typeof placeholder === 'string' ? placeholder

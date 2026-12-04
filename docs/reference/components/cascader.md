@@ -96,6 +96,17 @@ source's string conversion, with each Snippet treated as an opaque element.
 Only scalar labels receive the default visual highlight. Supply a custom
 `filter` to search text from an authored Snippet.
 
+`showSearch.render` accepts a Snippet or a descriptor with
+`render(query, path, prefixCls, fieldNames)`. The producer receives the
+original path and resolved field names, with `key` matching `value`.
+It runs as each match is found, including while the popup is closed.
+With sorting, producers run for all matches before the sort and limit.
+The result supplies `optionRender`'s `originNode`. A string result
+provides the row title when the option has no authored title.
+[React measurements](../../../tests/reference/ant-design-cascader-search-producer-reference.json) ·
+[Package SSR](../../../tests/package/cascader/cascader-search-producer.ssr.test.ts) ·
+[Browser comparison](../../../tests/browser/cascader/cascader-search-producer.spec.ts)
+
 Selection clears the local search without a separate `onSearch`.
 Multiple mode with `autoClearSearchValue=false` retains the query
 until blur. Clearing all selections and closing in single mode can
