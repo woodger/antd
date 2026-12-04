@@ -178,10 +178,16 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/button/button.engine.test.ts",
+            "src/lib/button/button.dom.ts",
             "tests/package/button/button.ssr.test.ts",
-            "tests/browser/button/button.spec.ts"
+            "tests/package/button/button-content.ssr.test.ts",
+            "tests/browser/button/button.spec.ts",
+            "tests/browser/button/button-spacing.spec.ts",
+            "tests/browser/button/button-content-hydration.spec.ts",
+            "tests/browser/fixtures/ant-design-button-spacing-capture.mjs",
+            "tests/reference/ant-design-button-spacing-reference.json"
           ],
-          "note": "Scalar children воспроизводит SSR-пробел. Opaque Snippet использует проверку single rendered node и HOC CSS-spacing после hydration; его textContent не переписывается, SSR не анализирует Snippet."
+          "note": "Scalar children воспроизводит SSR-пробел. Как в React HOC, один opaque Snippet измеряется по полному тексту, включая несколько DOM-соседей. Два прогона UMD 6.6.8 сверяют число authored children, правку текста, icon/loading, provider/local autoInsertSpace и варианты на button и RTL-ссылке. Строгая гидратация сохраняет узлы заголовка, фокус и Enter. Отдельный literal React element умеет вставлять текстовый пробел при SSR; Snippet в Svelte сохраняет разметку автора и получает CSS spacing в браузере."
         },
         {
           "id": "motion-global",

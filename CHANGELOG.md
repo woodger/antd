@@ -89,6 +89,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep the controlled Sider width and complete breakpoint requests with the original callback.
 - Apply Menu mode changes together with their open keys and restore the last inline disclosure.
 - Toggle a Breadcrumb menu from its arrow independently of the title action.
+- Apply Button's Chinese label spacing when one snippet renders several nodes.
 
 ## [0.1.5]
 

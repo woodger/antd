@@ -1115,6 +1115,11 @@
     "root": "button-content-fixture"
   },
   {
+    "id": "button-spacing",
+    "module": "./ButtonSpacingFixture.svelte",
+    "root": "button-spacing-fixture"
+  },
+  {
     "id": "button-prefix",
     "module": "./ButtonPrefixFixtures.svelte",
     "root": "button-prefix-fixture"

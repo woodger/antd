@@ -17,6 +17,7 @@ import {
 } from '@woodger/antd';
 import registry from '../../porting-registry';
 import reference from '../../browser/fixtures/ant-design-button-content-reference.json';
+import ButtonSpacingFixture from '../../browser/fixtures/ButtonSpacingFixture.svelte';
 
 const label = createRawSnippet(() => ({ render: () => '<strong>changes</strong>' }));
 const icon = createRawSnippet(() => ({ render: () => '<i>Run</i>' }));
@@ -78,6 +79,15 @@ it('spaces one authored Chinese label and keeps the native link label together',
   expect(html(action.body)).toContain('>确 定</span></button>');
   expect(html(link.body)).toContain('href="#details"');
   expect(html(link.body)).toContain('>确定</span></a>');
+});
+
+it('preserves the authored nodes of an opaque Chinese caption during SSR', () => {
+  const markup = html(render(ButtonSpacingFixture).body);
+
+  expect(markup).toContain(
+    '<span data-spacing-part="first">确</span><span data-spacing-part="last">定</span>'
+  );
+  expect(markup).not.toContain('ant-btn-two-chinese-chars');
 });
 
 it('renders FloatButton arrays without its fallback icon', () => {
