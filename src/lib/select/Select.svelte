@@ -1457,7 +1457,8 @@
     const drafts = next.map(raw => origin === 'raw' ? raw : previous.find(item => item.value === raw) ?? raw);
     const labeled = convertSelectValues(drafts, state.dataMaps, state.fields, state.optionLabelProp);
     const output = selectValueOutput(labeled, true, Boolean(state.labelInValue));
-    const rawOptions = state.onChange && changed ? next.map(raw => {
+    const notifyChange = state.onChange;
+    const rawOptions = notifyChange && changed ? next.map(raw => {
       const data = state.dataMaps.valueOptions.get(raw) ?? state.selectionData.options.get(raw);
       return copySelectData(data);
     }) : undefined;
@@ -1468,7 +1469,7 @@
     value = output as typeof value;
     const notifyValue = started ? started.onValueChange : onValueChange as ((value: unknown) => void) | undefined;
     notifyValue?.(output);
-    if (rawOptions) state.onChange?.(output, rawOptions);
+    if (rawOptions) notifyChange?.(output, rawOptions);
   }
 
   function optionData(value: RawValue) {
