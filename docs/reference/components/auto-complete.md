@@ -161,11 +161,13 @@ an active suggestion requests close after `onKeyDown`.
 [Keyboard dispatch and confirmation measurements](../../../tests/reference/ant-design-auto-complete-keyboard-observation.json)
 
 Escape reaches the root `onKeyDown` before an open option list closes.
+Escape reaches ancestors if `onInputKeyDown` opens a previously closed list.
 Stopping propagation at the editor keeps the popup open. When `popupRender`
 omits the option list, navigation leaves the popup open and `onActive` stays
 silent. Window listeners receive events that bubble to the window, with either
 the default editor or `components.input`.
-[Escape comparison](../../../tests/reference/ant-design-choice-escape-events-observation.json)
+[Escape comparison](../../../tests/reference/ant-design-choice-escape-events-observation.json) ·
+[Synchronous opening comparison](../../../tests/reference/ant-design-choice-keyboard-owner-observation.json)
 
 AllowClear accepts a boolean or { clearIcon, label }. For nonempty text,
 rc-select calls onClear, change(undefined), change(''), and search('') in that

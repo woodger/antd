@@ -6033,10 +6033,12 @@
             "src/lib/auto-complete/AutoComplete.svelte",
             "src/lib/select/select-keyboard.dom.ts",
             "tests/browser/select/select-escape-events.spec.ts",
+            "tests/browser/choice-keyboard-owner.spec.ts",
             "tests/reference/ant-design-choice-escape-events-observation.json",
+            "tests/reference/ant-design-choice-keyboard-owner-observation.json",
             "docs/reference/components/auto-complete.md"
           ],
-          "note": "Repeated Ant Design 6.6.8 recordings compare closed Escape, propagation stopped at the input, and dismissal followed by keyup. The standard editor bubbles through the root hook before synchronous Native dismissal. The intrinsic replacement uses its existing deferred close and relies on DOM bubbling for window handlers. A popup without the option list leaves Escape available to ancestors, stays open on ArrowDown or Enter, and produces no onActive call. The standard editor keeps preventing the browser default for an Escape it consumes."
+          "note": "Repeated Ant Design 6.6.8 recordings compare closed Escape, propagation stopped at the input, and dismissal followed by keyup. The standard editor bubbles through the root hook before synchronous Native dismissal. The intrinsic replacement uses its existing deferred close and relies on DOM bubbling for window handlers. When the input hook opens the list on Escape, the same event leaves that list open and reaches the window. A popup without the option list leaves Escape available to ancestors, stays open on ArrowDown or Enter, and produces no onActive call. The standard editor keeps preventing the browser default for an Escape it consumes."
         },
         {
           "id": "popup-placement",
@@ -14876,6 +14878,21 @@
           "note": "Two captures per profile from Ant Design 6.6.8 cover 32 cases across single, multiple and tags, the default editor and components.input. Clear completes the binding and callbacks for the original selection, discards a draft during removal and emits the single close at most once. Typing tests cover replacing the displayed selection label, physical key ordering, controlled open and erasing the last character. Eleven native removal ledgers retain connected blur and its close timing. Separate native tests cover onValueChange and beforeinput cancellation."
         },
         {
+          "id": "keyboard-dispatch",
+          "title": "Select keyboard actions during synchronous input-owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/choice-keyboard-owner.spec.ts",
+            "tests/browser/fixtures/ant-design-choice-keyboard-owner-capture.mjs",
+            "tests/reference/ant-design-choice-keyboard-owner-observation.json",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Ant Design 6.6.8 and rc-select 1.10.1 keep the original root key listener and opening state. Navigation or confirmation in an open list uses live option records. Removal during onInputKeyDown stops option work and still delivers the original root event. Backspace removes the original last enabled tag using the selection and callbacks from that key. Controlled closed tags submission completes once before the input hook, including when the hook unmounts. Escape from a closed editor reaches ancestors if its input hook opens the popup. Svelte retains connected blur, immediate standard selection close, and native arrow and Backspace prevention. The raw disabled profile records the source's reopen request and activation after the control is disabled. Svelte blocks both."
+        },
+        {
           "id": "held-keys",
           "title": "Enter confirmation and Backspace after search during repeated keydown",
           "state": "supported",
@@ -18692,6 +18709,20 @@
             "docs/reference/components/tree-select.md"
           ],
           "note": "Two pinned React captures per profile cover 33 cases. Clear uses the latest committed selection mode, labels, and onChange after onClear and focus. Empty search and tokenization use the original callbacks. A single pointer clear completes its close if its owner removes the field. Native observations retain connected blur, the authored multiple blur reset, and cancellation of delayed token closes. Native closed single fields begin the query with the inserted text and preserve the displayed label on cancellation."
+        },
+        {
+          "id": "keyboard-dispatch",
+          "title": "TreeSelect keyboard actions during synchronous input-owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/choice-keyboard-owner.spec.ts",
+            "tests/reference/ant-design-choice-keyboard-owner-observation.json",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Ant Design 6.6.8, rc-select 1.10.1 and rc-tree-select 1.16.1 keep the original root key listener and opening state while using the current tree for navigation and selection. Replacing the active node key ends its pending confirmation. Backspace captures the last enabled tag at keydown and applies its removal through the latest TreeSelect selection callbacks. Unmount stops selection while allowing native blur and the original root key. Escape on a closed editor reaches the window even if the hook opens the popup. Svelte blocks a renewed open request after a synchronous disable and keeps its native Backspace default prevention."
         },
         {
           "id": "held-keys",

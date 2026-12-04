@@ -129,6 +129,14 @@ popup portal has its own DOM event boundary. SSR skips autofocus,
 callbacks, and timers. Hydration preserves focus on another
 control. [Trigger API comparison](../../../tests/browser/tree-select/tree-select-trigger.spec.ts)
 
+When `onInputKeyDown` changes visibility or tree data synchronously,
+the current key keeps its original root listener and opening state.
+An active choice uses the current tree data. Backspace targets the last
+eligible tag from the start of the event and removes it from the current
+selection. When the input callback opens the popup on Escape, that key
+still reaches ancestors.
+[Keyboard owner comparison](../../../tests/reference/ant-design-choice-keyboard-owner-observation.json)
+
 The standard selector and the popup content deliver `onMouseDown` with their
 own DOM `currentTarget`. Pressing a tree option preserves editor focus, and
 the popup delivers the callback before selection. Authored popup controls

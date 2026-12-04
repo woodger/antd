@@ -542,7 +542,11 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => visible); },
-      get dismissOnEscape() { return !customPopup || Boolean(menuElement); },
+      dismissOnEscape: event => {
+        const started = editorKeydowns.get(event);
+        editorKeydowns.delete(event);
+        return started?.visible !== false && (!customPopup || Boolean(menuElement));
+      },
       // Deliver the native mousedown before canceling its focus action.
       preserveFocus: event => event.target !== node && !onMouseDown && preservesPopupFocus(event),
       anchorWidthVariable,
@@ -899,7 +903,8 @@
 
   function takeEditorKeydown(event: KeyboardEvent) {
     const started = editorKeydowns.get(event);
-    editorKeydowns.delete(event);
+    // The document listener also needs to know if Escape started with the editor closed.
+    if (event.key !== 'Escape' || started?.visible !== false) editorKeydowns.delete(event);
     return started;
   }
 

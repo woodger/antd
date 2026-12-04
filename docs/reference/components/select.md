@@ -757,6 +757,15 @@ handling. Custom icons retain mousedown and click and editor
 focus on selection. This is also checked with standard
 declarative Svelte handlers.
 
+The key uses the opening state and the root listener present before
+`onInputKeyDown`. If that hook opens the list, a later key can navigate
+or confirm it. An open list uses the latest options after the hook.
+Removing the field stops option handling and keeps the bubbling key's
+original root listener. Backspace removes the last eligible tag seen
+when the key began. A closed tags submission still completes if the
+input hook removes the field during the same key event.
+[Keyboard owner comparison](../../../tests/reference/ant-design-choice-keyboard-owner-observation.json)
+
 When Escape dismisses the open list in the standard editor or `components.input`,
 `onInputKeyDown` and the selector's `onKeyDown` run before `onOpenChange(false)`.
 The list consumes the key at the selector, so a containing dialog stays open.

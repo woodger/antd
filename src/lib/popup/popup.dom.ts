@@ -146,8 +146,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   onAlign?: (position: TooltipPosition) => void;
   onPlacement: (placement: TooltipPlacement, position: TooltipPosition) => void;
   onDismiss: (reason: 'escape' | 'outside', outsideTarget?: Node) => void;
-  /** An internal opt-out for a surface without an Escape handler, such as a replaced Select menu. */
-  dismissOnEscape?: boolean;
+  /** Allows a surface to decline dismissal for the current Escape event. */
+  dismissOnEscape?: (event: KeyboardEvent) => boolean;
   outsideEvents?: 'pointer' | 'mouse';
   /** Takes into account the associated surfaces taken from the DOM popup individual portal. */
   isRelatedTarget?: (target: Node) => boolean;
@@ -418,9 +418,9 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     if (current && !event.defaultPrevented && event.key !== 'Escape')
       options.onKeydown?.(event);
     if (isTopInteractivePopup()
-      && options.dismissOnEscape !== false
       && event.key === 'Escape'
-      && !event.defaultPrevented) {
+      && !event.defaultPrevented
+      && (options.dismissOnEscape?.(event) ?? true)) {
       event.preventDefault();
       event.stopPropagation();
       options.onDismiss('escape');

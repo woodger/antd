@@ -239,12 +239,15 @@
   let hydrated = $state(false);
   let focused = $state(false);
   let committedOpenChange = untrack(() => onOpenChange);
+  let committedKeyDown = untrack(() => onKeyDown);
   let closeRequestRevision = 0;
   let clearingSelection = false;
+  let submittingTagQuery: string | undefined;
   let committedBlur = untrack(() => onblur);
   let committedPublicBlur = untrack(() => onBlur);
   $effect(() => {
     committedOpenChange = onOpenChange;
+    committedKeyDown = onKeyDown;
     committedBlur = onblur;
     committedPublicBlur = onBlur;
   });
@@ -661,7 +664,7 @@
     && (multiple || controlledSearch === undefined || expanded || Boolean(selected)));
   function readBlurState() {
     return {
-      tagMode, multiple, search, expanded, disabled: resolvedDisabled, componentInput: Boolean(inputSlot),
+      tagMode, multiple, search, expanded, reference, disabled: resolvedDisabled, componentInput: Boolean(inputSlot),
       clearInternalSearch: !tagMode && (!multiple || autoClearSearch),
       clearSearch: !multiple && Boolean(search)
         && (controlledSearch === undefined || showSearch == null && typeof config.select?.showSearch === 'object')
@@ -792,7 +795,11 @@
     const disconnect = untrack(() => connectPopup(popup, anchor, {
       placement: 'bottom',
       get trigger() { return untrack(() => popupContainerGetter ? anchor : container); },
-      get dismissOnEscape() { return untrack(() => !customPopup || Boolean(menuElement)); },
+      dismissOnEscape: event => {
+        const started = editorKeydowns.get(event);
+        editorKeydowns.delete(event);
+        return started?.expanded !== false && untrack(() => !customPopup || Boolean(menuElement));
+      },
       autoAdjustOverflow: true,
       maxWidth: false,
       constrainWidth: false,
@@ -1059,7 +1066,7 @@
       return;
     }
     cancelComponentClose();
-    const blurOwner = fromBlur ? reference : undefined;
+    const blurOwner = fromBlur ? committedBlurState.reference : undefined;
     const close = () => {
       const selector = reference;
       if (!selector?.isConnected) {
@@ -1092,21 +1099,38 @@
       }, 0);
     }
   }
-  const componentSpaceOpening = new WeakMap<KeyboardEvent, boolean>();
+  type EditorKeydown = {
+    expanded: boolean;
+    multiple: boolean;
+    search: string;
+    onKeyDown: typeof onKeyDown;
+    preventEnterDefault: boolean;
+    openFromSpace?: boolean;
+    removeLast?: () => void;
+  };
+  const editorKeydowns = new WeakMap<KeyboardEvent, EditorKeydown>();
   const editorEscapes = new WeakSet<KeyboardEvent>();
   function editorRootKeyboard(event: KeyboardEvent) {
+    const started = editorKeydowns.get(event);
+    // The document listener also needs to know if Escape started with the editor closed.
+    if (event.key !== 'Escape' || started?.expanded !== false) editorKeydowns.delete(event);
+    const notify = started ? started.onKeyDown : componentDestroyed ? committedKeyDown : onKeyDown;
+    if (componentDestroyed) {
+      if (started?.preventEnterDefault) event.preventDefault();
+      notify?.(event);
+      return;
+    }
     if (editorEscapes.delete(event)) {
-      dismissSelectEditorEscape(event, onKeyDown, () => {
+      dismissSelectEditorEscape(event, notify, () => {
         if (!componentDestroyed) setOpen(false);
       });
       return;
     }
 
-    if (componentSpaceOpening.has(event)) {
-      setOpen(true, false, componentSpaceOpening.get(event));
-      componentSpaceOpening.delete(event);
+    if (started?.openFromSpace) {
+      setOpen(true, false, started.expanded);
     }
-    onKeyDown?.(event);
+    notify?.(event);
   }
   function componentRootKeyboard(event: KeyboardEvent) {
     const wasOpen = expanded;
@@ -1400,41 +1424,55 @@
   }
 
   /** Saves selection data before binding or value callbacks can replace options. */
-  function rememberSelection(items: readonly SelectValueItem<RawValue>[]) {
+  function rememberSelection(items: readonly SelectValueItem<RawValue>[], options = dataMaps.valueOptions) {
     if (items.length) {
-      cachedData = rememberSelectOptions(cachedData, items, dataMaps.valueOptions);
+      cachedData = rememberSelectOptions(cachedData, items, options);
     }
     // The snapshot also supports enabling the label API after an ordinary selection.
     internalLabels = items;
     uncontrolledLabels = providedValue === undefined ? items : undefined;
   }
 
-  function changeMultiple(next: RawValue[], origin: 'select' | 'display' | 'raw' = 'select') {
-    if (!multiple) {
+  function readMultipleChangeState() {
+    return {
+      selectedValues, displayValues, selectionData, dataMaps, fields, optionLabelProp, labelInValue,
+      onChange: onChange as ((value: unknown, options: OptionSnapshot[]) => void) | undefined,
+      onValueChange: onValueChange as ((value: unknown) => void) | undefined
+    };
+  }
+
+  function changeMultiple(
+    next: RawValue[],
+    origin: 'select' | 'display' | 'raw' = 'select',
+    started?: ReturnType<typeof readMultipleChangeState>
+  ) {
+    if (!started && !multiple) {
       return;
     }
-    const changed = next.length !== selectedValues.length
-      || next.some((item, index) => item !== selectedValues[index]);
-    const previous = origin === 'display' ? displayValues : selectionData.values;
+
+    const state = started ?? readMultipleChangeState();
+    const changed = next.length !== state.selectedValues.length
+      || next.some((item, index) => item !== state.selectedValues[index]);
+    const previous = origin === 'display' ? state.displayValues : state.selectionData.values;
     const drafts = next.map(raw => origin === 'raw' ? raw : previous.find(item => item.value === raw) ?? raw);
-    const labeled = convertSelectValues(drafts, dataMaps, fields, optionLabelProp);
-    const output = selectValueOutput(labeled, true, Boolean(labelInValue));
-    const callback = onChange as ((value: unknown, options: OptionSnapshot[]) => void) | undefined;
-    const rawOptions = callback && changed ? next.map(callbackOption) : undefined;
+    const labeled = convertSelectValues(drafts, state.dataMaps, state.fields, state.optionLabelProp);
+    const output = selectValueOutput(labeled, true, Boolean(state.labelInValue));
+    const rawOptions = state.onChange && changed ? next.map(raw => {
+      const data = state.dataMaps.valueOptions.get(raw) ?? state.selectionData.options.get(raw);
+      return copySelectData(data);
+    }) : undefined;
+
     useDefault = false;
-    rememberSelection(labeled);
+    rememberSelection(labeled, state.dataMaps.valueOptions);
     // TypeScript cannot narrow the generic Mode or LabelInValue through a runtime check.
     value = output as typeof value;
-    (onValueChange as ((value: unknown) => void) | undefined)?.(output);
-    if (rawOptions) callback?.(output, rawOptions);
+    const notifyValue = started ? started.onValueChange : onValueChange as ((value: unknown) => void) | undefined;
+    notifyValue?.(output);
+    if (rawOptions) state.onChange?.(output, rawOptions);
   }
 
   function optionData(value: RawValue) {
     return dataMaps.valueOptions.get(value) ?? selectionData.options.get(value);
-  }
-
-  function callbackOption(value: RawValue): OptionSnapshot {
-    return copySelectData(optionData(value));
   }
 
   /** An owner can replace its callbacks and fields while accepting a selection. */
@@ -1467,6 +1505,37 @@
     }
     if (!componentDestroyed) {
       internalSearch = '';
+    }
+  }
+
+  function requestOpenAfterTagSubmit() {
+    if (componentDestroyed) {
+      committedOpenChange?.(true);
+    }
+    else {
+      openList();
+    }
+  }
+
+  function submitClosedEditorTag(event: KeyboardEvent, query: string) {
+    const notifyInput = onInputKeyDown;
+    const previousQuery = submittingTagQuery;
+    submittingTagQuery = query;
+    try {
+      submitTag(query);
+      notifyInput?.(event);
+      if (!componentDestroyed && resolvedDisabled) {
+        return;
+      }
+
+      event.preventDefault();
+      // The input and root can both ask to open after a controlled closed submission.
+      requestOpenAfterTagSubmit();
+      if (!event.cancelBubble) requestOpenAfterTagSubmit();
+    }
+    finally {
+      // A connected blur during submission must not submit the same draft again.
+      submittingTagQuery = previousQuery;
     }
   }
 
@@ -1774,6 +1843,26 @@
     }
   }
 
+  /** Prepares removal of the tag the editor displayed when Backspace began. */
+  function readKeyboardRemoval() {
+    const last = tags.findLast(tag => !tag.disabled);
+    if (!last) {
+      return;
+    }
+
+    const item = last.value;
+    const state = readMultipleChangeState();
+    const data = optionData(item);
+    const notify = selectionNotifier(false);
+    const next = new Set(state.selectedValues);
+    next.delete(item);
+    return () => {
+      changeMultiple([...next], 'display', state);
+      notify?.(item, data);
+      if (!componentDestroyed && !rootSlot && !inputSlot) control?.focus();
+    };
+  }
+
   function componentTagClose(item: { value: RawValue }) {
     const onClose = (event?: Event) => {
       if (event) event.stopPropagation();
@@ -1836,61 +1925,80 @@
   function handleKeydown(
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
+    if (componentDestroyed) {
+      return;
+    }
+
     const alreadyPrevented = inputSlot ? treeSelectNativeKeyCancelled(event, onkeydown)
       : (onkeydown?.(event), event.defaultPrevented);
-    const closedTagSubmit = !alreadyPrevented && !event.isComposing && !composing
-      && !resolvedDisabled && tagMode && providedOpen !== undefined && !expanded
-      && event.key === 'Enter' && search !== '';
-    // Preserve Native uncontrolled closed-Enter selection; controlled open uses
-    // Original's input submit before the public key hook.
-    if (closedTagSubmit) submitTag(search);
+    if (componentDestroyed) {
+      return;
+    }
+
+    // The options may change during the hook. The key keeps its original root action.
+    const started: EditorKeydown = {
+      expanded, multiple, search, onKeyDown,
+      preventEnterDefault: event.key === 'Enter' && !event.isComposing && !composing
+    };
+    if (!alreadyPrevented && !resolvedDisabled && !event.isComposing && !composing
+      && started.multiple && !started.search && event.key === 'Backspace'
+      && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      started.removeLast = readKeyboardRemoval();
+    }
+    editorKeydowns.set(event, started);
+
+    if (!alreadyPrevented && started.preventEnterDefault && !resolvedDisabled && tagMode
+      && providedOpen !== undefined && !started.expanded && started.search) {
+      submitClosedEditorTag(event, started.search);
+      return;
+    }
+
     const rawTextarea = inputSlot && customInput?.registration instanceof HTMLTextAreaElement;
-    const preventArrow = !rawTextarea && expanded && (event.key === 'ArrowDown' || event.key === 'ArrowUp');
+    const preventArrow = !rawTextarea && started.expanded && (event.key === 'ArrowDown' || event.key === 'ArrowUp');
     if (preventArrow) event.preventDefault();
     onInputKeyDown?.(event);
 
-    if (alreadyPrevented || resolvedDisabled || event.isComposing || composing) {
+    if (componentDestroyed || alreadyPrevented || resolvedDisabled || event.isComposing || composing) {
       return;
     }
-    const searchLocked = !componentDestroyed && !event.cancelBubble && searchKeyLock.observe(Boolean(search));
-    if (closedTagSubmit) {
-      event.preventDefault();
-      // Original submits at the input before its public hook; both input and
-      // root then request opening when the controlled owner keeps it closed.
-      openList();
-      if (!event.cancelBubble) openList();
-      return;
-    }
+    const searchLocked = !event.cancelBubble && searchKeyLock.observe(Boolean(started.search));
 
-    if (inputSlot && !expanded && canSearch && event.key === ' '
+    if (inputSlot && !started.expanded && !expanded && canSearch && event.key === ' '
       && !event.ctrlKey && !event.altKey && !event.metaKey) {
       // Input and bubbling BaseSelect independently request opening from the
       // same closed event snapshot, before the browser inserts the space.
-      componentSpaceOpening.set(event, false);
+      started.openFromSpace = true;
       setOpen(true, false, false);
       return;
     }
 
-    if (inputSlot && rawTextarea && !expanded && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    if (inputSlot && rawTextarea && !started.expanded
+      && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       return;
     }
     if (opensFromInputKey(event)) {
       // A valid key can cancel a pending close and opens an editable field before input arrives.
       if (inputSlot && componentCloseChannel && expanded) cancelComponentClose();
-      if (!expanded && canSearch && event.key !== 'Enter' && event.key !== 'ArrowDown') {
+      if (started.expanded && !expanded) {
+        setOpen(true);
+        if (componentDestroyed || resolvedDisabled) return;
+      }
+      else if (!expanded && canSearch && event.key !== 'Enter' && event.key !== 'ArrowDown') {
         setOpen(true);
         return;
       }
     }
-    if (expanded && event.cancelBubble) {
+    if ((started.expanded || expanded) && event.cancelBubble) {
       return;
     }
-    if (expanded && event.key === 'Escape' && (!customPopup || menuElement)) {
-      // The root hook observes dismissal even though the event stops there.
-      editorEscapes.add(event);
+    if (event.key === 'Escape') {
+      if (started.expanded && expanded && (!customPopup || menuElement)) {
+        // The root hook observes dismissal even though the event stops there.
+        editorEscapes.add(event);
+      }
       return;
     }
-    handleKeyboardNavigation(event, searchLocked);
+    handleKeyboardNavigation(event, searchLocked, started);
   }
 
   function handleKeyUp(event: KeyboardEvent) {
@@ -1911,9 +2019,10 @@
       && !(keyCode >= 112 && keyCode <= 123);
   }
 
-  function handleKeyboardNavigation(event: KeyboardEvent, searchLocked: boolean) {
+  function handleKeyboardNavigation(event: KeyboardEvent, searchLocked: boolean, started?: EditorKeydown) {
+    const wasExpanded = started?.expanded ?? expanded;
     const isEnter = event.key === 'Enter';
-    if (isEnter && expanded) {
+    if (isEnter && wasExpanded) {
       if (enterLocked) {
         event.preventDefault();
         return;
@@ -1921,7 +2030,7 @@
       enterLocked = true;
     }
 
-    const platformOffset = expanded ? selectPlatformKeyOffset(event) : 0;
+    const platformOffset = wasExpanded ? selectPlatformKeyOffset(event) : 0;
     if (platformOffset) {
       if (!customPopup || menuElement) {
         moveActiveOption(platformOffset === 1 ? 'next' : 'previous');
@@ -1929,7 +2038,7 @@
       return;
     }
 
-    if (expanded && customPopup && !menuElement && (['ArrowDown', 'ArrowUp', 'Home', 'End',
+    if (wasExpanded && customPopup && !menuElement && (['ArrowDown', 'ArrowUp', 'Home', 'End',
       'Enter', 'Escape', 'Tab'].includes(event.key) || event.key === ' ' && !canSearch)) {
       // BaseSelect preserves input-level prevention. Without an OptionList, Escape neither selects
       // a value nor closes the popup. Tab uses ordinary blur.
@@ -1940,16 +2049,17 @@
     }
 
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (!wasExpanded && expanded) return;
       if (!(event.target instanceof HTMLTextAreaElement)) event.preventDefault();
 
-      if (!expanded) {
+      if (!wasExpanded) {
         openList(event.key === 'ArrowUp' ? 'last' : 'first');
       }
       else {
         moveActiveOption(event.key === 'ArrowUp' ? 'previous' : 'next');
       }
     }
-    else if ((event.key === 'Home' || event.key === 'End') && expanded) {
+    else if ((event.key === 'Home' || event.key === 'End') && wasExpanded) {
       event.preventDefault();
       activate(enabledIndex(-1, event.key === 'Home'
         ? 'first'
@@ -1958,7 +2068,8 @@
     else if (isEnter || (event.key === ' ' && !canSearch)) {
       event.preventDefault();
 
-      if (!expanded) {
+      if (!wasExpanded) {
+        if (expanded) return;
         openList();
         if (tagMode && isEnter && !enterLocked && activeIndex >= 0) {
           enterLocked = true;
@@ -1972,25 +2083,27 @@
         choose(filtered[activeIndex]);
       }
     }
-    else if (event.key === 'Escape' && expanded) {
+    else if (event.key === 'Escape' && wasExpanded) {
       event.preventDefault();
       event.stopPropagation();
       setOpen(false);
     }
     else if (event.key === 'Tab') {
-      setOpen(false);
+      if (wasExpanded || !expanded) setOpen(false);
     }
-    else if (multiple
+    else if ((started?.multiple ?? multiple)
       && event.key === 'Backspace'
-      && !search
+      && !(started?.search ?? search)
       && !searchLocked
       && !event.ctrlKey
       && !event.metaKey
       && !event.altKey) {
-      const last = [...tags].reverse().find((tag) => !tag.disabled);
-
       if (!rootSlot && !inputSlot) event.preventDefault();
-      if (last) remove(last.value, !rootSlot && !inputSlot);
+      if (started) started.removeLast?.();
+      else {
+        const last = tags.findLast(tag => !tag.disabled);
+        if (last) remove(last.value, !rootSlot && !inputSlot);
+      }
     }
     else if (!multiple
       && mergedAllowClear
@@ -2228,7 +2341,7 @@
 
   function finishEditorBlurQuery(state: typeof committedBlurState) {
     if (state.tagMode) {
-      if (!clearingSelection) submitTag(state.search);
+      if (!clearingSelection && state.search !== submittingTagQuery) submitTag(state.search);
     }
     else if (state.multiple) internalSearch = '';
   }

@@ -89,6 +89,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep AutoComplete navigation and key callbacks consistent through synchronous
   editor updates. Tab can confirm a suggestion while Enter is held.
 - Restore AutoComplete's keyboard preview on reopening when its suggestion is still selectable.
+- Keep Select and TreeSelect keyboard actions consistent when the input listener updates or removes the field.
+- Let Escape reach ancestors when its input listener opens a closed Select, TreeSelect, or AutoComplete.
 - Keep the controlled Sider width and complete breakpoint requests with the original callback.
 - Apply Menu mode changes together with their open keys and restore the last inline disclosure.
 - Toggle a Breadcrumb menu from its arrow independently of the title action.

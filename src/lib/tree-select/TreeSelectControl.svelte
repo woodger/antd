@@ -344,7 +344,14 @@
   let focused = $state(false);
   let editorFocused = $state(false);
   const cancelledKeys = new WeakSet<Event>();
-  const openingKeys = new WeakSet<Event>();
+  type EditorKeydown = {
+    visible: boolean;
+    search: string;
+    onKeyDown: typeof onKeyDown;
+    removeValue?: TreeSelectRawValue;
+    requestedOpen: boolean;
+  };
+  const editorKeydowns = new WeakMap<KeyboardEvent, EditorKeydown>();
   const forwardedKeys = new WeakSet<Event>();
   const searchKeyLock = createSelectSearchKeyLock();
   let enterLocked = false;
@@ -761,6 +768,11 @@
       get constrainWidth() { return untrack(() => sourceAlignmentUsed ? false : undefined); },
       get allowOffscreenAnchor() { return untrack(() => sourceAlignmentUsed); },
       get interactive() { return untrack(() => visible); },
+      dismissOnEscape: event => {
+        const started = editorKeydowns.get(event);
+        editorKeydowns.delete(event);
+        return started?.visible !== false;
+      },
       anchorWidthVariable,
       preserveFocus: customPopup ? false : event => !onMouseDown && preserveEditorFocus(event),
       applyPosition: value => untrack(() => {
@@ -1495,18 +1507,36 @@
     });
   }
   function inputKeyboard(event: KeyboardEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
+    if (componentDestroyed) {
+      return;
+    }
+
     const nativeCancelled = inputSlot ? treeSelectNativeKeyCancelled(event, onkeydown)
       : (onkeydown?.(event), event.defaultPrevented);
-    const cancelled = nativeCancelled
-      || event.isComposing || blocked && !inputSlot;
+    if (componentDestroyed) {
+      return;
+    }
+
+    const wasBlocked = blocked;
+    const cancelled = nativeCancelled || event.isComposing || wasBlocked && !inputSlot;
     if (cancelled) cancelledKeys.add(event);
-    if (!visible) openingKeys.add(event);
+    const started: EditorKeydown = { visible, search, onKeyDown, requestedOpen: false };
+    if (!cancelled && event.key === 'Backspace' && isMultiple && !started.search) {
+      started.removeValue = display.findLast(item => !item.disabled)?.value;
+    }
+    editorKeydowns.set(event, started);
+
     const directTextarea = Boolean(inputSlot && customInput
       && !('inputElement' in customInput.registration) && editor instanceof HTMLTextAreaElement);
-    if (!cancelled && !directTextarea && visible && (event.key === 'ArrowDown' || event.key === 'ArrowUp'))
+    if (!cancelled && !directTextarea && started.visible && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
       event.preventDefault();
+    }
     onInputKeyDown?.(event);
-    if (directTextarea && !visible && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    if (componentDestroyed) {
+      return;
+    }
+    if ((!wasBlocked && blocked) || (directTextarea && !started.visible
+      && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key))) {
       cancelledKeys.add(event);
       return;
     }
@@ -1518,6 +1548,7 @@
       && event.code !== 'Semicolon' && event.code !== 'Equal'
       && !['Escape', 'Shift', 'Backspace', 'Tab', 'Meta', 'OS', 'Alt', 'Control', 'CapsLock',
         'ContextMenu', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      started.requestedOpen = !visible;
       requestOpen(true, Boolean(inputSlot));
     }
   }
@@ -1525,20 +1556,35 @@
     if (forwardedKeys.has(event)) {
       return;
     }
-    if (!componentDestroyed && event.target === editor && !cancelledKeys.has(event)
-      && !event.isComposing && (!blocked || inputSlot)) {
-      if (inputSlot && openingKeys.has(event) && visible && (event.key === 'Enter' || event.key === ' ')) onOpenChange?.(true);
+
+    const started = editorKeydowns.get(event);
+    // The document listener also needs to know if Escape started with the editor closed.
+    if (event.key !== 'Escape' || started?.visible !== false) editorKeydowns.delete(event);
+    const notify = started ? started.onKeyDown : committedControl?.onKeyDown;
+    const cancelled = cancelledKeys.delete(event);
+    if (componentDestroyed) {
+      if (started && !cancelled && event.key === 'Enter') event.preventDefault();
+      notify?.(event);
+      return;
+    }
+
+    if (event.target === editor && !cancelled && !event.isComposing && (!blocked || inputSlot)) {
+      const wasOpen = started?.visible ?? visible;
+      if (inputSlot && !wasOpen && started?.requestedOpen && visible
+        && (event.key === 'Enter' || event.key === ' ')) {
+        onOpenChange?.(true);
+      }
       if (!componentDestroyed) {
-        const searchLocked = searchKeyLock.observe(Boolean(search));
-        handleKeyboard(event, visible && !openingKeys.has(event), searchLocked);
+        const searchLocked = searchKeyLock.observe(Boolean(started?.search ?? search));
+        handleKeyboard(event, wasOpen, searchLocked, started);
       }
     }
-    const notify = componentDestroyed ? committedControl?.onKeyDown : onKeyDown;
-    notify?.(event);
+    const rootNotify = started || componentDestroyed ? notify : onKeyDown;
+    rootNotify?.(event);
   }
-  function handleKeyboard(event: KeyboardEvent, wasOpen: boolean, searchLocked: boolean) {
+  function handleKeyboard(event: KeyboardEvent, wasOpen: boolean, searchLocked: boolean, started?: EditorKeydown) {
     if (event.key === 'Escape') {
-      if (wasOpen) {
+      if (wasOpen && visible) {
         event.preventDefault();
         event.stopPropagation();
         scheduleClose();
@@ -1546,14 +1592,15 @@
       return;
     }
     if (event.key === 'Tab') {
-      requestOpen(false);
+      if (wasOpen) requestOpen(false);
       return;
     }
-    if (event.key === 'Backspace' && isMultiple && !search && !searchLocked) {
-      const last = [...display].reverse().find(item => !item.disabled);
-      if (last) {
+    if (event.key === 'Backspace' && !searchLocked) {
+      const removeValue = started ? started.removeValue
+        : isMultiple && !search ? display.findLast(item => !item.disabled)?.value : undefined;
+      if (removeValue !== undefined) {
         event.preventDefault();
-        choose(last.value, 'selection');
+        choose(removeValue, 'selection');
       }
       return;
     }
@@ -1574,12 +1621,12 @@
     }
     if (event.key === ' ') {
       if (!canSearch) event.preventDefault();
-      requestOpen(true);
+      if (!wasOpen) requestOpen(true);
       return;
     }
     if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       if (!wasOpen) {
-        if (!inputSlot) requestOpen(true);
+        if (!inputSlot && !started?.requestedOpen) requestOpen(true);
         return;
       }
       event.preventDefault();
