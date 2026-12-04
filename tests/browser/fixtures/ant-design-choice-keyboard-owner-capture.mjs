@@ -27,8 +27,16 @@ async function mountSource(page, scripts, profile, editor) {
     });
     const tree = profile.family === 'tree-select';
     const complete = profile.family === 'auto-complete';
-    const Field = tree ? antd.TreeSelect : complete ? antd.AutoComplete : antd.Select;
+    const cascader = profile.family === 'cascader';
+    const Field = { select: antd.Select, 'tree-select': antd.TreeSelect,
+      'auto-complete': antd.AutoComplete, cascader: antd.Cascader }[profile.family];
     const { settings } = profile;
+
+    /** Reads the marked records without flattening a Cascader path. */
+    function pathMarkers(options) {
+      if (Array.isArray(options)) return options.map(pathMarkers);
+      return options?.marker ?? null;
+    }
 
     /** Captures each handler's revision and applies the owner action from the native input event. */
     function Fixture() {
@@ -37,6 +45,7 @@ async function mountSource(page, scripts, profile, editor) {
       const [open, setOpen] = useState(settings.open);
       const [selection, setSelection] = useState(['alpha', 'beta']);
       const options = ownerRevision ? replacedOptions : initialOptions;
+      const selected = cascader ? selection.map(value => [value]) : selection;
 
       /** Changes the committed owner before the key reaches the selector. */
       function onInputKeyDown(event) {
@@ -59,23 +68,31 @@ async function mountSource(page, scripts, profile, editor) {
           id: 'choice-keyboard-editor', 'aria-label': 'Choices', open,
           disabled: settings.update === 'disable' && ownerRevision > 0,
           styles: { content: { minHeight: '1lh' } }, style: { width: 260 }, virtual: false,
-          value: settings.update === 'selection' ? selection : undefined,
+          value: settings.update === 'selection' ? selected : undefined,
           ...(tree ? { treeData: options, multiple: profile.mode === 'multiple' } : { options }),
-          ...(!tree && !complete && profile.mode !== 'single' ? { mode: profile.mode } : {}),
+          ...(cascader ? { multiple: profile.mode === 'multiple' } : {}),
+          ...(!tree && !complete && !cascader && profile.mode !== 'single' ? { mode: profile.mode } : {}),
           components: editor === 'replacement' ? { input: 'input' } : undefined,
           onInputKeyDown,
-          onKeyDown: event => events.push(['down', ownerRevision, event.key, event.defaultPrevented]),
+          onKeyDown: event => {
+            if (cascader && !event.currentTarget?.matches('.ant-select')) {
+              throw new Error('Cascader keydown must keep the selector as its current target');
+            }
+            events.push(['down', ownerRevision, event.key, event.defaultPrevented]);
+          },
           onKeyUp: event => events.push(['up', ownerRevision, event.key]),
           onOpenChange: next => events.push(['open', ownerRevision, next]),
           onBlur: () => events.push(['blur', ownerRevision]),
-          onActive: tree ? undefined : value => events.push(['active', ownerRevision, value]),
+          onActive: tree || cascader ? undefined : value => events.push(['active', ownerRevision, value]),
           onChange: (value, data, extra) => {
-            const marker = tree ? extra.triggerValue ?? null
-              : Array.isArray(data) ? data.map(item => item?.marker ?? null) : data?.marker ?? null;
+            let marker;
+            if (tree) marker = extra.triggerValue ?? null;
+            else if (cascader) marker = pathMarkers(data);
+            else marker = Array.isArray(data) ? data.map(item => item?.marker ?? null) : data?.marker ?? null;
             events.push(['change', ownerRevision, value ?? null, marker]);
           },
-          onSelect: (value, data) => events.push(['select', ownerRevision, value, data?.marker ?? null]),
-          onDeselect: (value, data) => events.push(['deselect', ownerRevision, value, data?.marker ?? null]),
+          onSelect: cascader ? undefined : (value, data) => events.push(['select', ownerRevision, value, data?.marker ?? null]),
+          onDeselect: cascader ? undefined : (value, data) => events.push(['deselect', ownerRevision, value, data?.marker ?? null]),
           showSearch: { searchValue: settings.search, onSearch: value => events.push(['search', ownerRevision, value]) }
         }),
         h('button', { id: 'choice-keyboard-outside', type: 'button' }, 'Outside'));
@@ -123,7 +140,8 @@ try {
   }
 
   const reference = {
-    version, revision, rcSelect: '1.10.1', rcTreeSelect: '1.16.1', bundleSha256: archives.at(-1).scriptSha256,
+    version, revision, rcSelect: '1.10.1', rcTreeSelect: '1.16.1', rcCascader: '1.22.0',
+    bundleSha256: archives.at(-1).scriptSha256,
     browser: browser.version(), viewport, locale, timezoneId, editors
   };
   const metadata = JSON.stringify(reference, null, 2).replaceAll('\n', '\n  ');

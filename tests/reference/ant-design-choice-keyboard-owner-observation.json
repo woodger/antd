@@ -4,6 +4,7 @@
     "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
     "rcSelect": "1.10.1",
     "rcTreeSelect": "1.16.1",
+    "rcCascader": "1.22.0",
     "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
     "browser": "158.0.8127.88",
     "viewport": {
@@ -178,6 +179,81 @@
       {"step":"Escape up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"Escape"]]},
       {"step":"ArrowDown down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["input",1,"ArrowDown",true],["down",1,"ArrowDown",true],["active",1,"alpha"]]},
       {"step":"ArrowDown up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["up",1,"ArrowDown"]]}
+    ],
+    "cascader/single/open-arrow": [
+      {"step":"initial","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"ArrowDown down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",0,"ArrowDown",false],["down",0,"ArrowDown",false]]},
+      {"step":"ArrowDown up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"ArrowDown"]]},
+      {"step":"ArrowDown down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["input",1,"ArrowDown",true],["down",1,"ArrowDown",true]]},
+      {"step":"ArrowDown up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["up",1,"ArrowDown"]]}
+    ],
+    "cascader/single/open-enter": [
+      {"step":"initial","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"Enter down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",0,"Enter",false],["down",0,"Enter",true]]},
+      {"step":"Enter up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"Enter"]]},
+      {"step":"Enter down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",1,"Enter",false],["down",1,"Enter",true]]},
+      {"step":"Enter up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"Enter"]]}
+    ],
+    "cascader/single/open-escape": [
+      {"step":"initial","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"Escape down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",0,"Escape",false],["down",0,"Escape",false],["window","Escape",false]]},
+      {"step":"Escape up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"Escape"]]},
+      {"step":"ArrowDown down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["input",1,"ArrowDown",true],["down",1,"ArrowDown",true]]},
+      {"step":"ArrowDown up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["up",1,"ArrowDown"]]}
+    ],
+    "cascader/single/close": [
+      {"step":"initial","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"ArrowDown down","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",0,"ArrowDown",true],["open",1,true],["down",0,"ArrowDown",true]]},
+      {"step":"ArrowDown up","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"ArrowDown"]]},
+      {"step":"ArrowDown down","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",1,"ArrowDown",false],["open",1,true],["down",1,"ArrowDown",false]]},
+      {"step":"ArrowDown up","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"ArrowDown"]]}
+    ],
+    "cascader/single/disable": [
+      {"step":"initial","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"ArrowDown down","expanded":"false","value":"","focus":null,"active":null,"events":[["input",0,"ArrowDown",true],["open",1,true],["down",0,"ArrowDown",true]]},
+      {"step":"ArrowDown up","expanded":"false","value":"","focus":null,"active":null,"events":[]}
+    ],
+    "cascader/single/replace-arrow": [
+      {"step":"initial","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"ArrowDown down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Delta","events":[["input",0,"ArrowDown",true],["down",0,"ArrowDown",true]]},
+      {"step":"ArrowDown up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Delta","events":[["up",1,"ArrowDown"]]},
+      {"step":"ArrowDown down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Gamma","events":[["input",1,"ArrowDown",true],["down",1,"ArrowDown",true]]},
+      {"step":"ArrowDown up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Gamma","events":[["up",1,"ArrowDown"]]}
+    ],
+    "cascader/single/replace-data": [
+      {"step":"initial","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"ArrowDown prepare","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["input",0,"ArrowDown",true],["down",0,"ArrowDown",true],["up",0,"ArrowDown"]]},
+      {"step":"Enter down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["input",0,"Enter",false],["change",1,["alpha"],[1]],["down",0,"Enter",true],["open",1,false]]},
+      {"step":"Enter up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["up",1,"Enter"]]}
+    ],
+    "cascader/single/replace-keys": [
+      {"step":"initial","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"ArrowDown prepare","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["input",0,"ArrowDown",true],["down",0,"ArrowDown",true],["up",0,"ArrowDown"]]},
+      {"step":"Enter down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",0,"Enter",false],["down",0,"Enter",true]]},
+      {"step":"Enter up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"Enter"]]}
+    ],
+    "cascader/single/remove": [
+      {"step":"initial","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"ArrowDown prepare","expanded":"true","value":"","focus":"choice-keyboard-editor","active":"Alpha","events":[["input",0,"ArrowDown",true],["down",0,"ArrowDown",true],["up",0,"ArrowDown"]]},
+      {"step":"Enter down","expanded":null,"value":null,"focus":null,"active":null,"events":[["input",0,"Enter",false],["down",0,"Enter",true]]},
+      {"step":"Enter up","expanded":null,"value":null,"focus":null,"active":null,"events":[]}
+    ],
+    "cascader/single/remove-arrow": [
+      {"step":"initial","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"ArrowDown down","expanded":null,"value":null,"focus":null,"active":null,"events":[["input",0,"ArrowDown",true],["down",0,"ArrowDown",true]]},
+      {"step":"ArrowDown up","expanded":null,"value":null,"focus":null,"active":null,"events":[]}
+    ],
+    "cascader/multiple/open-enter": [
+      {"step":"initial","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"Enter down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",0,"Enter",false],["down",0,"Enter",true]]},
+      {"step":"Enter up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"Enter"]]},
+      {"step":"Enter down","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",1,"Enter",false],["down",1,"Enter",true]]},
+      {"step":"Enter up","expanded":"true","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"Enter"]]}
+    ],
+    "cascader/multiple/backspace": [
+      {"step":"initial","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[]},
+      {"step":"Backspace down","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[["input",0,"Backspace",false],["change",1,[["alpha"],["beta"]],[[0],[0]]],["down",0,"Backspace",false]]},
+      {"step":"Backspace up","expanded":"false","value":"","focus":"choice-keyboard-editor","active":null,"events":[["up",1,"Backspace"]]}
     ]
   }
 }

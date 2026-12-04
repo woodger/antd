@@ -1,19 +1,20 @@
 import type { Page } from '@playwright/test';
 
-type ChoiceFamily = 'select' | 'tree-select' | 'auto-complete';
+type ChoiceFamily = 'select' | 'tree-select' | 'auto-complete' | 'cascader';
 type ChoiceMode = 'single' | 'multiple' | 'tags';
 type Key = 'ArrowDown' | 'Enter' | 'Escape' | 'Backspace';
 type OwnerUpdate = 'open' | 'close' | 'disable' | 'options' | 'selection' | 'remove';
 
 export type ChoiceKeyboardEditor = 'default' | 'replacement';
 export type ChoiceValue = string | string[] | undefined;
-export interface ChoiceKeyboardOption {
+export type ChoiceKeyboardMarker = number | null | ChoiceKeyboardMarker[];
+export type ChoiceKeyboardOption = {
   value: string;
   label: string;
   title: string;
   disabled?: boolean;
   marker: number;
-}
+};
 
 interface OwnerScenario {
   trigger: Key;
@@ -32,7 +33,8 @@ export type ChoiceKeyboardEvent =
   | ['blur', number]
   | ['active' | 'search', number, string | null]
   | ['select' | 'deselect', number, string | number, number | null]
-  | ['change', number, string | string[] | null, number | (number | null)[] | string | null];
+  | ['change', number, string | readonly string[] | readonly (readonly string[])[] | null,
+    ChoiceKeyboardMarker | string];
 
 declare global {
   interface Window {
@@ -62,11 +64,15 @@ export interface ChoiceKeyboardProfile {
   mode: ChoiceMode;
   scenario: ScenarioName;
   settings: OwnerScenario;
+  prepare?: Key;
 }
 
 /** Identifies the same owner reaction for the reference bundle and the packaged component. */
-function profile(family: ChoiceFamily, mode: ChoiceMode, scenario: ScenarioName): ChoiceKeyboardProfile {
-  return { family, mode, scenario, id: `${family}/${mode}/${scenario}`, settings: choiceKeyboardScenarios[scenario] };
+function profile(
+  family: ChoiceFamily, mode: ChoiceMode, scenario: ScenarioName, prepare?: Key
+): ChoiceKeyboardProfile {
+  const id = `${family}/${mode}/${scenario}`;
+  return { family, mode, scenario, id, settings: choiceKeyboardScenarios[scenario], prepare };
 }
 
 const single: readonly ScenarioName[] = [
@@ -82,7 +88,14 @@ export const choiceKeyboardProfiles = [
   profile('select', 'tags', 'submit-tag'),
   profile('tree-select', 'multiple', 'open-enter'),
   profile('tree-select', 'multiple', 'backspace'),
-  profile('auto-complete', 'single', 'open-escape')
+  profile('auto-complete', 'single', 'open-escape'),
+  ...single.map(scenario => {
+    // Cascader starts without an active row. Enter needs an actual pending option in these profiles.
+    const pendingConfirmation = ['replace-data', 'replace-keys', 'remove'].includes(scenario);
+    return profile('cascader', 'single', scenario, pendingConfirmation ? 'ArrowDown' : undefined);
+  }),
+  profile('cascader', 'multiple', 'open-enter'),
+  profile('cascader', 'multiple', 'backspace')
 ];
 
 /** The replacement can preserve identity while supplying a new option record for selection. */
@@ -97,14 +110,17 @@ export function choiceKeyboardOptions(owner: ChoiceKeyboardProfile, revised: boo
 }
 
 /** Reads committed focus, visibility, the active row, and the callbacks from one native key event. */
-async function frame(page: Page, step: string) {
-  return page.evaluate(async step => {
+async function frame(page: Page, step: string, family: ChoiceFamily) {
+  return page.evaluate(async ({ step, family }) => {
     for (let index = 0; index < 3; index++) await new Promise(requestAnimationFrame);
     const editor = document.querySelector<HTMLInputElement>('#choice-keyboard-editor');
     const expanded = editor?.getAttribute('aria-expanded') ?? null;
-    const popup = document.querySelector('.ant-select-dropdown:not(.ant-select-dropdown-hidden)');
-    const row = expanded === 'true' ? popup?.querySelector(
-      '.ant-select-item-option-active, .ant-select-tree-treenode-active, .ant-tree-treenode-active'
+    const popupClass = family === 'cascader' ? 'ant-cascader-dropdown' : 'ant-select-dropdown';
+    const popup = document.querySelector(`.${popupClass}:not(.ant-select-dropdown-hidden)`);
+    const activeId = family === 'cascader' ? editor?.getAttribute('aria-activedescendant') : undefined;
+    const activeRow = activeId ? document.getElementById(activeId) : undefined;
+    const row = expanded === 'true' ? activeRow ?? popup?.querySelector(
+      '.ant-select-item-option-active, .ant-select-tree-treenode-active, .ant-tree-treenode-active, .ant-cascader-menu-item-active'
     ) : undefined;
     return {
       step,
@@ -114,18 +130,22 @@ async function frame(page: Page, step: string) {
       active: row?.textContent?.trim() || null,
       events: window.takeChoiceOwnerEvents()
     };
-  }, step);
+  }, { step, family });
 }
 
 /** Separates repeatable keydown and keyup frames so the new owner can handle the next event. */
 export async function observeChoiceKeyboardOwner(page: Page, profile: ChoiceKeyboardProfile) {
   await page.locator('#choice-keyboard-editor').focus();
-  const frames = [await frame(page, 'initial')];
+  const frames = [await frame(page, 'initial', profile.family)];
+  if (profile.prepare) {
+    await page.keyboard.press(profile.prepare);
+    frames.push(await frame(page, `${profile.prepare} prepare`, profile.family));
+  }
   for (const key of profile.settings.steps) {
     await page.keyboard.down(key);
-    frames.push(await frame(page, `${key} down`));
+    frames.push(await frame(page, `${key} down`, profile.family));
     await page.keyboard.up(key);
-    frames.push(await frame(page, `${key} up`));
+    frames.push(await frame(page, `${key} up`, profile.family));
   }
   return frames;
 }

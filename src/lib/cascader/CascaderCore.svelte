@@ -336,7 +336,7 @@
   let disposed = false;
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
   function readControlState() {
-    return { visible, blocked, multiple: isMultiple, onChange, onOpenChange, onBlur, onblur };
+    return { visible, blocked, multiple: isMultiple, editor, onChange, onOpenChange, onBlur, onblur };
   }
   let committedControl: ReturnType<typeof readControlState> | undefined;
   $effect(() => { committedControl = readControlState(); });
@@ -641,6 +641,11 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => popupVisible); },
+      dismissOnEscape: event => {
+        const started = editorKeydowns.get(event);
+        editorKeydowns.delete(event);
+        return started?.visible !== false;
+      },
       anchorWidthVariable: '--cascader-anchor-width',
       getAnchorWidth: () => source.width,
       // With a public mousedown listener, preserve focus in that event instead. Canceling
@@ -935,6 +940,15 @@
   function acceptsInputEvent(event: Event) {
     return !disposed && editor?.isConnected && event.currentTarget === editor;
   }
+
+  function componentBlur(event: EditorFocusEvent) {
+    // The registered editor can blur while Svelte is tearing down its reactive branch.
+    const registered = committedControl?.editor;
+    if (!disposed && registered?.isConnected && event.currentTarget === registered) {
+      blurEditor(event);
+    }
+  }
+
   function searchFromComponent(event: Event) {
     if (!acceptsInputEvent(event)) {
       return;
@@ -968,12 +982,20 @@
     // rc-select prevents native vertical movement before the input hook for single-line editors.
     if (preventCaret) event.preventDefault();
 
-    onInputKeyDown?.(event);
+    const started = notifyEditorKeyDown(event);
     if (!acceptsInputEvent(event) || event.cancelBubble) {
       return;
     }
     const cancelled = alreadyPrevented || !preventCaret && event.defaultPrevented;
-    handleKeyDown(event, { textarea, cancelled });
+    handleKeyDown(event, { textarea, cancelled }, started);
+  }
+
+  function defaultKeyDown(event: KeyboardEvent) {
+    if (disposed) {
+      return;
+    }
+    const started = notifyEditorKeyDown(event);
+    handleKeyDown(event, undefined, started);
   }
   /** Keeps textarea arrows with the editor and applies the rc-select opening keys. */
   function opensFromEditorKey(event: KeyboardEvent, textarea: boolean) {
@@ -1029,7 +1051,7 @@
       onkeydown: componentKeyDown,
       onkeyup: (event: KeyboardEvent) => { if (acceptsInputEvent(event)) handleKeyUp(event); },
       onfocus: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) focusEditor(event); },
-      onblur: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) blurEditor(event); }
+      onblur: componentBlur
     };
     const merged = mergeSelectComponentAttributes<Record<string, unknown>>({}, generated,
       inputOwnProps, 'input');
@@ -1088,6 +1110,35 @@
   let pressedToggle = false;
   const clearClicks = new WeakSet<MouseEvent>();
   const selectorEscapes = new WeakSet<KeyboardEvent>();
+  type EditorKeydown = {
+    visible: boolean;
+    search: string;
+    onKeyDown: typeof onKeyDown;
+    removePath?: CascaderInternalPath;
+  };
+  const editorKeydowns = new WeakMap<KeyboardEvent, EditorKeydown>();
+
+  function removableTagPath() {
+    if (isMultiple) {
+      return display.findLast(item => !item.disabled)?.path;
+    }
+  }
+
+  /** Retains the selector action through synchronous updates from the input hook. */
+  function notifyEditorKeyDown(event: KeyboardEvent) {
+    const started: EditorKeydown = { visible, search, onKeyDown };
+    if (event.key === 'Backspace' && !started.search) {
+      const path = removableTagPath();
+      if (path) started.removePath = path.slice();
+    }
+    editorKeydowns.set(event, started);
+
+    onInputKeyDown?.(event);
+    if (disposed && event.key === 'Enter' && !event.isComposing && !event.cancelBubble) {
+      event.preventDefault();
+    }
+    return started;
+  }
 
   function isPopupEvent(event: Event) {
     return Boolean(popup && event.composedPath().includes(popup));
@@ -1278,9 +1329,10 @@
   let clearLockUntil = 0;
 
   /** A handled Escape reaches the owning selector before its deferred close. */
-  function closeOnEscape(event: KeyboardEvent) {
+  function closeOnEscape(event: KeyboardEvent, started?: EditorKeydown) {
     event.preventDefault();
-    if (!children && onKeyDown && event.currentTarget === editor && root
+    const notify = started ? started.onKeyDown : onKeyDown;
+    if (!children && notify && event.currentTarget === editor && root
       && event.composedPath().includes(root)) {
       selectorEscapes.add(event);
       scheduleClose();
@@ -1291,7 +1343,15 @@
   }
 
   function selectorKeyDown(event: KeyboardEvent) {
-    if (disposed || isPopupEvent(event)) {
+    const started = editorKeydowns.get(event);
+    // A document listener can still see the Escape that opened this field.
+    if (event.key !== 'Escape' || started?.visible !== false) editorKeydowns.delete(event);
+    if (disposed) {
+      const notify = started?.onKeyDown;
+      notify?.(event);
+      return;
+    }
+    if (isPopupEvent(event)) {
       return;
     }
     if (clearButton && (event.key === 'Enter' || event.key === ' ')
@@ -1299,7 +1359,8 @@
       return;
     }
     if (selectorEscapes.delete(event)) event.stopPropagation();
-    onKeyDown?.(event);
+    const notify = started ? started.onKeyDown : onKeyDown;
+    notify?.(event);
   }
 
   function selectorKeyUp(event: KeyboardEvent) {
@@ -1324,54 +1385,55 @@
 
   function handleKeyDown(
     event: KeyboardEvent,
-    replacement?: { textarea: boolean; cancelled: boolean; }
+    replacement?: { textarea: boolean; cancelled: boolean; },
+    started?: EditorKeydown
   ) {
     if (disposed || blocked || event.isComposing || (replacement?.cancelled ?? event.defaultPrevented)) {
       return;
     }
     const key = event.key;
+    const wasOpen = started?.visible ?? visible;
+    const originalSearch = started?.search ?? search;
     const now = root?.ownerDocument.defaultView?.performance.now() ?? 0;
     const clearLocked = now < clearLockUntil ? clearLock : null;
-    if (search || clearLocked === null) clearLock = Boolean(search);
+    if (originalSearch || clearLocked === null) clearLock = Boolean(originalSearch);
     clearLockUntil = now + 250;
-    if (key === 'Escape' && visible) {
-      closeOnEscape(event);
+
+    if (key === 'Escape' && wasOpen && visible) {
+      closeOnEscape(event, started);
     }
-    else if (key === 'Backspace' && !panel && isMultiple && !search && !clearLocked) {
-      const last = display.findLast(item => !item.disabled);
-      if (last) choose(last.path);
+    else if (key === 'Backspace' && !panel && !originalSearch && !clearLocked) {
+      const path = started ? started.removePath : removableTagPath();
+      if (path) choose(path);
     }
+    if (disposed) {
+      return;
+    }
+
     if (key === 'Enter' || key === ' ' && !canSearch) {
       event.preventDefault();
       if (!visible) {
         requestOpen(true);
       }
-      else if ((key === 'Enter' || panel) && !enterHeld) {
+      else if (wasOpen && (key === 'Enter' || panel) && !enterHeld) {
         if (activeRow) selectRow(activeRow, true);
       }
       if (key === 'Enter') enterHeld = true;
     }
-    else if (replacement && !visible && key !== 'Backspace') {
-      if (key === ' ' || opensFromEditorKey(event, replacement.textarea)) requestOpen(true);
+    else if (replacement && !wasOpen && key !== 'Backspace') {
+      if (!visible && (key === ' ' || opensFromEditorKey(event, replacement.textarea))) {
+        requestOpen(true);
+      }
     }
-    else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace'].includes(key)) {
+    else if ((wasOpen || !visible)
+      && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace'].includes(key)) {
       const editingSearch = Boolean(search) && (key === 'ArrowLeft' || key === 'ArrowRight');
       if (!replacement && key !== 'Backspace' && !editingSearch) event.preventDefault();
       if (!visible && key !== 'Backspace' && !editingSearch) {
         requestOpen(true);
       }
       else if (visible) {
-        const next = navigateCascader(columns, active, key, rtl, search ? searchKey : undefined);
-        if (next.path) {
-          activatePath(next.path);
-        }
-        if (next.searchRow) {
-          const { path, key } = next.searchRow;
-          searchCursor = key;
-          // A flat search result can stay active when the columns return.
-          active = path.length === 1 ? path : [];
-        }
-        if (next.close) requestOpen(false);
+        navigateOpenColumns(key);
       }
     }
     else if (!visible && canSearch && event.currentTarget === defaultEditor
@@ -1381,6 +1443,21 @@
     }
     if (!disposed) onkeydown?.(event);
   }
+
+  function navigateOpenColumns(key: string) {
+    const next = navigateCascader(columns, active, key, rtl, search ? searchKey : undefined);
+    if (next.path) {
+      activatePath(next.path);
+    }
+    if (next.searchRow) {
+      const { path, key: rowKey } = next.searchRow;
+      searchCursor = rowKey;
+      // A flat search result can stay active when the columns return.
+      active = path.length === 1 ? path : [];
+    }
+    if (next.close) requestOpen(false);
+  }
+
   function handleKeyUp(event: KeyboardEvent) {
     if (event.key === 'Enter') enterHeld = false;
     onkeyup?.(event);
@@ -1765,10 +1842,7 @@
             tabindex={tabIndex ?? attributes.tabindex} inputmode={attributes.inputmode} value={inputValue}
             oninput={handleSearch} oncompositionend={handleSearch}
             oncompositionstart={startEditorComposition} onpaste={rememberEditorPaste}
-            onkeydown={event => {
-              onInputKeyDown?.(event);
-              handleKeyDown(event);
-            }} onkeyup={handleKeyUp} onfocus={focusEditor} onblur={blurEditor} />{/if}
+            onkeydown={defaultKeyDown} onkeyup={handleKeyUp} onfocus={focusEditor} onblur={blurEditor} />{/if}
         </div>
       </div>
       {#if authoredSuffix?.visible}

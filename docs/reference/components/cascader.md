@@ -182,6 +182,19 @@ requests close. The default editor retains native key cancellation,
 including prevention of caret movement on the handled opening arrow.
 The lowercase key hooks continue to receive editor events.
 
+An in-flight key keeps its original opening state and selector callback
+through synchronous updates in `onInputKeyDown`. When the hook opens the
+list, navigation starts with the next key. Escape follows normal bubbling
+when the input hook opens the list. An already open list uses the current
+option records.
+When an Enter selection requests closing, that request precedes the
+selector's `onKeyDown`.
+Backspace targets the path displayed at the start of the key and applies
+the request through the current selection handlers. If the hook removes
+the editor, native blur fires on the editor and the original keydown reaches
+the selector.
+[Keyboard measurements](../../../tests/reference/ant-design-choice-keyboard-owner-observation.json)
+
 `onMouseDown` observes a standard selector press after its opening
 logic and a popup content press before selection, even if the popup is mounted
 inside the selector. Its popup `currentTarget` is the native popover.

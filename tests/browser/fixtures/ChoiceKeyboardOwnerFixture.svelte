@@ -1,14 +1,16 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
-  import { AutoComplete, ConfigProvider, Select, TreeSelect,
-    type TreeSelectChangeInfo, type TreeSelectInputContext } from '@woodger/antd';
+  import { AutoComplete, Cascader, ConfigProvider, Select, TreeSelect,
+    type CascaderValue, type TreeSelectChangeInfo, type TreeSelectInputContext } from '@woodger/antd';
   import { choiceKeyboardOptions, type ChoiceKeyboardEditor, type ChoiceKeyboardEvent,
-    type ChoiceKeyboardOption, type ChoiceKeyboardProfile, type ChoiceValue } from '../choice-keyboard-owner-driver';
+    type ChoiceKeyboardMarker, type ChoiceKeyboardOption, type ChoiceKeyboardProfile, type ChoiceValue }
+    from '../choice-keyboard-owner-driver';
 
   let { profile, editor }: { profile: ChoiceKeyboardProfile; editor: ChoiceKeyboardEditor } = $props();
   const SelectField = Select<string, 'multiple' | 'tags' | undefined, ChoiceKeyboardOption>;
   const TreeField = TreeSelect<ChoiceValue, ChoiceKeyboardOption>;
   const CompleteField = AutoComplete<ChoiceKeyboardOption>;
+  const CascaderField = Cascader<ChoiceKeyboardOption, boolean, 'value'>;
   const events: ChoiceKeyboardEvent[] = [];
   const styles = { content: { minHeight: '1lh' } };
 
@@ -21,6 +23,7 @@
   const options = $derived(choiceKeyboardOptions(profile, revision > 0));
   const handlers = $derived(callbacks(revision));
   const value = $derived(settings.update === 'selection' ? selection ?? ['alpha', 'beta'] : undefined);
+  const paths = $derived(value?.map(item => [item]));
   const common = $derived({
     ...handlers.common,
     id: 'choice-keyboard-editor',
@@ -29,7 +32,7 @@
     disabled: settings.update === 'disable' && revision > 0,
     styles,
     style: { width: 260 },
-    virtual: false,
+    ...(profile.family === 'cascader' ? {} : { virtual: false }),
     transitionName: '',
     showSearch: { searchValue: settings.search, onSearch: handlers.onSearch }
   });
@@ -50,6 +53,14 @@
     });
   }
 
+  type OptionPath = (ChoiceKeyboardOption | undefined)[];
+
+  /** Reads the revision of each record while keeping single and multiple path shapes. */
+  function pathMarkers(options: ChoiceKeyboardOption | OptionPath | OptionPath[] | undefined): ChoiceKeyboardMarker {
+    if (Array.isArray(options)) return options.map(pathMarkers);
+    return options?.marker ?? null;
+  }
+
   /** Identifies the listener that handled each phase even if the owner rewired the callbacks. */
   function callbacks(current: number) {
     return {
@@ -58,7 +69,13 @@
           events.push(['input', current, event.key, event.defaultPrevented]);
           updateOwner(event.key);
         },
-        onKeyDown(event: KeyboardEvent) { events.push(['down', current, event.key, event.defaultPrevented]); },
+        onKeyDown(event: KeyboardEvent) {
+          if (profile.family === 'cascader'
+            && !(event.currentTarget instanceof HTMLElement && event.currentTarget.matches('.ant-select'))) {
+            throw new Error('Cascader keydown must keep the selector as its current target');
+          }
+          events.push(['down', current, event.key, event.defaultPrevented]);
+        },
         onKeyUp(event: KeyboardEvent) { events.push(['up', current, event.key]); },
         onOpenChange(visible: boolean) { events.push(['open', current, visible]); },
         onBlur() { events.push(['blur', current]); }
@@ -71,12 +88,19 @@
       onDeselect(value: string | number, option?: Partial<ChoiceKeyboardOption>) {
         events.push(['deselect', current, value, option?.marker ?? null]);
       },
-      selectChange(value: ChoiceValue, option?: Partial<ChoiceKeyboardOption> | Partial<ChoiceKeyboardOption>[]) {
+      selectChange(this: unknown, value: ChoiceValue,
+        option?: Partial<ChoiceKeyboardOption> | Partial<ChoiceKeyboardOption>[]) {
+        if (profile.family === 'select' && this !== undefined) {
+          throw new Error('Select onChange must be called without a receiver');
+        }
         const marker = Array.isArray(option) ? option.map(item => item.marker ?? null) : option?.marker ?? null;
         events.push(['change', current, value ?? null, marker]);
       },
       treeChange(value: ChoiceValue, _labels: unknown, extra: TreeSelectChangeInfo) {
         events.push(['change', current, value ?? null, extra.triggerValue ?? null]);
+      },
+      cascaderChange(value: CascaderValue<boolean, string> | undefined, options?: OptionPath | OptionPath[]) {
+        events.push(['change', current, value ?? null, pathMarkers(options)]);
       }
     };
   }
@@ -102,6 +126,10 @@
     {:else if profile.family === 'auto-complete'}
       <CompleteField {...common} {options} components={editor === 'replacement' ? { input: 'input' } : undefined}
         onChange={handlers.selectChange} onSelect={handlers.onSelect} onActive={handlers.onActive} />
+    {:else if profile.family === 'cascader'}
+      <CascaderField {...common} {options} value={paths} multiple={profile.mode === 'multiple'}
+        components={editor === 'replacement' ? { input: 'input' } : undefined}
+        onChange={handlers.cascaderChange} />
     {:else}
       <SelectField {...common} {options} {value} mode={profile.mode === 'single' ? undefined : profile.mode}
         components={editor === 'replacement' ? { input: 'input' } : undefined}
