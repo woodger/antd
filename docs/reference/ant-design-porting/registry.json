@@ -6653,9 +6653,11 @@
             "tests/browser/fixtures/AutoCompleteCloseFixtures.svelte",
             "tests/browser/fixtures/ant-design-autocomplete-close-reference.json.gz",
             "tests/browser/autocomplete-close-reference.ts",
-            "tests/browser/auto-complete/auto-complete-close.spec.ts"
+            "tests/browser/auto-complete/auto-complete-close.spec.ts",
+            "tests/reference/ant-design-tag-producer-reference.json",
+            "tests/package/select/tag-producer.ssr.test.ts"
           ],
-          "note": "Antd6.6.8/rc-select1.10.1: optionRender Snippet получает полный flattened entry/data identity и абсолютный info.index; группы, filtering и virtual window сохраняются. LabelRender — обычный чистый producer с ordered label/value/key/disabled/title и nullish raw-value fallback; empty combobox value не вызывает его. Текст editor остаётся raw value, стандартный прозрачный display DOM сохраняется, custom input подавляет только этот DOM. Title выбирается из literal raw option title/label, затем display item, внешний title перекрывает оба. TagRender остаётся в raw semantic props и не вызывается. Закрытый посещённый popup исполняет новый renderer со старой коллекцией; Source lock удерживает только items; отдельная синхронизация combobox query сохраняет проверенный порядок active/open после прямого клика, клика после наведения и Enter. Reopen принимает текущие данные. Callback/data/result graphs и реальные diagnostics не урезаются; ReactElement/Svelte Snippet и transient React callback-ref notifications хранятся раздельно с полными authored public node specifications, DOM identity и точной Native mount/disposal boundary. Source7 owners/60actions+14SSR и дополнительные2/10+16SSR независимо повторены побайтно; все прежние478 эталонов сохранены. Все9 browser owner trajectories проверяют полный CSSOM/геометрию/paint, aliases/props/producers/events/refs и 1000ms disposal silence; SSR30 не создаёт DOM/browser resources. Custom input получает исходный input class, textarea отражает controlled value в defaultValue/text, внешний title остаётся также на корне. Существующие Native names/ARIA/caret/HTML-input attributes и default-value reset сохраняются. Три отдельные Native browser проверки подтверждают uncontrolled/controlled/cancelled textarea reset, FormData, defaultValue/text, неизменные editor/method refs и отсутствие лишних callbacks после reset/unmount. Дополнительный Original control из6 owners различает direct pointer, settled hover и Enter при virtual false/true без DOM чтения внутри callbacks/effects: прямой клик сохраняет active Beta, остальные жесты снимают active после close; полные38MB first/repeat byte-identical,482 предшествующих эталона сохранены. Порядок public onActive/open проверяется отдельно от CSS и скрытых SR neighbors."
+          "note": "Antd6.6.8/rc-select1.10.1: optionRender Snippet получает полный flattened entry/data identity и абсолютный info.index; группы, filtering и virtual window сохраняются. LabelRender — обычный чистый producer с ordered label/value/key/disabled/title и nullish raw-value fallback; empty combobox value не вызывает его. Текст editor остаётся raw value, стандартный прозрачный display DOM сохраняется, custom input подавляет только этот DOM. Title выбирается из literal raw option title/label, затем display item, внешний title перекрывает оба. Обе формы tagRender остаются в raw semantic props и не вызываются. Закрытый посещённый popup исполняет новый renderer со старой коллекцией; Source lock удерживает только items; отдельная синхронизация combobox query сохраняет проверенный порядок active/open после прямого клика, клика после наведения и Enter. Reopen принимает текущие данные. Callback/data/result graphs и реальные diagnostics не урезаются; ReactElement/Svelte Snippet и transient React callback-ref notifications хранятся раздельно с полными authored public node specifications, DOM identity и точной Native mount/disposal boundary. Source7 owners/60actions+14SSR и дополнительные2/10+16SSR независимо повторены побайтно; все прежние478 эталонов сохранены. Все9 browser owner trajectories проверяют полный CSSOM/геометрию/paint, aliases/props/producers/events/refs и 1000ms disposal silence; SSR30 не создаёт DOM/browser resources. Custom input получает исходный input class, textarea отражает controlled value в defaultValue/text, внешний title остаётся также на корне. Существующие Native names/ARIA/caret/HTML-input attributes и default-value reset сохраняются. Три отдельные Native browser проверки подтверждают uncontrolled/controlled/cancelled textarea reset, FormData, defaultValue/text, неизменные editor/method refs и отсутствие лишних callbacks после reset/unmount. Дополнительный Original control из6 owners различает direct pointer, settled hover и Enter при virtual false/true без DOM чтения внутри callbacks/effects: прямой клик сохраняет active Beta, остальные жесты снимают active после close; полные38MB first/repeat byte-identical,482 предшествующих эталона сохранены. Порядок public onActive/open проверяется отдельно от CSS и скрытых SR neighbors."
         },
         {
           "id": "option-render-producer",
@@ -7107,6 +7109,23 @@
             "docs/reference/components/cascader.md"
           ],
           "note": "The mounted tags and summary match the pinned React 6.6.8 numeric slice for zero, positive, fractional, negative, and infinite limits. Svelte shares Select's NaN fallback so existing selections stay reachable. Responsive mode continues to mount hidden tags for measurement. Changing the numeric limit updates the rendered tags while retaining selected paths."
+        },
+        {
+          "id": "tag-render-producer",
+          "title": "Value-producing selected path tags",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/select/select-tag-render.engine.ts",
+            "tests/browser/fixtures/ant-design-tag-producer-capture.mjs",
+            "tests/reference/ant-design-tag-producer-reference.json",
+            "tests/browser/select/tag-producer.spec.ts",
+            "tests/package/select/tag-producer.ssr.test.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "The callback receives the path key, original disabled state, visible label, and close action. The original Snippet continues to receive its bound label and existing metadata. Repeated 6.6.8 browser and server captures establish the callback fields, summary preparation order, omitted and empty content, and owner selection after closing. Responsive measurement and strict hydration preserve the editor, tag nodes, and focus."
         },
         {
           "id": "option-display-producers",
@@ -14501,13 +14520,18 @@
         },
         {
           "id": "tag-render",
-          "title": "Пользовательский tagRender Snippet",
+          "title": "Tag render Snippets and content-producing callbacks",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/select/select.types.ts",
             "src/lib/select/Select.svelte",
+            "src/lib/select/select-tag-render.engine.ts",
             "src/lib/index.ts",
+            "tests/browser/fixtures/ant-design-tag-producer-capture.mjs",
+            "tests/reference/ant-design-tag-producer-reference.json",
+            "tests/browser/select/tag-producer.spec.ts",
+            "tests/package/select/tag-producer.ssr.test.ts",
             "tests/browser/select/select-tag-render.spec.ts",
             "tests/browser/fixtures/SelectTagRenderCase.svelte",
             "tests/browser/fixtures/SelectTagRenderFixtures.svelte",
@@ -14535,7 +14559,7 @@
             "tests/package/select/select-components-tag-close-handles-boundaries.test.ts",
             "tests/package/select/select-components-tag-close-handles.ssr.test.ts"
           ],
-          "note": "Mode multiple/tags: label Snippet после maxTagTextLength, typed value/index/option disabled/closable/onClose для обычного тега; summary isMaxTag=true с disabled=false, closable=false и собственными value/index/onClose: undefined. Source mousedown toggle, close/open/change order и focus сохраняются; single игнорирует renderer и сохраняет Native label в input вместо Source overlay span. Проверены Svelte Tag composition, numeric/rest и responsive slots, reactive renderer без потери input/query/values, SSR/native fields. Custom CSS/a11y принадлежат renderer. Disabled Native не отправляет Source ложный open request. Аргумент сохраняет семь own keys в порядке Source. При components.input закрытие custom tag откладывается через MessageChannel до завершения change/deselect; оба ports закрываются при выполнении или отмене. Отдельный responsive custom-tag/prefix корпус проверяет 2 owners, 18 действий, 20 CSR-точек и 2 SSR-состояния. Отдельный независимо повторённый Original key counter проверяет pending custom-tag close при уже открытом меню: ArrowDown инвалидирует задачу, ArrowUp и Ctrl+ArrowDown не инвалидируют. Source which/modifier filter применяется только к текущему pending MessageChannel; прежние disabled/composition/own-key-cancel guards сохранены. Три браузерных регрессии сравнивают измеренную key/open/event-name проекцию и закрытие Native ports; оба полных Source raw сохранены без заявления равенства их render-call chronology. Отдельный Original onClose corpus whole-byte-equal CSR/SSR first-repeat:2owners/12actions+1explicitretention setup/14points/2initialSSR×2serializers. При components.input actual normal callback захватывает display-record identity, удаляет только этот текущий record без повторного disabled guard и всегда отправляет deselect с option на момент вызова. Stale callback после options/readd сохраняет модель; отдельный independently repeated cached-option counter1owner/2actions/3points сохраняет исходный payload при удалении option из текущих options. Прежний Native remove/default tag path сохраняет guards. Exact7infoownkeys/order, callback length/name/descriptors/aliases и одна undefined argument/result закреплены Source raw; deprecated props getter остаётся отдельной прежней границей. При omitted maxTagCount Source создаёт неиспользуемый rest ReactElement:31CSR+4SSR calls не имеют mounted body/DOM. Native unrendered Snippet не имитирует эти вызовы; все Source records сохранены, boundary ограничена unused-rest/no-body/no-DOM. Общий renderer API и прочие сочетания остаются partial."
+          "note": "Mode multiple/tags: label Snippet после maxTagTextLength, typed value/index/option disabled/closable/onClose для обычного тега; summary isMaxTag=true с disabled=false, closable=false и собственными value/index/onClose: undefined. Source mousedown toggle, close/open/change order и focus сохраняются; single игнорирует renderer и сохраняет Native label в input вместо Source overlay span. Проверены Svelte Tag composition, numeric/rest и responsive slots, reactive renderer без потери input/query/values, SSR/native fields. Custom CSS/a11y принадлежат renderer. Disabled Native не отправляет Source ложный open request. Аргумент сохраняет семь own keys в порядке Source. При components.input закрытие custom tag откладывается через MessageChannel до завершения change/deselect; оба ports закрываются при выполнении или отмене. Отдельный responsive custom-tag/prefix корпус проверяет 2 owners, 18 действий, 20 CSR-точек и 2 SSR-состояния. Отдельный независимо повторённый Original key counter проверяет pending custom-tag close при уже открытом меню: ArrowDown инвалидирует задачу, ArrowUp и Ctrl+ArrowDown не инвалидируют. Source which/modifier filter применяется только к текущему pending MessageChannel; прежние disabled/composition/own-key-cancel guards сохранены. Три браузерных регрессии сравнивают измеренную key/open/event-name проекцию и закрытие Native ports; оба полных Source raw сохранены без заявления равенства их render-call chronology. Отдельный Original onClose corpus whole-byte-equal CSR/SSR first-repeat:2owners/12actions+1explicitretention setup/14points/2initialSSR×2serializers. При components.input actual normal callback захватывает display-record identity, удаляет только этот текущий record без повторного disabled guard и всегда отправляет deselect с option на момент вызова. Stale callback после options/readd сохраняет модель; отдельный independently repeated cached-option counter1owner/2actions/3points сохраняет исходный payload при удалении option из текущих options. Прежний Native remove/default tag path сохраняет guards. Exact7infoownkeys/order, callback length/name/descriptors/aliases и одна undefined argument/result закреплены Source raw; deprecated props getter остаётся отдельной прежней границей. При omitted maxTagCount Source создаёт неиспользуемый rest ReactElement:31CSR+4SSR calls не имеют mounted body/DOM. Прежний Snippet монтируется при прежних условиях. Форма { render } воспроизводит вызов summary до обычных тегов и семь полей метаданных в порядке Source. Label сохраняет scalar, Snippet и nested content. Совпавшие UMD captures и package SSR проверяют 0, пустой return, disabled, close с сохранением фокуса и вызов невидимого summary при отсутствии overflow."
         },
         {
           "id": "option-render",
@@ -18477,8 +18501,12 @@
             "src/lib/tree-select/tree-select.types.ts",
             "src/lib/tree-select/TreeSelect.svelte",
             "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/select/select-tag-render.engine.ts",
             "src/lib/select/select-tag-text.engine.ts",
             "src/lib/select/select-tag-overflow.dom.ts",
+            "tests/reference/ant-design-tag-producer-reference.json",
+            "tests/browser/select/tag-producer.spec.ts",
+            "tests/package/select/tag-producer.ssr.test.ts",
             "tests/browser/fixtures/tree-select-tag-cases.ts",
             "tests/browser/fixtures/TreeSelectTagsFixtures.svelte",
             "tests/browser/fixtures/TreeSelectTagsScope.svelte",
@@ -18495,7 +18523,7 @@
             "docs/reference/components/tree-select.md",
             "tests/browser/tree-select/tree-select-labels.spec.ts"
           ],
-          "note": "MaxTagTextLength маскирует только scalar string/number UI; numeric slice и responsive maxTagCount сохраняют все значения и полные labels/FormData. Omitted records сохраняют value/label/half/disabled без synthetic key; literal/array/Snippet placeholder и typed tagRender используют bound label snippet, raw value/index/disabled, closable/onClose и isMaxTag summary без value/index/onClose. Ant wrapper gating multiple/treeCheckable сохранён. False custom-toggle следует rc-select useOpen MessageChannel после close/change; latest open и unmount закрывают ports и подавляют stale callbacks. Shared Select measurement учитывает input/rest/custom widths, resize и hidden focus handoff; responsive SSR скрывает tags до измерения. 49 unmodified UMD cases и55 DOM-free server renders, Native lifecycle и3 hydration cases защищают callbacks, aliases/simple/check/strict/missing, RTL/prefix и updates. Закрытый multiple сбрасывает unhandled pre-hydration query, как Source; DOM/input/focus и outside draft сохраняются. Renderer-derived omitted labels связаны с исходным Data, отдельная feature renderer-labels. Старые Native rich tooltips сохранены."
+          "note": "MaxTagTextLength маскирует только scalar string/number UI; numeric slice и responsive maxTagCount сохраняют все значения и полные labels/FormData. Omitted records сохраняют value/label/half/disabled без synthetic key; literal/array/Snippet placeholder и typed tagRender используют bound label snippet, raw value/index/disabled, closable/onClose и isMaxTag summary без value/index/onClose. Ant wrapper gating multiple/treeCheckable сохранён. False custom-toggle следует rc-select useOpen MessageChannel после close/change; latest open и unmount закрывают ports и подавляют stale callbacks. Shared Select measurement учитывает input/rest/custom widths, resize и hidden focus handoff; responsive SSR скрывает tags до измерения. 49 unmodified UMD cases и55 DOM-free server renders, Native lifecycle и3 hydration cases защищают callbacks, aliases/simple/check/strict/missing, RTL/prefix и updates. Закрытый multiple сбрасывает unhandled pre-hydration query, как Source; DOM/input/focus и outside draft сохраняются. Renderer-derived omitted labels связаны с исходным Data, отдельная feature renderer-labels. Старые Native rich tooltips сохранены. Форма { render } получает scalar или structured label, включая bound Snippet от treeTitleRender, и готовит summary перед обычными тегами. Повторённые UMD captures покрывают multiple, treeCheckable, disabled и удаление, DOM-free SSR проверяет порядок и семь полей метаданных. Браузерные тесты проверяют responsive и identity редактора и tags при гидратации."
         },
         {
           "id": "source-tag-text-unicode",

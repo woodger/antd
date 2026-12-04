@@ -4,7 +4,7 @@ import type { DOMAttributes, HTMLInputAttributes, HTMLAttributes } from 'svelte/
 import type { ComponentSize, Variant } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent } from '../tree/tree.types';
-import type { SelectPopupOverride, SelectTagInfo } from '../select/select.types';
+import type { SelectPopupOverride, SelectTagInfo, SelectTagRender } from '../select/select.types';
 import type { TreeSelectTokenSeparators } from './tree-select-token.engine';
 import type { TreeSelectComponents, TreeSelectEditorElement } from './tree-select-components.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
@@ -193,8 +193,8 @@ export interface TreeSelectProps<
   /** Visible tags; the remaining values are stored in callbacks and native FormData. */
   maxTagCount?: number | 'responsive';
   maxTagPlaceholder?: TreeSelectTagPlaceholder;
-  /** Custom tag receives the label bound snippet and Source close/summary metadata. */
-  tagRender?: Snippet<[TreeSelectTagInfo]>;
+  /** Renders ordinary and overflow tags in multiple and checkable mode. */
+  tagRender?: SelectTagRender<TreeSelectRawValue>;
   /** Inherited prop is not used by current Source Overflow; does not include tag motion. */
   choiceTransitionName?: string;
   showCheckedStrategy?: TreeSelectStrategy;

@@ -1193,13 +1193,18 @@ widths. [Raw geometry](../../../tests/browser/fixtures/ant-design-select-respons
 
 ## Custom tag rendering
 
-`tagRender` is a Svelte Snippet with `SelectTagInfo`. A regular tag
-receives typed value, index, option disabled state, `closable`, and
-`onClose(event?)`. `label` is a Snippet with the truncated text.
+`tagRender` accepts a Svelte Snippet with `SelectTagInfo` or a descriptor
+with `render(info)`. A regular tag receives typed value, index, option
+disabled state, `closable`, and `onClose(event?)`. A Snippet receives
+`label` as a renderable Snippet. A producer receives the label content
+after `maxTagTextLength` and can return text, numbers, Snippets, nested
+arrays, or empty content.
 The summary receives `isMaxTag=true`, `disabled=false`,
 `closable=false`, and own `value`, `index`, and `onClose` fields set to
-`undefined`. Its label uses `maxTagPlaceholder`. Single ignores
-the renderer. Selected values and form fields remain.
+`undefined`. Its label uses `maxTagPlaceholder`, including numeric `0`.
+The summary producer runs before the item producers, including during SSR
+when all tags fit. Single ignores the renderer. Selected values and form
+fields remain. [React producer measurements](../../../tests/reference/ant-design-tag-producer-reference.json)
 
 ```svelte
 <script lang="ts">

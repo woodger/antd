@@ -329,11 +329,15 @@ used for the field or tag. Text and numbers supply the full title, and
 `maxTagTextLength` only shortens the visible tag text. The overflow summary
 receives the full return value, including `0` or an empty value.
 
-`tagRender` receives a label Snippet, `closable`, `onClose`, and the
-rc path key. The `maxTagCount` summary tag has `isMaxTag=true` and no
-`value`, `index`, or `onClose`. `maxTagPlaceholder` receives the default
-or produced label, plus the original labels and options for each hidden
-path.
+`tagRender` accepts a Snippet or a descriptor with `render(info)`. Both
+receive the path key as `value`, the tag index, `closable`, and `onClose`.
+The Snippet form receives a label Snippet. The producer receives the
+display label after truncation and can compose it into the returned tag
+body. A `displayRender` Snippet supplies a bound label Snippet.
+The `maxTagCount` summary has `isMaxTag=true` and leaves `value`, `index`,
+and `onClose` undefined. It calls the producer before ordinary tags.
+The `maxTagPlaceholder` Snippet receives the untruncated labels and the
+original labels and options for hidden paths. [React tag measurements](../../../tests/reference/ant-design-tag-producer-reference.json)
 
 Svelte renders rows on the server for Panel and an initially open popup.
 React renders popup rows after mount.

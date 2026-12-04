@@ -6,7 +6,7 @@ import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, Select
 import type { SelectComponents } from '../select/select-components.types';
 import type {
   SelectClassNames, SelectFieldNames, SelectLabelRenderInfo, SelectOptionRender, SelectPopupAlign,
-  SelectPopupRender, SelectProps, SelectRef, SelectSemanticValue, SelectStyle, SelectStyles, SelectTagInfo
+  SelectPopupRender, SelectProps, SelectRef, SelectSemanticValue, SelectStyle, SelectStyles, SelectTagRender
 } from '../select/select.types';
 
 /** Shared Select methods. nativeElement and inputElement remain separate bindable props. */
@@ -130,7 +130,7 @@ export interface AutoCompleteProps<
   /** Pure display producer. The editor retains the original string value. */
   labelRender?: (info: SelectLabelRenderInfo<string>) => RenderEmptyContent;
   /** Passed to semantic metadata. Combobox mode does not call the tag renderer. */
-  tagRender?: Snippet<[SelectTagInfo<string>]>;
+  tagRender?: SelectTagRender<string>;
   /** Arbitrary string. It does not have to match an option. */
   value?: string;
   /** Initial local value. Later prop changes do not reinitialize state. */

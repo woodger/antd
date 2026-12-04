@@ -1,7 +1,7 @@
 <script lang="ts" generics="ValueType extends TreeSelectValue = TreeSelectValue, Data extends object = TreeSelectNode, RootElement extends HTMLElement = HTMLDivElement, EditorElement extends TreeSelectEditorElement = HTMLInputElement">
   // Manages tree selection, the search editor, and the TreeSelect popup. Checked state and visible
   // tags are computed separately for each strategy.
-  import { onMount, tick, untrack } from 'svelte';
+  import { onMount, tick, untrack, type Snippet } from 'svelte';
   import { on } from 'svelte/events';
   import type {
     TreeSelectProps,
@@ -10,6 +10,7 @@
     TreeSelectRawValue,
     TreeSelectLabeledValue,
     TreeSelectLabel,
+    TreeSelectTagInfo,
     TreeSelectSemanticInfo,
     TreeSelectNode,
     TreeSelectNodeIcon,
@@ -39,6 +40,7 @@
   import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
+  import { resolveSelectTagView } from '../select/select-tag-render.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
   import { hasSelectDisplayContent } from '../select/select-semantic.engine';
@@ -277,6 +279,11 @@
   let visibleTagKeys = $derived(new Set(tagOverflow.visible.map(item => item.value)));
   // The Ant wrapper forwards tagRender for multiple or treeCheckable independently of rc's strict-only mode.
   let renderTag = $derived(multiple || treeCheckable ? tagRender : undefined);
+  let tagView = $derived(resolveSelectTagView(
+    renderedTags, renderTag,
+    typeof maxTagPlaceholder === 'function' ? restLabel : maxTagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`,
+    display.length > 0
+  ));
   let placeholderTitle = $derived(maxTagPlaceholder == null ? `+ ${tagOverflow.omitted.length} ...`
     : typeof maxTagPlaceholder === 'string' || typeof maxTagPlaceholder === 'number'
       ? String(maxTagPlaceholder) : undefined);
@@ -881,6 +888,16 @@
   function tagText(item: TreeSelectLabeledValue): string {
     return text(labelCache.original(item.label) ?? item.value);
   }
+
+  /** Binds authored tree titles to their node and exposes truncated scalar labels directly. */
+  function tagRenderLabel(item: TreeSelectLabeledValue, snippet: Snippet) {
+    if (treeTitleRender && index.values.has(item.value)) {
+      return snippet;
+    }
+    const label = treeSelectTagText(item.label ?? item.value, maxTagTextLength);
+    return typeof label === 'function' || Array.isArray(label) ? snippet : label;
+  }
+
   function rootNode(ref: TreeSelectRootRegistration<RootElement>) {
     return 'nativeElement' in ref ? ref.nativeElement : ref;
   }
@@ -1830,6 +1847,20 @@
   }
 </style>
 {#snippet labelNode(item:TreeSelectLabeledValue, tag = false)}{#if treeTitleRender && index.values.has(item.value)}{@render treeTitleRender(index.values.get(item.value)!)}{:else}<TreeTitle value={tag ? treeSelectTagText(item.label ?? item.value, maxTagTextLength) : item.label ?? item.value} node={index.values.get(item.value) ?? {}} />{/if}{/snippet}
+{#snippet restLabel()}
+  {#if typeof maxTagPlaceholder === 'function'}{#each omittedTags.pending as binding (binding)}
+    <TreeSelectLabelBinding {...binding} />{/each}{@render maxTagPlaceholder(omittedTags.records)}
+  {:else if maxTagPlaceholder == null}+ {tagOverflow.omitted.length} ...
+  {:else}<TreeTitle value={maxTagPlaceholder} node={{}} />{/if}
+{/snippet}
+{#snippet customTag(info: Extract<TreeSelectTagInfo, { isMaxTag: false }>, item: TreeSelectLabeledValue)}
+  {#if typeof renderTag === 'function'}{@render renderTag(info)}
+  {:else if renderTag}
+    {@const { value, index, disabled, closable, onClose } = info}
+    {@const label = tagRenderLabel(item, info.label)}
+    <RenderContent value={renderTag.render({ label, value, index, disabled, closable, onClose, isMaxTag: false })} />
+  {/if}
+{/snippet}
 {#snippet panelTitle(node:TreeDataNode)}
   {@const original = filteredIndex.values.get(node.key as TreeSelectRawValue)}
   {#if treeTitleRender && original}{@render treeTitleRender(original)}{/if}
@@ -1931,7 +1962,7 @@
         class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}>{@render controlPlaceholder()}</div>
       {:else}{@render controlPlaceholder()}{/if}
     {/if}
-    {#if isMultiple}{#each renderedTags as item, index(item.value)}
+    {#if isMultiple}{#each tagView.tags as item, index(item.value)}
       {@const hidden = responsiveTags && (!tagsReady || !visibleTagKeys.has(item.value))}
       {#snippet tagLabel()}{@render labelNode(item, true)}{/snippet}
       {#snippet choiceItem()}
@@ -1946,14 +1977,14 @@
         onmousedown={renderTag ? customTagMouseDown : undefined}
         aria-hidden={!componentResponsive && hidden || undefined} inert={!componentResponsive && hidden}
         {@attach node => connectTagElement(node, item.value)}>
-        {#if renderTag}{@render renderTag({
+        {#if renderTag}{@render customTag({
           label: tagLabel, value: item.value, index, disabled: item.disabled,
           closable: !blocked && !item.disabled, isMaxTag: false,
           onClose: event => {
             event?.stopPropagation();
             choose(item.value, 'selection', false);
           }
-        })}{:else}
+        }, item)}{:else}
           <span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render tagLabel()}</span>{#if !blocked && !item.disabled}
             <button type="button" data-ant-tree-choice-selection-item-remove
               class={[`${prefix}-selection-item-remove`, classes.itemRemove]} style={css.itemRemove}
@@ -1970,12 +2001,6 @@
       {:else}{@render choiceItem()}{/if}
     {/each}
     {#if tagOverflow.omitted.length || responsiveTags && display.length}
-      {#snippet restLabel()}
-        {#if typeof maxTagPlaceholder === 'function'}{#each omittedTags.pending as binding (binding)}
-          <TreeSelectLabelBinding {...binding} />{/each}{@render maxTagPlaceholder(omittedTags.records)}
-        {:else if maxTagPlaceholder == null}+ {tagOverflow.omitted.length} ...
-        {:else}<TreeTitle value={maxTagPlaceholder} node={{}} />{/if}
-      {/snippet}
       {#snippet restItem()}
       <span data-ant-tree-choice-selection-item={!renderTag || undefined}
         data-tree-choice-rest={!componentResponsive && responsiveTags || undefined}
@@ -1988,9 +2013,10 @@
         onmousedown={renderTag ? customTagMouseDown : undefined}
         aria-hidden={!componentResponsive && hiddenRest || undefined}
         inert={!componentResponsive && hiddenRest}>
-        {#if renderTag}{@render renderTag({
+        {#if typeof renderTag === 'function'}{@render renderTag({
           label: restLabel, isMaxTag: true, disabled: false, closable: false
-        })}{:else}<span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render restLabel()}</span>{/if}
+        })}{:else if renderTag}<RenderContent value={tagView.summary} />
+        {:else}<span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render restLabel()}</span>{/if}
       </span>
       {/snippet}
       {#if componentResponsive}<div data-tree-choice-rest

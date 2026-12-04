@@ -226,8 +226,9 @@ LabelRender is a pure function with Select metadata. Null and undefined fall
 back to raw value. It also works in SSR. The standard editor keeps a string
 value and transparent display DOM. A custom input suppresses that DOM while
 the producer still runs. Title uses the current raw option's literal title or
-label, then the display item. An outer title takes precedence. A passed
-tagRender stays in semantic metadata and the combobox leaves it unused.
+label, then the display item. An outer title takes precedence. Both
+forms of `tagRender` stay in semantic metadata. The combobox leaves
+the renderer unused. [Select tag rendering](./select.md#custom-tag-rendering)
 
 Suffix, suffixIcon, loadingIcon, showSearch.searchIcon, menuItemSelectedIcon,
 and allowClear follow the shared icon rules. Components.root and

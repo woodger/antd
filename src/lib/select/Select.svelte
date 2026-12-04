@@ -68,12 +68,14 @@
     SelectSearchConfig,
     SelectTagPlaceholder,
     SelectTagInfo,
+    SelectTagRender,
     SelectLabelRenderInfo,
     SelectSemanticInfo,
     SelectConfigSemanticInfo,
     SelectStyle
   } from './select.types';
   import { getSelectTagText } from './select-tag-text.engine';
+  import { resolveSelectTagView } from './select-tag-render.engine';
   import { getSelectTagOptions } from './select-tags.engine';
   import { getSelectTagOverflow } from './select-tag-overflow.engine';
   import { connectSelectTagOverflow, measureSelectInput, measureSelectSourceInput } from './select-tag-overflow.dom';
@@ -420,7 +422,12 @@
     ? tags.slice(0, componentOverflow?.renderCount ?? 0) : responsiveTags ? tags : tagOverflow.visible);
   let visibleTagKeys = $derived(new Set(tagOverflow.visible.map(tag => tag.value)));
   let tagPlaceholder = $derived(maxTagPlaceholder as SelectTagPlaceholder<RawValue> | undefined);
-  let renderTag = $derived(tagRender as Snippet<[SelectTagInfo<RawValue>]> | undefined);
+  let renderTag = $derived(tagRender as SelectTagRender<RawValue> | undefined);
+  let tagView = $derived(resolveSelectTagView(
+    renderedTags, renderTag,
+    typeof tagPlaceholder === 'function' ? restLabel : tagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`,
+    tags.length > 0
+  ));
   let tagPlaceholderTitle = $derived(tagPlaceholder == null
     ? `+ ${tagOverflow.omitted.length} ...`
     : typeof tagPlaceholder === 'string' || typeof tagPlaceholder === 'number'
@@ -2729,6 +2736,24 @@
 {#snippet removeGlyph()}<SelectIcon name="close" />{/snippet}
 {#snippet clearGlyph()}<SelectIcon name="close-circle" />{/snippet}
 
+{#snippet restLabel()}
+  {#if typeof tagPlaceholder === 'function'}{@render tagPlaceholder(tagOverflow.omitted)}
+  {:else if tagPlaceholder == null}+ {tagOverflow.omitted.length} ...
+  {:else if typeof tagPlaceholder !== 'boolean'}{tagPlaceholder}{/if}
+{/snippet}
+{#snippet customTag(info: Extract<SelectTagInfo<RawValue>, { isMaxTag: false }>, rawLabel: unknown)}
+  {#if typeof renderTag === 'function'}{@render renderTag(info)}
+  {:else if renderTag}
+    {@const label = getSelectTagText(rawLabel, maxTagTextLength) as RenderEmptyContent}
+    <RenderContent value={renderTag.render({ ...info, label })} />
+  {/if}
+{/snippet}
+{#snippet customTagSummary()}
+  {#if typeof renderTag === 'function'}{@render renderTag({
+    label: restLabel, value: undefined, index: undefined, disabled: false,
+    closable: false, onClose: undefined, isMaxTag: true
+  })}{:else}<RenderContent value={tagView.summary} />{/if}
+{/snippet}
 <!-- The whitespace node before Select takes up width in an inline-block line. -->
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`select-prefix:${prefix}:${rootPrefix}`} />{/if}{#if motionCss}<ThemeScopeStyle css={motionCss} scope={`select-popup-motion:${prefix}:${rootPrefix}`} />{/if}{#if rootSlot && rootContext}
   <SelectComponent component={rootSlot} context={rootContext} root />
@@ -2801,7 +2826,7 @@
         {@attach selectStyle(() => semantics.styles.content)} bind:this={contentElement}>{#if !selectedValues.length && !multipleInputValue}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(semantics.styles.placeholder))}<div class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}
             style:opacity={1} style:order={responsiveTags ? -1 : undefined}><div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]}
               style={initialPlaceholderStyle} {...selectStyleAttributes(semantics.styles.placeholder)}
-              {@attach selectStyle(() => semantics.styles.placeholder)} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div></div>{/if}{#each renderedTags as tag, index (tag.value)}{@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}{@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}<div class={`${prefix}-content-item`}
+              {@attach selectStyle(() => semantics.styles.placeholder)} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div></div>{/if}{#each tagView.tags as tag, index (tag.value)}{@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}{@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}<div class={`${prefix}-content-item`}
             style:opacity={hidden ? 0 : 1} style:height={hidden ? 0 : undefined}
             style:overflow-y={hidden ? 'hidden' : undefined} style:order={responsiveTags ? index : undefined}
             style:pointer-events={hidden ? 'none' : undefined} style:position={hidden ? 'absolute' : undefined}
@@ -2814,11 +2839,11 @@
               title={renderTag ? undefined : selectValueTitle(tag)}
               data-select-custom-tag={renderTag ? '' : undefined}
               role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}
-              {@attach node => connectTagElement(node, tag.value)}>{#if renderTag}{@render renderTag({
+              {@attach node => connectTagElement(node, tag.value)}>{#if renderTag}{@render customTag({
                   label: componentTagLabel, value: tag.value, index, disabled: tag.disabled,
                   closable: !resolvedDisabled && !tag.disabled,
                   onClose: componentTagClose(tag), isMaxTag: false
-                })}{:else}{@const initialItemContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
+                }, tag.label)}{:else}{@const initialItemContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
                   style={initialItemContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)}
                   {@attach selectStyle(() => semantics.styles.itemContent)}>{@render componentTagLabel()}</span>{#if !resolvedDisabled && !tag.disabled}{@const initialRemoveStyle = untrack(() => serializeSelectStyle(semantics.styles.itemRemove))}{@const tagIcon = resolveSelectRemoveIcon(removeIcon, config.select?.removeIcon, removeGlyph)}<button type="button" data-ant-select-selection-item-remove
                     class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove]}
@@ -2839,16 +2864,15 @@
             style:order={responsiveTags ? hidden ? Number.MAX_SAFE_INTEGER
               : (componentOverflow?.omittedStart ?? tagOverflow.visible.length) - 1 : undefined}
             style:pointer-events={hidden ? 'none' : undefined} style:position={hidden ? 'absolute' : undefined}
-            data-select-rest={responsiveTags || undefined} aria-hidden={hidden || undefined} inert={hidden}>{#snippet componentRestLabel()}{#if typeof tagPlaceholder === 'function'}{@render tagPlaceholder(tagOverflow.omitted)}{:else if tagPlaceholder == null}+ {tagOverflow.omitted.length} ...{:else if typeof tagPlaceholder !== 'boolean'}{tagPlaceholder}{/if}{/snippet}<span data-ant-select-selection-item={!renderTag || undefined}
+            data-select-rest={responsiveTags || undefined} aria-hidden={hidden || undefined} inert={hidden}><span data-ant-select-selection-item={!renderTag || undefined}
               title={renderTag ? undefined : tagPlaceholderTitle}
               class={!renderTag ? [`${prefix}-selection-item`, semantics.classes.item] : undefined}
               style={initialRestStyle} {...selectStyleAttributes(!renderTag ? semantics.styles.item : undefined)}
               {@attach selectStyle(() => !renderTag ? semantics.styles.item : undefined)}
               data-select-custom-tag={renderTag ? '' : undefined}
-              role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}>{#if renderTag}{@render renderTag({ label: componentRestLabel, value: undefined, index: undefined,
-                disabled: false, closable: false, onClose: undefined, isMaxTag: true })}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
+              role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}>{#if renderTag}{@render customTagSummary()}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
                   style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)}
-                  {@attach selectStyle(() => semantics.styles.itemContent)}>{@render componentRestLabel()}</span>{/if}</span></div>{/if}<div class={[`${prefix}-content-item`, `${prefix}-content-item-suffix`]}
+                  {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}</span></div>{/if}<div class={[`${prefix}-content-item`, `${prefix}-content-item-suffix`]}
           bind:this={componentInputSuffix} style:opacity={1}
           style:order={responsiveTags ? (componentOverflow?.omittedStart ?? 1) - 1 : undefined}><SelectComponent component={inputSlot} context={inputContext} /></div></div>{:else}<div data-ant-select-content
       data-select-source-empty-input={multiple && !selectedValues.length && !leading && semantics.sourceControlColors || undefined}
@@ -2870,7 +2894,7 @@
             hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle))} title={hasSelectedStyle ? selectedTitle : undefined}>
           <RenderContent value={selected.label as RenderEmptyContent} />
         </div>{/if}{#if multiple}
-        {#each renderedTags as tag, index (tag.value)}
+        {#each tagView.tags as tag, index (tag.value)}
           {@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}
           {@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}
           {#snippet tagLabel()}<RenderContent value={getSelectTagText(tag.label, maxTagTextLength) as RenderEmptyContent} />{/snippet}
@@ -2889,14 +2913,14 @@
             aria-hidden={hidden || undefined} inert={hidden}
             {@attach node => connectTagElement(node, tag.value)}>
             {#if renderTag}
-              {@render renderTag({
+              {@render customTag({
                 label: tagLabel, value: tag.value, index, disabled: tag.disabled,
                 closable: !resolvedDisabled && !tag.disabled,
                 onClose: event => {
                   event?.stopPropagation();
                   remove(tag.value, false);
                 }, isMaxTag: false
-              })}
+              }, tag.label)}
             {:else}
               {@const initialItemContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}
               <span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialItemContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render tagLabel()}</span>{#if !resolvedDisabled && !tag.disabled}{@const initialRemoveStyle = untrack(() => serializeSelectStyle(semantics.styles.itemRemove))}{@const tagIcon = resolveSelectRemoveIcon(removeIcon, config.select?.removeIcon, removeGlyph)}<button type="button" data-ant-select-selection-item-remove class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove]} style={initialRemoveStyle} {...selectStyleAttributes(semantics.styles.itemRemove)} {@attach selectStyle(() => semantics.styles.itemRemove)} aria-label={`${config.locale.removeText
@@ -2904,11 +2928,6 @@
             {/if}
           </span>{/each}{#if tagOverflow.omitted.length || responsiveTags && tags.length}
           {@const initialRestStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}
-          {#snippet restLabel()}
-            {#if typeof tagPlaceholder === 'function'}{@render tagPlaceholder(tagOverflow.omitted)}
-            {:else if tagPlaceholder == null}+ {tagOverflow.omitted.length} ...
-            {:else if typeof tagPlaceholder !== 'boolean'}{tagPlaceholder}{/if}
-          {/snippet}
           <span data-ant-select-selection-item={!renderTag || undefined}
             class={[`${prefix}-selection-overflow-item-rest`,
               renderTag ? 'custom-tag' : `${prefix}-selection-item`,
@@ -2921,10 +2940,7 @@
             data-select-custom-tag={renderTag ? '' : undefined}
             role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}
             aria-hidden={!tagOverflow.omitted.length || undefined} inert={!tagOverflow.omitted.length}>
-            {#if renderTag}{@render renderTag({
-              label: restLabel, value: undefined, index: undefined,
-              disabled: false, closable: false, onClose: undefined, isMaxTag: true
-            })}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}
+            {#if renderTag}{@render customTagSummary()}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}
           </span>{/if}{/if}{#if inputSlot && inputContext}<SelectComponent component={inputSlot} context={inputContext} />{:else}<input
         {...nativeAttributes}
         {...selectEditorAutofocusAttributes(editorAutoFocus)}

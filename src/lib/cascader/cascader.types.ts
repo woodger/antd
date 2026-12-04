@@ -6,7 +6,7 @@ import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { SelectInputComponent, SelectRootComponent } from '../select/select-components.types';
 import type { SelectAllowClear, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
-import type { SelectPopupOverride, SelectTokenSeparators } from '../select/select.types';
+import type { SelectPopupOverride, SelectTagRender, SelectTokenSeparators } from '../select/select.types';
 
 export type CascaderRawValue = string | number;
 export type CascaderPathSegment = CascaderRawValue | null;
@@ -332,7 +332,8 @@ export interface CascaderProps<
   builtinPlacements?: Readonly<Record<string, CascaderPopupAlign>>;
   /** Receives the original menu. The producer form also runs while the popup is closed. */
   popupRender?: SelectPopupOverride;
-  tagRender?: Snippet<[CascaderTagInfo]>;
+  /** Renders the selected path or the overflow summary in multiple mode. */
+  tagRender?: SelectTagRender<string, CascaderTagInfo>;
   /** In multiple mode, blocks editor search at the count of paths after showCheckedStrategy. */
   maxCount?: number;
   maxTagCount?: number | 'responsive';

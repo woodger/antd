@@ -143,8 +143,7 @@ export interface SelectOmittedTag<Value extends string | number = string, Label 
 export type SelectTagPlaceholder<Value extends string | number = string> = string | number
   | boolean | null | Snippet<[SelectOmittedTag<Value>[]]>;
 
-/** Label – Snippet with final text; contains value/index/onClose: undefined. */
-export type SelectTagInfo<Value extends string | number = string> = { label: Snippet } & ({
+type TagInfo<Value extends string | number, Label> = { label: Label; } & ({
   isMaxTag: false;
   value: Value;
   index: number;
@@ -159,6 +158,13 @@ export type SelectTagInfo<Value extends string | number = string> = { label: Sni
   closable: false;
   onClose?: undefined;
 });
+
+/** The Snippet receives a label it can render and the action for an ordinary tag. */
+export type SelectTagInfo<Value extends string | number = string> = TagInfo<Value, Snippet>;
+
+/** A producer receives the displayed label content and returns the tag body. */
+export type SelectTagRender<Value extends string | number, SnippetInfo = SelectTagInfo<Value>> =
+  Snippet<[SnippetInfo]> | { render: (info: TagInfo<Value, RenderEmptyContent>) => RenderEmptyContent; };
 
 /** General record Select and AutoComplete; its own record replaces parental. */
 export interface SelectConfig {
@@ -302,8 +308,8 @@ export interface SelectProps<
   maxTagCount?: number | 'responsive';
   /** Content of the summary tag without the remove button; o addicted labels remain full. */
   maxTagPlaceholder?: SelectTagPlaceholder<Mode extends 'tags' ? Value | string : Value>;
-  /** Render of ordinary and consolidated tags in multiple/tags; single ignores Snippet. */
-  tagRender?: Snippet<[SelectTagInfo<Mode extends 'tags' ? Value | string : Value>]>;
+  /** Renders ordinary and overflow tags in multiple and tags mode. */
+  tagRender?: SelectTagRender<Mode extends 'tags' ? Value | string : Value>;
   /** Bind:value; multiple preserves Value[], tags also allows new string values. */
   value?: SelectValueModel<Value, Mode, LabelInValue> | null;
   /** Initial local value. Later prop changes do not reinitialize state. */

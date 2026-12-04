@@ -1,7 +1,7 @@
 import { render } from 'svelte/server';
 import type { Snippet } from 'svelte';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-import type { TreeSelectProps, TreeSelectTagInfo, TreeSelectTagPlaceholder } from '@woodger/antd';
+import type { SelectProps, TreeSelectProps, TreeSelectRawValue, TreeSelectTagInfo, TreeSelectTagPlaceholder } from '@woodger/antd';
 import registry from '../../porting-registry';
 import reference from '../../browser/fixtures/ant-design-tree-select-tags-ssr-reference.json';
 import source from '../../browser/fixtures/ant-design-tree-select-tags-reference.json';
@@ -88,7 +88,9 @@ function expected(entry: typeof reference.cases[number]) {
 
 describe('TreeSelect tag display SSR', () => {
   it('publishes typed snippets and pins the independent Source browser/server references', () => {
-    expectTypeOf<TreeSelectProps['tagRender']>().toEqualTypeOf<Snippet<[TreeSelectTagInfo]> | undefined>();
+    expectTypeOf<TreeSelectProps['tagRender']>().toEqualTypeOf<SelectProps<TreeSelectRawValue>['tagRender']>();
+    expectTypeOf<Extract<NonNullable<TreeSelectProps['tagRender']>, Snippet<[TreeSelectTagInfo]>>>()
+      .toEqualTypeOf<Snippet<[TreeSelectTagInfo]>>();
     expectTypeOf<TreeSelectProps['maxTagPlaceholder']>().toEqualTypeOf<TreeSelectTagPlaceholder | undefined>();
     expect(source.reference).toMatchObject({ version: registry.upstream.version,
       revision: registry.upstream.revision, archiveSha256: registry.upstream.archiveSha256,

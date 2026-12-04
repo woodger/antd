@@ -270,13 +270,16 @@ An independent external draft remains intact.
 `maxTagPlaceholder` accepts a literal, array, or Snippet with
 omitted records `{value,label,halfChecked?,disabled?}`. Labels are
 untruncated and get no synthetic key. `null` and `undefined`
-choose `+ N ...`. `tagRender` receives `TreeSelectTagInfo`.
-`label` is a bound Snippet, `value`, `index`, and `disabled` are tag
-data, and `closable` and `onClose(event?)` control closing. The
-summary has `isMaxTag=true` and omits `value`, `index`, and
-`onClose`. The Ant wrapper enables the renderer through
-`multiple` or `treeCheckable`. Strict mode alone keeps ordinary
-tags. Custom mousedown toggles the popup. A `false` request is
+choose `+ N ...`. `tagRender` accepts a Snippet with `TreeSelectTagInfo`
+or a descriptor with `render(info)`. Both receive tag data and the
+`closable` and `onClose(event?)` controls. A producer receives the
+truncated scalar label or a bound Snippet for authored content. Bound
+Snippets keep the node data available to `treeTitleRender` and nested
+labels. The summary producer runs first, including when all tags fit,
+with `isMaxTag=true` and `value`, `index`, and `onClose` undefined.
+The Ant wrapper enables the renderer through `multiple` or `treeCheckable`.
+Strict mode alone keeps ordinary tags. Custom mousedown toggles the popup.
+A `false` request is
 deferred through MessageChannel to follow close and change
 callbacks. Opening again or unmount cancels pending close.
 Custom children can stop mousedown.
@@ -289,7 +292,7 @@ the public comparison changes only the unused placeholder
 at the same 320px width. Existing native tooltips for literal
 arrays and `treeTitleRender` are preserved, including accessible
 remove names after selection changes.
-[49 UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-select-tags-reference.json) · [55 DOM-free SSR renders](../../../tests/browser/fixtures/ant-design-tree-select-tags-ssr-reference.json)
+[49 UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-select-tags-reference.json) · [55 DOM-free SSR renders](../../../tests/browser/fixtures/ant-design-tree-select-tags-ssr-reference.json) · [React tag measurements](../../../tests/reference/ant-design-tag-producer-reference.json)
 · [Browser tests](../../../tests/browser/tree-select/tree-select-tags.spec.ts) · [Native lifecycle](../../../tests/browser/tree-select/tree-select-tags-native.spec.ts) ·
 [SSR tests](../../../tests/package/tree-select/tree-select-tags.ssr.test.ts) · [Hydration](../../../tests/browser/tree-select/tree-select-tags-hydration.spec.ts)
 

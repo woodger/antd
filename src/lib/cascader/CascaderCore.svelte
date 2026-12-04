@@ -58,6 +58,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
+  import { resolveSelectTagView } from '../select/select-tag-render.engine';
   import { getVisibleTags } from '../select/select-tag-overflow.engine';
   import { isSelectCountReached } from '../select/select.engine';
   import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
@@ -413,6 +414,12 @@
   // Only responsive overflow needs the hidden tags in the DOM for measurement.
   let renderedTags = $derived(maxTagCount === 'responsive' ? display : visibleTags);
   let omitted = $derived(display.slice(visibleTags.length));
+  let tagView = $derived(resolveSelectTagView(
+    renderedTags, tagRender,
+    typeof maxTagPlaceholder === 'function' ? restLabel
+      : maxTagPlaceholder === undefined ? `+ ${omitted.length} ...` : maxTagPlaceholder,
+    display.length > 0
+  ));
   let columns = $derived(search
     ? rows.length ? [rows] : [] : cascaderColumns(options, active, fields));
   let popupStyle = $derived([
@@ -1514,6 +1521,15 @@
     return item.text === undefined ? undefined : getSelectTagText(item.text, maxTagTextLength);
   }
 
+  /** Keeps a produced label's original type unless the visible text needs truncation. */
+  function tagRenderLabel(item: DisplayItem, snippet: Snippet): RenderEmptyContent {
+    if (typeof displayRender === 'function') {
+      return snippet;
+    }
+    const label = 'renderedLabel' in item ? item.renderedLabel : item.text ?? item.shown;
+    return getSelectTagText(label, maxTagTextLength);
+  }
+
   /** Keeps the original labels and options alongside the unshortened overflow label. */
   function omittedTag(item: typeof display[number]): CascaderOmittedTag<OptionType> {
     const label = 'renderedLabel' in item ? item.renderedLabel : item.text ?? item.shown[0];
@@ -1700,6 +1716,29 @@
   {:else if 'renderedLabel' in item}<RenderContent value={item.renderedLabel} />
   {:else}{#each item.shown as label, index}{#if index > 0}{' / '}{/if}<RenderContent value={label} />{/each}{/if}
 {/snippet}
+{#snippet restLabel()}
+  {#if typeof maxTagPlaceholder === 'function'}
+    {@render (maxTagPlaceholder as Snippet<[CascaderOmittedTag<OptionType>[]]>)(omitted.map(omittedTag))}
+  {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />
+  {:else}+ {omitted.length} ...{/if}
+{/snippet}
+{#snippet customTag(item: DisplayItem, index: number, label: Snippet)}
+  {@const closable = !blocked && !item.disabled}
+  {@const onClose = (event?: Event) => {
+    event?.stopPropagation();
+    if (!blocked && !item.disabled) {
+      removeTag(item.path);
+    }
+  }}
+  {#if typeof tagRender === 'function'}
+    {@render tagRender({ label, value: item.pathValue, disabled: item.disabled, closable, index, isMaxTag: false, onClose })}
+  {:else if tagRender}
+    {@const disabled = item.options.at(-1)?.disabled}
+    <RenderContent value={tagRender.render({
+      label: tagRenderLabel(item, label), value: item.pathValue, index, disabled, closable, onClose, isMaxTag: false
+    })} />
+  {/if}
+{/snippet}
 {#snippet empty()}
   {#snippet nativeEmpty()}<Empty image="simple" />{/snippet}
   <RenderEmpty componentName="Cascader" local={notFoundContent} fallback={nativeEmpty} />
@@ -1787,7 +1826,7 @@
         search && `${selectPrefix}-content-has-search-value`, classes.content
       ]} style={css.content}>
         {#if isMultiple}
-          {#each renderedTags as item, index (item.key)}
+          {#each tagView.tags as item, index (item.key)}
             {@const hidden = index >= visibleTags.length}
             {#snippet label()}{@render displayLabel(item, true)}{/snippet}
             <div class={['overflow-item', cascaderTheme.className && `${selectPrefix}-content-item`]}>
@@ -1806,13 +1845,7 @@
                   if (tagRender) event.stopPropagation();
                 }}>
                 {#if tagRender}
-                  {@render tagRender({
-                    label, value: item.pathValue, disabled: item.disabled, closable: !blocked && !item.disabled,
-                    index, isMaxTag: false, onClose: event => {
-                      event?.stopPropagation();
-                      if (!blocked && !item.disabled) removeTag(item.path);
-                    }
-                  })}
+                  {@render customTag(item, index, label)}
                 {:else}
                   <span class={[`${selectPrefix}-selection-item-content`, classes.itemContent]}
                     style={css.itemContent}>{@render label()}</span>
@@ -1850,16 +1883,10 @@
                 }} onclick={event => {
                   if (tagRender) event.stopPropagation();
                 }}>
-                {#snippet restLabel()}
-                  {#if typeof maxTagPlaceholder === 'function'}
-                    {@render (maxTagPlaceholder as Snippet<[CascaderOmittedTag<OptionType>[]]>)(
-                      omitted.map(omittedTag)
-                    )}
-                  {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />
-                  {:else}+ {omitted.length} ...{/if}
-                {/snippet}
-                {#if tagRender}
+                {#if typeof tagRender === 'function'}
                   {@render tagRender({ label: restLabel, disabled: false, closable: false, isMaxTag: true })}
+                {:else if tagRender}
+                  <RenderContent value={tagView.summary} />
                 {:else}
                   <span class={[`${selectPrefix}-selection-item-content`, classes.itemContent]}
                     style={css.itemContent}>{@render restLabel()}</span>

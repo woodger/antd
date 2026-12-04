@@ -19,8 +19,9 @@ describe('Select custom tag renderer public package', () => {
   });
 
   it('exposes discriminated tag metadata and preserves all selected fields through SSR rendering', () => {
-    expectTypeOf<SelectProps<number, 'tags'>['tagRender']>()
-      .toEqualTypeOf<Snippet<[SelectTagInfo<number | string>]> | undefined>();
+    type TagRender = NonNullable<SelectProps<number, 'tags'>['tagRender']>;
+    expectTypeOf<Extract<TagRender, Snippet<[SelectTagInfo<number | string>]>>>()
+      .toEqualTypeOf<Snippet<[SelectTagInfo<number | string>]>>();
     const tagRender = createRawSnippet<[SelectTagInfo<number>]>(info => ({
       render: () => `<span>Custom ${info().isMaxTag ? 'rest' : info().value}</span>`
     }));
