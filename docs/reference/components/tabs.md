@@ -391,8 +391,17 @@ an array of events. `showAction` and `hideAction` replace open
 and close actions separately. An empty array disables that
 side. The upstream context-menu close action is click.
 Hover without click gets touch toggling. After touch, hover
-is ignored until the next handled click. A close action
-of `focus` fires on button blur even when focus enters the
+is ignored until the next handled click. A zero hover delay
+delivers the visibility request during the event. An explicit
+`mouseEnterDelay=undefined` also opens immediately. The
+mouse fallback can repeat the request if a controlled owner
+declines it. Click and touch dismissal respond to an outside
+mouse down or context menu, including Shift+F10. A canceled
+touch gesture leaves the menu open. Selecting an option in
+a nested popup keeps More open even when that popup uses
+a separate portal.
+
+A close action of `focus` fires on button blur even when focus enters the
 popup, as in upstream Trigger. When blur has no next focus target,
 More waits for focus and removal to settle before requesting closure.
 
@@ -627,7 +636,10 @@ follow the recorded reference.
 precedence, independent actions and touch, `visible=undefined`,
 and motion phases against 33 UMD references. It also checks
 `autoDestroy` after leave, reversal, motion updates, and
-portal cleanup.
+portal cleanup. Five additional profiles record callback delivery
+during hover, outside dismissal, and selection in a portaled Select.
+[React pointer capture](../../../tests/browser/fixtures/ant-design-tabs-more-pointer-reference.json) ·
+[Browser tests](../../../tests/browser/tabs/tabs-more-runtime.spec.ts)
 
 `?fixture=tabs-more-position` compares 51 official UMD
 geometry references for placements, offsets, overflow

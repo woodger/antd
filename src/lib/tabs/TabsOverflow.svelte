@@ -2,10 +2,11 @@
   // Displays hidden tabs in a popup. A change in list state cancels pending focus and hover
   // requests.
   import { flushSync, onDestroy, untrack } from 'svelte';
+  import { on } from 'svelte/events';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { encodeDomIdKey } from '../dom-id';
-  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { connectPopup, getPopupActiveElement, isPopupFocusWithin } from '../popup/popup.dom';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { getTooltipDelay } from '../tooltip/tooltip.engine';
   import { getPopupPlacement, type PopupFlipCache } from '../popup/popup-position.engine';
@@ -420,6 +421,9 @@
         autoAdjustOverflow: false,
         maxWidth: false,
         preserveFocus: false,
+        // Dropdown dismisses on mouse events and includes child popups mounted in other portals.
+        outsideEvents: 'mouse',
+        isRelatedTarget: target => target instanceof Element && isPopupFocusWithin(surface, target),
         allowOffscreenAnchor: Boolean(requestedPoint),
         getPosition(anchor) {
           if (parent !== surface.parentNode) {
@@ -463,8 +467,12 @@
           shown = next;
         }
       });
+      const removeMouseOver = on(surface, 'mouseover', event => hoverFromMouse(true, event));
+      const removeMouseOut = on(surface, 'mouseout', event => hoverFromMouse(false, event));
 
       return () => {
+        removeMouseOver();
+        removeMouseOut();
         stopWatch?.();
         alignment.clearProjection();
         disconnect();
@@ -562,33 +570,54 @@
     }
   }
 
-  function requestVisible(next: boolean) {
+  function requestVisible(next: boolean, delay = 0) {
     cancelPending();
-    if (!active || next === visible) {
-      return;
-    }
-    triggerOpen = next;
-    if (more && 'onVisibleChange' in more) {
-      more.onVisibleChange?.(next);
+    if (delay === 0) {
+      deliver();
     }
     else {
-      open = next;
+      pending = setTimeout(deliver, delay);
+    }
+
+    function deliver() {
+      pending = undefined;
+      if (!active || next === visible) {
+        return;
+      }
+
+      triggerOpen = next;
+      if (more && 'onVisibleChange' in more) {
+        more.onVisibleChange?.(next);
+      }
+      else {
+        open = next;
+      }
     }
   }
 
-  function hover(next: boolean, event: PointerEvent) {
-    if (event.pointerType === 'touch' || touched || !supports('hover', next)
+  function hover(next: boolean, event: MouseEvent) {
+    const fromTouch = 'pointerType' in event && event.pointerType === 'touch';
+    if (fromTouch || touched || !supports('hover', next)
       || !available && !visible) {
       return;
     }
-    cancelPending();
-    if (next && event.currentTarget === button)
+
+    if (next && event.currentTarget === button) {
       mousePoint = { left: event.clientX, top: event.clientY };
-    pending = setTimeout(() => {
-      pending = undefined;
-      if (active) requestVisible(next);
-    }, getTooltipDelay(next ? more?.mouseEnterDelay : more?.mouseLeaveDelay,
-      next && more && Object.hasOwn(more, 'mouseEnterDelay') ? 0 : 0.1));
+    }
+    const seconds = next ? more?.mouseEnterDelay : more?.mouseLeaveDelay;
+    const fallback = next && more && Object.hasOwn(more, 'mouseEnterDelay') ? 0 : 0.1;
+    requestVisible(next, getTooltipDelay(seconds, fallback));
+  }
+
+  function hoverFromMouse(next: boolean, event: MouseEvent & { currentTarget: HTMLElement }) {
+    // rc-trigger also handles compatibility mouse events at the surface boundary.
+    const relatedTarget = event.relatedTarget;
+    if (relatedTarget instanceof Node && event.currentTarget.contains(relatedTarget)) {
+      return;
+    }
+
+    hover(next, event);
   }
 
   function optionId(key: string) {
@@ -799,6 +828,8 @@
       || typeof icon === 'boolean' || icon === ''
       ? 'ellipsis' : undefined}
     onpointerenter={event => hover(true, event)} onpointerleave={event => hover(false, event)}
+    onmouseover={event => hoverFromMouse(true, event)}
+    onmouseout={event => hoverFromMouse(false, event)}
     onfocus={() => {
       if (supports('focus', true)) requestVisible(true);
     }} onblur={handleMoreBlur} onclick={event => {

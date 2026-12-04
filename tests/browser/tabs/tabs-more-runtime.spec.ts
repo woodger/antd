@@ -1,7 +1,9 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
+import pointerReference from '../fixtures/ant-design-tabs-more-pointer-reference.json' with { type: 'json' };
 import reference from '../fixtures/ant-design-tabs-more-runtime-reference.json' with { type: 'json' };
-import type { TabsMoreRuntimeCase } from '../fixtures/tabs-more-runtime-presets';
+import { tabsMorePointerProfiles, type TabsMoreRuntimeCase } from '../fixtures/tabs-more-runtime-presets';
+import { observeTabsMorePointer } from './tabs-more-pointer-driver';
 
 interface MotionFrame {
   classes: string[];
@@ -185,6 +187,16 @@ for (const sample of reference.cases) {
 
     await expect.poll(() => snapshot(page)).toEqual(sample.reopened);
     expect(await frames(page)).toEqual(sample.motion.enter);
+  });
+}
+
+for (const profile of tabsMorePointerProfiles) {
+  test(`More pointer delivery matches the official source for ${profile.name}`, async ({ page }) => {
+    await page.getByLabel('More runtime reference', { exact: true }).selectOption(profile.name);
+
+    const observed = await observeTabsMorePointer(page, profile.action);
+
+    expect(observed).toEqual(pointerReference.cases[profile.name]);
   });
 }
 
