@@ -1,0 +1,1062 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 720
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "top-overflow",
+        "placement": "top",
+        "dir": "ltr",
+        "count": 12
+      },
+      "frames": [
+        {
+          "step": {
+            "id": "initial-tie",
+            "x": -12,
+            "y": 12
+          },
+          "offset": -12,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "x-dominant",
+            "x": 28,
+            "y": -16
+          },
+          "offset": -40,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "x-tie",
+            "x": -15,
+            "y": 15
+          },
+          "offset": -25,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "y-dominant",
+            "x": -8,
+            "y": 32
+          },
+          "offset": -57,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right",
+            "left",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "y-tie",
+            "x": 19,
+            "y": -19
+          },
+          "offset": -38,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "line-delta",
+            "x": 3,
+            "y": 0,
+            "deltaMode": 1
+          },
+          "offset": -41,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "start",
+            "x": 0,
+            "y": -2000
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "before-start",
+            "x": 0,
+            "y": -24,
+            "pointer": true
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "mouse-wheel",
+            "x": 0,
+            "y": 48,
+            "pointer": true
+          },
+          "offset": -48,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "end",
+            "x": 0,
+            "y": 2000,
+            "end": true
+          },
+          "offset": -891,
+          "atEnd": true,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "after-end",
+            "x": 0,
+            "y": 24,
+            "pointer": true,
+            "end": true
+          },
+          "offset": -891,
+          "atEnd": true,
+          "pageScroll": 0,
+          "events": [
+            "right",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "bottom-rtl-overflow",
+        "placement": "bottom",
+        "dir": "rtl",
+        "count": 12
+      },
+      "frames": [
+        {
+          "step": {
+            "id": "initial-tie",
+            "x": 12,
+            "y": -12
+          },
+          "offset": 12,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "x-dominant",
+            "x": -28,
+            "y": 16
+          },
+          "offset": 40,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "x-tie",
+            "x": 15,
+            "y": -15
+          },
+          "offset": 25,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "y-dominant",
+            "x": 8,
+            "y": -32
+          },
+          "offset": 57,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left",
+            "right",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "y-tie",
+            "x": -19,
+            "y": 19
+          },
+          "offset": 38,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left",
+            "right",
+            "left",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "line-delta",
+            "x": -3,
+            "y": 0,
+            "deltaMode": 1
+          },
+          "offset": 41,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "start",
+            "x": 0,
+            "y": 2000
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "before-start",
+            "x": 0,
+            "y": 24,
+            "pointer": true
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "mouse-wheel",
+            "x": 0,
+            "y": -48,
+            "pointer": true
+          },
+          "offset": 48,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "end",
+            "x": 0,
+            "y": -2000,
+            "end": true
+          },
+          "offset": 1275,
+          "atEnd": true,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "after-end",
+            "x": 0,
+            "y": -24,
+            "pointer": true,
+            "end": true
+          },
+          "offset": 1275,
+          "atEnd": true,
+          "pageScroll": 0,
+          "events": [
+            "left",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "right",
+            "left",
+            "left"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "start-overflow",
+        "placement": "start",
+        "dir": "ltr",
+        "count": 12
+      },
+      "frames": [
+        {
+          "step": {
+            "id": "initial-tie",
+            "x": -12,
+            "y": 12
+          },
+          "offset": -12,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "x-dominant",
+            "x": 28,
+            "y": -16
+          },
+          "offset": -40,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "x-tie",
+            "x": -15,
+            "y": 15
+          },
+          "offset": -25,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "y-dominant",
+            "x": -8,
+            "y": 32
+          },
+          "offset": -57,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "y-tie",
+            "x": 19,
+            "y": -19
+          },
+          "offset": -38,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "line-delta",
+            "x": 3,
+            "y": 0,
+            "deltaMode": 1
+          },
+          "offset": -41,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "start",
+            "x": 0,
+            "y": -2000
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "before-start",
+            "x": 0,
+            "y": -24,
+            "pointer": true
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "mouse-wheel",
+            "x": 0,
+            "y": 48,
+            "pointer": true
+          },
+          "offset": -48,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "end",
+            "x": 0,
+            "y": 2000,
+            "end": true
+          },
+          "offset": -445,
+          "atEnd": true,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "after-end",
+            "x": 0,
+            "y": 24,
+            "pointer": true,
+            "end": true
+          },
+          "offset": -445,
+          "atEnd": true,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "end-rtl-overflow",
+        "placement": "end",
+        "dir": "rtl",
+        "count": 12
+      },
+      "frames": [
+        {
+          "step": {
+            "id": "initial-tie",
+            "x": -12,
+            "y": 12
+          },
+          "offset": -12,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "x-dominant",
+            "x": 28,
+            "y": -16
+          },
+          "offset": -40,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "x-tie",
+            "x": -15,
+            "y": 15
+          },
+          "offset": -25,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "y-dominant",
+            "x": -8,
+            "y": 32
+          },
+          "offset": -57,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "y-tie",
+            "x": 19,
+            "y": -19
+          },
+          "offset": -38,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "line-delta",
+            "x": 3,
+            "y": 0,
+            "deltaMode": 1
+          },
+          "offset": -41,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "start",
+            "x": 0,
+            "y": -2000
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "before-start",
+            "x": 0,
+            "y": -24,
+            "pointer": true
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "mouse-wheel",
+            "x": 0,
+            "y": 48,
+            "pointer": true
+          },
+          "offset": -48,
+          "atEnd": false,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "end",
+            "x": 0,
+            "y": 2000,
+            "end": true
+          },
+          "offset": -445,
+          "atEnd": true,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "after-end",
+            "x": 0,
+            "y": 24,
+            "pointer": true,
+            "end": true
+          },
+          "offset": -445,
+          "atEnd": true,
+          "pageScroll": 0,
+          "events": [
+            "bottom",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "top",
+            "bottom",
+            "bottom"
+          ],
+          "prevented": true,
+          "focused": true,
+          "active": "1"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "top-fits",
+        "placement": "top",
+        "dir": "ltr",
+        "count": 2
+      },
+      "frames": [
+        {
+          "step": {
+            "id": "page-scroll",
+            "x": 0,
+            "y": 36,
+            "pointer": true
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 36,
+          "events": [],
+          "prevented": false,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "unhandled-diagonal",
+            "x": 14,
+            "y": -8
+          },
+          "offset": 0,
+          "atEnd": false,
+          "pageScroll": 36,
+          "events": [],
+          "prevented": false,
+          "focused": true,
+          "active": "1"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "start-fits",
+        "placement": "start",
+        "dir": "ltr",
+        "count": 2
+      },
+      "frames": [
+        {
+          "step": {
+            "id": "page-scroll",
+            "x": 0,
+            "y": 36,
+            "pointer": true
+          },
+          "offset": 0,
+          "atEnd": true,
+          "pageScroll": 36,
+          "events": [],
+          "prevented": false,
+          "focused": true,
+          "active": "1"
+        },
+        {
+          "step": {
+            "id": "unhandled-diagonal",
+            "x": 14,
+            "y": -8
+          },
+          "offset": 0,
+          "atEnd": true,
+          "pageScroll": 36,
+          "events": [],
+          "prevented": false,
+          "focused": true,
+          "active": "1"
+        }
+      ]
+    }
+  ]
+}

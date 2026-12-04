@@ -5524,7 +5524,22 @@
             "tests/browser/tabs/tabs-indicator.spec.ts",
             "tests/browser/fixtures/ant-design-tabs-indicator-metrics.json"
           ],
-          "note": "Callback получает left/right/top/bottom только при изменении позиции на текущей оси; RTL сохраняет физические направления. Восемь исходных UMD-сценариев задают направления при фокусировке заголовков. Callback обновляется без сброса позиции; одинаковая позиция не создаёт событие, listener удаляется при unmount. Согласованный native scroll сохраняется: браузер может объединять изменения, поэтому cadence и синхронный порядок source useSyncState/transform callbacks, source mixed-axis wheel и kinetic touch mechanism не воспроизводятся."
+          "note": "Callback получает left/right/top/bottom только при изменении позиции на текущей оси; RTL сохраняет физические направления. Восемь исходных UMD-сценариев задают направления при фокусировке заголовков. Callback обновляется без сброса позиции; одинаковая позиция не создаёт событие, listener удаляется при unmount. Уведомления приходят из native scroll, соседние события может объединить браузер. Touch panning обрабатывает браузер. Сверка wheel описана в wheel-scroll."
+        },
+        {
+          "id": "wheel-scroll",
+          "title": "Wheel input for overflowing tab headers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/Tabs.svelte",
+            "src/lib/tabs/TabsNav.svelte",
+            "docs/reference/components/tabs.md",
+            "tests/browser/fixtures/ant-design-tabs-wheel-capture.mjs",
+            "tests/reference/ant-design-tabs-wheel-reference.json",
+            "tests/browser/tabs/tabs-wheel.spec.ts"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures record 48 actions across six profiles. rc-tabs 1.13.0 uses the larger absolute wheel delta and remembers the dominant axis for ties. The browser comparison covers all placements, horizontal and vertical RTL, both limits, line-mode deltas and real mouse-wheel input. Tabs consumes the wheel only when its header overflows and keeps physical directions through the native scroll event. Separate native cases verify live placement changes, cancellation by a root listener, and browser zoom gestures."
         },
         {
           "id": "legacy-destroy",

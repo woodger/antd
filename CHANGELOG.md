@@ -74,6 +74,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   Cascader, InputNumber, Mentions, and the date and time pickers.
 - Complete Table row and page selection with the original callbacks and
   records when an input or selection callback changes the settings.
+- Scroll overflowing Tabs with either wheel axis and allow page scrolling
+  when all tab headers fit.
 
 ## [0.1.5]
 

@@ -76,6 +76,8 @@ export type TabsRenderTabBar = Snippet<[
 export interface TabsNavApi {
   readonly element: HTMLDivElement | undefined;
   focusTab: (key: string | undefined) => void;
+  /** Routes a wheel event from this viewport and reports whether it belongs to this navigation. */
+  scrollWheel: (event: WheelEvent) => boolean;
 }
 
 export interface TabsNavContext {

@@ -72,7 +72,9 @@
     ? rest.direction ?? 'ltr' : config.direction);
   const rtl = $derived(navigationDirection === 'rtl');
   let attributes = $derived.by(() => {
-    const { getPopupContainer: _container, direction: _direction, ...attributes } = rest;
+    const {
+      getPopupContainer: _container, direction: _direction, onwheel: _wheel, ...attributes
+    } = rest;
     return attributes;
   });
   const componentTheme = useComponentTheme('Tabs');
@@ -282,6 +284,20 @@
 
   onDestroy(() => { active = false; });
 
+  /** Lets the authored root listener cancel wheel navigation before Tabs consumes the event. */
+  function handleWheel(event: WheelEvent & { currentTarget: HTMLDivElement; }) {
+    rest.onwheel?.call(event.currentTarget, event);
+    if (event.defaultPrevented || event.ctrlKey) {
+      return;
+    }
+
+    for (const navigation of navigations) {
+      if (navigation.scrollWheel(event)) {
+        return;
+      }
+    }
+  }
+
   function focusTab(key: string | undefined) {
     for (const navigation of navigations) {
       if (navigation.element?.isConnected) {
@@ -347,7 +363,7 @@
   <TabsNav bar={tabsBarStyleLayers(props, authoredBar)} context={navContext} />
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId} onwheel={handleWheel}
   dir={navigationDirection} data-ant-tabs-root
   data-ant-tabs-prefix={hasCustomPrefix ? prefixCls : undefined}
   data-ant-tabs-icon-prefix={iconPrefix}

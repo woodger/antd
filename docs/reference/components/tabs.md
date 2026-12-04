@@ -259,9 +259,18 @@ header scroll changes along the current axis. Directions are
 physical, including in RTL. Focusing a header can also scroll.
 Repeated scroll events at the same position leave the callback
 uncalled. Browsers can combine neighboring changes into one
-native event. Scrolling remains native, while React uses
-transforms, wheel, and touch. Replacing the callback retains
-position. The listener clears on unmount.
+native event. Replacing the callback retains position. The
+listener clears on unmount.
+
+When the header strip overflows, either wheel axis can scroll it
+along its placement axis. The larger absolute delta wins. Ties
+reuse the last dominant axis, starting with the vertical delta.
+The strip consumes wheel events at both scroll limits. The page
+gets the wheel when all headers fit. A root `onwheel` can cancel
+the event before Tabs handles it. `Ctrl+wheel` and touch panning
+keep their browser behavior.
+[React wheel capture](../../../tests/reference/ant-design-tabs-wheel-reference.json) ·
+[Browser tests](../../../tests/browser/tabs/tabs-wheel.spec.ts)
 
 `centered=true` centers a horizontal header list while space
 allows. As upstream, a vertical list stretches in height

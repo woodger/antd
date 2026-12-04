@@ -1863,6 +1863,11 @@
     "root": "tabs-layout-fixture"
   },
   {
+    "id": "tabs-wheel",
+    "module": "./TabsWheelFixture.svelte",
+    "root": "tabs-wheel-fixture"
+  },
+  {
     "id": "tabs-overflow",
     "module": "./TabsOverflowFixtures.svelte",
     "root": "tabs-overflow-fixture"
