@@ -42,7 +42,8 @@ The card has `role=dialog` and a name from `title`. Set
 
 `bind:open`, `defaultOpen`, and `onOpenChange(open)` follow the
 Svelte model as in Tooltip. `defaultOpen` is read once. External
-`open` changes and initial state do not call the callback.
+`open` changes and initial state do not call the callback. A supplied
+`open` controls visibility while the callback reports requests.
 Child handlers are preserved. Without explicit `showAction` or
 `hideAction`, `preventDefault` in the child's `onclick` cancels
 opening by click.

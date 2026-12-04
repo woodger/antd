@@ -580,6 +580,11 @@
     "root": "overlay-delay-owner-fixture"
   },
   {
+    "id": "overlay-controlled-open",
+    "module": "./OverlayControlledOpenFixture.svelte",
+    "root": "overlay-controlled-open-fixture"
+  },
+  {
     "id": "tooltip-unique",
     "module": "./TooltipUniqueFixtures.svelte",
     "root": "tooltip-unique-fixture"

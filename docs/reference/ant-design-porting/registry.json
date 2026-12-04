@@ -23988,9 +23988,10 @@
             "tests/browser/popup/overlay-owner.spec.ts",
             "tests/reference/ant-design-overlay-delay-owner-observation.json",
             "tests/browser/popup/overlay-delay-owner.spec.ts",
+            "tests/browser/popup/overlay-controlled-open.spec.ts",
             "docs/reference/components/popover.md"
           ],
-          "note": "Ant Design 6.6.8 и rc-trigger 3.10.1. Общий UMD-набор подтверждает исходный onOpenChange при изменении bind:open, присоединении обработчика и удалении Popover. Отложенные hover/blur используют текущие open и onOpenChange при срабатывании таймера; равное состояние завершает запрос без события. Удаление из bind:open или onOpenChange отменяет отложенный callback и работу с фокусом или состоянием отключённой панели."
+          "note": "Ant Design 6.6.8 и rc-trigger 3.10.1. Общий UMD-набор подтверждает исходный onOpenChange при изменении bind:open, присоединении обработчика и удалении Popover. Отложенные hover/blur используют текущие open и onOpenChange при срабатывании таймера; равное состояние завершает запрос без события. Удаление из bind:open или onOpenChange отменяет отложенный callback и работу с фокусом или состоянием отключённой панели. A declined request leaves the supplied open in effect. One outside press sends one close request even when it also moves focus."
         },
         {
           "id": "open-change-motion",
@@ -27142,9 +27143,10 @@
             "tests/browser/popup/overlay-owner.spec.ts",
             "tests/reference/ant-design-overlay-delay-owner-observation.json",
             "tests/browser/popup/overlay-delay-owner.spec.ts",
+            "tests/browser/popup/overlay-controlled-open.spec.ts",
             "docs/reference/components/tooltip.md"
           ],
-          "note": "Ant Design 6.6.8 и rc-trigger 3.10.1. Два совпавших UMD-прогона общего набора дают 13 профилей и 22 действия. При замене или удалении Tooltip в bind:open запрос завершает исходный onOpenChange. Следующий клик использует актуальный обработчик. Отложенные hover/blur сравниваются с текущим open и берут текущий onOpenChange при выполнении таймера. Четыре UMD-сценария сверяют видимость, фокус и вызовы при смене владельца. При удалении завершение видимости отменяется."
+          "note": "Ant Design 6.6.8 и rc-trigger 3.10.1. Два совпавших UMD-прогона общего набора дают 13 профилей и 22 действия. При замене или удалении Tooltip в bind:open запрос завершает исходный onOpenChange. Следующий клик использует актуальный обработчик. Отложенные hover/blur сравниваются с текущим open и берут текущий onOpenChange при выполнении таймера. Четыре UMD-сценария сверяют видимость, фокус и вызовы при смене владельца. При удалении завершение видимости отменяется. A declined request leaves the supplied open in effect. A function binding receives the requested value before onOpenChange."
         },
         {
           "id": "open-change-motion",
@@ -30764,9 +30766,10 @@
             "tests/browser/popup/overlay-owner.spec.ts",
             "tests/reference/ant-design-overlay-delay-owner-observation.json",
             "tests/browser/popup/overlay-delay-owner.spec.ts",
+            "tests/browser/popup/overlay-controlled-open.spec.ts",
             "docs/reference/components/popconfirm.md"
           ],
-          "note": "Ant Design 6.6.8. Запрос видимости фиксирует onOpenChange перед записью bind:open. Отложенные hover/blur используют текущие open и onOpenChange в Popover, который обслуживает триггер. Cancel сохраняет исходные onCancel и совместимый onClick после синхронной смены или удаления владельца. Синхронный успех и успешный Promise одной открытой карточки используют обработчик закрытия от начала подтверждения. Устаревшие задачи по-прежнему отменяются. В raw случае Cancel с синхронным обновлением React afterOpenChange(false) предшествует onCancel. Svelte сохраняет завершение после tick и обоих callbacks кнопки."
+          "note": "Ant Design 6.6.8. Запрос видимости фиксирует onOpenChange перед записью bind:open. Отложенные hover/blur используют текущие open и onOpenChange в Popover, который обслуживает триггер. Cancel сохраняет исходные onCancel и совместимый onClick после синхронной смены или удаления владельца. Синхронный успех и успешный Promise одной открытой карточки используют обработчик закрытия от начала подтверждения. Устаревшие задачи по-прежнему отменяются. В raw случае Cancel с синхронным обновлением React afterOpenChange(false) предшествует onCancel. Svelte сохраняет завершение после tick и обоих callbacks кнопки. A declined request leaves the supplied open in effect. One outside press sends one close request through the Popover surface."
         },
         {
           "id": "open-change-motion",

@@ -92,11 +92,12 @@ Tooltip, Popover, and Popconfirm order. Popconfirm prepares its own
 Popconfirm aliases. Theme changes preserve a pending confirmation.
 
 `bind:open`, `defaultOpen`, and `onOpenChange(open)` follow the Svelte
-model. `defaultOpen` is read once. External `open` changes leave
-`onOpenChange` uncalled. A pending trigger action uses the current
-`open` and `onOpenChange` when its delay elapses. Only the confirm button calls
-`onConfirm(event)`. Synchronous completion and a resolved Promise
-close the card. Without `onConfirm`, confirmation simply closes it.
+model. `defaultOpen` is read once. A supplied `open` controls visibility
+while `onOpenChange` reports requests. External `open` changes leave
+`onOpenChange` uncalled. A pending trigger action uses the current `open`
+and `onOpenChange` when its delay elapses. Only the confirm button calls
+`onConfirm(event)`. Synchronous completion and a resolved Promise request
+closure. Without `onConfirm`, confirmation requests closure directly.
 Only the cancel button calls `onCancel(event)`. Escape, outside click,
 and another trigger click change visibility through `onOpenChange`
 without calling `onCancel`.

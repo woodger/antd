@@ -81,7 +81,9 @@
   const initialDefault = untrack(() => defaultOpen);
   // Separate raw state survives spread prop updates without an open prop.
   let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(providedOpen === undefined ? uncontrolledOpen : open ?? initialDefault);
+  let rawOpen = $derived(
+    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
+  );
   let wrapper = $state<HTMLSpanElement>();
   let childAnchor = $state<Element>();
   let host = $derived(external ? external.element() : wrapper);

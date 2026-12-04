@@ -156,7 +156,9 @@
   const initialDefault = untrack(() => defaultOpen);
   // The raw open state survives updates to spread props when no open prop is supplied.
   let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(providedOpen === undefined ? uncontrolledOpen : open ?? initialDefault);
+  let rawOpen = $derived(
+    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
+  );
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
@@ -172,6 +174,7 @@
   let focused = false;
   let popupHovered = false;
   let popupFocused = false;
+  let outsidePressReset: ReturnType<typeof setTimeout> | undefined;
   let clicked = false;
   let anchorPoint = $state.raw<PopupPoint>();
   let dismissed = false;
@@ -540,6 +543,7 @@
   onDestroy(() => {
     active = false;
     cancelPending();
+    clearTimeout(outsidePressReset);
     if (owner) group?.release(owner);
   });
 
@@ -661,6 +665,7 @@
 
   function handleBlur(event: FocusEvent) {
     const target = anchor;
+    const followsOutsidePress = outsidePressReset !== undefined;
     function closeIfOutside() {
       if (!active || !target?.isConnected || target !== anchor || closing) {
         return;
@@ -676,7 +681,7 @@
       }
 
       clicked = false;
-      if (sourceTrigger ? actions.hide.has('focus') : !wanted()) {
+      if (!followsOutsidePress && (sourceTrigger ? actions.hide.has('focus') : !wanted())) {
         request(false, (props.blurDelay ?? 0) * 1000);
       }
     }
@@ -793,6 +798,7 @@
     }
 
     popupFocused = false;
+    const followsOutsidePress = outsidePressReset !== undefined;
     function closeIfOutside() {
       if (!active
         || !host?.isConnected
@@ -811,8 +817,9 @@
       }
 
       clicked = false;
-      if (!wanted())
+      if (!followsOutsidePress && !wanted()) {
         request(false);
+      }
     }
     // On remove(), the browser fires blur before detaching the DOM and before Svelte cleanup.
     if (event.relatedTarget === null) {
@@ -827,6 +834,12 @@
     if (reason === 'outside' && actionOverrides && !actions.hide.has('click')
       && !actions.hide.has('contextMenu') && !actions.hide.has('touch')) {
       return;
+    }
+
+    if (reason === 'outside') {
+      // Pointer dismissal precedes the browser's focus change for the same press.
+      clearTimeout(outsidePressReset);
+      outsidePressReset = setTimeout(() => { outsidePressReset = undefined; }, 0);
     }
 
     const previous = { clicked, dismissed, focusOnShow };

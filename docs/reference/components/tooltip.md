@@ -38,12 +38,11 @@ no Tab stop. Use a focusable child for keyboard access. Hover also
 works around a disabled Button. ConfigProvider disabled state
 leaves explanatory tooltips available.
 
-`bind:open` shares visibility with the owner. Without binding,
-Tooltip stores it locally. `defaultOpen` sets the initial state.
-`onOpenChange(open)` runs on user opening and closing. External
-`open` changes and initial state leave the callback uncalled. As
-with other bindable props in the module, `open` follows Svelte
-semantics. Use `bind:open` to synchronize with the owner.
+`open` controls visibility when supplied. `onOpenChange(open)` reports
+the requested visibility and the owner can keep its current value.
+`bind:open` offers the same request to the binding. Tooltip stores its
+own visibility from `defaultOpen` in uncontrolled mode. External `open`
+changes and initial state leave the callback uncalled.
 
 The `onOpenChange` listener is read before the `bind:open` setter
 receives a request. The request reaches that listener even if the
@@ -53,7 +52,8 @@ when the owner takes control during the delay. A request for the
 current value is already satisfied.
 [Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 [React measurements](../../../tests/reference/ant-design-overlay-owner-reference.json) ·
-[Chromium](../../../tests/browser/popup/overlay-owner.spec.ts)
+[Chromium](../../../tests/browser/popup/overlay-owner.spec.ts) ·
+[Controlled visibility tests](../../../tests/browser/popup/overlay-controlled-open.spec.ts)
 
 `disabled` hides the tooltip and open class and retains raw
 `open`. Trigger events and pending `mouseEnterDelay` continue

@@ -107,7 +107,9 @@
   const initialDefault = untrack(() => defaultOpen);
   // The raw open state survives updates to spread props when no open prop is supplied.
   let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(providedOpen === undefined ? uncontrolledOpen : open ?? initialDefault);
+  let rawOpen = $derived(
+    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
+  );
   let overlay = $state<HTMLDivElement>();
   let errorSession = $state.raw<object>();
   let active = true;
