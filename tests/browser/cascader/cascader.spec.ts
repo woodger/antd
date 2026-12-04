@@ -729,6 +729,13 @@ test('Cascader custom tagRender also receives the non-closable maxTagCount summa
   await expect(rest).toHaveAttribute('data-max-tag', 'true');
   await expect(rest).toContainText('+ 1 ...');
   await expect(rest.getByRole('button')).toHaveCount(0);
+  await expect(root(page).locator('[data-cascader-tag]')).toHaveCount(0);
+
+  await select(page, 'Path tag count').selectOption('all');
+
+  await expect(root(page).locator('[data-cascader-tag]')).toHaveCount(1);
+  await expect(rest).toHaveCount(0);
+  await expect(owner(page)).toHaveText('[["asia"]]');
 });
 
 test('Cascader Backspace protects selected paths briefly after removing search text', async ({ page }) => {

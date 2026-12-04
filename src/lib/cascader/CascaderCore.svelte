@@ -58,6 +58,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
+  import { getVisibleTags } from '../select/select-tag-overflow.engine';
   import { isSelectCountReached } from '../select/select.engine';
   import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
   import { resolveSelectSuffixOverride } from '../select/select-icons.engine';
@@ -406,9 +407,12 @@
   const popupPresent = $derived(popupVisible || popupMotionState.present);
   let contentElement = $state<HTMLDivElement>();
   let responsiveCount = $state(Number.POSITIVE_INFINITY);
-  let tagCount = $derived(maxTagCount === 'responsive' ? responsiveCount
-    : typeof maxTagCount === 'number' ? Math.max(0, maxTagCount) : display.length);
-  let omitted = $derived(display.slice(tagCount));
+  let visibleTags = $derived(getVisibleTags(
+    display, maxTagCount === 'responsive' ? responsiveCount : maxTagCount
+  ));
+  // Only responsive overflow needs the hidden tags in the DOM for measurement.
+  let renderedTags = $derived(maxTagCount === 'responsive' ? display : visibleTags);
+  let omitted = $derived(display.slice(visibleTags.length));
   let columns = $derived(search
     ? rows.length ? [rows] : [] : cascaderColumns(options, active, fields));
   let popupStyle = $derived([
@@ -1783,8 +1787,8 @@
         search && `${selectPrefix}-content-has-search-value`, classes.content
       ]} style={css.content}>
         {#if isMultiple}
-          {#each display as item, index (item.key)}
-            {@const hidden = index >= tagCount}
+          {#each renderedTags as item, index (item.key)}
+            {@const hidden = index >= visibleTags.length}
             {#snippet label()}{@render displayLabel(item, true)}{/snippet}
             <div class={['overflow-item', cascaderTheme.className && `${selectPrefix}-content-item`]}>
               <span data-cascader-tag data-ant-path-choice-selection-item={!tagRender || undefined}

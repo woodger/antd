@@ -1,6 +1,8 @@
 import { Cascader, CascaderPanel, type CascaderContent, type CascaderProps } from '@woodger/antd';
 import { render } from 'svelte/server';
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import reference from '../../reference/ant-design-cascader-producers-reference.json' with { type: 'json' };
+import CascaderFixedTagFixture from './CascaderFixedTagFixture.svelte';
 
 type Place = { code: string; name: string; rank: number; };
 const fieldNames = { value: 'code', label: 'name' } as const;
@@ -69,5 +71,22 @@ describe('Cascader value-producing renderers in the built package', () => {
     expect(body).toContain('selected-label');
     expect(body).not.toContain('title="missing"');
     expect(body).not.toContain('ant-select-content-has-value');
+  });
+});
+
+describe('Cascader fixed tag counts in the built package', () => {
+  it.each(reference.fixedTags.filter(entry => entry.limit !== 'NaN'))('mounts the source tags for $limit',
+    ({ limit, mounted }) => {
+      const { body } = render(CascaderFixedTagFixture, { props: { maxTagCount: Number(limit) } });
+      const tags = Array.from(body.matchAll(/data-fixed-count-tag="([^"]+)"/g), entry => entry[1]);
+
+      expect(tags).toEqual(mounted);
+    });
+
+  it('keeps selected tags reachable when the count is NaN', () => {
+    const { body } = render(CascaderFixedTagFixture, { props: { maxTagCount: Number.NaN } });
+    const tags = Array.from(body.matchAll(/data-fixed-count-tag="([^"]+)"/g), entry => entry[1]);
+
+    expect(tags).toEqual(['a', 'b', 'c']);
   });
 });

@@ -18,13 +18,18 @@ export function getResponsiveTagCount(widths: readonly number[], available: numb
   return widths.length;
 }
 
-/** Source numeric slice keeps order. NaN must not hide the entire selected list. */
+/** Applies the source numeric slice and keeps tags reachable when the count is NaN. */
+export function getVisibleTags<Tag>(tags: readonly Tag[], maxCount?: number) {
+  return typeof maxCount === 'number' && !Number.isNaN(maxCount)
+    ? tags.slice(0, maxCount) : tags;
+}
+
+/** Uses the visible boundary to build the original omitted records. */
 export function getSelectTagOverflow<Value extends string | number, Label = string>(
   tags: readonly { value: Value; label: Label; disabled?: boolean; title?: unknown }[],
   maxCount?: number
 ) {
-  const visible = typeof maxCount === 'number' && !Number.isNaN(maxCount)
-    ? tags.slice(0, maxCount) : tags;
+  const visible = getVisibleTags(tags, maxCount);
   const omitted: SelectOmittedTag<Value, Label>[] = tags.slice(visible.length).map(option => ({
     label: option.label, value: option.value, key: option.value, disabled: option.disabled,
     ...(Object.hasOwn(option, 'title') ? { title: option.title } : {})

@@ -130,9 +130,12 @@ popup closes. [React and Svelte measurements](../../../tests/reference/ant-desig
 
 In `multiple` mode, `maxCount` blocks new editor input at the count of
 selected paths after `showCheckedStrategy`, including missing paths.
-`maxTagCount` only changes how many tags are visible. Column selection
-and keyboard opening remain available at the limit. An explicit clear
+Column selection and keyboard opening remain available at the limit. An explicit clear
 resets the local query even when the selection fills the limit.
+
+With a numeric `maxTagCount`, Cascader mounts the visible tags and a
+summary for omitted paths. Responsive mode also mounts hidden tags for
+measurement. `NaN` displays all selected tags.
 
 `maxLength` and `showScrollBar` are inherited selector settings. The
 editor uses its own native `maxlength` when supplied through

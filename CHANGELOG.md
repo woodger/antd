@@ -75,6 +75,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 ### Fixed
 
 - Keep Cascader keyboard selection and menu ARIA tied to the rendered popup menu.
+- Mount Cascader tags within the numeric count and reserve hidden tags for responsive measurement.
 - Open the file chooser from an empty Dragger when dialog activation is enabled.
 - Render nested Mentions count content in the browser and during SSR.
 - Keep Slider tooltip blur requests safe when a focused handle is removed.

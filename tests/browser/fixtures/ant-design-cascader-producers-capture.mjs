@@ -134,6 +134,26 @@ function captureServer() {
   })()`, createAntDesignReactServerContext());
 }
 
+/** Records the renderer calls and mounted tag order for numeric overflow. */
+function captureFixedTags() {
+  return runInContext(`(() => [0, 1, 1.5, -1, NaN, Infinity].map(limit => {
+    const h = React.createElement;
+    const calls = [];
+    const options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' },
+      { value: 'c', label: 'Gamma' }];
+    const body = ReactDOMServer.renderToString(h(antd.Cascader, {
+      multiple: true, options, defaultValue: [['a'], ['b'], ['c']], maxTagCount: limit,
+      tagRender(info) {
+        const key = info.isMaxTag ? 'summary' : info.value;
+        calls.push(key);
+        return h('b', { 'data-fixed-count-tag': key }, info.label);
+      }
+    }));
+    const mounted = Array.from(body.matchAll(/data-fixed-count-tag="([^"]+)"/g), entry => entry[1]);
+    return { limit: String(limit), calls, mounted };
+  }))()`, createAntDesignReactServerContext());
+}
+
 const output = process.argv[2];
 assert.ok(output, 'Pass an output path');
 const scripts = loadAntDesignReactScripts();
@@ -156,8 +176,11 @@ try {
     viewport: cascaderProducerViewport, repeat: runs.length };
   const header = JSON.stringify(reference, null, 2).replaceAll('\n', '\n  ');
   const cases = runs[0].map(entry => '    ' + JSON.stringify(entry)).join(',\n');
+  const fixedTags = captureFixedTags();
+  assert.equal(JSON.stringify(captureFixedTags()), JSON.stringify(fixedTags));
   writeFileSync(output, '{\n  "reference": ' + header + ',\n  "server": '
-    + JSON.stringify(captureServer()) + ',\n  "cases": [\n' + cases + '\n  ]\n}\n');
+    + JSON.stringify(captureServer()) + ',\n  "fixedTags": ' + JSON.stringify(fixedTags)
+    + ',\n  "cases": [\n' + cases + '\n  ]\n}\n');
 }
 finally {
   await browser.close();

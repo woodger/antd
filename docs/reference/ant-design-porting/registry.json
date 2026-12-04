@@ -7093,6 +7093,22 @@
           "note": "Два совпавших прогона официального UMD 6.6.8, locale en-US, single LTR, multiple RTL и Panel RTL. Строка поиска сопоставляется со String(label), при этом вложенный Snippet соответствует opaque element. Подсветка применяется только к scalar labels. Проверены точные сегменты и разделитель пути, 0, nested label/placeholder/prefix/suffix/clear/remove/rest и loading/expand, результаты поиска и empty, original option/label identity, numeric key, keyboard selection, порядок событий и прежний FormData. Выбранная подпись и placeholder сохраняют DOM при поиске. Native скрывает их с приоритетом над authored display и восстанавливает inline style после отмены. Strict hydration проверяет серверный editor и узел подписи в popup, focus и callback после выбора."
         },
         {
+          "id": "fixed-tag-count",
+          "title": "Numeric maxTagCount mounts the visible path tags",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/select/select-tag-overflow.engine.ts",
+            "tests/browser/fixtures/ant-design-cascader-producers-capture.mjs",
+            "tests/reference/ant-design-cascader-producers-reference.json",
+            "tests/package/cascader/cascader-producers.ssr.test.ts",
+            "tests/browser/cascader/cascader.spec.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "The mounted tags and summary match the pinned React 6.6.8 numeric slice for zero, positive, fractional, negative, and infinite limits. Svelte shares Select's NaN fallback so existing selections stay reachable. Responsive mode continues to mount hidden tags for measurement. Changing the numeric limit updates the rendered tags while retaining selected paths."
+        },
+        {
           "id": "option-display-producers",
           "title": "Value-producing option and selected path renderers",
           "state": "supported",
