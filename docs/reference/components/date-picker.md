@@ -202,8 +202,12 @@ can accept `defaultOpenValue`. Root DatePicker passes
 Its type is exported as `TimePickerMultipleProps`. For `mount` and
 `render`, use `Picker.TimePicker<true>`.
 
-`maxTagCount` accepts a number or `'responsive'`. `tagRender` receives
-the label, Day.js object, `disabled`, `closable`, and `onClose`.
+`maxTagCount` accepts a number or `'responsive'`. `tagRender` accepts a
+Snippet or a descriptor with `render(info)` for ordinary selected tags.
+Both forms receive the formatted label, original date object, `disabled`,
+`closable`, and `onClose`. A producer can return composed content or an
+empty value. The picker renders the overflow count. Generated pickers
+pass through the original adapter value. [React tag measurements](../../../tests/reference/ant-design-picker-tag-producer-reference.json)
 `removeIcon` changes the remove button's contents. The field keeps
 `id`, `name`, and its accessible name. ArrowDown moves focus into
 the panel. FormData receives comma-separated value strings,

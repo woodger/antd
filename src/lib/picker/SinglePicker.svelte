@@ -154,6 +154,7 @@
     rootTimeProps?: DatePickerProps<DateType>;
     standaloneTime?: boolean;
     dateProps?: DatePickerProps<DateType>;
+    tagRender?: DatePickerMultipleProps<DateType>['tagRender'];
     multipleOptions?: DatePickerMultipleProps<DateType>;
     timeMultipleProps?: TimePickerMultipleProps<DateType>;
   } = $props();
@@ -172,7 +173,7 @@
 
   const config = useConfig();
   const tokens = useToken();
-  const { transitionName: _transitionName, ...attributes } = $derived(rawAttributes);
+  const { transitionName: _transitionName, tagRender: _tagRender, ...attributes } = $derived(rawAttributes);
   let prefix = $derived(config.getPrefixCls('picker', prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   const runtimeStyles = useRuntimeStyles();

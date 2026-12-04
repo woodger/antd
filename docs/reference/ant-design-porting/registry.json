@@ -8963,6 +8963,23 @@
           "note": "Ant Design 6.6.8, rc-picker 1.12.2 a975a11f9a959a811b1ecd901e8ff8ae8f0e515b. Повторены 9 браузерных профилей, 8 сценариев взаимодействия и переключение режима, 18 SSR-профилей. Набор Dayjs сохраняет aliases и исходный порядок до изменения, order=false отключает сортировку. needConfirm отделяет черновик от принятого списка, OK сообщает onOk перед onChange, пресеты переключают период сразу. Числовой и responsive maxTagCount, tagRender, removeIcon, clear и пустые открытые/закрытые удаления. Существующий Svelte controlled контракт восстанавливает принятый набор при отклонении, а Raw React сохраняет предложенные теги. Native сохраняет имя и фокусируемость readonly editor, FormData, nativeElement и info {source:date}. Повторный label одной недели не оставляет лишний тег после удаления всех соответствующих дат. Disabled click не запрашивает открытие. Raw отклонения и неподдерживаемые source runtime showTime/multiple и множественный TimePicker зафиксированы отдельно. По публичному API multiple относится к date/week/month/year/quarter."
         },
         {
+          "id": "tag-render-producer",
+          "title": "Value-producing tags for multiple pickers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/date-picker.types.ts",
+            "src/lib/picker/DatePickerSelectionTags.svelte",
+            "src/lib/picker/SinglePicker.svelte",
+            "tests/browser/fixtures/ant-design-picker-tag-producer-capture.mjs",
+            "tests/reference/ant-design-picker-tag-producer-reference.json",
+            "tests/package/picker/picker-tag-producer.ssr.test.ts",
+            "tests/browser/picker/picker-tag-producer.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching 6.6.8 captures cover the formatted label, original date object, disabled and closable state, close action, and built-in overflow count. Package SSR verifies direct and compound pickers, generated adapter identity, and single mode's editor attributes. Browser tests check owner events, responsive measurement, preserved editor identity, and keyboard focus after removing a hydrated tag."
+        },
+        {
           "id": "controlled-panel-mode",
           "title": "Управляемая панель DatePicker и отдельные режимы границ RangePicker",
           "state": "supported",
@@ -16955,6 +16972,9 @@
             "tests/browser/fixtures/ant-design-standalone-multiple-time-reference.json",
             "tests/browser/picker/standalone-multiple-time.spec.ts",
             "tests/package/picker/standalone-multiple-time.ssr.test.ts",
+            "tests/reference/ant-design-picker-tag-producer-reference.json",
+            "tests/package/picker/picker-tag-producer.ssr.test.ts",
+            "tests/browser/picker/picker-tag-producer.spec.ts",
             "docs/reference/components/time-picker.md"
           ],
           "note": "Официальный UMD 6.6.8 передаёт multiple в общий пикер, хотя props самостоятельной React-обёртки описывают одиночное значение. Svelte поддерживает TimePickerMultipleProps и специализацию TimePicker<true> с прежним scalar ComponentProps по умолчанию. Два прогона сверяют uncontrolled и controlled RTL, order, точность даты, черновые теги, onOk/onChange/onOpenChange, удаление, очистку и оба слоя CSS с size/variant. Native сохраняет именованное поле FormData и пустой массив onCalendarChange при очистке; raw UMD в uncontrolled case отдаёт [null,null] и не присваивает multiple input имя. Package SSR проверяет теги, форму, открытую панель и обе группы стилей."

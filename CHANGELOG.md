@@ -59,6 +59,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Resolve Cascader search result producers before sorting and limiting the results.
 - Accept content-producing popup renderers in Cascader and TreeSelect.
 - Accept content-producing `tagRender` callbacks in Select, Cascader, and TreeSelect.
+- Accept content-producing `tagRender` callbacks for multiple date and time pickers.
 - Render nested Splitter panel content and custom bar icons.
 - Support Slider's `vertical` prop in single and range mode.
 - Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.

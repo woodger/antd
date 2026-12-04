@@ -258,7 +258,9 @@ export interface DatePickerMultipleProps<DateType extends object = Dayjs> extend
   /** Sorts changed selections by time while preserving the input value order. @defaultValue true */
   order?: boolean;
   maxTagCount?: number | 'responsive';
-  tagRender?: Snippet<[DatePickerTagContext<DateType>]>;
+  /** Renders the content of an ordinary selected tag. */
+  tagRender?: Snippet<[DatePickerTagContext<DateType>]>
+    | { render: (info: DatePickerTagContext<DateType>) => RenderEmptyContent; };
   removeIcon?: InputContent;
   onChange?: (value: DateType[] | null, dateStrings: string[] | null) => void;
   onCalendarChange?(

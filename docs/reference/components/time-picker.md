@@ -214,8 +214,8 @@ Use DatePicker.generatePicker(adapter).TimePicker for a custom date type.
 
 `TimePicker multiple` takes arrays of dates in `value` and `defaultValue`.
 Use `TimePickerMultipleProps` to type these options and their callbacks.
-It shares the selection rules of `DatePicker.TimePicker` and generated
-`Picker.TimePicker`. Standalone semantic styles use the same provider and
+It shares the selection rules and `tagRender` forms of `DatePicker.TimePicker`
+and generated `Picker.TimePicker`. Standalone semantic styles use the same provider and
 wrapper layers in both single and multiple mode. A named field submits the
 comma-separated formatted times. Clearing reports an empty calendar selection
 and calls `onChange(null, null)`. [Multiple selection](./date-picker.md#multiple-selection) · [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-standalone-multiple-time-reference.json)

@@ -73,13 +73,18 @@
         inert={hidden}
       >
         {#if tagRender}
-          {@render tagRender({
+          {@const info = {
             label: tag.label,
             value: tag.value,
             disabled,
             closable: !disabled,
-            onClose: event => onRemove(tag.value, event)
-          })}
+            onClose: (event?: MouseEvent) => onRemove(tag.value, event)
+          }}
+          {#if typeof tagRender === 'function'}
+            {@render tagRender(info)}
+          {:else}
+            <RenderContent value={tagRender.render(info)} />
+          {/if}
         {:else}
           <span class={`${prefix}-selection-item`} title={tag.label}>
             <span class={`${prefix}-selection-item-content`}>{tag.label}</span>
