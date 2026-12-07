@@ -10653,6 +10653,25 @@
           "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): boolean and predicate shouldUpdate, internal and external source information, setFields batch base and intermediate stores, metadata and validation notices, initialValue registration, preserve disposal, and whole versus selective reset. The first external metadata transition of a nameless source Item refreshes its content even when the predicate rejects the write. Svelte supplies the accepted full snapshot to a named render snippet on a nameless Item. Current model actions and ordinary field bindings remain reactive. Named fields also evaluate the source predicate and refresh mapped control props for accepted notices. Snapshot selection, final batch output, replacement model, focus and hydration are checked."
         },
         {
+          "id": "computed-form-renderers",
+          "title": "Computed Form content, conditional items, list bodies, and required marks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/Form.svelte",
+            "src/lib/form/FormItem.svelte",
+            "src/lib/form/FormList.svelte",
+            "src/lib/form/form.types.ts",
+            "src/lib/form/form-list.types.ts",
+            "tests/browser/fixtures/ant-design-form-render-values-capture.mjs",
+            "tests/reference/ant-design-form-render-values-reference.json",
+            "tests/browser/form/form-render-values.spec.ts",
+            "tests/package/form/form-render-values.ssr.test.ts",
+            "docs/reference/forms.md"
+          ],
+          "note": "Repeated Ant Design React 6.6.8 captures cover full Form values, accepted and rejected FormItem updates, selective and full reset, FormList keys and operations, list errors and warnings, and local and inherited marks. The render objects return scalars, Snippets, and nested arrays. Computed FormItem reads use the selected snapshot, and live model reads during the callback stay within that update boundary. Required marks receive colon-processed labels with their tooltip, preserve the associated editor, and display zero. Package SSR and strict hydration cover all four surfaces. Native list fields expose name and key and retain their existing relative paths."
+        },
+        {
           "id": "initial-values-and-owned-model",
           "title": "Form initialValues and automatically created model",
           "state": "supported",
@@ -11152,7 +11171,7 @@
         },
         {
           "id": "required-mark",
-          "title": "RequiredMark: boolean, optional, Svelte snippet и Form locale",
+          "title": "RequiredMark modes, custom renderers, and Form locale",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -11169,7 +11188,7 @@
             "tests/browser/fixtures/ant-design-form-required-mark-reference.json",
             "tests/package/form/form-required-mark.ssr.test.ts"
           ],
-          "note": "Form.requiredMark принимает true/false/optional и Svelte snippet вместо React render function; local prop → ConfigProvider.form → true. False скрывает только звёздочку; optional/custom используют исходные mark classes. Snippet получает label content после обработки строкового colon и required boolean, заменяет label children; исходный title и native label association сохраняются. Поле required и validation не зависят от визуальной отметки. Locale.Form.optional поддерживает RU/EN/custom и исходную замену всей группы: {} или пустой optional дают английский fallback, undefined locale наследует. Вложенный Form сбрасывает внешний mark к своим props/config. Сверены 18 UMD-состояний: modes, callbacks, fullwidth/ASCII colon, provider replacement/priority, locale fallback и nested Form. Live updates сохраняют native input, values, errors/warnings/touched, focus/selection; submit по-прежнему проверяет required и сериализует native values. Rich label описана отдельной feature rich-labels; прочие global Form settings остаются отдельными пробелами; semantic slots описаны отдельно в semantic-styles; deprecated hideRequiredMark API не добавлен."
+          "note": "Form.requiredMark принимает true/false/optional, Snippet и объект render; local prop → ConfigProvider.form → true. False скрывает только звёздочку; optional/custom используют исходные mark classes. Оба рендера получают label content после обработки строкового colon и required boolean, заменяют label children; исходный title и native label association сохраняются. Поле required и validation не зависят от визуальной отметки. Locale.Form.optional поддерживает RU/EN/custom и исходную замену всей группы: {} или пустой optional дают английский fallback, undefined locale наследует. Вложенный Form сбрасывает внешний mark к своим props/config. Сверены 18 UMD-состояний: modes, callbacks, fullwidth/ASCII colon, provider replacement/priority, locale fallback и nested Form. Live updates сохраняют native input, values, errors/warnings/touched, focus/selection; submit по-прежнему проверяет required и сериализует native values. Rich label описана отдельной feature rich-labels; прочие global Form settings остаются отдельными пробелами; semantic slots описаны отдельно в semantic-styles; deprecated hideRequiredMark API не добавлен."
         },
         {
           "id": "validation-debounce",

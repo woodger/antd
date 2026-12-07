@@ -263,9 +263,10 @@ losing its check during that move while its model value remains selected.
 
 ## Conditional rendering
 
-A `Form` can receive a named `render` snippet. It supplies the live
+A `Form` can receive a named `render` Snippet or an object with a
+`render(context)` method. Both receive the live
 `FormRenderContext` with `values` from the full store, including unregistered
-values, and the active `form` model. The snippet takes precedence when both
+values, and the active `form` model. The renderer takes precedence when both
 `render` and ordinary children are supplied.
 
 ```svelte
@@ -277,13 +278,17 @@ values, and the active `form` model. The snippet takes precedence when both
 </Form>
 ```
 
-The snippet can read defaults during SSR. Its values update after control
+The renderer can read defaults during SSR. Its values update after control
 edits, programmatic writes, reset, and model replacement. Use
 `FormComponentProps` when declaring props for an empty or render-only form.
+Return a scalar, Snippet, or nested array from a computed renderer. For
+example, `render={{ render: ({ values }) => ['Draft: ', values.word] }}` can
+display the current word. A `null` result renders empty content.
 
 A nameless FormItem can render a section from a selected snapshot of the
-form. The `render` snippet receives `values` for that display and `form` for
-actions on the live model.
+form. The `render` Snippet or object receives `values` for that display and
+`form` for actions on the live model. Computed content follows the accepted
+snapshot even when the method reads values from the live model.
 
 ```svelte
 <FormItem noStyle shouldUpdate={(previous, current) => previous.delivery !== current.delivery}>
@@ -316,7 +321,7 @@ mapped properties of a named field's `control` editor.
 The initial snapshot includes all current values during SSR and hydration.
 Ordinary updates preserve the rendered nodes. Full reset recreates the
 section and restores the initial snapshot. Resetting another field keeps the
-section mounted. [React observations](../../tests/browser/fixtures/ant-design-form-item-update-observation.json)
+section mounted. [React observations](../../tests/browser/fixtures/ant-design-form-item-update-observation.json) · [Computed renderers](../../tests/reference/ant-design-form-render-values-reference.json)
 
 ## Watching values
 
@@ -765,6 +770,9 @@ set initialValue for the same path, reset leaves conflicting defaults unresolved
 
 `FormList` works with an array in the nearest form. It renders without a DOM
 wrapper and passes fields, operations, and list errors to children.
+`children` accepts a Snippet or an object with `render(fields, operation, meta)`.
+A computed renderer can return scalars, Snippets, and nested arrays. Snippets
+returned by it still resolve field names through the nearest list.
 
 ```svelte
 <script lang="ts">
@@ -1314,8 +1322,10 @@ control get an accessible name from a composite label through aria-labelledby.
 Explicit aria-label and aria-labelledby take precedence.
 
 Form.requiredMark inherits ConfigProvider.form.requiredMark and defaults to
-true. False hides the asterisk. 'optional' marks optional fields. A Svelte
-snippet receives (label, { required }) and renders the entire label contents.
+true. False hides the asterisk. 'optional' marks optional fields. A Snippet or
+an object with `render(label, { required })` renders the entire label contents.
+A computed mark can return `[label, required ? ' *' : '']` to append a marker.
+Returning `0` displays zero. Returning `null` leaves the label contents empty.
 The marker controls appearance. Native required, validation, and FormData
 keep their own contracts. The 'optional' label comes from locale.Form.optional
 and falls back to English when empty or missing.
@@ -1325,8 +1335,8 @@ settings. Form.tooltip and ConfigProvider.form.tooltip supply defaults and
 leave icon visibility to the field. Settings merge by prop in provider, form,
 and field order. An empty field object enables the inherited title. Undefined,
 null, false, and the empty string hide the icon. Icon takes precedence over
-children, followed by the standard question icon. A custom requiredMark
-snippet receives the label with its tooltip.
+children, followed by the standard question icon. A custom `requiredMark`
+receives a Snippet for the combined label and tooltip when the tooltip is present.
 
 The icon stays out of Tab navigation, and a click leaves field focus alone.
 The tooltip goes into `body` by default. It selects a container from

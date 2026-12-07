@@ -47,11 +47,16 @@ export interface FormRequiredMarkInfo {
   required: boolean;
 }
 
+export interface FormRequiredMarkRenderer {
+  /** Формирует содержимое подписи после обработки двоеточия и подсказки. */
+  render: (label: RenderEmptyContent, info: FormRequiredMarkInfo) => RenderEmptyContent;
+}
+
 /**
  * Visual label marker. The content includes the tooltip icon after colon processing when supplied.
  * The bivariant renderer remains compatible with existing string snippets.
  */
-export type FormRequiredMark = boolean | 'optional'
+export type FormRequiredMark = boolean | 'optional' | FormRequiredMarkRenderer
   | { render(label: RenderEmptyContent, info: FormRequiredMarkInfo): ReturnType<Snippet> }['render'];
 
 export interface FormLocale {
@@ -125,6 +130,11 @@ export interface FormItemRenderContext {
   readonly ref?: FormRef<FormValues>;
 }
 
+export interface FormItemRenderer {
+  /** Вычисляет содержимое из снимка, принятого условиями обновления FormItem. */
+  render: (context: FormItemRenderContext) => RenderEmptyContent;
+}
+
 /** The currently mounted named models in a FormProvider subtree. */
 export type FormProviderForms = Readonly<Partial<Record<string, FormInstance<FormValues>>>>;
 
@@ -162,6 +172,11 @@ export interface FormRenderContext<Values extends FormValues = FormValues> {
   readonly ref?: FormRef<Values>;
 }
 
+export interface FormContentRenderer<Values extends FormValues = FormValues> {
+  /** Вычисляет содержимое формы по текущим значениям и модели. */
+  render: (context: FormRenderContext<Values>) => RenderEmptyContent;
+}
+
 /** Root attributes and content forwarded to a custom Svelte component. */
 export interface FormRootProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'class'>,
   Omit<HTMLFormAttributes, keyof HTMLAttributes<HTMLFormElement>> {
@@ -193,8 +208,8 @@ export interface FormProps<Values extends FormValues> extends Omit<
   /** CSS prefix root Form; empty/undefined inherit ConfigProvider regardless of FormItem. */
   prefixCls?: string;
   children: Snippet;
-  /** Renders content from the full current store in place of the children snippet. */
-  render?: Snippet<[FormRenderContext<Values>]>;
+  /** Отображает полное состояние формы вместо children. */
+  render?: Snippet<[FormRenderContext<Values>]> | FormContentRenderer<Values>;
   /** Binds the mounted form handle until the component unmounts. */
   ref?: FormRef<Values>;
   /** @defaultValue 'vertical' */

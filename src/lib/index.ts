@@ -1145,8 +1145,8 @@ export type {
 export type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from './select/select-icons.types';
 export type { SelectComponents, SelectRootAttributes, SelectInputAttributes, SelectInputOwnProps, SelectRootRegistration, SelectInputRegistration, SelectRootContext, SelectInputContext, SelectRootComponent, SelectInputComponent } from './select/select-components.types';
 export type {
-  FormProps, FormComponentProps, FormRootProps, FormRef, FormRenderContext, FormConfig, FormScrollOptions,
-  FormRequiredMark, FormRequiredMarkInfo, FormLocale,
+  FormProps, FormComponentProps, FormRootProps, FormRef, FormRenderContext, FormContentRenderer,
+  FormConfig, FormScrollOptions, FormRequiredMark, FormRequiredMarkInfo, FormRequiredMarkRenderer, FormLocale,
   FormProviderProps, FormProviderForms, FormProviderChangeInfo, FormProviderFinishInfo, FormValidateTrigger,
   FormSemanticSlots, FormSemantic, FormStyle, FormTooltipProps,
   FormItemTooltip, FormFeedbackIcons, FormFeedbackInfo
@@ -1173,7 +1173,7 @@ export type {
 } from './wave/wave.types';
 export type { FormItemProps, FormItemControlProps, FormItemRenderProps } from './form/FormItem.svelte';
 export type {
-  FormItemControl, FormItemValueAdapter, FormItemRenderContext, FormItemShouldUpdate,
+  FormItemControl, FormItemValueAdapter, FormItemRenderContext, FormItemRenderer, FormItemShouldUpdate,
   FormItemUpdateInfo
 } from './form/form.types';
 export type { ValidateMessage, ValidateMessages } from './form/validation-messages.types';
@@ -1190,6 +1190,7 @@ export type {
   FormListFieldData,
   FormListOperation,
   FormListMeta,
+  FormListRenderer,
   FormListRule
 } from './form/form-list.types';
 export type {

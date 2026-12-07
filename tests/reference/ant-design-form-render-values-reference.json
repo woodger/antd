@@ -1,0 +1,364 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1000,
+      "height": 760
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "ssr": {
+    "calls": {
+      "form": {
+        "values": {
+          "note": "Initial",
+          "flag": false,
+          "reserve": 0,
+          "rows": [
+            "First"
+          ]
+        },
+        "sameValues": true
+      },
+      "mark": {
+        "label": "Name",
+        "required": true
+      },
+      "item": {
+        "note": "Initial",
+        "flag": false,
+        "reserve": 0,
+        "rows": [
+          "First"
+        ]
+      },
+      "list": {
+        "fields": [
+          {
+            "name": 0,
+            "key": 0,
+            "isListField": true,
+            "fieldKey": 0
+          }
+        ],
+        "operations": [
+          "add",
+          "remove",
+          "move"
+        ],
+        "meta": {
+          "errors": [],
+          "warnings": []
+        }
+      }
+    },
+    "content": [
+      true,
+      true,
+      true
+    ]
+  },
+  "profiles": {
+    "form": {
+      "frames": [
+        {
+          "phase": "initial",
+          "text": "{\"note\":\"Initial\",\"flag\":false,\"reserve\":0}0",
+          "editor": "Initial",
+          "draft": {
+            "value": "Draft",
+            "focused": false,
+            "selection": null
+          }
+        },
+        {
+          "phase": "edit",
+          "text": "{\"note\":\"User edit\",\"flag\":false,\"reserve\":0}0",
+          "editor": "User edit",
+          "draft": {
+            "value": "Draft",
+            "focused": false,
+            "selection": null
+          }
+        },
+        {
+          "phase": "write",
+          "text": "{\"note\":\"Written\",\"flag\":false,\"reserve\":4}0",
+          "editor": "Written",
+          "draft": {
+            "value": "Local draft",
+            "focused": true,
+            "selection": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "phase": "empty",
+          "text": "",
+          "editor": null,
+          "draft": null
+        },
+        {
+          "phase": "restore",
+          "text": "{\"note\":\"Written\",\"flag\":false,\"reserve\":4}0",
+          "editor": "Written",
+          "draft": {
+            "value": "Draft",
+            "focused": false,
+            "selection": null
+          }
+        }
+      ],
+      "sameDraft": true
+    },
+    "item": {
+      "frames": [
+        {
+          "phase": "initial",
+          "text": "{\"values\":{\"note\":\"Initial\",\"flag\":false,\"reserve\":0},\"live\":\"Initial\"}0Dependency:Initial",
+          "editor": "Initial",
+          "draft": {
+            "value": "Draft",
+            "focused": false,
+            "selection": null
+          }
+        },
+        {
+          "phase": "rejected",
+          "text": "{\"values\":{\"note\":\"Initial\",\"flag\":false,\"reserve\":0},\"live\":\"Initial\"}0Dependency:Sibling edit",
+          "editor": "Sibling edit",
+          "draft": {
+            "value": "Draft",
+            "focused": false,
+            "selection": null
+          }
+        },
+        {
+          "phase": "accept",
+          "text": "{\"values\":{\"note\":\"Sibling edit\",\"flag\":true,\"reserve\":4},\"live\":\"Sibling edit\"}0Dependency:Sibling edit",
+          "editor": "Sibling edit",
+          "draft": {
+            "value": "Local draft",
+            "focused": true,
+            "selection": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "phase": "sibling",
+          "text": "{\"values\":{\"note\":\"Sibling edit\",\"flag\":true,\"reserve\":4},\"live\":\"Sibling edit\"}0Dependency:Sibling edit",
+          "editor": "Sibling write",
+          "draft": {
+            "value": "Local draft",
+            "focused": true,
+            "selection": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "phase": "reset-one",
+          "text": "{\"values\":{\"note\":\"Sibling edit\",\"flag\":true,\"reserve\":4},\"live\":\"Sibling edit\"}0Dependency:Sibling edit",
+          "editor": "Initial",
+          "draft": {
+            "value": "Local draft",
+            "focused": true,
+            "selection": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "phase": "reset-all",
+          "text": "{\"values\":{\"note\":\"Initial\",\"flag\":false,\"reserve\":0},\"live\":\"Initial\"}0Dependency:Initial",
+          "editor": "Initial",
+          "draft": {
+            "value": "Draft",
+            "focused": false,
+            "selection": null
+          }
+        }
+      ],
+      "sameDraft": true,
+      "sameAfterReset": false
+    },
+    "list": [
+      {
+        "phase": "initial",
+        "text": "{\"rows\":[[0,0],[1,1]],\"errors\":[],\"warnings\":[]}0",
+        "editor": "First",
+        "draft": null
+      },
+      {
+        "phase": "edit",
+        "text": "{\"rows\":[[0,0],[1,1]],\"errors\":[],\"warnings\":[]}0",
+        "editor": "Edited row",
+        "draft": null
+      },
+      {
+        "phase": "add",
+        "text": "{\"rows\":[[0,0],[1,2],[2,1]],\"errors\":[],\"warnings\":[]}0",
+        "editor": "Edited row",
+        "draft": null
+      },
+      {
+        "phase": "move",
+        "text": "{\"rows\":[[0,1],[1,0],[2,2]],\"errors\":[],\"warnings\":[]}0",
+        "editor": "Second",
+        "draft": null
+      },
+      {
+        "phase": "remove",
+        "text": "{\"rows\":[[0,1]],\"errors\":[],\"warnings\":[]}0",
+        "editor": "Second",
+        "draft": null
+      },
+      {
+        "phase": "messages",
+        "text": "{\"rows\":[[0,1]],\"errors\":[\"List error\"],\"warnings\":[\"List warning\"]}0",
+        "editor": "Second",
+        "draft": null
+      }
+    ],
+    "mark": {
+      "frames": [
+        {
+          "phase": "provider",
+          "labels": [
+            {
+              "title": "Name:",
+              "text": "Name0Required",
+              "required": true,
+              "custom": true,
+              "tooltip": false
+            },
+            {
+              "title": "Other:",
+              "text": "Other0Optional",
+              "required": false,
+              "custom": true,
+              "tooltip": true
+            }
+          ],
+          "value": "Local draft",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ]
+        },
+        {
+          "phase": "zero",
+          "labels": [
+            {
+              "title": "Name:",
+              "text": "0",
+              "required": true,
+              "custom": true,
+              "tooltip": false
+            },
+            {
+              "title": "Other:",
+              "text": "0",
+              "required": false,
+              "custom": true,
+              "tooltip": false
+            }
+          ],
+          "value": "Local draft",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ]
+        },
+        {
+          "phase": "empty",
+          "labels": [
+            {
+              "title": "Name:",
+              "text": "",
+              "required": true,
+              "custom": true,
+              "tooltip": false
+            },
+            {
+              "title": "Other:",
+              "text": "",
+              "required": false,
+              "custom": true,
+              "tooltip": false
+            }
+          ],
+          "value": "Local draft",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ]
+        },
+        {
+          "phase": "restore",
+          "labels": [
+            {
+              "title": "Name:",
+              "text": "Name0Required",
+              "required": true,
+              "custom": true,
+              "tooltip": false
+            },
+            {
+              "title": "Other:",
+              "text": "Other0Optional",
+              "required": false,
+              "custom": true,
+              "tooltip": true
+            }
+          ],
+          "value": "Local draft",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ]
+        }
+      ],
+      "sameEditor": true,
+      "tooltip": "Field explanation"
+    }
+  }
+}

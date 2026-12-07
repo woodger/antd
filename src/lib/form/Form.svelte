@@ -1,5 +1,6 @@
 <script lang="ts" generics="Values extends FormValues">
   import { onDestroy, onMount, tick, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { provideConfig, useConfig, type ConfigContext } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -448,11 +449,16 @@
 
 {#snippet formContent()}
   {#if render}
-    {@render render({
+    {@const context = {
       values: form.getFieldsValue(true),
       form,
       get ref() { return mountedRef; }
-    })}
+    }}
+    {#if typeof render === 'function'}
+      {@render render(context)}
+    {:else}
+      <RenderContent value={render.render(context)} />
+    {/if}
   {:else}
     {@render children()}
   {/if}
