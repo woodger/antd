@@ -6,7 +6,9 @@ import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { SelectInputComponent, SelectRootComponent } from '../select/select-components.types';
 import type { SelectAllowClear, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
-import type { SelectPopupOverride, SelectTagRender, SelectTokenSeparators } from '../select/select.types';
+import type {
+  SelectPopupOverride, SelectTagPlaceholderProducer, SelectTagRender, SelectTokenSeparators
+} from '../select/select.types';
 
 export type CascaderRawValue = string | number;
 export type CascaderPathSegment = CascaderRawValue | null;
@@ -187,6 +189,15 @@ export interface CascaderOmittedTag<OptionType extends CascaderOptionData = Casc
   disabled: boolean;
 }
 
+/** Full path metadata passed to a maxTagPlaceholder producer. */
+export interface CascaderOmittedValue {
+  label: RenderEmptyContent;
+  value: string;
+  key: string;
+  valueCells: CascaderInternalPath;
+  disabled: boolean | undefined;
+}
+
 export interface CascaderTriggerInfo {
   open: boolean;
   disabled: boolean;
@@ -338,7 +349,8 @@ export interface CascaderProps<
   maxCount?: number;
   maxTagCount?: number | 'responsive';
   maxTagTextLength?: number;
-  maxTagPlaceholder?: CascaderContent | Snippet<[CascaderOmittedTag<OptionType>[]]>;
+  maxTagPlaceholder?: CascaderContent | Snippet<[CascaderOmittedTag<OptionType>[]]>
+    | SelectTagPlaceholderProducer<CascaderOmittedValue>;
   /** Svelte equivalent of React children. The native trigger receives handlers and ARIA attributes through the snippet. */
   children?: Snippet<[CascaderTriggerInfo]>;
   components?: {

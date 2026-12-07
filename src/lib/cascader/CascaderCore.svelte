@@ -12,7 +12,9 @@
   import type { RenderEmptyContent } from '../types';
   import type {
     CascaderInternalPath,
+    CascaderContent,
     CascaderOmittedTag,
+    CascaderOmittedValue,
     CascaderOption,
     CascaderOptionData,
     CascaderPathSegment,
@@ -53,12 +55,15 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
+  import SelectLabelBinding, { type SelectLabelBindingProps } from '../select/SelectLabelBinding.svelte';
   import SelectPopupContent from '../select/SelectPopupContent.svelte';
   import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
-  import { resolveSelectTagView } from '../select/select-tag-render.engine';
+  import {
+    getSelectTagPlaceholderTitle, isSelectTagPlaceholderProducer, resolveSelectTagView
+  } from '../select/select-tag-render.engine';
   import { getVisibleTags } from '../select/select-tag-overflow.engine';
   import { isSelectCountReached } from '../select/select.engine';
   import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
@@ -414,11 +419,11 @@
   // Only responsive overflow needs the hidden tags in the DOM for measurement.
   let renderedTags = $derived(maxTagCount === 'responsive' ? display : visibleTags);
   let omitted = $derived(display.slice(visibleTags.length));
+  let placeholderProducer = $derived(isSelectTagPlaceholderProducer(maxTagPlaceholder)
+    ? maxTagPlaceholder : undefined);
+  let producerOmitted = $derived.by(preparePlaceholderValues);
   let tagView = $derived(resolveSelectTagView(
-    renderedTags, tagRender,
-    typeof maxTagPlaceholder === 'function' ? restLabel
-      : maxTagPlaceholder === undefined ? `+ ${omitted.length} ...` : maxTagPlaceholder,
-    display.length > 0
+    renderedTags, tagRender, resolveTagPlaceholder, display.length > 0
   ));
   let columns = $derived(search
     ? rows.length ? [rows] : [] : cascaderColumns(options, active, fields));
@@ -1536,6 +1541,53 @@
     return { label, labels: item.labels, options: item.options, value: item.pathValue, disabled: item.disabled };
   }
 
+  type OmittedDisplayLabel = {
+    renderer: Snippet<[CascaderContent[], (OptionType | undefined)[]]>;
+    item: DisplayItem;
+  };
+
+  /** Associates an existing display label with the raw path fields used by rc-overflow. */
+  function preparePlaceholderValues() {
+    const records: CascaderOmittedValue[] = [];
+    const pending: SelectLabelBindingProps<OmittedDisplayLabel>[] = [];
+    if (!placeholderProducer) {
+      return { records, pending };
+    }
+
+    const renderer = displayRender;
+    const pendingLayout = maxTagCount === 'responsive' && responsiveCount === Number.POSITIVE_INFINITY;
+    const start = pendingLayout ? 1 : visibleTags.length;
+    for (const item of display.slice(start)) {
+      const record: CascaderOmittedValue = {
+        label: 'renderedLabel' in item ? item.renderedLabel : item.text ?? item.shown[0],
+        value: item.pathValue,
+        key: item.pathValue,
+        valueCells: item.path,
+        disabled: item.options.at(-1)?.disabled
+      };
+      if (typeof renderer === 'function') {
+        pending.push({
+          renderer: omittedDisplayLabel,
+          data: { renderer, item },
+          capture: label => { record.label = label; }
+        });
+      }
+      records.push(record);
+    }
+    return { records, pending };
+  }
+
+  /** Only the absent prop enables the default. Produced empty content stays empty. */
+  function resolveTagPlaceholder(): RenderEmptyContent {
+    if (isSelectTagPlaceholderProducer(maxTagPlaceholder)) {
+      return maxTagPlaceholder.render(producerOmitted.records);
+    }
+    if (typeof maxTagPlaceholder === 'function') {
+      return restLabel;
+    }
+    return maxTagPlaceholder === undefined ? `+ ${omitted.length} ...` : maxTagPlaceholder;
+  }
+
   export function focus(options?: FocusOptions) {
     if (inputSlot) {
       focusSelectComponent(registration?.value, options);
@@ -1716,10 +1768,13 @@
   {:else if 'renderedLabel' in item}<RenderContent value={item.renderedLabel} />
   {:else}{#each item.shown as label, index}{#if index > 0}{' / '}{/if}<RenderContent value={label} />{/each}{/if}
 {/snippet}
+{#snippet omittedDisplayLabel({ renderer, item }: OmittedDisplayLabel)}
+  {@render renderer(item.labels, item.options)}
+{/snippet}
 {#snippet restLabel()}
   {#if typeof maxTagPlaceholder === 'function'}
     {@render (maxTagPlaceholder as Snippet<[CascaderOmittedTag<OptionType>[]]>)(omitted.map(omittedTag))}
-  {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />
+  {:else if maxTagPlaceholder !== undefined}<RenderContent value={tagView.label} />
   {:else}+ {omitted.length} ...{/if}
 {/snippet}
 {#snippet customTag(item: DisplayItem, index: number, label: Snippet)}
@@ -1826,6 +1881,9 @@
         search && `${selectPrefix}-content-has-search-value`, classes.content
       ]} style={css.content}>
         {#if isMultiple}
+          {#each producerOmitted.pending as binding (binding)}
+            <SelectLabelBinding {...binding} />
+          {/each}
           {#each tagView.tags as item, index (item.key)}
             {@const hidden = index >= visibleTags.length}
             {#snippet label()}{@render displayLabel(item, true)}{/snippet}
@@ -1875,6 +1933,7 @@
                 !tagRender && `${selectPrefix}-selection-item`,
                 !omitted.length && 'measure-tag', classes.item
               ]} style={css.item} aria-hidden={!omitted.length || undefined} inert={!omitted.length}
+                title={!tagRender && placeholderProducer ? getSelectTagPlaceholderTitle(tagView.label) : undefined}
                 role="presentation" onmousedown={event => {
                   if (!tagRender || blocked) return;
                   event.preventDefault();

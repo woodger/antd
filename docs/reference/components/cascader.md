@@ -337,7 +337,18 @@ body. A `displayRender` Snippet supplies a bound label Snippet.
 The `maxTagCount` summary has `isMaxTag=true` and leaves `value`, `index`,
 and `onClose` undefined. It calls the producer before ordinary tags.
 The `maxTagPlaceholder` Snippet receives the untruncated labels and the
-original labels and options for hidden paths. [React tag measurements](../../../tests/reference/ant-design-tag-producer-reference.json)
+original labels and options for hidden paths. A descriptor with
+`render(omitted)` receives `CascaderOmittedValue` records. Each has the
+untruncated display label, joined path in `value` and `key`, original
+path segments in `valueCells`, and the last option's disabled state.
+With a `displayRender` Snippet, the label is a bound Snippet.
+
+The callback runs before `tagRender` for a nonempty multiple selection,
+including when all tags fit. Responsive mode starts with the entries
+after the first path until measurement. A string or number result sets
+the stock summary title. A boolean or nullish result leaves it empty.
+[React tag measurements](../../../tests/reference/ant-design-tag-producer-reference.json) ·
+[React overflow measurements](../../../tests/reference/ant-design-tag-placeholder-reference.json)
 
 Svelte renders rows on the server for Panel and an initially open popup.
 React renders popup rows after mount.

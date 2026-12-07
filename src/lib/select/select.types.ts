@@ -139,9 +139,15 @@ export interface SelectOmittedTag<Value extends string | number = string, Label 
   key: Value;
 }
 
-/** Snippet receives hidden selected values; null/undefined choose the original + N... */
-export type SelectTagPlaceholder<Value extends string | number = string> = string | number
-  | boolean | null | Snippet<[SelectOmittedTag<Value>[]]>;
+/** Computes summary content from the full omitted records, even when that list is empty. */
+export interface SelectTagPlaceholderProducer<Tag> {
+  render: (omitted: Tag[]) => RenderEmptyContent;
+}
+
+/** Authored overflow content. A nullish prop uses the default; a nullish result stays empty. */
+export type SelectTagPlaceholder<Value extends string | number = string> =
+  Exclude<RenderEmptyContent, Snippet | undefined> | Snippet<[SelectOmittedTag<Value>[]]>
+  | SelectTagPlaceholderProducer<SelectOmittedTag<Value>>;
 
 type TagInfo<Value extends string | number, Label> = { label: Label; } & ({
   isMaxTag: false;

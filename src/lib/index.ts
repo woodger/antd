@@ -1242,6 +1242,7 @@ export type {
   CascaderRenderInfo,
   CascaderTagInfo,
   CascaderOmittedTag,
+  CascaderOmittedValue,
   CascaderTriggerInfo,
   CascaderPopupAlign,
   CascaderSlots,

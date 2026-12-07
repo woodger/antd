@@ -75,7 +75,9 @@
     SelectStyle
   } from './select.types';
   import { getSelectTagText } from './select-tag-text.engine';
-  import { resolveSelectTagView } from './select-tag-render.engine';
+  import {
+    getSelectTagPlaceholderTitle, isSelectTagPlaceholderProducer, resolveSelectTagView
+  } from './select-tag-render.engine';
   import { getSelectTagOptions } from './select-tags.engine';
   import { getSelectTagOverflow } from './select-tag-overflow.engine';
   import { connectSelectTagOverflow, measureSelectInput, measureSelectSourceInput } from './select-tag-overflow.dom';
@@ -424,14 +426,9 @@
   let tagPlaceholder = $derived(maxTagPlaceholder as SelectTagPlaceholder<RawValue> | undefined);
   let renderTag = $derived(tagRender as SelectTagRender<RawValue> | undefined);
   let tagView = $derived(resolveSelectTagView(
-    renderedTags, renderTag,
-    typeof tagPlaceholder === 'function' ? restLabel : tagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`,
-    tags.length > 0
+    renderedTags, renderTag, resolveTagPlaceholder, tags.length > 0
   ));
-  let tagPlaceholderTitle = $derived(tagPlaceholder == null
-    ? `+ ${tagOverflow.omitted.length} ...`
-    : typeof tagPlaceholder === 'string' || typeof tagPlaceholder === 'number'
-      ? String(tagPlaceholder) : undefined);
+  let tagPlaceholderTitle = $derived(getSelectTagPlaceholderTitle(tagView.label));
   let filterConfig = $derived({
     filterOption: filter,
     optionFilterProp: searchConfig.optionFilterProp === '' ? [''] : searchConfig.optionFilterProp
@@ -483,6 +480,24 @@
     const row = selectionData.display.find(display => display.value === item.value);
     displayValue.disabled = row?.disabled;
     return displayValue;
+  }
+
+  /** Uses the initial rc-overflow boundary until the responsive width has been measured. */
+  function resolveTagPlaceholder(): RenderEmptyContent {
+    if (typeof tagPlaceholder === 'function') {
+      return restLabel;
+    }
+    if (!isSelectTagPlaceholderProducer(tagPlaceholder)) {
+      return tagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`;
+    }
+
+    const pendingLayout = responsiveTags && responsiveCount === Number.POSITIVE_INFINITY;
+    const start = componentResponsive ? componentOverflow?.omittedStart ?? 1
+      : pendingLayout ? 1 : tagOverflow.visible.length;
+    const omitted = tags.slice(start).map(({ label, value, disabled, title }) => ({
+      label, value, key: value, disabled, title
+    }));
+    return tagPlaceholder.render(omitted);
   }
 
   function nativeTitle(title: unknown) {
@@ -2739,7 +2754,8 @@
 {#snippet restLabel()}
   {#if typeof tagPlaceholder === 'function'}{@render tagPlaceholder(tagOverflow.omitted)}
   {:else if tagPlaceholder == null}+ {tagOverflow.omitted.length} ...
-  {:else if typeof tagPlaceholder !== 'boolean'}{tagPlaceholder}{/if}
+  {:else if typeof tagPlaceholder === 'string' || typeof tagPlaceholder === 'number'}{tagPlaceholder}
+  {:else if typeof tagPlaceholder !== 'boolean'}<RenderContent value={tagView.label} />{/if}
 {/snippet}
 {#snippet customTag(info: Extract<SelectTagInfo<RawValue>, { isMaxTag: false }>, rawLabel: unknown)}
   {#if typeof renderTag === 'function'}{@render renderTag(info)}

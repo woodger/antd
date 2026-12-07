@@ -267,10 +267,17 @@ DOM, focus, and form fields. As in the React reference, a closed
 multiple control clears an unprocessed pre-hydration query.
 An independent external draft remains intact.
 
-`maxTagPlaceholder` accepts a literal, array, or Snippet with
+`maxTagPlaceholder` accepts literal content, an array, a Snippet, or
+a descriptor with `render(omitted)`. Both renderer forms receive
 omitted records `{value,label,halfChecked?,disabled?}`. Labels are
-untruncated and get no synthetic key. `null` and `undefined`
-choose `+ N ...`. `tagRender` accepts a Snippet with `TreeSelectTagInfo`
+untruncated and get no synthetic key. `null` and `undefined` props
+choose `+ N ...`. A boolean or nullish result leaves the summary empty.
+The producer runs before `tagRender` for a nonempty multiple selection,
+including with an empty list when all tags fit. Responsive mode starts
+with the entries after the first tag until measurement.
+[React overflow measurements](../../../tests/reference/ant-design-tag-placeholder-reference.json)
+
+`tagRender` accepts a Snippet with `TreeSelectTagInfo`
 or a descriptor with `render(info)`. Both receive tag data and the
 `closable` and `onClose(event?)` controls. A producer receives the
 truncated scalar label or a bound Snippet for authored content. Bound

@@ -1152,12 +1152,13 @@ callbacks. [Shared Select and Cascader references](../../../tests/browser/fixtur
 `maxTagCount` limits visible tags in multiple and tags modes to a
 number or `responsive`. Other selections remain in FormData, reset,
 cache, and Backspace. The summary tag defaults to `+ N ...` without
-a remove button. `maxTagPlaceholder` replaces it with a string,
-number, boolean, or Snippet receiving omitted `SelectOmittedTag`
-records in source order. Records preserve typed value and key,
-full label, and disabled state. `null` and `undefined` use the default.
-`false` leaves an empty summary. Scalar content sets a title, and
-a Snippet owns its content. Single ignores both settings.
+a remove button. `maxTagPlaceholder` accepts literal content, nested
+arrays, a Snippet, or a descriptor with `render(omitted)`. The Snippet
+and descriptor receive `SelectOmittedTag` records in selection order
+with typed value and key, full label, disabled state, and title.
+`null` and `undefined` props use the default. Returning either value
+or a boolean from `render` leaves the summary empty. Strings and
+numbers set the stock summary title. Single ignores both settings.
 
 ```svelte
 <script lang="ts">
@@ -1172,6 +1173,12 @@ a Snippet owns its content. Single ignores both settings.
   maxTagPlaceholder={omittedTags} />
 ```
 
+Use `` maxTagPlaceholder={{ render: omitted => `Hidden (${omitted.length})` }} ``
+to return content as a value. The callback runs before `tagRender` for a
+nonempty selection and receives an empty list when all tags fit. Its
+result can include Snippets, nested arrays, and `0`.
+[React measurements](../../../tests/reference/ant-design-tag-placeholder-reference.json)
+
 Numeric limits follow upstream `Array.slice`, including fractional
 and negative counts. `NaN` retains all tags where upstream hides
 them. A native remove button being hidden moves focus to the input
@@ -1182,9 +1189,11 @@ upstream NaN and responsive observations. [References](../../../tests/browser/fi
 and current input through the ResizeObserver and frame mechanism
 shared with Cascader. Hidden tags remain measurable out of flow
 with `aria-hidden` and `inert`. Before browser measurement, SSR shows
-all selections. Width, text, and search changes preserve values and
-input DOM. Resources are released on leaving responsive mode or
-unmounting. Measurement uses only the content's own elements.
+all selections. The overflow producer receives the entries after the
+first tag until measurement establishes how many fit. Width, text,
+and search changes preserve values and input DOM. Resources are
+released on leaving responsive mode or unmounting. Measurement
+uses only the content's own elements.
 Controls inside `maxTagPlaceholder` do not replace the search field
 in width calculation. The full list is checked first. A long custom
 summary leaves tags visible when they all fit. The raw reference

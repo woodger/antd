@@ -35,12 +35,14 @@
     TreeSelectRootRegistration, TreeSelectInputRegistration } from './tree-select-components.types';
   import { mergeTreeSelectComponentAttributes, treeSelectNativeKeyCancelled } from './tree-select-components.engine';
   import { createTreeSelectLabelCache } from './tree-select-labels';
-  import TreeSelectLabelBinding from './TreeSelectLabelBinding.svelte';
+  import SelectLabelBinding from '../select/SelectLabelBinding.svelte';
   import SelectPopupContent from '../select/SelectPopupContent.svelte';
   import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
-  import { resolveSelectTagView } from '../select/select-tag-render.engine';
+  import {
+    getSelectTagPlaceholderTitle, isSelectTagPlaceholderProducer, resolveSelectTagView
+  } from '../select/select-tag-render.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
   import { hasSelectDisplayContent } from '../select/select-semantic.engine';
@@ -269,10 +271,9 @@
     : treeSelectTagOverflow(display,
       responsiveTags ? responsiveCount : typeof maxTagCount === 'number' ? maxTagCount : undefined));
   const labelCache = createTreeSelectLabelCache<Data>();
-  // Summary connects labels in the current render before calling the consumer snippet.
-  let omittedTags = $derived(treeTitleRender && typeof maxTagPlaceholder === 'function'
-    ? labelCache.forSummary(treeTitleRender, tagOverflow.omitted, index.values)
-    : { records: tagOverflow.omitted, pending: [] });
+  let placeholderProducer = $derived(isSelectTagPlaceholderProducer(maxTagPlaceholder)
+    ? maxTagPlaceholder : undefined);
+  let omittedTags = $derived.by(prepareOmittedTags);
   let renderedTags = $derived(responsiveTags
     ? componentResponsive && componentOverflow ? display.slice(0, componentOverflow.renderCount) : display
     : tagOverflow.visible);
@@ -280,13 +281,32 @@
   // The Ant wrapper forwards tagRender for multiple or treeCheckable independently of rc's strict-only mode.
   let renderTag = $derived(multiple || treeCheckable ? tagRender : undefined);
   let tagView = $derived(resolveSelectTagView(
-    renderedTags, renderTag,
-    typeof maxTagPlaceholder === 'function' ? restLabel : maxTagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`,
-    display.length > 0
+    renderedTags, renderTag, resolveTagPlaceholder, display.length > 0
   ));
-  let placeholderTitle = $derived(maxTagPlaceholder == null ? `+ ${tagOverflow.omitted.length} ...`
-    : typeof maxTagPlaceholder === 'string' || typeof maxTagPlaceholder === 'number'
-      ? String(maxTagPlaceholder) : undefined);
+  let placeholderTitle = $derived(getSelectTagPlaceholderTitle(tagView.label));
+
+  /** Connects omitted tree titles before either kind of consumer renderer reads them. */
+  function prepareOmittedTags() {
+    const pendingLayout = responsiveTags
+      && (componentResponsive ? !componentOverflow : responsiveCount === Number.POSITIVE_INFINITY);
+    const records = placeholderProducer && pendingLayout ? display.slice(1) : tagOverflow.omitted;
+    if (treeTitleRender && (placeholderProducer || typeof maxTagPlaceholder === 'function')) {
+      return labelCache.forSummary(treeTitleRender, records, index.values);
+    }
+    return { records, pending: [] };
+  }
+
+  /** Runs the authored calculation once to share the result between tagRender and the stock tag. */
+  function resolveTagPlaceholder() {
+    if (isSelectTagPlaceholderProducer(maxTagPlaceholder)) {
+      return maxTagPlaceholder.render(omittedTags.records);
+    }
+    if (typeof maxTagPlaceholder === 'function') {
+      return restLabel;
+    }
+    return maxTagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`;
+  }
+
   let tagContent = $state<HTMLDivElement>();
   const tagElements = new Map<TreeSelectRawValue, HTMLElement>();
   type CloseReason = { source: 'clear' } | { source: 'blur'; owner: HTMLElement };
@@ -1849,8 +1869,9 @@
 {#snippet labelNode(item:TreeSelectLabeledValue, tag = false)}{#if treeTitleRender && index.values.has(item.value)}{@render treeTitleRender(index.values.get(item.value)!)}{:else}<TreeTitle value={tag ? treeSelectTagText(item.label ?? item.value, maxTagTextLength) : item.label ?? item.value} node={index.values.get(item.value) ?? {}} />{/if}{/snippet}
 {#snippet restLabel()}
   {#if typeof maxTagPlaceholder === 'function'}{#each omittedTags.pending as binding (binding)}
-    <TreeSelectLabelBinding {...binding} />{/each}{@render maxTagPlaceholder(omittedTags.records)}
+    <SelectLabelBinding {...binding} />{/each}{@render maxTagPlaceholder(omittedTags.records)}
   {:else if maxTagPlaceholder == null}+ {tagOverflow.omitted.length} ...
+  {:else if isSelectTagPlaceholderProducer(maxTagPlaceholder)}<RenderContent value={tagView.label} />
   {:else}<TreeTitle value={maxTagPlaceholder} node={{}} />{/if}
 {/snippet}
 {#snippet customTag(info: Extract<TreeSelectTagInfo, { isMaxTag: false }>, item: TreeSelectLabeledValue)}
@@ -1962,7 +1983,8 @@
         class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}>{@render controlPlaceholder()}</div>
       {:else}{@render controlPlaceholder()}{/if}
     {/if}
-    {#if isMultiple}{#each tagView.tags as item, index(item.value)}
+    {#if isMultiple}{#if placeholderProducer}{#each omittedTags.pending as binding (binding)}
+      <SelectLabelBinding {...binding} />{/each}{/if}{#each tagView.tags as item, index(item.value)}
       {@const hidden = responsiveTags && (!tagsReady || !visibleTagKeys.has(item.value))}
       {#snippet tagLabel()}{@render labelNode(item, true)}{/snippet}
       {#snippet choiceItem()}

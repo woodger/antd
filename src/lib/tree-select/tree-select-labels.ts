@@ -1,5 +1,7 @@
 import { mount, unmount, type Snippet } from 'svelte';
-import TreeSelectLabelBinding from './TreeSelectLabelBinding.svelte';
+import SelectLabelBinding, {
+  type SelectLabelBindingProps
+} from '../select/SelectLabelBinding.svelte';
 import type { TreeSelectLabel, TreeSelectLabeledValue, TreeSelectRawValue } from './tree-select.types';
 
 export function createTreeSelectLabelCache<Data extends object>() {
@@ -34,7 +36,7 @@ export function createTreeSelectLabelCache<Data extends object>() {
 
       // Only the handler of the choice: an empty component creates a snippet without a render label.
       let label: Snippet | undefined;
-      const binding = mount(TreeSelectLabelBinding<Data>, {
+      const binding = mount(SelectLabelBinding<Data>, {
         target: document.createElement('div'),
         props: { renderer, data, capture: value => { label = value; } }
       });
@@ -50,11 +52,7 @@ export function createTreeSelectLabelCache<Data extends object>() {
       items: TreeSelectLabeledValue[],
       nodes: ReadonlyMap<TreeSelectRawValue, Data>
     ) {
-      const pending: {
-        renderer: Snippet<[Data]>;
-        data: Data;
-        capture: (label: Snippet) => void;
-      }[] = [];
+      const pending: SelectLabelBindingProps<Data>[] = [];
       const records = items.map(item => {
         const data = nodes.get(item.value);
         if (!data) {

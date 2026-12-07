@@ -7111,6 +7111,24 @@
           "note": "The mounted tags and summary match the pinned React 6.6.8 numeric slice for zero, positive, fractional, negative, and infinite limits. Svelte shares Select's NaN fallback so existing selections stay reachable. Responsive mode continues to mount hidden tags for measurement. Changing the numeric limit updates the rendered tags while retaining selected paths."
         },
         {
+          "id": "tag-placeholder-producer",
+          "title": "Value-producing overflow tag placeholder",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/select/SelectLabelBinding.svelte",
+            "src/lib/select/select-tag-render.engine.ts",
+            "tests/browser/fixtures/ant-design-tag-placeholder-capture.mjs",
+            "tests/reference/ant-design-tag-placeholder-reference.json",
+            "tests/package/select/tag-placeholder.ssr.test.ts",
+            "tests/browser/select/tag-producer.spec.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two identical React 6.6.8 SSR captures verify call order, omitted data, scalar titles, and empty content. The producer receives the original path segments and joined key. The Snippet keeps its existing labels and options. Authored display Snippets are bound to their path. Responsive starts with the entries after the first tag and updates after measurement. Svelte keeps its own responsive markup for measurement and hydration."
+        },
+        {
           "id": "tag-render-producer",
           "title": "Value-producing selected path tags",
           "state": "supported",
@@ -14500,6 +14518,23 @@
           "note": "Source numeric Array.slice, default + N ... / scalar / typed Svelte Snippet, value/key/label/disabled в omission records. Nullish placeholder выбирает default, false пустой rest; summary не имеет remove button, full titles/labels сохраняются. Native focus handoff при удалении focused tag уважает owner focus; FormData/reset/cache/Backspace включают hidden values, disabled/RTL/clear сохраняются. NaN не скрывает весь список в отличие от raw Source observation. Responsive описан отдельной supported feature."
         },
         {
+          "id": "tag-placeholder-producer",
+          "title": "Value-producing overflow tag placeholder",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/select/select.types.ts",
+            "src/lib/select/select-tag-render.engine.ts",
+            "tests/browser/fixtures/ant-design-tag-placeholder-capture.mjs",
+            "tests/reference/ant-design-tag-placeholder-reference.json",
+            "tests/package/select/tag-placeholder.ssr.test.ts",
+            "tests/browser/select/tag-producer.spec.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two identical React 6.6.8 SSR captures verify call order, omitted data, scalar titles, and empty content. The callback retains full labels, typed value/key, disabled, and title. Nested literals and results are rendered. Responsive starts with the entries after the first tag and updates after measurement. Svelte keeps its own responsive markup for measurement and hydration."
+        },
+        {
           "id": "responsive-tag-count",
           "title": "MaxTagCount=responsive и измерение overflow",
           "state": "supported",
@@ -17966,7 +18001,7 @@
         "tests/browser/fixtures/tree-select-tags-hydration.server.ts",
         "tests/browser/fixtures/tree-select-tags-hydration.html",
         "tests/package/tree-select/tree-select-tags.ssr.test.ts",
-        "src/lib/tree-select/TreeSelectLabelBinding.svelte",
+        "src/lib/select/SelectLabelBinding.svelte",
         "src/lib/tree-select/tree-select-labels.ts",
         "tests/browser/fixtures/TreeSelectLabelsFixtures.svelte",
         "tests/browser/fixtures/TreeSelectLabelsScope.svelte",
@@ -18546,6 +18581,25 @@
           "note": "MaxTagTextLength маскирует только scalar string/number UI; numeric slice и responsive maxTagCount сохраняют все значения и полные labels/FormData. Omitted records сохраняют value/label/half/disabled без synthetic key; literal/array/Snippet placeholder и typed tagRender используют bound label snippet, raw value/index/disabled, closable/onClose и isMaxTag summary без value/index/onClose. Ant wrapper gating multiple/treeCheckable сохранён. False custom-toggle следует rc-select useOpen MessageChannel после close/change; latest open и unmount закрывают ports и подавляют stale callbacks. Shared Select measurement учитывает input/rest/custom widths, resize и hidden focus handoff; responsive SSR скрывает tags до измерения. 49 unmodified UMD cases и55 DOM-free server renders, Native lifecycle и3 hydration cases защищают callbacks, aliases/simple/check/strict/missing, RTL/prefix и updates. Закрытый multiple сбрасывает unhandled pre-hydration query, как Source; DOM/input/focus и outside draft сохраняются. Renderer-derived omitted labels связаны с исходным Data, отдельная feature renderer-labels. Старые Native rich tooltips сохранены. Форма { render } получает scalar или structured label, включая bound Snippet от treeTitleRender, и готовит summary перед обычными тегами. Повторённые UMD captures покрывают multiple, treeCheckable, disabled и удаление, DOM-free SSR проверяет порядок и семь полей метаданных. Браузерные тесты проверяют responsive и identity редактора и tags при гидратации."
         },
         {
+          "id": "tag-placeholder-producer",
+          "title": "Value-producing overflow tag placeholder",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/tree-select/tree-select.types.ts",
+            "src/lib/select/SelectLabelBinding.svelte",
+            "src/lib/tree-select/tree-select-labels.ts",
+            "src/lib/select/select-tag-render.engine.ts",
+            "tests/browser/fixtures/ant-design-tag-placeholder-capture.mjs",
+            "tests/reference/ant-design-tag-placeholder-reference.json",
+            "tests/package/select/tag-placeholder.ssr.test.ts",
+            "tests/browser/select/tag-producer.spec.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two identical React 6.6.8 SSR captures verify call order, omitted data, scalar titles, and empty content. Records preserve label, value, halfChecked, and disabled without a synthetic key. Authored tree titles are bound to their node. Responsive starts with the entries after the first tag and updates after measurement. Svelte keeps its own responsive markup for measurement and hydration."
+        },
+        {
           "id": "source-tag-text-unicode",
           "title": "Upstream tag text splits a UTF-16 surrogate pair",
           "state": "partial",
@@ -18607,7 +18661,7 @@
             "src/lib/tree-select/tree-select.engine.ts",
             "src/lib/tree-select/tree-select.engine.test.ts",
             "src/lib/tree-select/tree-select.types.ts",
-            "src/lib/tree-select/TreeSelectLabelBinding.svelte",
+            "src/lib/select/SelectLabelBinding.svelte",
             "src/lib/tree-select/tree-select-labels.ts",
             "tests/browser/fixtures/TreeSelectLabelsFixtures.svelte",
             "tests/browser/fixtures/TreeSelectLabelsScope.svelte",

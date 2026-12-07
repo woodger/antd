@@ -4,7 +4,9 @@ import type { DOMAttributes, HTMLInputAttributes, HTMLAttributes } from 'svelte/
 import type { ComponentSize, Variant } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent } from '../tree/tree.types';
-import type { SelectPopupOverride, SelectTagInfo, SelectTagRender } from '../select/select.types';
+import type {
+  SelectPopupOverride, SelectTagInfo, SelectTagPlaceholderProducer, SelectTagRender
+} from '../select/select.types';
 import type { TreeSelectTokenSeparators } from './tree-select-token.engine';
 import type { TreeSelectComponents, TreeSelectEditorElement } from './tree-select-components.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
@@ -52,9 +54,10 @@ export interface TreeSelectLabeledValue {
   disabled?: boolean;
 }
 export type TreeSelectTagInfo = SelectTagInfo<TreeSelectRawValue>;
-/** Snippet receives complete omitted records without synthetic key; null/undefined choose + N... */
+/** Omitted records have no synthetic key; a nullish prop uses the default. */
 export type TreeSelectTagPlaceholder = string | number | boolean | null
-  | readonly TreeSelectLabel[] | Snippet<[TreeSelectLabeledValue[]]>;
+  | readonly TreeSelectLabel[] | Snippet<[TreeSelectLabeledValue[]]>
+  | SelectTagPlaceholderProducer<TreeSelectLabeledValue>;
 export type TreeSelectValue =
   TreeSelectRawValue
   | TreeSelectLabeledValue
