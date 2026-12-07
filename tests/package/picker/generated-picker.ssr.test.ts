@@ -113,6 +113,35 @@ it('renders the clock of a generated DatePicker with its field format and calend
   expect(body.match(/class="ant-picker-time-panel-column\b/g)).toHaveLength(2);
 });
 
+it('composes the produced panel and footer through a generated clock', () => {
+  const Picker = generatePicker(opaquePickerAdapter);
+  const calls: string[] = [];
+  const props: DatePickerTimeProps<OpaquePickerDate> = {
+    picker: 'time', open: true, name: 'opaque', defaultValue: opaqueDate('2024-06-15T13:10:18Z'),
+    panelRender: {
+      /** Composes the supplied layout with a separate marker. */
+      render(origin) {
+        calls.push('panel');
+        return ['Generated panel', origin];
+      }
+    },
+    renderExtraFooter: {
+      /** Reports the standard clock mode when its layout renders. */
+      render(mode) {
+        calls.push(mode);
+        return 'Generated footer';
+      }
+    }
+  };
+  const { body } = render(Picker, { props });
+
+  expect(calls).toEqual(['panel', 'time']);
+  expect(body).toContain('Generated panel');
+  expect(body).toContain('ant-picker-time-panel');
+  expect(body).toContain('Generated footer');
+  expect(submittedValues(body)).toEqual(['13:10:18']);
+});
+
 it('renders the same multiple clock form value through both generated entrypoints', () => {
   const Picker = generatePicker(opaquePickerAdapter);
   const props: TimePickerMultipleProps<OpaquePickerDate> = {

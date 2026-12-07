@@ -10,6 +10,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 ### Added
 
 - Support computed `maxTagPlaceholder` content in Select, Cascader, and TreeSelect with full omitted tag labels and metadata.
+- Support value-producing panel and footer renderers in DatePicker, TimePicker, and both range pickers.
 
 ## [0.1.6]
 

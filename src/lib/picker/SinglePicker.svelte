@@ -35,7 +35,7 @@
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
   import {
-    createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
+    createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
     pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
     restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerRenderValue,
     retainPickerReplacementFocus
@@ -499,6 +499,9 @@
     };
   });
   let renderedPanel = $derived(readPanelView());
+  const authoredPanel = createPickerPanelRender(
+    () => renderedPanel, () => renderedPanel.clockEditor ? timePanelLayout : datePanelLayout
+  );
   const readReplacementContext = retainPickerRenderValue(() => visible, replacementContext);
   const readConfirmDisabled = retainPickerRenderValue(() => visible, () => {
     if (multipleOptions && (!time || replacementSelection.length > 0)) {
@@ -2286,11 +2289,14 @@
             />
           {/if}
         </div>{/if}</div>
-        {#if renderedPanel.renderExtraFooter || panelConfirm || showCurrent}
+        {#if authoredPanel.hasFooter || panelConfirm || showCurrent}
         <div class={[`${prefix}-footer`, dateSemantic?.classes.popup.footer]}
           style={dateSemantic?.styles.popup.footer}>
-          {#if renderedPanel.renderExtraFooter}<div class={`${prefix}-footer-extra`}
-            data-picker-authored-content>{@render renderedPanel.renderExtraFooter(panelMode)}</div>{/if}
+          {#if authoredPanel.hasFooter}<div class={`${prefix}-footer-extra`} data-picker-authored-content>
+            {#if typeof renderedPanel.renderExtraFooter === 'function'}
+              {@render renderedPanel.renderExtraFooter(panelMode)}
+            {:else}<RenderContent value={authoredPanel.footer} />{/if}
+          </div>{/if}
           {#if (panelConfirm || withTime) && (panelConfirm || showCurrent)}<ul class={`${prefix}-ranges`}>
             {#if showCurrent}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
                 const next = validPickerTime(adapter.getNow(), clock, disabledTime);
@@ -2354,14 +2360,16 @@
           {@render timePanelBody()}
         {/if}
       </div>
-      {#if panelConfirm || showCurrent || renderedPanel.renderExtraFooter}
+      {#if panelConfirm || showCurrent || authoredPanel.hasFooter}
         <div
           class={[`${prefix}-footer`, semantic?.classes.popup.footer]}
           style={semantic?.styles.popup.footer}
         >
-          {#if renderedPanel.renderExtraFooter}
+          {#if authoredPanel.hasFooter}
             <div class={`${prefix}-footer-extra`} data-picker-authored-content>
-              {@render renderedPanel.renderExtraFooter(panelMode)}
+              {#if typeof renderedPanel.renderExtraFooter === 'function'}
+                {@render renderedPanel.renderExtraFooter(panelMode)}
+              {:else}<RenderContent value={authoredPanel.footer} />{/if}
             </div>
           {/if}
           {#if panelConfirm || showCurrent}<ul class={`${prefix}-ranges`}>
@@ -2559,7 +2567,8 @@
           onfocusin={rootTimeProps ? panelFocusIn : undefined}
           onfocusout={panelFocusOut}
         >
-          {#if renderedPanel.panelRender}{@render renderedPanel.panelRender(timePanelLayout)}
+          {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(timePanelLayout)}
+          {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
           {:else}{@render timePanelLayout()}{/if}
         </div>
       {:else}
@@ -2570,7 +2579,8 @@
         style={panelContainer.style} tabindex="-1"
         data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
         onfocusin={panelFocusIn} onfocusout={panelFocusOut}>
-        {#if renderedPanel.panelRender}{@render renderedPanel.panelRender(datePanelLayout)}
+        {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(datePanelLayout)}
+        {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
         {:else}{@render datePanelLayout()}{/if}
       </div>
       {/if}

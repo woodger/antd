@@ -8843,6 +8843,25 @@
           "note": "Svelte cellRender заменяет полный native button-origin Snippet; обёртка сохраняет клавиатуру, полная замена задаёт собственные controls. Calendar Dayjs и time number/am/pm, filled locale/today/prefixCls, own range и time subType/millisecond. Calendar current получает время defaultOpenValue либо нули, независимо от выбранного datetime; переходы year/decade сохраняют исходное округление 29 февраля. Range обозначает активное поле для обеих панелей. Сегодня/locale разделяются по фактическим panel owners: Date+Time делят locale, два календаря Range имеют разные locale. Native tests сравнивают materialized firstwrap/month/year/decade args, все47 полей en_US locale и отношения today/locale identities с неизменённым Source snapshot. Locale форматирует origin date/month/year/decade/meridiem и header month. Panel Snippet включает presets, календарь/время и footer внутри прежнего popup; замена подавляет descendants. Footer получает scalar date/month/year/decade, empty Snippet сохраняет extra. Snippets без параметров совместимы. Режим footer для TimePicker проверяется отдельно. Mouse selection/disabled остаются на TD/LI; authored editables получают настоящий pointer focus. Независимые React6.6.8 first/repeat CSR:4owners/122actions/126points/4authoredclosed+1000 и16keyboardkeys каждый; SSR:4owners×2serializers в каждом процессе. Полные584raw parts и4manifest сохранены в414lossless whole-gzip blobs, максимум2.75MB. Source-only null/false/empty string/0 и retained-popup/focus boundaries не подменяются Svelte Snippet semantics; полная Native parity всех126 состояний не заявляется. Отдельный public-package production consumer повторяет27 browser tests, strict hydrate(recover:false) сохраняет parsed input/owner nodes; actual unmount+quiet1000 проверяется после каждого теста. Client/SSR graphs используют dist без src/tests/React/HMR/Source facts; timer/observer counts не измерялись и не объявляются равными Source."
         },
         {
+          "id": "panel-footer-producers",
+          "title": "Value-producing panel and extra footer callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-components.types.ts",
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-panel-producer-capture.mjs",
+            "tests/reference/ant-design-picker-panel-producer-reference.json",
+            "tests/browser/picker/picker-panel-producer.spec.ts",
+            "tests/package/picker/picker-panel-producer.ssr.test.ts",
+            "tests/package/picker/generated-picker.ssr.test.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Repeated 6.6.8 captures verify origin composition, replacement, footer mode, scalar zero, and the empty-output boundary. A visited popup retains the renderer identity and panel mode while a retained callback can observe live owner state. Reopening adopts the new renderer and mode. Svelte renders an initially open panel for strict hydration and evaluates producers when their render sites are read."
+        },
+        {
           "id": "quarter-picker",
           "title": "Публичный picker quarter для Single и Range",
           "state": "supported",
@@ -17158,6 +17177,25 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "Two Ant Design 6.6.8 runs observed time for TimePicker, DatePicker.TimePicker, DatePicker in time mode, multiple TimePicker, and both TimeRangePicker endpoints. The standalone and compound single pickers now pass the same mode to the footer snippet. A snippet can still omit its parameter."
+        },
+        {
+          "id": "panel-footer-producers",
+          "title": "Value-producing panel and extra footer callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-components.types.ts",
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-panel-producer-capture.mjs",
+            "tests/reference/ant-design-picker-panel-producer-reference.json",
+            "tests/browser/picker/picker-panel-producer.spec.ts",
+            "tests/package/picker/picker-panel-producer.ssr.test.ts",
+            "tests/package/picker/generated-picker.ssr.test.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Repeated 6.6.8 captures verify origin composition, replacement, footer mode, scalar zero, and the empty-output boundary. A visited popup retains the renderer identity and panel mode while a retained callback can observe live owner state. Reopening adopts the new renderer and mode. Svelte renders an initially open panel for strict hydration and evaluates producers when their render sites are read."
         },
         {
           "id": "authored-panel-pointer-focus",

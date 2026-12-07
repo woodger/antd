@@ -476,17 +476,34 @@ its focusable elements. Mouse selection remains on the outer
 cell and honors disabled state. A custom control can stop
 click propagation to avoid selecting the date.
 
-`panelRender(content)` receives the complete layout Snippet
-for presets, calendar or time, and footer. A wrapper calling
-`{@render content()}` retains the layout. Omitting that render
-skips cells and footer. The library still owns the outer
-popup, panel container, and range arrow.
-`renderExtraFooter(mode)` receives the current panel mode
+### Panel and footer renderers
+
+`panelRender` accepts a Snippet or `{ render(origin) }`.
+Both forms receive the complete layout Snippet for presets,
+calendar or time, and footer. Render the origin in a Snippet
+or include it in the producer's result to retain the layout.
+Replacing the origin skips its cells and footer. The library
+owns the outer popup, panel container, and range arrow.
+
+`renderExtraFooter` accepts a Snippet or `{ render(mode) }`
+and receives the current panel mode
 (`date`, `month`, `year`, or `decade`, including `date`
 with `showTime`). An empty Snippet keeps the extra footer,
-while an omitted prop removes it. Existing zero-argument
-Snippets remain compatible. Today or Now appears in date mode.
-With `needConfirm`, OK is available in other modes as well.
+and a Snippet can omit the mode argument. Both producers
+can return text, numbers, Snippets, and nested arrays.
+A footer result of `0` renders as text. `false`, `null`,
+`undefined`, and the empty string omit the extra footer.
+`true` and arrays keep the footer container, even when they
+render no text. Today or Now appears in date mode. With
+`needConfirm`, OK is available in other modes as well.
+
+The visited popup retains its layout inputs and renderer
+identities while closed. An existing renderer can still
+react to state it reads from the owner. Reopening uses the
+latest renderer and mode. Unchanged inputs and reactive
+reads reuse the derived result. An initially open Svelte picker
+renders the layout during SSR for hydration.
+[React panel and footer measurements](../../../tests/reference/ant-design-picker-panel-producer-reference.json)
 
 Focusable controls authored in `panelRender`, `renderExtraFooter`, and
 `cellRender` receive native pointer focus. Labels can transfer focus to

@@ -310,7 +310,9 @@ export type {
   DatePickerPanelContext,
   DatePickerPanelMode,
   DatePickerPanelNavigation,
-  DatePickerPanelTimeConfig
+  DatePickerPanelTimeConfig,
+  PickerPanelRender,
+  PickerExtraFooter
 } from './picker/picker-components.types';
 export { default as TextArea } from './input/TextArea.svelte';
 export type {

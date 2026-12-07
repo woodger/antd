@@ -1,5 +1,5 @@
 // Connects the picker portal with the support DOM and transfers the keyboard focus when the panel is changed.
-import { onDestroy, tick, untrack } from 'svelte';
+import { onDestroy, tick, untrack, type Snippet } from 'svelte';
 import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
 import { getPopupActiveElement } from '../popup/popup.dom';
 import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
@@ -7,7 +7,7 @@ import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
 import { connectPickerPopup } from './picker-popup.dom';
 import { pickerPopupAnchorWidth, pickerPopupViewportWidth } from './picker-popup-portal.dom';
 import type { DatePickerFocusEvent, DatePickerMode, DatePickerProps } from './date-picker.types';
-import type { DatePickerPanel } from './picker-components.types';
+import type { DatePickerPanel, PickerModeFooter, PickerPanelRender } from './picker-components.types';
 
 interface PickerPopupContainerOptions {
   reference?: HTMLElement;
@@ -44,6 +44,47 @@ export function retainPickerRenderValue<Value>(open: () => boolean, read: () => 
     }
 
     return previous.value;
+  };
+}
+
+interface PickerPanelRenderView {
+  mode: DatePickerMode;
+  panelRender?: PickerPanelRender;
+  renderExtraFooter?: PickerModeFooter<DatePickerMode>;
+}
+
+/** Uses retained popup inputs while keeping state read by the authored renderer live. */
+export function createPickerPanelRender(
+  readView: () => PickerPanelRenderView,
+  readOrigin: () => Snippet
+) {
+  const panel = $derived.by(() => {
+    const { panelRender } = readView();
+    if (panelRender && typeof panelRender !== 'function') {
+      return panelRender.render(readOrigin());
+    }
+  });
+  const footer = $derived.by(() => {
+    const { mode, renderExtraFooter } = readView();
+    if (renderExtraFooter && typeof renderExtraFooter !== 'function') {
+      return renderExtraFooter.render(mode);
+    }
+  });
+  const hasFooter = $derived.by(() => {
+    if (typeof readView().renderExtraFooter === 'function') {
+      return true;
+    }
+    const content = footer;
+    return content != null && content !== false && content !== '';
+  });
+
+  return {
+    /** The panel result is read at the panel container, before mounting the origin. */
+    get panel() { return panel; },
+    /** Reuses the value already read to determine whether the extra footer is present. */
+    get footer() { return footer; },
+    /** A Snippet owns its markup. Producer results follow rc-picker's renderability rules. */
+    get hasFooter() { return hasFooter; }
   };
 }
 

@@ -3,7 +3,7 @@ import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { DatePickerDisabledTime, DatePickerMode } from './date-picker.types';
-import type { PickerModeFooter } from './picker-components.types';
+import type { PickerExtraFooter, PickerModeFooter, PickerPanelRender } from './picker-components.types';
 import type {
   RangePickerProps,
   RangePickerInfo,
@@ -48,8 +48,8 @@ export interface TimeRangePickerProps<
   classNames?: TimeRangePickerSemantic<DateType>;
   styles?: TimeRangePickerSemantic<DateType, CSSStyle>;
   cellRender?: Snippet<[number | 'am' | 'pm', TimePickerCellRenderInfo<DateType>]>;
-  panelRender?: Snippet<[Snippet]>;
-  renderExtraFooter?: Snippet<[Mode]>;
+  panelRender?: PickerPanelRender;
+  renderExtraFooter?: PickerExtraFooter<Mode>;
   disabledDate?: (date: DateType, info: { type: 'time'; from?: DateType | null; }) => boolean;
   disabledTime?: (
     date: DateType,

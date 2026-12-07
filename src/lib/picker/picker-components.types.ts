@@ -7,6 +7,7 @@ import type {
 } from './date-picker.types';
 import type { InputContent } from '../input/input.types';
 import type { PickerLocale } from './picker-locale.types';
+import type { RenderEmptyContent } from '../types';
 
 export type DatePickerEditorElement = HTMLInputElement | HTMLTextAreaElement;
 
@@ -88,10 +89,20 @@ export interface DatePickerPanelContext<DateType extends object = Dayjs> extends
 
 export type DatePickerPanel<DateType extends object = Dayjs> = Snippet<[DatePickerPanelContext<DateType>]>;
 
+/** Wraps or replaces the complete layout, including presets and footer. */
+export type PickerPanelRender = Snippet<[origin: Snippet]> | {
+  render: (origin: Snippet) => RenderEmptyContent;
+};
+
+/** Authors extra footer content for the current panel mode. */
+export type PickerExtraFooter<Mode extends DatePickerMode = DatePickerMode> = Snippet<[mode: Mode]> | {
+  render: (mode: Mode) => RenderEmptyContent;
+};
+
 /** The shared core accepts footers typed for the modes of each public picker. */
 export type PickerModeFooter<Mode extends DatePickerMode> = {
   render(mode: Mode): ReturnType<Snippet>;
-}['render'];
+}['render'] | { render(mode: Mode): RenderEmptyContent; };
 
 /** Replacing the field elements and the opened panel. */
 export interface DatePickerComponents<DateType extends object = Dayjs> extends Partial<Record<DatePickerPanelMode, DatePickerPanel<DateType>>> {
