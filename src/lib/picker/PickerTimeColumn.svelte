@@ -1,5 +1,6 @@
 <script lang="ts" generics="DateType extends object">
   import { untrack, type Snippet } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { connectTimePickerColumn } from './time-picker-column.dom';
   import type { TimePickerOption } from './time-picker.engine';
   import type { PickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
@@ -213,7 +214,8 @@
           aria-pressed={value === option.value}
         >{option.label}</button>
       {/snippet}
-      {#if cellRender}{@render cellRender(option.value, renderInfo(originNode))}
+      {#if typeof cellRender === 'function'}{@render cellRender(option.value, renderInfo(originNode))}
+      {:else if cellRender}<RenderContent value={cellRender.render(option.value, renderInfo(originNode))} />
       {:else}{@render originNode()}{/if}
     </li>
   {/each}

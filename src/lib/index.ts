@@ -311,6 +311,7 @@ export type {
   DatePickerPanelMode,
   DatePickerPanelNavigation,
   DatePickerPanelTimeConfig,
+  PickerCellRender,
   PickerPanelRender,
   PickerExtraFooter
 } from './picker/picker-components.types';

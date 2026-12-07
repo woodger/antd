@@ -8862,6 +8862,26 @@
           "note": "Repeated 6.6.8 captures verify origin composition, replacement, footer mode, scalar zero, and the empty-output boundary. A visited popup retains the renderer identity and panel mode while a retained callback can observe live owner state. Reopening adopts the new renderer and mode. Svelte renders an initially open panel for strict hydration and evaluates producers when their render sites are read."
         },
         {
+          "id": "cell-render-producers",
+          "title": "Value-producing calendar and clock cell callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-components.types.ts",
+            "src/lib/picker/DatePickerCalendar.svelte",
+            "src/lib/picker/DatePickerTimePanel.svelte",
+            "src/lib/picker/PickerTimeColumn.svelte",
+            "src/lib/picker/PickerPanelReplacement.svelte",
+            "tests/browser/fixtures/ant-design-picker-cell-producer-capture.mjs",
+            "tests/reference/ant-design-picker-cell-producer-reference.json",
+            "tests/browser/picker/picker-cell-producer.spec.ts",
+            "tests/package/picker/picker-cell-producer.ssr.test.ts",
+            "tests/package/picker/generated-picker.ssr.test.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures verify calendar and hour cells, millisecond and meridiem values, start/end metadata, empty and zero content, and selection through an authored cell. The supplied origin is a native button Snippet with the established focus and keyboard contracts. Replacement panels continue to call the context Snippet for either renderer form. The package covers open SSR and adapter-owned dates."
+        },
+        {
           "id": "quarter-picker",
           "title": "Публичный picker quarter для Single и Range",
           "state": "supported",
@@ -17196,6 +17216,26 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "Repeated 6.6.8 captures verify origin composition, replacement, footer mode, scalar zero, and the empty-output boundary. A visited popup retains the renderer identity and panel mode while a retained callback can observe live owner state. Reopening adopts the new renderer and mode. Svelte renders an initially open panel for strict hydration and evaluates producers when their render sites are read."
+        },
+        {
+          "id": "cell-render-producers",
+          "title": "Value-producing calendar and clock cell callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-components.types.ts",
+            "src/lib/picker/DatePickerCalendar.svelte",
+            "src/lib/picker/DatePickerTimePanel.svelte",
+            "src/lib/picker/PickerTimeColumn.svelte",
+            "src/lib/picker/PickerPanelReplacement.svelte",
+            "tests/browser/fixtures/ant-design-picker-cell-producer-capture.mjs",
+            "tests/reference/ant-design-picker-cell-producer-reference.json",
+            "tests/browser/picker/picker-cell-producer.spec.ts",
+            "tests/package/picker/picker-cell-producer.ssr.test.ts",
+            "tests/package/picker/generated-picker.ssr.test.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures verify calendar and hour cells, millisecond and meridiem values, start/end metadata, empty and zero content, and selection through an authored cell. The supplied origin is a native button Snippet with the established focus and keyboard contracts. Replacement panels continue to call the context Snippet for either renderer form. The package covers open SSR and adapter-owned dates."
         },
         {
           "id": "authored-panel-pointer-focus",

@@ -78,6 +78,7 @@ export interface DatePickerPanelContext<DateType extends object = Dayjs> extends
   minDate?: DateType;
   maxDate?: DateType;
   disabledDate: (date: DateType, info: { type: DatePickerMode; }) => boolean;
+  /** Applies the owner's renderer to the supplied cell origin. */
   cellRender: Snippet<[DateType | number | 'am' | 'pm', DatePickerCellRenderInfo<DateType>]>;
   /** Changing the viewing date. The controlled field communicates the proposed value. */
   onPickerValueChange: (date: DateType) => void;
@@ -88,6 +89,11 @@ export interface DatePickerPanelContext<DateType extends object = Dayjs> extends
 }
 
 export type DatePickerPanel<DateType extends object = Dayjs> = Snippet<[DatePickerPanelContext<DateType>]>;
+
+/** Customizes cell content while the picker owns the surrounding grid or column item. */
+export type PickerCellRender<Current, Info> = Snippet<[current: Current, info: Info]> | {
+  render: (current: Current, info: Info) => RenderEmptyContent;
+};
 
 /** Wraps or replaces the complete layout, including presets and footer. */
 export type PickerPanelRender = Snippet<[origin: Snippet]> | {

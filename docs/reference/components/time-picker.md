@@ -131,12 +131,15 @@ Prefix, suffixIcon, and allowClear.clearIcon accept text, numbers, snippets,
 and nested readonly arrays. TimeRangePicker uses the shared RangePicker
 separator settings. [RangePicker separator](range-picker.md)
 
-CellRender accepts a Svelte Snippet. PanelRender and renderExtraFooter
-accept Snippets and descriptors with a `render` method. The panel
-receives the full layout Snippet. Its footer receives the current
+`cellRender`, `panelRender`, and `renderExtraFooter` accept
+Snippets and descriptors with a `render` method. The cell
+renderer receives a number or `am` or `pm` and the unit in
+`info.subType`. The panel receives the full layout Snippet.
+Its footer receives the current
 panel mode, which is `time` for the standard time panel.
 The same argument is passed when the open panel is rendered on the server.
 A renderer may omit the parameter. Both forms also work in TimeRangePicker.
+[Cell renderer contract](date-picker.md#cell-rendering) ·
 [Panel and extra footer contract](date-picker.md#panel-and-footer-renderers) ·
 [Footer mode measurements](../../../tests/reference/ant-design-time-picker-footer-observation.json)
 

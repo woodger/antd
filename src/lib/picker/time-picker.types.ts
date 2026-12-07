@@ -4,7 +4,9 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type {
   DatePickerMode, DatePickerMultipleProps, DatePickerProps, DatePickerTimeConfig
 } from './date-picker.types';
-import type { PickerExtraFooter, PickerModeFooter, PickerPanelRender } from './picker-components.types';
+import type {
+  PickerCellRender, PickerExtraFooter, PickerModeFooter, PickerPanelRender
+} from './picker-components.types';
 import type { PickerLocale } from './picker-locale.types';
 import type { InputContent } from '../input/input.types';
 import type { CSSStyle } from '../style/inline-style.types';
@@ -106,7 +108,7 @@ export interface TimePickerProps<
   prefix?: TimePickerContent;
   classNames?: TimePickerSemantic<DateType>;
   styles?: TimePickerSemantic<DateType, CSSStyle>;
-  cellRender?: Snippet<[number | 'am' | 'pm', TimePickerCellRenderInfo<DateType>]>;
+  cellRender?: PickerCellRender<number | 'am' | 'pm', TimePickerCellRenderInfo<DateType>>;
   /** Receives the standard layout as a Snippet. The popup owns the surrounding container. */
   panelRender?: PickerPanelRender;
   /** Receives the current panel mode. Both forms can omit the mode parameter. */

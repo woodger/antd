@@ -452,8 +452,11 @@ If the controlled owner rejects a valid preset, `value`
 stays the same while calendar and text retain the submitted
 date until reset.
 
-`cellRender(current, info)` replaces calendar or time cell
-content. Calendar `current` is a Day.js object. Time uses a
+### Cell rendering
+
+`cellRender` accepts a Snippet or `{ render(current, info) }`
+to replace calendar or time cell content. Calendar `current`
+is a Day.js object or a date from the generated picker's adapter. Time uses a
 number or `am` or `pm`. `info` contains the effective
 `prefixCls`, completed `locale`, `today`, and `originNode`.
 Time also gives `subType`, including `millisecond`. RangePicker
@@ -470,11 +473,15 @@ Only setting `showTime.format='HH:mm'` retains
 `fieldTimeFormat='HH:mm:ss'`.
 
 `originNode` is a Snippet of the complete native default
-button. It can be wrapped to retain selection and keyboard
-navigation, or replaced entirely. A full replacement owns
-its focusable elements. Mouse selection remains on the outer
+button. Render it in a Snippet or include it in the producer's
+result to retain selection and keyboard navigation. A producer
+can return text, numbers, Snippets, or nested arrays. An empty
+result leaves the cell content empty. The number `0` renders
+as text. A full replacement owns its focusable elements.
+Mouse selection remains on the outer
 cell and honors disabled state. A custom control can stop
 click propagation to avoid selecting the date.
+[React cell measurements](../../../tests/reference/ant-design-picker-cell-producer-reference.json)
 
 ### Panel and footer renderers
 
@@ -729,8 +736,9 @@ The `datetime` key maps to public mode `date`.
 ```
 
 The replacement owns accessible markup and `onHover` calls
-for previews. The context exposes `cellRender`, which uses
-the passed `originNode` when the owner supplied no renderer.
+for previews. The context exposes `cellRender` as a Snippet,
+including when the owner supplies a producer. It renders the
+passed `originNode` when the owner supplied no renderer.
 `prevIcon`, `nextIcon`, `superPrevIcon`, and `superNextIcon`
 accept text or Snippets and apply to the default header
 as well. Focus stays inside the popup if a focused button

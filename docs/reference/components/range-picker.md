@@ -121,9 +121,10 @@ restored valid text.
 Format, showTime units, steps, and defaultOpenValue, inputReadOnly,
 preserveInvalidOnBlur, size, status, variant, Compact, locale, theme, and RTL
 use shared DatePicker mechanisms. ShowTime.defaultOpenValue accepts a time
-date pair. `cellRender` uses the DatePicker Snippet contract. `panelRender` and
-`renderExtraFooter` also accept descriptors with a `render` method. The footer
-receives one mode and `info.range` identifies the active endpoint of the cell.
+date pair. `cellRender`, `panelRender`, and `renderExtraFooter`
+accept Snippets and descriptors with a `render` method. The footer
+receives one mode. `info.range` identifies the active endpoint for both calendars.
+[Cell renderer contract](date-picker.md#cell-rendering) ·
 [Panel and footer renderers](date-picker.md#panel-and-footer-renderers)
 
 Calendar operations preserve the incoming Dayjs mode.

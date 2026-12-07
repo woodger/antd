@@ -1,7 +1,8 @@
 import { DatePicker, RangePicker, TimePicker, TimeRangePicker,
   type DatePickerCellRenderInfo, type DatePickerMode,
   type TimePickerCellRenderInfo, type TimePickerColumnType,
-  type PickerPanelRender, type PickerExtraFooter, type RenderEmptyContent } from '@woodger/antd';
+  type DatePickerPanelContext, type PickerCellRender, type PickerPanelRender,
+  type PickerExtraFooter, type RenderEmptyContent } from '@woodger/antd';
 import type { ComponentProps, Snippet } from 'svelte';
 import type { Dayjs } from 'dayjs';
 
@@ -9,6 +10,8 @@ type DateProps = ComponentProps<typeof DatePicker>;
 type RangeProps = ComponentProps<typeof RangePicker>;
 type TimeProps = ComponentProps<typeof TimePicker>;
 type TimeRangeProps = ComponentProps<typeof TimeRangePicker>;
+type DateValue = Dayjs | number | 'am' | 'pm';
+type TimeValue = number | 'am' | 'pm';
 type Hooks = 'cellRender' | 'panelRender' | 'renderExtraFooter';
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends
   (<T>() => T extends B ? 1 : 2) ? true : false;
@@ -16,14 +19,19 @@ type Assert<Value extends true> = Value;
 
 export type DatePickerRenderHookContracts = [
   Assert<Equal<DateProps['cellRender'],
-    Snippet<[Dayjs | number | 'am' | 'pm', DatePickerCellRenderInfo]> | undefined>>,
+    PickerCellRender<DateValue, DatePickerCellRenderInfo> | undefined>>,
+  Assert<Equal<PickerCellRender<DateValue, DatePickerCellRenderInfo>,
+    Snippet<[DateValue, DatePickerCellRenderInfo]> | {
+      render: (current: DateValue, info: DatePickerCellRenderInfo) => RenderEmptyContent;
+    }>>,
+  Assert<Equal<DatePickerPanelContext['cellRender'], Snippet<[DateValue, DatePickerCellRenderInfo]>>>,
   Assert<Equal<Pick<RangeProps, Hooks>, Pick<DateProps, Hooks>>>,
   Assert<Equal<DateProps['panelRender'], PickerPanelRender | undefined>>,
   Assert<Equal<DateProps['renderExtraFooter'], PickerExtraFooter | undefined>>,
   Assert<Equal<PickerPanelRender, Snippet<[Snippet]> | { render: (origin: Snippet) => RenderEmptyContent; }>>,
   Assert<Equal<PickerExtraFooter, Snippet<[DatePickerMode]> | { render: (mode: DatePickerMode) => RenderEmptyContent; }>>,
   Assert<Equal<TimeProps['cellRender'],
-    Snippet<[number | 'am' | 'pm', TimePickerCellRenderInfo]> | undefined>>,
+    PickerCellRender<TimeValue, TimePickerCellRenderInfo> | undefined>>,
   Assert<Equal<TimeRangeProps['cellRender'], TimeProps['cellRender']>>,
   Assert<Equal<TimeProps['panelRender'], DateProps['panelRender']>>,
   Assert<Equal<TimeRangeProps['panelRender'], DateProps['panelRender']>>,
@@ -61,5 +69,8 @@ export function rejectedHookContracts(
   const wrongDateProducer: DateProps['renderExtraFooter'] = { render: (mode: 'time') => mode };
   // @ts-expect-error A TimePicker producer receives the time mode.
   const wrongTimeProducer: TimeProps['renderExtraFooter'] = { render: (mode: 'date') => mode };
-  return { wrongDate, wrongSingleTime, wrongTimeRange, wrongCell, wrongDateProducer, wrongTimeProducer };
+  // @ts-expect-error A time-only producer cannot accept a Dayjs date cell.
+  const wrongCellProducer: DateProps['cellRender'] = { render: (value: TimeValue) => value };
+  return { wrongDate, wrongSingleTime, wrongTimeRange, wrongCell, wrongDateProducer, wrongTimeProducer,
+    wrongCellProducer };
 }

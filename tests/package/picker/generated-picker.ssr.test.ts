@@ -142,6 +142,29 @@ it('composes the produced panel and footer through a generated clock', () => {
   expect(submittedValues(body)).toEqual(['13:10:18']);
 });
 
+it('passes the adapter value to the generated calendar cell producer', () => {
+  const Picker = generatePicker(opaquePickerAdapter);
+  const date = opaqueDate('2024-06-15T00:00:00Z');
+  const cells: OpaquePickerDate[] = [];
+  const { body } = render(Picker, { props: {
+    open: true, defaultValue: date,
+    cellRender: {
+      /** Composes the matching opaque date with its native origin button. */
+      render(current, info) {
+        if (info.type !== 'date' || typeof current !== 'object' || current.stamp !== date.stamp) {
+          return info.originNode;
+        }
+        cells.push(current);
+        return ['Opaque cell', info.originNode];
+      }
+    }
+  } });
+
+  expect(cells).toEqual([date]);
+  expect(body).toContain('Opaque cell');
+  expect(body).toContain('data-picker-date="2024-06-15"');
+});
+
 it('renders the same multiple clock form value through both generated entrypoints', () => {
   const Picker = generatePicker(opaquePickerAdapter);
   const props: TimePickerMultipleProps<OpaquePickerDate> = {

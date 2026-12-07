@@ -1,5 +1,4 @@
 import type { Dayjs } from 'dayjs';
-import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { DatePickerDisabledTime, DatePickerMode } from './date-picker.types';
@@ -12,7 +11,7 @@ import type {
 } from './range-picker.types';
 import type {
   TimePickerContent,
-  TimePickerCellRenderInfo,
+  TimePickerProps,
   TimePickerSlots
 } from './time-picker.types';
 
@@ -47,7 +46,7 @@ export interface TimeRangePickerProps<
   prefix?: TimePickerContent;
   classNames?: TimeRangePickerSemantic<DateType>;
   styles?: TimeRangePickerSemantic<DateType, CSSStyle>;
-  cellRender?: Snippet<[number | 'am' | 'pm', TimePickerCellRenderInfo<DateType>]>;
+  cellRender?: TimePickerProps<'time', DateType>['cellRender'];
   panelRender?: PickerPanelRender;
   renderExtraFooter?: PickerExtraFooter<Mode>;
   disabledDate?: (date: DateType, info: { type: 'time'; from?: DateType | null; }) => boolean;
