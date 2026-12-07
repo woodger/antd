@@ -1629,7 +1629,9 @@
     {/if}
   {/snippet}
   {#if expandIcon}
-    {@render expandIcon(expandIconInfo(row, canExpand, expanded, controls), origin)}
+    {@const info = expandIconInfo(row, canExpand, expanded, controls)}
+    {#if typeof expandIcon === 'function'}{@render expandIcon(info, origin)}
+    {:else}<RenderContent value={expandIcon.render(info, origin)} />{/if}
   {:else}
     {@render origin()}
   {/if}
@@ -2070,9 +2072,14 @@
 {#snippet expandedDetails(
   row: TableRow<Row>, index: number, depth: number, expanded: boolean, expansionClass?: string
 )}
+  {@const indent = depth + 1}
   {#snippet detail()}
     <div class="expanded-content" id={expansionId(row.key)}>
-      {@render expandedRowRender?.(row.record, index, depth + 1, expanded)}
+      {#if typeof expandedRowRender === 'function'}
+        {@render expandedRowRender(row.record, index, indent, expanded)}
+      {:else if expandedRowRender}
+        <RenderContent value={expandedRowRender.render(row.record, index, indent, expanded)} />
+      {/if}
     </div>
   {/snippet}
   {#snippet cells()}
@@ -2083,7 +2090,7 @@
   {@render dataRow({
     'data-ant-table-part': 'expanded-row',
     hidden: !expanded,
-    class: [`${prefix}-expanded-row`, `${prefix}-expanded-row-level-${depth + 1}`, expansionClass]
+    class: [`${prefix}-expanded-row`, `${prefix}-expanded-row-level-${indent}`, expansionClass]
   }, cells, scrollport.active && expanded ? scrollport.attachDetails : undefined)}
 {/snippet}
 

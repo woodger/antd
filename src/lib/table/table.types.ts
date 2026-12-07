@@ -312,15 +312,28 @@ export interface TableExpandIconInfo<Row extends object = object> {
   onExpand: (event?: Event) => void;
 }
 
+/** Renders a detail row with its current page index, depth, and expansion state. */
+export type TableExpandedRowRender<Row extends object> = Snippet<[
+  record: Row, index: number, indent: number, expanded: boolean
+]> | {
+  render: (record: Row, index: number, indent: number, expanded: boolean) => RenderEmptyContent;
+};
+
+/** Customizes the toggle while keeping the original control available as a Snippet. */
+export type TableExpandIconRender<Row extends object = object> =
+  Snippet<[info: TableExpandIconInfo<Row>, origin: Snippet]> | {
+    render: (info: TableExpandIconInfo<Row>, origin: Snippet) => RenderEmptyContent;
+  };
+
 export interface TableExpandable<Row extends object> {
-  /** Snippet details. Without it, nested lines are revealed. */
-  expandedRowRender?: Snippet<[record: Row, index: number, indent: number, expanded: boolean]>;
+  /** Provides a detail row. Tree expansion uses the row's children when omitted. */
+  expandedRowRender?: TableExpandedRowRender<Row>;
   /** Saves the hidden details of the lines in DOM. @defaultValue false */
   forceRender?: boolean;
   /** Classes of details and nested entries. */
   expandedRowClassName?: string | ((record: Row, index: number, indent: number) => string);
   /** Replaces the toggle and receives the default button in origin. */
-  expandIcon?: Snippet<[info: TableExpandIconInfo<Row>, origin: Snippet]>;
+  expandIcon?: TableExpandIconRender<Row>;
   /** Managed keys; the new value is taken by the owner through onExpandedRowsChange. */
   expandedRowKeys?: readonly TableKey[];
   /** Initial keys; subsequent changes do not reinitialize the state. */

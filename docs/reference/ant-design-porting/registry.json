@@ -25722,6 +25722,22 @@
           "note": "Ant Design 6.6.8, rc-table 1.11.1. Два одинаковых прогона 12 UMD-профилей дают 49 состояний и 12 снимков SSR. expandIcon получает запись и штатную кнопку через Svelte snippet, переключение привязано к записи. Локальная настройка перекрывает ConfigProvider, собственный record провайдера заменяет родительский. expandedRowClassName применяется к подробностям и вложенным строкам с индексом раскрытой страницы и глубиной записи. expandedRowRender получает глубину подробностей и флаг раскрытия. forceRender сохраняет редакторы при закрытии до ухода строки из DOM, включая виртуальное окно. Скрытая строка пропускается при измерении и клавиатурной навигации. Строгая гидратация сохраняет серверные узлы и фокус. Raw React сохраняет ранее открывавшиеся обычные подробности при forceRender=false. Svelte сохраняет согласованный default с размонтированием при закрытии."
         },
         {
+          "id": "expansion-render-producers",
+          "title": "Value-producing Table expansion controls and details",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/table.types.ts",
+            "tests/reference/ant-design-table-expansion-render-producer-reference.json",
+            "tests/browser/fixtures/ant-design-table-expansion-render-producer-capture.mjs",
+            "tests/browser/table/table-expansion-render-producer.spec.ts",
+            "tests/package/table/table-expansion-options.ssr.test.ts",
+            "tests/package/table/table-expansion-options.types.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design React 6.6.8 сверяют индекс, глубину и состояние подробностей, 0 и пустой результат, переключение с ConfigProvider на локальную кнопку, раскрытие по клавиатуре и порядок событий. В дереве Source фактически передаёт массив детей или undefined в expandable; сырые типы сохранены, снимки сравнивают признак раскрываемости. Native принимает boolean. forceRender удерживает редактор, виртуальный режим размонтирует закрытую строку, строгая гидратация сохраняет штатную кнопку, её фокус и редактор."
+        },
+        {
           "id": "render-empty",
           "title": "ConfigProvider.renderEmpty: source priorities и native boundaries",
           "state": "supported",

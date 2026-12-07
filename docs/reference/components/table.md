@@ -389,10 +389,12 @@ within a custom cell, including a virtual span.
 ## Expandable rows
 
 `expandable.expandedRowRender` creates a separate column with
-expand buttons. `expandedRowRender(record, index, indent, expanded)`
-receives the record, current-page row index, detail row depth, and
-expanded state. The Snippet can declare just the parameters it
-needs. `rowExpandable(record)` can hide the button and details for
+expand buttons. It accepts a Snippet or an object with a
+`render(record, index, indent, expanded)` method. Both receive the record,
+current-page row index, detail row depth, and expanded state. A Snippet
+can declare just the parameters it needs. The method can return text,
+numbers, Snippets, and nested arrays. `rowExpandable(record)` can hide
+the button and details for
 individual rows. Every supplied record can expand by default.
 
 ```svelte
@@ -455,17 +457,19 @@ ID. Enter and Space toggle and keep button focus. Loading and
 disabled block toggling. Disabled inherits ConfigProvider. Labels
 come from `locale.table.expandColumn`, `expandRow`, and `collapseRow`.
 
-`expandable.expandIcon(info, origin)` replaces a detail or branch
-toggle. `{@render origin()}` renders the default toggle or a leaf
-indent. A custom button can use `info.record`, `prefixCls`,
+`expandable.expandIcon` accepts a Snippet or an object with a
+`render(info, origin)` method for a detail or branch toggle.
+Use `{@render origin()}` in a Snippet or include `origin` in the
+returned content to render the default toggle or a leaf indent.
+A custom button can use `info.record`, `prefixCls`,
 `expanded`, `expandable`, `disabled`, and `ariaControls`. Pass the
 event to `info.onExpand(event)` to toggle the row and stop bubbling
 to its row-click expansion handler.
 
-The local Snippet overrides
+The local renderer overrides
 `ConfigProvider.table.expandable.expandIcon`. A provider without
 `table` inherits the parent setting. `table={{}}` resets it for
-children. The common Snippet receives `record` as `object` because
+children. The common renderer receives `record` as `object` because
 its provider can serve tables with different record types.
 
 `expandable.expandRowByClick` expands when a row is clicked.
@@ -492,6 +496,9 @@ retains both React modes and editor state after reopening. Strict
 Svelte hydration preserves the server editor and button focus.
 [Reference](../../../tests/browser/fixtures/ant-design-table-expansion-options-reference.json) · [Chromium](../../../tests/browser/table/table-expansion-options.spec.ts) · [SSR](../../../tests/package/table/table-expansion-options.ssr.test.ts) ·
 [Hydration](../../../tests/browser/table/table-expansion-options-hydration.spec.ts)
+
+[React renderer measurements](../../../tests/reference/ant-design-table-expansion-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/table/table-expansion-render-producer.spec.ts)
 
 ## Tree data
 

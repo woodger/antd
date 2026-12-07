@@ -17,6 +17,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support value-producing Table column renderers with raw values and conditional updates.
 - Support value-producing Table selection headers and cells.
 - Support value-producing Table title and footer panels and summary rows.
+- Support value-producing Table expansion controls and detail rows.
 
 ## [0.1.6]
 
