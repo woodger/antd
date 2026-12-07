@@ -7,6 +7,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.6]
+
 ### Added
 
 - Apply the ConfigProvider icon prefix to the built-in copy, edit, and confirmation icons in Typography.
@@ -122,6 +124,18 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Apply Button's Chinese label spacing when one snippet renders several nodes.
 - Preserve panel contents and footer input state when date and time pickers close
   and reopen.
+- Deliver zero-delay Tabs overflow requests during the trigger event, honor outside context menus, and keep More open when selecting from nested portals.
+- Let Card tabs inherit their provider size when `tabProps.size` is explicitly undefined.
+- Keep Tabs More open while hovering an owned popup in a separate portal.
+- Keep Dropdown open while hovering or selecting from an owned popup in a separate portal.
+- Deliver Dropdown hover leave and entry in order when returning from a child portal to the trigger.
+- Toggle hover-only Dropdown menus once per tap and keep them open while using owned popups by touch.
+- Preserve the current focus when selecting an option from an externally opened Select.
+- Honor controlled visibility when a Tooltip, Popover, or Popconfirm owner declines a request.
+- Keep separate Tooltip, Popover, and Popconfirm panels open while using their portaled child popups.
+- Keep shared Tooltip, Popover, and Popconfirm panels open during hover and selection in owned portals.
+- Keep Tooltip, Popover, and Popconfirm open during taps inside their panels or owned portals.
+  Send one request for each enabled touch dismissal.
 
 ## [0.1.5]
 
@@ -151,18 +165,6 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep Calendar selection callbacks consistent through synchronous owner updates.
 - Keep Tooltip, Popover, and Popconfirm callbacks with the visibility request or action that began them.
 - Use the current open state when delayed overlay requests run, and align Dropdown hover timing with Ant Design.
-- Deliver zero-delay Tabs overflow requests during the trigger event, honor outside context menus, and keep More open when selecting from nested portals.
-- Let Card tabs inherit their provider size when `tabProps.size` is explicitly undefined.
-- Keep Tabs More open while hovering an owned popup in a separate portal.
-- Keep Dropdown open while hovering or selecting from an owned popup in a separate portal.
-- Deliver Dropdown hover leave and entry in order when returning from a child portal to the trigger.
-- Toggle hover-only Dropdown menus once per tap and keep them open while using owned popups by touch.
-- Preserve the current focus when selecting an option from an externally opened Select.
-- Honor controlled visibility when a Tooltip, Popover, or Popconfirm owner declines a request.
-- Keep separate Tooltip, Popover, and Popconfirm panels open while using their portaled child popups.
-- Keep shared Tooltip, Popover, and Popconfirm panels open during hover and selection in owned portals.
-- Keep Tooltip, Popover, and Popconfirm open during taps inside their panels or owned portals.
-  Send one request for each enabled touch dismissal.
 - Keep Dropdown and Menu commands consistent when callbacks replace settings or remove the menu.
 - Keep Menu submenu title and open callbacks in order through synchronous owner updates.
 - Cancel stale Menu keyboard focus requests when their target is replaced.
