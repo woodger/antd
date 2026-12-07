@@ -14033,6 +14033,22 @@
           "note": "Вложенные readonly-массивы передают текст, число 0 и Snippet в оба слоя символа. Boolean/null оставляют слои пустыми, undefined возвращает исходную звезду. Два независимых захвата UMD в LTR/RTL сверяют реактивное обновление, фокус, выбор половин и стрелку. SSR проверяет оба слоя и radio-разметку."
         },
         {
+          "id": "computed-rate-character-renderers",
+          "title": "Computed Rate characters and copies of the original star",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/rate/rate.types.ts",
+            "src/lib/rate/Rate.svelte",
+            "tests/browser/fixtures/ant-design-rate-computed-render-capture.mjs",
+            "tests/reference/ant-design-rate-computed-render-reference.json",
+            "tests/browser/rate/rate-computed-render.spec.ts",
+            "tests/package/rate/rate-character.ssr.test.ts",
+            "docs/reference/components/rate.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 recordings cover one character result shared across both layers, the original star and its copy, an explicit tooltip wrapper, omitted stars and zero. The callback trace includes stars omitted by characterRender. Live LTR and RTL updates keep the original radio and event order. Native copies retain the accessible button, with SSR and strict hydration checked separately."
+        },
+        {
           "id": "component-theme-tokens",
           "title": "Шесть компонентных токенов со строковым transform и source focus width",
           "state": "supported",

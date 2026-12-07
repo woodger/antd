@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes, HTMLLiAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
@@ -14,6 +14,31 @@ export interface RateCharacterInfo {
   prefixCls: string;
   onHover: (event: MouseEvent, index: number) => void;
   onClick: (event: MouseEvent | KeyboardEvent, index: number) => void;
+}
+
+export interface RateCharacterRenderer {
+  /** Вычисляет содержимое символа один раз для обоих слоёв звезды. */
+  render: (info: RateCharacterInfo) => RenderEmptyContent;
+}
+
+/** Атрибуты исходного элемента звезды, содержащего кнопку оценки. */
+export interface RateStarNodeProps extends Omit<HTMLLiAttributes, 'children' | 'style'> {
+  style?: CSSStyle;
+}
+
+/** Описывает исходную звезду или её копию с авторскими атрибутами. */
+export interface RateStarNode {
+  readonly star: Readonly<RateStarNodeProps>;
+}
+
+export type RateStarRenderResult = Exclude<RenderEmptyContent, readonly RenderEmptyContent[]>
+  | { wrap: Snippet<[original: Snippet]>; star?: RateStarNodeProps; }
+  | RateStarNode
+  | readonly RateStarRenderResult[];
+
+export interface RateStarRenderer {
+  /** Получает исходную звезду с её атрибутами и данные оценки. */
+  render: (original: RateStarNode, info: RateCharacterInfo) => RateStarRenderResult;
 }
 
 /** Styles ConfigProvider.rate; class and component style complement provider settings. */
@@ -43,9 +68,10 @@ export interface RateProps extends Omit<
   keyboard?: boolean;
   disabled?: boolean;
   size?: ComponentSize | 'medium';
-  character?: Exclude<RenderEmptyContent, Snippet> | Snippet<[RateCharacterInfo]>;
-  /** Snippet receives the original character snippet and the context of the current star. */
-  characterRender?: Snippet<[Snippet, RateCharacterInfo]>;
+  character?: Exclude<RenderEmptyContent, Snippet> | Snippet<[RateCharacterInfo]>
+    | RateCharacterRenderer;
+  /** Оборачивает, копирует или заменяет исходную звезду. */
+  characterRender?: Snippet<[Snippet, RateCharacterInfo]> | RateStarRenderer;
   tooltips?: readonly (string | Omit<TooltipProps, 'children'>)[];
   /** @defaultValue false */
   autoFocus?: boolean;

@@ -1229,7 +1229,10 @@ export {
   type SelectOption
 } from './types';
 export { default as Rate } from './rate/Rate.svelte';
-export type { RateProps, RateConfig, RateCharacterInfo } from './rate/rate.types';
+export type {
+  RateProps, RateConfig, RateCharacterInfo, RateCharacterRenderer,
+  RateStarNode, RateStarNodeProps, RateStarRenderer, RateStarRenderResult
+} from './rate/rate.types';
 export { default as Watermark } from './watermark/Watermark.svelte';
 export type {
   WatermarkProps,

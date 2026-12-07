@@ -48,12 +48,27 @@ Snippet<[RateCharacterInfo]>. A boolean or null renders an empty character.
 Undefined uses the default star. The indexed snippet
 receives index and count, temporary displayed value, allowHalf, disabled, focused,
 prefixCls, and onHover(event, index) and onClick(event, index) from upstream.
-It renders in both star layers. CharacterRender is Snippet<[Snippet, RateCharacterInfo]>
-with the original star snippet. It overrides automatic Tooltip composition like
-the Ant wrapper's rest override. Tooltips accepts strings or supported local
-TooltipProps without children. Tooltip uses the existing display:contents wrapper
-and preserves star spacing.
+It renders in both star layers. The Snippet form of `characterRender`
+receives the original star and `RateCharacterInfo`. Tooltips accepts
+strings or supported local TooltipProps without children. Tooltip uses
+the existing display:contents wrapper and preserves star spacing.
 [Structured character tests](../../../tests/browser/rate/rate-character.spec.ts)
+
+Pass a `RateCharacterRenderer` to compute a symbol as a value. For
+example, `character={{ render: ({ index }) => index + 1 }}` numbers the
+stars. Rate uses one result for both layers. A computed `null` or
+`undefined` leaves those layers empty.
+
+An object implementing `RateStarRenderer` receives the original star
+descriptor and the current rating data. It can return the original,
+compose it with `{ wrap: snippet }`, copy it with `{ star: attributes }`,
+or replace it with other content. The wrapper receives a snippet for
+the star. Add attributes alongside `wrap` to wrap a copy. Copies apply
+attributes to the star's `li` and keep its radio button and interactions.
+Return `null` to omit the star. Both the computed and Snippet forms of
+`characterRender` take precedence over `tooltips`.
+[React traces](../../../tests/reference/ant-design-rate-computed-render-reference.json) ·
+[Browser tests](../../../tests/browser/rate/rate-computed-render.spec.ts)
 
 Both layers of the default star use the nearest `ConfigProvider.iconPrefixCls`.
 An empty value inherits the parent prefix, and `anticon` selects the default
