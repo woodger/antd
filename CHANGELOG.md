@@ -29,6 +29,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support computed Carousel paging buttons and dot lists with the original navigation commands.
 - Support native elements and value-producing renderers for Carousel arrows.
 - Preserve authored Carousel item tags and support custom roots with Slick layout props.
+- Support computed Upload item and file icon renderers and forward action graphic clicks.
 
 ## [0.1.6]
 

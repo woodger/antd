@@ -293,6 +293,12 @@ Preview appears in card and circle lists, and download applies to
 done files. The controls have localized accessible names. Events
 from Snippet markup follow native bubbling.
 
+`removeIcon` and `downloadIcon` also accept an `UploadActionIcon` with
+`content` and `onClick`. A file renderer can return this shape. Upload
+renders the graphic in the action button and runs the file action before
+`onClick`, which receives the button's click event. The remove button
+follows Upload's disabled state and the download button stays enabled.
+
 [Published React list content measurements](../../../tests/reference/ant-design-upload-list-content-reference.json) ·
 [Browser and hydration tests](../../../tests/browser/upload/upload-list-content.spec.ts) ·
 [Package SSR tests](../../../tests/package/upload/upload-list-content.ssr.test.ts)
@@ -388,22 +394,20 @@ throws `SyntaxError` as upstream. Attribute changes preserve
 link and input DOM. [19 upstream cases and five transitions](../../../tests/browser/fixtures/ant-design-upload-link-props-reference.json)
 · [Browser tests](../../../tests/browser/upload/upload-link-props.spec.ts) · [SSR tests](../../../tests/package/upload/upload-link-props.ssr.test.ts)
 
-`iconRender` is a Snippet receiving `(file, listType)` that
-replaces the visible file icon across all list types and
-statuses. An empty Snippet leaves empty content, and numeric
-zero is displayed. A ready image thumbnail keeps precedence.
-Without the prop, the existing loading, file, picture, and
-paperclip defaults apply. Changing the renderer preserves
-row, filename, and input DOM and editor focus. Tests check
-visible content. Snippets do not reproduce the side effects
-of calling a React render function.
+`iconRender` accepts a Snippet or `{ render(file, listType) { … } }`.
+The renderer computes the candidate icon before the row chooses its
+thumbnail. A ready image keeps precedence. A rendered zero displays as
+text, and empty content leaves the icon slot empty. Upload uses its loading,
+file, picture, and paperclip graphics by default. Changing the renderer
+preserves row, filename, and input DOM and editor focus.
 [25 upstream variants](../../../tests/browser/fixtures/ant-design-upload-icon-render-reference.json) · [Browser tests](../../../tests/browser/upload/upload-icon-render.spec.ts) ·
 [SSR tests](../../../tests/package/upload/upload-icon-render.ssr.test.ts)
 
-`itemRender` is a Snippet receiving
-`(originNode, file, fileList, actions)`. `originNode` contains the
-usual row and error Tooltip. It can be wrapped, replaced, or
-left unrendered. The outer list item container remains.
+`itemRender` accepts a Snippet or `{ render(originNode, file, fileList, actions) { … } }`.
+`originNode` contains the usual row and error Tooltip. A renderer can
+return the origin Snippet, compose it with other content, or return an
+empty value. The outer list item container remains. Upload prepares the
+file icon, action graphics, and extra content before calling the renderer.
 `fileList` is the current readonly list in original order.
 `actions.preview`, `download`, and `remove` are bound to the file.
 Preview accepts an optional MouseEvent and cancels its default
@@ -428,6 +432,10 @@ replace inner DOM according to the renderer. The containers,
 file input, file order, and external focus and selection are
 preserved. [19 upstream variants and actions](../../../tests/browser/fixtures/ant-design-upload-item-render-reference.json) ·
 [Browser tests](../../../tests/browser/upload/upload-item-render.spec.ts) · [SSR tests](../../../tests/package/upload/upload-item-render.ssr.test.ts)
+
+[Combined renderer measurements](../../../tests/reference/ant-design-upload-renderer-producers-reference.json) ·
+[Browser and hydration](../../../tests/browser/upload/upload-renderer-producers.spec.ts) ·
+[Package SSR](../../../tests/package/upload/upload-renderer-producers.ssr.test.ts)
 
 `directory=true` enables folder selection and traversal of
 nested files on drop or paste. The input receives `directory`

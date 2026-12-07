@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
+import type { HTMLAnchorAttributes, HTMLAttributes, MouseEventHandler } from 'svelte/elements';
 import type { ProgressProps } from '../progress/progress.types';
 import type { RenderEmptyContent } from '../types';
 export interface UploadRcFile extends File {
@@ -101,19 +101,44 @@ export interface UploadItemRenderActions {
   preview: (event?: MouseEvent) => void;
   remove: () => void;
 }
-/** Content for a file-list slot. The object form computes a renderable value for the current file. */
-export type UploadListContent<T = unknown> = Exclude<RenderEmptyContent, Snippet>
-  | Snippet<[file: UploadFile<T>]>
-  | { render: (file: UploadFile<T>) => RenderEmptyContent; };
+type UploadContentRenderer<Args extends unknown[], Content = RenderEmptyContent> = Snippet<Args>
+  | { render: (...args: Args) => Content; };
+
+type UploadFileContent<T, Content = RenderEmptyContent> = Exclude<Content, Snippet>
+  | UploadContentRenderer<[file: UploadFile<T>], Content>;
+
+/** Static content, a file Snippet, or a function that computes the slot content. */
+export type UploadListContent<T = unknown> = UploadFileContent<T>;
+
+/** Authored graphic for a remove or download button. The action runs before onClick. */
+export interface UploadActionIcon {
+  content: RenderEmptyContent;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+}
+
+export type UploadActionIconContent<T = unknown> = UploadFileContent<T,
+  RenderEmptyContent | UploadActionIcon
+>;
+
+export type UploadIconRenderer<T = unknown> = UploadContentRenderer<[
+  file: UploadFile<T>, listType: NonNullable<UploadProps<T>['listType']>
+]>;
+
+export type UploadItemRenderer<T = unknown> = UploadContentRenderer<[
+  originNode: Snippet,
+  file: UploadFile<T>,
+  fileList: readonly UploadFile<T>[],
+  actions: UploadItemRenderActions
+]>;
 
 export interface UploadListOptions<T = unknown> {
   showRemoveIcon?: boolean | ((file: UploadFile<T>) => boolean);
   showDownloadIcon?: boolean | ((file: UploadFile<T>) => boolean);
   showPreviewIcon?: boolean | ((file: UploadFile<T>) => boolean);
   /** A falsy value or render result uses the standard remove graphic. */
-  removeIcon?: UploadListContent<T>;
+  removeIcon?: UploadActionIconContent<T>;
   /** A falsy value or render result uses the standard download graphic. */
-  downloadIcon?: UploadListContent<T>;
+  downloadIcon?: UploadActionIconContent<T>;
   /** A direct falsy value uses the standard preview graphic. The render result is used as returned. */
   previewIcon?: UploadListContent<T>;
   extra?: UploadListContent<T>;
@@ -215,14 +240,9 @@ export interface UploadProps<T = unknown> extends Omit<
   previewFile?: (file: File | Blob) => PromiseLike<string>;
   isImageUrl?: (file: UploadFile<T>) => boolean;
   /** File icon with context file/listType; finished thumbnail still shows the image. */
-  iconRender?: Snippet<[file: UploadFile<T>, listType: NonNullable<UploadProps<T>['listType']>]>;
+  iconRender?: UploadIconRenderer<T>;
   /** The original line is Snippet with Tooltip errors; fileList keeps the current order. */
-  itemRender?: Snippet<[
-    originNode: Snippet,
-    file: UploadFile<T>,
-    fileList: readonly UploadFile<T>[],
-    actions: UploadItemRenderActions
-  ]>;
+  itemRender?: UploadItemRenderer<T>;
   /** Absence sets size=[-1,2]/showInfo=false; transferred object replaces defaults. */
   progress?: UploadListProgressProps;
   /** Classes wrapper/list/item/trigger; callback receives raw props and resolved defaults. */
