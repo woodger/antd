@@ -22,10 +22,11 @@ export interface FormFeedbackInfo extends FormFieldMessages {
 /** False hides an icon; the other falsy values use a standard status icon. */
 export type FormFeedbackIcons = (info: FormFeedbackInfo) => Partial<Record<FormValidateStatus, RenderEmptyContent>>;
 
-/** Defaults hints label; icon replaces React element Svelte snippet. */
+/** Настройки подсказки подписи FormItem. */
 export interface FormTooltipProps extends Omit<TooltipProps, 'children'> {
-  icon?: Snippet | null;
-  /** Fallback content of the icon if icon is not specified. */
+  /** Содержимое иконки. Пустой массив сохраняет пустую иконку, falsy-значения включают fallback. */
+  icon?: RenderEmptyContent;
+  /** Запасное содержимое перед подстановкой стандартного значка. */
   children?: RenderEmptyContent;
 }
 

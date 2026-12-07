@@ -1334,11 +1334,20 @@ FormItem.tooltip accepts text, a number, an array, a Svelte snippet, or Tooltip
 settings. Form.tooltip and ConfigProvider.form.tooltip supply defaults and
 leave icon visibility to the field. Settings merge by prop in provider, form,
 and field order. An empty field object enables the inherited title. Undefined,
-null, false, and the empty string hide the icon. Icon takes precedence over
-children, followed by the standard question icon. A custom `requiredMark`
-receives a Snippet for the combined label and tooltip when the tooltip is present.
+null, false, and the empty string for `FormItem.tooltip` hide the trigger.
+A custom `requiredMark` receives a Snippet for the combined label and tooltip
+when the tooltip is present.
 
-The icon stays out of Tab navigation, and a click leaves field focus alone.
+`tooltip.icon` accepts text, numbers, Snippets, and nested arrays. A truthy icon
+takes precedence over `tooltip.children`, followed by the standard question
+icon. For example, `icon: [0, badge]` renders `0` and the badge. An empty array
+keeps the trigger and can anchor an open tooltip. A standalone `0` falls back to
+`children` or the standard glyph. Using the same content value for `icon` and
+`children` keeps it mounted when the fallback takes over.
+[React measurements](../../tests/reference/ant-design-form-tooltip-icon-reference.json) · [Chromium and hydration](../../tests/browser/form/form-tooltip-icon.spec.ts)
+
+The trigger wrapper stays out of Tab navigation and cancels the label's default
+click action.
 The tooltip goes into `body` by default. It selects a container from
 `getPopupContainer`, `getTooltipContainer`, or
 `ConfigProvider.getPopupContainer`, in that order.

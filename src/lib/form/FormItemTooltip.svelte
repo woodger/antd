@@ -13,6 +13,8 @@
   } = $props();
   const config = useConfig();
   let { icon, children, ...settings } = $derived(options);
+  // Один участок рендера сохраняет фрагмент при переходе с icon на children.
+  const iconContent = $derived(icon || children);
   let trigger = $derived(settings.trigger ?? config.tooltip?.trigger ?? 'hover');
   let actions = $derived<readonly TooltipTrigger[]>(typeof trigger === 'string' ? [trigger] : trigger);
   // Let Tooltip choose a supplied getter before using the label tooltip's default body portal.
@@ -52,9 +54,9 @@
   showAction={settings.showAction ?? actions} hideAction={settings.hideAction ?? actions}
   getPopupContainer={popupContainer}>
   <span class={`${formPrefix}-item-tooltip`} data-ant-form-prefix={formScope}
-    data-ant-form-tooltip tabindex="-1" use:preventLabelClick>
-    {#if icon}{@render icon()}
-    {:else if children}<RenderContent value={children} />
+    data-ant-form-tooltip data-ant-popup-zero-size={iconContent ? '' : undefined}
+    tabindex="-1" use:preventLabelClick>
+    {#if iconContent}<RenderContent value={iconContent} />
     {:else}
       <!-- QuestionCircleOutlined from the Ant Design 6.6.8 UMD bundle, under MIT. See vendor/LICENSE.ant-design-icons. -->
       <span class={prefixedIconClass(config.iconPrefixCls, 'question-circle')} data-ant-form-tooltip-glyph

@@ -232,8 +232,10 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     };
     const modal = getPopupActiveElement(popup)?.closest('dialog:modal')
       ?? document.querySelector('dialog:modal');
+    // Пустое авторское содержимое может оставаться якорем открытой подсказки.
     const zeroAllowed = typeof options.allowZeroSize === 'function'
-      ? options.allowZeroSize() : options.allowZeroSize;
+      ? options.allowZeroSize()
+      : options.allowZeroSize ?? anchor.hasAttribute('data-ant-popup-zero-size');
     const horizontalVisible = zeroAllowed && rect.width === 0
       ? rect.left >= viewport.x && rect.left <= viewport.x + viewport.width
       : rect.right > viewport.x && rect.left < viewport.x + viewport.width;
