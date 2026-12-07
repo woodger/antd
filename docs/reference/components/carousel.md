@@ -63,6 +63,20 @@ and slideCount. `customPaging` snippets receive the index and onClick.
 `appendDots` snippets receive the default dots snippet and root props. Snippets
 apply the supplied props to their own elements.
 
+`prevArrow` and `nextArrow` also accept a `CarouselArrowElement` directly or
+through a `render(props)` method. The renderer receives the same props as a
+snippet, including the current logical slide and the number of slide groups.
+A renderer can return `null`, `undefined`, or `false` to leave its slot empty.
+
+An arrow element describes its native `tag`, `attributes`, and `children`.
+The default tag is `button`. Carousel applies the Slick class, `display:block`,
+`data-role="none"`, and the navigation handler. At a finite boundary the arrow
+gets `slick-disabled` and loses the navigation handler. The authored `type`,
+`href`, accessible name, and other native attributes still apply.
+
+[React arrow measurements](../../../tests/reference/ant-design-carousel-arrow-renderer-reference.json) ·
+[Browser and hydration](../../../tests/browser/carousel/carousel-arrow-renderer.spec.ts)
+
 `customPaging.render(index, { onClick })` can return a `CarouselPagingButton`
 with `children`, `style`, and native `attributes`. Carousel supplies the click
 handler, which prevents form submission and navigates to the original dot index.

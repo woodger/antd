@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';
+import type { HTMLAttributes, HTMLButtonAttributes, SvelteHTMLElements } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type CarouselContent = string | number | bigint | boolean | null | undefined | Snippet
@@ -30,6 +30,24 @@ export interface CarouselArrowProps {
   slideCount: number;
   'data-role': 'none';
 }
+
+type CarouselArrowTag = keyof HTMLElementTagNameMap | 'svg';
+
+/** Authored arrow element. Slick supplies class, style, data-role, and onclick. */
+export type CarouselArrowElement = {
+  [Tag in CarouselArrowTag]: {
+    children?: CarouselContent;
+    attributes?: Omit<SvelteHTMLElements[Tag], 'children' | 'style'> & { style?: CSSStyle; };
+  } & (Tag extends 'button' ? { tag?: Tag; } : { tag: Tag; });
+}[CarouselArrowTag];
+
+export interface CarouselArrowRenderer {
+  /** Produces an element from the current arrow props, or leaves the slot empty. */
+  render(props: CarouselArrowProps): CarouselArrowElement | false | null | undefined;
+}
+
+export type CarouselArrow = CarouselArrowElement | CarouselArrowRenderer
+  | Snippet<[props: CarouselArrowProps]>;
 
 /** Props for the root element of the dots list. */
 export interface CarouselDotsProps {
@@ -120,7 +138,7 @@ export interface CarouselSlickSettings {
   /** Reapplied when the prop or root RTL setting changes. @defaultValue 0 */
   initialSlide?: number;
   lazyLoad?: CarouselLazyLoad;
-  nextArrow?: Snippet<[props: CarouselArrowProps]>;
+  nextArrow?: CarouselArrow;
   onEdge?: (direction: CarouselSwipeDirection) => void;
   onInit?: () => void;
   /** Indexes include upstream Slick's leading and trailing clones. */
@@ -131,7 +149,7 @@ export interface CarouselSlickSettings {
   pauseOnDotsHover?: boolean;
   pauseOnFocus?: boolean;
   pauseOnHover?: boolean;
-  prevArrow?: Snippet<[props: CarouselArrowProps]>;
+  prevArrow?: CarouselArrow;
   /** Registered on mount. The breakpoint is applied on the matchMedia event. */
   responsive?: readonly CarouselResponsiveObject[];
   /** Positive integer. Rows are grouped into logical slides. @defaultValue 1 */

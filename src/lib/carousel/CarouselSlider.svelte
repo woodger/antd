@@ -1,3 +1,10 @@
+<script module lang="ts">
+  // Void arrow elements need a childless template for both SSR and hydration.
+  const voidArrowTags = new Set([
+    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'
+  ]);
+</script>
+
 <script lang="ts">
   // Renders the track, clones, dots, and arrows from Carousel's calculations. Custom elements
   // receive the existing navigation commands.
@@ -14,6 +21,7 @@
   import { createCarouselModel } from './carousel.model.svelte';
   import type { CarouselSettings, getCarouselRows } from './carousel-settings.engine';
   import type {
+    CarouselArrowElement,
     CarouselArrowProps,
     CarouselAutoplayState,
     CarouselDot,
@@ -159,10 +167,35 @@
   }
 </script>
 
+{#snippet nativeArrow(element: CarouselArrowElement, info: CarouselArrowProps)}
+  {@const tag = element.tag ?? 'button'}
+  {@const slickAttributes = {
+    class: info.class,
+    style: info.style,
+    onclick: info.onClick,
+    'data-role': info['data-role']
+  }}
+  {#if element.tag === 'svg'}
+    <svg {...element.attributes} {...slickAttributes}>
+      <CarouselContent value={element.children} />
+    </svg>
+  {:else if voidArrowTags.has(tag)}
+    <svelte:element this={tag} {...element.attributes} {...slickAttributes} />
+  {:else}
+    <svelte:element this={tag} {...element.attributes} {...slickAttributes}>
+      <CarouselContent value={element.children} />
+    </svelte:element>
+  {/if}
+{/snippet}
+
 {#snippet arrow(previous: boolean)}
   {@const info = arrowProps(previous)}
-  {@const render = previous ? settings.prevArrow : settings.nextArrow}
-  {#if render}{@render render(info)}
+  {@const custom = previous ? settings.prevArrow : settings.nextArrow}
+  {#if typeof custom === 'function'}
+    {@render custom(info)}
+  {:else if custom}
+    {@const element = 'render' in custom ? custom.render(info) : custom}
+    {#if element}{@render nativeArrow(element, info)}{/if}
   {:else}
     <button type="button" class={info.class} style={info.style} onclick={info.onClick}
       data-role="none" aria-label={(previous !== settings.rootRtl) ? locale.prevSlide : locale.nextSlide}></button>

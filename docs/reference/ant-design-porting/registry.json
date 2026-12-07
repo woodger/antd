@@ -22297,6 +22297,9 @@
         "src/lib/vendor/carousel.css",
         "tests/package/carousel/carousel.ssr.test.ts",
         "tests/browser/carousel/carousel.spec.ts",
+        "tests/browser/carousel/carousel-arrow-renderer.spec.ts",
+        "tests/browser/fixtures/ant-design-carousel-arrow-renderer-capture.mjs",
+        "tests/reference/ant-design-carousel-arrow-renderer-reference.json",
         "tests/browser/carousel/carousel-dots-renderer.spec.ts",
         "tests/browser/fixtures/ant-design-carousel-dots-renderer-capture.mjs",
         "tests/reference/ant-design-carousel-dots-renderer-reference.json",
@@ -22379,6 +22382,18 @@
           "note": "Custom arrows/paging/appendDots получают исходные render props. DotPlacement; ConfigProvider.carousel class/style относятся к inner slider, rootClassName/id — к wrapper. Locale.carousel и исходный Carousel alias. Light/dark/compact, CSS variables, source arrow spacing и duration keyframes; клавиатурный фокус имеет видимый outline."
         },
         {
+          "id": "arrow-renderers",
+          "title": "Нативные элементы и вычисляемые стрелки Carousel",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-carousel-arrow-renderer-reference.json",
+            "tests/browser/carousel/carousel-arrow-renderer.spec.ts",
+            "tests/package/carousel/carousel.ssr.test.ts"
+          ],
+          "note": "prevArrow и nextArrow принимают описание нативного элемента или render с currentSlide и slideCount. Slick заменяет class, style, data-role и onclick, включая отсутствие команды на границе. Сохранены остальные атрибуты, нативные события фокуса, порядок переходов и DOM при гидратации. Два захвата сверены с Ant Design React 6.6.8."
+        },
+        {
           "id": "dot-renderers",
           "title": "Вычисляемые элементы customPaging и appendDots",
           "state": "supported",
@@ -22422,7 +22437,7 @@
             "tests/package/carousel/carousel.ssr.test.ts",
             "tests/browser/carousel/carousel.spec.ts"
           ],
-          "note": "Items описывают исходный child div и его content/width/attributes; children принимает один snippet либо массив логических слайдов. Непрозрачный snippet не разбирается и не клонируется как React virtual tree; каждый clone получает собственный экземпляр snippet. Custom renderers применяют переданные props явно. InnerSlider — typed adapter вместо React class; в responsive unslick отсутствует."
+          "note": "Items описывают исходный child div и его content/width/attributes; children принимает один snippet либо массив логических слайдов. Непрозрачный snippet не разбирается и не клонируется как React virtual tree; каждый clone получает собственный экземпляр snippet. Snippets стрелок и точек применяют переданные props явно. InnerSlider — typed adapter вместо React class; в responsive unslick отсутствует."
         },
         {
           "id": "component-theme-tokens",
