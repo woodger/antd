@@ -318,7 +318,9 @@
     index: number;
     render: TableColumn<Row>['render'];
     value: unknown;
-    display: ReturnType<typeof resolveTableCellDisplay<Row>>;
+    produced: RenderEmptyContent;
+    text?: string;
+    title?: string;
   }
 
   const treeControlColumn = $derived(rowSelection ? 1 : 0);
@@ -642,12 +644,21 @@
         return previous;
       }
 
+      const value = render ? readTableCellValue(record, dataIndex) : undefined;
+      const produced = render && typeof render !== 'function'
+        ? render.render(value, record, index) : undefined;
+      const display = render ? undefined : resolveTableCellDisplay(record, dataIndex);
+      const title = typeof produced === 'string' || typeof produced === 'number'
+        ? String(produced) : display?.title;
+
       accepted = {
         record,
         index,
         render,
-        value: render ? readTableCellValue(record, dataIndex) : undefined,
-        display: render ? undefined : resolveTableCellDisplay(record, dataIndex)
+        value,
+        produced,
+        text: display?.text,
+        title
       };
       return accepted;
     };
@@ -1747,14 +1758,14 @@
   {@const readContent = createCellContentReader()}
   {@const content = readContent(leaf, entry)}
   {@const showTitle = column.ellipsis === true || (column.ellipsis && column.ellipsis.showTitle)}
-  {@const wrapText = Boolean(column.ellipsis) && !content?.render
+  {@const wrapText = Boolean(column.ellipsis) && typeof content?.render !== 'function'
     && isFixedBoundary(columnIndex, cell.colSpan)}
   {@const attributes = {
     ...cell.attributes,
     ...cellHoverEvents(cell, key, columnIndex, index),
     'data-ant-table-part': 'cell',
     'data-ant-table-sorted': sorted || undefined,
-    title: cell.attributes.title ?? (showTitle ? content?.display?.title : undefined),
+    title: cell.attributes.title ?? (showTitle ? content?.title : undefined),
     class: [
       `${prefix}-cell`, service ? serviceCellClass(service) : column.className,
       column.ellipsis && `${prefix}-cell-ellipsis`,
@@ -1788,7 +1799,7 @@
   wrapText: boolean
 )}
   {@const { row, depth, index } = entry}
-  {@const text = content?.display?.text ?? ''}
+  {@const text = content?.text ?? ''}
   {#if showTreeControls && columnIndex === treeControlColumn}
     {@render expansionControl(row, canExpand, expanded, depth)}
   {/if}{#if leaf.service === 'selection'}
@@ -1813,13 +1824,15 @@
     {/if}
   {:else if leaf.service === 'expand'}
     {@render expansionControl(row, canExpand, expanded)}
-  {:else if content?.render}{@render content.render(
+  {:else if typeof content?.render === 'function'}{@render content.render(
     content.record,
     content.index,
     content.value
   )}{:else if wrapText}<span
     class={`${prefix}-cell-content table-ellipsis-content`}
-  >{text}</span>{:else}{text}{/if}
+  >{#if content?.render}<RenderContent value={content.produced} />{:else}{text}{/if}</span>
+  {:else if content?.render}<RenderContent value={content.produced} />
+  {:else}{text}{/if}
 {/snippet}
 
 {#snippet virtualSpacer(height: number)}

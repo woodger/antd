@@ -14,6 +14,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support value-producing calendar and time cells in DatePicker, TimePicker, and both range pickers.
 - Support value-producing renderers for Calendar headers and cells.
 - Support value-producing trigger text and panel composition in ColorPicker.
+- Support value-producing Table column renderers with raw values and conditional updates.
 
 ## [0.1.6]
 

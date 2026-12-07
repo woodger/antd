@@ -120,6 +120,12 @@ export type TableRowCallbackProps = Omit<TableRowProps, 'style'> & { style?: CSS
 /** Cell callbacks can supply CSS objects along with native attributes and spans. */
 export type TableCellCallbackProps = Omit<TableCellProps, 'style'> & { style?: CSSStyle; };
 
+/** Both forms receive the raw value and the sibling index. The producer uses Ant's value-first order. */
+export type TableColumnRender<Row extends object> =
+  Snippet<[record: Row, index: number, value?: unknown]> | {
+    render: (value: unknown, record: Row, index: number) => RenderEmptyContent;
+  };
+
 /** Column with permitted string key. The key is unique in the whole tree. */
 export interface TableColumn<Row extends object> {
   key: string;
@@ -127,11 +133,8 @@ export interface TableColumn<Row extends object> {
   title?: TableColumnTitle<Row>;
   /** The string denotes a literal key. An array sets the way, including array indices. */
   dataIndex?: TableDataIndex<Row>;
-  /**
-   * Index refers to adjacent rows. Table passes the original value as the third argument. The
-   * snippet also accepts two arguments.
-   */
-  render?: Snippet<[record: Row, index: number, value?: unknown]>;
+  /** A snippet accepts two or three arguments. A producer returns the content to cache for this cell. */
+  render?: TableColumnRender<Row>;
   /** Allows you to update the contents of the cell relative to the last received entry. */
   shouldCellUpdate?: (record: Row, previousRecord: Row) => boolean;
   sorter?: boolean | TableSortCompare<Row> | TableColumnSorter<Row>;

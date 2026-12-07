@@ -25541,6 +25541,23 @@
           "note": "Два совпавших UMD-прогона Ant Design 6.6.8 и rc-table 1.11.1 дали 25 браузерных состояний и 3 SSR-снимка. Проверены последняя принятая запись, сохранение значения и render при отказе, актуальные onCell, перестановка и замена ключа строки, отключение предиката и повторный вход строки в виртуальное окно. Нативный snippet сохраняет собственную реактивность, а строгая гидратация сохраняет DOM редактора, фокус и выделение."
         },
         {
+          "id": "column-render-producers",
+          "title": "Value-producing Table column renderers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/table.types.ts",
+            "tests/reference/ant-design-table-cell-render-producer-reference.json",
+            "tests/browser/fixtures/ant-design-table-cell-render-producer-capture.mjs",
+            "tests/browser/table/table-cell-render-producer.spec.ts",
+            "tests/browser/table/table-cell-update.spec.ts",
+            "tests/package/table/table-cell-render-producer.ssr.test.ts",
+            "tests/package/table/table-column-layout.types.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Объект с render получает value, record, sibling index. Два совпавших UMD-прогона обычного и виртуального тела проверяют вложенный путь, null/undefined/false/0, запись без dataIndex, страницы и развёрнутых потомков, title и обёртку fixed ellipsis. shouldCellUpdate удерживает вычисленный результат; сравнение с conditional-cell-update проверяет замену рендера, смену индекса, снятие предиката и виртуальный remount. SSR проверяет типы; strict hydration подтверждает реактивное форматирование, DOM редактора, фокус и выделение."
+        },
+        {
           "id": "provider-row-key-scroll",
           "title": "Ключи строк и прокрутка из ConfigProvider.table",
           "state": "supported",

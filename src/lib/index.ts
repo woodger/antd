@@ -1007,6 +1007,7 @@ export type {
   TableColumnGroupType,
   TableColumnsType,
   TableColumnDefaults,
+  TableColumnRender,
   TableColumnTitle,
   TableColumnTitleProps,
   TableKey,

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Observes the accepted parameters of the contents separately from the current attributes of the cell.
   import { tick } from 'svelte';
-  import { ConfigProvider, Table, type TableColumn, type TableRef } from '@woodger/antd';
+  import { ConfigProvider, Table, type TableColumn, type TableColumnRender, type TableRef } from '@woodger/antd';
 
   interface Row { key: string; value: string; revision: number; }
   type Comparison = [key: string, next: string, previous: string];
@@ -9,8 +9,9 @@
   const query = new URLSearchParams(globalThis.location?.search);
   let {
     profile = query.get('profile') ?? 'ordinary',
-    editor = query.has('editor')
-  }: { profile?: string; editor?: boolean; } = $props();
+    editor = query.has('editor'),
+    producer = query.has('producer')
+  }: { profile?: string; editor?: boolean; producer?: boolean; } = $props();
   const actions = [
     'reject', 'reject-again', 'move', 'new-renderer', 'accept', 'content-only', 'ungate',
     'gate', 'new-key', 'local-state', 'leave', 'return', 'no-title', 'empty-title'
@@ -28,10 +29,22 @@
   let pending: Comparison[] = [];
   let completed = $state<Action>();
   const virtual = $derived(profile !== 'ordinary');
+  const firstProducer: TableColumnRender<Row> = {
+    render: (value, _row, index) => `first/${String(value)}/${index}`
+  };
+  const secondProducer: TableColumnRender<Row> = {
+    render: (value, _row, index) => `second/${String(value)}/${index}`
+  };
+  const renderer = $derived.by(() => {
+    if (producer) {
+      return useSecondRenderer ? secondProducer : firstProducer;
+    }
+    return useSecondRenderer ? second : first;
+  });
   const columns = $derived<TableColumn<Row>[]>([
     {
       key: 'custom', title: 'custom', dataIndex: 'value', width: 120,
-      render: useSecondRenderer ? second : first,
+      render: renderer,
       shouldCellUpdate: gated ? allow : undefined,
       onCell: (row, index) => ({
         'data-probe-content': `custom/${row.value}/${index}`,

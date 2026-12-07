@@ -752,20 +752,37 @@ Native TableFilter keeps a closed popover in the DOM, and
 
 `dataIndex: 'person.name'` reads the literal dotted key.
 `dataIndex: ['person', 'name']` reads a nested field, and
-`['items', 0, 'name']` accesses an array item. A missing
-segment gives `undefined`. The third `render` argument holds
-the raw value as `unknown`. An empty path or missing
-`dataIndex` passes the record itself to the Snippet. With
+`['items', 0, 'name']` accesses an array item. A missing segment gives
+`undefined`. A Snippet receives `(record, index, value)` and can omit
+the last argument. An object with a `render` method receives
+`(value, record, index)`, with the raw value typed as `unknown`. It can
+return text, numbers, Snippets, or nested arrays. A missing `dataIndex`
+or an empty path passes the record itself to either renderer. With
 default rendering, an empty path leaves the cell empty.
-A Snippet can still declare just `record` and `index`.
+
+```ts
+const scoreColumn: TableColumn<Person> = {
+  key: 'score',
+  title: 'Score',
+  dataIndex: ['stats', 'score'],
+  render: {
+    render(value) {
+      return typeof value === 'number' ? value.toFixed(1) : null;
+    }
+  }
+};
+```
+
+[React measurements](../../../tests/reference/ant-design-table-cell-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/table/table-cell-render-producer.spec.ts)
 
 `shouldCellUpdate(record, previousRecord)` compares the
 current record with the last accepted one for that cell.
 For records with revisions, use
 `shouldCellUpdate: (record, previous) => record.revision !== previous.revision`.
-Returning `false` retains text or the selected Snippet and its
-arguments. `onCell` gets the current record, and spans and
-`ellipsis` apply immediately. Automatic `title` follows the
+Returning `false` retains the accepted text, the Snippet and its
+arguments, or the result of `render`. `onCell` gets the current record,
+and spans and `ellipsis` apply immediately. Automatic `title` follows the
 displayed text. A Snippet still reacts to its own state.
 Records are passed by reference. Replace a changed record
 with a new object to compare two revisions.
@@ -790,8 +807,9 @@ logical `start` and `end`, physical directions, `center`,
 `true` adds a native `title` for strings and numbers.
 `{ showTitle: false }` skips the generated body title.
 `onCell` and `onHeaderCell` can supply a title, including an
-empty string. For custom Snippet content, set `title` in
-`onCell`. Ellipsis changes preserve editor DOM and focus.
+empty string. A producer returning a string or number uses that
+result for its automatic title. Set `title` in `onCell` for content
+returned as a Snippet or array. Ellipsis changes preserve editor DOM and focus.
 
 The active virtual window has shared fixed widths for headers
 and cells. They honor `minWidth` with any `tableLayout`.
@@ -814,7 +832,7 @@ the data column.
 
 Use `onCell(record, index)` for body cells. Its index refers
 to the current expanded page, including visible descendants.
-`column.render(record, index, value)` gets a sibling index.
+Both rendering forms get a sibling index.
 Both attribute callbacks can return `TableCellCallbackProps` with
 `class`, CSS text or object `style`, `data-*`, `aria-*`, and Svelte
 handlers such as `onclick`. The class supplements column
