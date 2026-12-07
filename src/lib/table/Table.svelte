@@ -56,6 +56,7 @@
   import type {
     TableChange,
     TableColumn,
+    TableColumnTitle,
     TableColumnTitleProps,
     TableElement,
     TableElementAttributes,
@@ -1219,6 +1220,18 @@
     return formatTableChange('filter', page, data, context.multipleSort, context.includeFilters);
   }
 
+  /** Keeps the sort button mounted when a producer switches between text and interactive content. */
+  function resolveHeadingTitle(title: TableColumnTitle<Row> | undefined) {
+    if (title && typeof title === 'object' && 'render' in title) {
+      return { value: title.render(columnTitleInfo), separate: true };
+    }
+    if (typeof title === 'function') {
+      return { snippet: title, separate: true };
+    }
+
+    return { value: title, separate: Array.isArray(title) };
+  }
+
   /** Finds the name source in the array and lets the browser determine the snippet's accessible name. */
   function hasHeadingLabel(content: RenderEmptyContent): boolean {
     if (typeof content === 'function' || typeof content === 'number') {
@@ -1650,24 +1663,21 @@
     ? showSorterTooltip : column.showSorterTooltip}
   {@const filterOptions = getTableFilterOptions(column, mode)}
   {@const hasColumnFilter = Boolean(filterOptions || column.filterDropdown)}
-  {@const title = column.title}
-  {@const titleSnippet = typeof title === 'function' ? title : undefined}
-  {@const titleParts = Array.isArray(title) ? title : undefined}
-  {@const hasTitleContent = titleSnippet !== undefined || titleParts !== undefined}
-  {@const titleText = typeof title === 'string' || typeof title === 'number'
-    ? String(title) : undefined}
-  {@const titleId = titleSnippet || hasHeadingLabel(titleParts)
-    ? `ant-table-column-title-${id}-${columnIndices.get(column.key)}` : undefined}
-  {@const headingLabel = props.attributes['aria-label']}
-  {@const titleLabel = titleText ?? headingLabel ?? column.key}
-  {@const titleReference = titleText === undefined
-    ? props.attributes['aria-labelledby'] ?? (headingLabel === undefined ? titleId : undefined)
-    : undefined}
-  {#snippet renderTitle()}
-    {#if titleSnippet}{@render titleSnippet(columnTitleInfo)}
-    {:else}<RenderContent value={titleParts} />{/if}
-  {/snippet}
   {#if props.colSpan !== 0 && props.rowSpan !== 0}
+    {@const title = resolveHeadingTitle(column.title)}
+    {@const titleText = typeof title.value === 'string' || typeof title.value === 'number'
+      ? String(title.value) : undefined}
+    {@const titleId = title.separate && (title.snippet || hasHeadingLabel(title.value))
+      ? `ant-table-column-title-${id}-${columnIndices.get(column.key)}` : undefined}
+    {@const headingLabel = props.attributes['aria-label']}
+    {@const titleLabel = titleText ?? headingLabel ?? column.key}
+    {@const titleReference = titleText === undefined
+      ? props.attributes['aria-labelledby'] ?? (headingLabel === undefined ? titleId : undefined)
+      : undefined}
+    {#snippet renderTitle()}
+      {#if title.snippet}{@render title.snippet(columnTitleInfo)}
+      {:else}<RenderContent value={title.value} />{/if}
+    {/snippet}
     {@const align = column.align ?? (props.colSpan > 1 ? 'center' : undefined)}
     {@const attributes: TableElementAttributes<'th'> = {
       ...props.attributes,
@@ -1698,10 +1708,10 @@
           <TableSortButton
             {prefix}
             label={titleText}
-            accessibleLabel={titleText === undefined ? titleLabel : undefined}
+            accessibleLabel={title.separate || titleText === undefined ? titleLabel : undefined}
             {titleId}
             labelledby={titleReference}
-            titleContent={hasTitleContent ? renderTitle : undefined}
+            titleContent={title.separate ? renderTitle : undefined}
             {order}
             {directions}
             sortIcon={column.sortIcon}
@@ -1711,7 +1721,7 @@
             disabled={resolvedDisabled}
             prepareSort={() => prepareSortChange(column, nextSort)}
           />
-        {:else if hasTitleContent}
+        {:else if title.separate}
           <div id={titleId} class={`${prefix}-column-title`}>{@render renderTitle()}</div>
         {:else}<span class={column.ellipsis ? `${prefix}-column-title` : undefined}>{titleText ?? ''}</span>{/if}
         {#if hasColumnFilter}

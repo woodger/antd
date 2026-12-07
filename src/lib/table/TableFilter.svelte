@@ -501,6 +501,8 @@
     {#if filterIcon}
       <span aria-hidden="true">
         {#if typeof filterIcon === 'function'}{@render filterIcon(active)}
+        {:else if typeof filterIcon === 'object' && 'render' in filterIcon}
+          <RenderContent value={filterIcon.render(active)} />
         {:else}<RenderContent value={filterIcon} />{/if}
       </span>
     {:else}
@@ -542,8 +544,11 @@
 {/snippet}
 
 {#snippet renderDropdown()}
-  {#if filterDropdownProps?.popupRender}
-    {@render filterDropdownProps.popupRender(renderContent)}
+  {@const renderer = filterDropdownProps?.popupRender}
+  {#if typeof renderer === 'function'}
+    {@render renderer(renderContent)}
+  {:else if renderer}
+    <RenderContent value={renderer.render(renderContent)} />
   {:else}
     {@render renderContent()}
   {/if}

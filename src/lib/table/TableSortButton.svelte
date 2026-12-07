@@ -5,6 +5,7 @@
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
   import { prefixedIconClass } from '../icon/icon-prefix.engine';
+  import RenderContent from '../RenderContent.svelte';
   import { useDesignTokenContext } from '../theme/theme-context.svelte';
   import TableIcon from './TableIcon.svelte';
   import TableSorterTooltip from './TableSorterTooltip.svelte';
@@ -190,8 +191,10 @@
     <span bind:this={icon} data-ant-table-part="sorter" class={[
       `${prefix}-column-sorter`, !sortIcon && up && down && `${prefix}-column-sorter-full`
     ]} aria-hidden="true">
-      {#if sortIcon}
+      {#if typeof sortIcon === 'function'}
         {@render sortIcon({ sortOrder: order ?? null })}
+      {:else if sortIcon}
+        <RenderContent value={sortIcon.render({ sortOrder: order ?? null })} />
       {:else}
         <span class={`${prefix}-column-sorter-inner`}>
           {#if up}{@render sortArrow('up', order === 'ascend')}{/if}

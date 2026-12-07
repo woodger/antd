@@ -46,7 +46,7 @@ export interface TableFilterResetOptions {
   closeDropdown?: boolean;
 }
 
-/** Argument snip of the custom filter. The changes remain in the draft until confirm. */
+/** A custom filter receives the draft and the operations that can apply it. */
 export interface TableFilterDropdownProps {
   prefixCls: string;
   selectedKeys: readonly TableFilterValue[];
@@ -65,7 +65,7 @@ export interface TableFilterDropdownProps {
 export interface TableFilterDropdownOptions extends Omit<
   DropdownProps, 'children' | 'ref' | 'defaultOpen' | 'popupRender' | 'onOpenChange'
 > {
-  popupRender?: Snippet<[origin: Snippet]>;
+  popupRender?: Snippet<[origin: Snippet]> | { render: (origin: Snippet) => RenderEmptyContent; };
   onOpenChange?: (open: boolean) => void;
 }
 
@@ -86,7 +86,9 @@ export interface TableColumnSorter<Row extends object> {
 }
 
 export type TableColumnTitle<Row extends object> =
-  Exclude<RenderEmptyContent, Snippet | undefined> | Snippet<[info: TableColumnTitleProps<Row>]>;
+  | Exclude<RenderEmptyContent, Snippet | undefined>
+  | Snippet<[info: TableColumnTitleProps<Row>]>
+  | { render: (info: TableColumnTitleProps<Row>) => RenderEmptyContent; };
 
 /** Values Table passes to leaf and group headers. */
 export interface TableColumnTitleProps<Row extends object> {
@@ -129,7 +131,7 @@ export type TableColumnRender<Row extends object> =
 /** Column with permitted string key. The key is unique in the whole tree. */
 export interface TableColumn<Row extends object> {
   key: string;
-  /** Receives composite content. Snippet of the top level receives the status of Table. */
+  /** Top-level snippets and producers receive the active sort and filter state. */
   title?: TableColumnTitle<Row>;
   /** The string denotes a literal key. An array sets the way, including array indices. */
   dataIndex?: TableDataIndex<Row>;
@@ -144,19 +146,25 @@ export interface TableColumn<Row extends object> {
   defaultSortOrder?: TableSortOrder | null;
   /** Replaces the direction cycle of the table for this column. */
   sortDirections?: readonly (TableSortOrder | null)[];
-  /** Replacing decorative arrows. Snippet receives the displayed order. */
-  sortIcon?: Snippet<[info: { sortOrder: TableSortOrder | null; }]>;
+  /** Replaces the decorative arrows and receives the displayed order. */
+  sortIcon?: Snippet<[info: { sortOrder: TableSortOrder | null; }]> | {
+    render: (info: { sortOrder: TableSortOrder | null; }) => RenderEmptyContent;
+  };
   /** Overlaps the table setting for this column, including false. */
   showSorterTooltip?: boolean | TableSorterTooltipProps;
   filters?: readonly TableFilterOption[];
-  /** Replaces the panel with contents. Snippet of the top level receives a draft and operations. */
-  filterDropdown?: Exclude<RenderEmptyContent, Snippet> | Snippet<[info: TableFilterDropdownProps]>;
+  /** Top-level snippets and producers receive the draft and filter operations. */
+  filterDropdown?: Exclude<RenderEmptyContent, Snippet> | Snippet<[info: TableFilterDropdownProps]> | {
+    render: (info: TableFilterDropdownProps) => RenderEmptyContent;
+  };
   /** Configures placement, triggers, opening and panel wrapping. */
   filterDropdownProps?: TableFilterDropdownOptions;
   /** Applies a built-in filter when closed. @defaultValue false */
   filterOnClose?: boolean;
-  /** Replaces the decorative icon. Snippet of the top level receives the status of the filter. */
-  filterIcon?: Exclude<RenderEmptyContent, Snippet> | Snippet<[filtered: boolean]>;
+  /** Replaces the decorative icon. Top-level snippets and producers receive the active flag. */
+  filterIcon?: Exclude<RenderEmptyContent, Snippet> | Snippet<[filtered: boolean]> | {
+    render: (filtered: boolean) => RenderEmptyContent;
+  };
   onFilter?: (value: TableFilterValue, record: Row) => boolean;
   filterMultiple?: boolean;
   /** Choosing a filter view. @defaultValue 'menu' */

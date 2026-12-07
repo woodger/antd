@@ -17,6 +17,8 @@
 
 {#if typeof content === 'function'}
   {@render content(info)}
+{:else if typeof content === 'object' && 'render' in content}
+  <RenderContent value={content.render(info)} />
 {:else}
   <RenderContent value={content} />
 {/if}

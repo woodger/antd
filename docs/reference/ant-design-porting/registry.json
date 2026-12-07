@@ -26023,6 +26023,23 @@
           "note": "Два совпавших UMD-прогона Ant Design 6.6.8 и rc-table 1.11.1 для 16 профилей дали 16 SSR-снимков, два переключения сортировки и одно выполнение команды. Проверены вложенные массивы в caption, заголовках групп, листьев и служебных колонок. Заголовок выбора с 0 или false сохраняет штатный флажок, а с пустым массивом убирает его. Renderer получает исходный checkbox при hideSelectAll и undefined у Radio. Меню выводит составную подпись команды и передаёт ключи страницы. Svelte создаёт неявный title только для числа или строки при ellipsis и сохраняет закрытое меню в SSR. Строгая гидратация сохраняет узлы, фокус и доступные имена при обновлении текста. Пустой массив сохраняет названия по умолчанию."
         },
         {
+          "id": "heading-render-producers",
+          "title": "Value-producing Table headings and filter panels",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/table.types.ts",
+            "tests/reference/ant-design-table-heading-render-producer-reference.json",
+            "tests/browser/fixtures/ant-design-table-heading-render-producer-capture.mjs",
+            "tests/browser/table/table-heading-render-producer.spec.ts",
+            "tests/package/table/table-heading-render-producer.ssr.test.ts",
+            "tests/package/table/table-column-title.types.ts",
+            "tests/package/table/table-filter-dropdown.types.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона Ant Design React 6.6.8 и rc-table 1.11.1 дали 10 состояний. Проверены аргументы title группы и колонки, sortIcon, filterIcon, filterDropdown и popupRender, число 0 и пустая иконка. Черновик, подтверждение без закрытия, отмена и сброс совпадают по данным и порядку событий. Svelte использует известное текстовое значение для native title при ellipsis и сохраняет нативную кнопку сортировки отдельно от составного содержимого. Строгая гидратация сохраняет узлы, черновик редактора и фокус при изменении результата."
+        },
+        {
           "id": "semantic-styles",
           "title": "Семантическое оформление таблицы и пагинации",
           "state": "supported",

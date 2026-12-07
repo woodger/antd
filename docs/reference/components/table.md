@@ -704,14 +704,16 @@ filtering. Updating it alone leaves `onChange` uncalled.
 
 ## Column titles
 
-`column.title` accepts a string, number, Svelte Snippet, or
-nested array. Omission, `null`, and booleans leave it empty.
-Snippets inside arrays are called without arguments. A
-top-level Snippet receives `TableColumnTitleProps<Row>` on
-a group or leaf. `sortColumns` holds column definitions and
-directions in state order. `order: null` indicates an inactive
-criterion. `filters` contains applied criteria, including
-the owner's controlled values.
+`column.title` accepts a string, number, Svelte Snippet,
+nested array, or object with a `render(info)` method. A
+top-level Snippet or method receives `TableColumnTitleProps<Row>`
+on a group or leaf. `sortColumns` holds column definitions
+and directions in state order. `order: null` indicates an
+inactive criterion. `filters` contains applied criteria,
+including the owner's controlled values. A method can return
+text, a number, a Snippet, or nested arrays. Snippets returned
+by a method or included in an array receive no arguments.
+Omission, `null`, and booleans leave the title empty.
 
 ```svelte
 {#snippet scoreHeading(info: TableColumnTitleProps<Row>)}
@@ -724,15 +726,22 @@ the owner's controlled values.
 
 Pass `scoreHeading` to `column.title`. Clicking a sortable
 header changes direction. Buttons, links, and fields within
-the Snippet keep their own actions. The native sort button
-supports Enter and Space. Sort and filter use the header's
-accessible name. For an icon-only Snippet, supply
+the title keep their own actions. The native sort button
+supports Enter and Space and keeps focus when a producer
+switches between text and rich content. Sort and filter use
+the header's accessible name. For an icon-only title, supply
 `aria-label` in `onHeaderCell`.
 
-With `ellipsis`, a string or number supplies the native
-cell `title`. For rich headers, return it from `onHeaderCell`.
+With `ellipsis`, a string or number supplies the native cell
+`title`, including values returned by `render(info)`. Return an
+explicit `title` from `onHeaderCell` to set it for rich headers.
 [Reference](../../../tests/browser/fixtures/ant-design-table-column-title-reference.json) · [Chromium](../../../tests/browser/table/table-column-title.spec.ts) · [SSR](../../../tests/package/table/table-column-title.ssr.test.ts)
 · [Hydration](../../../tests/browser/table/table-sorter-hydration.spec.ts)
+
+The producer comparison covers sorting and filtering through
+one header, including draft changes and popup composition.
+[React comparison](../../../tests/reference/ant-design-table-heading-render-producer-reference.json) · [Chromium and hydration](../../../tests/browser/table/table-heading-render-producer.spec.ts)
+· [SSR](../../../tests/package/table/table-heading-render-producer.ssr.test.ts)
 
 Rich titles, `caption`, and selection commands were compared
 in 16 Ant Design 6.6.8 browser and server profiles. Empty
@@ -1492,20 +1501,22 @@ Configure filter labels per table. [Filter labels](#table-locale)
 
 ### Custom filter panel
 
-`filterDropdown` accepts a string, number, Snippet, or nested array.
-`0`, `''`, `false`, `null`, and `undefined` use the default option
-list. `true` and an empty array render an empty custom panel.
-Snippets inside arrays are called without arguments.
+`filterDropdown` accepts a string, number, Snippet, nested array,
+or object with a `render(info)` method. Direct values `0`, `''`,
+`false`, `null`, and `undefined` use the default option list.
+`true` and an empty array render an empty custom panel.
 
-A top-level Snippet receives the panel controls. `selectedKeys`
-holds the draft. `setSelectedKeys` updates it and accepts strings,
-numbers, and booleans. The custom panel decides which values
-and how many are allowed. Criteria from a custom panel without
-`onFilter` remain in state and `onChange`. Other columns'
-predicates still filter rows. The Snippet argument's `filters`
-contains the suggested options. Selecting a `Menu` item within
-the Snippet leaves the panel open. Its `onSelect` can pass new
-keys to `setSelectedKeys`.
+A top-level Snippet or `render(info)` receives the panel
+controls. The method may return `0`, a Snippet, a nested array,
+or empty content for the custom panel. Returned Snippets and
+Snippets inside arrays receive no arguments. `selectedKeys`
+holds the draft. `setSelectedKeys` updates it and accepts
+strings, numbers, and booleans. The custom panel decides which
+values and how many are allowed. Criteria from a custom panel
+without `onFilter` remain in state and `onChange`. Other columns'
+predicates still filter rows. `info.filters` contains suggested
+options. Selecting a `Menu` item in custom content leaves the
+panel open. Its `onSelect` can pass new keys to `setSelectedKeys`.
 
 ```svelte
 <script lang="ts">
@@ -1546,17 +1557,20 @@ visibility, and `onOpenChange(open)` reports requests from the
 trigger or filter API. Selection in Menu keeps the panel open
 until a separate close request. `placement`, `trigger`,
 `getPopupContainer`, `destroyOnHidden`, and `forceRender` follow
-Dropdown rules. `popupRender` receives the original content
-Snippet.
+Dropdown rules. `popupRender` accepts a Snippet or an object
+with a `render(origin)` method. Include the `origin` Snippet
+in the result to keep the original filter content.
 
 Built-in and custom filter panels inherit the Dropdown layer.
 [Dropdown layer](../theme-context.md#layering-nested-panels)
 
-`filterIcon` accepts a string, number, Snippet, or nested array.
-A top-level Snippet gets the active-filter flag. `0`, `''`,
+`filterIcon` accepts a string, number, Snippet, nested array,
+or object with a `render(filtered)` method. A top-level Snippet
+or method gets the active-filter flag. Direct values `0`, `''`,
 `false`, `null`, and `undefined` use the default icon. `true`
 and an empty array leave the button without decorative content.
-Its accessible name comes from the column title and locale.
+A method renders its result, including `0` or empty content.
+The button gets its accessible name from the column title and locale.
 
 The built-in panel discards the draft on close by default.
 With `filterOnClose: true`, user actions that close the panel
@@ -1604,9 +1618,11 @@ Table `sortDirections` sets the cycle. A column's own list
 takes precedence. The click after the final direction clears
 sorting. `['ascend', 'descend', 'ascend']` cycles between both
 directions without clearing. The list also controls which
-arrows appear. `sortIcon` replaces them with a decorative
-Snippet and receives `{ sortOrder }`, with `null` for no
-direction. Name and focus stay with the header button.
+arrows appear. `sortIcon` replaces them with a decorative Snippet
+or the result of a `render(info)` method. Both receive
+`{ sortOrder }`, with `null` for no direction. The result can
+include nested content, `0`, or empty content. Name and focus
+stay with the header button.
 
 `column.sortOrder` controls the displayed direction, including
 explicit `null`. Hidden columns also supply this setting.
