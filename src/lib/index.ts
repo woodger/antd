@@ -750,7 +750,10 @@ export type {
   CollapseSemanticSlots,
   CollapseItemSemanticSlots,
   CollapseSemanticInfo,
-  CollapseExpandIconInfo
+  CollapseExpandIconInfo,
+  CollapseExpandIcon,
+  CollapseExpandIconRenderer,
+  CollapseExpandIconElement
 } from './collapse/collapse.types';
 export type {
   DrawerProps, DrawerPlacement, DrawerSize, DrawerResizableConfig, DrawerPushConfig,

@@ -98,11 +98,31 @@ do not submit the surrounding form.
 border. `ghost` removes the background and dividers.
 `expandIconPlacement` sets `start` or `end` relative to the header
 button and RTL direction. `extra` remains a separate element after the
-header. `expandIcon` is a Snippet receiving `isActive`, `header`,
-`panelKey`, `prefixCls`, the original `showArrow`, `collapsible`, and
-`accordion`, and merged item slots. Its `onItemClick` toggles an
-available panel and calls the root and item callbacks. A custom arrow
-does not rotate automatically.
+header. `expandIcon` accepts a Snippet or `{ render(info) { ... } }`.
+Both receive `isActive`, `header`, `panelKey`, `prefixCls`, the original
+`showArrow`, `collapsible`, and `accordion`, and the merged item slots.
+`info.onItemClick` toggles an available panel and calls the root and
+item callbacks. A custom arrow does not rotate automatically.
+
+A `render` method receives every panel, including those with
+`showArrow={false}`. Falsy results such as `null`, `false`, `0`, and `''`
+omit the icon wrapper. An empty array keeps the wrapper. Icon-only mode
+uses the full header trigger when the renderer omits the icon.
+
+Return `{ tag, attributes, children }` to keep an authored native icon
+root and append the current arrow class. Native icons can use `svg`,
+`img`, or the inline tags in `CollapseExpandIconElement`. A returned
+`button` serves as the panel's trigger. Its `onclick` runs before the
+toggle. In header mode, a disabled authored button leaves the title
+available as a native trigger. Header slot styles apply to the layout
+around an authored button, and icon slot styles apply to its wrapper.
+The authored button uses `type="button"`.
+
+In the React 6.6.8 trace, Enter on an authored button toggles through
+the surrounding control and then through the button's native click.
+The Svelte button toggles once per Enter or Space activation.
+[React reference](../../../tests/reference/ant-design-collapse-expand-icon-reference.json) ·
+[Browser tests](../../../tests/browser/collapse/collapse-expand-icon.spec.ts)
 
 The default arrow uses `RightOutlined` with the nearest provider's
 `iconPrefixCls`. In RTL the wrapper turns 180 degrees, then the SVG turns
@@ -120,7 +140,7 @@ component variables in this order: context slots, context `style`,
 local slots, local `style`. Item slots add classes and override
 styles. Direct and semantic styles accept CSS text or objects on
 the provider, Collapse, and each item. A property set to `null` or
-`''` clears an earlier declaration. The `expandIcon` Snippet receives
+`''` clears an earlier declaration. The `expandIcon` renderer receives
 the resolved styles as CSS text for direct use on Svelte elements.
 The header slot applies to the native button and the body
 slot to the inner content. `extra` remains outside the button.

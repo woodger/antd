@@ -22622,7 +22622,23 @@
             "tests/package/collapse/collapse.ssr.test.ts",
             "tests/browser/collapse/collapse-source.spec.ts"
           ],
-          "note": "Числа→строки, omitted key→index; label/children/extra scalar/array/Snippet, extra presence сохраняет 0 и пустую строку. Config record replacement, context→local expandIcon Snippet; payload header/isActive/panelKey/prefix/merged slots и raw accordion/collapsible/showArrow. Payload onItemClick переключает доступную панель через native guards. Item onItemClick вызывается после root onChange; trace сравнивается с UMD."
+          "note": "Числа→строки, omitted key→index; label/children/extra scalar/array/Snippet, extra presence сохраняет 0 и пустую строку. Config record replacement, context→local expandIcon; payload header/isActive/panelKey/prefix/merged slots и raw accordion/collapsible/showArrow. Payload onItemClick переключает доступную панель через native guards. Item onItemClick вызывается после root onChange; trace сравнивается с UMD."
+        },
+        {
+          "id": "computed-expand-icon",
+          "title": "Computed expand icons and authored icon buttons",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/collapse/collapse.types.ts",
+            "src/lib/collapse/CollapseItemView.svelte",
+            "tests/browser/fixtures/ant-design-collapse-expand-icon-capture.mjs",
+            "tests/reference/ant-design-collapse-expand-icon-reference.json",
+            "tests/package/collapse/collapse-expand-icon.ssr.test.ts",
+            "tests/browser/collapse/collapse-expand-icon.spec.ts",
+            "docs/reference/components/collapse.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures cover 13 SSR results, including hidden-arrow callback context, falsy values, truthy empty arrays, and native HTML/SVG roots. Browser comparisons cover ConfigProvider inheritance and local precedence, RTL, live prefixes, authored click ordering, propagation, and a disabled authored button. The native header keeps an available trigger when an icon-only result omits the icon. The authored button also preserves a single Enter or Space activation. The raw React trace records two changes from one Enter. Strict hydration checks original trigger identity and focus across renderer changes."
         },
         {
           "id": "semantic-theme",

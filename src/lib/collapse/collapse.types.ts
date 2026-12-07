@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes, SvelteHTMLElements } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { CollapseItemEvents } from './collapse-events.engine';
 export type { CollapseItemEvents } from './collapse-events.engine';
@@ -57,7 +57,7 @@ export interface CollapseItem extends Omit<
   [attribute: `aria-${string}`]: unknown;
   [attribute: `data-${string}`]: unknown;
 }
-/** Panel data for expandIcon. A custom snippet does not rotate automatically. */
+/** Данные панели для expandIcon. Пользовательский значок управляет своим поворотом. */
 export interface CollapseExpandIconInfo extends Omit<
   CollapseItem, 'key' | 'label' | 'ref' | 'style' | 'styles'
 > {
@@ -75,6 +75,26 @@ export interface CollapseExpandIconInfo extends Omit<
   /** Toggles an enabled panel, then calls onChange and item.onItemClick. */
   onItemClick: (key: string) => void;
 }
+
+type CollapseExpandIconTag = 'b' | 'bdi' | 'button' | 'code' | 'em' | 'i' | 'img'
+  | 'mark' | 'small' | 'span' | 'strong' | 'svg';
+
+/** Корень значка получает CSS-класс стрелки. button становится переключателем панели. */
+export type CollapseExpandIconElement = {
+  [Tag in CollapseExpandIconTag]: {
+    tag: Tag;
+    children?: Tag extends 'img' ? never : CollapseContent;
+    attributes?: Omit<SvelteHTMLElements[Tag], 'children' | 'style'> & { style?: CSSStyle; };
+  };
+}[CollapseExpandIconTag];
+
+/** Значение вычисляется для каждой панели, включая панели со скрытой стрелкой. */
+export interface CollapseExpandIconRenderer {
+  render: (info: CollapseExpandIconInfo) => CollapseContent | CollapseExpandIconElement | undefined;
+}
+
+export type CollapseExpandIcon = Snippet<[CollapseExpandIconInfo]> | CollapseExpandIconRenderer;
+
 /** Inherited styling and arrow. An explicit record replaces the parent record. */
 export interface CollapseConfig extends Pick<
   CollapseProps, 'class' | 'style' | 'expandIcon' | 'classNames' | 'styles'
@@ -94,8 +114,8 @@ export interface CollapseProps {
   collapsible?: CollapseTrigger;
   /** @defaultValue 'start' */
   expandIconPlacement?: 'start' | 'end';
-  /** A local snippet overrides ConfigProvider.collapse.expandIcon. */
-  expandIcon?: Snippet<[CollapseExpandIconInfo]>;
+  /** Локальный рендер переопределяет ConfigProvider.collapse.expandIcon. */
+  expandIcon?: CollapseExpandIcon;
   size?: ComponentSize;
   /** @defaultValue true */
   bordered?: boolean;
