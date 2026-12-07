@@ -3,7 +3,9 @@ import type { CSSStyle } from '../style/inline-style.types';
 import type { DOMAttributes, HTMLInputAttributes, HTMLAttributes } from 'svelte/elements';
 import type { ComponentSize, Variant } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
-import type { TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent } from '../tree/tree.types';
+import type {
+  TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent, TreeTitleRender
+} from '../tree/tree.types';
 import type {
   SelectPopupOverride, SelectTagInfo, SelectTagPlaceholderProducer, SelectTagRender
 } from '../select/select.types';
@@ -268,7 +270,7 @@ export interface TreeSelectProps<
   treeIcon?: TreeSelectNodeIcon;
   switcherIcon?: TreeSelectSwitcherIcon;
   /** For a known node, onChange and omitted records use a snippet with that node as the label. */
-  treeTitleRender?: Snippet<[Data]>;
+  treeTitleRender?: TreeTitleRender<Data>;
   /** @defaultValue 256 */
   listHeight?: number;
   /** Estimation of line height. The default is controlHeightSM + paddingXXS. */

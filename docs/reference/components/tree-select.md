@@ -20,8 +20,8 @@ upstream `fieldNames`. `key` is optional. Values must be unique after
 `String(value)`. `title` and `label` accept strings, numbers, booleans,
 `null`, Snippets, and nested arrays of these. Booleans and `null`
 produce no text. An omitted panel title uses the Tree fallback.
-`treeTitleRender` accepts a Snippet typed to the source record and
-provides titles for the panel and selected values.
+`treeTitleRender` accepts a Snippet or a `TreeTitleRenderer<Data>`.
+Both receive node data and provide titles for the panel and selected values.
 
 `fieldNames={{value:'code',label:'caption',children:'nodes'}}` uses a
 different schema without preprocessing. Empty names use standard
@@ -305,14 +305,23 @@ remove names after selection changes.
 
 For a known node, `treeTitleRender` supplies labels in
 `onChange` and `maxTagPlaceholder` even if the `labelInValue`
-value already has a label. Without `labelInValue`, Snippets
-are in the labels array. In `labelInValue` and strict mode,
-they appear in value records, and the second `onChange` argument
-is `null`. Missing nodes retain a supplied or previously resolved
-label. `value`, `halfChecked`, `disabled`, and data sent to
-`onSelect` and `onDeselect` are preserved.
+value already has a label. Plain mode provides labels in the second
+`onChange` argument. In `labelInValue` and strict mode, labels
+appear in value records and the second argument is `null`.
+Missing nodes retain a supplied or previously resolved label.
+`value`, `halfChecked`, `disabled`, and data sent to `onSelect`
+and `onDeselect` are preserved.
 
-A label binds the renderer and source record. After checking
+A computed `null` or `undefined` leaves the panel title empty.
+The visible selection and omitted tag records use the raw value
+in this case, and `onChange` receives the original result.
+Computed tag renderers receive the label as data. The React trace
+records intermediate calls with partial value records in plain mode.
+Svelte supplies a source node to the renderer.
+[React traces](../../../tests/reference/ant-design-tree-computed-title-reference.json) ·
+[Browser tests](../../../tests/browser/tree/tree-computed-titles.spec.ts)
+
+A label made from the Snippet form binds the renderer and node. After checking
 `typeof label === 'function'`, retain and render it with
 `{@render label()}`, including after TreeSelect unmount.
 Content uses the render site's context. Creating a label

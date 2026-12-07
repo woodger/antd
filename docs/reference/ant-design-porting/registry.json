@@ -18896,6 +18896,23 @@
           "note": "Raw opaque-array-title/title-renderer: React getTitle не выводит title для ReactNode, Native сохраняет существующий composite/raw-data tooltip и полное accessible имя remove. После выбора label в callbacks становится связанным snippet, а tooltip/имя сохраняют прежнюю подпись. Одинаковый rich DOM не заявлен."
         },
         {
+          "id": "computed-tree-select-title-labels",
+          "title": "Computed TreeSelect titles as selected labels and callback values",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/tree-select/tree-select-labels.ts",
+            "src/lib/tree-select/tree-select.types.ts",
+            "tests/browser/fixtures/ant-design-tree-computed-titles-capture.mjs",
+            "tests/reference/ant-design-tree-computed-title-reference.json",
+            "tests/browser/tree/tree-computed-titles.spec.ts",
+            "tests/package/tree/tree-computed-titles.ssr.test.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Repeated React 6.6.8 captures cover single, plain multiple and labelInValue, custom fields, and omitted tag records with zero, false, null, undefined, an empty string and rich content. The panel uses the result as authored, visible selections use the raw value for nullish titles, and onChange preserves the result. Source intermediate calls with partial records are recorded separately. Native renderers receive a node, and retained snippets remain renderable after control removal."
+        },
+        {
           "id": "renderer-labels",
           "title": "TreeTitleRender labels в onChange и maxTagPlaceholder",
           "state": "supported",
@@ -28867,6 +28884,22 @@
             "docs/reference/components/tree.md"
           ],
           "note": "Явная ошибка Ant Design6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: useControlledState @rc-component/util1.14.0 зеркалит value=undefined во внутреннее состояние DirectoryTree при снятии selectedKeys/expandedKeys. Следующий Shift-клик вызывает Cannot read properties of undefined (reading includes) в calcRangeKeys. Raw hold/accept observations повторены побайтно и сохранены без исправления expected data. Svelte хранит безопасные массивы и сохраняет последние принятые controlled keys; отклонённый callback не заменяет принятые ключи. Ошибка не копируется; полный Tree API остаётся незавершённым."
+        },
+        {
+          "id": "computed-tree-node-titles",
+          "title": "Computed titles with the original Tree record and node-level precedence",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree/tree.engine.ts",
+            "src/lib/tree/tree.types.ts",
+            "tests/browser/fixtures/ant-design-tree-computed-titles-capture.mjs",
+            "tests/reference/ant-design-tree-computed-title-reference.json",
+            "tests/browser/tree/tree-computed-titles.spec.ts",
+            "tests/package/tree/tree-computed-titles.ssr.test.ts",
+            "docs/reference/components/tree.md"
+          ],
+          "note": "Two React 6.6.8 recordings cover alias fields, nested nodes, zero and empty titles, rich output and a node-level title function taking precedence. Svelte supports the same computed results beside its indexed Snippet contract. Updating the data preserves row identity and selection, and SSR renders the same titles."
         },
         {
           "id": "node-renderers-hover",

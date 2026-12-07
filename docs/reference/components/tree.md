@@ -219,10 +219,16 @@ helps declare recursive records with shared flags and Snippets.
 `info.node` includes original fields, with canonical key and
 flags overridden by Tree state. `selectedNodes`, `checkedNodes`,
 and checked positions retain original objects, including raw keys.
-`titleRender` receives the original record. As upstream, a
-Snippet in the title field overrides the shared renderer.
-With `titleRender`, the title field can contain any payload that
-the Snippet reads.
+`titleRender` accepts a Snippet or a `TreeTitleRenderer<Data>`.
+Both receive the original record. A Snippet in the node's title
+field takes precedence. With a shared renderer, the title field
+can contain any payload the renderer reads.
+
+Use `titleRender={{ render: node => node.payload.text }}` to compute
+a title as data. The result can include text, numbers, Snippets,
+and nested arrays. A nullish result leaves the title empty.
+[React measurements](../../../tests/reference/ant-design-tree-computed-title-reference.json) ·
+[Browser tests](../../../tests/browser/tree/tree-computed-titles.spec.ts)
 
 New `treeData` or `fieldNames` references update the index
 without replacing the component. Updating only `fieldNames` also

@@ -43,6 +43,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support composed FormItem tooltip icons and retain shared content when falling back to `children`.
 - Support computed static Modal holders with provider wrappers and conditional content.
 - Support computed Rate characters, star copies, and wrapper content.
+- Support computed Tree and TreeSelect titles, selected labels, and tag content.
 
 ## [0.1.6]
 

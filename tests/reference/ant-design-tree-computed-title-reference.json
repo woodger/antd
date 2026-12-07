@@ -1,0 +1,1487 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1200,
+      "height": 760
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "server": [
+    {
+      "profile": "tree",
+      "view": {
+        "summary": null,
+        "titles": [
+          "0",
+          "Rich 1 0Glyph",
+          "",
+          "",
+          "",
+          "",
+          "Own own"
+        ],
+        "glyphs": [
+          "1"
+        ],
+        "single": null
+      },
+      "intermediate": []
+    },
+    {
+      "profile": "plain",
+      "view": {
+        "summary": [
+          {
+            "value": "rich",
+            "label": [
+              "Rich 1 ",
+              [
+                false,
+                0,
+                {
+                  "kind": "glyph"
+                }
+              ]
+            ]
+          },
+          {
+            "value": "nil",
+            "label": "nil"
+          },
+          {
+            "value": "blank",
+            "label": ""
+          }
+        ],
+        "titles": [],
+        "glyphs": [],
+        "single": null
+      },
+      "intermediate": [
+        "outside",
+        0,
+        "rich",
+        "nil",
+        "blank"
+      ]
+    },
+    {
+      "profile": "labeled",
+      "view": {
+        "summary": [
+          {
+            "value": "rich",
+            "label": [
+              "Rich 1 ",
+              [
+                false,
+                0,
+                {
+                  "kind": "glyph"
+                }
+              ]
+            ]
+          },
+          {
+            "value": "nil",
+            "label": "nil"
+          },
+          {
+            "value": "blank",
+            "label": ""
+          }
+        ],
+        "titles": [],
+        "glyphs": [],
+        "single": null
+      },
+      "intermediate": []
+    },
+    {
+      "profile": "single",
+      "view": {
+        "summary": null,
+        "titles": [],
+        "glyphs": [],
+        "single": "0"
+      },
+      "intermediate": []
+    }
+  ],
+  "profiles": {
+    "tree": {
+      "view": {
+        "initial": {
+          "rows": [
+            {
+              "key": "zero",
+              "title": "0",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 1 0Glyph",
+              "glyph": "1"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "own",
+              "title": "Own own",
+              "glyph": null
+            }
+          ],
+          "events": []
+        },
+        "revised": {
+          "rows": [
+            {
+              "key": "zero",
+              "title": "7",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 2 0Glyph",
+              "glyph": "2"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "own",
+              "title": "Own own",
+              "glyph": null
+            }
+          ],
+          "events": []
+        },
+        "selected": {
+          "rows": [
+            {
+              "key": "zero",
+              "title": "7",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 2 0Glyph",
+              "glyph": "2"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "own",
+              "title": "Own own",
+              "glyph": null
+            }
+          ],
+          "events": [
+            [
+              "tree",
+              [
+                "rich"
+              ],
+              "rich",
+              "rich"
+            ]
+          ]
+        },
+        "sameRow": true
+      },
+      "intermediate": []
+    },
+    "plain": {
+      "view": {
+        "initial": {
+          "selected": [
+            "outside",
+            "0"
+          ],
+          "glyph": null,
+          "summary": [
+            {
+              "value": "rich",
+              "label": [
+                "Rich 1 ",
+                [
+                  false,
+                  0,
+                  {
+                    "kind": "glyph"
+                  }
+                ]
+              ]
+            },
+            {
+              "value": "nil",
+              "label": "nil"
+            },
+            {
+              "value": "blank",
+              "label": ""
+            }
+          ],
+          "panel": [],
+          "events": []
+        },
+        "opened": {
+          "selected": [
+            "outside",
+            "0"
+          ],
+          "glyph": null,
+          "summary": [
+            {
+              "value": "rich",
+              "label": [
+                "Rich 1 ",
+                [
+                  false,
+                  0,
+                  {
+                    "kind": "glyph"
+                  }
+                ]
+              ]
+            },
+            {
+              "value": "nil",
+              "label": "nil"
+            },
+            {
+              "value": "blank",
+              "label": ""
+            }
+          ],
+          "panel": [
+            {
+              "key": "zero",
+              "title": "0",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 1 0Glyph",
+              "glyph": "1"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            }
+          ],
+          "events": []
+        },
+        "changed": {
+          "selected": [
+            "outside",
+            "0"
+          ],
+          "glyph": null,
+          "summary": [
+            {
+              "value": "rich",
+              "label": [
+                "Rich 1 ",
+                [
+                  false,
+                  0,
+                  {
+                    "kind": "glyph"
+                  }
+                ]
+              ]
+            },
+            {
+              "value": "nil",
+              "label": "nil"
+            },
+            {
+              "value": "blank",
+              "label": ""
+            },
+            {
+              "value": "false",
+              "label": false
+            },
+            {
+              "value": "absent",
+              "label": "absent"
+            }
+          ],
+          "panel": [
+            {
+              "key": "zero",
+              "title": "0",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 1 0Glyph",
+              "glyph": "1"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "outside",
+                0,
+                "rich",
+                "nil",
+                "blank",
+                "false"
+              ],
+              [
+                {
+                  "kind": "undefined"
+                },
+                0,
+                [
+                  "Rich 1 ",
+                  [
+                    false,
+                    0,
+                    {
+                      "kind": "glyph"
+                    }
+                  ]
+                ],
+                null,
+                "",
+                false
+              ],
+              "false"
+            ],
+            [
+              "select",
+              "false",
+              "false"
+            ],
+            [
+              "change",
+              [
+                "outside",
+                0,
+                "rich",
+                "nil",
+                "blank",
+                "false",
+                "absent"
+              ],
+              [
+                {
+                  "kind": "undefined"
+                },
+                0,
+                [
+                  "Rich 1 ",
+                  [
+                    false,
+                    0,
+                    {
+                      "kind": "glyph"
+                    }
+                  ]
+                ],
+                null,
+                "",
+                false,
+                {
+                  "kind": "undefined"
+                }
+              ],
+              "absent"
+            ],
+            [
+              "select",
+              "absent",
+              "absent"
+            ]
+          ]
+        },
+        "expanded": {
+          "selected": [
+            "outside",
+            "0",
+            "Rich 1 0Glyph",
+            "nil",
+            "",
+            "",
+            "absent"
+          ],
+          "glyph": "1",
+          "summary": null,
+          "panel": [
+            {
+              "key": "zero",
+              "title": "0",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 1 0Glyph",
+              "glyph": "1"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "outside",
+                0,
+                "rich",
+                "nil",
+                "blank",
+                "false"
+              ],
+              [
+                {
+                  "kind": "undefined"
+                },
+                0,
+                [
+                  "Rich 1 ",
+                  [
+                    false,
+                    0,
+                    {
+                      "kind": "glyph"
+                    }
+                  ]
+                ],
+                null,
+                "",
+                false
+              ],
+              "false"
+            ],
+            [
+              "select",
+              "false",
+              "false"
+            ],
+            [
+              "change",
+              [
+                "outside",
+                0,
+                "rich",
+                "nil",
+                "blank",
+                "false",
+                "absent"
+              ],
+              [
+                {
+                  "kind": "undefined"
+                },
+                0,
+                [
+                  "Rich 1 ",
+                  [
+                    false,
+                    0,
+                    {
+                      "kind": "glyph"
+                    }
+                  ]
+                ],
+                null,
+                "",
+                false,
+                {
+                  "kind": "undefined"
+                }
+              ],
+              "absent"
+            ],
+            [
+              "select",
+              "absent",
+              "absent"
+            ]
+          ]
+        },
+        "revised": {
+          "selected": [
+            "outside",
+            "7",
+            "Rich 2 0Glyph",
+            "nil",
+            "",
+            "",
+            "absent"
+          ],
+          "glyph": "2",
+          "summary": null,
+          "panel": [
+            {
+              "key": "zero",
+              "title": "7",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 2 0Glyph",
+              "glyph": "2"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                "outside",
+                0,
+                "rich",
+                "nil",
+                "blank",
+                "false"
+              ],
+              [
+                {
+                  "kind": "undefined"
+                },
+                0,
+                [
+                  "Rich 1 ",
+                  [
+                    false,
+                    0,
+                    {
+                      "kind": "glyph"
+                    }
+                  ]
+                ],
+                null,
+                "",
+                false
+              ],
+              "false"
+            ],
+            [
+              "select",
+              "false",
+              "false"
+            ],
+            [
+              "change",
+              [
+                "outside",
+                0,
+                "rich",
+                "nil",
+                "blank",
+                "false",
+                "absent"
+              ],
+              [
+                {
+                  "kind": "undefined"
+                },
+                0,
+                [
+                  "Rich 1 ",
+                  [
+                    false,
+                    0,
+                    {
+                      "kind": "glyph"
+                    }
+                  ]
+                ],
+                null,
+                "",
+                false,
+                {
+                  "kind": "undefined"
+                }
+              ],
+              "absent"
+            ],
+            [
+              "select",
+              "absent",
+              "absent"
+            ]
+          ]
+        },
+        "sameEditor": true
+      },
+      "intermediate": [
+        "outside",
+        0,
+        "rich",
+        "nil",
+        "blank",
+        "false",
+        "absent"
+      ]
+    },
+    "labeled": {
+      "view": {
+        "initial": {
+          "selected": [
+            "Supplied outside",
+            "0"
+          ],
+          "glyph": null,
+          "summary": [
+            {
+              "value": "rich",
+              "label": [
+                "Rich 1 ",
+                [
+                  false,
+                  0,
+                  {
+                    "kind": "glyph"
+                  }
+                ]
+              ]
+            },
+            {
+              "value": "nil",
+              "label": "nil"
+            },
+            {
+              "value": "blank",
+              "label": ""
+            }
+          ],
+          "panel": [],
+          "events": []
+        },
+        "opened": {
+          "selected": [
+            "Supplied outside",
+            "0"
+          ],
+          "glyph": null,
+          "summary": [
+            {
+              "value": "rich",
+              "label": [
+                "Rich 1 ",
+                [
+                  false,
+                  0,
+                  {
+                    "kind": "glyph"
+                  }
+                ]
+              ]
+            },
+            {
+              "value": "nil",
+              "label": "nil"
+            },
+            {
+              "value": "blank",
+              "label": ""
+            }
+          ],
+          "panel": [
+            {
+              "key": "zero",
+              "title": "0",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 1 0Glyph",
+              "glyph": "1"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            }
+          ],
+          "events": []
+        },
+        "changed": {
+          "selected": [
+            "Supplied outside",
+            "0"
+          ],
+          "glyph": null,
+          "summary": [
+            {
+              "value": "rich",
+              "label": [
+                "Rich 1 ",
+                [
+                  false,
+                  0,
+                  {
+                    "kind": "glyph"
+                  }
+                ]
+              ]
+            },
+            {
+              "value": "nil",
+              "label": "nil"
+            },
+            {
+              "value": "blank",
+              "label": ""
+            },
+            {
+              "value": "false",
+              "label": false
+            },
+            {
+              "value": "absent",
+              "label": "absent"
+            }
+          ],
+          "panel": [
+            {
+              "key": "zero",
+              "title": "0",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 1 0Glyph",
+              "glyph": "1"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                {
+                  "value": "outside",
+                  "label": "Supplied outside"
+                },
+                {
+                  "value": 0,
+                  "label": 0
+                },
+                {
+                  "value": "rich",
+                  "label": [
+                    "Rich 1 ",
+                    [
+                      false,
+                      0,
+                      {
+                        "kind": "glyph"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "value": "nil",
+                  "label": null
+                },
+                {
+                  "value": "blank",
+                  "label": ""
+                },
+                {
+                  "value": "false",
+                  "label": false
+                }
+              ],
+              null,
+              "false"
+            ],
+            [
+              "select",
+              "false",
+              "false"
+            ],
+            [
+              "change",
+              [
+                {
+                  "value": "outside",
+                  "label": "Supplied outside"
+                },
+                {
+                  "value": 0,
+                  "label": 0
+                },
+                {
+                  "value": "rich",
+                  "label": [
+                    "Rich 1 ",
+                    [
+                      false,
+                      0,
+                      {
+                        "kind": "glyph"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "value": "nil",
+                  "label": null
+                },
+                {
+                  "value": "blank",
+                  "label": ""
+                },
+                {
+                  "value": "false",
+                  "label": false
+                },
+                {
+                  "value": "absent",
+                  "label": {
+                    "kind": "undefined"
+                  }
+                }
+              ],
+              null,
+              "absent"
+            ],
+            [
+              "select",
+              "absent",
+              "absent"
+            ]
+          ]
+        },
+        "expanded": {
+          "selected": [
+            "Supplied outside",
+            "0",
+            "Rich 1 0Glyph",
+            "nil",
+            "",
+            "",
+            "absent"
+          ],
+          "glyph": "1",
+          "summary": null,
+          "panel": [
+            {
+              "key": "zero",
+              "title": "0",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 1 0Glyph",
+              "glyph": "1"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                {
+                  "value": "outside",
+                  "label": "Supplied outside"
+                },
+                {
+                  "value": 0,
+                  "label": 0
+                },
+                {
+                  "value": "rich",
+                  "label": [
+                    "Rich 1 ",
+                    [
+                      false,
+                      0,
+                      {
+                        "kind": "glyph"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "value": "nil",
+                  "label": null
+                },
+                {
+                  "value": "blank",
+                  "label": ""
+                },
+                {
+                  "value": "false",
+                  "label": false
+                }
+              ],
+              null,
+              "false"
+            ],
+            [
+              "select",
+              "false",
+              "false"
+            ],
+            [
+              "change",
+              [
+                {
+                  "value": "outside",
+                  "label": "Supplied outside"
+                },
+                {
+                  "value": 0,
+                  "label": 0
+                },
+                {
+                  "value": "rich",
+                  "label": [
+                    "Rich 1 ",
+                    [
+                      false,
+                      0,
+                      {
+                        "kind": "glyph"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "value": "nil",
+                  "label": null
+                },
+                {
+                  "value": "blank",
+                  "label": ""
+                },
+                {
+                  "value": "false",
+                  "label": false
+                },
+                {
+                  "value": "absent",
+                  "label": {
+                    "kind": "undefined"
+                  }
+                }
+              ],
+              null,
+              "absent"
+            ],
+            [
+              "select",
+              "absent",
+              "absent"
+            ]
+          ]
+        },
+        "revised": {
+          "selected": [
+            "Supplied outside",
+            "7",
+            "Rich 2 0Glyph",
+            "nil",
+            "",
+            "",
+            "absent"
+          ],
+          "glyph": "2",
+          "summary": null,
+          "panel": [
+            {
+              "key": "zero",
+              "title": "7",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 2 0Glyph",
+              "glyph": "2"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            }
+          ],
+          "events": [
+            [
+              "change",
+              [
+                {
+                  "value": "outside",
+                  "label": "Supplied outside"
+                },
+                {
+                  "value": 0,
+                  "label": 0
+                },
+                {
+                  "value": "rich",
+                  "label": [
+                    "Rich 1 ",
+                    [
+                      false,
+                      0,
+                      {
+                        "kind": "glyph"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "value": "nil",
+                  "label": null
+                },
+                {
+                  "value": "blank",
+                  "label": ""
+                },
+                {
+                  "value": "false",
+                  "label": false
+                }
+              ],
+              null,
+              "false"
+            ],
+            [
+              "select",
+              "false",
+              "false"
+            ],
+            [
+              "change",
+              [
+                {
+                  "value": "outside",
+                  "label": "Supplied outside"
+                },
+                {
+                  "value": 0,
+                  "label": 0
+                },
+                {
+                  "value": "rich",
+                  "label": [
+                    "Rich 1 ",
+                    [
+                      false,
+                      0,
+                      {
+                        "kind": "glyph"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "value": "nil",
+                  "label": null
+                },
+                {
+                  "value": "blank",
+                  "label": ""
+                },
+                {
+                  "value": "false",
+                  "label": false
+                },
+                {
+                  "value": "absent",
+                  "label": {
+                    "kind": "undefined"
+                  }
+                }
+              ],
+              null,
+              "absent"
+            ],
+            [
+              "select",
+              "absent",
+              "absent"
+            ]
+          ]
+        },
+        "sameEditor": true
+      },
+      "intermediate": []
+    },
+    "single": {
+      "view": {
+        "initial": {
+          "selected": [
+            "0"
+          ],
+          "glyph": null,
+          "summary": null,
+          "panel": [],
+          "events": []
+        },
+        "opened": {
+          "selected": [],
+          "glyph": null,
+          "summary": null,
+          "panel": [
+            {
+              "key": "zero",
+              "title": "0",
+              "glyph": null
+            },
+            {
+              "key": "rich",
+              "title": "Rich 1 0Glyph",
+              "glyph": "1"
+            },
+            {
+              "key": "nil",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "blank",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "false",
+              "title": "",
+              "glyph": null
+            },
+            {
+              "key": "absent",
+              "title": "",
+              "glyph": null
+            }
+          ],
+          "events": []
+        },
+        "changed": {
+          "selected": [
+            "Rich 1 0Glyph"
+          ],
+          "glyph": "1",
+          "summary": null,
+          "panel": [],
+          "events": [
+            [
+              "change",
+              {
+                "value": "rich",
+                "label": [
+                  "Rich 1 ",
+                  [
+                    false,
+                    0,
+                    {
+                      "kind": "glyph"
+                    }
+                  ]
+                ]
+              },
+              null,
+              "rich"
+            ],
+            [
+              "select",
+              "rich",
+              "rich"
+            ]
+          ]
+        },
+        "expanded": {
+          "selected": [
+            "Rich 1 0Glyph"
+          ],
+          "glyph": "1",
+          "summary": null,
+          "panel": [],
+          "events": [
+            [
+              "change",
+              {
+                "value": "rich",
+                "label": [
+                  "Rich 1 ",
+                  [
+                    false,
+                    0,
+                    {
+                      "kind": "glyph"
+                    }
+                  ]
+                ]
+              },
+              null,
+              "rich"
+            ],
+            [
+              "select",
+              "rich",
+              "rich"
+            ]
+          ]
+        },
+        "revised": {
+          "selected": [
+            "Rich 2 0Glyph"
+          ],
+          "glyph": "2",
+          "summary": null,
+          "panel": [],
+          "events": [
+            [
+              "change",
+              {
+                "value": "rich",
+                "label": [
+                  "Rich 1 ",
+                  [
+                    false,
+                    0,
+                    {
+                      "kind": "glyph"
+                    }
+                  ]
+                ]
+              },
+              null,
+              "rich"
+            ],
+            [
+              "select",
+              "rich",
+              "rich"
+            ]
+          ]
+        },
+        "sameEditor": true
+      },
+      "intermediate": []
+    }
+  }
+}

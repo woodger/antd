@@ -237,10 +237,17 @@
   let conduction = $derived(Boolean(treeCheckable && !treeCheckStrictly));
   let strategy = $derived(!treeCheckable ? 'SHOW_ALL' : showCheckedStrategy ?? 'SHOW_CHILD');
   let checks = $derived(treeSelectChecks(items, conduction, index));
+  const titleSnippet = $derived(typeof treeTitleRender === 'function' ? treeTitleRender : undefined);
+  const titleProducer = $derived(typeof treeTitleRender === 'object' ? treeTitleRender : undefined);
   let display = $derived.by(() => {
     const visibleValues = treeSelectStrategy(checks.checked, strategy, index);
     const visibleItems = visibleValues.map(createVisibleItem);
-    const labeledItems = treeSelectLabels(visibleItems, index, treeNodeLabelProp, items);
+    const renderer = titleProducer;
+    const labeledItems = treeSelectLabels(
+      visibleItems, index, treeNodeLabelProp, items,
+      renderer ? node => renderer.render(node) : undefined
+    );
+
     return labeledItems.map(item => ({ ...item, label: item.label ?? item.value }));
   });
 
@@ -290,8 +297,8 @@
     const pendingLayout = responsiveTags
       && (componentResponsive ? !componentOverflow : responsiveCount === Number.POSITIVE_INFINITY);
     const records = placeholderProducer && pendingLayout ? display.slice(1) : tagOverflow.omitted;
-    if (treeTitleRender && (placeholderProducer || typeof maxTagPlaceholder === 'function')) {
-      return labelCache.forSummary(treeTitleRender, records, index.values);
+    if (titleSnippet && (placeholderProducer || typeof maxTagPlaceholder === 'function')) {
+      return labelCache.forSummary(titleSnippet, records, index.values);
     }
     return { records, pending: [] };
   }
@@ -365,7 +372,7 @@
   let visible = $derived(rawOpen && !blocked);
   let inputValue = $derived(
     isMultiple || visible && canSearch ? search
-      : treeTitleRender || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
+      : titleSnippet || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
   );
   let mounted = $state(untrack(() => defaultOpen || open === true));
   let popupView = $derived({
@@ -909,12 +916,19 @@
     return text(labelCache.original(item.label) ?? item.value);
   }
 
-  /** Binds authored tree titles to their node and exposes truncated scalar labels directly. */
+  /** Удаление остаётся именованным и для вычисленной подписи без доступного текста. */
+  function tagRemoveText(item: TreeSelectLabeledValue): string {
+    const label = tagText(item);
+    return titleProducer && label === '' ? String(item.value) : label;
+  }
+
+  /** Передаёт вычисленные подписи как данные и связывает старый Snippet с узлом. */
   function tagRenderLabel(item: TreeSelectLabeledValue, snippet: Snippet) {
-    if (treeTitleRender && index.values.has(item.value)) {
-      return snippet;
-    }
     const label = treeSelectTagText(item.label ?? item.value, maxTagTextLength);
+    if (treeTitleRender && index.values.has(item.value)) {
+      return titleSnippet ? snippet : label;
+    }
+
     return typeof label === 'function' || Array.isArray(label) ? snippet : label;
   }
 
@@ -1159,9 +1173,9 @@
       notify?.(true);
     }
   }
-  function readChangeState(previous = items) {
+  function readChangeState() {
     return {
-      previous, index, labelProp: treeNodeLabelProp, titleRender: treeTitleRender,
+      previous: items, index, labelProp: treeNodeLabelProp, titleRender: treeTitleRender,
       strict: treeCheckStrictly, labeled, multiple: isMultiple, onChange
     };
   }
@@ -1172,23 +1186,25 @@
       return;
     }
 
-    const before = items;
-    const render = treeTitleRender;
+    const state = readChangeState();
+    const values = conduction ? formatted : raw;
+    const clearSearch = autoClear;
+    const { previous, labelProp, titleRender } = state;
     const nextItems = treeSelectLabels(
       raw.map(value => ({ value })),
-      index,
-      treeNodeLabelProp,
-      before,
-      render ? (node, fallback) => labelCache.forChange(render, node, fallback) : undefined
+      state.index,
+      labelProp,
+      previous,
+      titleRender ? (node, fallback) => labelCache.forChange(titleRender, node, fallback) : undefined
     );
-    internalValue = nextItems;
-    if (autoClear)
-      internalSearch = '';
-    if (!onChange) {
-      return;
+    if (!componentDestroyed) {
+      internalValue = nextItems;
+      if (clearSearch) {
+        internalSearch = '';
+      }
     }
-    const values = conduction ? formatted : raw;
-    notifyChange(values, readChangeState(before), triggerValue);
+
+    notifyChange(values, state, triggerValue);
   }
   function notifyChange(
     values: TreeSelectRawValue[],
@@ -1866,7 +1882,15 @@
     [data-ant-tree-choice-source-theme]:has(.clear) .suffix { opacity:0; }
   }
 </style>
-{#snippet labelNode(item:TreeSelectLabeledValue, tag = false)}{#if treeTitleRender && index.values.has(item.value)}{@render treeTitleRender(index.values.get(item.value)!)}{:else}<TreeTitle value={tag ? treeSelectTagText(item.label ?? item.value, maxTagTextLength) : item.label ?? item.value} node={index.values.get(item.value) ?? {}} />{/if}{/snippet}
+{#snippet labelNode(item: TreeSelectLabeledValue, tag = false)}
+  {@const node = index.values.get(item.value)}
+  {#if titleSnippet && node}
+    {@render titleSnippet(node)}
+  {:else}
+    {@const label = item.label ?? item.value}
+    <TreeTitle value={tag ? treeSelectTagText(label, maxTagTextLength) : label} node={node ?? {}} />
+  {/if}
+{/snippet}
 {#snippet restLabel()}
   {#if typeof maxTagPlaceholder === 'function'}{#each omittedTags.pending as binding (binding)}
     <SelectLabelBinding {...binding} />{/each}{@render maxTagPlaceholder(omittedTags.records)}
@@ -1883,8 +1907,14 @@
   {/if}
 {/snippet}
 {#snippet panelTitle(node:TreeDataNode)}
-  {@const original = filteredIndex.values.get(node.key as TreeSelectRawValue)}
-  {#if treeTitleRender && original}{@render treeTitleRender(original)}{/if}
+  {@const original = typeof node.key === 'bigint' ? undefined : filteredIndex.values.get(node.key)}
+  {#if original}
+    {#if titleSnippet}
+      {@render titleSnippet(original)}
+    {:else if titleProducer}
+      <RenderContent value={titleProducer.render(original)} />
+    {/if}
+  {/if}
 {/snippet}
 {#snippet panelSwitcher(node: TreeEventNode)}
   <TreeTitle value={resolvedSwitcher} {node} />
@@ -2010,7 +2040,7 @@
           <span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render tagLabel()}</span>{#if !blocked && !item.disabled}
             <button type="button" data-ant-tree-choice-selection-item-remove
               class={[`${prefix}-selection-item-remove`, classes.itemRemove]} style={css.itemRemove}
-              aria-label={`${config.locale.removeText ?? 'Remove'} ${tagText(item)}`}
+              aria-label={`${config.locale.removeText ?? 'Remove'} ${tagRemoveText(item)}`}
               onpointerdown={event => event.preventDefault()} onclick={() => choose(item.value, 'selection')}>
               {#if removeIcon === undefined}<Icon name="close" iconName="close" />
               {:else}<RenderContent value={removeIcon ?? '×'} />{/if}
@@ -2048,7 +2078,7 @@
       {:else}{@render restItem()}{/if}
     {/if}
     {:else if renderInput && display[0]}<span style:visibility={canSearch && search ? 'hidden' : undefined}>{@render labelNode(display[0])}</span>
-    {:else if (!visible || !canSearch) && (treeTitleRender || typeof display[0]?.label==='function' || Array.isArray(display[0]?.label)) && display[0]}<span class="single-snippet">{@render labelNode(display[0])}</span>{/if}
+    {:else if (!visible || !canSearch) && (titleSnippet || typeof display[0]?.label==='function' || Array.isArray(display[0]?.label)) && display[0]}<span class="single-snippet">{@render labelNode(display[0])}</span>{/if}
     {#if renderInput}{#if isMultiple}<span data-ant-tree-choice-input-suffix
       class={componentResponsive ? `${prefix}-content-item ${prefix}-content-item-suffix` : undefined}
       style:order={componentResponsive ? (componentOverflow?.omittedStart ?? 1) - 1 : undefined}

@@ -1,4 +1,6 @@
+// Хранит привязки Snippet к узлам. Вычисленные подписи передаёт как данные.
 import { mount, unmount, type Snippet } from 'svelte';
+import type { TreeTitleRender } from '../tree/tree.types';
 import SelectLabelBinding, {
   type SelectLabelBindingProps
 } from '../select/SelectLabelBinding.svelte';
@@ -27,7 +29,11 @@ export function createTreeSelectLabelCache<Data extends object>() {
 
   return {
     original,
-    forChange(renderer: Snippet<[Data]>, data: Data, fallback: TreeSelectLabel): Snippet {
+    forChange(renderer: TreeTitleRender<Data>, data: Data, fallback: TreeSelectLabel): TreeSelectLabel {
+      if (typeof renderer !== 'function') {
+        return renderer.render(data);
+      }
+
       const raw = original(fallback);
       const cached = get(renderer, data, raw);
       if (cached) {
