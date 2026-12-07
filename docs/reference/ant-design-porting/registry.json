@@ -17787,7 +17787,23 @@
             "tests/package/transfer/transfer.ssr.test.ts",
             "tests/browser/transfer/transfer.spec.ts"
           ],
-          "note": "Children получает данные/selection/semantic slots и callbacks; footer — полные list props и физическую сторону. Actions snippet получает handlers/disabled/icon вместо cloneElement; descriptor сохраняет собственный disabled/onClick. PreventDefault не отменяет перенос. Extra actions учитывают oneWay. Наличие footer/children snippet задаёт layout даже при пустом содержимом — явная Svelte adaptation."
+          "note": "Children получает данные/selection/semantic slots и callbacks; footer — полные list props и физическую сторону. Actions snippet получает handlers/disabled/icon вместо cloneElement; descriptor сохраняет собственный disabled/onClick. PreventDefault не отменяет перенос. Extra actions учитывают oneWay. Наличие footer/children snippet задаёт layout даже при пустом содержимом. Renderer-объект определяет наличие области по возвращённому значению."
+        },
+        {
+          "id": "list-footer-renderers",
+          "title": "Computed list bodies and footers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/transfer/transfer.types.ts",
+            "src/lib/transfer/TransferSection.svelte",
+            "tests/browser/fixtures/ant-design-transfer-section-renderers-capture.mjs",
+            "tests/reference/ant-design-transfer-section-renderers-reference.json",
+            "tests/package/transfer/transfer-section-renderers.ssr.test.ts",
+            "tests/browser/transfer/transfer-section-renderers.spec.ts",
+            "docs/reference/components/transfer.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures cover 22 SSR cases and browser interactions in a two-list RTL Transfer and standalone Transfer.List. SSR compares record preparation, footer, count label, and body order, generic record identity, callback context, falsy fallbacks, and truthy empty containers. The root disables pagination while children is supplied. Standalone pagination returns on fallback and resets after the custom body. Browser checks compare filtering, keyboard selection, callbacks, and search focus. Strict hydration retains the authored buttons and footer wrappers. Direct snippets continue to reserve their area."
         },
         {
           "id": "structured-labels-actions",
@@ -17835,7 +17851,7 @@
             "tests/browser/transfer/transfer-compound.spec.ts",
             "docs/reference/components/transfer.md"
           ],
-          "note": "Independent members reuse Transfer's list, search, and move controls. The 6.6.8 UMD reference covers member names, SSR state, controlled and uncontrolled search, clear focus, list filter and selection, disabled actions, RTL icons, and custom/move callback order. List and Operation accept CSS text and objects. Body and footer snippets receive resolved CSS text."
+          "note": "Independent members reuse Transfer's list, search, and move controls. The 6.6.8 UMD reference covers member names, SSR state, controlled and uncontrolled search, clear focus, list filter and selection, disabled actions, RTL icons, and custom/move callback order. List and Operation accept CSS text and objects. Body and footer renderers receive resolved CSS text."
         },
         {
           "id": "css-object-styles",
@@ -17857,7 +17873,7 @@
           "evidence": [
             "docs/reference/components/transfer.md"
           ],
-          "note": "React-specific refs/dev warnings не переносятся дословно. ReactNode callbacks/cloneElement заменены явно описанными snippets/handlers; v1-ready не означает завершение полного React API."
+          "note": "React-specific refs и dev warnings сохраняются только в исходном React API. Клонирование React-элементов для actions выражено через snippets/handlers. Вычисляемые children, renderList и footer учтены отдельно."
         },
         {
           "id": "render-empty",

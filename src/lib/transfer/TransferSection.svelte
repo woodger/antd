@@ -1,6 +1,5 @@
 <script lang="ts" generics="RecordType extends object">
   import { untrack } from 'svelte';
-  import type { Snippet } from 'svelte';
   import type { DropdownItem } from '../dropdown/dropdown.types';
   import type { InputChangeEvent } from '../input/input.types';
   import type {
@@ -18,14 +17,12 @@
   import RenderContent from '../RenderContent.svelte';
   import type { RenderEmptyContent } from '../types';
 
-  let { section, children, footer }: {
-    section: TransferSectionInput<RecordType>;
-    children?: Snippet<[TransferListBodyProps<RecordType>]>;
-    footer?: Snippet<[TransferListProps<RecordType>, { direction: 'left' | 'right'; }]>;
-  } = $props();
+  let { section }: { section: TransferSectionInput<RecordType>; } = $props();
+  let renderList = $derived(section.renderList);
+  let footer = $derived(section.footer);
   let sectionStyle = $derived(inlineStyleText(section.style, section.styles.section) || undefined);
   let styles = $derived(transferSectionStyleText(section.styles));
-  let snippetSection: TransferListProps<RecordType> = $derived.by(() => {
+  let listProps: TransferListProps<RecordType> = $derived.by(() => {
     const { style, styles: _styles, ...props } = section;
     const styleProp = Object.hasOwn(section, 'style') ? {
       style: style == null ? undefined : inlineStyleText(style)
@@ -53,10 +50,8 @@
   let current = $derived(getPaginationState(rows.length, page, pageSize).current);
   let visibleRows = $derived(section.pagination
     ? rows.slice((current - 1) * pageSize, current * pageSize) : rows);
-  let currentKeys = $derived(children ? [] : visibleRows
-    .filter(row => !transferDisabled(row.item)).map(row => transferKey(row.item)));
   let customProps: TransferListBodyProps<RecordType> = $derived.by(() => {
-    const { checkedKeys, handleClear, handleFilter, ...props } = snippetSection;
+    const { checkedKeys, handleClear, handleFilter, ...props } = listProps;
     return {
       ...props,
       filteredItems: filtered,
@@ -65,12 +60,39 @@
       onItemSelect: (key, selected) => section.onItemSelect(key, selected)
     };
   });
+  let footerContent = $derived.by(() => {
+    if (!footer || typeof footer === 'function') {
+      return undefined;
+    }
+
+    // React подготавливает отфильтрованные строки до вызова footer.
+    void rows;
+
+    return footer.render(listProps, { direction: listProps.direction });
+  });
+  let hasFooter = $derived(typeof footer === 'function' || Boolean(footerContent));
   let hasCustomLabel = $derived(section.selectAllLabel !== undefined
     && section.selectAllLabel !== null && section.selectAllLabel !== false
     && section.selectAllLabel !== '');
   let label = $derived(typeof section.selectAllLabel === 'function'
     ? section.selectAllLabel({ selectedCount, totalCount: filtered.length })
     : section.selectAllLabel);
+  let bodyContent = $derived.by(() => {
+    if (!renderList || typeof renderList === 'function') {
+      return undefined;
+    }
+
+    // Подвал и счётчик вычисляются раньше списка, с собственными зависимостями.
+    untrack(() => {
+      void footerContent;
+      void label;
+    });
+
+    return renderList.render(customProps);
+  });
+  let hasCustomBody = $derived(typeof renderList === 'function' || Boolean(bodyContent));
+  let currentKeys = $derived(hasCustomBody ? [] : visibleRows
+    .filter(row => !transferDisabled(row.item)).map(row => transferKey(row.item)));
   let empty: RenderEmptyContent = $derived.by(() => {
     const content = section.notFoundContent;
     return Array.isArray(content) ? content[section.direction === 'left' ? 0 : 1] : content;
@@ -93,7 +115,7 @@
 
   $effect(() => {
     // An empty result or custom body unmounts upstream ListBody together with page and pageSize.
-    if (children || rows.length === 0) {
+    if (hasCustomBody || rows.length === 0) {
       page = 1;
       localSize = 10;
     }
@@ -172,7 +194,7 @@
 
 <div class={[`${section.prefixCls}-section`, section.classNames.section,
     section.pagination && `${section.prefixCls}-section-with-pagination`,
-    footer && `${section.prefixCls}-section-with-footer`]} style={sectionStyle}>
+    hasFooter && `${section.prefixCls}-section-with-footer`]} style={sectionStyle}>
   <div class={[`${section.prefixCls}-list-header`, section.classNames.header]}
     style={styles.header}>
     {#if section.showSelectAll !== false}
@@ -214,9 +236,10 @@
         />
       </div>
     {/if}
-    {#if children}
+    {#if hasCustomBody}
       <div class={`${section.prefixCls}-list-body-customize-wrapper`}>
-        {@render children(customProps)}
+        {#if typeof renderList === 'function'}{@render renderList(customProps)}
+        {:else}<RenderContent value={bodyContent} />{/if}
       </div>
     {:else if rows.length === 0}
       <div class={`${section.prefixCls}-list-body-not-found`}>
@@ -265,9 +288,12 @@
       {/if}
     {/if}
   </div>
-  {#if footer}
+  {#if hasFooter}
     <div class={[`${section.prefixCls}-list-footer`, section.classNames.footer]}
-      style={styles.footer}>{@render footer(snippetSection, { direction: section.direction })}</div>
+      style={styles.footer}>
+      {#if typeof footer === 'function'}{@render footer(listProps, { direction: section.direction })}
+      {:else}<RenderContent value={footerContent} />{/if}
+    </div>
   {/if}
 </div>
 

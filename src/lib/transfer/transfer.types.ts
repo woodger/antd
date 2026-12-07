@@ -142,6 +142,21 @@ export interface TransferOperationProps {
 export type TransferSelectAllLabel = Exclude<RenderEmptyContent, Snippet>
   | ((info: { selectedCount: number; totalCount: number; }) => RenderEmptyContent);
 
+/** A snippet owns the list body. A falsy producer result uses the default body. */
+export type TransferListRenderer<RecordType extends object = TransferItem> =
+  Snippet<[TransferListBodyProps<RecordType>]>
+  | { render: (props: TransferListBodyProps<RecordType>) => RenderEmptyContent; };
+
+/** A snippet owns the footer. A falsy producer result omits it. */
+export type TransferFooterRenderer<RecordType extends object = TransferItem> =
+  Snippet<[TransferListProps<RecordType>, { direction: TransferDirection; }]>
+  | {
+    render: (
+      props: TransferListProps<RecordType>,
+      info: { direction: TransferDirection; }
+    ) => RenderEmptyContent;
+  };
+
 /** Props passed to the custom body. direction is physical and flips in RTL. */
 export interface TransferListBodyProps<RecordType extends object = TransferItem>
   extends TransferLocale {
@@ -163,8 +178,8 @@ export interface TransferListBodyProps<RecordType extends object = TransferItem>
   selectAllLabel?: TransferSelectAllLabel;
   selectionsIcon?: TransferContent;
   render?: (item: RecordType) => TransferRenderResult<RecordType>;
-  renderList?: Snippet<[TransferListBodyProps<RecordType>]>;
-  footer?: Snippet<[TransferListProps<RecordType>, { direction: TransferDirection; }]>;
+  renderList?: TransferListRenderer<RecordType>;
+  footer?: TransferFooterRenderer<RecordType>;
   filterOption?: TransferProps<RecordType>['filterOption'];
   onItemSelect: (
     key: TransferKey,
@@ -192,7 +207,7 @@ export type TransferSectionInput<RecordType extends object> =
     styles: TransferSectionSlots<CSSStyle>;
   };
 
-/** Standalone list props. Footer and body snippets receive the resolved disabled state. */
+/** Standalone list props. Footer and body renderers receive the resolved disabled state. */
 export interface TransferListComponentProps<
   RecordType extends { key: TransferKey; } = TransferItem & { key: TransferKey; }
 > extends Omit<TransferSectionInput<RecordType>, 'disabled'> {
@@ -231,8 +246,8 @@ export interface TransferProps<RecordType extends object = TransferItem> extends
   oneWay?: boolean;
   /** It doesn't work with children, as in Ant Design. @defaultValue false */
   pagination?: TransferPagination;
-  children?: Snippet<[TransferListBodyProps<RecordType>]>;
-  footer?: Snippet<[TransferListProps<RecordType>, { direction: TransferDirection; }]>;
+  children?: TransferListRenderer<RecordType>;
+  footer?: TransferFooterRenderer<RecordType>;
   disabled?: boolean;
   /** Empty string inherits FormItem; success/validating is saved as source classes. */
   status?: TransferStatus;

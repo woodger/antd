@@ -15,4 +15,4 @@
   });
 </script>
 
-<TransferSection {section} children={section.renderList} footer={section.footer} />
+<TransferSection {section} />

@@ -1,0 +1,1006 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1000,
+      "height": 740
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "serverDiagnostics": [["error","Warning: [antd: Transfer] `pagination` not support customize render list."]],
+  "ssr": [
+    {"profile":"rtl","mode":"undefined","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"null","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"false","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"zero","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"empty-string","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"true","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["",""],"footer":["",""],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"empty-array","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["",""],"footer":["",""],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"zero-array","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["0","0"],"footer":["0","0"],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"text","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["Authored content","Authored content"],"footer":["Authored content","Authored content"],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"body-only","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["0","0"],"footer":[],"footerClasses":0,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"footer-only","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":["Authored content","Authored content"],"footerClasses":2,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"standalone","mode":"undefined","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":0,"pagers":1}},
+    {"profile":"standalone","mode":"null","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":0,"pagers":1}},
+    {"profile":"standalone","mode":"false","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":0,"pagers":1}},
+    {"profile":"standalone","mode":"zero","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":0,"pagers":1}},
+    {"profile":"standalone","mode":"empty-string","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":0,"pagers":1}},
+    {"profile":"standalone","mode":"true","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[""],"footer":[""],"footerClasses":1,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"standalone","mode":"empty-array","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[""],"footer":[""],"footerClasses":1,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"standalone","mode":"zero-array","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":["0"],"footer":["0"],"footerClasses":1,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"standalone","mode":"text","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":["Authored content"],"footer":["Authored content"],"footerClasses":1,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"standalone","mode":"body-only","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":["0"],"footer":[],"footerClasses":0,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"standalone","mode":"footer-only","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[],"footer":["Authored content"],"footerClasses":1,"defaultLists":1,"emptyLists":0,"pagers":1}}
+  ],
+  "browser": [
+    {
+      "profile": "rtl",
+      "frames": [
+        {
+          "phase": "initial",
+          "customList": true,
+          "sections": [
+            {
+              "body": "Body right:queue:Alpha,queue:Beta,queue:Locked:0|Choose visible0",
+              "footer": "Footer right:3:0|0",
+              "footerClass": true,
+              "count": "1/3 records",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            },
+            {
+              "body": "Body left:archive:Target:|Choose visible0",
+              "footer": "Footer left:1:|0",
+              "footerClass": true,
+              "count": "1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": []
+        },
+        {
+          "phase": "filtered",
+          "customList": true,
+          "sections": [
+            {
+              "body": "Body right:queue:Beta:0|Choose visible0",
+              "footer": "Footer right:3:0|0",
+              "footerClass": true,
+              "count": "1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "Beta",
+                "focused": true
+              }
+            },
+            {
+              "body": "Body left:archive:Target:|Choose visible0",
+              "footer": "Footer left:1:|0",
+              "footerClass": true,
+              "count": "1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ]
+          ]
+        },
+        {
+          "phase": "selected",
+          "customList": true,
+          "sections": [
+            {
+              "body": "Body right:queue:Beta:0,b|Choose visible0",
+              "footer": "Footer right:3:0,b|0",
+              "footerClass": true,
+              "count": "1/1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "Beta",
+                "focused": false
+              }
+            },
+            {
+              "body": "Body left:archive:Target:|Choose visible0",
+              "footer": "Footer left:1:|0",
+              "footerClass": true,
+              "count": "1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "selection",
+              [
+                0,
+                "b"
+              ],
+              []
+            ]
+          ]
+        },
+        {
+          "phase": "custom-empty",
+          "customList": true,
+          "sections": [
+            {
+              "body": "Body right::0,b|Choose visible0",
+              "footer": "Footer right:3:0,b|0",
+              "footerClass": true,
+              "count": "0 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "absent",
+                "focused": true
+              }
+            },
+            {
+              "body": "Body left:archive:Target:|Choose visible0",
+              "footer": "Footer left:1:|0",
+              "footerClass": true,
+              "count": "1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "selection",
+              [
+                0,
+                "b"
+              ],
+              []
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ]
+          ]
+        },
+        {
+          "phase": "default-empty",
+          "customList": true,
+          "sections": [
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "0 record",
+              "defaultRows": [],
+              "empty": "No records",
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "absent",
+                "focused": true
+              }
+            },
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "1 record",
+              "defaultRows": [
+                [
+                  "Target",
+                  "Target",
+                  false,
+                  false
+                ]
+              ],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "selection",
+              [
+                0,
+                "b"
+              ],
+              []
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ]
+          ]
+        },
+        {
+          "phase": "default-rows",
+          "customList": true,
+          "sections": [
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "2/3 records",
+              "defaultRows": [
+                [
+                  "Alpha",
+                  "Alpha",
+                  true,
+                  false
+                ],
+                [
+                  "Beta",
+                  "Beta",
+                  true,
+                  false
+                ],
+                [
+                  "Locked",
+                  "Locked",
+                  false,
+                  true
+                ]
+              ],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": true
+              }
+            },
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "1 record",
+              "defaultRows": [
+                [
+                  "Target",
+                  "Target",
+                  false,
+                  false
+                ]
+              ],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "selection",
+              [
+                0,
+                "b"
+              ],
+              []
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ],
+            [
+              "search",
+              "left",
+              ""
+            ]
+          ]
+        },
+        {
+          "phase": "empty-wrappers",
+          "customList": true,
+          "sections": [
+            {
+              "body": "",
+              "footer": "",
+              "footerClass": true,
+              "count": "2/3 records",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": true
+              }
+            },
+            {
+              "body": "",
+              "footer": "",
+              "footerClass": true,
+              "count": "1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "selection",
+              [
+                0,
+                "b"
+              ],
+              []
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ],
+            [
+              "search",
+              "left",
+              ""
+            ]
+          ]
+        },
+        {
+          "phase": "default-restored",
+          "customList": true,
+          "sections": [
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "2/3 records",
+              "defaultRows": [
+                [
+                  "Alpha",
+                  "Alpha",
+                  true,
+                  false
+                ],
+                [
+                  "Beta",
+                  "Beta",
+                  true,
+                  false
+                ],
+                [
+                  "Locked",
+                  "Locked",
+                  false,
+                  true
+                ]
+              ],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": true
+              }
+            },
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "1 record",
+              "defaultRows": [
+                [
+                  "Target",
+                  "Target",
+                  false,
+                  false
+                ]
+              ],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "selection",
+              [
+                0,
+                "b"
+              ],
+              []
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ],
+            [
+              "search",
+              "left",
+              ""
+            ]
+          ]
+        },
+        {
+          "phase": "custom-restored",
+          "customList": true,
+          "sections": [
+            {
+              "body": "Body right:queue:Alpha,queue:Beta,queue:Locked:0,b|Choose visible0",
+              "footer": "Footer right:3:0,b|0",
+              "footerClass": true,
+              "count": "2/3 records",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "",
+                "focused": true
+              }
+            },
+            {
+              "body": "Body left:archive:Target:|Choose visible0",
+              "footer": "Footer left:1:|0",
+              "footerClass": true,
+              "count": "1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "selection",
+              [
+                0,
+                "b"
+              ],
+              []
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ],
+            [
+              "search",
+              "left",
+              ""
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "profile": "standalone",
+      "frames": [
+        {
+          "phase": "initial",
+          "customList": false,
+          "sections": [
+            {
+              "body": "Body left:queue:Alpha,queue:Beta,queue:Locked,archive:Target:0|Choose visible0",
+              "footer": "Footer left:4:0|0",
+              "footerClass": true,
+              "count": "1/4 records",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": []
+        },
+        {
+          "phase": "filtered",
+          "customList": false,
+          "sections": [
+            {
+              "body": "Body left:queue:Beta:0|Choose visible0",
+              "footer": "Footer left:4:0|0",
+              "footerClass": true,
+              "count": "1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "Beta",
+                "focused": true
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ]
+          ]
+        },
+        {
+          "phase": "selected",
+          "customList": false,
+          "sections": [
+            {
+              "body": "Body left:queue:Beta:0,b|Choose visible0",
+              "footer": "Footer left:4:0,b|0",
+              "footerClass": true,
+              "count": "1/1 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "Beta",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "item",
+              "b",
+              true,
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "phase": "custom-empty",
+          "customList": false,
+          "sections": [
+            {
+              "body": "Body left::0,b|Choose visible0",
+              "footer": "Footer left:4:0,b|0",
+              "footerClass": true,
+              "count": "0 record",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "absent",
+                "focused": true
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "item",
+              "b",
+              true,
+              true,
+              true
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ]
+          ]
+        },
+        {
+          "phase": "default-empty",
+          "customList": false,
+          "sections": [
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "0 record",
+              "defaultRows": [],
+              "empty": "No records",
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "absent",
+                "focused": true
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "item",
+              "b",
+              true,
+              true,
+              true
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ]
+          ]
+        },
+        {
+          "phase": "default-rows",
+          "customList": false,
+          "sections": [
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "2/4 records",
+              "defaultRows": [
+                [
+                  "Alpha",
+                  "Alpha",
+                  true,
+                  false
+                ]
+              ],
+              "empty": null,
+              "page": "1",
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": true
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "item",
+              "b",
+              true,
+              true,
+              true
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ],
+            [
+              "search",
+              "left",
+              ""
+            ]
+          ]
+        },
+        {
+          "phase": "second-page",
+          "customList": false,
+          "sections": [
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "2/4 records",
+              "defaultRows": [
+                [
+                  "Beta",
+                  "Beta",
+                  true,
+                  false
+                ]
+              ],
+              "empty": null,
+              "page": "2",
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "item",
+              "b",
+              true,
+              true,
+              true
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ],
+            [
+              "search",
+              "left",
+              ""
+            ]
+          ]
+        },
+        {
+          "phase": "empty-wrappers",
+          "customList": false,
+          "sections": [
+            {
+              "body": "",
+              "footer": "",
+              "footerClass": true,
+              "count": "2/4 records",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "item",
+              "b",
+              true,
+              true,
+              true
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ],
+            [
+              "search",
+              "left",
+              ""
+            ]
+          ]
+        },
+        {
+          "phase": "default-restored",
+          "customList": false,
+          "sections": [
+            {
+              "body": null,
+              "footer": null,
+              "footerClass": false,
+              "count": "2/4 records",
+              "defaultRows": [
+                [
+                  "Alpha",
+                  "Alpha",
+                  true,
+                  false
+                ]
+              ],
+              "empty": null,
+              "page": "1",
+              "buttonDisabled": null,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "item",
+              "b",
+              true,
+              true,
+              true
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ],
+            [
+              "search",
+              "left",
+              ""
+            ]
+          ]
+        },
+        {
+          "phase": "custom-restored",
+          "customList": false,
+          "sections": [
+            {
+              "body": "Body left:queue:Alpha,queue:Beta,queue:Locked,archive:Target:0,b|Choose visible0",
+              "footer": "Footer left:4:0,b|0",
+              "footerClass": true,
+              "count": "2/4 records",
+              "defaultRows": [],
+              "empty": null,
+              "page": null,
+              "buttonDisabled": false,
+              "search": {
+                "value": "",
+                "focused": false
+              }
+            }
+          ],
+          "events": [
+            [
+              "search",
+              "left",
+              "Beta"
+            ],
+            [
+              "item",
+              "b",
+              true,
+              true,
+              true
+            ],
+            [
+              "search",
+              "left",
+              "absent"
+            ],
+            [
+              "search",
+              "left",
+              ""
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    }
+  ]
+}

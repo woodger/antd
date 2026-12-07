@@ -1299,6 +1299,8 @@ export type {
   TransferListProps,
   TransferListComponentProps,
   TransferListBodyProps,
+  TransferListRenderer,
+  TransferFooterRenderer,
   TransferSlots,
   TransferSectionSlots,
   TransferSemantic,

@@ -105,14 +105,22 @@ Paging arrows and ellipses follow `ConfigProvider.iconPrefixCls`.
 all leave disabled rows in place. `showSelectAll=false` hides header
 controls while retaining the count.
 
-The `children` Snippet receives `dataSource`, `filteredItems`,
-`filteredRenderItems`, `selectedKeys`, `direction`, `disabled`,
-semantic slots, and the callbacks `onItemSelect`, `onItemSelectAll`,
-`onItemRemove`, and `onScroll`. With `children`, built-in pagination
-is off. The `footer` Snippet receives the full list props and
-`{ direction }`. The presence of a `children` or `footer` Snippet
-determines layout even when its contents are empty. It replaces the
-truthiness check of the returned ReactNode.
+`children` accepts a Svelte Snippet or `{ render(props) { ... } }`.
+Both receive `dataSource`, `filteredItems`, `filteredRenderItems`,
+`selectedKeys`, `direction`, `disabled`, semantic slots, and the
+callbacks `onItemSelect`, `onItemSelectAll`, `onItemRemove`, and `onScroll`.
+`footer` accepts a Snippet or `{ render(props, info) { ... } }` and
+receives the full list props and `{ direction }`.
+
+A Snippet reserves its layout even when empty. A `render` method can
+return text, numbers, snippets, or nested arrays. Falsy results such as
+`null`, `false`, `0`, and `''` restore the default body or omit the
+footer. A truthy result reserves the custom area, including an empty array.
+Transfer disables built-in pagination while `children` is supplied,
+including when the renderer falls back to the default body.
+
+[SSR reference](../../../tests/reference/ant-design-transfer-section-renderers-reference.json) ·
+[Browser tests](../../../tests/browser/transfer/transfer-section-renderers.spec.ts)
 
 `titles` and `locale.titles` accept nested arrays of text, numbers, and
 snippets. Provide `titles` to set both list headings directly.
@@ -240,12 +248,13 @@ component.
 - `Transfer.List` takes `TransferListComponentProps<RecordType>`. Pass records
   with keys in `dataSource`, maintain `checkedKeys` through `onItemSelect` and
   `onItemSelectAll`, and use `handleFilter` and `handleClear` to observe its
-  local search. `renderList` and `footer` are Svelte snippets. The footer still
-  receives `TransferListProps<RecordType>` with a resolved boolean `disabled`.
-  Both snippets receive resolved style values as CSS text. `styles.section`
-  takes precedence over `style`. The list uses the supplied
-  `prefixCls` and semantic slots. Full Transfer layout styles are scoped to
-  the Transfer root, so a custom layout supplies its own container styles.
+  local search. `renderList` and `footer` accept Snippets and `render` objects.
+  A falsy `renderList` result restores the default list and its pagination.
+  The footer receives `TransferListProps<RecordType>` with a resolved boolean
+  `disabled`. Both renderers receive resolved style values as CSS text.
+  `styles.section` takes precedence over `style`. The list uses the supplied
+  `prefixCls` and semantic slots. Full Transfer layout styles are scoped to the
+  Transfer root, so a custom layout supplies its own container styles.
 - `Transfer.Search` takes `TransferSearchProps`. `prefixCls` adds a class to
   the outer Input. `onChange` receives an `InputChangeEvent` on edits.
   Clearing calls `handleClear` and restores editor focus. Supply `value` to
