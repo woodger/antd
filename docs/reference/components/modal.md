@@ -171,7 +171,7 @@ preserve DOM, drafts, selection, and focus.
 
 Without mount settings, Modal renders a closed dialog and
 its ordinary or Snippet content, including in SSR. A computed
-`modalRender` waits for the first open, as in Ant Design 6.6.8.
+`modalRender` or `footer` waits for the first open, as in Ant Design 6.6.8.
 Svelte `forceRender={false}` enables lazy mounting for any content.
 `forceRender={true}` mounts the panel
 ahead of time. `destroyOnHidden` delays first mount until opening
@@ -183,9 +183,9 @@ A lazy panel retains its last authored title, body, close icon,
 footer, and action content while it stays mounted after closing.
 State inside mounted Snippets stays reactive. Eager panels continue
 to render new content while closed, including the Svelte default
-for ordinary and Snippet content. A lazy computed renderer continues
-to evaluate updates while closed. Its last visible result stays in the
-container until reopening.
+for ordinary and Snippet content. A lazy computed `modalRender`
+continues to evaluate updates while closed.
+Its last visible result stays in the container until reopening.
 [React array measurements](../../../tests/browser/fixtures/ant-design-modal-arrays-reference.json)
 
 The panel scales from 0.2 to 1 on opening and reverses on close.
@@ -271,6 +271,29 @@ includes an element with class suffix `-confirm-btns`. Direct
 content renders after the confirmation body. A Snippet that
 places buttons individually supplies its own group markup. Cancel
 appears when `okCancel` allows it.
+
+A computed footer accepts an object implementing `ModalFooterRenderer`.
+Return a Snippet, scalar, or nested array from `render`.
+
+```ts
+const footer: ModalFooterRenderer = {
+  render(_defaultFooter, { OkBtn, CancelBtn }) {
+    return [OkBtn, 0, CancelBtn];
+  }
+};
+```
+
+The method receives the original button group and individual button Snippets.
+Each button keeps its confirmation or cancellation action, including pending
+Promise handling. Contextual and static confirmations wrap the computed result
+in `-confirm-btns`. Returning `null` empties the wrapper.
+
+A closed lazy panel keeps the last visible result and pauses the footer
+method until reopening. `forceRender={true}` lets the footer update while
+closed. The `loading` skeleton removes the footer and pauses the method.
+Native SSR renders the footer for an open or forced panel. The React
+portal defers rendering to the client.
+[React measurements](../../../tests/reference/ant-design-modal-footer-render-reference.json) · [Chromium](../../../tests/browser/modal/modal-footer-render.spec.ts) · [SSR and types](../../../tests/package/modal/modal-footer-render.ssr.test.ts)
 
 The ordinary Modal footer resets the inherited disabled setting and
 keeps the configured size. Explicit Button `disabled` and Modal button

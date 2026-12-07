@@ -37,6 +37,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support computed Image progress and overrides of the default loading rail.
 - Support computed Image preview content, toolbar copies, and group counters.
 - Support computed Modal and Drawer renderers with copies of the default panel.
+- Support computed Modal footers with the original confirmation and cancellation buttons.
 
 ## [0.1.6]
 

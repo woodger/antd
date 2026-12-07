@@ -30646,6 +30646,24 @@
           "note": "Under a disabled small ConfigProvider, the Ant Design 6.6.8 body control remains disabled and the footer inherits the size with disabled set to false. Custom and standard actions use the enabled scope, while explicit disabled controls stay disabled. The context boundary adds no DOM wrapper."
         },
         {
+          "id": "computed-modal-footer",
+          "title": "Computed Modal footers with the original actions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/modal/Modal.svelte",
+            "src/lib/modal/ModalConfirmation.svelte",
+            "src/lib/modal/ModalComputedFooter.svelte",
+            "src/lib/modal/modal.types.ts",
+            "tests/browser/fixtures/ant-design-modal-footer-render-capture.mjs",
+            "tests/reference/ant-design-modal-footer-render-reference.json",
+            "tests/browser/modal/modal-footer-render.spec.ts",
+            "tests/package/modal/modal-footer-render.ssr.test.ts",
+            "docs/reference/components/modal.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 captures cover the original footer, reordered buttons, null and zero results, lazy and forced hidden updates, loading, and contextual and static confirmations with a pending action. The lazy panel retains the last visible result and skips the footer renderer while closed. Native SSR renders open or forced footers, and strict hydration retains the forced footer and its buttons."
+        },
+        {
           "id": "native-zero-title",
           "title": "Numeric title=0 is displayed",
           "state": "partial",

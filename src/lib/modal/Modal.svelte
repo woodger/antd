@@ -32,6 +32,7 @@
   import { getPopupActiveElement, isPopupFocusWithin } from '../popup/popup.dom';
   import type { ModalButtonProps, ModalContent, ModalProps as ModalComponentProps } from './modal.types';
   import ModalActionButton from './ModalActionButton.svelte';
+  import ModalComputedFooter, { isModalFooterRenderer } from './ModalComputedFooter.svelte';
   import ModalFooterScope from './ModalFooterScope.svelte';
   import CloseOutlined from '../icon/CloseOutlined.svelte';
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';
@@ -185,7 +186,9 @@
   const maskLeaving = $derived(maskMotion.phase === 'leave');
   const modalRenderer = $derived(typeof modalRender === 'function' ? undefined : modalRender);
   // У сниппетов сохраняется прежний eager SSR. Вычисляемый рендер ждёт открытия или forceRender.
-  const preload = $derived(forceRender ?? (destroyOnHidden === undefined && !modalRenderer));
+  const preload = $derived(forceRender ?? (
+    destroyOnHidden === undefined && !modalRenderer && !isModalFooterRenderer(footer)
+  ));
   const renderPanel = $derived(open || presented || preload || (visited && !destroyOnHidden));
   const renderDialog = $derived(renderPanel || maskLeaving);
   const panelNodeProps = $derived<DialogPanelNodeProps>({
@@ -205,6 +208,7 @@
     title,
     children,
     footer,
+    loading,
     close: closeControl,
     okText,
     cancelText,
@@ -217,6 +221,7 @@
   let retainedPanel = $state.raw<typeof livePanel>();
   const cacheContent = $derived(!open && !preload && visited);
   const sections = $derived(cacheContent ? retained ?? authored : authored);
+  const panelLoading = $derived(isModalFooterRenderer(sections.footer) ? sections.loading : loading);
   const panel = $derived(cacheContent && (modalRenderer || retainedPanel?.computed)
     ? retainedPanel ?? livePanel
     : livePanel);
@@ -267,6 +272,7 @@
       title: captureRenderContent(current.title),
       children: captureRenderContent(current.children),
       footer: Array.isArray(current.footer) ? captureRenderContent(current.footer) : current.footer,
+      loading: current.loading,
       close: close && { ...close, icon: savedCloseIcon },
       okText: captureRenderContent(current.okText),
       cancelText: captureRenderContent(current.cancelText),
@@ -922,7 +928,7 @@
     {/if}
     <div {...body.attributes} data-ant-modal-body class={body.classes}
       style={inlineStyleText(body.style) || undefined}>
-      {#if loading}
+      {#if panelLoading}
         <Skeleton active title={false} paragraph={{ rows: 4 }}
           rootClassName={`${componentPrefix}-body-skeleton`} />
       {:else if _renderSemanticContent}
@@ -931,7 +937,7 @@
         <RenderContent value={sections.children} />
       {/if}
     </div>
-    {#if sections.footer !== null && !loading}
+    {#if sections.footer !== null && !panelLoading}
       <div data-ant-modal-footer class={[`${componentPrefix}-footer`, classes.footer]}
         style={inlineStyleText(styles.footer) || undefined}>
         <ModalFooterScope>
@@ -939,6 +945,9 @@
             {@render defaultFooter()}
           {:else if typeof sections.footer === 'function'}
             {@render sections.footer(defaultFooter, { OkBtn, CancelBtn })}
+          {:else if isModalFooterRenderer(sections.footer)}
+            <ModalComputedFooter renderer={sections.footer} original={defaultFooter}
+              buttons={{ OkBtn, CancelBtn }} retain={cacheContent} />
           {:else}
             <RenderContent value={sections.footer} />
           {/if}

@@ -1153,7 +1153,7 @@ export type {
 } from './form/form.types';
 export type {
   ModalProps, ModalContent, ModalConfig, ModalMask, ModalMaskConfig, ModalFocusableConfig, ModalWidth,
-  ModalMousePosition, ModalButtonProps, ModalOkType, ModalFooterButtons, ModalFooter,
+  ModalMousePosition, ModalButtonProps, ModalOkType, ModalFooterButtons, ModalFooter, ModalFooterRenderer,
   ModalClosableConfig, ModalClosable, ModalSemanticName, ModalSemanticSlots, ModalSemantic,
   ModalWrapProps, ModalPartProps, ModalSurfaceProps, ModalLocale
 } from './modal/modal.types';
