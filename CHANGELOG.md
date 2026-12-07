@@ -16,6 +16,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support value-producing trigger text and panel composition in ColorPicker.
 - Support value-producing Table column renderers with raw values and conditional updates.
 - Support value-producing Table selection headers and cells.
+- Support value-producing Table title and footer panels and summary rows.
 
 ## [0.1.6]
 

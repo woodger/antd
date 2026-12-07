@@ -273,8 +273,13 @@
   );
   let panelData = $derived(pageRows.map(row => row.record));
   const summaryRender = $derived(typeof summary === 'function' ? summary : summary?.render);
+  const summaryContent = $derived(
+    summary && typeof summary === 'object' && !summaryRender && 'renderContent' in summary
+      ? summary.renderContent(panelData) : undefined
+  );
+  const hasSummary = $derived(Boolean(summaryRender || summaryContent));
   const summaryPlacement = $derived.by(() => {
-    if (!summaryRender) {
+    if (!hasSummary) {
       return undefined;
     }
 
@@ -558,7 +563,7 @@
   });
   // Custom summary rows keep their native semantics and their own attributes.
   const virtualRowIndices = $derived(
-    scrollport.active && !expandedRowRender && !mergedRows.length && !summaryRender
+    scrollport.active && !expandedRowRender && !mergedRows.length && !hasSummary
   );
   const inlineHeaderCount = $derived(splitBands ? 0 : headerCount);
   const emptyCell = resolveTableCell();
@@ -908,7 +913,7 @@
     const disconnect = observeTableLayout({
       table: element, viewport, fixed, stickyHeader,
       hasBodyRows: (!showHeader || separate) && scrollport.rows.length > 0,
-      measureColumns: separate || (showHeader ? hasHeaderProps : hasCellProps || Boolean(summaryRender)),
+      measureColumns: separate || (showHeader ? hasHeaderProps : hasCellProps || hasSummary),
       onMeasure: separate ? readBodyLayout : undefined
     });
     return () => {
@@ -2009,9 +2014,10 @@
 {/snippet}
 
 {#snippet tableSummary(fixed: 'top' | 'bottom' | undefined)}
-  {#if summaryRender}
+  {#if hasSummary}
     <tfoot data-ant-table-part="summary" data-fixed={fixed} class={`${prefix}-summary`}>
-      {@render summaryRender(panelData)}
+      {#if summaryRender}{@render summaryRender(panelData)}
+      {:else}<RenderContent value={summaryContent} />{/if}
     </tfoot>
   {/if}
 {/snippet}
@@ -2266,8 +2272,10 @@
       showHeader === false && !title && `${prefix}-no-header`,
       !visibleRows.length && `${prefix}-empty`
     ]}>
-    {#if title}<div class={[`${prefix}-title`, classes.title]}
-      style={slots.title}>{@render title(panelData)}</div>{/if}
+    {#if title}<div class={[`${prefix}-title`, classes.title]} style={slots.title}>
+      {#if typeof title === 'function'}{@render title(panelData)}
+      {:else}<RenderContent value={title.render(panelData)} />{/if}
+    </div>{/if}
     <div bind:this={tableSection} class={[
       `${prefix}-container`,
       scrollport.active && 'table-virtual-container',
@@ -2332,8 +2340,10 @@
           onScroll={dragStickyScrollbar} onMoving={scrollport.dragScrollbar} />
       {/if}
     </div>
-    {#if footer}<div class={[`${prefix}-footer`, classes.footer]}
-      style={slots.footer}>{@render footer(panelData)}</div>{/if}
+    {#if footer}<div class={[`${prefix}-footer`, classes.footer]} style={slots.footer}>
+      {#if typeof footer === 'function'}{@render footer(panelData)}
+      {:else}<RenderContent value={footer.render(panelData)} />{/if}
+    </div>{/if}
   </div>
   {#if pagerPlacements.bottom}{@render tablePager(pagerPlacements.bottom)}{/if}
 {/snippet}

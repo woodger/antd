@@ -26293,6 +26293,22 @@
           "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона восьми профилей дают 32 состояния и восемь SSR структур. Column colSpan/rowSpan задают шапку, onHeaderCell переопределяет атрибуты и spans. onCell получает запись и индекс раскрытой страницы, render сохраняет индекс среди соседей. Обычные клетки используют colspan/rowspan, ноль скрывает ячейку. Виртуальное окно измеряет строки и подробности, в том числе под несколькими одновременными объединениями. Начала объединений сохраняются при уходе исходной строки выше окна, высота ограничивается текущей страницей. Нативные структурные ячейки сохраняют ширины в прямоугольном объединении. Проверяются RTL, закрепление, колбэки, hover и позиции по обеим осям. Строгая гидратация сохраняет редактор в обычной и виртуальной таблице, прокрутка виртуального окна сохраняет тот же сфокусированный узел."
         },
         {
+          "id": "panel-render-producers",
+          "title": "Value-producing Table title, footer and summary",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/table.types.ts",
+            "tests/reference/ant-design-table-panel-render-producer-reference.json",
+            "tests/browser/fixtures/ant-design-table-panel-render-producer-capture.mjs",
+            "tests/browser/table/table-panel-render-producer.spec.ts",
+            "tests/package/table/table-panel-render-producer.ssr.test.ts",
+            "tests/browser/fixtures/table-summary.types.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона React 6.6.8 и rc-table 1.11.1 сверяют данные title/footer/summary после пагинации, сортировки, фильтрации и очистки в трёх режимах размещения итогов. Проверены число 0, пустой footer, снятие summary и сохранение итогов по всей странице виртуальной таблицы. Native renderContent возвращает строки tfoot, fixed задаётся конфигурацией; строгая гидратация сохраняет редактор, фокус и выделение при обновлении данных."
+        },
+        {
           "id": "summary-sticky",
           "title": "Итоговые строки и закрепление при прокрутке",
           "state": "supported",

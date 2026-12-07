@@ -962,8 +962,10 @@ fixed header offsets and strict editor hydration.
 
 ## Title and footer panels
 
-`title` and `footer` take Snippets with a readonly array of
-current page records. In client mode, it is already filtered,
+`title` and `footer` take a Snippet or an object with a
+`render(data)` method. Both receive a readonly array of current page
+records. A method can return text, numbers, Snippets, or nested arrays.
+In client mode, the data is already filtered,
 sorted, and paginated. Without pagination, it is the full
 processed set. Server mode passes the supplied `dataSource`
 without repagination. An empty set passes `[]`.
@@ -978,9 +980,10 @@ without repagination. An empty set passes `[]`.
 ```
 
 Panels are inside `.ant-table` before and after the scroll
-container. Caption remains the native table caption. A supplied
-empty Snippet keeps the panel and its padding. Omitting the
-Snippet removes the panel. Footer uses `footerBg` and
+container. Caption remains the native table caption. A supplied renderer
+keeps the panel and its padding even when its result is empty. A result
+of `0` is visible. Omitting the renderer removes the panel.
+Footer uses `footerBg` and
 `footerColor`. Both panels use the current size's padding and
 font and the theme's border and radius. Page, sort, filter,
 loading, and theme changes preserve remaining Snippet content
@@ -991,7 +994,10 @@ and emit no extra `onChange`. The comparison uses
 
 `summary` receives the same readonly page records as `title`
 and `footer`. In virtual mode, it receives the whole page.
-The Snippet renders in `tfoot` of the shared table.
+The Snippet or `summary.renderContent(data)` result renders in `tfoot`.
+The method can return row Snippets, including nested arrays of rows.
+Put text and numbers inside `Table.Summary.Cell` to keep valid table markup.
+A result of `null`, `undefined`, or `false` omits the summary.
 `Table.Summary` groups rows, and `Table.Summary.Row` passes
 attributes and events to its `tr`.
 
@@ -1018,7 +1024,10 @@ the side shared by both outer columns of its `colSpan`.
 
 Use `summary={totals}` for a regular summary after rows or
 `summary={{ fixed: 'top', render: totals }}` to fix it below
-the header. `fixed: true` is equivalent to `'bottom'`. Fixing
+the header. A value-producing summary uses
+`summary={{ fixed: 'bottom', renderContent: page => page.length ? noteRow : null }}`
+where `noteRow` is a zero-argument row Snippet.
+`fixed: true` is equivalent to `'bottom'`. Fixing
 applies with `scroll.y` or `sticky`. Table receives the
 configuration so SSR can place the section. A top summary
 stays visible with the header hidden. A regular virtual table
@@ -1037,6 +1046,9 @@ an ordinary summary. Tests check native placement, keyboard
 access, and editor focus. [Measurements](../../../tests/browser/fixtures/ant-design-table-summary-reference.json) ·
 [Browser scenarios](../../../tests/browser/table/table-summary.spec.ts) · [Hydration](../../../tests/browser/table/table-summary-hydration.spec.ts) ·
 [SSR](../../../tests/package/table/table-summary.ssr.test.ts)
+
+[React panel renderer measurements](../../../tests/reference/ant-design-table-panel-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/table/table-panel-render-producer.spec.ts)
 
 ## Table prefixes
 

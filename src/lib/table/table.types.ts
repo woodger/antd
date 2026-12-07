@@ -444,6 +444,21 @@ export interface TableSummaryConfig<Row extends object> {
   render: Snippet<[data: readonly Row[]]>;
 }
 
+/** Authored rows for tfoot. Put cell contents inside a Table.Summary.Cell. */
+export type TableSummaryContent = Snippet | boolean | null | undefined | readonly TableSummaryContent[];
+
+/** Produces summary rows while Table owns their placement. */
+export interface TableSummaryContentConfig<Row extends object> {
+  fixed?: TableSummaryConfig<Row>['fixed'];
+  renderContent: (data: readonly Row[]) => TableSummaryContent;
+  render?: never;
+}
+
+/** Renders a panel with the processed records of the current page. */
+export type TablePanelRender<Row extends object> = Snippet<[data: readonly Row[]]> | {
+  render: (data: readonly Row[]) => RenderEmptyContent;
+};
+
 /** The absolute position or address of the current page line. top has priority. */
 export interface TableScrollConfig {
   top?: number;
@@ -628,11 +643,11 @@ export interface TableProps<Row extends object> extends AriaAttributes, TableDat
   bordered?: boolean;
   size?: ComponentSize;
   /** Panel in front of the table; receives sorted/filtered entries of the current page. */
-  title?: Snippet<[data: readonly Row[]]>;
+  title?: TablePanelRender<Row>;
   /** Panel after the table; receives the same page entries, including an empty array. */
-  footer?: Snippet<[data: readonly Row[]]>;
+  footer?: TablePanelRender<Row>;
   /** The final rows inside the table; get the records of the current page. */
-  summary?: Snippet<[data: readonly Row[]]> | TableSummaryConfig<Row>;
+  summary?: Snippet<[data: readonly Row[]]> | TableSummaryConfig<Row> | TableSummaryContentConfig<Row>;
   /** Composite label of the table. Null and undefined skip caption. */
   caption?: RenderEmptyContent;
   /** Local table labels and contents of an empty cell. */
