@@ -53,8 +53,21 @@ mark, step, min, or max in the original tie-breaking order.
 `step=null` allows only marks and endpoints, even without
 marks. `dots` adds visual divisions without restricting the value.
 `included=false` hides the track and active marks and dots.
-`track=false` hides only the track. A mark accepts text, a number,
-a Snippet, a nested read-only array of these values, or `{ label, style }`
+`track=false` hides only the track.
+
+`startPoint` sets the filled track's origin in value units and
+defaults to `min`. A Slider from `-100` to `100` with
+`startPoint={0}` fills between zero and the selected value.
+A finite origin can lie between steps or beyond the rail.
+Marks and dots still reflect the selected value from `min`.
+Range tracks connect neighboring handles. Changing the origin
+updates the drawing while the native input keeps its value and
+an active gesture continues.
+[React comparisons](../../../tests/reference/ant-design-slider-start-point-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-start-point.spec.ts)
+
+A mark accepts text, a number, a Snippet, a nested read-only array
+of these values, or `{ label, style }`
 with any of those labels and CSS text or an object.
 Both `dotStyle` and `activeDotStyle` accept these style formats or
 a function of the dot value. The active layer follows the base dot style.
@@ -95,8 +108,11 @@ prevents the drag. A label, FormItem, `aria-label`, or
 units. Focus stays on the input, and its visible thumb
 displays a keyboard focus ring.
 
-`orientation` accepts `horizontal` or `vertical`. Set a height for
-a vertical Slider, for example `style="height: 160px"`. `min`
+`orientation` accepts `horizontal` or `vertical` and takes precedence over
+`vertical`. With `orientation` omitted, `vertical={true}` selects the vertical
+axis in both single and range mode. Semantic callbacks receive the supplied
+`orientation` and the resolved boolean `vertical`. Set a height for a vertical
+Slider, for example `style="height: 160px"`. `min`
 is at the bottom by default. `reverse` changes direction.
 In a horizontal RTL Slider, minimum is on the right, and
 `reverse` flips it back. RTL leaves vertical direction intact.
@@ -104,6 +120,8 @@ Arrow keys follow the layout: Right moves the thumb right
 and Up moves it up. In horizontal mode, Up increases the
 number. It supports light and dark themes, primary colors,
 compact mode, and `prefers-reduced-motion`.
+[React orientation measurements](../../../tests/reference/ant-design-slider-orientation.json) ·
+[Browser comparison](../../../tests/browser/slider/slider-orientation.spec.ts)
 
 `disabled` inherits from Form, FormItem, and ConfigProvider.
 `disabled=false` overrides inheritance. Disabled removes the
@@ -195,6 +213,17 @@ report both the pointer and compatibility mouse events. A delayed
 request reads the current `open` and `tooltip.onOpenChange` when its
 timer fires. The owner can install the listener during the delay.
 [Delayed listener comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
+
+`tooltip.onPopupClick` receives clicks that reach a separate tooltip panel
+in single, active range, and pinned range modes. [Popup click rules](./tooltip.md#popup-clicks)
+
+A blur with a new focus target handles the close request during the event.
+A blur without a target uses the rendered close settings and checks that the
+handle is still mounted in a microtask. A removed handle drops its request.
+A retained handle keeps the selected delay if the owner changes its options
+in `onBlur`. The request then uses the latest callback.
+[React blur measurements](../../../tests/reference/ant-design-slider-blur-lifetime.json) ·
+[Browser checks](../../../tests/browser/slider/slider-blur-lifetime.spec.ts)
 
 `tooltip.afterOpenChange(next)` runs after the actual transition
 of a separate tooltip. A pinned range reports each thumb's

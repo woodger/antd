@@ -4,9 +4,10 @@
   import RenderContent from '../RenderContent.svelte';
   import Modal from './Modal.svelte';
   import ModalActionButton from './ModalActionButton.svelte';
-  import Icon from '../icon/Icon.svelte';
+  import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
+  import { statusIcons } from '../icon/status-icons';
   import { provideConfig, useConfig, type ConfigContext } from '../config-provider/config-context';
-  import { useDesignTokenContext } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { normalizeDialogMask } from '../dialog/dialog-interaction.engine';
   import type { ModalConfirmation, ModalConfirmationRuntime } from './modal-confirm.types';
   import type { ModalSemanticBody } from './modal-semantic.engine';
@@ -42,9 +43,17 @@
     direction: { get: () => direction }
   });
   provideConfig(panelConfig);
-  const defaultIcon = $derived(icons[confirmation.type ?? 'warning']);
+  const kind = $derived(confirmation.type ?? 'warning');
+  const defaultIcon = $derived(icons[kind]);
+  const glyphName = $derived(defaultIcon.name.replace('-filled', ''));
+  const iconPrefix = $derived(config.iconPrefixCls);
+  const glyphClass = $derived(prefixedIconClass(iconPrefix, glyphName));
   const icon = $derived(options.icon === undefined ? config.modal?.[defaultIcon.option] : options.icon);
   const hasIcon = $derived(icon !== null && typeof icon !== 'boolean');
+  const runtimeStyles = useRuntimeStyles();
+  const fallbackIcon = $derived(!runtimeStyles && iconPrefix !== defaultIconPrefix);
+  const fallbackPlacement = $derived(hasTitle ? 'title' : 'body');
+  const tone = $derived(kind === 'confirm' ? 'warning' : kind);
   let okCancel = $derived(options.okCancel ?? confirmation.type === 'confirm');
   // The controller runs afterClose when it cleans up the confirmation entry.
   const closable = $derived(typeof options.closable === 'object'
@@ -125,6 +134,26 @@
 
 <style>
   :global(dialog.modal-confirm-dialog [data-ant-modal-body]) { padding: var(--ant-modal-confirm-body-padding); }
+
+  /* Prebuilt CSS has the default icon selector. Supply the same layout for a custom namespace. */
+  [data-ant-modal-icon-fallback] {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    font-size: var(--ant-font-height);
+    line-height: 0;
+    margin-inline-end: var(--ant-modal-confirm-icon-margin-inline-end);
+    color: var(--ant-modal-icon-fallback-color);
+  }
+
+  [data-ant-modal-icon-fallback='title'] {
+    margin-top: calc((var(--ant-modal-title-font-size) * var(--ant-modal-title-line-height)
+      - var(--ant-font-height)) / 2);
+  }
+
+  [data-ant-modal-icon-fallback] + [data-ant-modal-confirm-paragraph] {
+    max-width: calc(100% - var(--ant-font-height) - var(--ant-margin-sm));
+  }
 </style>
 
 {#snippet OkBtn()}
@@ -169,12 +198,19 @@
     ]}>
       {#if hasIcon}
         {#if icon === undefined}
-          <span class={config.iconPrefixCls} aria-hidden="true"><Icon name={defaultIcon.name} /></span>
+          <span class={glyphClass} aria-hidden="true"
+            data-ant-modal-icon-fallback={fallbackIcon ? fallbackPlacement : undefined}
+            style:--ant-modal-icon-fallback-color={fallbackIcon ? `var(--ant-color-${tone})` : undefined}
+          ><svg width="1em" height="1em" viewBox="64 64 896 896" fill="currentColor"
+            fill-rule={glyphName === 'close-circle' ? 'evenodd' : undefined}
+            data-icon={glyphName} focusable="false" aria-hidden="true"><path
+              d={statusIcons[defaultIcon.name]}
+            /></svg></span>
         {:else}
           <RenderContent value={icon} />
         {/if}
       {/if}
-      <div class={`${componentPrefix}-confirm-paragraph`}>
+      <div data-ant-modal-confirm-paragraph class={`${componentPrefix}-confirm-paragraph`}>
         {#if hasTitle}<span id={titleId} class={`${componentPrefix}-confirm-title`}>
           <RenderContent value={options.title} />
         </span>{/if}

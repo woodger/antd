@@ -1,11 +1,14 @@
 import { render } from 'svelte/server';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import type { RenderEmptyContent, TreeDraggableConfig } from '@woodger/antd';
 import registry from '../../porting-registry';
 import source from '../../browser/fixtures/ant-design-tree-drag-reference.json';
 import reference from '../../browser/fixtures/ant-design-tree-drag-ssr-reference.json';
 import { treeDragSamples } from '../../browser/fixtures/tree-drag-cases';
 import TreeDragScope from '../../browser/fixtures/TreeDragScope.svelte';
 import TreeDragGeneric from '../../browser/fixtures/TreeDragGeneric.svelte';
+import { renderTreeDragHandle } from '../../browser/fixtures/tree-drag-handle.server';
+import { treeDragHandleProfiles } from '../../browser/tree/tree-drag-handle-driver';
 
 describe('Tree drag SSR', () => {
   it('pins the independent browser, geometry and DOM-free server references', () => {
@@ -67,5 +70,29 @@ describe('Tree drag SSR', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('Composed Tree drag handles', () => {
+  it.each(treeDragHandleProfiles)('renders actual handle markup for $id before hydration', profile => {
+    const content = ['Move ', [0, null, false]] as const;
+    expectTypeOf(content).toExtend<TreeDraggableConfig['icon']>();
+    expectTypeOf<TreeDraggableConfig['icon']>().toEqualTypeOf<RenderEmptyContent>();
+    const { body } = renderTreeDragHandle(profile, 'markup');
+    const markup = body.replace(/<!--[\s\S]*?-->/g, '');
+
+    expect(markup).toContain('·<em data-drag-handle-part="grip">Grip</em>0');
+    expect(markup).toMatch(/<button[^>]*data-drag-handle-part="action"[^>]*>Grip action<\/button>/);
+    expect(markup).toContain('<output id="tree-drag-handle-events">[]</output>');
+  });
+
+  it('uses Holder for zero and keeps the draggable rows when false hides their handles', () => {
+    const profile = treeDragHandleProfiles[0];
+    const zero = renderTreeDragHandle(profile, 'zero').body;
+    const hidden = renderTreeDragHandle(profile, 'hidden').body;
+
+    expect(zero.match(/\bgrip-icon-holder\b/g)).toHaveLength(4);
+    expect(hidden).not.toContain('data-ant-tree-drag-handle');
+    expect(hidden.match(/draggable="true"/g)).toHaveLength(2);
   });
 });

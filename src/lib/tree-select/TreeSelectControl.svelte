@@ -1,7 +1,7 @@
 <script lang="ts" generics="ValueType extends TreeSelectValue = TreeSelectValue, Data extends object = TreeSelectNode, RootElement extends HTMLElement = HTMLDivElement, EditorElement extends TreeSelectEditorElement = HTMLInputElement">
   // Manages tree selection, the search editor, and the TreeSelect popup. Checked state and visible
   // tags are computed separately for each strategy.
-  import { onMount, tick, untrack } from 'svelte';
+  import { onMount, tick, untrack, type Snippet } from 'svelte';
   import { on } from 'svelte/events';
   import type {
     TreeSelectProps,
@@ -10,6 +10,7 @@
     TreeSelectRawValue,
     TreeSelectLabeledValue,
     TreeSelectLabel,
+    TreeSelectTagInfo,
     TreeSelectSemanticInfo,
     TreeSelectNode,
     TreeSelectNodeIcon,
@@ -35,11 +36,14 @@
   import { mergeTreeSelectComponentAttributes, treeSelectNativeKeyCancelled } from './tree-select-components.engine';
   import { createTreeSelectLabelCache } from './tree-select-labels';
   import TreeSelectLabelBinding from './TreeSelectLabelBinding.svelte';
-  import TreeSelectPopupContent from './TreeSelectPopupContent.svelte';
+  import SelectPopupContent from '../select/SelectPopupContent.svelte';
+  import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
+  import { resolveSelectTagView } from '../select/select-tag-render.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
+  import { hasSelectDisplayContent } from '../select/select-semantic.engine';
   import { createSelectSearchKeyLock } from '../select/select-search-key-lock.dom';
   import { connectSelectTagOverflow, measureSelectInput } from '../select/select-tag-overflow.dom';
   import {
@@ -62,6 +66,7 @@
   import { getTreeSelectPrefixCss } from './tree-select-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
   import RenderContent from '../RenderContent.svelte';
+  import { renderContentSearchText } from '../render-content.engine';
   import RenderEmpty from '../empty/RenderEmpty.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { useFormItemStatusContext } from '../form/form-item-status';
@@ -274,6 +279,11 @@
   let visibleTagKeys = $derived(new Set(tagOverflow.visible.map(item => item.value)));
   // The Ant wrapper forwards tagRender for multiple or treeCheckable independently of rc's strict-only mode.
   let renderTag = $derived(multiple || treeCheckable ? tagRender : undefined);
+  let tagView = $derived(resolveSelectTagView(
+    renderedTags, renderTag,
+    typeof maxTagPlaceholder === 'function' ? restLabel : maxTagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`,
+    display.length > 0
+  ));
   let placeholderTitle = $derived(maxTagPlaceholder == null ? `+ ${tagOverflow.omitted.length} ...`
     : typeof maxTagPlaceholder === 'string' || typeof maxTagPlaceholder === 'number'
       ? String(maxTagPlaceholder) : undefined);
@@ -303,7 +313,9 @@
   );
   let semanticSize = $derived(size ?? compact?.size ?? config.explicitComponentSize);
   let resolvedSize = $derived(semanticSize ?? config.componentSize);
-  let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let resolvedStatus = $derived(
+    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let context = $derived(config.treeSelect);
   let semanticInfo = $derived<TreeSelectSemanticInfo<ValueType, Data, RootElement, EditorElement>>({ props: {
     ...componentProps, classNames, styles, size: semanticSize, status: resolvedStatus,
@@ -336,11 +348,23 @@
       : treeTitleRender || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
   );
   let mounted = $state(untrack(() => defaultOpen || open === true));
+  let popupView = $derived({
+    mounted,
+    active: visible,
+    ...resolveSelectPopupOverride(popupRender, menu)
+  });
   let shown = $state(false);
   let focused = $state(false);
   let editorFocused = $state(false);
   const cancelledKeys = new WeakSet<Event>();
-  const openingKeys = new WeakSet<Event>();
+  type EditorKeydown = {
+    visible: boolean;
+    search: string;
+    onKeyDown: typeof onKeyDown;
+    removeValue?: TreeSelectRawValue;
+    requestedOpen: boolean;
+  };
+  const editorKeydowns = new WeakMap<KeyboardEvent, EditorKeydown>();
   const forwardedKeys = new WeakSet<Event>();
   const searchKeyLock = createSelectSearchKeyLock();
   let enterLocked = false;
@@ -757,6 +781,11 @@
       get constrainWidth() { return untrack(() => sourceAlignmentUsed ? false : undefined); },
       get allowOffscreenAnchor() { return untrack(() => sourceAlignmentUsed); },
       get interactive() { return untrack(() => visible); },
+      dismissOnEscape: event => {
+        const started = editorKeydowns.get(event);
+        editorKeydowns.delete(event);
+        return started?.visible !== false;
+      },
       anchorWidthVariable,
       preserveFocus: customPopup ? false : event => !onMouseDown && preserveEditorFocus(event),
       applyPosition: value => untrack(() => {
@@ -821,14 +850,28 @@
     );
     return () => input.setCustomValidity('');
   });
+  /** Uses the popup's case folding for both highlighted and keyboard-active nodes. */
+  function matchesPanelSearch(node: Data | undefined): boolean {
+    const field = searchConfig.treeNodeFilterProp ?? 'value';
+    const value: unknown = node === undefined ? undefined : Reflect.get(node, field);
+    const label = renderContentSearchText(value);
+    return label.toLowerCase().includes(search.toLowerCase());
+  }
+
+  function highlightSearchMatch(node: TreeEventNode): boolean {
+    if (!search) {
+      return false;
+    }
+
+    const entry = typeof node.key === 'bigint' ? undefined : index.values.get(node.key);
+    return matchesPanelSearch(entry);
+  }
+
   function firstNode(nodes: typeof treeData): TreeKey | null {
     for (const node of nodes) {
       if (Reflect.get(node, 'disabled') || Reflect.get(node, 'selectable') === false)
         continue;
-      if (!search
-        || String(Reflect.get(node, searchConfig.treeNodeFilterProp ?? 'value')).toLowerCase().includes(
-          search.toLowerCase()
-        )) {
+      if (!search || matchesPanelSearch(node)) {
         return treeSelectNodeValue(node, index.fields);
       }
       const child = firstNode(treeSelectChildren(node, index.fields));
@@ -845,6 +888,16 @@
   function tagText(item: TreeSelectLabeledValue): string {
     return text(labelCache.original(item.label) ?? item.value);
   }
+
+  /** Binds authored tree titles to their node and exposes truncated scalar labels directly. */
+  function tagRenderLabel(item: TreeSelectLabeledValue, snippet: Snippet) {
+    if (treeTitleRender && index.values.has(item.value)) {
+      return snippet;
+    }
+    const label = treeSelectTagText(item.label ?? item.value, maxTagTextLength);
+    return typeof label === 'function' || Array.isArray(label) ? snippet : label;
+  }
+
   function rootNode(ref: TreeSelectRootRegistration<RootElement>) {
     return 'nativeElement' in ref ? ref.nativeElement : ref;
   }
@@ -1477,18 +1530,36 @@
     });
   }
   function inputKeyboard(event: KeyboardEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
+    if (componentDestroyed) {
+      return;
+    }
+
     const nativeCancelled = inputSlot ? treeSelectNativeKeyCancelled(event, onkeydown)
       : (onkeydown?.(event), event.defaultPrevented);
-    const cancelled = nativeCancelled
-      || event.isComposing || blocked && !inputSlot;
+    if (componentDestroyed) {
+      return;
+    }
+
+    const wasBlocked = blocked;
+    const cancelled = nativeCancelled || event.isComposing || wasBlocked && !inputSlot;
     if (cancelled) cancelledKeys.add(event);
-    if (!visible) openingKeys.add(event);
+    const started: EditorKeydown = { visible, search, onKeyDown, requestedOpen: false };
+    if (!cancelled && event.key === 'Backspace' && isMultiple && !started.search) {
+      started.removeValue = display.findLast(item => !item.disabled)?.value;
+    }
+    editorKeydowns.set(event, started);
+
     const directTextarea = Boolean(inputSlot && customInput
       && !('inputElement' in customInput.registration) && editor instanceof HTMLTextAreaElement);
-    if (!cancelled && !directTextarea && visible && (event.key === 'ArrowDown' || event.key === 'ArrowUp'))
+    if (!cancelled && !directTextarea && started.visible && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
       event.preventDefault();
+    }
     onInputKeyDown?.(event);
-    if (directTextarea && !visible && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    if (componentDestroyed) {
+      return;
+    }
+    if ((!wasBlocked && blocked) || (directTextarea && !started.visible
+      && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key))) {
       cancelledKeys.add(event);
       return;
     }
@@ -1500,6 +1571,7 @@
       && event.code !== 'Semicolon' && event.code !== 'Equal'
       && !['Escape', 'Shift', 'Backspace', 'Tab', 'Meta', 'OS', 'Alt', 'Control', 'CapsLock',
         'ContextMenu', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      started.requestedOpen = !visible;
       requestOpen(true, Boolean(inputSlot));
     }
   }
@@ -1507,20 +1579,35 @@
     if (forwardedKeys.has(event)) {
       return;
     }
-    if (!componentDestroyed && event.target === editor && !cancelledKeys.has(event)
-      && !event.isComposing && (!blocked || inputSlot)) {
-      if (inputSlot && openingKeys.has(event) && visible && (event.key === 'Enter' || event.key === ' ')) onOpenChange?.(true);
+
+    const started = editorKeydowns.get(event);
+    // The document listener also needs to know if Escape started with the editor closed.
+    if (event.key !== 'Escape' || started?.visible !== false) editorKeydowns.delete(event);
+    const notify = started ? started.onKeyDown : committedControl?.onKeyDown;
+    const cancelled = cancelledKeys.delete(event);
+    if (componentDestroyed) {
+      if (started && !cancelled && event.key === 'Enter') event.preventDefault();
+      notify?.(event);
+      return;
+    }
+
+    if (event.target === editor && !cancelled && !event.isComposing && (!blocked || inputSlot)) {
+      const wasOpen = started?.visible ?? visible;
+      if (inputSlot && !wasOpen && started?.requestedOpen && visible
+        && (event.key === 'Enter' || event.key === ' ')) {
+        onOpenChange?.(true);
+      }
       if (!componentDestroyed) {
-        const searchLocked = searchKeyLock.observe(Boolean(search));
-        handleKeyboard(event, visible && !openingKeys.has(event), searchLocked);
+        const searchLocked = searchKeyLock.observe(Boolean(started?.search ?? search));
+        handleKeyboard(event, wasOpen, searchLocked, started);
       }
     }
-    const notify = componentDestroyed ? committedControl?.onKeyDown : onKeyDown;
-    notify?.(event);
+    const rootNotify = started || componentDestroyed ? notify : onKeyDown;
+    rootNotify?.(event);
   }
-  function handleKeyboard(event: KeyboardEvent, wasOpen: boolean, searchLocked: boolean) {
+  function handleKeyboard(event: KeyboardEvent, wasOpen: boolean, searchLocked: boolean, started?: EditorKeydown) {
     if (event.key === 'Escape') {
-      if (wasOpen) {
+      if (wasOpen && visible) {
         event.preventDefault();
         event.stopPropagation();
         scheduleClose();
@@ -1528,14 +1615,15 @@
       return;
     }
     if (event.key === 'Tab') {
-      requestOpen(false);
+      if (wasOpen) requestOpen(false);
       return;
     }
-    if (event.key === 'Backspace' && isMultiple && !search && !searchLocked) {
-      const last = [...display].reverse().find(item => !item.disabled);
-      if (last) {
+    if (event.key === 'Backspace' && !searchLocked) {
+      const removeValue = started ? started.removeValue
+        : isMultiple && !search ? display.findLast(item => !item.disabled)?.value : undefined;
+      if (removeValue !== undefined) {
         event.preventDefault();
-        choose(last.value, 'selection');
+        choose(removeValue, 'selection');
       }
       return;
     }
@@ -1556,12 +1644,12 @@
     }
     if (event.key === ' ') {
       if (!canSearch) event.preventDefault();
-      requestOpen(true);
+      if (!wasOpen) requestOpen(true);
       return;
     }
     if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       if (!wasOpen) {
-        if (!inputSlot) requestOpen(true);
+        if (!inputSlot && !started?.requestedOpen) requestOpen(true);
         return;
       }
       event.preventDefault();
@@ -1759,6 +1847,20 @@
   }
 </style>
 {#snippet labelNode(item:TreeSelectLabeledValue, tag = false)}{#if treeTitleRender && index.values.has(item.value)}{@render treeTitleRender(index.values.get(item.value)!)}{:else}<TreeTitle value={tag ? treeSelectTagText(item.label ?? item.value, maxTagTextLength) : item.label ?? item.value} node={index.values.get(item.value) ?? {}} />{/if}{/snippet}
+{#snippet restLabel()}
+  {#if typeof maxTagPlaceholder === 'function'}{#each omittedTags.pending as binding (binding)}
+    <TreeSelectLabelBinding {...binding} />{/each}{@render maxTagPlaceholder(omittedTags.records)}
+  {:else if maxTagPlaceholder == null}+ {tagOverflow.omitted.length} ...
+  {:else}<TreeTitle value={maxTagPlaceholder} node={{}} />{/if}
+{/snippet}
+{#snippet customTag(info: Extract<TreeSelectTagInfo, { isMaxTag: false }>, item: TreeSelectLabeledValue)}
+  {#if typeof renderTag === 'function'}{@render renderTag(info)}
+  {:else if renderTag}
+    {@const { value, index, disabled, closable, onClose } = info}
+    {@const label = tagRenderLabel(item, info.label)}
+    <RenderContent value={renderTag.render({ label, value, index, disabled, closable, onClose, isMaxTag: false })} />
+  {/if}
+{/snippet}
 {#snippet panelTitle(node:TreeDataNode)}
   {@const original = filteredIndex.values.get(node.key as TreeSelectRawValue)}
   {#if treeTitleRender && original}{@render treeTitleRender(original)}{/if}
@@ -1777,16 +1879,36 @@
 {#snippet panelLeafIcon(node: TreeEventNode)}
   <TreeTitle value={leafIcon} {node} />
 {/snippet}
+{#snippet menu()}
+  <div class="popup-body" role="presentation" bind:this={menuElement}
+    onpointerdown={customPopup && !onMouseDown ? event => {
+      if (preserveEditorFocus(event)) event.preventDefault();
+    } : undefined}>
+    {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
+      height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
+      classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}
+      styles={{ item: css.popup.item, itemTitle: css.popup.itemTitle, itemSwitcher: css.popup.itemSwitcher }}
+      aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
+        active = key;
+      }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
+      loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={highlightSearchMatch} />
+    {:else}<div id={`${controlId}-list`} role="listbox" class={`${prefix}-empty`}>
+      {#snippet nativeEmpty()}{config.locale.emptyText}{/snippet}
+      <RenderEmpty componentName="TreeSelect" local={notFoundContent} fallback={nativeEmpty} />
+    </div>{/if}
+  </div>
+{/snippet}
 {#snippet controlPlaceholder()}
   <div class={['placeholder', `${prefix}-placeholder`, classes.placeholder]}
     style={serializeInlineStyleLayers([placeholderQuery ? 'visibility:hidden' : undefined, css.placeholder])}
     aria-hidden={placeholderText !== undefined || undefined}><RenderContent value={placeholder} /></div>
 {/snippet}
-{#if selectPrefixCss}<ThemeScopeStyle css={selectPrefixCss} scope={`tree-select-control-prefix:${prefix}:${rootPrefix}`} />{/if}{#if treePrefixCss}<ThemeScopeStyle css={treePrefixCss} scope={`tree-select-prefix:${treePrefix}:${rootPrefix}`} />{/if}
-{#if popupMotionCss}<ThemeScopeStyle css={popupMotionCss} scope={`tree-select-popup-motion:${prefix}:${rootPrefix}`} />{/if}
-{#if renderRoot}
-  {#if name ?? field?.name}{#each display as item(item.value)}<input type="hidden" name={name ?? field?.name} value={String(item.value)} disabled={blocked} />{/each}{/if}
-  <TreeSelectComponentScope>{@render renderRoot(rootContext)}</TreeSelectComponentScope>
+{#if selectPrefixCss}<ThemeScopeStyle
+  css={selectPrefixCss} scope={`tree-select-control-prefix:${prefix}:${rootPrefix}`} />{/if}{#if treePrefixCss}<ThemeScopeStyle
+  css={treePrefixCss} scope={`tree-select-prefix:${treePrefix}:${rootPrefix}`} />{/if}{#if popupMotionCss}<ThemeScopeStyle
+  css={popupMotionCss} scope={`tree-select-popup-motion:${prefix}:${rootPrefix}`} />{/if}{#if renderRoot}
+  {#if name ?? field?.name}{#each display as item(item.value)}<input type="hidden"
+    name={name ?? field?.name} value={String(item.value)} disabled={blocked} />{/each}{/if}<TreeSelectComponentScope>{@render renderRoot(rootContext)}</TreeSelectComponentScope>
 {:else}
 <div data-ant-tree-choice-control data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
   data-ant-select-icon-prefix={customIconPrefix}
@@ -1831,13 +1953,16 @@
     ]}>
   {#if name??field?.name}{#each display as item(item.value)}<input type="hidden" name={name ?? field?.name} value={String(item.value)} disabled={blocked} />{/each}{/if}
   {#if leading}<div class={[`${prefix}-prefix`, classes.prefix]} style={css.prefix}><RenderContent value={leading} /></div>{/if}
-  <div data-ant-tree-choice-content class={[`${prefix}-content`, inputSlot && !isMultiple && display[0]?.label != null && String(display[0].label).trim() && `${prefix}-content-has-value`, inputSlot && !isMultiple && canSearch && search && `${prefix}-content-has-search-value`, classes.content]} style={css.content} bind:this={tagContent}>
+  <div data-ant-tree-choice-content class={[`${prefix}-content`,
+    inputSlot && !isMultiple && hasSelectDisplayContent(display[0]?.label) && `${prefix}-content-has-value`,
+    inputSlot && !isMultiple && canSearch && search && `${prefix}-content-has-search-value`, classes.content]}
+    style={css.content} bind:this={tagContent}>
     {#if !display.length && (!isMultiple || !placeholderQuery)}
       {#if componentResponsive}<div data-tree-choice-overflow-prefix style:order={-1}
         class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}>{@render controlPlaceholder()}</div>
       {:else}{@render controlPlaceholder()}{/if}
     {/if}
-    {#if isMultiple}{#each renderedTags as item, index(item.value)}
+    {#if isMultiple}{#each tagView.tags as item, index(item.value)}
       {@const hidden = responsiveTags && (!tagsReady || !visibleTagKeys.has(item.value))}
       {#snippet tagLabel()}{@render labelNode(item, true)}{/snippet}
       {#snippet choiceItem()}
@@ -1852,14 +1977,14 @@
         onmousedown={renderTag ? customTagMouseDown : undefined}
         aria-hidden={!componentResponsive && hidden || undefined} inert={!componentResponsive && hidden}
         {@attach node => connectTagElement(node, item.value)}>
-        {#if renderTag}{@render renderTag({
+        {#if renderTag}{@render customTag({
           label: tagLabel, value: item.value, index, disabled: item.disabled,
           closable: !blocked && !item.disabled, isMaxTag: false,
           onClose: event => {
             event?.stopPropagation();
             choose(item.value, 'selection', false);
           }
-        })}{:else}
+        }, item)}{:else}
           <span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render tagLabel()}</span>{#if !blocked && !item.disabled}
             <button type="button" data-ant-tree-choice-selection-item-remove
               class={[`${prefix}-selection-item-remove`, classes.itemRemove]} style={css.itemRemove}
@@ -1876,12 +2001,6 @@
       {:else}{@render choiceItem()}{/if}
     {/each}
     {#if tagOverflow.omitted.length || responsiveTags && display.length}
-      {#snippet restLabel()}
-        {#if typeof maxTagPlaceholder === 'function'}{#each omittedTags.pending as binding (binding)}
-          <TreeSelectLabelBinding {...binding} />{/each}{@render maxTagPlaceholder(omittedTags.records)}
-        {:else if maxTagPlaceholder == null}+ {tagOverflow.omitted.length} ...
-        {:else}<TreeTitle value={maxTagPlaceholder} node={{}} />{/if}
-      {/snippet}
       {#snippet restItem()}
       <span data-ant-tree-choice-selection-item={!renderTag || undefined}
         data-tree-choice-rest={!componentResponsive && responsiveTags || undefined}
@@ -1894,9 +2013,10 @@
         onmousedown={renderTag ? customTagMouseDown : undefined}
         aria-hidden={!componentResponsive && hiddenRest || undefined}
         inert={!componentResponsive && hiddenRest}>
-        {#if renderTag}{@render renderTag({
+        {#if typeof renderTag === 'function'}{@render renderTag({
           label: restLabel, isMaxTag: true, disabled: false, closable: false
-        })}{:else}<span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render restLabel()}</span>{/if}
+        })}{:else if renderTag}<RenderContent value={tagView.summary} />
+        {:else}<span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render restLabel()}</span>{/if}
       </span>
       {/snippet}
       {#if componentResponsive}<div data-tree-choice-rest
@@ -1960,9 +2080,7 @@
       {:else}<RenderContent value={clearConfig?.clearIcon || '×'} />{/if}
     </button>
   {/if}
-</div>
-{/if}
-<NoCompactStyle>{#if mounted}
+</div>{/if}<NoCompactStyle>{#if popupView.mounted}
 {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
 <div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
   data-ant-tree-select-motion
@@ -1981,33 +2099,6 @@
   {@attach popupMotion.attach}
   {@attach portal}
   onfocusout={blurWithin}>
-  {#snippet menu()}
-  <div class="popup-body" role="presentation" bind:this={menuElement}
-    onpointerdown={customPopup && !onMouseDown ? event => {
-      if (preserveEditorFocus(event)) event.preventDefault();
-    } : undefined}>
-    {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
-      height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
-      classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}
-      styles={{ item: css.popup.item, itemTitle: css.popup.itemTitle, itemSwitcher: css.popup.itemSwitcher }}
-      aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
-        active = key;
-      }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
-      loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={node => Boolean(
-          search
-          && String(
-            index.values.has(node.key as TreeSelectRawValue)
-              ? Reflect.get(index.values.get(node.key as TreeSelectRawValue)!, searchConfig.treeNodeFilterProp ?? 'value')
-              : undefined
-          ).toLowerCase().includes(
-            search.toLowerCase()
-          )
-        )} />
-    {:else}<div id={`${controlId}-list`} role="listbox" class={`${prefix}-empty`}>
-      {#snippet nativeEmpty()}{config.locale.emptyText}{/snippet}
-      <RenderEmpty componentName="TreeSelect" local={notFoundContent} fallback={nativeEmpty} />
-    </div>{/if}
-  </div>
-  {/snippet}
-  {#if popupRender}<TreeSelectPopupContent {popupRender} {menu} />{:else}{@render menu()}{/if}
+  <SelectPopupContent value={popupView.value} origin={menu} active={popupView.active}
+    isolate={popupView.isolate} cacheWhenClosed={popupView.cacheWhenClosed} />
 </div>{/if}</NoCompactStyle>

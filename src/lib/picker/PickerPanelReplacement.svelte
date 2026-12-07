@@ -4,9 +4,10 @@
   import type { DatePickerProps } from './date-picker.types';
   import type { TimePickerProps } from './time-picker.types';
 
-  let { panel, context, dateCell, timeCell }: {
+  let { panel, context, prefixCls, dateCell, timeCell }: {
     panel: DatePickerPanel<DateType>;
-    context: Omit<DatePickerPanelContext<DateType>, 'cellRender'>;
+    context: Omit<DatePickerPanelContext<DateType>, 'cellRender' | 'prefixCls'>;
+    prefixCls: string;
     dateCell?: DatePickerProps<DateType>['cellRender'];
     timeCell?: TimePickerProps<'time', DateType>['cellRender'];
   } = $props();
@@ -24,13 +25,14 @@
     {@render info.originNode()}
   {/if}
 {/snippet}
-{#snippet prevIcon()}<span class={`${context.prefixCls}-prev-icon`}></span>{/snippet}
-{#snippet nextIcon()}<span class={`${context.prefixCls}-next-icon`}></span>{/snippet}
-{#snippet superPrevIcon()}<span class={`${context.prefixCls}-super-prev-icon`}></span>{/snippet}
-{#snippet superNextIcon()}<span class={`${context.prefixCls}-super-next-icon`}></span>{/snippet}
+{#snippet prevIcon()}<span class={`${prefixCls}-prev-icon`}></span>{/snippet}
+{#snippet nextIcon()}<span class={`${prefixCls}-next-icon`}></span>{/snippet}
+{#snippet superPrevIcon()}<span class={`${prefixCls}-super-prev-icon`}></span>{/snippet}
+{#snippet superNextIcon()}<span class={`${prefixCls}-super-next-icon`}></span>{/snippet}
 
 {@render panel({
   ...context,
+  prefixCls,
   prevIcon: context.prevIcon === undefined ? prevIcon : context.prevIcon,
   nextIcon: context.nextIcon === undefined ? nextIcon : context.nextIcon,
   superPrevIcon: context.superPrevIcon === undefined ? superPrevIcon : context.superPrevIcon,

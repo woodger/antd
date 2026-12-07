@@ -1,4 +1,10 @@
+// Resolves Card and delegated component classes separately from the action icon namespace.
+import { defaultIconPrefix, iconClassSelector, selectScopedIconRules } from '../icon/icon-prefix.engine';
 import template from '../vendor/card-prefix.css.js';
+
+const defaultActionIconScope = ':where(:not([data-ant-card-icon-prefix]))';
+const actionIconRules = selectScopedIconRules(template, defaultActionIconScope);
+const actionIconSelector = /\.ant-card(-actions)?(?![-\w])|:where\(:not\(\[data-ant-card-icon-prefix\]\)\)|\.anticon(?![-\w])/g;
 
 const rootStates = new Set([
   '-bordered', '-hoverable', '-contain-grid', '-contain-tabs', '-loading', '-small',
@@ -28,4 +34,25 @@ export function getCardPrefixCss(prefix: string, rootPrefix = 'ant') {
       return match === '"ant-card"' ? `"${prefix}"` : `" ${prefix}"`;
     }
   ).replace(/<\/style/gi, '<\\/style');
+}
+
+/** Generates the icon-dependent rules for the action list owned by the current Card. */
+export function getCardActionIconCss(prefix: string, iconPrefix: string): string | undefined {
+  if (iconPrefix === defaultIconPrefix) {
+    return undefined;
+  }
+
+  const scope = `:where([data-ant-card-icon-prefix=${JSON.stringify(iconPrefix)}])`;
+  const icon = iconClassSelector(iconPrefix);
+  const css = actionIconRules.replace(actionIconSelector, (selector, suffix: string | undefined) => {
+    if (selector === defaultActionIconScope) {
+      return scope;
+    }
+    if (selector === '.anticon') {
+      return icon;
+    }
+    return `.${prefix}${suffix ?? ''}`;
+  });
+
+  return css.replace(/<\/style/gi, '<\\/style');
 }

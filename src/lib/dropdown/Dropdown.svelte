@@ -4,12 +4,16 @@
   import DropdownMenu from './DropdownMenu.svelte';
   import DropdownPopupContent from './DropdownPopupContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import { getDropdownMotionCss, getDropdownPrefixCss } from './dropdown-prefix.engine';
+  import { getDropdownMotionCss, getDropdownPrefixCss, getDropdownTriggerIconCss }
+    from './dropdown-prefix.engine';
   import { onDestroy, onMount, tick, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
   import { useForm } from '../form/form-context';
-  import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
+  import {
+    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave,
+    type PopupConnection
+  } from '../popup/popup.dom';
   import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
   import { createDropdownPosition, dropdownFitVariables } from './dropdown-position.dom';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
@@ -72,9 +76,13 @@
   let componentPrefix = $derived(config.getPrefixCls('dropdown', customizePrefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   const menuPrefix = $derived(menu?.prefixCls || `${componentPrefix}-menu`);
+  const iconPrefix = $derived(config.iconPrefixCls);
   const runtimeStyles = useRuntimeStyles();
   let prefixCss = $derived(
     runtimeStyles && getDropdownPrefixCss(componentPrefix, rootPrefix, menuPrefix)
+  );
+  const triggerIconCss = $derived(
+    runtimeStyles && getDropdownTriggerIconCss(componentPrefix, rootPrefix, iconPrefix)
   );
   const requestedPlacement = $derived(
     placement ?? (config.direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
@@ -102,6 +110,7 @@
   let isOpen = $derived(providedOpen === undefined ? internalOpen : providedOpen ?? initialDefault);
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
+  let positionAnchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
   let list = $state<HTMLUListElement>();
   const registeredMenus = new Set<DropdownMenuView>();
@@ -117,6 +126,7 @@
   let pending: ReturnType<typeof setTimeout> | undefined;
   let focusPending: 'first' | 'last' | null = null;
   let hovered = false;
+  let returningFromPortal = false;
   const hoveredSurfaces = new Set<HTMLElement>();
   const nestedPopups = new Set<HTMLElement>();
   let menuFocused = $state(false);
@@ -275,15 +285,28 @@
       return;
     }
 
+    let observed: Element | undefined;
+    const alignToWrapper = 'data-ant-dropdown-align-to-wrapper';
+
     const update = () => {
       const triggerNode = element.firstElementChild ?? element;
+      if (triggerNode !== observed) {
+        observer.disconnect();
+        observer.observe(element, { childList: true });
+        if (triggerNode !== element) {
+          observer.observe(triggerNode, { attributeFilter: [alignToWrapper] });
+        }
+        observed = triggerNode;
+      }
+
+      // A composite trigger positions the panel against the whole wrapper, with ARIA on its control.
+      positionAnchor = triggerNode.hasAttribute(alignToWrapper) ? element : triggerNode;
       anchor = triggerNode;
       ref = triggerNode;
     };
 
-    update();
     const observer = new MutationObserver(update);
-    observer.observe(element, { childList: true });
+    update();
     return () => {
       observer.disconnect();
       ref = undefined;
@@ -349,7 +372,7 @@
 
   $effect(() => {
     const surface = popup;
-    const source = anchor;
+    const source = positionAnchor;
     if (!surface || !source || !presented) {
       return;
     }
@@ -402,7 +425,7 @@
         canProject: () => !transitionName || !designTokens.state.token.motion || reducedMotion
       },
       preserveFocus: false,
-      isRelatedTarget: ownsNestedTarget,
+      isRelatedTarget: ownsInteractionTarget,
       onPlacement: (_, current) => updatePlacement(current),
       onDismiss: handleDismiss,
       onVisibilityChange: (next) => {
@@ -454,6 +477,18 @@
     if (expanded && alignPoint && source && surface) {
       return connectPointDismissal(source, surface);
     }
+  });
+
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !expanded || alignPoint || !supports('hover')) {
+      return;
+    }
+
+    const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
+    return watchPopupMouseLeave(surface, root, ownsInteractionTarget, handlePortaledHoverEnd, {
+      ignoreTouch: true
+    });
   });
 
   onDestroy(() => {
@@ -699,10 +734,26 @@
   }
 
   function handleEnter(event: PointerEvent) {
+    returningFromPortal = false;
     if (isTriggerDisabled() || event.pointerType === 'touch') {
       return;
     }
 
+    enterTrigger(event);
+  }
+
+  function handleMouseReturn(event: MouseEvent) {
+    if (!returningFromPortal) {
+      return;
+    }
+
+    returningFromPortal = false;
+    if (!isTriggerDisabled()) {
+      enterTrigger(event);
+    }
+  }
+
+  function enterTrigger(event: MouseEvent) {
     hovered = true;
     dismissed = false;
     if (supports('hover')) {
@@ -711,20 +762,40 @@
     }
   }
 
-  function handleLeave() {
+  function handleLeave(event: PointerEvent) {
+    if (event.pointerType === 'touch') {
+      return;
+    }
+
     hovered = false;
-    if (!alignPoint && supports('hover') && !wanted())
+    requestHoverClose();
+  }
+
+  function requestHoverClose() {
+    if (!alignPoint && supports('hover') && !wanted()) {
       request(false, getTooltipDelay(mouseLeaveDelay));
+    }
   }
 
   function handleTouchStart() {
-    if (!alignPoint || !supports('hover') || supports('click') || visible || isTriggerDisabled()) {
+    if (!supports('hover') || supports('click') || isTriggerDisabled()) {
+      return;
+    }
+
+    if (visible) {
+      // With contextMenu, the click action handles dismissal after the touch.
+      if (!alignPoint) {
+        close('trigger');
+      }
       return;
     }
 
     clicked = true;
     dismissed = false;
     request(true);
+    if (active && !visible) {
+      clicked = false;
+    }
   }
 
   function handleClick(event: MouseEvent) {
@@ -792,12 +863,32 @@
   }
 
   function leavePopup(surface: HTMLElement, event: PointerEvent) {
-    hoveredSurfaces.delete(surface);
-    if (event.relatedTarget instanceof Node && ownsMenuTarget(event.relatedTarget)) return;
-
-    if (!alignPoint && supports('hover') && !wanted()) {
-      request(false, getTooltipDelay(mouseLeaveDelay));
+    if (event.pointerType === 'touch') {
+      return;
     }
+
+    hoveredSurfaces.delete(surface);
+    if (event.relatedTarget instanceof Node && ownsInteractionTarget(event.relatedTarget)) {
+      return;
+    }
+
+    requestHoverClose();
+  }
+
+  function handlePortaledHoverEnd(event: MouseEvent, origin: Node) {
+    // The panel and registered submenus already report pointer leave on their own surfaces.
+    if (ownsMenuTarget(origin)) {
+      return;
+    }
+
+    const destination = event.relatedTarget;
+    if (destination instanceof Node && host?.contains(destination)) {
+      // The trigger's pointerenter precedes mouseout. Its mouseenter follows the leave request.
+      returningFromPortal = true;
+      hovered = false;
+    }
+
+    requestHoverClose();
   }
 
   function ownsNestedTarget(target: Node) {
@@ -813,6 +904,16 @@
 
   function ownsMenuTarget(target: Node) {
     return Boolean(popup?.contains(target)) || ownsNestedTarget(target);
+  }
+
+  function ownsInteractionTarget(target: Node) {
+    if (ownsMenuTarget(target)) {
+      return true;
+    }
+
+    const surface = popup;
+    return surface !== undefined && target instanceof Element
+      && isPopupFocusWithin(surface, target);
   }
 
   function focusedInPopup() {
@@ -1006,6 +1107,12 @@
     max-width: 100%;
     vertical-align: middle;
   }
+  [data-ant-dropdown-root-prefix="ant"][data-ant-dropdown-icon-prefix="anticon"]
+    > :global(.ant-btn > .anticon-down),
+  [data-ant-dropdown-root-prefix="ant"][data-ant-dropdown-icon-prefix="anticon"]
+    > :global(.ant-btn > .ant-btn-icon > .anticon-down) {
+    font-size: var(--ant-font-size-icon);
+  }
   [data-ant-dropdown-popup] {
     position: var(--ant-overlay-position, fixed);
     inset: auto;
@@ -1050,8 +1157,16 @@
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss}
-  scope={`dropdown-prefix:${componentPrefix}:${rootPrefix}${menu?.prefixCls ? `:${menuPrefix}` : ''}`} />{/if}{#if mounted && motionCss}<ThemeScopeStyle css={motionCss}
-  scope={`dropdown-motion:${componentPrefix}:${rootPrefix}`} />{/if}<span data-ant-dropdown-trigger data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} bind:this={host} id={triggerId} role="presentation" class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} ontouchstart={handleTouchStart} onclick={handleClick} oncontextmenucapture={handleContextMenu} onkeydown={handleTriggerKeydown}>{@render children()}</span>
+  scope={`dropdown-prefix:${componentPrefix}:${rootPrefix}${menu?.prefixCls ? `:${menuPrefix}` : ''}`} />{/if}{#if triggerIconCss}<ThemeScopeStyle css={triggerIconCss}
+  scope={`dropdown-trigger-icon:${componentPrefix}:${rootPrefix}:${iconPrefix}`} />{/if}{#if mounted && motionCss}<ThemeScopeStyle css={motionCss}
+  scope={`dropdown-motion:${componentPrefix}:${rootPrefix}`} />{/if}<span
+  data-ant-dropdown-trigger data-ant-dropdown-prefix={componentPrefix}
+  data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix}
+  data-ant-dropdown-icon-prefix={iconPrefix} bind:this={host} id={triggerId} role="presentation"
+  class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter}
+  onmouseenter={handleMouseReturn} onpointerleave={handleLeave} ontouchstart={handleTouchStart}
+  onclick={handleClick} oncontextmenucapture={handleContextMenu}
+  onkeydown={handleTriggerKeydown}>{@render children()}</span>
 <NoCompactStyle>{#if rendered}
 <div data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}
   data-ant-dropdown-source-align={sourceAligned || undefined}

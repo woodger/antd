@@ -321,7 +321,7 @@ export const maskComparisonBoundaries = Object.freeze({
   singleDateCalendar: 'Single date/datetime only: Source {} versus Native {source:date}; exact empty reset undefined/undefined versus null/empty-string.',
   savedRangeDate: 'In the range-time-mask recording, time-only end edits retain the saved endpoint date and its Dayjs extension object. Each adjusted Date is identified by an executed end calendar callback. Time, locale, offset, public identities, and other Dates remain exact in callbacks, models, and validation calls.',
   publicRefs: 'Real stable Native component focus/blur and separately bound root; no Source nativeElement getter synthesized.',
-  closedPopup: 'Compare visible state; original Source hidden popup and Native removal remain retained raw.',
+  closedPopup: 'Compare visible state. Raw captures also record retained hidden panels.',
   immediatePhase: 'afterCall is retained with local raw/cursor/prefix integrity, never cross-scheduler equality.',
   pureProducers: 'No count/order/timing parity; every actual argument/return needs its executed-prefix Source witness. A single time panel arg0 may use its exact prior Source candidate object only after observed Source onChange establishes that very object as CURRENT bound model; exact prior-before/current-after model graphs, ordinal order and all raw arguments remain strict.',
   caret: 'Value/defaultValue/indices/focus remain strict. Only pre-FIRST-focusin, both-unfocused, collapsed-at-text-end Source forward/Native none follows measured native CSR construction (47 original points; caret-review f018015053943e63b77f87c93c8340d5b33852d3cad689f6fe8f2e7f0d2224c7). Focused/noncollapsed/postfocus/backward/wrong-index direction stays strict.',

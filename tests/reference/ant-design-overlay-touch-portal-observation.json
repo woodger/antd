@@ -1,0 +1,348 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "browser": "158.0.8127.88",
+    "repeat": 2,
+    "verifiedBundles": "tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json",
+    "svelteBaselineCommit": "73b1fbde71cf8d8fb25374563758db7e261fbfe2"
+  },
+  "setup": {
+    "fixture": "tests/browser/fixtures/overlay-owned-popup-cases.ts",
+    "context": "Fresh Chromium touch context per profile at 1200 × 1000. Both surfaces use motion=false. The Select is controlled open and has a separate portal.",
+    "actions": "Tap the trigger twice. Open by owner before tapping the panel inset and again before selecting Beta. Tap the trigger from Beta. Open by owner, tap Beta again, then tap the outside button. If closure is rejected, move an actual mouse into Beta and out again.",
+    "sampling": "Wait for the longer configured hover delay plus 45 ms and two animation frames. Each row records requests since the previous gesture. Shared surfaces are identified by the unique-controlled class."
+  },
+  "rowFields": [
+    "step",
+    "panelVisible",
+    "listVisible",
+    "sharedPanel",
+    "selectedValue",
+    "requests"
+  ],
+  "reactRequestOrigins": {
+    "touch-popover": {
+      "trigger-first": [
+        [
+          true,
+          "touchstart"
+        ]
+      ],
+      "inside-panel": [],
+      "return-to-trigger": [
+        [
+          false,
+          "touchstart"
+        ],
+        [
+          false,
+          "mouseout"
+        ]
+      ],
+      "outside": [
+        [
+          false,
+          "mouseout"
+        ],
+        [
+          false,
+          "mousedown"
+        ]
+      ]
+    },
+    "touch-popover-zero": {
+      "trigger-first": [
+        [
+          true,
+          "pointerover"
+        ],
+        [
+          false,
+          "touchstart"
+        ]
+      ],
+      "inside-panel": [],
+      "return-to-trigger": [
+        [
+          false,
+          "touchstart"
+        ]
+      ],
+      "outside": [
+        [
+          false,
+          "mouseout"
+        ]
+      ]
+    },
+    "touch-shared-tooltip": {
+      "trigger-first": [
+        [
+          true,
+          "touchstart"
+        ]
+      ],
+      "inside-panel": [],
+      "return-to-trigger": [
+        [
+          false,
+          "touchstart"
+        ]
+      ],
+      "outside": []
+    }
+  },
+  "profiles": {
+    "touch-native-popconfirm": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", false, false, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", false, false, false, "a", []],
+        ["trigger-second", false, false, false, "a", []],
+        ["inside-panel", false, false, false, "a", [false]],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ]
+    },
+    "touch-native-popover": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", false, false, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", false, false, false, "a", []],
+        ["trigger-second", false, false, false, "a", []],
+        ["inside-panel", false, false, false, "a", [false]],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ]
+    },
+    "touch-native-tooltip": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", false, false, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", false, false, false, "a", []],
+        ["trigger-second", false, false, false, "a", []],
+        ["inside-panel", false, false, false, "a", [false]],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ]
+    },
+    "touch-popconfirm": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", [false]],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ]
+    },
+    "touch-popconfirm-no-hide": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", []],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", []],
+        ["outside", true, true, false, "b", []],
+        ["mouse-exit", true, true, false, "b", []]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", []],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", []],
+        ["outside", true, true, false, "b", []],
+        ["mouse-exit", true, true, false, "b", []]
+      ]
+    },
+    "touch-popover": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", [false]],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ]
+    },
+    "touch-popover-accepts": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", false, false, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", false, false, false, "a", [false]],
+        ["inside-panel", false, false, false, "a", [false]],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ]
+    },
+    "touch-popover-shadow": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", [false]],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ]
+    },
+    "touch-popover-zero": {
+      "react": [
+        ["trigger-first", false, false, false, "a", [true, false]],
+        ["trigger-second", true, true, false, "a", [true]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", false, false, false, "a", [false]],
+        ["inside-panel", false, false, false, "a", [false]],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", false, false, false, "b", [false]],
+        ["outside", false, false, false, "b", [false]]
+      ]
+    },
+    "touch-shared-popconfirm": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, true, "a", [true]],
+        ["trigger-second", true, true, true, "a", [false]],
+        ["inside-panel", true, true, true, "a", [false]],
+        ["select-option", true, true, true, "b", []],
+        ["return-to-trigger", true, true, true, "b", [false, false]],
+        ["outside", true, true, true, "b", [false, false]],
+        ["mouse-exit", true, true, true, "b", [false]]
+      ]
+    },
+    "touch-shared-popover": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, true, "a", [true]],
+        ["trigger-second", true, true, true, "a", [false]],
+        ["inside-panel", true, true, true, "a", [false]],
+        ["select-option", true, true, true, "b", []],
+        ["return-to-trigger", true, true, true, "b", [false, false]],
+        ["outside", true, true, true, "b", [false, false]],
+        ["mouse-exit", true, true, true, "b", [false]]
+      ]
+    },
+    "touch-shared-tooltip": {
+      "react": [
+        ["trigger-first", true, true, true, "a", [true]],
+        ["trigger-second", true, true, true, "a", [false]],
+        ["inside-panel", true, true, true, "a", []],
+        ["select-option", true, true, true, "b", []],
+        ["return-to-trigger", true, true, true, "b", [false]],
+        ["outside", true, true, true, "b", []],
+        ["mouse-exit", true, true, true, "b", []]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, true, "a", [true]],
+        ["trigger-second", true, true, true, "a", [false]],
+        ["inside-panel", true, true, true, "a", [false]],
+        ["select-option", true, true, true, "b", []],
+        ["return-to-trigger", true, true, true, "b", [false, false]],
+        ["outside", true, true, true, "b", [false, false]],
+        ["mouse-exit", true, true, true, "b", [false]]
+      ]
+    },
+    "touch-tooltip": {
+      "react": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", []],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ],
+      "svelteBefore": [
+        ["trigger-first", true, true, false, "a", [true]],
+        ["trigger-second", true, true, false, "a", [false]],
+        ["inside-panel", true, true, false, "a", [false]],
+        ["select-option", true, true, false, "b", []],
+        ["return-to-trigger", true, true, false, "b", [false, false]],
+        ["outside", true, true, false, "b", [false, false]],
+        ["mouse-exit", true, true, false, "b", [false]]
+      ]
+    }
+  }
+}

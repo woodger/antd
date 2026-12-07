@@ -1,10 +1,14 @@
 <script lang="ts">
+  import { useConfig } from '../config-provider/config-context';
+  import { prefixedIconClass } from '../icon/icon-prefix.engine';
   import { floatButtonIcons } from './float-button-icons';
   let { name }: { name: keyof typeof floatButtonIcons; } = $props();
+  const config = useConfig();
+  let iconClass = $derived(prefixedIconClass(config.iconPrefixCls, name));
   let icon = $derived(floatButtonIcons[name]);
 </script>
 <style>
-  .anticon {
+  [role='img'] {
     display: inline-flex;
     align-items: center;
     color: inherit;
@@ -21,4 +25,5 @@
     fill: currentColor;
   }
 </style>
-<span role="img" aria-label={name} class={['anticon', `anticon-${name}`]}><svg viewBox={icon.viewBox} focusable="false" aria-hidden="true">{#each icon.paths as path}<path d={path} />{/each}</svg></span>
+<span role="img" aria-label={name} class={iconClass}><svg viewBox={icon.viewBox} data-icon={name}
+    focusable="false" aria-hidden="true">{#each icon.paths as path}<path d={path} />{/each}</svg></span>

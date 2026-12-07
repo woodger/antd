@@ -38,14 +38,17 @@ Fallback replaces the image on original src failure. The root keeps
 ant-image-error even if fallback loads. A new src clears the error. The
 source probe follows useStatus and ignores results from old src values and
 events from detached img elements. OnError and onLoad receive the native event.
-Placeholder=true uses the upstream img background. A snippet renders until load
-and can render on its own without preview when src is missing. After mount,
-a cached complete img is handled so the placeholder can clear.
+`placeholder=true` uses the upstream image background. Nonempty strings,
+nonzero numbers, snippets, and nested lists render until the image loads.
+An authored placeholder renders on its own when `src` is missing. After mount,
+a cached complete image clears the placeholder. The pinned React wrapper
+interprets a bare array as options. Svelte renders its nodes like the React
+Fragment counterpart. [React loading reference](../../../tests/reference/ant-design-image-placeholder-content.json)
 
 `placeholder={{ progress: true }}` replaces the thumbnail and preview with an
 indeterminate loading surface. The owner enables the thumbnail request by
 setting `progress` to `false` or removing the progress configuration.
-An ordinary placeholder snippet can cover the resumed request until the image loads.
+Authored placeholder content can cover the resumed request until the image loads.
 `progress.percent` rounds finite values and clamps them to 0–100. A finite
 value gives the surface a progressbar role and a percentage label. An omitted
 or non-finite value sets `aria-busy` and announces `Loading` in a polite status.
@@ -63,10 +66,17 @@ Preview configuration includes src, alt, open, onOpenChange, afterOpenChange,
 motionName, cover, closeIcon, mask, focusTrap, movable, wheel, scaleStep, minScale,
 maxScale, and onTransform. Open remains controlled when onOpenChange is omitted.
 Without open, the component owns state.
-Programmatic open changes leave onOpenChange untouched. Cover accepts a boolean,
-snippet, or { coverNode, placement }, with top, bottom, and center placement.
-As in the 6.6.8 runtime, default cover=true creates an empty hover surface.
-CloseIcon accepts a boolean, null, or snippet. False and null hide the button.
+Programmatic open changes leave onOpenChange untouched. `preview.cover`
+accepts passive strings, numbers, snippets, and nested lists. An object with
+`coverNode` and `placement` positions the same content at the top, bottom,
+or center. The default cover is empty, `false` hides it, and `0` renders as
+text. In React 6.6.8, a placement-only object or an object with `coverNode: 0`
+causes an invalid-child error. Svelte renders the empty or zero-valued cover.
+
+`preview.closeIcon` accepts the same content for Image and Image.PreviewGroup.
+`true`, `0`, and an empty string select the stock glyph. An empty list keeps
+the accessible close button with empty content. Explicit `false` or `null`
+hides it. [React cover and close control measurements](../../../tests/reference/ant-design-image-preview-content.json)
 
 `preview.src` and `preview.alt` set the preview source and description. The
 thumbnail keeps its own source and description. Omit `preview.alt` to reuse
@@ -172,6 +182,11 @@ The standard Image and ImagePreviewGroup wrappers replace `preview.icons` with
 their built-in artwork, as in Ant Design 6.6.8. Image semantic resolvers receive
 that effective record. Use `closeIcon` to customize the close control and
 `actionsRender` to customize the toolbar. [React measurements](../../../tests/browser/fixtures/ant-design-image-action-icons-reference.json)
+
+The built-in close, navigation, zoom, rotation, and flip icons use
+`ConfigProvider.iconPrefixCls`. In RTL, the navigation controls swap their
+left and right glyphs. Updating the namespace keeps the open viewer and the
+focused control. [Icon measurements](../../../tests/reference/ant-design-image-viewer-icons.json)
 
 The preview supports themes, RTL, Russian and English accessible labels, and
 reduced motion. The image recipe extracts 58 rules and four progress keyframes.

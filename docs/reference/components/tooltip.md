@@ -24,6 +24,13 @@ advance whether it is empty. An empty string, whitespace,
 the description link, which differs from upstream whitespace and
 controlled empty titles. Numeric zero renders. Text is escaped.
 
+Pass `{ render: () => content }` to `title` or `overlay` to compute its
+value. Tooltip evaluates the selected function even when the panel is
+closed and applies `fresh` to the result. The function can return `0`
+or leave an eligible tooltip empty. The direct value `title={0}` takes
+precedence over an `overlay` function.
+[React measurements](../../../tests/reference/ant-design-overlay-producer-reference.json)
+
 The trigger keeps its `FormItem` and `Space.Compact` context. Fields
 inside the popup use their own native associations and validation
 styles. They inherit the owner's Form size and variant. This also
@@ -38,12 +45,11 @@ no Tab stop. Use a focusable child for keyboard access. Hover also
 works around a disabled Button. ConfigProvider disabled state
 leaves explanatory tooltips available.
 
-`bind:open` shares visibility with the owner. Without binding,
-Tooltip stores it locally. `defaultOpen` sets the initial state.
-`onOpenChange(open)` runs on user opening and closing. External
-`open` changes and initial state leave the callback uncalled. As
-with other bindable props in the module, `open` follows Svelte
-semantics. Use `bind:open` to synchronize with the owner.
+`open` controls visibility when supplied. `onOpenChange(open)` reports
+the requested visibility and the owner can keep its current value.
+`bind:open` offers the same request to the binding. Tooltip stores its
+own visibility from `defaultOpen` in uncontrolled mode. External `open`
+changes and initial state leave the callback uncalled.
 
 The `onOpenChange` listener is read before the `bind:open` setter
 receives a request. The request reaches that listener even if the
@@ -53,7 +59,8 @@ when the owner takes control during the delay. A request for the
 current value is already satisfied.
 [Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 [React measurements](../../../tests/reference/ant-design-overlay-owner-reference.json) ·
-[Chromium](../../../tests/browser/popup/overlay-owner.spec.ts)
+[Chromium](../../../tests/browser/popup/overlay-owner.spec.ts) ·
+[Controlled visibility tests](../../../tests/browser/popup/overlay-controlled-open.spec.ts)
 
 `disabled` hides the tooltip and open class and retains raw
 `open`. Trigger events and pending `mouseEnterDelay` continue
@@ -110,6 +117,13 @@ pointer onto the tooltip keeps it visible, and clicking it
 preserves focus. Escape and outside click close it. After
 Escape it stays hidden until another hover or focus. Inside
 Modal, the first Escape closes Tooltip and the next closes Modal.
+
+A popup opened by tooltip content counts as inside the separate or
+shared panel, even when it uses its own portal. A mouse exit from both
+surfaces starts the hover delay. A tap inside either surface keeps
+the tooltip open. A touch dismissal allowed by the configured actions
+sends one close request, including when the owner declines it.
+[Pointer measurements](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json) · [Touch measurements](../../../tests/reference/ant-design-overlay-touch-portal-observation.json)
 
 `showAction` and `hideAction` independently replace open and
 close actions from `trigger`, including with `trigger=[]`.
@@ -226,6 +240,22 @@ pinned React UMD, each measured twice.
 [Reference](../../../tests/browser/fixtures/ant-design-overlay-motion-reference.json) · [Browser scenarios](../../../tests/browser/popup/overlay-motion.spec.ts) ·
 [SSR test](../../../tests/package/popup/overlay-motion.ssr.test.ts)
 
+## Popup clicks
+
+`onPopupClick` receives the native `MouseEvent` when a click bubbles to a
+separate popup. `event.currentTarget` is the popup element. Content handlers
+run first, so a call to `preventDefault()` is visible in the callback, and
+`stopPropagation()` stops the click before it reaches the popup. Members
+of a shared group use their own panel when `unique={false}`, including
+the popup click callback. The shared panel handles clicks through its
+authored content.
+
+Popover, `Slider.tooltip`, and `Typography.ellipsis.tooltip` support the
+callback. In the shared panel, Svelte Snippets keep their live event handlers.
+The React 6.6.8 measurements show the first content handler after an update
+to an already open shared popup.
+[React measurements](../../../tests/reference/ant-design-tooltip-popup-click.json)
+
 ## Shared tooltip for multiple triggers
 
 ```svelte
@@ -234,6 +264,12 @@ pinned React UMD, each measured twice.
   <Tooltip title="Open in a new window"><button type="button">Open</button></Tooltip>
 </Tooltip.UniqueProvider>
 ```
+
+`<ConfigProvider tooltip={{ unique: true }}>` also creates a group.
+Changing `tooltip.class` within an existing group updates its open panel in place.
+The React 6.6.8 comparison observes the old class on the current shared panel
+after the provider class changes. [Provider scope rules](../config-provider.md#components-and-inheritance) ·
+[React comparison](../../../tests/reference/ant-design-config-tooltip-unique.json)
 
 The nearest provider shows one shared panel without an arrow.
 When the trigger changes, the panel retains its DOM node while
@@ -248,6 +284,13 @@ between a Tooltip and a card, the same `div` changes role from
 `tooltip` to `dialog` and takes the new owner's name and ID.
 `unique={false}` keeps a standalone Tooltip. The option is also
 available in `Slider.tooltip` and `Typography.ellipsis.tooltip`.
+
+A list opened by content in the shared panel belongs to the same hover
+and click area, including when Select renders it in a separate portal.
+The recorded React 6.6.8 shared Tooltip stays open after moving or clicking
+outside this setup. The Svelte shared panel honors enabled close actions
+when the pointer leaves both surfaces or presses outside them.
+[Shared portal comparison](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json)
 
 A member receives `onOpenChange` at the usual trigger handling
 stage. The group then applies its own `mouseEnterDelay` and

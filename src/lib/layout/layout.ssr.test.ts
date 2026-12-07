@@ -63,6 +63,19 @@ describe('Layout SSR', () => {
       expect(onCollapse).not.toHaveBeenCalled();
     }
   );
+  it('uses the controlled width on the server before subscribing to the breakpoint', () => {
+    const onBreakpoint = vi.fn();
+    const onCollapse = vi.fn();
+    const { body } = render(LayoutSider, { props: {
+      collapsed: false, defaultCollapsed: true, breakpoint: 'md', collapsible: true,
+      onBreakpoint, onCollapse
+    } });
+
+    expect(body).toContain('width:200px');
+    expect(body).toContain('aria-expanded="true"');
+    expect(onBreakpoint).not.toHaveBeenCalled();
+    expect(onCollapse).not.toHaveBeenCalled();
+  });
   it(
     'allows hiding the trigger and merges semantic root styles before forced dimensions',
     () => {

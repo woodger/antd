@@ -83,9 +83,9 @@ test('Form visual success or empty status retains error accessibility across con
   await page.goto('/?fixture=form-status');
   await page.getByRole('button', { name: 'Show status controls', exact: true }).click();
   await page.getByRole('button', { name: 'Seed control errors', exact: true }).click();
-  const items = page.locator('[class*="status-control-"]');
+  const items = page.locator('.ant-form-item[class*="status-control-"]');
 
-  await expect(items).toHaveCount(20);
+  await expect(items).toHaveCount(22);
 
   for (const status of ['success', 'warning', 'validating', '']) {
     await page.getByRole('combobox', { name: 'Control visual status', exact: true })
@@ -112,7 +112,7 @@ test('Form visual success or empty status retains error accessibility across con
 test('Input variants accept direct success and validating status', async ({ page }) => {
   await page.goto('/?fixture=form-status');
   await page.getByRole('button', { name: 'Show status controls', exact: true }).click();
-  const fieldStatus = page.getByRole('combobox', { name: 'Direct input status', exact: true });
+  const fieldStatus = page.getByRole('combobox', { name: 'Direct control status', exact: true });
   const formStatus = page.getByRole('combobox', { name: 'Control visual status', exact: true });
   const seedErrors = page.getByRole('button', { name: 'Seed control errors', exact: true });
 

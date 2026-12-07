@@ -110,7 +110,7 @@
 {/snippet}
 
 <Tree {...props} {treeData} {fieldNames} {multiple} {expandAction} {showIcon} {blockNode}
-  icon={icon ?? directoryIcon} prefixCls={prefix} {defaultExpandParent}
+  icon={icon === undefined ? directoryIcon : icon} prefixCls={prefix} {defaultExpandParent}
   expandedKeys={actualExpanded} selectedKeys={actualSelected}
   onExpand={expand} onSelect={select} bind:nativeElement bind:this={tree}
   class={[`${prefix}-directory`, config.direction === 'rtl' && `${prefix}-directory-rtl`,

@@ -60,7 +60,9 @@ test('Message renders all five types and respects the ordinary FIFO limit', asyn
   await expect(notices(page)).toHaveCount(3);
   await expect(notices(page)).toHaveText(['Warning message', 'Error message', 'Loading message']);
   await expect(notices(page).last()).toHaveClass(/ant-message-notice-loading/);
-  await expect(notices(page).last().locator('svg')).toHaveClass(/loading/);
+  const spinner = notices(page).last().locator('.anticon-loading');
+  await expect(spinner.locator('svg')).toHaveAttribute('data-icon', 'loading');
+  await expect(spinner).toHaveCSS('animation-name', 'loadingCircle');
   await expect(events(page)).toHaveText('["close:Info message","close:Success message"]');
 });
 

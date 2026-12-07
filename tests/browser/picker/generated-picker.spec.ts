@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { ElementHandle, Locator, Page } from '@playwright/test';
 import {
   readPickerGeneratorBrowser, readPickerGeneratorRootTime, readPickerGeneratorSupplement,
   readPickerGeneratorTimeSelectionDoubleClick, readPickerGeneratorTimeSelections,
@@ -165,7 +165,9 @@ for (const { profile, steps } of timeSelections.flatMap(reference => reference.p
     await page.goto(`/?${params}`);
     const editor = page.getByRole('combobox');
     const popup = page.locator('[data-picker-popup]');
+    const visiblePopup = page.locator('[data-picker-popup]:visible');
     const original = await editor.elementHandle();
+    let visitedPopup: ElementHandle<HTMLElement | SVGElement> | undefined;
 
     for (const { action, state } of steps) {
       if (action !== 'initial') {
@@ -178,14 +180,28 @@ for (const { profile, steps } of timeSelections.flatMap(reference => reference.p
         field.form && new FormData(field.form).get('opaque'));
       expect(nativeFormValue).toBe(value);
       expect(await editor.evaluate((node, initial) => node === initial, original)).toBe(sameInput);
-      await expect(popup).toHaveCount(state.open ? 1 : 0);
-      await expect(popup.locator('[data-picker-current]')).toHaveCount(state.nowVisible ? 1 : 0);
+      await expect(visiblePopup).toHaveCount(state.open ? 1 : 0);
+      if (state.open) {
+        visitedPopup ??= await popup.elementHandle();
+      }
+      if (visitedPopup) {
+        expect(await popup.evaluate((node, visited) => node === visited, visitedPopup)).toBe(true);
+        if (!state.open) {
+          await expect(popup).toHaveAttribute('hidden');
+          await expect(popup).toHaveAttribute('inert');
+        }
+      }
+      else {
+        await expect(popup).toHaveCount(0);
+      }
+      await expect(visiblePopup.locator('[data-picker-current]'))
+        .toHaveCount(state.nowVisible ? 1 : 0);
       if (state.tags) {
         await expect(page.locator('[data-picker-selection-tag] .ant-picker-selection-item-content'))
           .toHaveText(state.tags);
       }
       if (state.selectedUnits) {
-        const selected = await popup.locator('.ant-picker-time-panel-column').evaluateAll(columns =>
+        const selected = await visiblePopup.locator('.ant-picker-time-panel-column').evaluateAll(columns =>
           columns.map(column => [...column.querySelectorAll('[data-picker-time-cell-selected]')]
             .map(cell => cell.textContent)));
         expect(selected).toEqual(state.selectedUnits);
@@ -194,6 +210,7 @@ for (const { profile, steps } of timeSelections.flatMap(reference => reference.p
       expect(projectEvents(events, true, profile.id), `${profile.id}: ${action}`)
         .toEqual(state.events);
     }
+    await visitedPopup?.dispose();
     await original.dispose();
   });
 }
@@ -218,7 +235,7 @@ for (const { profile, steps } of doubleClicks.passes[0]) {
     await popup.locator('.ant-picker-time-panel-column').first()
       .getByText('16', { exact: true }).dblclick({ delay: profile.delay });
 
-    await expect(popup).toHaveCount(0);
+    await expect(popup).toHaveAttribute('hidden');
     await expect(page.getByRole('combobox')).toHaveValue('13:10:18,16:10:18,14:26:40');
     const events = JSON.parse(await page.locator('#generated-events').innerText()) as unknown[][];
     const firstClick = upstream?.events.slice(0, 3) ?? [];

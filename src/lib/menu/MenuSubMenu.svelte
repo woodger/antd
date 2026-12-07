@@ -4,7 +4,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import type { MenuEntry } from './menu.engine';
-  import { menuSubMenu } from './menu.engine';
+  import { isMenuIconRenderer, menuSubMenu } from './menu.engine';
   import type { MenuExpandIconInfo, MenuTheme } from './menu.types';
   import { provideMenu, useMenu, type MenuContext } from './menu-context';
   import { getMenuPopupAlignment } from './menu-popup-align.engine';
@@ -27,8 +27,11 @@
   import type { MenuMotion } from './menu-motion.types';
   import MenuInlineSubMenu from './MenuInlineSubMenu.svelte';
   import MenuPopupContent from './MenuPopupContent.svelte';
-  import Icon from '../icon/Icon.svelte';
+  import { useConfig } from '../config-provider/config-context';
+  import { prefixedIconClass } from '../icon/icon-prefix.engine';
+  import { leftIconPath, rightIconPath } from '../icon/outline-icon-paths';
   import RenderContent from '../RenderContent.svelte';
+  import type { RenderEmptyContent } from '../types';
 
   let {
     entry,
@@ -46,6 +49,7 @@
     accessibleTitle?: string;
   } = $props();
   const context = useMenu();
+  const config = useConfig();
   const dropdown = context.dropdown;
   const layer = useZIndex('popup');
   let overflowRest = $derived(entry.overflow === true);
@@ -531,6 +535,9 @@
     color: var(--ant-color-icon);
     font-size: var(--ant-font-size-icon);
   }
+  [data-ant-dropdown-branch] > [data-ant-menu-submenu-title]:disabled .dropdown-arrow {
+    color: var(--ant-color-text-disabled);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     [data-ant-dropdown-branch][data-ant-dropdown-menu-prefix] > [data-ant-menu-submenu-title] {
@@ -540,8 +547,14 @@
   }
 </style>
 
+{#snippet expandContent(content: RenderEmptyContent)}
+  {#if dropdown}<span aria-hidden="true"><RenderContent value={content} /></span>
+  {:else}<RenderContent value={content} />{/if}
+{/snippet}
+
 <li bind:this={row} data-ant-menu-prefix={dropdown ? undefined : context.prefixCls}
   data-ant-menu-root-prefix={dropdown ? undefined : context.rootPrefixCls}
+  data-ant-menu-icon-prefix={dropdown ? undefined : context.iconPrefixCls}
   data-ant-dropdown-branch={dropdown ? true : undefined}
   data-ant-dropdown-prefix={dropdown?.prefixCls}
   data-ant-dropdown-root-prefix={dropdown ? context.rootPrefixCls : undefined}
@@ -613,14 +626,21 @@
       class={`${context.prefixCls}-title-content`}><RenderContent value={item.label} /></span>{/if}{#if hasArrow}
       {#if typeof expandIcon === 'function'}<span class={`${context.prefixCls}-submenu-expand-icon`}
         aria-hidden="true">{@render expandIcon(iconInfo)}</span>
+      {:else if isMenuIconRenderer(expandIcon)}
+        {@render expandContent(expandIcon.render(iconInfo))}
       {:else if expandIcon && typeof expandIcon !== 'boolean'}
-        {#if dropdown}<span aria-hidden="true"><RenderContent value={expandIcon} /></span>
-        {:else}<RenderContent value={expandIcon} />{/if}
+        {@render expandContent(expandIcon)}
       {:else if expandIcon !== false && expandIcon !== null}
-        {#if dropdown}<span class={[
-          `${context.prefixCls}-submenu-expand-icon`, `${context.prefixCls}-submenu-arrow`,
-          `${context.prefixCls}-submenu-arrow-icon`, 'dropdown-arrow'
-        ]} aria-hidden="true"><Icon name={rtl ? 'left' : 'right'} /></span>
+        {#if dropdown}
+          {@const name = rtl ? 'left' : 'right'}
+          <span class={[`${context.prefixCls}-submenu-expand-icon`,
+              `${context.prefixCls}-submenu-arrow`, 'dropdown-arrow']} aria-hidden="true">
+            <span class={[prefixedIconClass(config.iconPrefixCls, name),
+                `${context.prefixCls}-submenu-arrow-icon`]}>
+              <svg viewBox="64 64 896 896" data-icon={name} width="1em" height="1em"
+                fill="currentColor" focusable="false"><path d={rtl ? leftIconPath : rightIconPath} /></svg>
+            </span>
+          </span>
         {:else}<i class={`${context.prefixCls}-submenu-arrow`} aria-hidden="true"></i>{/if}
       {/if}
     {/if}
@@ -632,6 +652,7 @@
     {#key popupContainer}
       <div data-ant-menu-prefix={dropdown ? undefined : context.prefixCls}
         data-ant-menu-root-prefix={dropdown ? undefined : context.rootPrefixCls}
+        data-ant-menu-icon-prefix={dropdown ? undefined : context.iconPrefixCls}
         data-ant-dropdown-prefix={dropdown?.prefixCls}
         data-ant-dropdown-root-prefix={dropdown ? context.rootPrefixCls : undefined}
         data-ant-dropdown-menu-prefix={dropdown ? context.prefixCls : undefined}

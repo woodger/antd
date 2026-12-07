@@ -39,8 +39,9 @@ A hidden password removes its value attribute, so native reset clears the
 displayed password. These resets leave change and clear callbacks idle.
 [React and package comparison](../../../tests/browser/input/input-native-reset.spec.ts)
 
-Prefix and suffix accept scalars or snippets. Without affixes, clear, and count,
-Input renders one input. Prefix, suffix, clear, and count add ant-input-affix-wrapper.
+Prefix and suffix accept text, numbers, snippets, and nested readonly arrays.
+Without affixes, clear, and count, Input renders one input. Prefix, suffix,
+clear, and count add ant-input-affix-wrapper.
 The suffix order is clear, count, then suffix content. Count and clear follow the
 upstream useCount and resolveOnChange rules in input-count.engine.ts and
 input-event.dom.ts. Root classes and semantic root styles stay on the outer
@@ -50,20 +51,24 @@ SpaceAddon for external composition.
 
 AllowClear accepts a boolean or { disabled, clearIcon }. Omitted fields inherit
 ConfigProvider.input.allowClear. Explicit false disables the control. The default
-icon is the close-circle SVG. A scalar or snippet can replace it, and an explicit
-falsy icon uses '✖'. Upstream line-height:0 is sized for SVG. Set dimensions and
+icon is the close-circle SVG. `clearIcon` accepts the same content as an affix.
+An explicit falsy icon uses '✖'. Upstream line-height:0 is sized for SVG. Set dimensions and
 line height on a text icon. The clear button stays mounted with a hidden class for
 empty, readonly, or disabled values. Mousedown prevents blur. Clearing focuses
 the field and calls onValueChange(''), onChange(click), and onClear without
 dispatching an artificial native input event.
+[React comparison and hydration](../../../tests/browser/input/input-affix-content.spec.ts)
 
 ShowCount and count use UTF-16 length by default and accept a custom strategy.
 Count.show overrides showCount. MaxLength is a native hard limit. Count.max is
 a soft limit that marks out-of-range values, with 0 disabling it. Only
 count.exceedFormatter truncates user input after IME completion, preserving
-selection. External values are kept intact. Formatter receives
-{ value, count, maxLength } and returns a scalar or a Snippet<[info]> through
-a function that returns the snippet. The counter adds no live region.
+selection. External values are kept intact. The formatter receives
+`{ value, count, maxLength }`. It can return text, a number, a
+`Snippet<[InputCountInfo]>`, or a nested readonly array. Each snippet receives
+the current formatter data. Boolean, null, and undefined entries render empty.
+The counter adds no live region.
+[React comparison and hydration](../../../tests/browser/input/input-count-content.spec.ts)
 
 OnChange receives a native Event proxy with a stable cloned input in target and
 currentTarget and the nativeEvent. An input event uses type=change, and clearing

@@ -8,6 +8,8 @@
   import { getTagPrefixCss } from './tag-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import TagIcon from './TagIcon.svelte';
   import type { CheckableTagProps } from './tag.types';
 
   let {
@@ -101,16 +103,6 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .ant-tag-icon {
-    box-sizing: border-box;
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-  }
-  .ant-tag-icon :global(svg) {
-    max-width: 1em;
-    max-height: 1em;
-  }
   .ant-tag-css-var:focus-visible {
     outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
     outline-offset: 1px;
@@ -145,5 +137,5 @@
   onclick={handleClick}
   onkeydown={handleKeyDown}
 >
-  {#if icon}<span class="ant-tag-icon anticon" aria-hidden="true" inert>{@render icon()}</span>{/if}<span class="ant-tag-content">{@render children()}</span>
+  <TagIcon {icon} /><span class="ant-tag-content"><RenderContent value={children} /></span>
 </button>

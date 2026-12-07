@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { connectSplitterDrag, type SplitterDragCallbacks } from './splitter.dom';
   import { splitterAriaNumber, type SplitterResizable } from './splitter.engine';
@@ -134,7 +135,7 @@
     aria-valuemax={splitterAriaNumber(aria.max)}
   >
     {#if draggerIcon !== undefined}<div class={`${barPrefix}-dragger-icon`}>
-      {#if typeof draggerIcon === 'function'}{@render draggerIcon()}{:else if typeof draggerIcon !== 'boolean'}{draggerIcon ?? ''}{/if}
+      <RenderContent value={draggerIcon} />
     </div>{/if}
   </div>
   {#each ['start', 'end'] as side}
@@ -156,7 +157,7 @@
       onkeydown={event => handleCollapseKey(event, isStart ? 'start' : 'end')}
     ><span class={`${barPrefix}-collapse-icon ${barPrefix}-collapse-${side}`}>
       {#if icon === undefined}<SplitterArrow name={vertical ? isStart ? 'up' : 'down' : isStart ? 'left' : 'right'} />
-      {:else if typeof icon === 'function'}{@render icon()}{:else if typeof icon !== 'boolean'}{icon ?? ''}{/if}
+      {:else}<RenderContent value={icon} />{/if}
     </span></button>{/if}
   {/each}
 </div>

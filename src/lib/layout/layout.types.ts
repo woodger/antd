@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { GridBreakpoint } from '../grid/grid.types';
+import type { RenderEmptyContent } from '../types';
 import type { CSSStyle } from '../style/inline-style.types';
 
 /** Native Layout section with additional HTML attributes. */
@@ -10,6 +11,8 @@ export interface LayoutSectionProps extends Omit<
 > {
   /** Local CSS prefix; the empty string uses prefix of the nearest ConfigProvider. */
   prefixCls?: string;
+  /** Class suffix for Header, Content, and Footer. An own empty or undefined suffix uses the base class. */
+  suffixCls?: string | undefined;
   children?: Snippet;
   class?: string;
   rootClassName?: string;
@@ -27,7 +30,7 @@ export type LayoutConfig = Pick<LayoutProps, 'class' | 'style'>;
 export type LayoutCollapseType = 'clickTrigger' | 'responsive';
 export type LayoutSiderSemanticSlots<Value = string> = Partial<Record<'root' | 'body', Value>>;
 /** Side section Layout with collapse, chopping breakpoint and trigger. */
-export interface LayoutSiderProps extends LayoutSectionProps {
+export interface LayoutSiderProps extends Omit<LayoutSectionProps, 'suffixCls'> {
   /** Maintenances bind:collapsed. */
   collapsed?: boolean;
   /** @defaultValue false */
@@ -43,7 +46,8 @@ export interface LayoutSiderProps extends LayoutSectionProps {
   breakpoint?: GridBreakpoint;
   /** @defaultValue 'dark' */
   theme?: 'light' | 'dark';
-  trigger?: Snippet | string | number | null | false;
+  /** Passive button content. `null` hides the trigger. */
+  trigger?: RenderEmptyContent;
   zeroWidthTriggerStyle?: CSSStyle;
   expandLabel?: string;
   collapseLabel?: string;

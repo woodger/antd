@@ -4,6 +4,7 @@ import { Card, type CardProps, CardGrid, CardMeta } from '@woodger/antd';
 import registry from '../../porting-registry';
 import reference from '../../browser/fixtures/ant-design-card-prefix-reference.json';
 import CardPrefixSSRFixtures from '../../browser/fixtures/CardPrefixSSRFixtures.svelte';
+import CardActionIconFixtures from '../../browser/fixtures/CardActionIconFixtures.svelte';
 
 describe('Card local/shared prefixes and owned Grid/Meta in the public package', () => {
   it('pins raw and matched official source measurements and live node identities', () => {
@@ -42,6 +43,16 @@ describe('Card local/shared prefixes and owned Grid/Meta in the public package',
     expect(render(CardGrid, { props: { prefixCls: 'aside' } }).body).toContain('aside-grid');
     expect(render(CardMeta, { props: { prefixCls: 'aside', title: 'Title' } }).body)
       .toContain('aside-meta-title');
+  });
+
+  it('renders scoped action icon rules and preserves the native controls', () => {
+    const rendered = render(CardActionIconFixtures);
+
+    expect(rendered.body).toContain('data-ant-card-icon-prefix="glyph"');
+    expect(rendered.body).toContain('<button type="button">Apply action</button>');
+    expect(rendered.body).toContain('<a href="#details" data-card-action-kind="link">');
+    expect(rendered.head).toContain('data-ant-svelte-theme="card-action-icons:ant-card:glyph" nonce="card-action-nonce"');
+    expect(rendered.head).toContain('>.ant-card-actions>li >span >[class~="glyph"]:hover');
   });
 
   it('inherits owner prefixes, preserves explicit global fallback and avoids browser resources', () => {

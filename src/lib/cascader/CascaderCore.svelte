@@ -9,6 +9,7 @@
   import { onDestroy, tick, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import type { Snippet } from 'svelte';
+  import type { RenderEmptyContent } from '../types';
   import type {
     CascaderInternalPath,
     CascaderOmittedTag,
@@ -52,10 +53,13 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
-  import CascaderPopupContent from './CascaderPopupContent.svelte';
+  import SelectPopupContent from '../select/SelectPopupContent.svelte';
+  import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
+  import { resolveSelectTagView } from '../select/select-tag-render.engine';
+  import { getVisibleTags } from '../select/select-tag-overflow.engine';
   import { isSelectCountReached } from '../select/select.engine';
   import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
   import { resolveSelectSuffixOverride } from '../select/select-icons.engine';
@@ -77,6 +81,7 @@
     clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration
   } from '../select/select-components-hydration.dom';
   import { resolveSelectStyleFrame } from '../select/select-style.engine';
+  import { hasSelectDisplayContent } from '../select/select-semantic.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
@@ -237,7 +242,30 @@
   let searchLimitReached = $derived(
     !panel && isMultiple && isSelectCountReached(displayPaths.length, maxCount)
   );
-  let display = $derived(cascaderDisplay(displayPaths, options, fields, isMultiple));
+  let selection = $derived(cascaderDisplay(displayPaths, options, fields, isMultiple));
+  type DisplayItem = typeof selection[number] & { renderedLabel?: RenderEmptyContent; };
+  // Resolve each produced label once for display, titles, and overflow.
+  let display = $derived.by<DisplayItem[]>(() => {
+    const renderer = displayRender;
+    if (!renderer || typeof renderer === 'function') {
+      return selection;
+    }
+
+    return selection.map(item => {
+      const renderedLabel = renderer.render(item.labels, item.options);
+      const text = typeof renderedLabel === 'string' || typeof renderedLabel === 'number'
+        ? String(renderedLabel) : undefined;
+      return { ...item, renderedLabel, text };
+    });
+  });
+  let hasSelectedLabel = $derived.by(() => {
+    const first = display[0];
+    if (!isMultiple && first && 'renderedLabel' in first) {
+      return hasSelectDisplayContent(first.renderedLabel);
+    }
+
+    return display.length > 0;
+  });
   let context = $derived(config.cascader);
   let blocked = $derived(
     disabled ?? (panel ? config.componentDisabled
@@ -247,7 +275,9 @@
   let rtl = $derived(resolvedDirection === 'rtl');
   let resolvedSize = $derived(size ?? compact?.size
     ?? config.componentSize);
-  let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let resolvedStatus = $derived(
+    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let resolvedVariant = $derived(variantContext.variant);
   type SemanticInfo = CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>;
   let semantic: SemanticInfo = $derived({
@@ -284,14 +314,28 @@
   let rawOpen = $derived(open ?? internalOpen);
   let inputValue = $derived(canSearch
     && (!isMultiple || rawOpen || searchConfig.autoClearSearchValue === false) ? search : '');
+  let hasSearchProducer = $derived(typeof searchConfig.render === 'object');
   let rows = $derived(searchCascader(
-    search, options, fields, searchConfig, changeOnSelect || isMultiple
+    search, options, fields, searchConfig, changeOnSelect || isMultiple,
+    hasSearchProducer ? cascaderPrefix : undefined
   ));
   let emptyOptions = $derived(!(search ? rows : options).length);
   let suppressed = $derived(notFoundContent !== undefined && !notFoundContent && emptyOptions);
-  let visible = $derived(panel || rawOpen && !blocked && !suppressed);
+  let visible = $derived.by(() => {
+    // Source prepares produced search labels even before the menu mounts.
+    if (hasSearchProducer) {
+      void rows;
+    }
+
+    return panel || rawOpen && !blocked && !suppressed;
+  });
   let popupVisible = $derived(!panel && visible);
   let mounted = $state(untrack(() => defaultOpen || open === true));
+  let popupView = $derived({
+    mounted,
+    active: popupVisible,
+    ...resolveSelectPopupOverride(popupRender, menus)
+  });
   let shown = $state(false);
   let focused = $state(false);
   let suffixMounted = $state(false);
@@ -334,7 +378,7 @@
   let disposed = false;
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
   function readControlState() {
-    return { visible, blocked, multiple: isMultiple, onChange, onOpenChange, onBlur, onblur };
+    return { visible, blocked, multiple: isMultiple, editor, onChange, onOpenChange, onBlur, onblur };
   }
   let committedControl: ReturnType<typeof readControlState> | undefined;
   $effect(() => { committedControl = readControlState(); });
@@ -345,6 +389,7 @@
   });
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
+  let menuElement = $state<HTMLDivElement>();
   let popupPress: ReturnType<typeof connectSelectPopupPress> | undefined;
   let alignedPopupPlacement = $state<string>();
   const alignment: {
@@ -363,9 +408,18 @@
   const popupPresent = $derived(popupVisible || popupMotionState.present);
   let contentElement = $state<HTMLDivElement>();
   let responsiveCount = $state(Number.POSITIVE_INFINITY);
-  let tagCount = $derived(maxTagCount === 'responsive' ? responsiveCount
-    : typeof maxTagCount === 'number' ? Math.max(0, maxTagCount) : display.length);
-  let omitted = $derived(display.slice(tagCount));
+  let visibleTags = $derived(getVisibleTags(
+    display, maxTagCount === 'responsive' ? responsiveCount : maxTagCount
+  ));
+  // Only responsive overflow needs the hidden tags in the DOM for measurement.
+  let renderedTags = $derived(maxTagCount === 'responsive' ? display : visibleTags);
+  let omitted = $derived(display.slice(visibleTags.length));
+  let tagView = $derived(resolveSelectTagView(
+    renderedTags, tagRender,
+    typeof maxTagPlaceholder === 'function' ? restLabel
+      : maxTagPlaceholder === undefined ? `+ ${omitted.length} ...` : maxTagPlaceholder,
+    display.length > 0
+  ));
   let columns = $derived(search
     ? rows.length ? [rows] : [] : cascaderColumns(options, active, fields));
   let popupStyle = $derived([
@@ -404,7 +458,8 @@
       }
     }
   });
-  let activeId = $derived(activeRow && optionId(activeRow));
+  let popupMenuId = $derived(!popupRender || menuElement ? listId : undefined);
+  let activeId = $derived(activeRow && popupMenuId ? optionId(activeRow) : undefined);
   let expand = $derived(expandIcon ?? context?.expandIcon);
   let loadingNode = $derived(loadingIcon ?? context?.loadingIcon);
   let clearIcon = $derived(cascaderClearIcon(allowClear, context?.clearIcon));
@@ -639,6 +694,11 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => popupVisible); },
+      dismissOnEscape: event => {
+        const started = editorKeydowns.get(event);
+        editorKeydowns.delete(event);
+        return started?.visible !== false;
+      },
       anchorWidthVariable: '--cascader-anchor-width',
       getAnchorWidth: () => source.width,
       // With a public mousedown listener, preserve focus in that event instead. Canceling
@@ -933,6 +993,15 @@
   function acceptsInputEvent(event: Event) {
     return !disposed && editor?.isConnected && event.currentTarget === editor;
   }
+
+  function componentBlur(event: EditorFocusEvent) {
+    // The registered editor can blur while Svelte is tearing down its reactive branch.
+    const registered = committedControl?.editor;
+    if (!disposed && registered?.isConnected && event.currentTarget === registered) {
+      blurEditor(event);
+    }
+  }
+
   function searchFromComponent(event: Event) {
     if (!acceptsInputEvent(event)) {
       return;
@@ -966,12 +1035,20 @@
     // rc-select prevents native vertical movement before the input hook for single-line editors.
     if (preventCaret) event.preventDefault();
 
-    onInputKeyDown?.(event);
+    const started = notifyEditorKeyDown(event);
     if (!acceptsInputEvent(event) || event.cancelBubble) {
       return;
     }
     const cancelled = alreadyPrevented || !preventCaret && event.defaultPrevented;
-    handleKeyDown(event, { textarea, cancelled });
+    handleKeyDown(event, { textarea, cancelled }, started);
+  }
+
+  function defaultKeyDown(event: KeyboardEvent) {
+    if (disposed) {
+      return;
+    }
+    const started = notifyEditorKeyDown(event);
+    handleKeyDown(event, undefined, started);
   }
   /** Keeps textarea arrows with the editor and applies the rc-select opening keys. */
   function opensFromEditorKey(event: KeyboardEvent, textarea: boolean) {
@@ -1012,7 +1089,7 @@
       ...aria, id: controlId, type: 'text', role: attributes.role ?? 'combobox',
       class: [`${selectPrefix}-input`, classes.input].filter(Boolean).join(' '),
       style: inputStyle.text,
-      'aria-haspopup': 'menu', 'aria-controls': visible ? listId : undefined,
+      'aria-haspopup': 'menu', 'aria-controls': visible ? popupMenuId : undefined,
       'aria-expanded': visible, 'aria-activedescendant': visible ? activeId : undefined,
       'aria-autocomplete': canSearch ? 'list' : 'none',
       'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined,
@@ -1027,7 +1104,7 @@
       onkeydown: componentKeyDown,
       onkeyup: (event: KeyboardEvent) => { if (acceptsInputEvent(event)) handleKeyUp(event); },
       onfocus: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) focusEditor(event); },
-      onblur: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) blurEditor(event); }
+      onblur: componentBlur
     };
     const merged = mergeSelectComponentAttributes<Record<string, unknown>>({}, generated,
       inputOwnProps, 'input');
@@ -1086,6 +1163,35 @@
   let pressedToggle = false;
   const clearClicks = new WeakSet<MouseEvent>();
   const selectorEscapes = new WeakSet<KeyboardEvent>();
+  type EditorKeydown = {
+    visible: boolean;
+    search: string;
+    onKeyDown: typeof onKeyDown;
+    removePath?: CascaderInternalPath;
+  };
+  const editorKeydowns = new WeakMap<KeyboardEvent, EditorKeydown>();
+
+  function removableTagPath() {
+    if (isMultiple) {
+      return display.findLast(item => !item.disabled)?.path;
+    }
+  }
+
+  /** Retains the selector action through synchronous updates from the input hook. */
+  function notifyEditorKeyDown(event: KeyboardEvent) {
+    const started: EditorKeydown = { visible, search, onKeyDown };
+    if (event.key === 'Backspace' && !started.search) {
+      const path = removableTagPath();
+      if (path) started.removePath = path.slice();
+    }
+    editorKeydowns.set(event, started);
+
+    onInputKeyDown?.(event);
+    if (disposed && event.key === 'Enter' && !event.isComposing && !event.cancelBubble) {
+      event.preventDefault();
+    }
+    return started;
+  }
 
   function isPopupEvent(event: Event) {
     return Boolean(popup && event.composedPath().includes(popup));
@@ -1276,9 +1382,10 @@
   let clearLockUntil = 0;
 
   /** A handled Escape reaches the owning selector before its deferred close. */
-  function closeOnEscape(event: KeyboardEvent) {
+  function closeOnEscape(event: KeyboardEvent, started?: EditorKeydown) {
     event.preventDefault();
-    if (!children && onKeyDown && event.currentTarget === editor && root
+    const notify = started ? started.onKeyDown : onKeyDown;
+    if (!children && notify && event.currentTarget === editor && root
       && event.composedPath().includes(root)) {
       selectorEscapes.add(event);
       scheduleClose();
@@ -1289,7 +1396,15 @@
   }
 
   function selectorKeyDown(event: KeyboardEvent) {
-    if (disposed || isPopupEvent(event)) {
+    const started = editorKeydowns.get(event);
+    // A document listener can still see the Escape that opened this field.
+    if (event.key !== 'Escape' || started?.visible !== false) editorKeydowns.delete(event);
+    if (disposed) {
+      const notify = started?.onKeyDown;
+      notify?.(event);
+      return;
+    }
+    if (isPopupEvent(event)) {
       return;
     }
     if (clearButton && (event.key === 'Enter' || event.key === ' ')
@@ -1297,7 +1412,8 @@
       return;
     }
     if (selectorEscapes.delete(event)) event.stopPropagation();
-    onKeyDown?.(event);
+    const notify = started ? started.onKeyDown : onKeyDown;
+    notify?.(event);
   }
 
   function selectorKeyUp(event: KeyboardEvent) {
@@ -1322,54 +1438,57 @@
 
   function handleKeyDown(
     event: KeyboardEvent,
-    replacement?: { textarea: boolean; cancelled: boolean; }
+    replacement?: { textarea: boolean; cancelled: boolean; },
+    started?: EditorKeydown
   ) {
     if (disposed || blocked || event.isComposing || (replacement?.cancelled ?? event.defaultPrevented)) {
       return;
     }
     const key = event.key;
+    const wasOpen = started?.visible ?? visible;
+    const originalSearch = started?.search ?? search;
     const now = root?.ownerDocument.defaultView?.performance.now() ?? 0;
     const clearLocked = now < clearLockUntil ? clearLock : null;
-    if (search || clearLocked === null) clearLock = Boolean(search);
+    if (originalSearch || clearLocked === null) clearLock = Boolean(originalSearch);
     clearLockUntil = now + 250;
-    if (key === 'Escape' && visible) {
-      closeOnEscape(event);
+
+    if (key === 'Escape' && wasOpen && visible) {
+      closeOnEscape(event, started);
     }
-    else if (key === 'Backspace' && !panel && isMultiple && !search && !clearLocked) {
-      const last = display.findLast(item => !item.disabled);
-      if (last) choose(last.path);
+    else if (key === 'Backspace' && !panel && !originalSearch && !clearLocked) {
+      const path = started ? started.removePath : removableTagPath();
+      if (path) choose(path);
     }
+    if (disposed) {
+      return;
+    }
+
+    // A replaced popup has no menu to dispatch navigation or selection to.
+    const menuMounted = menuElement?.isConnected;
     if (key === 'Enter' || key === ' ' && !canSearch) {
       event.preventDefault();
       if (!visible) {
         requestOpen(true);
       }
-      else if ((key === 'Enter' || panel) && !enterHeld) {
+      else if (wasOpen && (key === 'Enter' || panel) && !enterHeld && menuMounted) {
         if (activeRow) selectRow(activeRow, true);
       }
       if (key === 'Enter') enterHeld = true;
     }
-    else if (replacement && !visible && key !== 'Backspace') {
-      if (key === ' ' || opensFromEditorKey(event, replacement.textarea)) requestOpen(true);
+    else if (replacement && !wasOpen && key !== 'Backspace') {
+      if (!visible && (key === ' ' || opensFromEditorKey(event, replacement.textarea))) {
+        requestOpen(true);
+      }
     }
-    else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace'].includes(key)) {
+    else if ((wasOpen || !visible)
+      && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace'].includes(key)) {
       const editingSearch = Boolean(search) && (key === 'ArrowLeft' || key === 'ArrowRight');
       if (!replacement && key !== 'Backspace' && !editingSearch) event.preventDefault();
       if (!visible && key !== 'Backspace' && !editingSearch) {
         requestOpen(true);
       }
-      else if (visible) {
-        const next = navigateCascader(columns, active, key, rtl, search ? searchKey : undefined);
-        if (next.path) {
-          activatePath(next.path);
-        }
-        if (next.searchRow) {
-          const { path, key } = next.searchRow;
-          searchCursor = key;
-          // A flat search result can stay active when the columns return.
-          active = path.length === 1 ? path : [];
-        }
-        if (next.close) requestOpen(false);
+      else if (visible && menuMounted) {
+        navigateOpenColumns(key);
       }
     }
     else if (!visible && canSearch && event.currentTarget === defaultEditor
@@ -1379,6 +1498,21 @@
     }
     if (!disposed) onkeydown?.(event);
   }
+
+  function navigateOpenColumns(key: string) {
+    const next = navigateCascader(columns, active, key, rtl, search ? searchKey : undefined);
+    if (next.path) {
+      activatePath(next.path);
+    }
+    if (next.searchRow) {
+      const { path, key: rowKey } = next.searchRow;
+      searchCursor = rowKey;
+      // A flat search result can stay active when the columns return.
+      active = path.length === 1 ? path : [];
+    }
+    if (next.close) requestOpen(false);
+  }
+
   function handleKeyUp(event: KeyboardEvent) {
     if (event.key === 'Enter') enterHeld = false;
     onkeyup?.(event);
@@ -1386,6 +1520,22 @@
   function tagText(item: typeof display[number]) {
     return item.text === undefined ? undefined : getSelectTagText(item.text, maxTagTextLength);
   }
+
+  /** Keeps a produced label's original type unless the visible text needs truncation. */
+  function tagRenderLabel(item: DisplayItem, snippet: Snippet): RenderEmptyContent {
+    if (typeof displayRender === 'function') {
+      return snippet;
+    }
+    const label = 'renderedLabel' in item ? item.renderedLabel : item.text ?? item.shown;
+    return getSelectTagText(label, maxTagTextLength);
+  }
+
+  /** Keeps the original labels and options alongside the unshortened overflow label. */
+  function omittedTag(item: typeof display[number]): CascaderOmittedTag<OptionType> {
+    const label = 'renderedLabel' in item ? item.renderedLabel : item.text ?? item.shown[0];
+    return { label, labels: item.labels, options: item.options, value: item.pathValue, disabled: item.disabled };
+  }
+
   export function focus(options?: FocusOptions) {
     if (inputSlot) {
       focusSelectComponent(registration?.value, options);
@@ -1561,9 +1711,33 @@
 </style>
 
 {#snippet displayLabel(item: typeof display[number], truncate = false)}
-  {#if displayRender}{@render displayRender(item.labels, item.options)}
+  {#if typeof displayRender === 'function'}{@render displayRender(item.labels, item.options)}
   {:else if item.text !== undefined}{truncate ? tagText(item) : item.text}
+  {:else if 'renderedLabel' in item}<RenderContent value={item.renderedLabel} />
   {:else}{#each item.shown as label, index}{#if index > 0}{' / '}{/if}<RenderContent value={label} />{/each}{/if}
+{/snippet}
+{#snippet restLabel()}
+  {#if typeof maxTagPlaceholder === 'function'}
+    {@render (maxTagPlaceholder as Snippet<[CascaderOmittedTag<OptionType>[]]>)(omitted.map(omittedTag))}
+  {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />
+  {:else}+ {omitted.length} ...{/if}
+{/snippet}
+{#snippet customTag(item: DisplayItem, index: number, label: Snippet)}
+  {@const closable = !blocked && !item.disabled}
+  {@const onClose = (event?: Event) => {
+    event?.stopPropagation();
+    if (!blocked && !item.disabled) {
+      removeTag(item.path);
+    }
+  }}
+  {#if typeof tagRender === 'function'}
+    {@render tagRender({ label, value: item.pathValue, disabled: item.disabled, closable, index, isMaxTag: false, onClose })}
+  {:else if tagRender}
+    {@const disabled = item.options.at(-1)?.disabled}
+    <RenderContent value={tagRender.render({
+      label: tagRenderLabel(item, label), value: item.pathValue, index, disabled, closable, onClose, isMaxTag: false
+    })} />
+  {/if}
 {/snippet}
 {#snippet empty()}
   {#snippet nativeEmpty()}<Empty image="simple" />{/snippet}
@@ -1571,8 +1745,9 @@
 {/snippet}
 {#snippet menus()}
   <CascaderColumns prefixCls={cascaderPrefix} {columns} {active} {search} {searchCursor}
-    searchRender={searchConfig.render} {optionId}
-    {fields} checked={checks.checked} half={checks.half} loading={loadingKeys}
+    bind:nativeElement={menuElement}
+    searchRender={typeof searchConfig.render === 'function' ? searchConfig.render : undefined}
+    {optionId} {fields} checked={checks.checked} half={checks.half} loading={loadingKeys}
     multiple={isMultiple} disabled={blocked} hover={expandTrigger === 'hover'} {rtl}
     expandIcon={expand} loadingIcon={loadingNode} {optionRender} id={listId}
     label={attributes['aria-label'] ?? (typeof placeholder === 'string' ? placeholder
@@ -1647,12 +1822,12 @@
         style={css.prefix}><RenderContent value={prefix} /></span>{/if}
       <div bind:this={contentElement} data-ant-path-choice-content
         data-ant-path-choice-content-has-search-value={Boolean(search) || undefined} class={[
-        `${selectPrefix}-content`, display.length && `${selectPrefix}-content-has-value`,
+        `${selectPrefix}-content`, hasSelectedLabel && `${selectPrefix}-content-has-value`,
         search && `${selectPrefix}-content-has-search-value`, classes.content
       ]} style={css.content}>
         {#if isMultiple}
-          {#each display as item, index (item.key)}
-            {@const hidden = index >= tagCount}
+          {#each tagView.tags as item, index (item.key)}
+            {@const hidden = index >= visibleTags.length}
             {#snippet label()}{@render displayLabel(item, true)}{/snippet}
             <div class={['overflow-item', cascaderTheme.className && `${selectPrefix}-content-item`]}>
               <span data-cascader-tag data-ant-path-choice-selection-item={!tagRender || undefined}
@@ -1670,13 +1845,7 @@
                   if (tagRender) event.stopPropagation();
                 }}>
                 {#if tagRender}
-                  {@render tagRender({
-                    label, value: item.pathValue, disabled: item.disabled, closable: !blocked && !item.disabled,
-                    index, isMaxTag: false, onClose: event => {
-                      event?.stopPropagation();
-                      if (!blocked && !item.disabled) removeTag(item.path);
-                    }
-                  })}
+                  {@render customTag(item, index, label)}
                 {:else}
                   <span class={[`${selectPrefix}-selection-item-content`, classes.itemContent]}
                     style={css.itemContent}>{@render label()}</span>
@@ -1714,19 +1883,10 @@
                 }} onclick={event => {
                   if (tagRender) event.stopPropagation();
                 }}>
-                {#snippet restLabel()}
-                  {#if typeof maxTagPlaceholder === 'function'}
-                    {@render (maxTagPlaceholder as Snippet<[CascaderOmittedTag<OptionType>[]]>)(
-                      omitted.map(item => ({
-                        label: item.text ?? item.shown[0], labels: item.labels, options: item.options,
-                        value: item.pathValue, disabled: item.disabled
-                      }))
-                    )}
-                  {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />
-                  {:else}+ {omitted.length} ...{/if}
-                {/snippet}
-                {#if tagRender}
+                {#if typeof tagRender === 'function'}
                   {@render tagRender({ label: restLabel, disabled: false, closable: false, isMaxTag: true })}
+                {:else if tagRender}
+                  <RenderContent value={tagView.summary} />
                 {:else}
                   <span class={[`${selectPrefix}-selection-item-content`, classes.itemContent]}
                     style={css.itemContent}>{@render restLabel()}</span>
@@ -1751,7 +1911,7 @@
           {#if inputSlot && inputContext}<SelectComponent component={inputSlot} context={inputContext} />
           {:else}<input bind:this={defaultEditor} id={controlId} type="text" role={attributes.role ?? 'combobox'}
             data-ant-path-choice-input class={[`${selectPrefix}-input`, classes.input]} style={css.input}
-            aria-haspopup="menu" aria-controls={visible ? listId : undefined}
+            aria-haspopup="menu" aria-controls={visible ? popupMenuId : undefined}
             aria-expanded={visible} aria-activedescendant={visible ? activeId : undefined}
             aria-autocomplete={canSearch ? 'list' : 'none'}
             aria-label={attributes['aria-label']} aria-labelledby={attributes['aria-labelledby']}
@@ -1763,10 +1923,7 @@
             tabindex={tabIndex ?? attributes.tabindex} inputmode={attributes.inputmode} value={inputValue}
             oninput={handleSearch} oncompositionend={handleSearch}
             oncompositionstart={startEditorComposition} onpaste={rememberEditorPaste}
-            onkeydown={event => {
-              onInputKeyDown?.(event);
-              handleKeyDown(event);
-            }} onkeyup={handleKeyUp} onfocus={focusEditor} onblur={blurEditor} />{/if}
+            onkeydown={defaultKeyDown} onkeyup={handleKeyUp} onfocus={focusEditor} onblur={blurEditor} />{/if}
         </div>
       </div>
       {#if authoredSuffix?.visible}
@@ -1794,7 +1951,7 @@
     {/if}
   </div>
   <NoCompactStyle>
-    {#if mounted}
+    {#if popupView.mounted}
       {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
       <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix}
         data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
@@ -1815,8 +1972,8 @@
         {@attach popupMotion.attach}
         {@attach portal}
         onfocusout={blurWithin}>
-        {#if popupRender}<CascaderPopupContent {popupRender} menu={menus} />
-        {:else}{@render menus()}{/if}
+        <SelectPopupContent value={popupView.value} origin={menus} active={popupView.active}
+          isolate={popupView.isolate} cacheWhenClosed={popupView.cacheWhenClosed} />
       </div>
     {/if}
   </NoCompactStyle>

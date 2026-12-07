@@ -2,7 +2,10 @@ import type { Locator, Page } from '@playwright/test';
 import reference from '../../reference/ant-design-transfer-compound-reference.json' with {
   type: 'json'
 };
+import iconReference from '../../reference/ant-design-transfer-icon-prefix.json' with { type: 'json' };
 import { expect, test } from '../test';
+
+const moveArrows = iconReference.directions.ltr.observation.initial.main.filter(icon => icon.part === 'action');
 
 async function readEvents(page: Page): Promise<string[]> {
   const output = page.getByLabel('Compound events');
@@ -37,24 +40,22 @@ async function readList(section: Locator) {
 }
 
 async function readOperation(operation: Locator) {
-  return operation.evaluate(element => {
+  return operation.evaluate((element, arrows) => {
     const buttons = [...element.querySelectorAll('button')];
-    const path = buttons[1]?.querySelector('.ant-btn-icon path');
-    let leftActionIcon = null;
-    if (path instanceof SVGPathElement) {
-      const start = path.getPointAtLength(0);
-      const tip = path.getPointAtLength(path.getTotalLength() / 2);
-      leftActionIcon = start.x > tip.x ? 'left' : 'right';
-    }
+    const svg = buttons[1]?.querySelector('.ant-btn-icon svg');
+    const viewBox = svg?.getAttribute('viewBox');
+    const path = svg?.querySelector('path')?.getAttribute('d');
+    const arrow = arrows.find(result => result.path === path && result.viewBox === viewBox);
+    const directionClass = arrow?.classes.find(name => name.startsWith('glyph-'));
 
     return {
       disabled: buttons.map(button => button.disabled),
       labels: buttons.map(button => button.textContent.trim()),
-      leftActionIcon,
+      leftActionIcon: directionClass?.slice('glyph-'.length) ?? null,
       extraText: element.querySelector('[data-extra]')?.textContent,
       marginTop: element.style.marginTop
     };
-  });
+  }, moveArrows);
 }
 
 test.beforeEach(async ({ page }) => {

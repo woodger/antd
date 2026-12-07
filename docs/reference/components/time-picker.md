@@ -95,9 +95,9 @@ selects the nearest allowed unit 300 ms after manual scrolling. Aligning
 columns on open or after a `pickerValue` change leaves the editor and its
 draft unchanged. [Alignment measurements](../../../tests/reference/ant-design-clock-alignment-observation.json)
 
-Selection changes and panel removal
-clear animation frames, scroll listeners, and delayed callbacks. Closing
-cancels a pending scroll selection as the panel starts to leave.
+Selection changes discard obsolete alignment work. Closing releases the time
+columns' scroll listeners, animation frames, and pending scroll selections
+as the panel starts to leave. The hidden panel stays mounted for reopening.
 
 Reopening a built-in time column restores its manual scroll when the selected
 time unit, template unit, and options match. A changed column with a matching
@@ -110,8 +110,12 @@ scroll event. Restoring that position leaves the time value unchanged with
 
 Locale uses the DatePickerLocale shape with lang and timePickerLocale.placeholder
 and merges with ConfigProvider.locale.datePicker. RuRU is the default, and enUS
-switches to English. ConfigProvider.timePicker sets variant, class, style, icons,
-clear, and semantic configuration. A nested object replaces the parent.
+switches to English. After merging, an empty or missing time label uses the date
+label. When the time range's pair of placeholders is missing, it uses the date
+labels. An explicit empty `placeholder` hides the hint.
+
+ConfigProvider.timePicker sets variant, class, style, icons, clear, and semantic
+configuration. A nested object replaces the parent.
 ClassNames and styles support root, prefix, input, suffix, and popup root,
 content, item, footer, and container. A local callback receives raw props with
 resolved variant. Context follows both upstream TimePicker and SinglePicker
@@ -120,8 +124,15 @@ text and CSS objects. Control slots merge CSS objects by property. A local
 CSS object replaces its popup slot and leaves the other slots inherited.
 [Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
-Prefix, suffixIcon, allowClear.clearIcon, cellRender, panelRender,
-and renderExtraFooter accept Svelte snippets. `renderExtraFooter(mode)`
+`ConfigProvider.iconPrefixCls` sets the namespace for the built-in clock and
+clear icons and the range separator. [Icon measurements](../../../tests/reference/ant-design-picker-icon-prefix.json)
+
+Prefix, suffixIcon, and allowClear.clearIcon accept text, numbers, snippets,
+and nested readonly arrays. TimeRangePicker uses the shared RangePicker
+separator settings. [RangePicker separator](range-picker.md)
+
+CellRender, panelRender, and renderExtraFooter accept Svelte snippets.
+`renderExtraFooter(mode)`
 receives the current panel mode, which is `time` for the standard time panel.
 The same argument is passed when the open panel is rendered on the server.
 A snippet may omit the parameter.
@@ -152,6 +163,10 @@ confirmation. A panel can request a calendar mode through onModeChange.
 Use TimePickerProps<DatePickerMode> for an owner with those transitions.
 The default TimePickerProps mode type is 'time'. [Panel context](date-picker.md#custom-panels)
 
+TimePicker and TimeRangePicker keep the last displayed column restrictions and
+confirmation state while closed. Reopening applies the current rules.
+[Retained panel content](date-picker.md#retained-panel-content)
+
 When a replacement time panel selects a value, the `panel` date request
 uses its initiating handler even if `onCalendarChange` replaces the handlers
 or removes the field.
@@ -169,6 +184,10 @@ DisabledTime sets time constraints, and allowClear.clearIcon sets the clear
 icon. The old popup aliases, showToday, direct disabled units, addon, onSelect,
 and the second onKeyDown argument were removed. Themes, compact, RTL, status,
 and size inherit current contexts.
+
+TimePicker and TimeRangePicker accept `error`, `warning`, `success`,
+`validating`, and `''` in `status`. Omission and `''` inherit the FormItem
+status. [Form status and feedback](../forms.md#status-and-feedback-icons)
 
 In the single-value editor, Enter and Tab handle confirmation before
 `onKeyDown`. Escape rolls back the calendar, reports the key with the draft
@@ -195,16 +214,17 @@ Use DatePicker.generatePicker(adapter).TimePicker for a custom date type.
 
 `TimePicker multiple` takes arrays of dates in `value` and `defaultValue`.
 Use `TimePickerMultipleProps` to type these options and their callbacks.
-It shares the selection rules of `DatePicker.TimePicker` and generated
-`Picker.TimePicker`. Standalone semantic styles use the same provider and
+It shares the selection rules and `tagRender` forms of `DatePicker.TimePicker`
+and generated `Picker.TimePicker`. Standalone semantic styles use the same provider and
 wrapper layers in both single and multiple mode. A named field submits the
 comma-separated formatted times. Clearing reports an empty calendar selection
 and calls `onChange(null, null)`. [Multiple selection](./date-picker.md#multiple-selection) · [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-standalone-multiple-time-reference.json)
 
-React diagnostics and the full rc-trigger API remain outside the port.
-Date and time pickers share `popupAlign`, `builtinPlacements`,
-and `transitionName`. TimePicker and TimeRangePicker use the custom
-container for sizing, placement, and built-in slides. [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
+Date and time pickers share `popupAlign`, `builtinPlacements`, and
+`transitionName`. TimePicker and TimeRangePicker use the custom container for
+sizing, placement, and built-in slides. A panel taller than the viewport can
+scroll with the page in the default document portal.
+[Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
 
 Labels and time formats come from the ConfigProvider.locale dictionary.
 [Locale setup](../themes.md#interface-language)

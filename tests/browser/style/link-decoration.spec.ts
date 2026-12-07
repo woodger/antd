@@ -3,8 +3,8 @@ import reference from '../fixtures/ant-design-link-decoration-reference.json' wi
 
 const selectors = {
   anchor: '.decoration-anchor a',
-  breadcrumb: '.decoration-breadcrumb a.ant-breadcrumb-link:not(.ant-breadcrumb-overlay-link)',
-  menu: '.decoration-breadcrumb a.ant-breadcrumb-overlay-link',
+  breadcrumb: '.decoration-breadcrumb .ant-breadcrumb-item > a.ant-breadcrumb-link',
+  menu: '.decoration-breadcrumb .ant-breadcrumb-overlay-link > a.ant-breadcrumb-link',
   custom: '[aria-label="Custom decoration Breadcrumb"] a'
 };
 

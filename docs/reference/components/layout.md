@@ -44,19 +44,40 @@ calculated properties replace matching keys in their original order.
 `null` or `''` clears a value from an earlier authored layer.
 [Ant Design 6.6.8 CSS object measurements](../../../tests/browser/fixtures/ant-design-layout-css-object-reference.json) · [Browser and hydration test](../../../tests/browser/layout/layout-css-object.spec.ts)
 
-`collapsed` supports binding. `onCollapse(next, source)` is called on a click
-or responsive change with `source` set to `clickTrigger` or `responsive`.
-The children's DOM and drafts persist. `trigger` accepts a passive string,
-number, or Snippet inside the native button. `null` hides the button. Use
-`null` and an external control that updates `bind:collapsed` for a custom
-interactive trigger. `reverseArrow` reverses the arrow and changes the side
+`collapsed` controls the displayed state and supports binding. The trigger
+and breakpoint request changes through `onCollapse(next, source)` with
+`clickTrigger` or `responsive`. The controlled value determines the width
+until the owner accepts a request. `defaultCollapsed` sets the initial
+local state. Removing a defined `collapsed` prop returns the Sider to
+its expanded state.
+
+A breakpoint reports `onBreakpoint` before requesting collapse. Sider
+completes the request with the value and `onCollapse` callback captured
+at the start of the action, including when the owner replaces the callback
+or removes the Sider. A binding receives the requested value before
+`onCollapse`. When `onBreakpoint` already supplied that value, the request
+finishes without a second binding assignment. [React measurements](../../../tests/reference/ant-design-sider-owner-reference.json)
+
+The children's DOM and drafts persist. `trigger` accepts passive text, numbers,
+Snippets, and nested lists inside the native button. A direct `false`, `0`,
+or `''` uses the stock glyph. `true` and an empty list keep the button and its
+accessible label with empty content. `null` hides the button. Use `null` and an
+external control that updates `bind:collapsed` for a custom interactive trigger.
+`reverseArrow` reverses the arrow and changes the side
 of the zero-width trigger. `collapsedWidth=0` creates a special toggle. At
 an actual width of zero, the children become `inert`, and focus moves from
 them to the trigger or a nearby accessible control. This is a Svelte
 accessibility adaptation. React Sider leaves hidden focus targets active.
+[React server capture](../../../tests/reference/ant-design-sider-trigger.json)
+
+The built-in arrows and the zero-width trigger icon use
+`ConfigProvider.iconPrefixCls`. The stock arrow follows direction, collapse
+state, and `reverseArrow`. Changing the icon prefix preserves the trigger
+and sidebar draft. [React icon measurements](../../../tests/reference/ant-design-sider-icon-prefix.json)
 
 `breakpoint` subscribes to one `MediaQueryList`, reports the initial and
 updated state through `onBreakpoint`, and calls `onCollapse` when needed.
+Sider keeps that subscription while the owner updates other props.
 The listener is cleaned up when the breakpoint changes or the component
 unmounts, and late events are ignored. The thresholds come from
 `Sider.tsx`: `xs=479.98`, `sm=575.98`, `md=767.98`, `lg=991.98`,
@@ -114,6 +135,14 @@ suffix. An empty string falls back to the class from ConfigProvider. The
 container prefix leaves the section prefixes independent. The shared
 `ConfigProvider.prefixCls` applies to Layout and all sections. A literal local
 prefix takes precedence. The remaining CSS, SSR, and focus rules also apply.
+
+`suffixCls` selects the class under the shared Layout prefix. For example,
+`<LayoutHeader suffixCls="content">` keeps the `header` tag and uses the
+content class and styles. An omitted prop uses the section's usual suffix.
+An explicit empty string or `undefined` selects the base Layout class.
+A literal `prefixCls` takes precedence. The Layout container consumes the
+setting and keeps its base class. The sidebar layout tracks Sider components
+independently of the class on a section. [React measurements](../../../tests/reference/ant-design-layout-suffix-reference.json)
 
 Original prefix collisions involving Layout, Sider, variable classes, and
 the retained CSS cache are recorded in the [raw reference](../../../tests/browser/fixtures/ant-design-layout-prefix-reference.json).

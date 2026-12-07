@@ -35,6 +35,13 @@ sets aria-busy, and blocks interaction even with disabled=false. The current
 checked state is kept while blocked. Styles support light and dark themes,
 primary colors, RTL, and prefers-reduced-motion.
 
+The loading glyph uses `LoadingOutlined` and follows the nearest provider's
+`iconPrefixCls`. Its color follows the checked state and its size and offset
+follow the Switch size. Changing the icon prefix updates the existing spinner
+and button. The spinner uses a two-second cycle under `prefers-reduced-motion`.
+The React measurement reports a one-second cycle for both motion preferences.
+[React icon measurements](../../../tests/reference/ant-design-switch-icon-prefix.json)
+
 With name or FormItem.name, an enabled, checked Switch submits `name=on` in native
 FormData, like Checkbox. `new FormData(form).get('notifications')` returns 'on'
 or null. False, disabled, and loading exclude the field. The form model still
@@ -104,6 +111,6 @@ Wave are connected. React diagnostics and statics remain outside the port.
 Local and shared prefixCls cover the root, checked, loading, disabled, size,
 RTL, handle, labels, and loading icon. Empty and undefined values inherit
 ConfigProvider, and a nonempty local prefix takes priority. Canonical token
-variables and the external anticon namespace stay in place. A prefix change
+variables and the icon namespace resolve independently of the component prefix. A prefix change
 preserves DOM, refs, checked, focus, selection, and the native hidden field.
 Compare with the UMD at `?fixture=switch-prefix`. [Browser](../../../tests/browser/switch/switch-prefix.spec.ts)

@@ -64,7 +64,7 @@ export interface TransferConfig {
 }
 
 export interface TransferLocale {
-  titles?: readonly TransferContent[];
+  titles?: readonly RenderEmptyContent[];
   notFoundContent?: RenderEmptyContent;
   searchPlaceholder?: string;
   itemUnit?: string;
@@ -116,12 +116,14 @@ export interface TransferActionInfo {
   onClick: (event: MouseEvent) => void;
 }
 
-/** Your own action receives the information that upstream implements through cloneElement. */
-export type TransferAction = TransferContent<[TransferActionInfo]> | {
-  children: Snippet<[TransferActionInfo]>;
-  disabled?: boolean;
-  onClick?: (event: MouseEvent) => void;
-};
+/** Arrays label the built-in action, while a direct snippet owns the control. */
+export type TransferAction = TransferContent<[TransferActionInfo]>
+  | readonly RenderEmptyContent[]
+  | {
+    children: Snippet<[TransferActionInfo]>;
+    disabled?: boolean;
+    onClick?: (event: MouseEvent) => void;
+  };
 
 /** Actions between lists. The active flags enable moves in their respective directions. */
 export interface TransferOperationProps {
@@ -137,8 +139,8 @@ export interface TransferOperationProps {
   oneWay?: boolean;
 }
 
-export type TransferSelectAllLabel = Exclude<TransferContent, Snippet>
-  | ((info: { selectedCount: number; totalCount: number; }) => TransferContent);
+export type TransferSelectAllLabel = Exclude<RenderEmptyContent, Snippet>
+  | ((info: { selectedCount: number; totalCount: number; }) => RenderEmptyContent);
 
 /** Props passed to the custom body. direction is physical and flips in RTL. */
 export interface TransferListBodyProps<RecordType extends object = TransferItem>
@@ -153,7 +155,7 @@ export interface TransferListBodyProps<RecordType extends object = TransferItem>
   classNames: TransferSectionSlots<string>;
   styles: TransferSectionSlots<string>;
   style?: string;
-  titleText: TransferContent;
+  titleText: RenderEmptyContent;
   showSearch?: boolean | TransferSearchOption;
   showSelectAll?: boolean;
   showRemove?: boolean;
@@ -221,7 +223,7 @@ export interface TransferProps<RecordType extends object = TransferItem> extends
   showSearch?: boolean | TransferSearchOption;
   /** @defaultValue true */
   showSelectAll?: boolean;
-  titles?: readonly TransferContent[];
+  titles?: readonly RenderEmptyContent[];
   selectAllLabels?: readonly TransferSelectAllLabel[];
   locale?: TransferLocale;
   actions?: readonly TransferAction[];

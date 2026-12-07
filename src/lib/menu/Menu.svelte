@@ -24,7 +24,8 @@
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import MenuList from './MenuList.svelte';
   import MenuSubMenu from './MenuSubMenu.svelte';
-  import EllipsisIcon from '../tabs/TabsMoreIcon.svelte';
+  import EllipsisIcon from '../icon/EllipsisIcon.svelte';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getMenuMotionCss, getMenuPrefixCss } from './menu-prefix.engine';
   import { menuSemantics } from './menu-semantic.engine';
@@ -83,20 +84,22 @@
   let componentPrefix = $derived(config.getPrefixCls('menu', customizePrefixCls
     || (dropdown ? `${dropdown.prefixCls}-menu` : undefined)));
   let rootPrefix = $derived(config.getPrefixCls());
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   const runtimeStyles = useRuntimeStyles();
   const prefixCss = $derived.by(() => {
     if (!runtimeStyles) {
       return undefined;
     }
 
-    if (!dropdown) return getMenuPrefixCss(componentPrefix, rootPrefix);
+    if (!dropdown) return getMenuPrefixCss(componentPrefix, rootPrefix, iconPrefix);
     if (componentPrefix !== dropdown.menuPrefix) {
       return getDropdownPrefixCss(dropdown.prefixCls, rootPrefix, componentPrefix);
     }
   });
   const prefixScope = $derived(dropdown
     ? `dropdown-menu-prefix:${dropdown.prefixCls}:${rootPrefix}:${componentPrefix}`
-    : `menu-prefix:${componentPrefix}:${rootPrefix}`);
+    : `menu-prefix:${componentPrefix}:${rootPrefix}${iconPrefix === undefined ? '' : `:${iconPrefix}`}`);
   let motionCss = $derived(runtimeStyles && getMenuMotionCss(rootPrefix));
   let popupContainer = $derived(Object.hasOwn(rest, 'getPopupContainer')
     ? rest.getPopupContainer : config.getPopupContainer);
@@ -126,8 +129,10 @@
   let opened = $state.raw<string[]>(untrack(() => [...openKeys ?? defaultOpenKeys]));
   let actualSelected = $derived(selectedKeys ?? selected);
   let actualOpen = $derived(openKeys ?? opened);
-  let collapsed = $derived(resolvedMode !== 'horizontal' && (resolvedCollapse ?? false));
-  let actualMode = $derived(collapsed ? 'vertical' : resolvedMode);
+  const requestedCollapse = $derived(resolvedMode !== 'horizontal' && (resolvedCollapse ?? false));
+  const requestedMode = $derived(requestedCollapse ? 'vertical' : resolvedMode);
+  let collapsed = $state(untrack(() => requestedCollapse));
+  let actualMode = $state(untrack(() => requestedMode));
   let responsive = $derived(actualMode === 'horizontal' && !disabledOverflow);
   let overflowLayout = $state.raw<MenuOverflowLayout>();
   let visibleCount = $derived(overflowLayout?.visibleCount ?? model.roots.length);
@@ -179,7 +184,7 @@
   const handledKeys = new WeakSet<KeyboardEvent>();
   let keyboardFocusFrame: number | undefined;
   let keyboardFocusRevision = 0;
-  let previous = untrack(() => ({ selectedKeys, openKeys, mode: actualMode, collapsed }));
+  let previousKeys = untrack(() => ({ selectedKeys, openKeys }));
   let inlineCache = untrack(() => [...actualOpen]);
   let overflowRevision = 0;
 
@@ -296,30 +301,42 @@
   }
 
   $effect(() => {
-    const next = { selectedKeys, openKeys, mode: actualMode, collapsed };
+    const nextKeys = { selectedKeys, openKeys };
+    const nextMode = requestedMode;
+    const nextCollapsed = requestedCollapse;
 
     untrack(() => {
-      if (next.selectedKeys !== previous.selectedKeys)
-        selected = [...next.selectedKeys ?? []];
-      if (next.openKeys !== previous.openKeys)
-        opened = [...next.openKeys ?? []];
-      if (next.mode !== previous.mode || next.collapsed !== previous.collapsed) {
-        if (next.mode === 'inline') {
-          opened = [...inlineCache];
-        }
-        else {
-          opened = [];
-          onOpenChange?.([]);
-        }
+      if (nextKeys.selectedKeys !== previousKeys.selectedKeys) {
+        selected = [...nextKeys.selectedKeys ?? []];
       }
-      previous = next;
+      if (nextKeys.openKeys !== previousKeys.openKeys) {
+        opened = [...nextKeys.openKeys ?? []];
+      }
+      previousKeys = nextKeys;
+
+      if (nextMode === actualMode && nextCollapsed === collapsed) {
+        return;
+      }
+
+      // Rendering the mode first could mount a popup with discarded inline keys.
+      actualMode = nextMode;
+      collapsed = nextCollapsed;
+      if (nextMode === 'inline') {
+        opened = [...inlineCache];
+        return;
+      }
+
+      opened = [];
+      onOpenChange?.([]);
     });
   });
 
   $effect(() => {
     const keys = actualOpen;
-    if (actualMode === 'inline')
+    // Returning to inline with the same owner keys leaves the last inline cache intact.
+    if (untrack(() => requestedMode) === 'inline') {
       inlineCache = [...keys];
+    }
   });
 
   function id(key: string) {
@@ -663,6 +680,7 @@
     registerPopup: dropdownScope?.registerPopup,
     get prefixCls() { return componentPrefix; },
     get rootPrefixCls() { return rootPrefix; },
+    get iconPrefixCls() { return iconPrefix; },
     get rootClassName() { return rootClassName; },
     componentTheme,
     get semantics() { return semantics; },
@@ -815,6 +833,7 @@
 {#snippet defaultIndicator()}<EllipsisIcon />{/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}{#if motionCss}<ThemeScopeStyle css={motionCss} scope={`menu-motion:${rootPrefix}`} />{/if}<ul {...attributes} data-ant-menu-prefix={dropdown ? undefined : componentPrefix} data-ant-menu-root-prefix={dropdown ? undefined : rootPrefix} bind:this={rootElement} role="menu" tabindex={tabindex} data-menu-list="true" dir={config.direction}
   data-ant-dropdown-menu={dropdown ? true : undefined}
+  data-ant-menu-icon-prefix={dropdown ? undefined : iconPrefix}
   data-ant-dropdown-prefix={dropdown?.prefixCls}
   data-ant-dropdown-root-prefix={dropdown ? rootPrefix : undefined}
   data-ant-dropdown-menu-prefix={dropdown ? componentPrefix : undefined}

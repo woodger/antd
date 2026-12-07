@@ -113,18 +113,30 @@
   function getKeyCode(event: KeyboardEvent) {
     return event.keyCode || (event.key === 'Enter' ? 13 : event.key === 'Escape' ? 27 : 0);
   }
-  function handleKeyDown(event: KeyboardEvent) {
-    if (!composing) lastKey = getKeyCode(event);
-  }
 
-  function handleKeyUp(event: KeyboardEvent) {
-    const action = typographyEditKey(lastKey, {
+  function getEditAction(event: KeyboardEvent) {
+    return typographyEditKey(lastKey, {
       keyCode: getKeyCode(event),
       ctrlKey: event.ctrlKey,
       altKey: event.altKey,
       metaKey: event.metaKey,
       shiftKey: event.shiftKey
     }, composing);
+  }
+
+  function handleKeyDown(event: KeyboardEvent) {
+    if (composing) {
+      return;
+    }
+    lastKey = getKeyCode(event);
+    if (!event.isComposing && getEditAction(event) === 'save') {
+      // The textarea's default Enter would replace selected text before keyup saves the draft.
+      event.preventDefault();
+    }
+  }
+
+  function handleKeyUp(event: KeyboardEvent) {
+    const action = getEditAction(event);
     if (action === 'save') {
       const end = onEnd;
       finish(() => {

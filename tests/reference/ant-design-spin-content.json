@@ -1,0 +1,185 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "standalone": {
+    "description": {
+      "text": "Waiting: 0 checks",
+      "fragments": [
+        "standalone"
+      ]
+    },
+    "content": null,
+    "indicatorText": ""
+  },
+  "empty": {
+    "description": {
+      "text": "",
+      "fragments": []
+    },
+    "content": {
+      "text": "",
+      "fragments": []
+    },
+    "indicatorText": ""
+  },
+  "zero": {
+    "description": null,
+    "content": {
+      "text": "0",
+      "fragments": []
+    },
+    "indicatorText": "0"
+  },
+  "frames": {
+    "idle": {
+      "slots": {
+        "description": null,
+        "content": {
+          "text": "Draft 0: 0 end",
+          "fragments": [
+            "draft",
+            "hint"
+          ]
+        },
+        "indicatorText": null
+      },
+      "state": {
+        "focus": "draft",
+        "rootBusy": "false",
+        "contentBusy": null,
+        "inert": false,
+        "status": null
+      },
+      "draft": {
+        "value": "edited draft",
+        "selection": [
+          2,
+          7,
+          "backward"
+        ],
+        "retained": true
+      }
+    },
+    "pending": {
+      "slots": {
+        "description": null,
+        "content": {
+          "text": "Draft 0: 0 end",
+          "fragments": [
+            "draft",
+            "hint"
+          ]
+        },
+        "indicatorText": null
+      },
+      "state": {
+        "focus": "draft",
+        "rootBusy": "false",
+        "contentBusy": null,
+        "inert": false,
+        "status": null
+      },
+      "draft": {
+        "value": "edited draft",
+        "selection": [
+          2,
+          7,
+          "backward"
+        ],
+        "retained": true
+      }
+    },
+    "revised": {
+      "slots": {
+        "description": null,
+        "content": {
+          "text": "Draft 1: 0 end",
+          "fragments": [
+            "draft",
+            "hint"
+          ]
+        },
+        "indicatorText": null
+      },
+      "state": {
+        "focus": "draft",
+        "rootBusy": "false",
+        "contentBusy": null,
+        "inert": false,
+        "status": null
+      },
+      "draft": {
+        "value": "edited draft",
+        "selection": [
+          2,
+          7,
+          "backward"
+        ],
+        "retained": true
+      }
+    },
+    "visible": {
+      "slots": {
+        "description": {
+          "text": "Loading 1: 0 records",
+          "fragments": [
+            "description"
+          ]
+        },
+        "content": {
+          "text": "Draft 1: 0 end",
+          "fragments": [
+            "draft",
+            "hint"
+          ]
+        },
+        "indicatorText": ""
+      },
+      "state": {
+        "focus": "draft",
+        "rootBusy": "true",
+        "contentBusy": null,
+        "inert": false,
+        "status": null
+      },
+      "draft": {
+        "value": "edited draft",
+        "selection": [
+          2,
+          7,
+          "backward"
+        ],
+        "retained": true
+      }
+    },
+    "stopped": {
+      "slots": {
+        "description": null,
+        "content": {
+          "text": "Draft 1: 0 end",
+          "fragments": [
+            "draft",
+            "hint"
+          ]
+        },
+        "indicatorText": null
+      },
+      "state": {
+        "focus": "draft",
+        "rootBusy": "false",
+        "contentBusy": null,
+        "inert": false,
+        "status": null
+      },
+      "draft": {
+        "value": "edited draft",
+        "selection": [
+          2,
+          7,
+          "backward"
+        ],
+        "retained": true
+      }
+    }
+  }
+}

@@ -1,0 +1,1329 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1180,
+      "height": 750
+    },
+    "repeat": 2,
+    "profiles": [
+      {
+        "id": "canonical",
+        "rootPrefix": "ant",
+        "prefix": "ant-pagination",
+        "direction": "ltr"
+      },
+      {
+        "id": "provider-rtl",
+        "rootPrefix": "suite",
+        "prefix": "suite-pagination",
+        "direction": "rtl"
+      },
+      {
+        "id": "local",
+        "rootPrefix": "suite",
+        "prefix": "pager",
+        "direction": "ltr"
+      }
+    ]
+  },
+  "directions": {
+    "ltr": {
+      "initial": {
+        "icons": [
+          {
+            "part": "prev",
+            "classes": [
+              "glyph",
+              "glyph-left"
+            ],
+            "width": "14px",
+            "height": "14px",
+            "color": "rgba(0, 0, 0, 0.88)",
+            "opacity": "1",
+            "viewBox": "64 64 896 896",
+            "path": "M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+          },
+          {
+            "part": "jump-prev",
+            "classes": [
+              "glyph",
+              "glyph-double-left"
+            ],
+            "width": "14px",
+            "height": "14px",
+            "color": "rgb(20, 108, 172)",
+            "opacity": "0",
+            "viewBox": "64 64 896 896",
+            "path": "M272.9 512l265.4-339.1c4.1-5.2.4-12.9-6.3-12.9h-77.3c-4.9 0-9.6 2.3-12.6 6.1L186.8 492.3a31.99 31.99 0 000 39.5l255.3 326.1c3 3.9 7.7 6.1 12.6 6.1H532c6.7 0 10.4-7.7 6.3-12.9L272.9 512zm304 0l265.4-339.1c4.1-5.2.4-12.9-6.3-12.9h-77.3c-4.9 0-9.6 2.3-12.6 6.1L490.8 492.3a31.99 31.99 0 000 39.5l255.3 326.1c3 3.9 7.7 6.1 12.6 6.1H836c6.7 0 10.4-7.7 6.3-12.9L576.9 512z"
+          },
+          {
+            "part": "jump-prev",
+            "classes": [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            "width": "24px",
+            "height": "24px",
+            "color": "rgb(101, 109, 120)",
+            "opacity": "1",
+            "viewBox": "64 64 896 896",
+            "path": "M176 511a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0z"
+          },
+          {
+            "part": "jump-next",
+            "classes": [
+              "glyph",
+              "glyph-double-right"
+            ],
+            "width": "14px",
+            "height": "14px",
+            "color": "rgb(20, 108, 172)",
+            "opacity": "0",
+            "viewBox": "64 64 896 896",
+            "path": "M533.2 492.3L277.9 166.1c-3-3.9-7.7-6.1-12.6-6.1H188c-6.7 0-10.4 7.7-6.3 12.9L447.1 512 181.7 851.1A7.98 7.98 0 00188 864h77.3c4.9 0 9.6-2.3 12.6-6.1l255.3-326.1c9.1-11.7 9.1-27.9 0-39.5zm304 0L581.9 166.1c-3-3.9-7.7-6.1-12.6-6.1H492c-6.7 0-10.4 7.7-6.3 12.9L751.1 512 485.7 851.1A7.98 7.98 0 00492 864h77.3c4.9 0 9.6-2.3 12.6-6.1l255.3-326.1c9.1-11.7 9.1-27.9 0-39.5z"
+          },
+          {
+            "part": "jump-next",
+            "classes": [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            "width": "24px",
+            "height": "24px",
+            "color": "rgb(101, 109, 120)",
+            "opacity": "1",
+            "viewBox": "64 64 896 896",
+            "path": "M176 511a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0z"
+          },
+          {
+            "part": "next",
+            "classes": [
+              "glyph",
+              "glyph-right"
+            ],
+            "width": "14px",
+            "height": "14px",
+            "color": "rgba(0, 0, 0, 0.88)",
+            "opacity": "1",
+            "viewBox": "64 64 896 896",
+            "path": "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+          }
+        ],
+        "scopes": {
+          "outside": [
+            [
+              "anticon",
+              "anticon-left"
+            ],
+            [
+              "anticon",
+              "anticon-right"
+            ]
+          ],
+          "inherit": [
+            [
+              "glyph",
+              "glyph-left"
+            ],
+            [
+              "glyph",
+              "glyph-right"
+            ]
+          ],
+          "local": [
+            [
+              "local",
+              "local-left"
+            ],
+            [
+              "local",
+              "local-right"
+            ]
+          ],
+          "reset": [
+            [
+              "anticon",
+              "anticon-left"
+            ],
+            [
+              "anticon",
+              "anticon-right"
+            ]
+          ],
+          "table": [
+            [
+              "glyph",
+              "glyph-left"
+            ],
+            [
+              "glyph",
+              "glyph-double-left"
+            ],
+            [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            [
+              "glyph",
+              "glyph-double-right"
+            ],
+            [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            [
+              "glyph",
+              "glyph-right"
+            ]
+          ],
+          "transfer": [
+            [
+              "glyph",
+              "glyph-left"
+            ],
+            [
+              "glyph",
+              "glyph-double-right"
+            ],
+            [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            [
+              "glyph",
+              "glyph-right"
+            ]
+          ]
+        }
+      },
+      "hovered": [
+        {
+          "part": "prev",
+          "classes": [
+            "glyph",
+            "glyph-left"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-prev",
+          "classes": [
+            "glyph",
+            "glyph-double-left"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgb(20, 108, 172)",
+          "opacity": "0"
+        },
+        {
+          "part": "jump-prev",
+          "classes": [
+            "glyph",
+            "glyph-ellipsis"
+          ],
+          "width": "24px",
+          "height": "24px",
+          "color": "rgb(101, 109, 120)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-next",
+          "classes": [
+            "glyph",
+            "glyph-double-right"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgb(20, 108, 172)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-next",
+          "classes": [
+            "glyph",
+            "glyph-ellipsis"
+          ],
+          "width": "24px",
+          "height": "24px",
+          "color": "rgb(101, 109, 120)",
+          "opacity": "0"
+        },
+        {
+          "part": "next",
+          "classes": [
+            "glyph",
+            "glyph-right"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "opacity": "1"
+        }
+      ],
+      "transitions": [
+        {
+          "namespace": "moved",
+          "draft": {
+            "sameField": true,
+            "sameGlyph": true,
+            "focused": true,
+            "value": "12",
+            "selection": [
+              0,
+              1,
+              "backward"
+            ]
+          },
+          "icons": [
+            {
+              "part": "prev",
+              "classes": [
+                "moved",
+                "moved-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-prev",
+              "classes": [
+                "moved",
+                "moved-double-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(20, 108, 172)",
+              "opacity": "0"
+            },
+            {
+              "part": "jump-prev",
+              "classes": [
+                "moved",
+                "moved-ellipsis"
+              ],
+              "width": "24px",
+              "height": "24px",
+              "color": "rgb(101, 109, 120)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-next",
+              "classes": [
+                "moved",
+                "moved-double-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(20, 108, 172)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-next",
+              "classes": [
+                "moved",
+                "moved-ellipsis"
+              ],
+              "width": "24px",
+              "height": "24px",
+              "color": "rgb(101, 109, 120)",
+              "opacity": "0"
+            },
+            {
+              "part": "next",
+              "classes": [
+                "moved",
+                "moved-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "opacity": "1"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ],
+            "inherit": [
+              [
+                "moved",
+                "moved-left"
+              ],
+              [
+                "moved",
+                "moved-right"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-left"
+              ],
+              [
+                "local",
+                "local-right"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ],
+            "table": [
+              [
+                "moved",
+                "moved-left"
+              ],
+              [
+                "moved",
+                "moved-double-left"
+              ],
+              [
+                "moved",
+                "moved-ellipsis"
+              ],
+              [
+                "moved",
+                "moved-double-right"
+              ],
+              [
+                "moved",
+                "moved-ellipsis"
+              ],
+              [
+                "moved",
+                "moved-right"
+              ]
+            ],
+            "transfer": [
+              [
+                "moved",
+                "moved-left"
+              ],
+              [
+                "moved",
+                "moved-double-right"
+              ],
+              [
+                "moved",
+                "moved-ellipsis"
+              ],
+              [
+                "moved",
+                "moved-right"
+              ]
+            ]
+          }
+        },
+        {
+          "namespace": "anticon",
+          "draft": {
+            "sameField": true,
+            "sameGlyph": true,
+            "focused": true,
+            "value": "12",
+            "selection": [
+              0,
+              1,
+              "backward"
+            ]
+          },
+          "icons": [
+            {
+              "part": "prev",
+              "classes": [
+                "anticon",
+                "anticon-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-prev",
+              "classes": [
+                "anticon",
+                "anticon-double-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(20, 108, 172)",
+              "opacity": "0"
+            },
+            {
+              "part": "jump-prev",
+              "classes": [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              "width": "24px",
+              "height": "24px",
+              "color": "rgb(101, 109, 120)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-next",
+              "classes": [
+                "anticon",
+                "anticon-double-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(20, 108, 172)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-next",
+              "classes": [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              "width": "24px",
+              "height": "24px",
+              "color": "rgb(101, 109, 120)",
+              "opacity": "0"
+            },
+            {
+              "part": "next",
+              "classes": [
+                "anticon",
+                "anticon-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "opacity": "1"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ],
+            "inherit": [
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-left"
+              ],
+              [
+                "local",
+                "local-right"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ],
+            "table": [
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-double-left"
+              ],
+              [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              [
+                "anticon",
+                "anticon-double-right"
+              ],
+              [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ],
+            "transfer": [
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-double-right"
+              ],
+              [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ]
+          }
+        }
+      ],
+      "transferIcons": [
+        {
+          "part": "prev",
+          "classes": [
+            "anticon",
+            "anticon-left"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgb(101, 109, 120)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-next",
+          "classes": [
+            "anticon",
+            "anticon-double-right"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgb(20, 108, 172)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-next",
+          "classes": [
+            "anticon",
+            "anticon-ellipsis"
+          ],
+          "width": "24px",
+          "height": "24px",
+          "color": "rgb(101, 109, 120)",
+          "opacity": "0"
+        },
+        {
+          "part": "next",
+          "classes": [
+            "anticon",
+            "anticon-right"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "opacity": "1"
+        }
+      ],
+      "authored": [
+        "own-prev",
+        "own-jump-prev",
+        "own-jump-next",
+        "own-next"
+      ],
+      "actions": {
+        "jumped": "15",
+        "previous": "14",
+        "transferred": "4",
+        "record": 1,
+        "events": "15/10|14/10"
+      }
+    },
+    "rtl": {
+      "initial": {
+        "icons": [
+          {
+            "part": "prev",
+            "classes": [
+              "glyph",
+              "glyph-right"
+            ],
+            "width": "14px",
+            "height": "14px",
+            "color": "rgba(0, 0, 0, 0.88)",
+            "opacity": "1",
+            "viewBox": "64 64 896 896",
+            "path": "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+          },
+          {
+            "part": "jump-prev",
+            "classes": [
+              "glyph",
+              "glyph-double-right"
+            ],
+            "width": "14px",
+            "height": "14px",
+            "color": "rgb(20, 108, 172)",
+            "opacity": "0",
+            "viewBox": "64 64 896 896",
+            "path": "M533.2 492.3L277.9 166.1c-3-3.9-7.7-6.1-12.6-6.1H188c-6.7 0-10.4 7.7-6.3 12.9L447.1 512 181.7 851.1A7.98 7.98 0 00188 864h77.3c4.9 0 9.6-2.3 12.6-6.1l255.3-326.1c9.1-11.7 9.1-27.9 0-39.5zm304 0L581.9 166.1c-3-3.9-7.7-6.1-12.6-6.1H492c-6.7 0-10.4 7.7-6.3 12.9L751.1 512 485.7 851.1A7.98 7.98 0 00492 864h77.3c4.9 0 9.6-2.3 12.6-6.1l255.3-326.1c9.1-11.7 9.1-27.9 0-39.5z"
+          },
+          {
+            "part": "jump-prev",
+            "classes": [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            "width": "24px",
+            "height": "24px",
+            "color": "rgb(101, 109, 120)",
+            "opacity": "1",
+            "viewBox": "64 64 896 896",
+            "path": "M176 511a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0z"
+          },
+          {
+            "part": "jump-next",
+            "classes": [
+              "glyph",
+              "glyph-double-left"
+            ],
+            "width": "14px",
+            "height": "14px",
+            "color": "rgb(20, 108, 172)",
+            "opacity": "0",
+            "viewBox": "64 64 896 896",
+            "path": "M272.9 512l265.4-339.1c4.1-5.2.4-12.9-6.3-12.9h-77.3c-4.9 0-9.6 2.3-12.6 6.1L186.8 492.3a31.99 31.99 0 000 39.5l255.3 326.1c3 3.9 7.7 6.1 12.6 6.1H532c6.7 0 10.4-7.7 6.3-12.9L272.9 512zm304 0l265.4-339.1c4.1-5.2.4-12.9-6.3-12.9h-77.3c-4.9 0-9.6 2.3-12.6 6.1L490.8 492.3a31.99 31.99 0 000 39.5l255.3 326.1c3 3.9 7.7 6.1 12.6 6.1H836c6.7 0 10.4-7.7 6.3-12.9L576.9 512z"
+          },
+          {
+            "part": "jump-next",
+            "classes": [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            "width": "24px",
+            "height": "24px",
+            "color": "rgb(101, 109, 120)",
+            "opacity": "1",
+            "viewBox": "64 64 896 896",
+            "path": "M176 511a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0zm280 0a56 56 0 10112 0 56 56 0 10-112 0z"
+          },
+          {
+            "part": "next",
+            "classes": [
+              "glyph",
+              "glyph-left"
+            ],
+            "width": "14px",
+            "height": "14px",
+            "color": "rgba(0, 0, 0, 0.88)",
+            "opacity": "1",
+            "viewBox": "64 64 896 896",
+            "path": "M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+          }
+        ],
+        "scopes": {
+          "outside": [
+            [
+              "anticon",
+              "anticon-left"
+            ],
+            [
+              "anticon",
+              "anticon-right"
+            ]
+          ],
+          "inherit": [
+            [
+              "glyph",
+              "glyph-right"
+            ],
+            [
+              "glyph",
+              "glyph-left"
+            ]
+          ],
+          "local": [
+            [
+              "local",
+              "local-right"
+            ],
+            [
+              "local",
+              "local-left"
+            ]
+          ],
+          "reset": [
+            [
+              "anticon",
+              "anticon-right"
+            ],
+            [
+              "anticon",
+              "anticon-left"
+            ]
+          ],
+          "table": [
+            [
+              "glyph",
+              "glyph-right"
+            ],
+            [
+              "glyph",
+              "glyph-double-right"
+            ],
+            [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            [
+              "glyph",
+              "glyph-double-left"
+            ],
+            [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            [
+              "glyph",
+              "glyph-left"
+            ]
+          ],
+          "transfer": [
+            [
+              "glyph",
+              "glyph-right"
+            ],
+            [
+              "glyph",
+              "glyph-double-left"
+            ],
+            [
+              "glyph",
+              "glyph-ellipsis"
+            ],
+            [
+              "glyph",
+              "glyph-left"
+            ]
+          ]
+        }
+      },
+      "hovered": [
+        {
+          "part": "prev",
+          "classes": [
+            "glyph",
+            "glyph-right"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-prev",
+          "classes": [
+            "glyph",
+            "glyph-double-right"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgb(20, 108, 172)",
+          "opacity": "0"
+        },
+        {
+          "part": "jump-prev",
+          "classes": [
+            "glyph",
+            "glyph-ellipsis"
+          ],
+          "width": "24px",
+          "height": "24px",
+          "color": "rgb(101, 109, 120)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-next",
+          "classes": [
+            "glyph",
+            "glyph-double-left"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgb(20, 108, 172)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-next",
+          "classes": [
+            "glyph",
+            "glyph-ellipsis"
+          ],
+          "width": "24px",
+          "height": "24px",
+          "color": "rgb(101, 109, 120)",
+          "opacity": "0"
+        },
+        {
+          "part": "next",
+          "classes": [
+            "glyph",
+            "glyph-left"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "opacity": "1"
+        }
+      ],
+      "transitions": [
+        {
+          "namespace": "moved",
+          "draft": {
+            "sameField": true,
+            "sameGlyph": true,
+            "focused": true,
+            "value": "12",
+            "selection": [
+              0,
+              1,
+              "backward"
+            ]
+          },
+          "icons": [
+            {
+              "part": "prev",
+              "classes": [
+                "moved",
+                "moved-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-prev",
+              "classes": [
+                "moved",
+                "moved-double-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(20, 108, 172)",
+              "opacity": "0"
+            },
+            {
+              "part": "jump-prev",
+              "classes": [
+                "moved",
+                "moved-ellipsis"
+              ],
+              "width": "24px",
+              "height": "24px",
+              "color": "rgb(101, 109, 120)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-next",
+              "classes": [
+                "moved",
+                "moved-double-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(20, 108, 172)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-next",
+              "classes": [
+                "moved",
+                "moved-ellipsis"
+              ],
+              "width": "24px",
+              "height": "24px",
+              "color": "rgb(101, 109, 120)",
+              "opacity": "0"
+            },
+            {
+              "part": "next",
+              "classes": [
+                "moved",
+                "moved-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "opacity": "1"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ],
+            "inherit": [
+              [
+                "moved",
+                "moved-right"
+              ],
+              [
+                "moved",
+                "moved-left"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-right"
+              ],
+              [
+                "local",
+                "local-left"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "table": [
+              [
+                "moved",
+                "moved-right"
+              ],
+              [
+                "moved",
+                "moved-double-right"
+              ],
+              [
+                "moved",
+                "moved-ellipsis"
+              ],
+              [
+                "moved",
+                "moved-double-left"
+              ],
+              [
+                "moved",
+                "moved-ellipsis"
+              ],
+              [
+                "moved",
+                "moved-left"
+              ]
+            ],
+            "transfer": [
+              [
+                "moved",
+                "moved-right"
+              ],
+              [
+                "moved",
+                "moved-double-left"
+              ],
+              [
+                "moved",
+                "moved-ellipsis"
+              ],
+              [
+                "moved",
+                "moved-left"
+              ]
+            ]
+          }
+        },
+        {
+          "namespace": "anticon",
+          "draft": {
+            "sameField": true,
+            "sameGlyph": true,
+            "focused": true,
+            "value": "12",
+            "selection": [
+              0,
+              1,
+              "backward"
+            ]
+          },
+          "icons": [
+            {
+              "part": "prev",
+              "classes": [
+                "anticon",
+                "anticon-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-prev",
+              "classes": [
+                "anticon",
+                "anticon-double-right"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(20, 108, 172)",
+              "opacity": "0"
+            },
+            {
+              "part": "jump-prev",
+              "classes": [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              "width": "24px",
+              "height": "24px",
+              "color": "rgb(101, 109, 120)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-next",
+              "classes": [
+                "anticon",
+                "anticon-double-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgb(20, 108, 172)",
+              "opacity": "1"
+            },
+            {
+              "part": "jump-next",
+              "classes": [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              "width": "24px",
+              "height": "24px",
+              "color": "rgb(101, 109, 120)",
+              "opacity": "0"
+            },
+            {
+              "part": "next",
+              "classes": [
+                "anticon",
+                "anticon-left"
+              ],
+              "width": "14px",
+              "height": "14px",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "opacity": "1"
+            }
+          ],
+          "scopes": {
+            "outside": [
+              [
+                "anticon",
+                "anticon-left"
+              ],
+              [
+                "anticon",
+                "anticon-right"
+              ]
+            ],
+            "inherit": [
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "local": [
+              [
+                "local",
+                "local-right"
+              ],
+              [
+                "local",
+                "local-left"
+              ]
+            ],
+            "reset": [
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "table": [
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-double-right"
+              ],
+              [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              [
+                "anticon",
+                "anticon-double-left"
+              ],
+              [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ],
+            "transfer": [
+              [
+                "anticon",
+                "anticon-right"
+              ],
+              [
+                "anticon",
+                "anticon-double-left"
+              ],
+              [
+                "anticon",
+                "anticon-ellipsis"
+              ],
+              [
+                "anticon",
+                "anticon-left"
+              ]
+            ]
+          }
+        }
+      ],
+      "transferIcons": [
+        {
+          "part": "prev",
+          "classes": [
+            "anticon",
+            "anticon-right"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgb(101, 109, 120)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-next",
+          "classes": [
+            "anticon",
+            "anticon-double-left"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgb(20, 108, 172)",
+          "opacity": "1"
+        },
+        {
+          "part": "jump-next",
+          "classes": [
+            "anticon",
+            "anticon-ellipsis"
+          ],
+          "width": "24px",
+          "height": "24px",
+          "color": "rgb(101, 109, 120)",
+          "opacity": "0"
+        },
+        {
+          "part": "next",
+          "classes": [
+            "anticon",
+            "anticon-left"
+          ],
+          "width": "14px",
+          "height": "14px",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "opacity": "1"
+        }
+      ],
+      "authored": [
+        "own-prev",
+        "own-jump-prev",
+        "own-jump-next",
+        "own-next"
+      ],
+      "actions": {
+        "jumped": "15",
+        "previous": "14",
+        "transferred": "4",
+        "record": 1,
+        "events": "15/10|14/10"
+      }
+    }
+  }
+}

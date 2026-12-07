@@ -1,20 +1,19 @@
 import type { HTMLAttributes } from 'svelte/elements';
-import type { StepsDataItem, StepsSemanticSlots } from './steps-data.engine';
+import type { StepsDataContent, StepsDataItem, StepsSemanticSlots } from './steps-data.engine';
 import type { StepsType, StepsIconRender } from './steps-expanded.types';
-import type { Snippet } from 'svelte';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type StepsStatus = 'wait' | 'process' | 'finish' | 'error';
 export type StepsOrientation = 'horizontal' | 'vertical';
 export type StepsSize = 'medium' | 'small';
-export type StepsContent = string | Snippet;
+export type StepsContent = Exclude<StepsDataContent, undefined>;
 
 export interface StepsItem {
   key: string;
   title: StepsContent;
   subTitle?: StepsContent;
   content?: StepsContent;
-  icon?: Snippet;
+  icon?: StepsContent;
   status?: StepsStatus;
   disabled?: boolean;
 }

@@ -24,6 +24,7 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getInlineZIndex, useZIndex } from '../popup/z-index-context.svelte';
+  import InputCountDisplay from '../input/InputCountDisplay.svelte';
   import { inputCountInfo, inputExceedValue, resolveInputClear } from '../input/input-count.engine';
   import { createNativeTextareaValue } from '../input/textarea-value.svelte';
   import { mergeComponentSemantics } from '../style/semantic-style.engine';
@@ -34,7 +35,9 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
+  import FeedbackIcon from '../icon/FeedbackIcon.svelte';
   import { useCompact } from '../space/space-compact-context';
+  import Spin from '../spin/Spin.svelte';
   import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
@@ -42,7 +45,6 @@
     type MentionsListboxOwner, type MentionsListboxRef
   } from './MentionsListbox.svelte';
   import MentionsPopupContent from './MentionsPopupContent.svelte';
-  import Icon from '../icon/Icon.svelte';
 
   type EditorEvent<T extends Event = Event> = T & { currentTarget: HTMLTextAreaElement; };
 
@@ -135,7 +137,9 @@
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
-  let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let resolvedStatus = $derived(
+    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let clearConfig = $derived(resolveInputClear(allowClear, config.mentions?.allowClear));
   let hasAffix = $derived(Boolean(clearConfig || feedback.hasFeedback));
   let semanticProps = $derived<MentionsSemanticProps>({
@@ -223,6 +227,7 @@
   let mounted = $state(false);
   let root = $state<HTMLDivElement>();
   let editor = $state<HTMLTextAreaElement>();
+  let nativeEdit: { element: HTMLTextAreaElement; raw: string; value: string; } | undefined;
   let mirror = $state<HTMLDivElement>();
   let prefixElement = $state<HTMLSpanElement>();
   let anchor = $state<HTMLSpanElement>();
@@ -294,6 +299,7 @@
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean)
         .join(' ') || undefined,
+      onbeforeinput: handleBeforeInput,
       oninput: publishEditorInput,
       onkeydown: handleKeydown,
       onkeyup: handleKeyup,
@@ -559,6 +565,12 @@
     onChange?.(next);
   }
 
+  function handleBeforeInput(event: EditorEvent<InputEvent>) {
+    // A controlled owner may reject the previous edit and receive the same draft again.
+    nativeEdit = undefined;
+    attributes.onbeforeinput?.(event);
+  }
+
   function publishEditorInput(event: EditorEvent) {
     if (blocked || readonly) {
       return;
@@ -566,13 +578,27 @@
 
     const element = event.currentTarget;
     const raw = element.value;
+    const input = event.type === 'input';
+    const trusted = input && event.isTrusted;
+    const unchanged = trusted && raw === text;
+    // A multiline insertion can report the draft or the owner's restored value more than once.
+    const repeated = trusted && !unchanged && nativeEdit?.element === element
+      && nativeEdit.raw === raw ? nativeEdit : undefined;
+    const reportChange = !unchanged && !repeated;
     const isComposing = composing || 'isComposing' in event && event.isComposing === true;
-    const next = inputExceedValue(raw, count, isComposing);
+    const next = reportChange ? inputExceedValue(raw, count, isComposing) : repeated?.value ?? raw;
     const selection = raw !== next ? { start: element.selectionStart, end: element.selectionEnd }
       : undefined;
 
-    change(next);
-    if (event.type === 'input') oninput?.(event);
+    if (reportChange) {
+      if (trusted) {
+        nativeEdit = { element, raw, value: next };
+      }
+      change(next);
+    }
+    if (input) {
+      oninput?.(event);
+    }
 
     void tick().then(() => {
       if (!alive || editor !== element || !element.isConnected) {
@@ -588,12 +614,14 @@
   }
 
   function handleCompositionStart(event: EditorEvent<CompositionEvent>) {
+    nativeEdit = undefined;
     composing = true;
     onCompositionStart?.(event);
     oncompositionstart?.(event);
   }
 
   function handleCompositionEnd(event: EditorEvent<CompositionEvent>) {
+    nativeEdit = undefined;
     composing = false;
     if (count) {
       publishEditorInput(event);
@@ -822,11 +850,15 @@
     `${componentPrefix}-clear ${componentPrefix}-clear-icon`, feedback.hasFeedback && `${componentPrefix}-clear-icon-has-suffix`
   ]} aria-label={config.locale.clearText}
     disabled={clearConfig.disabled} onpointerdown={event => event.preventDefault()} onclick={clear}>
-    {#if clearConfig.clearIcon === undefined}<Icon name="close" />{:else}<RenderContent value={clearConfig.clearIcon} />{/if}
+    {#if clearConfig.clearIcon === undefined}
+      <FeedbackIcon name="close-circle-filled" />
+    {:else}
+      <RenderContent value={clearConfig.clearIcon} />
+    {/if}
   </button>{/if}
 {/snippet}
 
-{#snippet searching()}<Icon name="loading" />{/snippet}
+{#snippet searching()}<Spin size="small" aria-hidden={true} />{/snippet}
 
 {#snippet menu(overrides: Partial<MentionsPopupRenderInfo> = {})}
   {@const menuPrefix = overrides.prefixCls ?? menuInfo.prefixCls}
@@ -900,11 +932,7 @@
         data-count={typeof content === 'string' ? content : undefined}
       >{@render editorControl()}<span class="rc-textarea-suffix">
         <span class="rc-textarea-data-count">
-          {#if typeof content === 'function'}
-            {@render content(counter.info)}
-          {:else if typeof content !== 'boolean'}
-            {content}
-          {/if}
+          <InputCountDisplay value={content} info={counter.info} />
         </span>
       </span></span>
     {:else}

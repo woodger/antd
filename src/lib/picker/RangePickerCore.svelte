@@ -27,6 +27,7 @@
   import { createPickerPanelEngine, pickerPanelClock, pickerPanelSlot } from './picker-panel.engine';
   import { createPickerPanelUpdates, type PickerPanelUpdateSource } from './picker-panel-updates';
   import { datePickerEnUS } from './date-picker.locale';
+  import { getRangePickerPlaceholder, mergeTimePickerLocale } from './picker-locale.engine';
   import { useConfig } from '../config-provider/config-context';
   import { getPickerPrefixCss } from './picker-prefix.engine';
   import { useRuntimeStyles, useToken } from '../theme/theme-context.svelte';
@@ -44,7 +45,8 @@
   import {
     createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
     pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
-    restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerReplacementFocus
+    restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerRenderValue,
+    retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
@@ -54,10 +56,8 @@
   import DatePickerCalendar from './DatePickerCalendar.svelte';
   import DatePickerTimePanel from './DatePickerTimePanel.svelte';
   import { createPickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
-  import Icon from '../icon/Icon.svelte';
-  import PickerCalendarIcon from './PickerCalendarIcon.svelte';
-  import PickerRangeSeparator from './PickerRangeSeparator.svelte';
-  import PickerClockIcon from './PickerClockIcon.svelte';
+  import FeedbackIcon from '../icon/FeedbackIcon.svelte';
+  import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import PickerTimePanel from './PickerTimePanel.svelte';
   import {
     createTimePickerEngine, datePickerClock, timePickerFormats, timePickerLang
@@ -322,6 +322,7 @@
   );
   let panelLocale = $derived(timePickerLang(typeof showTime === 'object' ? showTime : {}, lang));
   let secondPanelLocale = $derived({ ...panelLocale });
+  let timeLocale = $derived(time ? timePickerLang(time, lang) : undefined);
   let cellRange = $derived<'start' | 'end'>(active === 1 ? 'end' : 'start');
   let focused = $state(false);
   let shown = $state(false);
@@ -357,6 +358,9 @@
   let replacementMode = $derived(pickerPanelSlot(mode, Boolean(showTime)));
   let panelReplacement = $derived(components?.[replacementMode]);
   let navigationIcons = $derived({ prevIcon, nextIcon, superPrevIcon, superNextIcon });
+  let calendarRestrictions = $derived({
+    minDate, maxDate, disabledDate: time ? replacementDisabled : panelDisabled
+  });
   let multiplePanels = $derived(!showTime && mode === picker);
   const panelFocus = preservePickerPanelFocus(() => ({
     popup, mode, date: dates.formatKey(view, 'YYYY-MM-DD', lang.locale),
@@ -366,10 +370,7 @@
   retainPickerReplacementFocus(() => ({
     popup, panel: panelReplacement, count: multiplePanels ? 2 : 1, prefix
   }));
-  let periodPlaceholder = $derived(picker === 'week' ? lang.rangeWeekPlaceholder
-    : picker === 'quarter' ? lang.rangeQuarterPlaceholder
-    : picker === 'month' ? lang.rangeMonthPlaceholder
-    : picker === 'year' ? lang.rangeYearPlaceholder : lang.rangePlaceholder);
+  let periodPlaceholder = $derived(getRangePickerPlaceholder(lang, picker));
   let showCurrent = $derived(Boolean(showNow && (mode === 'date' || time && mode === 'time')));
   let hover = $state.raw<DateType | null>(null);
   let presetHover = $state.raw<RangePickerValue<DateType> | null>(null);
@@ -384,29 +385,69 @@
   let calendarRange = $derived(picker === 'date' ? displayRange : periodWeakHover ? undefined
     : [displayRange[0] ?? displayRange[1], displayRange[1] ?? displayRange[0]] as RangePickerValue<DateType>);
   const readPanelView = retainPickerPanelView(() => visible, () => {
+    const clockEditor = Boolean(time);
     const withTime = Boolean(showTime);
-    const dateTime = !time && (mode === 'time' || withTime && mode === 'date');
+    const dateTime = !clockEditor && (mode === 'time' || withTime && mode === 'date');
     const selected = calendar[active];
+
     return {
       picker,
       mode,
       controlledMode: providedMode !== undefined,
+      direction: config.direction,
+      now,
       date: view,
       selected,
       range: calendarRange,
       hovered: periodWeakHover ? hover : undefined,
       cellRange,
-      clockValue: time ? selected ?? clock.defaultOpenValue ?? null : null,
+      clockEditor,
+      clockValue: clockEditor ? selected ?? clock.defaultOpenValue ?? null : null,
       timeTemplate: clock.defaultOpenValue,
       dateTimeValue: dateTime ? selected ?? datePanelValue : view,
       dateTime,
       withTime,
       multiplePanels,
+      calendarRestrictions,
+      showWeek,
+      navigationIcons,
+      panelLocale,
+      secondPanelLocale,
+      timeLocale,
+      clock,
+      timeFormat,
+      presets,
       confirm,
-      showCurrent
+      showCurrent,
+      cellRender,
+      timeCellRender: time?.cellRender,
+      renderExtraFooter: time ? time.renderExtraFooter : renderExtraFooter,
+      panelRender: time ? time.panelRender : panelRender,
+      panelReplacement,
+      replacementMode
     };
   });
   let renderedPanel = $derived(readPanelView());
+  const panelTimeRestriction = $derived.by(capturePanelTimeRestriction);
+  const readPanelTimeRestriction = retainPickerRenderValue(() => visible, () => panelTimeRestriction);
+  const readFirstReplacementContext = retainPickerRenderValue(
+    () => visible, () => replacementContext(0)
+  );
+  const readSecondReplacementContext = retainPickerRenderValue(
+    () => visible, () => replacementContext(1)
+  );
+  const readConfirmDisabled = retainPickerRenderValue(() => visible, () => {
+    if (!time) {
+      return !canConfirmDate();
+    }
+
+    const selected = calendar[active] ?? clock.defaultOpenValue;
+    return !selected || invalid(selected, active);
+  });
+  const readPanelContainer = retainPickerRenderValue(() => visible, () => ({
+    className: semantic?.classes.popup.container,
+    style: semantic?.styles.popup.container
+  }));
   let escapeEditors = $state.raw<{
     texts: [string, string];
     invalid: (boolean | undefined)[];
@@ -440,9 +481,12 @@
     : `bottom${actualPlacement.endsWith('Right') ? 'Right' : 'Left'}`);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived((time ? time.status : status)
-    ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+    || ('status' in itemStatus ? itemStatus.status : field?.status));
   let resolvedVariant = $derived(variantContext.variant);
-  let resolvedSeparator = $derived(separator ?? config.rangePicker?.separator);
+  let resolvedSeparator = $derived(separator ?? config.rangePicker?.separator ?? undefined);
+  let separatorAriaHidden = $derived(
+    resolvedSeparator === undefined || (!time && typeof resolvedSeparator === 'string')
+  );
   let dateSemantic = $derived.by(() => {
     const settings = config.datePicker;
     const providerStyle = config.rangePicker?.style;
@@ -464,7 +508,6 @@
   let rootStyle = $derived(
     pickerRootStyle(componentTheme.style, semantic?.styles.root, style, Boolean(time))
   );
-  let timeLocale = $derived(time ? timePickerLang(time, lang) : undefined);
   let timePlaceholder = $derived.by(() => {
     if (!time) {
       return undefined;
@@ -473,9 +516,11 @@
       return Array.isArray(time.placeholder)
         ? time.placeholder : [time.placeholder, time.placeholder];
     }
-    return locale?.timePickerLocale?.rangePlaceholder
-      ?? config.locale.datePicker?.timePickerLocale?.rangePlaceholder
-      ?? datePickerEnUS.timePickerLocale.rangePlaceholder;
+
+    const clock = mergeTimePickerLocale(
+      config.locale.datePicker?.timePickerLocale, locale?.timePickerLocale
+    );
+    return getRangePickerPlaceholder(lang, 'time', clock.rangePlaceholder);
   });
   let localClearConfig = $derived(time ? time.allowClear : allowClear);
   let providerClearConfig = $derived(time ? config.timePicker?.allowClear : config.datePicker?.allowClear);
@@ -819,6 +864,18 @@
       }) ?? {};
     }
     return disabledTime?.(date, active === 1 ? 'end' : 'start', { from: from() }) ?? {};
+  }
+
+  /** Gives the rendered clock the rules and endpoint from the same visible panel. */
+  function capturePanelTimeRestriction() {
+    const configuration = time;
+    const rule = configuration ? configuration.disabledTime : disabledTime;
+    const part = active === 1 ? 'end' : 'start';
+    const fromDate = rule ? from() : undefined;
+
+    // TimePicker exposed the configuration as the callback receiver before the panel was retained.
+    return (date: DateType) => rule
+      ? Reflect.apply(rule, configuration, [date, part, { from: fromDate }]) ?? {} : {};
   }
 
   // The locked endpoint still allows dates within its calendar period.
@@ -1585,12 +1642,13 @@
     return { hoverValue: null, hoverRangeValue: pickerPanelHoverRange(...pair) };
   }
 
-  function replacementContext(offset: number): Omit<DatePickerPanelContext<DateType>, 'cellRender'> {
+  function replacementContext(
+    offset: number
+  ): Omit<DatePickerPanelContext<DateType>, 'cellRender' | 'prefixCls'> {
     const selected = calendar[active] ?? (time ? clock.defaultOpenValue : undefined);
     return {
       mode: replacementMode,
       range: cellRange,
-      prefixCls: prefix,
       locale: timeLocale ?? (offset ? secondPanelLocale : panelLocale),
       generateConfig: adapter,
       pickerValue: replacementValue(offset),
@@ -1599,7 +1657,7 @@
       ...replacementHover(),
       showTime: showTime ? pickerPanelClock(clock, {
         defaultOpenValue: time ? time.defaultOpenValue : clockSettings.templates,
-        disabledTime: (time ? time.disabledTime : disabledTime) ? timeRestriction : undefined,
+        disabledTime: (time ? time.disabledTime : disabledTime) ? readPanelTimeRestriction() : undefined,
         changeOnScroll: clock.changeOnScroll, showNow: clock.showNow
       }) : null,
       showWeek,
@@ -1912,7 +1970,7 @@
       id: fieldId,
       name: name ?? field?.name,
       placeholder: time ? timePlaceholder?.[index]
-        : placeholder?.[index] ?? periodPlaceholder[index],
+        : placeholder?.[index] ?? periodPlaceholder?.[index],
       type: 'text',
       role: 'combobox',
       'aria-haspopup': 'dialog',
@@ -2457,6 +2515,9 @@
     background:transparent;
     overflow:visible;
   }
+  [data-picker-popup]:where([data-picker-document-scroll]) {
+    position:var(--ant-overlay-position, absolute);
+  }
   [data-picker-clear] {
     padding:0;
     border:0;
@@ -2495,25 +2556,27 @@
     classNames={dateSemantic?.classes.popup}
     styles={dateSemantic?.styles.popup}
     picker={renderedPanel.picker}
-    {showWeek}
-    {...navigationIcons}
+    showWeek={renderedPanel.showWeek}
+    {...renderedPanel.navigationIcons}
     prefixCls={prefix}
     panel={offset
       ? offsetPickerPanel(renderedPanel.date, renderedPanel.picker, offset)
       : renderedPanel.date}
-    timeTemplate={time ? renderedPanel.date : offset ? undefined : renderedPanel.timeTemplate}
+    timeTemplate={renderedPanel.clockEditor
+      ? renderedPanel.date : offset ? undefined : renderedPanel.timeTemplate}
     selected={renderedPanel.selected}
     range={renderedPanel.range}
     hovered={renderedPanel.hovered}
     onHover={time && calendarMode !== 'date' ? handleTimeHover : handleDateHover}
     mode={calendarMode}
     periodNavigation={renderedPanel.controlledMode || calendarMode !== renderedPanel.picker}
-    locale={timeLocale ?? (offset ? secondPanelLocale : panelLocale)}
-    {cellRender}
+    locale={renderedPanel.timeLocale
+      ?? (offset ? renderedPanel.secondPanelLocale : renderedPanel.panelLocale)}
+    cellRender={renderedPanel.cellRender}
     cellRange={renderedPanel.cellRange}
-    restrictions={{ minDate, maxDate, disabledDate: time ? replacementDisabled : panelDisabled }}
-    {now}
-    direction={config.direction}
+    restrictions={renderedPanel.calendarRestrictions}
+    now={renderedPanel.now}
+    direction={renderedPanel.direction}
     showPrevious={!offset}
     showNext={Boolean(offset) || !renderedPanel.multiplePanels}
     onSelect={date => selectDate(date, offset)}
@@ -2523,9 +2586,10 @@
 {/snippet}
 
 {#snippet replacementPanelBody(offset: number)}
-  {#if panelReplacement}
-    <PickerPanelReplacement panel={panelReplacement} context={replacementContext(offset)}
-      dateCell={cellRender} timeCell={time?.cellRender} />
+  {#if renderedPanel.panelReplacement}
+    {@const context = offset ? readSecondReplacementContext() : readFirstReplacementContext()}
+    <PickerPanelReplacement panel={renderedPanel.panelReplacement} {context} prefixCls={prefix}
+      dateCell={renderedPanel.cellRender} timeCell={renderedPanel.timeCellRender} />
   {/if}
 {/snippet}
 
@@ -2533,7 +2597,7 @@
   {@const { mode: panelMode, withTime, dateTime, multiplePanels: paired, confirm: panelConfirm } = renderedPanel}
   {@const showCurrentDate = panelMode === 'date' && renderedPanel.showCurrent}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
-        {#if presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>{#each presets as preset, index (index)}<li><button type="button" onpointerenter={() => {
+        {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>{#each renderedPanel.presets as preset, index (index)}<li><button type="button" onpointerenter={() => {
             if (previewValue)
               presetHover = rangePair(
                 typeof preset.value === 'function' ? preset.value() : preset.value
@@ -2547,9 +2611,9 @@
             {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button></li>{/each}</ul></div>{/if}
         <div><div class={paired ? `${prefix}-panels` : undefined}>
           <div class={[`${prefix}-panel`,
-            panelReplacement && config.direction === 'rtl' && `${prefix}-panel-rtl`]}
-            data-picker-authored-panel={panelReplacement ? true : undefined} tabindex="-1">
-            {#if panelReplacement}
+            renderedPanel.direction === 'rtl' && `${prefix}-panel-rtl`]}
+            data-picker-authored-panel={renderedPanel.panelReplacement ? true : undefined} tabindex="-1">
+            {#if renderedPanel.panelReplacement}
               {@render replacementPanelBody(0)}
             {:else}<div class={withTime && panelMode === 'date'
               ? `${prefix}-datetime-panel`
@@ -2566,14 +2630,14 @@
                 prefixCls={prefix}
                 value={renderedPanel.dateTimeValue}
                 selectedValue={renderedPanel.selected}
-                config={clock}
+                config={renderedPanel.clock}
                 showColumns={withTime}
-                format={timeFormat}
-                locale={panelLocale}
-                {now}
-                {cellRender}
+                format={renderedPanel.timeFormat}
+                locale={renderedPanel.panelLocale}
+                now={renderedPanel.now}
+                cellRender={renderedPanel.cellRender}
                 cellRange={renderedPanel.cellRange}
-                disabledTime={showTime ? timeRestriction : undefined}
+                disabledTime={withTime ? readPanelTimeRestriction() : undefined}
                 onSelect={selectTime}
                 onHover={handleTimeHover}
               />
@@ -2581,9 +2645,9 @@
           </div>{/if}</div>
           {#if paired && panelMode !== 'time'}
             <div class={[`${prefix}-panel`,
-              panelReplacement && config.direction === 'rtl' && `${prefix}-panel-rtl`]}
-              data-picker-authored-panel={panelReplacement ? true : undefined} tabindex="-1">
-              {#if panelReplacement}
+              renderedPanel.direction === 'rtl' && `${prefix}-panel-rtl`]}
+              data-picker-authored-panel={renderedPanel.panelReplacement ? true : undefined} tabindex="-1">
+              {#if renderedPanel.panelReplacement}
                 {@render replacementPanelBody(1)}
               {:else}
                 {@render dateCalendar(panelMode, 1)}
@@ -2591,11 +2655,11 @@
             </div>
           {/if}
         </div>
-        {#if renderExtraFooter || panelConfirm || showCurrentDate}
+        {#if renderedPanel.renderExtraFooter || panelConfirm || showCurrentDate}
         <div class={[`${prefix}-footer`, dateSemantic?.classes.popup.footer]}
           style={dateSemantic?.styles.popup.footer}>
-          {#if renderExtraFooter}<div class={`${prefix}-footer-extra`}
-            data-picker-authored-content>{@render renderExtraFooter(mode)}</div>{/if}
+          {#if renderedPanel.renderExtraFooter}<div class={`${prefix}-footer-extra`}
+            data-picker-authored-content>{@render renderedPanel.renderExtraFooter(panelMode)}</div>{/if}
           {#if panelConfirm || showCurrentDate}<ul class={`${prefix}-ranges`}>{#if showCurrentDate}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(
             now,
             { minDate, maxDate, disabledDate: panelDisabled }
@@ -2606,7 +2670,7 @@
             )}>{withTime ? lang.now : lang.today}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}>
               <PickerConfirmButton component={components?.button}
-                disabled={!canConfirmDate()} onclick={confirmField} children={lang.ok} />
+                disabled={readConfirmDisabled()} onclick={confirmField} children={lang.ok} />
             </li>{/if}</ul>{/if}</div>{/if}
         </div>
       </div>
@@ -2615,8 +2679,8 @@
 {#snippet timePanelLayout()}
   {@const { mode: panelMode, confirm: panelConfirm, showCurrent: showCurrentTime } = renderedPanel}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
-    {#if presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
-      {#each presets as preset, index (index)}<li><button
+    {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
+      {#each renderedPanel.presets as preset, index (index)}<li><button
         type="button"
         onmouseenter={() => {
           if (previewValue) presetHover = rangePair(
@@ -2633,11 +2697,11 @@
     </ul></div>{/if}
     <div>
       <div
-        class={[`${prefix}-panel`, config.direction === 'rtl' && `${prefix}-panel-rtl`]}
-        data-picker-authored-panel={panelReplacement ? true : undefined}
+        class={[`${prefix}-panel`, renderedPanel.direction === 'rtl' && `${prefix}-panel-rtl`]}
+        data-picker-authored-panel={renderedPanel.panelReplacement ? true : undefined}
         tabindex="-1"
       >
-        {#if panelReplacement}
+        {#if renderedPanel.panelReplacement}
           {@render replacementPanelBody(0)}
         {:else if panelMode === 'date'}
           <div class={`${prefix}-datetime-panel`}>
@@ -2650,13 +2714,13 @@
           {@render timePanelBody()}
         {/if}
       </div>
-      {#if panelConfirm || showCurrentTime || time?.renderExtraFooter}
+      {#if panelConfirm || showCurrentTime || renderedPanel.renderExtraFooter}
         <div
           class={[`${prefix}-footer`, semantic?.classes.popup.footer]}
           style={semantic?.styles.popup.footer}
         >
-          {#if time?.renderExtraFooter}<div class={`${prefix}-footer-extra`} data-picker-authored-content>
-            {@render time.renderExtraFooter(mode)}
+          {#if renderedPanel.renderExtraFooter}<div class={`${prefix}-footer-extra`} data-picker-authored-content>
+            {@render renderedPanel.renderExtraFooter(panelMode)}
           </div>{/if}
           {#if panelConfirm || showCurrentTime}<ul class={`${prefix}-ranges`}>
             {#if showCurrentTime}<li class={`${prefix}-now`}><button
@@ -2668,9 +2732,7 @@
               ))}
             >{lang.now}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
-              disabled={!calendar[active] && !clock.defaultOpenValue
-                || !!(calendar[active] || clock.defaultOpenValue)
-                  && invalid((calendar[active] || clock.defaultOpenValue)!, active)}
+              disabled={readConfirmDisabled()}
               onclick={confirmField}
               children={lang.ok}
             /></li>{/if}
@@ -2681,21 +2743,21 @@
   </div>
 {/snippet}
 {#snippet timePanelBody()}
-  {#if timeLocale}<PickerTimePanel dateOperations={dates} prefixCls={prefix}
+  {#if renderedPanel.timeLocale}<PickerTimePanel dateOperations={dates} prefixCls={prefix}
     bind:this={timePanel}
     value={renderedPanel.clockValue}
     pickerValue={renderedPanel.date}
     scrollMemory={timeScroll}
     scrollActive={visible}
-    config={clock}
-    locale={timeLocale}
-    {now}
-    disabledTime={timeRestriction}
+    config={renderedPanel.clock}
+    locale={renderedPanel.timeLocale}
+    now={renderedPanel.now}
+    disabledTime={readPanelTimeRestriction()}
     onSelect={selectTime}
     onHover={handleTimeHover}
-    onConfirm={confirm ? () => send(active, 'confirm') : undefined}
-    cellRender={time?.cellRender}
-    range={cellRange}
+    onConfirm={renderedPanel.confirm ? () => send(active, 'confirm') : undefined}
+    cellRender={renderedPanel.timeCellRender}
+    range={renderedPanel.cellRange}
     class={semantic?.classes.popup.content}
     style={semantic?.styles.popup.content}
     itemClass={semantic?.classes.popup.item}
@@ -2735,8 +2797,7 @@
     <div
       class={[`${prefix}-prefix`, semantic?.classes.prefix]}
       style={semantic?.styles.prefix}
-    >{#if typeof leadingContent === 'function'}{@render leadingContent()}
-      {:else if leadingContent !== true}{leadingContent}{/if}</div>
+    ><RenderContent value={leadingContent} /></div>
   {/if}
   <div bind:this={startField} class={[
       `${prefix}-input ${prefix}-input-start`,
@@ -2751,7 +2812,11 @@
       <input {...editorAttributes(0)} bind:this={nativeStart} {@attach maskInputs[0].attach} />
     {/if}
   </div>
-  <div class={`${prefix}-range-separator`}>{#if !time && typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else}<span class={`${prefix}-separator`} aria-hidden={time && resolvedSeparator !== undefined ? undefined : 'true'}>{#if typeof resolvedSeparator === 'function'}{@render resolvedSeparator()}{:else if resolvedSeparator !== undefined}{resolvedSeparator}{:else}<PickerRangeSeparator />{/if}</span>{/if}</div>
+  <div class={`${prefix}-range-separator`}>{#if !time && typeof resolvedSeparator === 'function'}
+    {@render resolvedSeparator()}
+  {:else}<span class={`${prefix}-separator`} aria-hidden={separatorAriaHidden || undefined}>{#if resolvedSeparator === undefined}
+      <OutlinedIcon name="swap-right" />
+    {:else}<RenderContent value={resolvedSeparator} />{/if}</span>{/if}</div>
   <div bind:this={endField} class={[
       `${prefix}-input ${prefix}-input-end`,
       focused && active === 1 && `${prefix}-input-active`,
@@ -2773,7 +2838,9 @@
       class={[`${prefix}-suffix`, semantic?.classes.suffix]}
       style={semantic?.styles.suffix}
       aria-hidden="true"
-    >{#if typeof suffixContent === 'function'}{@render suffixContent()}{:else if suffixContent === undefined || suffixContent === true}{#if time}<PickerClockIcon />{:else}<PickerCalendarIcon />{/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}{:else}{suffixContent}{/if}</span>
+    >{#if suffixContent === undefined || suffixContent === true}
+      <OutlinedIcon name={time ? 'clock-circle' : 'calendar'} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+    {:else}<RenderContent value={suffixContent} />{/if}</span>
   {/if}
   {#if clearEnabled && (time ? calendar : committed)
       .some((date, index) => (date || time && previewValue
@@ -2783,17 +2850,20 @@
       data-picker-clear class={`${prefix}-clear`}
       aria-label={lang.clear}
       onclick={clear}
-    >{#if typeof clearContent === 'function'}{@render clearContent()}
-    {:else if clearContent === null
+    >{#if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
-    {:else if clearContent !== undefined}{clearContent}
-    {:else}<Icon name="close-circle-filled" />{/if}</button>
+    {:else if clearContent !== undefined}<RenderContent value={clearContent} />
+    {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
-</div><NoCompactStyle>{#key container.target}{#if container.present}
+</div><NoCompactStyle>{#key container.target}{#if container.rendered}
     {@const initialPopupStyle = untrack(() => container.style)}
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-range-picker-${generatedId}`} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={!shown} inert={!visible} onfocusout={blurWithin}
+    {@const panelContainerSlots = readPanelContainer()}
+    {@const panelPicker = renderedPanel.clockEditor ? 'time' : renderedPanel.picker}
+    {@const panelHidden = !shown || !container.present}
+    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-range-picker-${generatedId}`} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin}
       class={[
           `${prefix}-dropdown ant-picker-css-var`,
+          panelHidden && `${prefix}-dropdown-hidden`,
           componentTheme.className,
           `${prefix}-dropdown-range`,
           config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
@@ -2806,6 +2876,7 @@
       {@attach container.attachStyle}
       {@attach container.attachMotion}
       {@attach container.portal}
+      {@attach container.attachFormBoundary}
       onkeydown={event => {
           if (visible && event.key === 'Escape') {
             event.preventDefault();
@@ -2817,7 +2888,7 @@
         }}>
       <div
         bind:this={popupWrapper}
-        class={`${prefix}-range-wrapper ${prefix}-${time ? 'time' : picker}-range-wrapper`}
+        class={`${prefix}-range-wrapper ${prefix}-${panelPicker}-range-wrapper`}
       >
         <div bind:this={rangeArrow} data-picker-range-arrow class={`${prefix}-range-arrow`}
           style={`left:${rangePosition.arrow}px`}></div>
@@ -2825,24 +2896,25 @@
           bind:this={panelContainer}
           class={[
             `${prefix}-panel-container`,
-            (time || panelReplacement) && `${prefix}-${replacementMode}-panel-container`,
-            semantic?.classes.popup.container
+            (renderedPanel.clockEditor || renderedPanel.panelReplacement)
+              && `${prefix}-${renderedPanel.replacementMode}-panel-container`,
+            panelContainerSlots.className
           ]}
           style={[
-            config.direction === 'rtl'
+            renderedPanel.direction === 'rtl'
               ? `margin-right:${rangePosition.offset}px;margin-left:auto`
               : `margin-left:${rangePosition.offset}px;margin-right:auto`,
-            semantic?.styles.popup.container
+            panelContainerSlots.style
           ].filter(Boolean).join(';')}
           tabindex="-1"
-          data-picker-authored-content={(time ? time.panelRender : panelRender) ? true : undefined}
+          data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
           onfocusin={panelFocusIn}
           onfocusout={panelFocusOut}
         >
-          {#if time}
-            {#if time.panelRender}{@render time.panelRender(timePanelLayout)}
+          {#if renderedPanel.clockEditor}
+            {#if renderedPanel.panelRender}{@render renderedPanel.panelRender(timePanelLayout)}
             {:else}{@render timePanelLayout()}{/if}
-          {:else if panelRender}{@render panelRender(datePanelLayout)}
+          {:else if renderedPanel.panelRender}{@render renderedPanel.panelRender(datePanelLayout)}
           {:else}{@render datePanelLayout()}{/if}
         </div>
       </div>

@@ -95,6 +95,14 @@ Other entries list public exports and known limitations, and use unreviewed
 for an outstanding detailed audit. An unreviewed entry can still have a
 working v1 implementation.
 
+The catalog's Icon page documents the separate `@ant-design/icons` package,
+including its icon-font factory and two-tone helpers. The `antd` 6.6.8
+manifest lists that package as a dependency.
+The port tracks built-in glyphs under the components that render them and
+the shared namespace under ConfigProvider.
+[Pinned Icon documentation](https://github.com/ant-design/ant-design/blob/984592267de88fbf9cdaecc96a56629e721c709d/components/icon/index.en-US.md) ·
+[ConfigProvider](../config-provider.md)
+
 Shared upstream fields define version, Git revision, npm archive URL, and
 SHA-256. An entry includes upstreamPath, exports, known dependencies,
 evidence references, priority, and effort. UpstreamPackages records the range
@@ -363,6 +371,12 @@ rc-motion. Runtime separates local classes from the shared cmp-mentions
 variable namespace and Form feedback selector. Native measurement, triggers,
 clear, ARIA, and popup lifecycle are preserved.
 
+Mentions selection recognizes the complete `split` before the mention and
+when comparing the suffix. Two captures of React 6.6.8 record the duplicated
+or damaged separators. The browser regression compares text, focus, UTF-16
+selection offsets, and callback order for keyboard and pointer selection.
+[Mentions selection reference](../../../tests/reference/ant-design-mentions-split.json)
+
 Image-prefix produces 48 thumbnail, cover, viewer, and action rules without
 progress and rc-motion. Runtime changes the base Image namespace and preserves
 canonical token variables and native dialog, focus, and movement selectors.
@@ -371,6 +385,17 @@ instances keep independent prefixes. A standalone Image.previewPrefixCls sets
 the entire viewer namespace, including the empty string. CSS is scoped to
 the base and viewer pair. Separate public upstream counterparts show the
 styled result. Raw measurements preserve the upstream stylesheet omission.
+
+Image uses the same content renderer for thumbnail covers and native close
+controls. The React reference captures cover placement during SSR and checks
+local and inherited close content in both preview modes. The capture retains
+the source invalid-child cases for placement-only and zero-valued cover options.
+[Image content measurements](../../../tests/reference/ant-design-image-preview-content.json)
+
+The Image loading reference records text, numbers, Fragment content, and the
+original array and no-source branches. Svelte keeps nested authored nodes in
+the loading surface and restores the thumbnail after owner-managed progress.
+[Image loading measurements](../../../tests/reference/ant-design-image-placeholder-content.json)
 
 Dropdown-prefix produces 77 trigger, menu, arrow, and status rules without
 rc-motion or upstream title flex:auto. The existing native label flex and
@@ -484,6 +509,12 @@ group for the component's role, preserves the Menu namespace, and scopes
 defaults and state selectors to the root. Header, Content, and Footer use
 the same template with their role selectors. Scoped defaults are added only
 for standalone sections.
+
+Sider accepts composed trigger content for the regular and zero-width buttons.
+The React server capture checks the stock glyph, an intentionally empty
+trigger, a hidden trigger, and a nested label with authored markup. Chromium
+checks the native button's keyboard activation and preserves focus and drafts
+when the content changes. [React server capture](../../../tests/reference/ant-design-sider-trigger.json)
 
 The color-picker recipe extracts the trigger, palette, sliders, inputs,
 presets, and compact styles. Color-picker-prefix produces the same 94 rules
@@ -605,6 +636,11 @@ priority, list types, drag, disabled, hidden, error, and root and trigger
 variables. The callback receives original props without bindable DOM refs
 and separate resolved defaults. Ordinary style stays on the trigger. Root
 variables inherit through the internal theme bridge.
+
+The React server capture also checks `supportServerRender` for Upload and
+Dragger. Local and provider callbacks see `true` by default and retain explicit
+`false`. Both values render the authored trigger and file input on the server.
+[React server capture](../../../tests/reference/ant-design-upload-server-render.json)
 
 ConfigProvider.upload sets shared class, style, slots, accept, customRequest,
 and progress. Thirteen raw cases, four progress samples, and four live

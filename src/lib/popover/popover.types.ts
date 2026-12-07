@@ -1,6 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { RenderEmptyContent } from '../types';
+import type { ContentRenderer, RenderEmptyContent } from '../types';
 import type {
   AdjustOverflow,
   TooltipArrow,
@@ -69,8 +69,10 @@ export interface PopoverProps {
   prefixCls?: string;
   /** DOM-class open trigger after hydration; by default `${prefixCls}-open`. */
   openClassName?: string;
-  title?: PopoverContent | null;
-  content?: PopoverContent | null;
+  /** A producer's result determines whether the heading section is rendered. */
+  title?: PopoverContent | ContentRenderer | null;
+  /** A producer's result determines whether the body section is rendered. */
+  content?: PopoverProps['title'];
   /** Hide the panel by saving the raw open and open-event. @defaultValue false */
   disabled?: boolean;
   /** Maintenances bind:open. */
@@ -78,6 +80,7 @@ export interface PopoverProps {
   /** @defaultValue false */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  onPopupClick?: TooltipProps['onPopupClick'];
   /** Is called after the application of visibility and the completion of its CSS motion. */
   afterOpenChange?: TooltipProps['afterOpenChange'];
   /** Name CSSMotion; an empty string disables animation. By default zoom-big. */

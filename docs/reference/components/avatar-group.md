@@ -110,6 +110,11 @@ Otherwise it comes from the title or explicit
 `aria-label` or `aria-labelledby`. `aria-describedby` and `aria-busy`
 pass to the popup surface.
 
+`max.popover.title` and `max.popover.content` accept Popover producers
+in the form `{ render: () => content }`. The group prepares the result
+before opening and mounts any returned Snippet on the first browser
+visit or with `forceRender`. [Popover content](popover.md#popover)
+
 Nested `max.popover.open` is controlled through `onOpenChange`, as in
 the upstream group. The owner accepts or rejects requests. Without
 `open`, state is local and `defaultOpen` is read once at overflow

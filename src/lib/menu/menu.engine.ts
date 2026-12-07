@@ -1,6 +1,8 @@
 // Indicates Menu points and computes navigation commands. Groups affect the design, the keys of
 // action belong to the items and the substitution.
-import type { MenuExpandIcon, MenuItemType, MenuItem, MenuSubMenu, MenuMode } from './menu.types';
+import type {
+  MenuExpandIcon, MenuIconRenderer, MenuItem, MenuItemType, MenuMode, MenuStateIcon, MenuSubMenu
+} from './menu.types';
 
 export interface MenuEntry {
   key: string;
@@ -18,6 +20,18 @@ export function hasMenuExtra(extra: MenuItem['extra']): boolean {
   return Boolean(extra) || extra === 0;
 }
 
+/** Separates value-producing icon renderers from direct content and Svelte Snippets. */
+export function isMenuIconRenderer<Info>(
+  icon: MenuStateIcon<Info> | undefined
+): icon is MenuIconRenderer<Info> {
+  return typeof icon === 'object' && icon !== null && !Array.isArray(icon) && 'render' in icon;
+}
+
+/** An explicit renderer or hiding value has priority over direct content. */
+function hasExpandIconPriority(icon: MenuExpandIcon | undefined): boolean {
+  return typeof icon === 'function' || icon === null || icon === false || isMenuIconRenderer(icon);
+}
+
 /** The source resolves renderers and explicit hiding before comparing direct content. */
 export function resolveMenuExpandIcon(
   local: MenuExpandIcon | undefined,
@@ -26,12 +40,11 @@ export function resolveMenuExpandIcon(
   if (local === undefined) {
     return configured;
   }
-  if (typeof local === 'function' || local === null || local === false) {
+  if (hasExpandIconPriority(local)) {
     return local;
   }
 
-  return typeof configured === 'function' || configured === null || configured === false
-    ? configured : local;
+  return hasExpandIconPriority(configured) ? configured : local;
 }
 
 // Builds a tree and a map of action keys for events and finding parents.

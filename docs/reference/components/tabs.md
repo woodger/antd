@@ -211,6 +211,7 @@ existing cascade.
 
 More icon precedence is local `more.icon`, then global
 `tabs.more.icon ?? tabs.moreIcon`, then local `moreIcon`.
+The default ellipsis follows `ConfigProvider.iconPrefixCls`.
 Explicit local `more.icon`, including `null`, `false`, and
 `undefined`, overrides the fallback. Global `tabs.more` uses
 only `icon` as in 6.6.8. Set trigger and other options locally.
@@ -258,9 +259,18 @@ header scroll changes along the current axis. Directions are
 physical, including in RTL. Focusing a header can also scroll.
 Repeated scroll events at the same position leave the callback
 uncalled. Browsers can combine neighboring changes into one
-native event. Scrolling remains native, while React uses
-transforms, wheel, and touch. Replacing the callback retains
-position. The listener clears on unmount.
+native event. Replacing the callback retains position. The
+listener clears on unmount.
+
+When the header strip overflows, either wheel axis can scroll it
+along its placement axis. The larger absolute delta wins. Ties
+reuse the last dominant axis, starting with the vertical delta.
+The strip consumes wheel events at both scroll limits. The page
+gets the wheel when all headers fit. A root `onwheel` can cancel
+the event before Tabs handles it. `Ctrl+wheel` and touch panning
+keep their browser behavior.
+[React wheel capture](../../../tests/reference/ant-design-tabs-wheel-reference.json) ·
+[Browser tests](../../../tests/browser/tabs/tabs-wheel.spec.ts)
 
 `centered=true` centers a horizontal header list while space
 allows. As upstream, a vertical list stretches in height
@@ -298,6 +308,15 @@ truthy `closeIcon`, then `removeIcon`, then `×`. Nullish
 PlusOutlined. Boolean `true` leaves an empty icon and retains
 the button's accessible name. Icons are passive TabsContent
 or Snippets.
+
+The built-in add and remove icons follow `ConfigProvider.iconPrefixCls`,
+including the remove icon in the More menu. Authored glyphs in that
+namespace receive the Tabs spacing and close alignment rules. Changing
+the prefix keeps an open menu and its focused remove button in place.
+In React 6.6.8, pressing Enter on that button also selects the target
+tab and emits `onTabClick` and `onChange`. The Svelte button sends the
+edit request. The owner still controls selection.
+[React icon and keyboard measurements](../../../tests/reference/ant-design-tabs-edit-icon-prefix.json)
 
 Delete, Backspace, and middle-click request removal and move
 focus forward, or backward for the last available tab, skipping
@@ -372,8 +391,22 @@ an array of events. `showAction` and `hideAction` replace open
 and close actions separately. An empty array disables that
 side. The upstream context-menu close action is click.
 Hover without click gets touch toggling. After touch, hover
-is ignored until the next handled click. A close action
-of `focus` fires on button blur even when focus enters the
+is ignored until the next handled click. A zero hover delay
+delivers the visibility request during the event. An explicit
+`mouseEnterDelay=undefined` also opens immediately. The
+mouse fallback can repeat the request if a controlled owner
+declines it. Click and touch dismissal respond to an outside
+mouse down or context menu, including Shift+F10. A canceled
+touch gesture leaves the menu open. Selecting an option in
+a nested popup keeps More open even when that popup uses
+a separate portal.
+
+With hover dismissal, the pointer can move between More and
+its nested popup in the document or in a shared shadow root.
+Leaving both surfaces requests closure once at the configured
+`mouseLeaveDelay`.
+
+A close action of `focus` fires on button blur even when focus enters the
 popup, as in upstream Trigger. When blur has no next focus target,
 More waits for focus and removal to settle before requesting closure.
 
@@ -608,7 +641,12 @@ follow the recorded reference.
 precedence, independent actions and touch, `visible=undefined`,
 and motion phases against 33 UMD references. It also checks
 `autoDestroy` after leave, reversal, motion updates, and
-portal cleanup.
+portal cleanup. Nine additional profiles record callback delivery
+during hover, outside dismissal, and selection in a portaled Select.
+These cover moving between the two surfaces, leaving them inside
+and outside a shared shadow root, and an owner declining closure.
+[React pointer capture](../../../tests/browser/fixtures/ant-design-tabs-more-pointer-reference.json) ·
+[Browser tests](../../../tests/browser/tabs/tabs-more-runtime.spec.ts)
 
 `?fixture=tabs-more-position` compares 51 official UMD
 geometry references for placements, offsets, overflow

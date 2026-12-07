@@ -1788,5 +1788,14 @@
         }
       }
     }
+  },
+  "keyboardReplacement": {
+    "targets": {
+      "controls": false,
+      "active": false
+    },
+    "expanded": true,
+    "focused": true,
+    "changes": []
   }
 }

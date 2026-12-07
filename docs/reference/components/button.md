@@ -71,11 +71,14 @@ numbers, preserving runs separated by a Snippet or an empty node such as null.
 Content styles apply to each text run and Snippet wrapper. Automatic spacing
 counts the original children, so `[['确定']]` renders `确 定` and
 `['确', ['定']]` renders `确定`. For a sole Snippet, Button keeps the
-original text and DOM. After hydration, it checks the single rendered text
-or element and applies the letter-spacing class. The text observer is
-cleaned up on unmount. The registry records Snippet spacing as partial
-coverage. [React reference](../../../tests/browser/fixtures/ant-design-button-content-reference.json) ·
-[Browser tests](../../../tests/browser/button/button-content.spec.ts)
+original text and DOM. In the browser, Button checks the Snippet's full
+label text, including text across sibling nodes. The CSS spacing follows
+text edits, icons, loading, and `autoInsertSpace`. A Snippet's SSR output is
+its authored markup. The observer disconnects on unmount.
+[React content reference](../../../tests/browser/fixtures/ant-design-button-content-reference.json) ·
+[React spacing traces](../../../tests/reference/ant-design-button-spacing-reference.json) ·
+[Content tests](../../../tests/browser/button/button-content.spec.ts) ·
+[Spacing tests](../../../tests/browser/button/button-spacing.spec.ts)
 
 Button supports local and shared prefixCls across the root, icon and loading,
 variants, sizes, shapes, and Compact. A nonempty local prefix takes precedence.

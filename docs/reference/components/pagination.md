@@ -88,8 +88,15 @@ native button. `info` holds `disabled`, `active`, `label`, `title`, and
 `cloneElement` or list item click handling. `prevIcon`, `nextIcon`,
 `jumpPrevIcon`, and `jumpNextIcon` accept text, decorative snippets, and nested
 arrays. Numbers inside arrays render as text, including zero.
-The default jump and ellipsis icons come from `@ant-design/icons-svg`
-4.6.0 under the existing license. [MIT license](../../../src/lib/vendor/LICENSE.ant-design-icons)
+The default paging arrows and ellipsis come from `@ant-design/icons-svg`
+4.6.0 and follow `ConfigProvider.iconPrefixCls` in Pagination and the pagers in
+Table and Transfer. RTL mirrors the single and double arrows. The ellipsis
+uses the `sizeLG` token, including with prebuilt styles. Author-provided
+icons and `itemRender` snippets supply their own classes. Changing the icon
+prefix keeps the focused quick-jumper input, draft, and text selection.
+[MIT license](../../../src/lib/vendor/LICENSE.ant-design-icons) ·
+[React measurements](../../../tests/reference/ant-design-pagination-icon-prefix.json) ·
+[Browser scenarios](../../../tests/browser/pagination/pagination-icon-prefix.spec.ts)
 
 The structured content checks cover icon text order and quick-jump updates in
 normal and simple modes. Updating the caption preserves the input, draft,

@@ -1,11 +1,13 @@
 <script lang="ts">
   import reference from './ant-design-upload-semantic-reference.json';
   import UploadSemanticScope, { type UploadSemanticSample } from './UploadSemanticScope.svelte';
+  import UploadServerRenderFixture from './UploadServerRenderFixture.svelte';
 
   let selected = $state(0);
   let live = $state(false);
   let mode = $state('default');
   let mounted = $state(true);
+  let serverRender = $state(false);
   let sample = $derived<UploadSemanticSample>(live ? { id: 'live', mode }
     : reference.cases[selected].sample);
 </script>
@@ -23,4 +25,6 @@
   {#key live ? 'live' : selected}
     {#if mounted}<UploadSemanticScope {sample} />{/if}
   {/key}
+  <label><input type="checkbox" bind:checked={serverRender} /> Upload server render sample</label>
+  {#if serverRender}<UploadServerRenderFixture />{/if}
 </section>

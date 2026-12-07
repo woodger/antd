@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { RenderEmptyContent } from '../types';
 
 export interface InputCountInfo {
   value: string;
@@ -12,15 +13,16 @@ export type InputCountContent =
   | boolean
   | null
   | undefined
-  | Snippet<[InputCountInfo]>;
+  | Snippet<[InputCountInfo]>
+  | readonly InputCountContent[];
 export type InputCountFormatter = (info: InputCountInfo) => InputCountContent;
 
-/** The general configuration of the counter is Input and TextArea; by default it considers UTF-16 units code. */
+/** Input, TextArea, and Mentions share this counter. It counts UTF-16 code units by default. */
 export interface InputCountConfig {
   /** Soft limit with exceedance indication; 0 removes the limit. In itself, the input does not trim. */
   max?: number;
   strategy?: (value: string) => number;
-  /** Takes precedence over showCount; the formatter can return snippet from InputCountInfo. */
+  /** Takes precedence over showCount. Every formatter snippet receives the current InputCountInfo. */
   show?: boolean | InputCountFormatter;
   /** Converts user input when max is exceeded after completion of composition. */
   exceedFormatter?: (value: string, info: { max: number; }) => string;
@@ -29,7 +31,7 @@ export interface InputCountConfig {
 /** Clear button settings; disabled hides the button by saving it in DOM. */
 export interface InputAllowClear {
   disabled?: boolean;
-  clearIcon?: string | number | false | null | Snippet;
+  clearIcon?: Exclude<RenderEmptyContent, true | undefined>;
 }
 
 export type InputShowCount = boolean | { formatter: InputCountFormatter; };

@@ -54,10 +54,10 @@ export interface InputSearchProps extends Omit<InputProps, 'classNames' | 'style
   /** Independent CSS prefix nested Input; by default total prefix input. */
   inputPrefixCls?: string;
   /**
-   * false by default: ordinary icon button; true — primary icon button; scalar — the text button
-   * primary. Snippet replaces the whole button and receives context props.
+   * A boolean picks the standard or primary icon button. Text and arrays set the primary button
+   * contents. A top-level snippet replaces the entire button and receives the button context.
    */
-  enterButton?: string | number | boolean | null | Snippet<[InputSearchButtonContext]>;
+  enterButton?: Exclude<InputContent, Snippet> | Snippet<[InputSearchButtonContext]>;
   /**
    * The local value overrides the context; null/false hide the icon. It is used only for boolean
    * enterButton.

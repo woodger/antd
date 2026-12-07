@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Splitter, type SplitterPanelProps } from '@woodger/antd';
+  import { Splitter, type SplitterContent, type SplitterPanelProps } from '@woodger/antd';
 
   type Source = 'panels' | 'positions' | 'items' | 'empty';
   interface Definition {
@@ -21,8 +21,9 @@
     source = requestedSource === 'items' || requestedSource === 'positions'
       ? requestedSource : 'panels',
     controlled = query.has('controlled'),
-    nested = false
-  }: { source?: Source; controlled?: boolean; nested?: boolean; } = $props();
+    nested = false,
+    composed = query.has('composed')
+  }: { source?: Source; controlled?: boolean; nested?: boolean; composed?: boolean; } = $props();
   const definitions: Definition[] = [
     { id: 'alpha', defaultSize: '30%', min: 120, destroyOnHidden: false },
     { id: 'beta', min: 90, destroyOnHidden: true }
@@ -47,10 +48,16 @@
       return {
         ...props,
         class: `${props.class} array-panel`,
-        children: panel.id === 'alpha' ? alpha : beta
+        children: panelContent(panel.id)
       };
     });
   });
+
+  /** Uses the same fragments for data items and panel declarations. */
+  function panelContent(id: Definition['id']): SplitterContent {
+    const editor = id === 'alpha' ? alpha : beta;
+    return composed ? ['Panel ', [0, ': ', [editor, false]]] : editor;
+  }
 
   function panelProps(panel: Definition, index: number): Omit<SplitterPanelProps, 'children'> {
     const { id, ...props } = panel;
@@ -79,9 +86,10 @@
 
 {#snippet content(panel: Definition)}
   {@const label = panel.id === 'alpha' ? 'Alpha' : 'Beta'}
-  <strong data-declared-label={panel.id}>{label}</strong>
-  <input aria-label={`${label} editor`} defaultValue={`${label} draft`} />
-  {#if nested && panel.id === 'alpha'}
+  <strong data-declared-label={panel.id}>{label}</strong><input
+    aria-label={`${label} editor`}
+    defaultValue={`${label} draft`}
+  />{#if nested && panel.id === 'alpha'}
     <Splitter class="nested-splitter">
       <Splitter.Panel defaultSize="25%">Inner start</Splitter.Panel>
       <Splitter.Panel>Inner end</Splitter.Panel>
@@ -97,6 +105,10 @@
   {@render content(definitions[1])}
 {/snippet}
 
+{#snippet grip()}<strong data-splitter-fragment="Drag">Drag</strong>{/snippet}
+{#snippet fold()}<strong data-splitter-fragment="Fold">Fold</strong>{/snippet}
+{#snippet expand()}<strong data-splitter-fragment="Expand">Expand</strong>{/snippet}
+
 <section id="splitter-panels-fixture">
   <button type="button" onclick={() => { reordered = true; }}>Reverse panels</button>
   <button type="button" onclick={() => { accepted = true; }}>Accept resize</button>
@@ -104,6 +116,13 @@
   <button type="button" onclick={() => { useItems = false; }}>Use declarations</button>
   <Splitter
     {items}
+    draggerIcon={composed ? [0, [false, ' ', grip]] : undefined}
+    collapsible={composed ? {
+      icon: {
+        start: [0, [false, ' ', fold]],
+        end: [0, [false, ' ', expand]]
+      }
+    } : undefined}
     class="declared-splitter"
     style="
       width: 600px;
@@ -122,9 +141,13 @@
     onCollapse={(collapsed, values) => log('collapse', values, collapsed)}
   >
     {#each order as panel, index (source === 'positions' ? index : panel.id)}
-      <Splitter.Panel {...panelProps(panel, index)}>
-        {@render content(panel)}
-      </Splitter.Panel>
+      {#if composed}
+        <Splitter.Panel {...panelProps(panel, index)} children={panelContent(panel.id)} />
+      {:else}
+        <Splitter.Panel {...panelProps(panel, index)}>
+          {@render content(panel)}
+        </Splitter.Panel>
+      {/if}
     {/each}
   </Splitter>
   <output aria-label="Panel events">{JSON.stringify(events)}</output>

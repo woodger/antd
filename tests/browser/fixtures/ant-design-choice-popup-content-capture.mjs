@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 import {
-  contentFields, contentOptions, contentProfiles, contentTree, observePopupContent
+  contentFields, contentOptions, contentProfiles, contentTree, observePopupContent, observeReplacementKeyboard
 } from '../popup/choice-popup-content-driver.ts';
 
 const { version, locale, timeZone } = antDesignReactReference;
@@ -58,6 +58,7 @@ async function mount(page, scripts, field, profile) {
       onBlur: event => record('blur', event.relatedTarget?.id || event.relatedTarget?.localName || null),
       onOpenChange: open => record('open', open),
       onMouseDown: profile === 'without-callback' ? undefined : event => record('press', event.defaultPrevented),
+      onChange: field === 'cascader' ? value => record('change', value) : undefined,
       onClick: () => record('click')
     };
     const root = ReactDOM.createRoot(document.getElementById('mount'));
@@ -77,7 +78,31 @@ async function mount(page, scripts, field, profile) {
   assert.equal(actualVersion, version);
 }
 
-/** Replays the scenarios in isolated browser contexts and checks their diagnostics. */
+/** Measures one popup in its own browser context and checks its diagnostics. */
+async function captureCase(browser, scripts, field, profile, observe) {
+  const page = await browser.newPage({ viewport, locale, timezoneId: timeZone,
+    reducedMotion: 'reduce', hasTouch: profile === 'touch-button' });
+  page.setDefaultTimeout(6000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (['warning', 'error'].includes(message.type())) errors.push(message.text());
+  });
+  try {
+    await mount(page, scripts, field, profile);
+    const result = await observe(page, profile);
+    assert.deepEqual(errors, [], `${field} ${profile}`);
+    return result;
+  }
+  catch (error) {
+    throw new Error(`${field} ${profile}`, { cause: error });
+  }
+  finally {
+    await page.close();
+  }
+}
+
+/** Replays pointer and keyboard scenarios through the published React components. */
 async function capture(browser, scripts) {
   const cases = {};
   for (const field of contentFields) {
@@ -86,28 +111,12 @@ async function capture(browser, scripts) {
       if (field === 'auto-complete' && profile === 'multiple-button') {
         continue;
       }
-      const page = await browser.newPage({ viewport, locale, timezoneId: timeZone,
-        reducedMotion: 'reduce', hasTouch: profile === 'touch-button' });
-      page.setDefaultTimeout(6000);
-      const errors = [];
-      page.on('pageerror', error => errors.push(error.message));
-      page.on('console', message => {
-        if (['warning', 'error'].includes(message.type())) errors.push(message.text());
-      });
-      try {
-        await mount(page, scripts, field, profile);
-        cases[field][profile] = await observePopupContent(page, profile);
-        assert.deepEqual(errors, [], `${field} ${profile}`);
-      }
-      catch (error) {
-        throw new Error(`${field} ${profile}`, { cause: error });
-      }
-      finally {
-        await page.close();
-      }
+      cases[field][profile] = await captureCase(browser, scripts, field, profile, observePopupContent);
     }
   }
-  return cases;
+  const keyboardReplacement = await captureCase(browser, scripts, 'cascader', 'replacement',
+    observeReplacementKeyboard);
+  return { cases, keyboardReplacement };
 }
 
 const output = process.argv[2];
@@ -118,10 +127,10 @@ const browser = await chromium.launch({
   args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']
 });
 try {
-  const cases = await capture(browser, scripts);
-  assert.deepEqual(await capture(browser, scripts), cases);
+  const recorded = await capture(browser, scripts);
+  assert.deepEqual(await capture(browser, scripts), recorded);
   const reference = { ...antDesignReactReference, viewport, browser: browser.version(), repeat: 2 };
-  writeFileSync(output, JSON.stringify({ reference, cases }, null, 2) + '\n');
+  writeFileSync(output, JSON.stringify({ reference, ...recorded }, null, 2) + '\n');
 }
 finally {
   await browser.close();

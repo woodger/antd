@@ -23,4 +23,11 @@ describe('Modal prefix stylesheet', () => {
     expect(getModalPrefixCss('window-$&', 'suite')).toContain('.window-$&-close');
     expect(getModalPrefixCss('window-</style><script>', 'suite')).not.toContain('</style');
   });
+
+  it('scopes an icon namespace containing punctuation and matches it as a class token', () => {
+    const css = getModalPrefixCss('ant-modal', 'ant', 'glyph.v1');
+
+    expect(css).toContain('[data-ant-modal-icon-prefix="glyph.v1"]');
+    expect(css).toMatch(/>\s*\[class~="glyph\.v1"\]/);
+  });
 });

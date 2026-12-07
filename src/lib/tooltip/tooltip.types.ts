@@ -2,7 +2,7 @@ import type { Snippet } from 'svelte';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { PresetColorKey } from '../theme/theme-token.types';
-import type { RenderEmptyContent } from '../types';
+import type { ContentRenderer, RenderEmptyContent } from '../types';
 
 /** ReactNode is replaced by text, boolean, nested arrays and Svelte Snippet. */
 export type TooltipContent = RenderEmptyContent;
@@ -73,13 +73,16 @@ export interface TooltipConfig {
   trigger?: TooltipTrigger | readonly TooltipTrigger[];
   mouseEnterDelay?: number;
   mouseLeaveDelay?: number;
+  /** Creates a new shared tooltip group within this ConfigProvider. */
+  unique?: boolean;
 }
 
 /** Hint with configurable events, bind:open and an accessible description trigger. */
 export interface TooltipProps {
-  title?: TooltipContent;
-  /** Legacy content is more priority than title=0; falsy overlay uses the title. */
-  overlay?: TooltipContent;
+  /** A producer is evaluated with the owner. Its output follows the normal popup cache. */
+  title?: TooltipContent | ContentRenderer;
+  /** A truthy overlay takes precedence unless the title is the direct value zero. */
+  overlay?: TooltipProps['title'];
   /**
    * Updates content and the semantic container while the popup is closed.
    * @defaultValue false
@@ -104,6 +107,8 @@ export interface TooltipProps {
   /** @defaultValue false */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Receives a native click that bubbles to the standalone popup after the content handlers. */
+  onPopupClick?: (event: MouseEvent) => void;
   /** Is called after the application of visibility and the completion of its CSS motion. */
   afterOpenChange?: (open: boolean) => void;
   /** Name CSSMotion; an empty string disables animation. By default zoom-big-fast. */
@@ -168,6 +173,7 @@ export interface SliderTooltipConfig {
   open?: boolean;
   /** Requests a change to the Tooltip. Slider or its owner supplies the displayed state. */
   onOpenChange?: TooltipProps['onOpenChange'];
+  onPopupClick?: TooltipProps['onPopupClick'];
   /** Runs for each separate tooltip after its actual enter or leave finishes. */
   afterOpenChange?: TooltipProps['afterOpenChange'];
   motion?: TooltipProps['motion'];

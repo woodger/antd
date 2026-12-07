@@ -1,6 +1,7 @@
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { InputVariant } from '../input/input.types';
+import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type InputNumberValue = number | string;
@@ -69,7 +70,7 @@ export interface InputNumberProps<Value extends InputNumberValue = number> exten
   changeOnBlur?: boolean;
   mode?: 'input' | 'spinner';
   size?: ComponentSize | 'medium';
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   variant?: InputVariant;
   readOnly?: boolean;
   prefix?: InputNumberContent;

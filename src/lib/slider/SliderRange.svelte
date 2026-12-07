@@ -5,6 +5,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useForm, useFormField } from '../form/form-context';
+  import { spaceOrientation } from '../space/space.engine';
   import { getSliderDirection } from './slider.engine';
   import {
     createSliderRangeOffset,
@@ -74,7 +75,7 @@
   let customPrefix = $derived(prefixCls !== 'ant-slider');
   const runtimeStyles = useRuntimeStyles();
   let prefixCss = $derived(runtimeStyles && getSliderPrefixCss(prefixCls));
-  let orientation = $derived(props.orientation ?? 'horizontal');
+  let orientation = $derived(spaceOrientation(props.orientation, props.vertical));
   let direction = $derived(getSliderDirection(orientation, props.reverse ?? false,
     (internal?.direction ?? config.direction) === 'rtl'));
   let disabled = $derived(props.disabled ?? field?.disabled ?? form?.disabled
@@ -103,7 +104,7 @@
   let displayed = $derived(active ? sliderRangeCache(raw, cache, editable) : raw);
   let sorted = $derived([...displayed].sort((a, b) => a - b));
   let included = $derived(props.included ?? true);
-  let mergedProps = $derived({ ...props, value, disabled });
+  let mergedProps = $derived({ ...props, value, disabled, vertical: orientation === 'vertical' });
   let semantics = $derived(sliderSemantics(mergedProps, config.slider,
     props.classNames, props.styles));
   let classNames = $derived(semantics.classNames);
@@ -121,8 +122,9 @@
     && !draggingDelete && !tooltipDismissed && props.tooltip?.open !== false
     && (Boolean(props.tooltip?.open) || hovered >= 0 || focused >= 0 || locked));
   const owned = new Set([
-    'range', 'min', 'max', 'step', 'marks', 'dots', 'included', 'track', 'allowCross', 'pushable',
-    'disabled', 'orientation', 'reverse', 'keyboard', 'autoFocus', 'autofocus',
+    'range', 'min', 'max', 'step', 'marks', 'dots', 'included', 'track', 'startPoint',
+    'allowCross', 'pushable',
+    'disabled', 'orientation', 'vertical', 'reverse', 'keyboard', 'autoFocus', 'autofocus',
     'onValueChange', 'onChange', 'onChangeComplete',
     'onFocus', 'onBlur', 'tabIndex', 'ariaLabelForHandle', 'ariaLabelledByForHandle',
     'ariaRequired', 'ariaValueTextFormatterForHandle', 'tooltip', 'prefixCls', 'rootClassName',

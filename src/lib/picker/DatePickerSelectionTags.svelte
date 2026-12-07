@@ -3,8 +3,9 @@
   // excluded from keyboard navigation.
   import { onMount } from 'svelte';
   import type { DatePickerMultipleProps } from './date-picker.types';
+  import RenderContent from '../RenderContent.svelte';
   import { connectSelectTagOverflow } from '../select/select-tag-overflow.dom';
-  import Icon from '../icon/Icon.svelte';
+  import CloseOutlined from '../icon/CloseOutlined.svelte';
 
   let {
     prefix, input, values, format, dateKey, disabled, placeholder, clearLabel,
@@ -72,13 +73,18 @@
         inert={hidden}
       >
         {#if tagRender}
-          {@render tagRender({
+          {@const info = {
             label: tag.label,
             value: tag.value,
             disabled,
             closable: !disabled,
-            onClose: event => onRemove(tag.value, event)
-          })}
+            onClose: (event?: MouseEvent) => onRemove(tag.value, event)
+          }}
+          {#if typeof tagRender === 'function'}
+            {@render tagRender(info)}
+          {:else}
+            <RenderContent value={tagRender.render(info)} />
+          {/if}
         {:else}
           <span class={`${prefix}-selection-item`} title={tag.label}>
             <span class={`${prefix}-selection-item-content`}>{tag.label}</span>
@@ -91,9 +97,9 @@
                 onmousedown={event => event.preventDefault()}
                 onclick={event => onRemove(tag.value, event)}
               >
-                {#if typeof removeIcon === 'function'}{@render removeIcon()}
-                {:else if removeIcon === true || removeIcon === undefined}<Icon name="close" />
-                {:else if typeof removeIcon !== 'boolean'}{removeIcon}{/if}
+                {#if removeIcon === true || removeIcon === undefined}
+                  <CloseOutlined class="ant-svelte-picker-tag-remove-glyph" />
+                {:else}<RenderContent value={removeIcon} />{/if}
               </button>
             {/if}
           </span>
@@ -130,6 +136,10 @@
     border:0;
     padding:0;
     font:inherit;
+  }
+  /* Upstream aligns the glyph using .anticon. Apply that alignment under any icon prefix. */
+  [data-picker-tag-remove] > :global(.ant-svelte-picker-tag-remove-glyph) {
+    vertical-align: -0.2em;
   }
   /* The field can receive focus. The selection wrapper displays its text and border. */
   :global([data-ant-picker-prefix]) [data-picker-tag-selector] + :global(input[data-picker-multiple-input]) {

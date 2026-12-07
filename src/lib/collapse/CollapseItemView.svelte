@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import Icon from '../icon/Icon.svelte';
+  import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import RenderContent from '../RenderContent.svelte';
   import CollapsePanel from './CollapsePanel.svelte';
   import { useCollapse } from './collapse-context';
@@ -24,6 +24,7 @@
   let direction = $derived(parent?.direction ?? config.direction);
   let mode = $derived(getCollapseTrigger(item, parent?.collapsible));
   let open = $derived(parent?.openKeys.includes(item.key) ?? false);
+  const openAngle = $derived(direction === 'rtl' ? -90 : 90);
   let headingLevel = $derived(parent?.headingLevel ?? 3);
   let region = $derived(parent?.region ?? false);
   let rootDestroy = $derived(parent?.destroyOnHidden ?? false);
@@ -126,7 +127,11 @@
     overflow-wrap: anywhere;
   }
   @media (prefers-reduced-motion: reduce) {
-    :global([data-ant-collapse]) > [data-ant-collapse-part="item"] > [data-ant-collapse-part="header"], :global([data-ant-collapse]) > [data-ant-collapse-part="item"] > [data-ant-collapse-part="header"] [data-ant-collapse-part="arrow"] {
+    :global([data-ant-collapse]) > [data-ant-collapse-part="item"] > [data-ant-collapse-part="header"],
+    :global([data-ant-collapse]) > [data-ant-collapse-part="item"] >
+      [data-ant-collapse-part="header"] :global([data-ant-collapse-part="arrow"]),
+    :global([data-ant-collapse]) > [data-ant-collapse-part="item"] >
+      [data-ant-collapse-part="header"] :global([data-ant-collapse-stock-arrow] > svg) {
       animation: none;
       transition: none;
     }
@@ -151,9 +156,8 @@
           data-ant-collapse-part="icon" style={itemStyles.icon || undefined} aria-hidden="true">
           {#if resolvedExpandIcon}<span class={`${prefix}-arrow`} data-ant-collapse-part="arrow">
             {@render resolvedExpandIcon(parent!.iconInfo(item, open, itemClasses, itemStyles))}</span>
-          {:else}<span class={`${prefix}-arrow`} data-ant-collapse-part="arrow"
-            style:transform={`rotate(${open ? 90 : direction === 'rtl' ? 180 : 0}deg)`}>
-            <Icon name="right" /></span>{/if}
+          {:else}<OutlinedIcon name="right" class={`${prefix}-arrow`} data-ant-collapse-part="arrow"
+            data-ant-collapse-stock-arrow rotate={open ? openAngle : undefined} />{/if}
         </span>{/if}
         <span id={itemId(item.key, 'label')} class={[`${prefix}-title`, itemClasses.title]}
           data-ant-collapse-part="title" style={itemStyles.title || undefined}>

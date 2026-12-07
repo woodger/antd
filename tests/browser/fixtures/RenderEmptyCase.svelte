@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
   import {
     ConfigProvider, Select, TreeSelect, Cascader, CascaderPanel, Transfer,
     Mentions, Table, AutoComplete, enUS
@@ -23,16 +22,28 @@
     observed?: (RenderEmptyComponent | undefined)[];
   } = $props();
   let count = $state(0);
-  let local = $derived<string | number | Snippet | null | undefined>(
-    sample.local === 'null' ? null : sample.local === 'zero' ? 0
-      : sample.local === 'empty' ? '' : sample.local === 'text' ? 'Local empty'
-        : sample.local === 'snippet' ? localContent : undefined
-  );
+  let local = $derived(resolveLocalEmpty(sample.local));
   const columns: TableColumn<{ id: string; name: string; }>[] = [
     { key: 'name', title: 'Name', dataIndex: 'name' }
   ];
   const filterColumns = [{ ...columns[0], filters: [] }];
   const rows = [{ id: 'row', name: 'Row' }];
+
+  /** Gives each local override the same node shape as the React capture. */
+  function resolveLocalEmpty(mode: string | undefined): RenderEmptyContent {
+    switch (mode) {
+      case 'null': return null;
+      case 'zero': return 0;
+      case 'empty': return '';
+      case 'false': return false;
+      case 'true': return true;
+      case 'text': return 'Local empty';
+      case 'snippet': return localContent;
+      case 'array': return ['Local start|', [0, false, null, localContent], '|end'];
+      case 'empty-array': return [];
+      default: return undefined;
+    }
+  }
 
   function produce(component?: RenderEmptyComponent): RenderEmptyContent {
     observed?.push(component);

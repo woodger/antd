@@ -1,0 +1,787 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "single-first-active",
+        "first": true,
+        "steps": [
+          "ArrowUp",
+          "ArrowDown",
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": "amber-1",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-1"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "amber-4",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-4"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "open": true,
+          "text": "amber-1",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-1"
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": false,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "amber-1"
+            ],
+            [
+              "select",
+              "amber-1"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-neutral",
+        "steps": [
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowUp",
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "blue-1",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "blue-1"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "open": true,
+          "text": "amber-4",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-4"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "blue-1",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "blue-1"
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": false,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "blue-1"
+            ],
+            [
+              "select",
+              "blue-1"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-search",
+        "steps": [
+          "search",
+          "ArrowUp",
+          "ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "search",
+          "open": true,
+          "text": null,
+          "input": "amber",
+          "focused": true,
+          "events": [
+            [
+              "search",
+              "amber"
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "amber-2",
+          "input": "amber",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-2"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "open": true,
+          "text": "amber-4",
+          "input": "amber",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-updated",
+        "steps": [
+          "ArrowUp",
+          "reorder",
+          "drop",
+          "ArrowUp"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "blue-1",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "blue-1"
+            ]
+          ]
+        },
+        {
+          "step": "reorder",
+          "open": true,
+          "text": "amber-4",
+          "input": "",
+          "focused": true,
+          "events": []
+        },
+        {
+          "step": "drop",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "amber-4",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-neutral-confirm",
+        "retain": true,
+        "steps": [
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": false,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-disabled-confirm",
+        "steps": [
+          "ArrowDown",
+          "disable",
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "open": true,
+          "text": "amber-1",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-1"
+            ]
+          ]
+        },
+        {
+          "step": "disable",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": []
+        },
+        {
+          "step": "Enter",
+          "open": false,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-empty-confirm",
+        "retain": true,
+        "empty": true,
+        "steps": [
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": false,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "single-search-confirm",
+        "retain": true,
+        "steps": [
+          "no-match",
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "no-match",
+          "open": true,
+          "text": null,
+          "input": "missing",
+          "focused": true,
+          "events": [
+            [
+              "search",
+              "missing"
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": false,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "multiple-neutral",
+        "mode": "multiple",
+        "steps": [
+          "Enter",
+          "ArrowUp",
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": []
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "blue-1",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "blue-1"
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": true,
+          "text": "blue-1",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "change",
+              [
+                "blue-1"
+              ]
+            ],
+            [
+              "select",
+              "blue-1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "tags-neutral",
+        "mode": "tags",
+        "steps": [
+          "ArrowUp",
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "amber-3",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-3"
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": true,
+          "text": "amber-3",
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "change",
+              [
+                "amber-3"
+              ]
+            ],
+            [
+              "select",
+              "amber-3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "autocomplete-neutral",
+        "mode": "auto",
+        "steps": [
+          "ArrowUp",
+          "ArrowUp",
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "blue-1",
+          "input": "blue-1",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "blue-1"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "amber-2",
+          "input": "amber-2",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-2"
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": false,
+          "text": null,
+          "input": "amber-2",
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "amber-2"
+            ],
+            [
+              "select",
+              "amber-2"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "autocomplete-replacement",
+        "mode": "auto",
+        "custom": true,
+        "steps": [
+          "ArrowUp",
+          "ArrowDown",
+          "Enter"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "open": true,
+          "text": null,
+          "input": "",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "ArrowUp",
+          "open": true,
+          "text": "blue-1",
+          "input": "blue-1",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "blue-1"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "open": true,
+          "text": "amber-4",
+          "input": "amber-4",
+          "focused": true,
+          "events": [
+            [
+              "active",
+              "amber-4"
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "open": false,
+          "text": null,
+          "input": "amber-4",
+          "focused": true,
+          "events": [
+            [
+              "change",
+              "amber-4"
+            ],
+            [
+              "select",
+              "amber-4"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

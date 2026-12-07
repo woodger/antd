@@ -111,13 +111,14 @@ for (const { sample, open, leaving, reopened } of cases) {
 
     if (!sample.interrupt) {
       await settle(page, popup);
-      await expect(popup).toHaveCount(0);
+      await expect(popup).toHaveAttribute('hidden');
+      await expect(popup).toHaveAttribute('inert');
+      expect(await popup.evaluate((node, before) => node === before, original)).toBe(true);
     }
 
     await page.locator('[data-picker-leave-open]').dispatchEvent('click');
     await settle(page, popup);
     await expectFrame(page, popup, reopened, sample.draft ? endpoint : reopened.focus);
-    expect(await popup.evaluate((node, before) => node === before, original))
-      .toBe(Boolean(sample.interrupt));
+    expect(await popup.evaluate((node, before) => node === before, original)).toBe(true);
   });
 }

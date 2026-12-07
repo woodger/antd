@@ -24,14 +24,14 @@ for (const sample of pickerPopupMotionCases) {
     await page.evaluate(advanceTreeSelectMotionFrames, 0);
     const popup = page.locator('.motion-audit-popup');
     let mounted: ElementHandle<HTMLElement | SVGElement> | undefined;
-    let released: ElementHandle<HTMLElement | SVGElement> | undefined;
     let top: string | null = null;
     let editorOpen = Boolean(sample.initialOpen);
     let compareSelection = false;
 
-    /** Checks the measured phase and the native panel's disposal boundary. */
+    /** Checks the measured phase and the lifetime of the visited panel. */
     async function compareFrame(frame: PickerMotionFrame, label: string, action?: SelectPopupMotionAction) {
       const actual = await page.evaluate(readPickerPopupMotion);
+      const hasPopup = frame.samePopup !== null;
       const immediateEscape = action?.type === 'escape' && frame.requests.length === 0;
       const phases = immediateEscape ? ['ant-slide-up-leave', 'ant-slide-up-leave-start'] : frame.phases;
       const effects = frame.effects.map(effect => ({
@@ -39,14 +39,13 @@ for (const sample of pickerPopupMotionCases) {
         name: effect.name?.replace(/^css-[a-z0-9]+-(?=ant(?:Slide|Move))/, '') ?? null
       }));
       expect(actual, label).toMatchObject({
-        phases: frame.visible ? phases : null,
+        phases,
         visible: frame.visible,
-        placement: frame.visible ? frame.placement : null,
-        position: frame.visible ? 'fixed' : null,
+        position: hasPopup ? 'fixed' : null,
         opacity: frame.opacity,
         effects,
-        panelPointerEvents: frame.visible ? immediateEscape ? 'none' : frame.panelPointerEvents : null,
-        inert: frame.visible ? !editorOpen : null,
+        panelPointerEvents: immediateEscape ? 'none' : frame.panelPointerEvents,
+        inert: hasPopup ? !editorOpen : null,
         requests: immediateEscape ? [false] : frame.requests,
         leaks: 0
       });
@@ -57,36 +56,31 @@ for (const sample of pickerPopupMotionCases) {
         expect(actual.editor?.selection, label).toEqual(frame.editor?.selection);
       }
 
+      await expect(popup, label).toHaveCount(hasPopup ? 1 : 0);
+      if (hasPopup) {
+        mounted ??= await popup.elementHandle();
+        expect(await popup.evaluate((node, before) => node === before, mounted), label)
+          .toBe(frame.samePopup);
+      }
+      const draft = frame.draft?.value === 'Initial draft'
+        ? { value: 'Initial draft', selection: [0, 0] } : frame.draft;
+      expect(actual.draft, label).toEqual(draft);
+
       if (!frame.visible) {
-        expect(actual.draft, label).toBeNull();
+        if (hasPopup) {
+          await expect(popup, label).toHaveAttribute('hidden');
+        }
         expect(actual.scaleY, label).toBeNull();
-        released = mounted ?? released;
-        mounted = undefined;
         top = null;
         return;
       }
 
-      if (!mounted) {
-        mounted = await popup.elementHandle();
-        if (released) {
-          expect(await popup.evaluate((node, before) => node === before, released), label).toBe(false);
-        }
-      }
-      expect(await popup.evaluate((node, before) => node === before, mounted), label)
-        .toBe(frame.samePopup);
+      expect(actual.placement, label).toBe(frame.placement);
       expect(actual.top, label).toMatch(/^-?\d+(?:\.\d+)?px$/);
       top ??= actual.top;
       expect(actual.top, label).toBe(top);
       // offsetHeight is integral while a layout box can have a fraction of a pixel.
       expect(Math.abs((actual.scaleY ?? -1) - (frame.scaleY ?? -1)), label).toBeLessThanOrEqual(.002);
-      if (frame.draft) {
-        const draft = released || frame.draft.value === 'Initial draft'
-          ? { value: 'Initial draft', selection: [0, 0] } : frame.draft;
-        expect(actual.draft, label).toEqual(draft);
-      }
-      else {
-        expect(actual.draft, label).toBeNull();
-      }
     }
 
     await compareFrame(expected.initial, 'initial frame');
@@ -103,7 +97,7 @@ for (const sample of pickerPopupMotionCases) {
   });
 }
 
-test('Picker releases a leaving surface when its anchor has no layout', async ({ page }) => {
+test('Picker finishes leave when its anchor has no layout and keeps the hidden panel', async ({ page }) => {
   await page.addInitScript(installTreeSelectMotionClock);
   await page.goto('/?fixture=picker-popup-motion&motion=date-default');
   const popup = page.locator('.motion-audit-popup');
@@ -111,6 +105,7 @@ test('Picker releases a leaving surface when its anchor has no layout', async ({
   await actSelectPopupMotion(page, 'picker', { type: 'open' });
   await page.evaluate(advanceTreeSelectMotionFrames, 6);
   await expect(popup).toHaveClass(/ant-slide-up-appear-active/);
+  const original = await popup.elementHandle();
 
   await anchor.evaluate((element: HTMLElement) => { element.hidden = true; });
   await page.evaluate(advanceTreeSelectMotionFrames, 1);
@@ -118,9 +113,12 @@ test('Picker releases a leaving surface when its anchor has no layout', async ({
   await actSelectPopupMotion(page, 'picker', { type: 'close' });
   await page.evaluate(advanceTreeSelectMotionFrames, 4);
 
-  await expect(popup).toHaveCount(0);
+  await expect(popup).toHaveAttribute('hidden');
+  await expect(popup).toHaveAttribute('inert');
+  await expect(popup).not.toHaveClass(/ant-slide-up-leave/);
   await anchor.evaluate((element: HTMLElement) => { element.hidden = false; });
   await actSelectPopupMotion(page, 'picker', { type: 'open' });
   await page.evaluate(advanceTreeSelectMotionFrames, 6);
   await expect(popup).toHaveClass(/ant-slide-up-enter-active/);
+  expect(await popup.evaluate((node, previous) => node === previous, original)).toBe(true);
 });

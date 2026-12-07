@@ -8,7 +8,9 @@
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { createPopupContainer } from '../popup/popup-container.model.svelte';
-  import { connectPopup, type PopupConnection } from '../popup/popup.dom';
+  import {
+    connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
+  } from '../popup/popup.dom';
   import { getPopupPlacement } from '../popup/popup-position.engine';
   import { defaultTooltipContainer } from './tooltip.dom';
   import type { TooltipPosition } from './tooltip.engine';
@@ -144,6 +146,7 @@
       gap: () => selected.gap,
       pauseAlignment: () => motion.pauseAlignment,
       onDismiss: selected.onDismiss,
+      isRelatedTarget: target => isPopupFocusWithin(surface, target),
       measurePopup: () => (bounds = surface.getBoundingClientRect()),
       applyPosition: position => {
         if (bounds && backgroundLayout) {
@@ -174,6 +177,21 @@
       connectedOwner = undefined;
       disconnect(true);
     };
+  });
+
+  $effect(() => {
+    const surface = popup;
+    const current = owner;
+    if (!surface || !visible || !current?.view.onHoverChange) {
+      return;
+    }
+
+    const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
+    return watchPortaledPopupLeave(surface, root, () => {
+      if (group.owner === current && visible) {
+        current.view.onHoverChange?.(false);
+      }
+    });
   });
 </script>
 
@@ -253,7 +271,12 @@
   onpointerenter={event => {
     if (event.pointerType !== 'touch') view?.onHoverChange?.(true);
   }}
-  onpointerleave={() => view?.onHoverChange?.(false)}
+  onpointerleave={event => {
+    if (event.pointerType !== 'touch'
+      && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
+      view?.onHoverChange?.(false);
+    }
+  }}
   onfocusin={event => view?.onFocusIn?.(event)}
   onfocusout={event => view?.onFocusOut?.(event)}
   onclick={view?.onPopupClick}

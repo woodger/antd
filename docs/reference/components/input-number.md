@@ -63,8 +63,9 @@ Sizes `small`, `medium`, and `large`, disabled state, and direction
 inherit from ConfigProvider. Explicit props override inheritance.
 Set readonly through native `readonly` or the `readOnly` alias.
 Disabled and readonly states block numeric changes and hide
-the buttons. `status` accepts `error` and `warning` and inherits
-FormItem errors. Light and dark themes, primary colors, compact
+the buttons. `status` accepts `error`, `warning`, `success`, `validating`,
+and `''`. Omit it or pass `''` to inherit the FormItem status.
+Light and dark themes, primary colors, compact
 mode, RTL, and `prefers-reduced-motion` are supported. Button labels
 and the native validation message use `locale.inputNumber`. A nested
 provider merges individual labels.

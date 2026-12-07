@@ -30,9 +30,9 @@
 .ant-card:where(.ant-card-css-var) .ant-card-actions>li{margin:var(--ant-card-actions-li-margin);color:var(--ant-color-text-description);text-align:center;}
 .ant-card:where(.ant-card-css-var) .ant-card-actions>li >span{position:relative;display:block;min-width:calc(var(--ant-font-size) * 2);font-size:var(--ant-font-size);line-height:var(--ant-line-height);cursor:pointer;}
 .ant-card:where(.ant-card-css-var) .ant-card-actions>li >span:hover{color:var(--ant-color-primary);transition:color var(--ant-motion-duration-mid);}
-.ant-card:where(.ant-card-css-var) .ant-card-actions>li >span a:not(.ant-card-btn),.ant-card:where(.ant-card-css-var) .ant-card-actions>li >span >.anticon{display:inline-block;width:100%;color:var(--ant-color-icon);line-height:var(--ant-font-height);transition:color var(--ant-motion-duration-mid);}
-.ant-card:where(.ant-card-css-var) .ant-card-actions>li >span a:not(.ant-card-btn):hover,.ant-card:where(.ant-card-css-var) .ant-card-actions>li >span >.anticon:hover{color:var(--ant-color-primary);}
-.ant-card:where(.ant-card-css-var) .ant-card-actions>li >span >.anticon{font-size:var(--ant-font-size);line-height:calc(var(--ant-font-size) * var(--ant-line-height));}
+.ant-card:where(.ant-card-css-var) .ant-card-actions>li >span a:not(.ant-card-btn),.ant-card:where(.ant-card-css-var):where(:not([data-ant-card-icon-prefix])) >.ant-card-actions>li >span >.anticon{display:inline-block;width:100%;color:var(--ant-color-icon);line-height:var(--ant-font-height);transition:color var(--ant-motion-duration-mid);}
+.ant-card:where(.ant-card-css-var) .ant-card-actions>li >span a:not(.ant-card-btn):hover,.ant-card:where(.ant-card-css-var):where(:not([data-ant-card-icon-prefix])) >.ant-card-actions>li >span >.anticon:hover{color:var(--ant-color-primary);}
+.ant-card:where(.ant-card-css-var):where(:not([data-ant-card-icon-prefix])) >.ant-card-actions>li >span >.anticon{font-size:var(--ant-font-size);line-height:calc(var(--ant-font-size) * var(--ant-line-height));}
 .ant-card:where(.ant-card-css-var) .ant-card-actions>li:not(:last-child){border-inline-end:var(--ant-line-width) var(--ant-line-type) var(--ant-color-border-secondary);}
 .ant-card:where(.ant-card-css-var) .ant-card-meta{margin:calc(var(--ant-margin-xxs) * -1) 0;display:flex;}
 .ant-card:where(.ant-card-css-var) .ant-card-meta::before{display:table;content:"";}

@@ -1,6 +1,8 @@
 // Builds the Cascader index and selection. A full path identifies a node. Values missing from
 // current options are stored separately from checked. Based on rc-cascader 1.22.0 under MIT. See
 // vendor/LICENSE.rc-cascader.
+import { renderContentSearchText } from '../render-content.engine';
+import type { RenderEmptyContent } from '../types';
 import type {
   CascaderContent,
   CascaderFieldNames,
@@ -259,19 +261,8 @@ export interface CascaderRow<OptionType extends CascaderOptionData = CascaderOpt
   option: OptionType;
   disabled: boolean;
   leaf: boolean;
-}
-
-/** Mirrors the source String(label) filter with Snippets treated as opaque React elements. */
-function cascaderLabelString(label: unknown): string {
-  if (typeof label === 'function') {
-    return '[object Object]';
-  }
-  if (Array.isArray(label)) {
-    const parts = label.map((part: unknown) => part == null ? '' : cascaderLabelString(part));
-    return parts.join(',');
-  }
-
-  return String(label);
+  /** Present when a search producer ran, including when it returned undefined. */
+  searchLabel?: RenderEmptyContent;
 }
 
 // Builds search rows in option traversal order. With sort, applies the limit after sorting.
@@ -280,17 +271,26 @@ export function searchCascader<OptionType extends CascaderOptionData>(
   options: readonly OptionType[],
   fields: Required<CascaderFieldNames>,
   config: CascaderSearchConfig<OptionType>,
-  includeParents: boolean
+  includeParents: boolean,
+  prefixCls = 'ant-cascader'
 ): CascaderRow<OptionType>[] {
   if (!search) {
     return [];
   }
   const limit = config.limit ?? 50;
+  const renderer = config.render;
+  const producer = typeof renderer === 'object' ? renderer : undefined;
+  const renderFields = {
+    label: fields.label,
+    value: fields.value,
+    key: fields.value,
+    children: fields.children
+  };
   const rows: CascaderRow<OptionType>[] = [];
   // The default filter matches labels case-insensitively.
   const filter = config.filter ?? ((text: string, path: OptionType[]) => path.some(
     option => {
-      const value = cascaderLabelString(option[fields.label]);
+      const value = renderContentSearchText(option[fields.label]);
       return value.toLowerCase().includes(text.toLowerCase());
     }
   ));
@@ -306,8 +306,9 @@ export function searchCascader<OptionType extends CascaderOptionData>(
       const disabled = parentDisabled || Boolean(option.disabled);
       if ((!children?.length || includeParents)
         && filter(search, pathOptions, { label: fields.label })) {
+        const searchLabel = producer?.render(search, pathOptions, prefixCls, renderFields);
         const path = pathOptions.map(node => node[fields.value] as CascaderPathSegment);
-        rows.push({
+        const row: CascaderRow<OptionType> = {
           key: cascaderPathKey(path),
           pathValue: cascaderPathValue(path),
           path,
@@ -315,7 +316,11 @@ export function searchCascader<OptionType extends CascaderOptionData>(
           option,
           disabled,
           leaf: option.isLeaf ?? true
-        });
+        };
+        if (producer) {
+          row.searchLabel = searchLabel;
+        }
+        rows.push(row);
       }
       if (children) walk(children, pathOptions, disabled);
     }

@@ -1,11 +1,12 @@
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes, HTMLAttributes } from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
+import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
 import type { SelectComponents } from '../select/select-components.types';
 import type {
-  SelectClassNames, SelectFieldNames, SelectFlattenOption, SelectLabelRenderInfo, SelectPopupAlign,
-  SelectPopupRender, SelectProps, SelectRef, SelectSemanticValue, SelectStyle, SelectStyles, SelectTagInfo
+  SelectClassNames, SelectFieldNames, SelectLabelRenderInfo, SelectOptionRender, SelectPopupAlign,
+  SelectPopupRender, SelectProps, SelectRef, SelectSemanticValue, SelectStyle, SelectStyles, SelectTagRender
 } from '../select/select.types';
 
 /** Shared Select methods. nativeElement and inputElement remain separate bindable props. */
@@ -29,7 +30,7 @@ export interface AutoCompleteSemanticInfo<
 
 export interface AutoCompleteOption {
   value: string;
-  label?: string | number | Snippet;
+  label?: RenderEmptyContent;
   key?: string | number | bigint;
   disabled?: boolean;
   title?: string;
@@ -38,7 +39,7 @@ export interface AutoCompleteOption {
   style?: SelectStyle;
 }
 export interface AutoCompleteGroup {
-  label?: string | number | Snippet;
+  label?: RenderEmptyContent;
   key?: string | number | bigint;
   options: readonly AutoCompleteOption[];
 }
@@ -95,6 +96,7 @@ export interface AutoCompleteProps<
   | 'defaultValue'
   | 'size'
   | 'children'
+  | 'placeholder'
   | 'onchange'
   | 'onselect'
   | 'oninput'
@@ -110,6 +112,8 @@ export interface AutoCompleteProps<
   prefixCls?: string;
   /** Replaces the entire field or just the editor. children takes precedence over components.input. */
   components?: SelectComponents<RootElement, EditorElement>;
+  /** Visible hint for the built-in editor. Text and numbers also supply the native attribute. */
+  placeholder?: RenderEmptyContent;
   /** Affix content. Falsy scalars, including 0, produce no node. */
   prefix?: RenderEmptyContent;
   suffix?: SelectRenderNode<SelectSuffixInfo>;
@@ -122,11 +126,11 @@ export interface AutoCompleteProps<
   /** Field names for original options and one level of groups. */
   fieldNames?: SelectFieldNames;
   /** Passive leaf content. Metadata and absolute index reflect the current flattened list. */
-  optionRender?: Snippet<[SelectFlattenOption<string, OptionType>, { index: number }]>;
+  optionRender?: SelectOptionRender<string, OptionType>;
   /** Pure display producer. The editor retains the original string value. */
   labelRender?: (info: SelectLabelRenderInfo<string>) => RenderEmptyContent;
   /** Passed to semantic metadata. Combobox mode does not call the tag renderer. */
-  tagRender?: Snippet<[SelectTagInfo<string>]>;
+  tagRender?: SelectTagRender<string>;
   /** Arbitrary string. It does not have to match an option. */
   value?: string;
   /** Initial local value. Later prop changes do not reinitialize state. */
@@ -188,7 +192,8 @@ export interface AutoCompleteProps<
   defaultActiveFirstOption?: boolean;
   /** @defaultValue false */
   allowClear?: boolean | SelectAllowClear;
-  notFoundContent?: string | number | Snippet | null;
+  /** Local empty suggestions. A falsy value keeps the empty combobox closed. */
+  notFoundContent?: RenderEmptyContent;
   /** @defaultValue true */
   popupMatchSelectWidth?: boolean | number;
   /** @defaultValue 256 */
@@ -203,7 +208,7 @@ export interface AutoCompleteProps<
   /** Most recent active value in a microtask. null means no active row. */
   onActive?: (value: string | null) => void;
   size?: ComponentSize;
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   /** @defaultValue 'outlined' */
   /** Reads Select config. A local variant overrides Form and the provider. */
   variant?: 'outlined' | 'borderless' | 'filled' | 'underlined';

@@ -85,7 +85,9 @@
   let precision = $derived(options.precision);
   let resolvedValue = $derived(inputNumberValue(decimal, props.stringMode ?? false));
   let size = $derived(props.size ?? compact?.size ?? config.componentSize);
-  let status = $derived(props.status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let status = $derived(
+    props.status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let disabled = $derived(props.disabled ?? field?.disabled ?? form?.disabled
     ?? config.componentDisabled);
   let readonly = $derived(props.readonly ?? props.readOnly);

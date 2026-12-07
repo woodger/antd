@@ -8,9 +8,15 @@
   import { getEmptyPrefixCss } from './empty-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import BuiltinImage from './EmptyImage.svelte';
-  import { ruRU } from '../types';
+  import { ruRU, type RenderEmptyContent } from '../types';
   import type { EmptyProps, EmptySemanticSlots } from './empty.types';
+
+  /** Only snippets can add focusable descendants to the description or footer. */
+  function mayRenderControls(value: RenderEmptyContent): boolean {
+    return Array.isArray(value) ? value.some(mayRenderControls) : typeof value === 'function';
+  }
 
   let {
     nativeElement = $bindable(),
@@ -46,6 +52,7 @@
     && content !== false && content !== '');
   let hasChildren = $derived(children !== undefined && children !== null
     && children !== false && children !== '');
+  const interactive = $derived(mayRenderControls(children) || mayRenderControls(description));
   let semantics = $derived.by(() => {
     const info = { props };
     const contextClasses = config.empty?.classNames;
@@ -85,7 +92,6 @@
 
   $effect(() => {
     const node = host;
-    const interactive = typeof children === 'function' || typeof description === 'function';
     if (node && interactive) {
       return connectFeedbackFocus(node);
     }
@@ -137,17 +143,14 @@
       simple={mergedImage === 'simple'} />
     {:else if typeof mergedImage === 'string'}<img src={mergedImage} draggable={false}
       alt={typeof content === 'string' ? content : 'empty'} />
-    {:else if typeof mergedImage === 'function'}{@render mergedImage()}
-    {:else if typeof mergedImage !== 'boolean'}{mergedImage ?? ''}{/if}
+    {:else}<RenderContent value={mergedImage} />{/if}
   </div>{/if}
   {#if hasDescription}<div class={[`${prefix}-description`, semantics.classes.description]}
     data-ant-empty-part="description" style={inlineStyleText(semantics.styles.description) || undefined}>
-    {#if typeof content === 'function'}{@render content()}
-    {:else if typeof content !== 'boolean'}{content}{/if}
+    <RenderContent value={content} />
   </div>{/if}
   {#if hasChildren}<div class={[`${prefix}-footer`, semantics.classes.footer]}
     data-ant-empty-part="footer" style={inlineStyleText(semantics.styles.footer) || undefined}>
-    {#if typeof children === 'function'}{@render children()}
-    {:else if typeof children !== 'boolean'}{children}{/if}
+    <RenderContent value={children} />
   </div>{/if}
 </div>

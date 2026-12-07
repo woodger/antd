@@ -1,0 +1,430 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "source": "Ant Design UMD. select-label uses its public filterOption with the native label matcher.",
+  "cases": [
+    {
+      "profile": "select-field",
+      "observations": [
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        },
+        {
+          "query": "CaFé",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": " Café ",
+          "rows": []
+        },
+        {
+          "query": "0,dEsK",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": "needle",
+          "rows": []
+        },
+        {
+          "query": "alphA",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha"
+          ]
+        },
+        {
+          "query": "Flat0",
+          "rows": [
+            "Flat0"
+          ]
+        },
+        {
+          "query": "Flat,0",
+          "rows": []
+        },
+        {
+          "query": "Decorated",
+          "rows": []
+        },
+        {
+          "query": "[object Object]",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Decorated"
+          ]
+        },
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "select-label",
+      "observations": [
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        },
+        {
+          "query": "CaFé",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": " Café ",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": "0,dEsK",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": "needle",
+          "rows": []
+        },
+        {
+          "query": "alphA",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha"
+          ]
+        },
+        {
+          "query": "Flat0",
+          "rows": []
+        },
+        {
+          "query": "Flat,0",
+          "rows": [
+            "Flat0"
+          ]
+        },
+        {
+          "query": "Decorated",
+          "rows": []
+        },
+        {
+          "query": "[object Object]",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Decorated"
+          ]
+        },
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "select-tags",
+      "observations": [
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        },
+        {
+          "query": "CaFé",
+          "rows": [
+            "CaFé",
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": " Café ",
+          "rows": [
+            "Café"
+          ]
+        },
+        {
+          "query": "0,dEsK",
+          "rows": [
+            "0,dEsK",
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": "needle",
+          "rows": [
+            "needle"
+          ]
+        },
+        {
+          "query": "alphA",
+          "rows": [
+            "alphA",
+            "Café 0DeskDecorated!",
+            "Alpha"
+          ]
+        },
+        {
+          "query": "Flat0",
+          "rows": [
+            "Flat0",
+            "Flat0"
+          ]
+        },
+        {
+          "query": "Flat,0",
+          "rows": [
+            "Flat,0"
+          ]
+        },
+        {
+          "query": "Decorated",
+          "rows": [
+            "Decorated"
+          ]
+        },
+        {
+          "query": "[object Object]",
+          "rows": [
+            "[object Object]",
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Decorated"
+          ]
+        },
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "auto-complete",
+      "observations": [
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        },
+        {
+          "query": "CaFé",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": " Café ",
+          "rows": []
+        },
+        {
+          "query": "0,dEsK",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": "needle",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha"
+          ]
+        },
+        {
+          "query": "alphA",
+          "rows": []
+        },
+        {
+          "query": "Flat0",
+          "rows": []
+        },
+        {
+          "query": "Flat,0",
+          "rows": []
+        },
+        {
+          "query": "Decorated",
+          "rows": []
+        },
+        {
+          "query": "[object Object]",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "tree-select",
+      "observations": [
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        },
+        {
+          "query": "CaFé",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": " Café ",
+          "rows": []
+        },
+        {
+          "query": "0,dEsK",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta"
+          ]
+        },
+        {
+          "query": "needle",
+          "rows": []
+        },
+        {
+          "query": "alphA",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha"
+          ]
+        },
+        {
+          "query": "Flat0",
+          "rows": []
+        },
+        {
+          "query": "Flat,0",
+          "rows": [
+            "Flat0"
+          ]
+        },
+        {
+          "query": "Decorated",
+          "rows": []
+        },
+        {
+          "query": "[object Object]",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Decorated"
+          ]
+        },
+        {
+          "query": "",
+          "rows": [
+            "Café 0DeskDecorated!",
+            "Alpha",
+            "Beta",
+            "StockDecorated after",
+            "Flat0",
+            "Decorated"
+          ]
+        }
+      ]
+    }
+  ]
+}

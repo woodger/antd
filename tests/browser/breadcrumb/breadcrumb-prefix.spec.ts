@@ -30,7 +30,7 @@ test('Breadcrumb prefix updates retain native links, menu trigger, focus and nav
   const scope = page.locator('[data-breadcrumb-prefix-scope="normal"]');
   const root = scope.locator('nav');
   const link = scope.getByRole('link', { name: 'First', exact: true });
-  const menu = scope.getByRole('link', { name: 'Section v', exact: true });
+  const menu = scope.getByRole('link', { name: 'Section', exact: true });
   const oldRoot = await root.elementHandle();
   const oldLink = await link.elementHandle();
   const oldMenu = await menu.elementHandle();
@@ -56,7 +56,7 @@ test('Breadcrumb changes its local prefix without replacing an open menu or stea
   await page.goto('/?fixture=breadcrumb-prefix');
   await page.getByRole('checkbox', { name: 'Live Breadcrumb prefix', exact: true }).check();
   const scope = page.locator('[data-breadcrumb-prefix-scope="normal"]');
-  const trigger = scope.getByRole('link', { name: 'Section v', exact: true });
+  const trigger = scope.getByRole('link', { name: 'Section', exact: true });
   await trigger.focus();
   await trigger.press('ArrowDown');
   const item = page.getByRole('menuitem', { name: 'Menu entry', exact: true });

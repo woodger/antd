@@ -3,15 +3,25 @@
   import type { SelectPopupContent } from './select.types';
   import SelectPopupContentBody from './SelectPopupContentBody.svelte';
 
-  let { value, origin, active, isolate }: {
-    value: SelectPopupContent; origin: Snippet; active: boolean; isolate: boolean
+  let { value, origin, active, isolate, cacheWhenClosed = true }: {
+    value: SelectPopupContent;
+    origin: Snippet;
+    active: boolean;
+    isolate: boolean;
+    cacheWhenClosed?: boolean;
   } = $props();
-  // rc-trigger 3.10.1 memoizes the accepted subtree in PopupContent while cache=!open. Closed props
-  // cannot recreate that display history. The original Snippet and its contexts stay reactive in
-  // the retained subtree.
-  let accepted = $state.raw(untrack(() => ({ value, isolate })));
-  let rendered = $derived(active ? { value, isolate } : accepted);
-  $effect(() => { if (active) accepted = { value, isolate }; });
+  // rc-trigger retains the accepted renderer output while closed. The legacy Snippet slots
+  // in Cascader and TreeSelect continue to accept live updates outside a producer transition.
+  let incoming = $derived({ value, isolate, cacheWhenClosed });
+  let accepted = $state.raw(untrack(() => incoming));
+  let rendered = $derived(
+    active || !cacheWhenClosed && !accepted.cacheWhenClosed ? incoming : accepted
+  );
+  $effect(() => {
+    if (active || !cacheWhenClosed && !untrack(() => accepted.cacheWhenClosed)) {
+      accepted = incoming;
+    }
+  });
 </script>
 
 {#key rendered.isolate}<SelectPopupContentBody value={rendered.value} {origin} isolate={rendered.isolate} />{/key}

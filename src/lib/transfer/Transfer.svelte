@@ -10,6 +10,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getTransferPrefixCss } from './transfer-prefix.engine';
   import { useConfig } from '../config-provider/config-context';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { provideFormField, useForm, useFormField } from '../form/form-context';
   import { useFormItemStatusContext } from '../form/form-item-status';
@@ -61,7 +62,11 @@
   let prefix = $derived(config.getPrefixCls('transfer', props.prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   const runtimeStyles = useRuntimeStyles();
-  let prefixCss = $derived(runtimeStyles && getTransferPrefixCss(prefix, rootPrefix));
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
+  let prefixCss = $derived(runtimeStyles && getTransferPrefixCss(prefix, rootPrefix, iconPrefix));
+  let prefixStyleScope = $derived(`transfer-prefix:${prefix}:${rootPrefix}`
+    + (iconPrefix === undefined ? '' : `:${iconPrefix}`));
   let disabled = $derived(props.disabled ?? form?.disabled ?? config.componentDisabled);
   let status = $derived(props.status || ('status' in itemStatus ? itemStatus.status : field?.status));
   let data = $derived(transferData(props.dataSource ?? [], props.targetKeys ?? [], props.rowKey));
@@ -295,8 +300,9 @@
   }
 </script>
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`transfer-prefix:${prefix}:${rootPrefix}`} />{/if}<div {...attributes} bind:this={nativeElement}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixStyleScope} />{/if}<div {...attributes} bind:this={nativeElement}
   data-ant-transfer-prefix={prefix} data-ant-transfer-root-prefix={rootPrefix}
+  data-ant-transfer-icon-prefix={iconPrefix}
   aria-invalid={field?.invalid || attributes['aria-invalid'] || undefined}
   aria-describedby={[attributes['aria-describedby'], field?.describedBy]
     .filter(Boolean).join(' ') || undefined}

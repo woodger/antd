@@ -10,6 +10,12 @@ export type MenuMode = 'vertical' | 'horizontal' | 'inline';
 export type MenuTheme = 'light' | 'dark';
 export type MenuContent = Exclude<RenderEmptyContent, undefined>;
 
+export interface MenuIconRenderer<Info> {
+  render: (info: Info) => RenderEmptyContent;
+}
+export type MenuStateIcon<Info> = Snippet<[Info]> | Exclude<MenuContent, Snippet>
+  | MenuIconRenderer<Info>;
+
 /** The crossing of the border of the point, the header or the whole branch. */
 export interface MenuHoverInfo {
   /** Menu string key, including for item with numerical key. */
@@ -25,8 +31,8 @@ export interface MenuItemIconInfo extends MenuItem {
   isSelected: boolean;
 }
 
-/** Draws direct content or a state-aware snippet after the label and extra. */
-export type MenuItemIcon = Snippet<[MenuItemIconInfo]> | Exclude<MenuContent, Snippet>;
+/** Draws direct content or uses item state to render the icon after the label and extra. */
+export type MenuItemIcon = MenuStateIcon<MenuItemIconInfo>;
 
 /** Position of the surface relative to the heading, including offsets and edge handling. */
 export type MenuPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
@@ -149,7 +155,8 @@ export interface MenuExpandIconInfo extends MenuSubMenu {
   isOpen: boolean;
   disabled: boolean;
 }
-export type MenuExpandIcon = Snippet<[MenuExpandIconInfo]> | Exclude<MenuContent, Snippet>;
+/** Draws direct content or uses submenu state to render the expand icon. */
+export type MenuExpandIcon = MenuStateIcon<MenuExpandIconInfo>;
 
 export interface MenuClickInfo {
   key: string;

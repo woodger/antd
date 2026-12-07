@@ -4,7 +4,9 @@
   import PopupContentContext from '../popup/PopupContentContext.svelte';
   import { getAllContexts, onDestroy, onMount, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
-  import { captureRenderContent, hasRenderableSection } from '../render-content.engine';
+  import {
+    captureRenderContent, hasContentSlot, hasRenderableSection, isContentRenderer
+  } from '../render-content.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
@@ -21,7 +23,10 @@
   import { connectInlineStyle } from '../style/inline-style.dom';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { consumePopconfirmTheme } from './popover-theme-context';
-  import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
+  import {
+    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPortaledPopupLeave,
+    type PopupConnection
+  } from '../popup/popup.dom';
   import {
     getPopupEventPoint, watchPopupViewport, type PopupPoint
   } from '../popup/popup-geometry.dom';
@@ -156,7 +161,9 @@
   const initialDefault = untrack(() => defaultOpen);
   // The raw open state survives updates to spread props when no open prop is supplied.
   let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(providedOpen === undefined ? uncontrolledOpen : open ?? initialDefault);
+  let rawOpen = $derived(
+    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
+  );
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
@@ -172,6 +179,7 @@
   let focused = false;
   let popupHovered = false;
   let popupFocused = false;
+  let outsidePressReset: ReturnType<typeof setTimeout> | undefined;
   let clicked = false;
   let anchorPoint = $state.raw<PopupPoint>();
   let dismissed = false;
@@ -216,10 +224,9 @@
     arrowX: actualPosition.arrowX,
     arrowY: actualPosition.arrowY
   }) : '');
-  let hasTitle = $derived(hasRenderableSection(title));
-  let hasBody = $derived(hasRenderableSection(content));
-  let available = $derived(hasTitle || hasBody);
-  let visible = $derived(!props.disabled && available && rawOpen);
+  let sections = $derived({ heading: resolveSection(title), body: resolveSection(content) });
+  let available = $derived(sections.heading.present || sections.body.present);
+  let visible = $derived(available && !props.disabled && rawOpen);
   const motion = useOverlayMotion(() => popup, () => ({
     visible: !grouped && visible,
     forceRender: !grouped && forceRender,
@@ -232,8 +239,10 @@
   let destroy = $derived(destroyOnHidden ?? false);
   let payload = $derived({
     id: providedId || fallbackId,
-    title,
-    content,
+    title: sections.heading.value,
+    content: sections.body.value,
+    hasTitle: sections.heading.present,
+    hasBody: sections.body.present,
     layers: containerLayers,
     containerClasses: [`${prefix}-container`, semantics.classNames.container],
     titleClasses: [`${prefix}-title`, semantics.classNames.title],
@@ -245,7 +254,6 @@
   let cached = $state.raw(untrack(capturePayload));
   let rendered = $derived(visible || fresh ? payload : cached);
   let id = $derived(rendered.id);
-  let renderedTitle = $derived(hasRenderableSection(rendered.title));
   let renderContent = $derived(!destroy || mounted && (forceRender || visible || motion.retained));
   let rootClasses = $derived([
     prefix,
@@ -295,7 +303,7 @@
       get motionName() { return props.motion?.motionName; },
       get ariaLabel() { return ariaLabel; },
       get ariaLabelledby() {
-        return ariaLabel ? undefined : ariaLabelledby ?? (hasTitle ? titleId : undefined);
+        return ariaLabel ? undefined : ariaLabelledby ?? (sections.heading.present ? titleId : undefined);
       },
       get ariaDescribedby() { return ariaDescribedby; },
       get ariaBusy() { return ariaBusy; },
@@ -338,6 +346,16 @@
     }
     else if (destroy) initialized = false;
   });
+
+  /** Evaluates producer output with the source's section rules and retains native direct values. */
+  function resolveSection(source: PopoverProps['title']) {
+    if (isContentRenderer(source)) {
+      const value = source.render();
+      return { value, present: hasContentSlot(value) };
+    }
+
+    return { value: source, present: hasRenderableSection(source) };
+  }
 
   function capturePayload() {
     const current = payload;
@@ -497,6 +515,7 @@
         ? (arrowConfig.show ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
       preserveFocus: false,
+      isRelatedTarget: target => isPopupFocusWithin(surface, target),
       portalAlignment: { getTarget: portal.getTarget, getAuthoredStyle: () => rootStyle },
       applyPosition: popupStyle.position,
       onPlacement: (next) => {
@@ -537,9 +556,20 @@
     };
   });
 
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !visible) {
+      return;
+    }
+
+    const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
+    return watchPortaledPopupLeave(surface, root, () => handlePopupHover(false));
+  });
+
   onDestroy(() => {
     active = false;
     cancelPending();
+    clearTimeout(outsidePressReset);
     if (owner) group?.release(owner);
   });
 
@@ -632,8 +662,8 @@
     }
   }
 
-  function handleLeave() {
-    if (sourceTouch && touched) {
+  function handleLeave(event: PointerEvent) {
+    if (event.pointerType === 'touch' || sourceTouch && touched) {
       return;
     }
 
@@ -661,6 +691,7 @@
 
   function handleBlur(event: FocusEvent) {
     const target = anchor;
+    const followsOutsidePress = outsidePressReset !== undefined;
     function closeIfOutside() {
       if (!active || !target?.isConnected || target !== anchor || closing) {
         return;
@@ -676,7 +707,7 @@
       }
 
       clicked = false;
-      if (sourceTrigger ? actions.hide.has('focus') : !wanted()) {
+      if (!followsOutsidePress && (sourceTrigger ? actions.hide.has('focus') : !wanted())) {
         request(false, (props.blurDelay ?? 0) * 1000);
       }
     }
@@ -793,6 +824,7 @@
     }
 
     popupFocused = false;
+    const followsOutsidePress = outsidePressReset !== undefined;
     function closeIfOutside() {
       if (!active
         || !host?.isConnected
@@ -811,8 +843,9 @@
       }
 
       clicked = false;
-      if (!wanted())
+      if (!followsOutsidePress && !wanted()) {
         request(false);
+      }
     }
     // On remove(), the browser fires blur before detaching the DOM and before Svelte cleanup.
     if (event.relatedTarget === null) {
@@ -827,6 +860,12 @@
     if (reason === 'outside' && actionOverrides && !actions.hide.has('click')
       && !actions.hide.has('contextMenu') && !actions.hide.has('touch')) {
       return;
+    }
+
+    if (reason === 'outside') {
+      // Pointer dismissal precedes the browser's focus change for the same press.
+      clearTimeout(outsidePressReset);
+      outsidePressReset = setTimeout(() => { outsidePressReset = undefined; }, 0);
     }
 
     const previous = { clicked, dismissed, focusOnShow };
@@ -880,9 +919,9 @@
 </style>
 
 {#snippet popupSections(sections: typeof payload)}
-  {#if hasRenderableSection(sections.title)}<div data-ant-popover-title="" id={titleId}
+  {#if sections.hasTitle}<div data-ant-popover-title="" id={titleId}
     class={sections.titleClasses} style={sections.titleStyle}><RenderContent value={sections.title} /></div>{/if}
-  {#if hasRenderableSection(sections.content)}<div class={sections.contentClasses}
+  {#if sections.hasBody}<div class={sections.contentClasses}
     style={sections.contentStyle}><RenderContent value={sections.content} /></div>{/if}
 {/snippet}
 
@@ -896,7 +935,7 @@
   data-ant-popover="" data-ant-custom-prefix={prefix !== 'ant-popover' || undefined}
   data-ant-placement={classPlacement} data-ant-overlay-motion={motion.zoom}
   aria-label={ariaLabel} aria-labelledby={!ariaLabel
-    ? ariaLabelledby ?? (renderedTitle ? titleId : undefined)
+    ? ariaLabelledby ?? (rendered.hasTitle ? titleId : undefined)
     : undefined} aria-describedby={ariaDescribedby} aria-busy={ariaBusy} class={[
         rootClasses,
         classPlacement && `${prefix}-placement-${classPlacement}`,
@@ -906,8 +945,13 @@
     onpointerenter={(event) => {
       if (event.pointerType !== 'touch')
         handlePopupHover(true);
-    }} onpointerleave={() => handlePopupHover(false)} onfocusin={handlePopupFocus}
-    onfocusout={handlePopupBlur} onclick={popconfirm?.onPopupClick}
+    }} onpointerleave={event => {
+      if (event.pointerType !== 'touch'
+        && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
+        handlePopupHover(false);
+      }
+    }} onfocusin={handlePopupFocus}
+    onfocusout={handlePopupBlur} onclick={popconfirm?.onPopupClick ?? props.onPopupClick}
     onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined}

@@ -24,10 +24,13 @@ Masonry accepts and ignores root `children`, as with React
 SSR renders an empty zero-height `div` without calling the renderer or
 `onLayoutChange`, or reading the DOM. `itemRender` is a Snippet receiving the
 item data, original index, and current column. `item.children` accepts a
-scalar or a Snippet with no arguments and takes precedence over the renderer,
-including for `false`, `0`, and the empty string. As upstream, `item.height`
+scalar, a Snippet with no arguments, or a nested readonly array of content.
+An empty array, `false`, `0`, and the empty string take precedence over the
+renderer. `null` and `undefined` select `itemRender`. As upstream, `item.height`
 does not set CSS height. Content determines size, and layout reads
 `getBoundingClientRect().height`.
+[React cell measurements](../../../tests/reference/ant-design-masonry-content.json) ·
+[Browser comparison](../../../tests/browser/masonry/masonry-content.spec.ts)
 
 Items are processed in their original order. The next item goes into the
 shortest column, with ties resolved in favor of the first. `item.column`

@@ -4,7 +4,7 @@ import type { DOMAttributes, HTMLInputAttributes, HTMLAttributes } from 'svelte/
 import type { ComponentSize, Variant } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent } from '../tree/tree.types';
-import type { SelectTagInfo } from '../select/select.types';
+import type { SelectPopupOverride, SelectTagInfo, SelectTagRender } from '../select/select.types';
 import type { TreeSelectTokenSeparators } from './tree-select-token.engine';
 import type { TreeSelectComponents, TreeSelectEditorElement } from './tree-select-components.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
@@ -193,8 +193,8 @@ export interface TreeSelectProps<
   /** Visible tags; the remaining values are stored in callbacks and native FormData. */
   maxTagCount?: number | 'responsive';
   maxTagPlaceholder?: TreeSelectTagPlaceholder;
-  /** Custom tag receives the label bound snippet and Source close/summary metadata. */
-  tagRender?: Snippet<[TreeSelectTagInfo]>;
+  /** Renders ordinary and overflow tags in multiple and checkable mode. */
+  tagRender?: SelectTagRender<TreeSelectRawValue>;
   /** Inherited prop is not used by current Source Overflow; does not include tag motion. */
   choiceTransitionName?: string;
   showCheckedStrategy?: TreeSelectStrategy;
@@ -243,8 +243,8 @@ export interface TreeSelectProps<
   onClear?: () => void;
   /** The icon of removal of the usual tag. Customary tagRender sets its content. */
   removeIcon?: TreeSelectLabel;
-  /** Snippet receives the original content of the panel. */
-  popupRender?: Snippet<[Snippet]>;
+  /** Receives the original menu. The producer form also runs while the popup is closed. */
+  popupRender?: SelectPopupOverride;
   notFoundContent?: TreeSelectLabel | null;
   /** @defaultValue false */
   loading?: boolean;
@@ -296,7 +296,7 @@ export interface TreeSelectProps<
   styles?: TreeSelectSemanticValue<TreeSelectStyles, ValueType, Data, RootElement, EditorElement>;
   rootClassName?: string;
   size?: ComponentSize;
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   /** @defaultValue 'outlined' */
   /** Priority: variant, Form, treeSelect config, global variant, */
   variant?: Variant;

@@ -5,6 +5,7 @@
 <script lang="ts">
   // Adds a search button and event to Input. Search uses the field's current text.
   import Input from './Input.svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { createInputValue } from './input-value.svelte';
   import Button from '../button/Button.svelte';
   import SpaceCompact from '../space/SpaceCompact.svelte';
@@ -19,7 +20,7 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import type { ButtonSlots, ButtonStyle } from '../button/button.types';
-  import type { InputChangeEvent, InputContent, InputSemanticSlots, InputStyle } from './input.types';
+  import type { InputChangeEvent, InputSemanticSlots, InputStyle } from './input.types';
   import type {
     InputSearchProps, InputSearchButtonContext, InputSearchSemanticSlots
   } from './input-search.types';
@@ -301,12 +302,8 @@
   }
 </style>
 
-{#snippet content(node: InputContent | undefined)}
-  {#if typeof node === 'function'}{@render node()}{:else if node !== true && node !== false}{node ?? ''}{/if}
-{/snippet}
-
 {#snippet icon()}
-  {#if resolvedIcon !== undefined}{@render content(resolvedIcon)}{:else}
+  {#if resolvedIcon !== undefined}<RenderContent value={resolvedIcon} />{:else}
     <!-- SearchOutlined from @ant-design/icons-svg 4.6.0 under MIT. See vendor/LICENSE.ant-design-icons. -->
     <span class={prefixedIconClass(config.iconPrefixCls, 'search')} data-ant-input-search-glyph
       aria-hidden="true"><svg viewBox="64 64 896 896" fill="currentColor" focusable="false" aria-hidden="true">

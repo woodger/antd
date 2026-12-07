@@ -6,6 +6,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useForm, useFormField } from '../form/form-context';
+  import { spaceOrientation } from '../space/space.engine';
   import {
     getSliderDirection,
     getSliderKeyValue,
@@ -60,7 +61,9 @@
     dots,
     included = true,
     track,
+    startPoint,
     orientation: orientationProp,
+    vertical,
     autoFocus,
     reverse = false,
     keyboard = true,
@@ -132,7 +135,7 @@
   let interaction: Interaction | null = null;
   let destroyed = false;
   let blurCallbacks: Pick<SliderSingleProps, 'onblur' | 'onBlur'> = {};
-  let orientation = $derived(orientationProp ?? 'horizontal');
+  let orientation = $derived(spaceOrientation(orientationProp, vertical));
   let prefix = $derived(config.getPrefixCls('slider', prefixCls));
   let customPrefix = $derived(prefix !== 'ant-slider');
   const runtimeStyles = useRuntimeStyles();
@@ -161,7 +164,7 @@
   let resolvedDisabled = $derived(typeof mergedDisabled === 'boolean'
     ? mergedDisabled : mergedDisabled[0] ?? false);
   let semantics = $derived(sliderSemantics<SliderSingleProps>({
-    ...props, value, disabled: mergedDisabled
+    ...props, value, disabled: mergedDisabled, vertical: orientation === 'vertical'
   }, config.slider, classNames, semanticStyles));
   let classes = $derived(semantics.classNames);
   let styles = $derived(semantics.styles);
@@ -177,12 +180,18 @@
   let position = $derived(direction === 'rtl' || direction === 'btt'
     ? 100 - percentage
     : percentage);
-  let trackStart = $derived(direction === 'rtl' || direction === 'btt' ? 100 - percentage : 0);
-  let trackGeometry = $derived(orientation === 'horizontal'
-    ? `left:${trackStart}%;`
-      + `width:${percentage}%`
-    : `top:${trackStart}%;`
-      + `height:${percentage}%`);
+  let trackGeometry = $derived.by(() => {
+    const anchor = typeof startPoint === 'number' && Number.isFinite(startPoint)
+      ? getSliderRatio(startPoint, options, 'unbounded') * 100
+      : 0;
+    const start = Math.min(anchor, percentage);
+    const end = Math.max(anchor, percentage);
+    const inset = direction === 'rtl' || direction === 'btt' ? 100 - end : start;
+    const length = end - start;
+
+    return orientation === 'horizontal' ? `left:${inset}%;width:${length}%`
+      : `top:${inset}%;height:${length}%`;
+  });
   let labelledBy = $derived(indexed(ariaLabelledByForHandle) ?? attributes['aria-labelledby']
     ?? (indexed(ariaLabelForHandle) != null || attributes['aria-label'] != null
       ? undefined : field?.labelledBy));

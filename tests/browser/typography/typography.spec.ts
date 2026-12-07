@@ -34,7 +34,7 @@ test('Typography renders native variants and preserves heading levels and link s
   await expect(root(page)).toHaveJSProperty('tagName', 'ARTICLE');
 });
 
-test('Typography edits scalar text, trims it and returns focus after Enter', async ({ page }) => {
+test('Typography confirms the intact draft on Enter keyup and restores focus', async ({ page }) => {
   await control(page, 'Typography source').fill('Original');
   await control(page, 'Typography editable').check();
   await button(page, 'Редактировать').click();
@@ -43,8 +43,17 @@ test('Typography edits scalar text, trims it and returns focus after Enter', asy
   await expect(editor).toBeFocused();
   await expect(editor).toHaveValue('Original');
   await editor.fill('  Changed  ');
-  await editor.press('Enter');
+  await editor.evaluate((input: HTMLTextAreaElement) => input.setSelectionRange(3, 6, 'backward'));
+  await page.keyboard.down('Enter');
+  const beforeConfirmation = await editor.evaluate((input: HTMLTextAreaElement) => ({
+    value: input.value,
+    selection: [input.selectionStart, input.selectionEnd, input.selectionDirection]
+  }));
+  const pendingEvents = await events(page).textContent();
+  await page.keyboard.up('Enter');
 
+  expect(beforeConfirmation).toEqual({ value: '  Changed  ', selection: [3, 6, 'backward'] });
+  expect(pendingEvents).toBe('start|click');
   await expect(root(page)).toHaveText('Changed');
   await expect(button(page, 'Редактировать')).toBeFocused();
   await expect(events(page)).toHaveText('start|click|save:Changed|end');

@@ -6,7 +6,7 @@ import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { SelectInputComponent, SelectRootComponent } from '../select/select-components.types';
 import type { SelectAllowClear, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
-import type { SelectTokenSeparators } from '../select/select.types';
+import type { SelectPopupOverride, SelectTagRender, SelectTokenSeparators } from '../select/select.types';
 
 export type CascaderRawValue = string | number;
 export type CascaderPathSegment = CascaderRawValue | null;
@@ -48,10 +48,36 @@ export interface CascaderRenderInfo<OptionType extends CascaderOptionData = Casc
   originNode: Snippet;
 }
 
+type CascaderOptionRenderArguments<OptionType extends CascaderOptionData> = [
+  option: OptionType, info: CascaderRenderInfo<OptionType>
+];
+
+type CascaderOptionRender<OptionType extends CascaderOptionData> =
+  Snippet<CascaderOptionRenderArguments<OptionType>> | {
+    render: (...args: CascaderOptionRenderArguments<OptionType>) => RenderEmptyContent;
+  };
+
+type CascaderDisplayRenderArguments<OptionType extends CascaderOptionData> = [
+  labels: CascaderContent[], selectedOptions: (OptionType | undefined)[]
+];
+
+type CascaderDisplayRender<OptionType extends CascaderOptionData> =
+  Snippet<CascaderDisplayRenderArguments<OptionType>> | {
+    render: (...args: CascaderDisplayRenderArguments<OptionType>) => RenderEmptyContent;
+  };
+
 /** Searches full paths and manages the search text through showSearch. */
 export interface CascaderSearchConfig<OptionType extends CascaderOptionData = CascaderOption> {
   filter?: (search: string, path: OptionType[], fields: CascaderFieldNames) => boolean;
-  render?: Snippet<[string, OptionType[], string, Required<CascaderFieldNames>]>;
+  /** A producer resolves each matching path in traversal order before any sort. */
+  render?: Snippet<[string, OptionType[], string, Required<CascaderFieldNames>]> | {
+    render: (
+      search: string,
+      path: OptionType[],
+      prefixCls: string,
+      fields: Required<CascaderFieldNames> & { key: string; }
+    ) => RenderEmptyContent;
+  };
   sort?: (
     first: OptionType[],
     second: OptionType[],
@@ -153,7 +179,7 @@ export interface CascaderTagInfo {
 }
 
 export interface CascaderOmittedTag<OptionType extends CascaderOptionData = CascaderOption> {
-  /** Default label. A custom displayRender receives labels and options. */
+  /** The default label or the full label returned by a displayRender producer. */
   label: CascaderContent | undefined;
   labels: CascaderContent[];
   options: (OptionType | undefined)[];
@@ -235,8 +261,8 @@ export interface CascaderPanelProps<
   loadData?: (selectedOptions: OptionType[]) => void;
   expandIcon?: CascaderContent;
   loadingIcon?: CascaderContent;
-  /** The snippet receives the original option. originNode preserves search highlights. */
-  optionRender?: Snippet<[OptionType, CascaderRenderInfo<OptionType>]>;
+  /** Receives the original option. originNode preserves search highlights. */
+  optionRender?: CascaderOptionRender<OptionType>;
   notFoundContent?: CascaderContent;
   disabled?: boolean;
   direction?: 'ltr' | 'rtl';
@@ -259,7 +285,8 @@ export interface CascaderProps<
   showSearch?: boolean | CascaderSearchConfig<OptionType>;
   /** Splitting clears the search without selecting paths. */
   tokenSeparators?: SelectTokenSeparators;
-  displayRender?: Snippet<[CascaderContent[], (OptionType | undefined)[]]>;
+  /** Receives all labels and options along each selected path. */
+  displayRender?: CascaderDisplayRender<OptionType>;
   open?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;
@@ -275,7 +302,7 @@ export interface CascaderProps<
   removeIcon?: CascaderContent;
   loading?: boolean;
   size?: ComponentSize;
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   variant?: CascaderSemantic['props']['variant'];
   classNames?: CascaderSemanticValue<string,
     NoInfer<CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>>>;
@@ -303,8 +330,10 @@ export interface CascaderProps<
   popupAlign?: CascaderPopupAlign;
   /** Replaces the default placement map when supplied, including an empty map. */
   builtinPlacements?: Readonly<Record<string, CascaderPopupAlign>>;
-  popupRender?: Snippet<[Snippet]>;
-  tagRender?: Snippet<[CascaderTagInfo]>;
+  /** Receives the original menu. The producer form also runs while the popup is closed. */
+  popupRender?: SelectPopupOverride;
+  /** Renders the selected path or the overflow summary in multiple mode. */
+  tagRender?: SelectTagRender<string, CascaderTagInfo>;
   /** In multiple mode, blocks editor search at the count of paths after showCheckedStrategy. */
   maxCount?: number;
   maxTagCount?: number | 'responsive';

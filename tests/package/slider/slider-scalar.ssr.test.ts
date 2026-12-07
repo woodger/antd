@@ -39,6 +39,21 @@ describe('Slider scalar source API public package SSR', () => {
     }
   });
 
+  it('renders startPoint as the scalar track origin while preserving native field values', () => {
+    const base = { min: -100, max: 100, name: 'reading', startPoint: 20 };
+    const single: SliderProps = { ...base, defaultValue: -30 };
+    const range: SliderRangeProps = { ...base, range: true, defaultValue: [-30, 50] };
+
+    const scalarMarkup = render(Slider<false>, { props: single }).body;
+    const rangeMarkup = render(Slider<SliderRangeProps['range']>, { props: range }).body;
+
+    expect(scalarMarkup).toContain('left:35%;width:25%');
+    expect(scalarMarkup).toContain('value="-30"');
+    expect(rangeMarkup).toContain('left:35%;width:40%');
+    expect(rangeMarkup).toContain('value="50"');
+    expect(scalarMarkup + rangeMarkup).not.toMatch(/\sstartpoint=/i);
+  });
+
   it('keeps semantic styles and public ARIA props off native attribute spreads', () => {
     const aria = render(SliderScalarCase, { props: { preset: 'aria' } }).body;
     const semantic = render(SliderScalarCase, { props: { preset: 'semantics' } }).body;

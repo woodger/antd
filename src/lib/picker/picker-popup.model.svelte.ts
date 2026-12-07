@@ -23,7 +23,7 @@ interface PickerPopupMotionOptions {
   readonly enabled: boolean;
 }
 
-/** Leaves the last rendered panel view in place until its closing animation finishes. */
+/** Keeps the last rendered panel view during leave and while the popup is hidden. */
 export function retainPickerPanelView<View extends object>(open: () => boolean, read: () => View) {
   let previous = $state.raw<View>();
   const view = $derived(open() ? read() : previous ?? read());
@@ -33,6 +33,18 @@ export function retainPickerPanelView<View extends object>(open: () => boolean, 
   });
 
   return () => view;
+}
+
+/** Retains a panel slot's input at its render site, including lazy owner validation. */
+export function retainPickerRenderValue<Value>(open: () => boolean, read: () => Value) {
+  let previous: { value: Value } | undefined;
+  return () => {
+    if (open() || !previous) {
+      previous = { value: read() };
+    }
+
+    return previous.value;
+  };
 }
 
 /** Separates panel events from selector events when the panel is mounted inside it. */
@@ -136,7 +148,7 @@ export function preservePickerPanelFocus(read: () => PickerPanelFocusOptions) {
   };
 }
 
-/** Keeps the portal aligned until leave completes and preserves the keyed container lifetime. */
+/** Keeps a visited picker mounted and aligns it through the closing animation. */
 export function createPickerPopup(
   getOptions: () => PickerPopupContainerOptions, motionOptions: PickerPopupMotionOptions
 ) {
@@ -144,6 +156,7 @@ export function createPickerPopup(
   let alignment: ReturnType<typeof connectPickerPopup> | undefined;
   let closeFrame: { view: Window; id: number } | undefined;
   let processingOutsideClose = $state(false);
+  let visited = $state(false);
   onDestroy(cancelClose);
   const motion = createPopupCssMotion({
     get visible() { return motionOptions.open; },
@@ -154,10 +167,19 @@ export function createPickerPopup(
   });
   const frame = $derived(motion.state);
   const present = $derived(motionOptions.open || frame.present);
+  const rendered = $derived(visited || present);
   const popupStyle = $derived([frame.style, getOptions().themeStyle].filter(Boolean).join(';')
     || undefined);
   const style = createOverlayStyle(() => [popupStyle]);
   let styleNode: HTMLElement | undefined;
+
+  $effect.pre(() => {
+    if (motionOptions.open) {
+      visited = true;
+      // An owner can reopen before the previous panel's blur finishes on the next frame.
+      cancelClose();
+    }
+  });
 
   /** A confirmed action or a return of focus supersedes a pending outside close. */
   function cancelClose() {
@@ -219,7 +241,7 @@ export function createPickerPopup(
     return {
       ...options,
       open: motionOptions.open,
-      rendered: present,
+      rendered,
       getPopupContainer: options.getPopupContainer ? resolve : undefined,
       preserveVariables: [pickerPopupAnchorWidth, pickerPopupViewportWidth]
     };
@@ -235,6 +257,46 @@ export function createPickerPopup(
         detach();
       }
     };
+  }
+
+  /** Keeps inactive inline footer controls out of the selector's form after leave. */
+  function attachFormBoundary(node: HTMLElement) {
+    $effect(() => {
+      if (present || target || !node.isConnected) {
+        return;
+      }
+
+      const form = node.closest('form');
+      const host = form?.parentNode;
+      if (!form || !host) {
+        return;
+      }
+
+      /** Moves the same controls within the document while preserving their state. */
+      function move(parent: ParentNode, before: ChildNode | null) {
+        if (typeof parent.moveBefore === 'function') {
+          parent.moveBefore(node, before);
+        }
+        else {
+          parent.insertBefore(node, before);
+        }
+      }
+
+      const marker = node.ownerDocument.createComment('picker-form-popup');
+      node.before(marker);
+      move(host, form.nextSibling);
+
+      return () => {
+        const origin = marker.parentNode;
+        if (origin && marker.isConnected && node.isConnected) {
+          move(origin, marker.nextSibling);
+        }
+        else {
+          node.remove();
+        }
+        marker.remove();
+      };
+    });
   }
 
   /** Connects one surface to the current CSS frame and releases the matching alignment. */
@@ -266,12 +328,14 @@ export function createPickerPopup(
   }
 
   return {
-    portal, connect, attachStyle, attachMotion: motion.attach, scheduleClose, cancelClose,
+    portal, connect, attachStyle, attachFormBoundary, attachMotion: motion.attach,
+    scheduleClose, cancelClose,
     get style() { return popupStyle; },
     get target() { return target; },
     get processingOutsideClose() { return processingOutsideClose; },
     get frame() { return frame; },
-    get present() { return present; }
+    get present() { return present; },
+    get rendered() { return rendered; }
   };
 }
 

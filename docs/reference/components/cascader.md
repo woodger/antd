@@ -96,6 +96,17 @@ source's string conversion, with each Snippet treated as an opaque element.
 Only scalar labels receive the default visual highlight. Supply a custom
 `filter` to search text from an authored Snippet.
 
+`showSearch.render` accepts a Snippet or a descriptor with
+`render(query, path, prefixCls, fieldNames)`. The producer receives the
+original path and resolved field names, with `key` matching `value`.
+It runs as each match is found, including while the popup is closed.
+With sorting, producers run for all matches before the sort and limit.
+The result supplies `optionRender`'s `originNode`. A string result
+provides the row title when the option has no authored title.
+[React measurements](../../../tests/reference/ant-design-cascader-search-producer-reference.json) ·
+[Package SSR](../../../tests/package/cascader/cascader-search-producer.ssr.test.ts) ·
+[Browser comparison](../../../tests/browser/cascader/cascader-search-producer.spec.ts)
+
 Selection clears the local search without a separate `onSearch`.
 Multiple mode with `autoClearSearchValue=false` retains the query
 until blur. Clearing all selections and closing in single mode can
@@ -119,9 +130,12 @@ popup closes. [React and Svelte measurements](../../../tests/reference/ant-desig
 
 In `multiple` mode, `maxCount` blocks new editor input at the count of
 selected paths after `showCheckedStrategy`, including missing paths.
-`maxTagCount` only changes how many tags are visible. Column selection
-and keyboard opening remain available at the limit. An explicit clear
+Column selection and keyboard opening remain available at the limit. An explicit clear
 resets the local query even when the selection fills the limit.
+
+With a numeric `maxTagCount`, Cascader mounts the visible tags and a
+summary for omitted paths. Responsive mode also mounts hidden tags for
+measurement. `NaN` displays all selected tags.
 
 `maxLength` and `showScrollBar` are inherited selector settings. The
 editor uses its own native `maxlength` when supplied through
@@ -146,6 +160,19 @@ retains focus on selection. Up and Down move through enabled rows.
 Left and Right move between columns and swap in RTL. Backspace returns
 to the parent, Enter selects, and Escape closes. With a nonempty
 query, Left and Right preserve native caret and selection behavior.
+When custom popup content replaces the menu, navigation and selection
+wait for the original menu to mount. The built-in editor exposes menu
+relationships while their targets exist.
+
+`popupRender` accepts a Snippet receiving the original menu or a descriptor
+with `render(menu)`. The producer can return the original menu, a Snippet
+receiving it, a scalar, or a nested array. A return of `0` is visible.
+An empty return leaves the popup open with no menu. The producer runs
+while closed, including on the server. On reopen, the popup adopts a new
+producer result. Retained editor DOM keeps its native value meanwhile.
+[React measurements](../../../tests/reference/ant-design-path-popup-producer-reference.json) ·
+[Browser and hydration](../../../tests/browser/popup/path-popup-producer.spec.ts)
+
 The search field retains line height and text color after hiding the
 selected label. Typing again preserves the selected path. In multiple
 mode, Backspace also removes the last removable tag. Clear is a native
@@ -181,6 +208,19 @@ processing. Escape reaches the selector's keydown callback before it
 requests close. The default editor retains native key cancellation,
 including prevention of caret movement on the handled opening arrow.
 The lowercase key hooks continue to receive editor events.
+
+An in-flight key keeps its original opening state and selector callback
+through synchronous updates in `onInputKeyDown`. When the hook opens the
+list, navigation starts with the next key. Escape follows normal bubbling
+when the input hook opens the list. An already open list uses the current
+option records.
+When an Enter selection requests closing, that request precedes the
+selector's `onKeyDown`.
+Backspace targets the path displayed at the start of the key and applies
+the request through the current selection handlers. If the hook removes
+the editor, native blur fires on the editor and the original keydown reaches
+the selector.
+[Keyboard measurements](../../../tests/reference/ant-design-choice-keyboard-owner-observation.json)
 
 `onMouseDown` observes a standard selector press after its opening
 logic and a popup content press before selection, even if the popup is mounted
@@ -274,19 +314,40 @@ selection, focus, and popup position. Semantic popup styles retain
 precedence. Native-only themes retain their behavior.
 [Theme reference](../theme-context.md)
 
-Svelte Snippets replace ReactNode and render callbacks. `optionRender`
-receives the original option and info with `path`, `searchValue`, and
-`originNode`. Use `originNode` for search highlighting. React's
-search `option.label` contains a rendered node. Svelte keeps the
-original label and supplies the rendered content separately.
-`tagRender` receives a label Snippet, `closable`, `onClose`, and the
-rc path key. The `maxTagCount` summary tag has `isMaxTag=true` and no
-`value`, `index`, or `onClose`. `maxTagPlaceholder` receives the default
-label and original labels and options for each hidden path. A custom
-`displayRender` can be called again with those values. Custom
-`children` receives handlers and ARIA attributes for a native trigger,
-replacing React's `cloneElement`. `inputElement` is absent when it is
-used.
+`optionRender` accepts a Snippet or a descriptor with
+`render(option, info)` in Cascader and Panel. Both receive the original
+option and info with `path`, `searchValue`, and `originNode`. A producer can
+return `originNode` to keep the search highlights or combine it with other
+content. React puts search markup on a copy of the option. Svelte supplies
+that markup separately and keeps the original label. An empty return keeps
+the row available for selection. An authored option title still applies.
+
+`displayRender` accepts a Snippet or a descriptor with
+`render(labels, selectedOptions)`. The arrays cover the entire path in
+both modes. A missing option is `undefined`. The producer returns the label
+used for the field or tag. Text and numbers supply the full title, and
+`maxTagTextLength` only shortens the visible tag text. The overflow summary
+receives the full return value, including `0` or an empty value.
+
+`tagRender` accepts a Snippet or a descriptor with `render(info)`. Both
+receive the path key as `value`, the tag index, `closable`, and `onClose`.
+The Snippet form receives a label Snippet. The producer receives the
+display label after truncation and can compose it into the returned tag
+body. A `displayRender` Snippet supplies a bound label Snippet.
+The `maxTagCount` summary has `isMaxTag=true` and leaves `value`, `index`,
+and `onClose` undefined. It calls the producer before ordinary tags.
+The `maxTagPlaceholder` Snippet receives the untruncated labels and the
+original labels and options for hidden paths. [React tag measurements](../../../tests/reference/ant-design-tag-producer-reference.json)
+
+Svelte renders rows on the server for Panel and an initially open popup.
+React renders popup rows after mount.
+[React measurements](../../../tests/reference/ant-design-cascader-producers-reference.json) ·
+[Package SSR](../../../tests/package/cascader/cascader-producers.ssr.test.ts) ·
+[Browser and hydration](../../../tests/browser/cascader/cascader-producers.spec.ts)
+
+Custom `children` receives handlers and ARIA attributes for a native
+trigger, replacing React's `cloneElement`. `inputElement` is absent when
+it is used.
 
 The inherited `components.root` option is accepted. The trigger is the
 standard field or the element supplied through `children`, following the

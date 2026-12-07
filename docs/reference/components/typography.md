@@ -41,7 +41,10 @@ top level and converts element nodes to `[object Object]`.
 the callbacks. The editor receives `editable.text` or string children.
 Input removes CR and LF, and saving trims whitespace. Enter calls
 `onChange` and `onEnd`, Escape calls `onCancel`, and blur calls only
-`onChange`. IME and Enter modifiers are taken into account.
+`onChange`. Plain Enter preserves selected text on keydown and confirms
+the draft on keyup. In Ant Design React 6.6.8, the textarea replaces the
+selection before confirmation. IME and Enter modifiers are taken into
+account. [React measurements](../../../tests/reference/ant-design-typography-edit-confirmation-observation.json)
 `triggerType`, `maxLength`, `autoSize`, `tooltip`, `icon`, and `tabIndex`
 are supported. `enterIcon={null}` hides the confirmation icon. A custom
 `enterIcon` Snippet receives the CSS class as its first argument in place
@@ -79,7 +82,9 @@ content while preserving text measurement and the native shell. Turning
 off ellipsis, expanding it in `expandable=true` mode, or clearing the
 tooltip title removes the tooltip and cancels pending triggers. Restoring
 the tooltip starts from `open` or `defaultOpen` and mounts fresh content.
-The Typography element and its ref stay in place.
+The Typography element and its ref stay in place. The ellipsis tooltip
+accepts `{ title: { render: () => content } }` and reads the result while
+the tooltip is closed. [Tooltip content](tooltip.md#tooltip)
 
 With ellipsis enabled, `onOpenChange` reports raw visibility requests
 even when the text fits. The tooltip stays hidden until text truncates.
@@ -89,6 +94,9 @@ the delay elapses.
 Native CSS ellipsis first needs a hover measurement. JavaScript ellipsis
 is measured independently of the Tooltip trigger.
 [Lifecycle comparison](../../../tests/reference/ant-design-typography-tooltip-lifecycle-observation.json)
+
+`ellipsis.tooltip.onPopupClick` receives clicks that bubble to the separate
+ellipsis tooltip. [Popup click rules](./tooltip.md#popup-clicks)
 
 Scalar children and arrays provide exact text boundaries for SSR. A
 Snippet in an array remains an atomic item. A plain-text children Snippet
@@ -112,6 +120,12 @@ Every Typography variant uses a local `prefixCls` or inherits
 headings, decorations, ellipsis, actions, and the separate editor root.
 Changing it preserves DOM, drafts, selection, focus, and copy state. The
 theme variable namespace and nested Tooltip prefix remain independent.
+
+The built-in edit, confirm, copy, loading, and copied icons inherit
+`ConfigProvider.iconPrefixCls`. An icon prefix change updates a pending
+copy and an active editor in place. Authored icons keep their own classes,
+and the default confirmation icon keeps its component class for positioning.
+[React measurements](../../../tests/reference/ant-design-typography-icon-prefix.json)
 
 `theme.components.Typography` applies `titleMarginTop`, `titleMarginBottom`,
 alias overrides, and algorithms to regular text and the editor. Global

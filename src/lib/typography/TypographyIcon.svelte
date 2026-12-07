@@ -1,9 +1,18 @@
 <script lang="ts">
+  import { useConfig } from '../config-provider/config-context';
+  import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
+  import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import { typographyIcons } from './typography-icons';
+
   let { name, class: className }: {
     name: keyof typeof typographyIcons;
     class?: string;
   } = $props();
+
+  const config = useConfig();
+  const runtimeStyles = useRuntimeStyles();
+  const loading = $derived(name === 'loading');
+  const namespacedSpin = $derived(loading && config.iconPrefixCls !== defaultIconPrefix);
 </script>
 
 <style>
@@ -25,11 +34,15 @@
   }
   .loading { animation: typography-spin 1s linear infinite; }
   @keyframes typography-spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .loading { animation-duration: 2s; } }
+  @media (prefers-reduced-motion: reduce) {
+    .loading, [data-ant-typography-icon-spin] { animation-duration: 2s; }
+  }
 </style>
 
-<span class={['anticon', `anticon-${name}`, className]} aria-hidden="true">
-  <svg viewBox={typographyIcons[name].viewBox} focusable="false" class:loading={name === 'loading'}>
+<span class={[prefixedIconClass(config.iconPrefixCls, name, namespacedSpin), className]}
+  data-ant-typography-icon-spin={namespacedSpin || undefined}
+  class:loading={namespacedSpin && !runtimeStyles} aria-hidden="true">
+  <svg viewBox={typographyIcons[name].viewBox} focusable="false" class:loading={loading && !namespacedSpin}>
     <path d={typographyIcons[name].path} />
   </svg>
 </span>

@@ -1,0 +1,455 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 980,
+      "height": 560
+    },
+    "repeat": 2,
+    "profiles": [
+      {
+        "id": "canonical",
+        "root": "ant",
+        "sider": "ant-layout-sider",
+        "direction": "ltr",
+        "compact": false
+      },
+      {
+        "id": "local-rtl",
+        "root": "suite",
+        "sider": "work-sider",
+        "direction": "rtl",
+        "compact": false
+      },
+      {
+        "id": "compact",
+        "root": "ant",
+        "sider": "ant-layout-sider",
+        "direction": "ltr",
+        "compact": true
+      }
+    ]
+  },
+  "samples": {
+    "canonical": {
+      "initial": [
+        {
+          "classes": [
+            "glyph",
+            "glyph-left"
+          ],
+          "name": "left",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+          ],
+          "width": 14,
+          "height": 14,
+          "color": "rgb(255, 255, 255)",
+          "fillRule": "nonzero",
+          "control": [
+            160,
+            48
+          ]
+        },
+        {
+          "classes": [
+            "glyph",
+            "glyph-right"
+          ],
+          "name": "right",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+          ],
+          "width": 14,
+          "height": 14,
+          "color": "rgb(255, 255, 255)",
+          "fillRule": "nonzero",
+          "control": [
+            160,
+            48
+          ]
+        },
+        {
+          "classes": [
+            "glyph",
+            "glyph-bars"
+          ],
+          "name": "bars",
+          "viewBox": "0 0 1024 1024",
+          "paths": [
+            "M912 192H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM104 228a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0z"
+          ],
+          "width": 20,
+          "height": 20,
+          "color": "rgb(255, 255, 255)",
+          "fillRule": "nonzero",
+          "control": [
+            40,
+            40
+          ]
+        }
+      ],
+      "moved": [
+        [
+          "moved",
+          "moved-left"
+        ],
+        [
+          "moved",
+          "moved-right"
+        ],
+        [
+          "moved",
+          "moved-bars"
+        ]
+      ],
+      "reverseSide": true,
+      "authored": {
+        "name": null,
+        "width": 11
+      },
+      "retained": {
+        "editor": true,
+        "trigger": true,
+        "glyph": true,
+        "focus": true,
+        "value": "Sidebar draft",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "collapsed": {
+        "classes": [
+          "moved",
+          "moved-right"
+        ],
+        "name": "right",
+        "viewBox": "64 64 896 896",
+        "paths": [
+          "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+        ],
+        "width": 14,
+        "height": 14,
+        "color": "rgb(255, 255, 255)",
+        "fillRule": "nonzero",
+        "control": [
+          64,
+          48
+        ]
+      },
+      "expandedZero": {
+        "classes": [
+          "moved",
+          "moved-bars"
+        ],
+        "name": "bars",
+        "viewBox": "0 0 1024 1024",
+        "paths": [
+          "M912 192H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM104 228a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0z"
+        ],
+        "width": 20,
+        "height": 20,
+        "color": "rgb(255, 255, 255)",
+        "fillRule": "nonzero",
+        "control": [
+          40,
+          40
+        ]
+      },
+      "zeroPanelWidth": 160,
+      "events": "[[\"normal\",true,\"clickTrigger\"],[\"zero\",false,\"clickTrigger\"]]"
+    },
+    "local-rtl": {
+      "initial": [
+        {
+          "classes": [
+            "glyph",
+            "glyph-right"
+          ],
+          "name": "right",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+          ],
+          "width": 14,
+          "height": 14,
+          "color": "rgb(255, 255, 255)",
+          "fillRule": "nonzero",
+          "control": [
+            160,
+            48
+          ]
+        },
+        {
+          "classes": [
+            "glyph",
+            "glyph-left"
+          ],
+          "name": "left",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+          ],
+          "width": 14,
+          "height": 14,
+          "color": "rgb(255, 255, 255)",
+          "fillRule": "nonzero",
+          "control": [
+            160,
+            48
+          ]
+        },
+        {
+          "classes": [
+            "glyph",
+            "glyph-bars"
+          ],
+          "name": "bars",
+          "viewBox": "0 0 1024 1024",
+          "paths": [
+            "M912 192H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM104 228a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0z"
+          ],
+          "width": 20,
+          "height": 20,
+          "color": "rgb(255, 255, 255)",
+          "fillRule": "nonzero",
+          "control": [
+            40,
+            40
+          ]
+        }
+      ],
+      "moved": [
+        [
+          "moved",
+          "moved-right"
+        ],
+        [
+          "moved",
+          "moved-left"
+        ],
+        [
+          "moved",
+          "moved-bars"
+        ]
+      ],
+      "reverseSide": true,
+      "authored": {
+        "name": null,
+        "width": 11
+      },
+      "retained": {
+        "editor": true,
+        "trigger": true,
+        "glyph": true,
+        "focus": true,
+        "value": "Sidebar draft",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "collapsed": {
+        "classes": [
+          "moved",
+          "moved-left"
+        ],
+        "name": "left",
+        "viewBox": "64 64 896 896",
+        "paths": [
+          "M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+        ],
+        "width": 14,
+        "height": 14,
+        "color": "rgb(255, 255, 255)",
+        "fillRule": "nonzero",
+        "control": [
+          64,
+          48
+        ]
+      },
+      "expandedZero": {
+        "classes": [
+          "moved",
+          "moved-bars"
+        ],
+        "name": "bars",
+        "viewBox": "0 0 1024 1024",
+        "paths": [
+          "M912 192H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM104 228a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0z"
+        ],
+        "width": 20,
+        "height": 20,
+        "color": "rgb(255, 255, 255)",
+        "fillRule": "nonzero",
+        "control": [
+          40,
+          40
+        ]
+      },
+      "zeroPanelWidth": 160,
+      "events": "[[\"normal\",true,\"clickTrigger\"],[\"zero\",false,\"clickTrigger\"]]"
+    },
+    "compact": {
+      "initial": [
+        {
+          "classes": [
+            "glyph",
+            "glyph-left"
+          ],
+          "name": "left",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+          ],
+          "width": 12,
+          "height": 12,
+          "color": "rgb(255, 255, 255)",
+          "fillRule": "nonzero",
+          "control": [
+            160,
+            43
+          ]
+        },
+        {
+          "classes": [
+            "glyph",
+            "glyph-right"
+          ],
+          "name": "right",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+          ],
+          "width": 12,
+          "height": 12,
+          "color": "rgb(255, 255, 255)",
+          "fillRule": "nonzero",
+          "control": [
+            160,
+            43
+          ]
+        },
+        {
+          "classes": [
+            "glyph",
+            "glyph-bars"
+          ],
+          "name": "bars",
+          "viewBox": "0 0 1024 1024",
+          "paths": [
+            "M912 192H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM104 228a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0z"
+          ],
+          "width": 16,
+          "height": 16,
+          "color": "rgb(255, 255, 255)",
+          "fillRule": "nonzero",
+          "control": [
+            35,
+            35
+          ]
+        }
+      ],
+      "moved": [
+        [
+          "moved",
+          "moved-left"
+        ],
+        [
+          "moved",
+          "moved-right"
+        ],
+        [
+          "moved",
+          "moved-bars"
+        ]
+      ],
+      "reverseSide": true,
+      "authored": {
+        "name": null,
+        "width": 11
+      },
+      "retained": {
+        "editor": true,
+        "trigger": true,
+        "glyph": true,
+        "focus": true,
+        "value": "Sidebar draft",
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "collapsed": {
+        "classes": [
+          "moved",
+          "moved-right"
+        ],
+        "name": "right",
+        "viewBox": "64 64 896 896",
+        "paths": [
+          "M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+        ],
+        "width": 12,
+        "height": 12,
+        "color": "rgb(255, 255, 255)",
+        "fillRule": "nonzero",
+        "control": [
+          64,
+          43
+        ]
+      },
+      "expandedZero": {
+        "classes": [
+          "moved",
+          "moved-bars"
+        ],
+        "name": "bars",
+        "viewBox": "0 0 1024 1024",
+        "paths": [
+          "M912 192H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 284H328c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h584c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM104 228a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0zm0 284a56 56 0 10112 0 56 56 0 10-112 0z"
+        ],
+        "width": 16,
+        "height": 16,
+        "color": "rgb(255, 255, 255)",
+        "fillRule": "nonzero",
+        "control": [
+          35,
+          35
+        ]
+      },
+      "zeroPanelWidth": 160,
+      "events": "[[\"normal\",true,\"clickTrigger\"],[\"zero\",false,\"clickTrigger\"]]"
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { Badge } from '@woodger/antd';
 import registry from '../../porting-registry';
 import reference from '../../browser/fixtures/ant-design-badge-prefix-reference.json';
 import BadgeApiCase from '../../browser/fixtures/BadgeApiCase.svelte';
+import BadgeSpinPrefixFixtures from '../../browser/fixtures/BadgeSpinPrefixFixtures.svelte';
 import type { BadgeApiCase as Sample } from '../../browser/fixtures/badge-api-presets';
 
 describe('Badge local prefixes SSR', () => {
@@ -22,6 +23,16 @@ describe('Badge local prefixes SSR', () => {
       archiveSha256: registry.upstream.archiveSha256,
       source: 'package/dist/antd.min.js'
     });
+  });
+
+  it('publishes the positioned spinner scope with the inherited nonce', () => {
+    const rendered = render(BadgeSpinPrefixFixtures);
+
+    expect(rendered.body).toContain('data-ant-badge-icon-prefix="glyph"');
+    expect(rendered.body).toContain('ant-scroll-number-custom-component glyph glyph-spin');
+    expect(rendered.head).toContain('data-ant-svelte-theme="badge-icons:ant-badge:ant:glyph" nonce="badge-spin-nonce"');
+    expect(rendered.head).toContain('>.ant-badge-count[class~="glyph-spin"]');
+    expect(rendered.head).toContain('animation-name:antBadgeLoadingCircle');
   });
 
   for (const sample of reference.cases) {

@@ -3,22 +3,26 @@
   import { useConfig } from '../config-provider/config-context';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
+  import { isContentRenderer } from '../render-content.engine';
   import { getTooltipActions, getTooltipDelay } from '../tooltip/tooltip.engine';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
   import type { TypographyContent as Content } from './typography.types';
   import type { TooltipContent, TooltipProps, TooltipTrigger } from '../tooltip/tooltip.types';
+  import type { ContentRenderer } from '../types';
 
   let { target, title, enabled = true, options = {} }: {
     target?: HTMLElement;
-    title?: Content;
+    title?: Content | ContentRenderer;
     enabled?: boolean;
     options?: Omit<TooltipProps, 'children' | 'title'>;
   } = $props();
 
   const config = useConfig();
   const runtimeStyles = useRuntimeStyles();
-  let resolvedTitle = $derived(toTooltipContent(title === 0 ? title : options.overlay || title));
+  let contentSource = $derived(title === 0 ? title : options.overlay || title);
+  let resolvedTitle = $derived(isContentRenderer(contentSource)
+    ? contentSource.render() : toTooltipContent(contentSource));
   let resolvedTrigger = $derived<TooltipTrigger | readonly TooltipTrigger[]>(
     options.trigger || config.tooltip?.trigger || 'hover'
   );
@@ -32,9 +36,12 @@
     || supports('click') || supports('contextMenu') || actionOverrides);
   let open = $state(untrack(() => options.defaultOpen ?? false));
   let anchorPoint = $state.raw<PopupPoint>();
-  let available = $derived(Boolean(resolvedTitle) || resolvedTitle === 0);
+  let available = $derived(isContentRenderer(contentSource)
+    || Boolean(resolvedTitle) || resolvedTitle === 0);
   let visible = $derived(enabled && available && (options.open ?? open));
   let mounted = $state(false);
+  // Read the producer before mounting the tooltip, including while the text fits and in SSR.
+  let panel = $derived({ mounted, title: resolvedTitle });
 
   $effect(() => {
     if (visible || options.forceRender && available) mounted = true;
@@ -294,16 +301,16 @@
   let hoverPopup: (value: boolean) => void = () => {};
 </script>
 
-{#if mounted}
+{#if panel.mounted}
   <NoCompactStyle>
-    <TooltipPopup title={resolvedTitle} contentAvailable={available} {runtimeStyles}
+    <TooltipPopup title={panel.title} contentAvailable={available} {runtimeStyles}
       open={visible} anchor={target} describe={target} trigger={target}
       {anchorPoint} onViewportChange={clickToHide ? () => dismiss() : undefined}
       color={options.color} prefixCls={options.prefixCls} openClassName={options.openClassName}
       semanticProps={{
         ...options,
         disabled: !enabled,
-        title: resolvedTitle,
+        title: isContentRenderer(title) ? title : panel.title,
         trigger: resolvedTrigger,
         mouseEnterDelay: enterDelay,
         mouseLeaveDelay: leaveDelay

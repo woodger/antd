@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Breadcrumb, type BreadcrumbItem, type BreadcrumbMenuProps } from '@woodger/antd';
 
+  const triggerCase = new URLSearchParams(globalThis.location?.search).get('trigger');
   let events = $state<string[]>([]);
 
   function log(event: string) {
@@ -44,7 +45,12 @@
   };
   const items: BreadcrumbItem[] = [{
     title: 'Parent',
-    href: '#parent',
+    href: triggerCase === 'action' ? undefined : '#parent',
+    'data-trail-title': 'parent',
+    onClick: triggerCase === null ? undefined : event => {
+      log('title');
+      if (triggerCase === 'cancel') event.preventDefault();
+    },
     menu,
     dropdownProps: {
       trigger: ['click'],
@@ -61,7 +67,12 @@
   <span data-sibling-extra>New</span>
 {/snippet}
 
-<section id="breadcrumb-menu-fixture">
-  <Breadcrumb {items} aria-label="Breadcrumb navigation" />
+{#snippet customArrow()}
+  <span data-trail-arrow aria-hidden="true">+</span>
+{/snippet}
+
+<section id="breadcrumb-menu-fixture" style:padding-inline-start={triggerCase ? '200px' : undefined}>
+  <Breadcrumb {items} dropdownIcon={triggerCase === 'custom' ? customArrow : undefined}
+    aria-label="Breadcrumb navigation" />
   <output aria-label="Breadcrumb menu events">{JSON.stringify(events)}</output>
 </section>

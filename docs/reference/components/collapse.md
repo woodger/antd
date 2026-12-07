@@ -104,6 +104,12 @@ header. `expandIcon` is a Snippet receiving `isActive`, `header`,
 available panel and calls the root and item callbacks. A custom arrow
 does not rotate automatically.
 
+The default arrow uses `RightOutlined` with the nearest provider's
+`iconPrefixCls`. In RTL the wrapper turns 180 degrees, then the SVG turns
+minus 90 degrees when expanded. Changing the icon namespace keeps the
+existing arrow, button, and focus. Reduced motion disables both transitions.
+[React icon measurements](../../../tests/reference/ant-design-navigation-icon-prefix.json)
+
 `ConfigProvider.collapse` supplies `expandIcon`, `class`, `style`,
 `classNames`, and `styles`. The local arrow takes precedence over the
 context arrow. An explicit nested record replaces the parent record.

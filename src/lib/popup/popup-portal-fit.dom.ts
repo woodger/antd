@@ -7,7 +7,8 @@ import { getPopupBoxEdges, readPopupCSSZoom } from './popup-geometry.dom';
 export function createPopupPortalFit(
   popup: HTMLElement,
   view: NonNullable<Document['defaultView']>,
-  prepareSizing?: (probe: HTMLElement) => void
+  prepareSizing?: (probe: HTMLElement) => void,
+  keepPaint?: () => boolean
 ): PopupPortalFit {
   const style = popup.style;
   let sizer: HTMLCanvasElement | undefined;
@@ -22,15 +23,17 @@ export function createPopupPortalFit(
   }
 
   /** Reads content dimensions in place and restores the popup's current paint. */
-  function measureContent<Value>(read: () => Value): Value {
+  function measureContent<Value>(preserveTransform: boolean, read: () => Value): Value {
     const paint = style.cssText;
     style.setProperty('min-width', '0px', 'important');
     style.setProperty('max-width', 'none', 'important');
     style.setProperty('min-height', '0px', 'important');
     style.setProperty('max-height', 'none', 'important');
-    style.setProperty('transform', 'none', 'important');
-    style.setProperty('rotate', 'none', 'important');
-    style.setProperty('scale', 'none', 'important');
+    if (!preserveTransform) {
+      style.setProperty('transform', 'none', 'important');
+      style.setProperty('rotate', 'none', 'important');
+      style.setProperty('scale', 'none', 'important');
+    }
 
     try {
       return read();
@@ -41,7 +44,15 @@ export function createPopupPortalFit(
   }
 
   /** Converts the untransformed live rectangle to the portal's content-box CSS units. */
-  function readContentSize(axis: 'width' | 'height', zoom: number) {
+  function readContentSize(axis: 'width' | 'height', zoom: number, preserveTransform: boolean) {
+    if (preserveTransform) {
+      // Clearing a document popup's transform during a layout read can clamp page scroll.
+      const css = view.getComputedStyle(popup);
+      const size = Number.parseFloat(css[axis]);
+      const edges = css.boxSizing === 'border-box' ? getPopupBoxEdges(css, axis) : 0;
+      return Math.max(0, size - edges);
+    }
+
     const bounds = popup.getBoundingClientRect();
     const css = view.getComputedStyle(popup);
     return Math.max(0, bounds[axis] / zoom - getPopupBoxEdges(css, axis));
@@ -66,11 +77,12 @@ export function createPopupPortalFit(
 
     const css = view.getComputedStyle(popup);
     const zoom = readPopupCSSZoom(popup, css, view);
-    const widths = measureContent(() => {
+    const preserveTransform = keepPaint?.() ?? false;
+    const widths = measureContent(preserveTransform, () => {
       style.setProperty('width', 'min-content', 'important');
-      const min = readContentSize('width', zoom);
+      const min = readContentSize('width', zoom, preserveTransform);
       style.setProperty('width', 'max-content', 'important');
-      const max = readContentSize('width', zoom);
+      const max = readContentSize('width', zoom, preserveTransform);
       return { min, max };
     });
     content.style.setProperty('min-width', `${widths.min}px`, 'important');
@@ -84,11 +96,11 @@ export function createPopupPortalFit(
       const { width } = readSize();
       let height = heights.get(width);
       if (height === undefined) {
-        height = measureContent(() => {
+        height = measureContent(preserveTransform, () => {
           style.setProperty('width', width, 'important');
           style.setProperty('height', 'auto', 'important');
           style.setProperty('bottom', 'auto', 'important');
-          return readContentSize('height', zoom);
+          return readContentSize('height', zoom, preserveTransform);
         });
         heights.set(width, height);
       }

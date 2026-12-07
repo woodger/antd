@@ -1,6 +1,6 @@
-import type { Snippet } from 'svelte';
 import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type TagPresetColor =
   'blue'
@@ -19,7 +19,7 @@ export type TagPresetColor =
 export type TagStatusColor = 'success' | 'processing' | 'error' | 'default' | 'warning';
 export type TagColor = TagPresetColor | TagStatusColor | (string & {});
 export type TagVariant = 'filled' | 'outlined' | 'solid';
-export type TagCloseIcon = boolean | string | number | null | Snippet;
+export type TagCloseIcon = Exclude<RenderEmptyContent, undefined>;
 
 /** ARIA-configuration close control; disabled/afterClose at Tag is not used as upstream. */
 export interface TagCloseConfig extends AriaAttributes {
@@ -32,10 +32,10 @@ export type TagClosable = boolean | TagCloseConfig | null;
 
 export type CheckableTagValue = string | number;
 
-/** The value retains the type; the label can contain decorative Snippet. */
+/** The value retains its type while the label can combine text and snippets. */
 export interface CheckableTagOption<Value extends CheckableTagValue = CheckableTagValue> {
   value: Value;
-  label: string | number | boolean | Snippet | null | undefined;
+  label: RenderEmptyContent;
   className?: string;
   style?: CSSStyle;
 }
@@ -88,7 +88,7 @@ export type CheckableTagGroupProps<
 
 export interface TagSlots<SlotValue = string> {
   root?: SlotValue;
-  /** Decorative wrapper-border icon Snippet. */
+  /** Decorative icon wrapper. */
   icon?: SlotValue;
   /** Applied in the presence of icon, as the original content slot. */
   content?: SlotValue;
@@ -119,7 +119,7 @@ export interface TagConfig {
 export interface TagProps extends Omit<
   HTMLAttributes<HTMLSpanElement | HTMLAnchorElement>, 'children' | 'class' | 'style' | 'color'
 > {
-  children: Snippet;
+  children?: RenderEmptyContent;
   /** Local component prefix; an empty line inherits ConfigProvider. */
   prefixCls?: string;
   /** Preset, status or CSS-color; the absence preserves the previous default class. */
@@ -129,7 +129,7 @@ export interface TagProps extends Omit<
   rootClassName?: string;
   classNames?: TagSemantic;
   styles?: TagSemantic<CSSStyle>;
-  icon?: Snippet;
+  icon?: RenderEmptyContent;
   /** Absence inherits the context; false/null hide the control if the closable is not specified. */
   closeIcon?: TagCloseIcon;
   /** Boolean or original close config; local false overrides context. */
@@ -162,11 +162,11 @@ export interface CheckableTagProps extends Omit<
 > {
   /** Local component prefix; an empty line inherits ConfigProvider. */
   prefixCls?: string;
-  children: Snippet;
+  children?: RenderEmptyContent;
   /** @defaultValue false */
   checked?: boolean;
   disabled?: boolean;
-  icon?: Snippet;
+  icon?: RenderEmptyContent;
   onChange?: (checked: boolean) => void;
   /** After onChange for click; onclick takes precedence. Space doesn't cause onClick. */
   onClick?: HTMLAttributes<HTMLButtonElement>['onclick'];

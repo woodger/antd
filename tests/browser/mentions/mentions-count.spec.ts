@@ -194,6 +194,41 @@ for (const profile of ['plain', 'composition-callbacks']) {
   });
 }
 
+test('Mentions reports one change for a multiline edit and forwards every native input', async ({ page }) => {
+  const editor = await openFixture(page, 'plain');
+  await editor.evaluate(node => {
+    let inputs = 0;
+    node.addEventListener('input', () => {
+      node.dataset.nativeInputs = String(++inputs);
+    });
+  });
+
+  const text = 'first\nsecond';
+  await editor.fill(text);
+
+  const inputs = Number(await editor.getAttribute('data-native-inputs'));
+  expect(inputs).toBeGreaterThan(0);
+  const nativeEvents = Array.from({ length: inputs }, () => ['input', text]);
+  await expect(page.locator('#count-events')).toHaveText(JSON.stringify([
+    ['change', text], ...nativeEvents
+  ]));
+});
+
+test('Mentions formats and reports each new multiline attempt rejected by its owner', async ({ page }) => {
+  const editor = await openFixture(page, 'reject');
+  const text = 'a\nbcd';
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await editor.fill(text);
+    await expect(editor).toHaveValue('abcd');
+  }
+
+  await expect(page.locator('#count-events')).toHaveText(JSON.stringify([
+    ['exceed', text, 3], ['change', 'a\nb'],
+    ['exceed', text, 3], ['change', 'a\nb']
+  ]));
+});
+
 test('Mentions hydrates a counter snippet without replacing the focused editor', async ({ page }) => {
   const cacheDir = await mkdtemp(join(tmpdir(), 'antd-mentions-count-'));
   let server: ViteDevServer | undefined;

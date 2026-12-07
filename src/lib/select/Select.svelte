@@ -22,7 +22,7 @@
   import type { SelectOptionListItem, SelectOptionListRenderInfo } from './select-option-list.types';
   import { createSelectActive } from './select-active.model.svelte';
   import { dismissSelectEditorEscape, selectPlatformKeyOffset } from './select-keyboard.dom';
-  import { connectPopup } from '../popup/popup.dom';
+  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
@@ -68,12 +68,14 @@
     SelectSearchConfig,
     SelectTagPlaceholder,
     SelectTagInfo,
+    SelectTagRender,
     SelectLabelRenderInfo,
     SelectSemanticInfo,
     SelectConfigSemanticInfo,
     SelectStyle
   } from './select.types';
   import { getSelectTagText } from './select-tag-text.engine';
+  import { resolveSelectTagView } from './select-tag-render.engine';
   import { getSelectTagOptions } from './select-tags.engine';
   import { getSelectTagOverflow } from './select-tag-overflow.engine';
   import { connectSelectTagOverflow, measureSelectInput, measureSelectSourceInput } from './select-tag-overflow.dom';
@@ -96,6 +98,7 @@
   } from './select-editor-focus.dom';
 
   type RawValue = Value | string;
+  type OptionValue = Mode extends 'tags' ? RawValue : Value;
   type Row = SelectDataRow<RawValue, OptionType>;
   type OptionSnapshot = SelectOptionSnapshot<OptionType>;
 
@@ -239,12 +242,15 @@
   let hydrated = $state(false);
   let focused = $state(false);
   let committedOpenChange = untrack(() => onOpenChange);
+  let committedKeyDown = untrack(() => onKeyDown);
   let closeRequestRevision = 0;
   let clearingSelection = false;
+  let submittingTagQuery: string | undefined;
   let committedBlur = untrack(() => onblur);
   let committedPublicBlur = untrack(() => onBlur);
   $effect(() => {
     committedOpenChange = onOpenChange;
+    committedKeyDown = onKeyDown;
     committedBlur = onblur;
     committedPublicBlur = onBlur;
   });
@@ -416,7 +422,12 @@
     ? tags.slice(0, componentOverflow?.renderCount ?? 0) : responsiveTags ? tags : tagOverflow.visible);
   let visibleTagKeys = $derived(new Set(tagOverflow.visible.map(tag => tag.value)));
   let tagPlaceholder = $derived(maxTagPlaceholder as SelectTagPlaceholder<RawValue> | undefined);
-  let renderTag = $derived(tagRender as Snippet<[SelectTagInfo<RawValue>]> | undefined);
+  let renderTag = $derived(tagRender as SelectTagRender<RawValue> | undefined);
+  let tagView = $derived(resolveSelectTagView(
+    renderedTags, renderTag,
+    typeof tagPlaceholder === 'function' ? restLabel : tagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`,
+    tags.length > 0
+  ));
   let tagPlaceholderTitle = $derived(tagPlaceholder == null
     ? `+ ${tagOverflow.omitted.length} ...`
     : typeof tagPlaceholder === 'string' || typeof tagPlaceholder === 'number'
@@ -455,11 +466,11 @@
   let selectedHasValue = $derived(hasSelectDisplayContent(selected?.label));
   let selectedText = $derived(typeof selected?.label === 'string' || typeof selected?.label === 'number'
     ? String(selected.label) : '');
+  let placeholderText = $derived(typeof placeholder === 'string' || typeof placeholder === 'number'
+    ? String(placeholder) : undefined);
+  let placeholderAriaHidden = $derived(placeholderText !== undefined || placeholder == null || undefined);
   let selectedLabelScope = $derived(labelFeatures || labelFeaturesUsed
     || typeof selected?.label === 'function' || Array.isArray(selected?.label));
-  let renderOption = $derived(optionRender as Snippet<[
-    SelectFlattenOption<RawValue, OptionType>, { index: number }
-  ]> | undefined);
 
   // Calls labelRender while resolving displayValues, before reading disabled from the cache.
   function createDisplayValue(item: SelectValueItem<RawValue>) {
@@ -478,8 +489,9 @@
     return typeof title === 'string' || typeof title === 'number' ? String(title) : undefined;
   }
 
-  function getRenderOption(option: Row): SelectFlattenOption<RawValue, OptionType> {
-    return option as SelectFlattenOption<RawValue, OptionType>;
+  /** Preserves the leaf record and the value type of the selected mode. */
+  function getRenderOption(option: Row): SelectFlattenOption<OptionValue, OptionType> {
+    return option as SelectFlattenOption<OptionValue, OptionType>;
   }
   $effect(() => {
     cachedData = selectionData;
@@ -561,7 +573,9 @@
     };
   });
   let resolvedDisabled = $derived(disabled ?? field?.disabled ?? config.componentDisabled);
-  let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let resolvedStatus = $derived(
+    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let semanticInfo = $derived<SelectSemanticInfo<Value, Mode, OptionType, LabelInValue, RootElement, EditorElement>>({ props: {
     ...componentProps,
@@ -623,6 +637,16 @@
   let hiddenEmpty = $derived(filtered.length === 0
     && (notFoundContent === null || notFoundContent === false || notFoundContent === ''));
   let expanded = $derived(hydrated && isOpen && !resolvedDisabled && !hiddenEmpty);
+  let editorPlaceholder = $derived.by(() => {
+    if (multiple) {
+      return selectedValues.length ? undefined : placeholderText;
+    }
+    if (selectedLayer) {
+      return undefined;
+    }
+
+    return expanded && canSearch ? selectedText || placeholderText : placeholderText;
+  });
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
   const popupMotion = createPopupCssMotion({
     get visible() { return expanded; },
@@ -646,7 +670,7 @@
     && (multiple || controlledSearch === undefined || expanded || Boolean(selected)));
   function readBlurState() {
     return {
-      tagMode, multiple, search, expanded, disabled: resolvedDisabled, componentInput: Boolean(inputSlot),
+      tagMode, multiple, search, expanded, reference, disabled: resolvedDisabled, componentInput: Boolean(inputSlot),
       clearInternalSearch: !tagMode && (!multiple || autoClearSearch),
       clearSearch: !multiple && Boolean(search)
         && (controlledSearch === undefined || showSearch == null && typeof config.select?.showSearch === 'object')
@@ -721,7 +745,7 @@
   let matchedWidth = $derived(popupMatchSelectWidth ?? config.popupMatchSelectWidth ?? true);
   let realVirtual = $derived(effectiveVirtual !== false && matchedWidth !== false);
   let itemHeight = $derived(listItemHeight ?? tokens.token.controlHeight);
-  let listLabel = $derived(attributes['aria-label'] ?? placeholder ?? config.locale.searchText);
+  let listLabel = $derived(attributes['aria-label'] ?? placeholderText ?? config.locale.searchText);
   const popupRootStyle = $derived(
     resolveSelectPopupRootStyle(semantics.styles.popup.root, layer.zIndex, authoredPopupStyle)
   );
@@ -777,7 +801,11 @@
     const disconnect = untrack(() => connectPopup(popup, anchor, {
       placement: 'bottom',
       get trigger() { return untrack(() => popupContainerGetter ? anchor : container); },
-      get dismissOnEscape() { return untrack(() => !customPopup || Boolean(menuElement)); },
+      dismissOnEscape: event => {
+        const started = editorKeydowns.get(event);
+        editorKeydowns.delete(event);
+        return started?.expanded !== false && untrack(() => !customPopup || Boolean(menuElement));
+      },
       autoAdjustOverflow: true,
       maxWidth: false,
       constrainWidth: false,
@@ -923,6 +951,27 @@
     return getEnabledIndex(listItems, current, direction);
   }
 
+  // The unset index stands immediately before the first slot in the open list's cycle.
+  function moveActiveOption(direction: 'next' | 'previous') {
+    const rows = optionList.items;
+    const current = activeIndex === -1 && direction === 'previous' ? rows.length - 1 : activeIndex;
+    const next = getEnabledIndex(rows, current, direction);
+    activate(next, true);
+  }
+
+  // An unsuccessful single confirmation closes the list without clearing the accepted value.
+  function confirmActiveOption() {
+    const row = optionList.items[activeIndex];
+    if (row && !row.group && !row.disabled && row.item.value !== undefined) {
+      choose(row.item);
+      return;
+    }
+
+    if (!multiple) {
+      setOpen(false);
+    }
+  }
+
   function registerRoot(registration: SelectRootRegistration<RootElement>) {
     const current = { registration };
     customRoot = current;
@@ -1023,7 +1072,7 @@
       return;
     }
     cancelComponentClose();
-    const blurOwner = fromBlur ? reference : undefined;
+    const blurOwner = fromBlur ? committedBlurState.reference : undefined;
     const close = () => {
       const selector = reference;
       if (!selector?.isConnected) {
@@ -1056,21 +1105,38 @@
       }, 0);
     }
   }
-  const componentSpaceOpening = new WeakMap<KeyboardEvent, boolean>();
+  type EditorKeydown = {
+    expanded: boolean;
+    multiple: boolean;
+    search: string;
+    onKeyDown: typeof onKeyDown;
+    preventEnterDefault: boolean;
+    openFromSpace?: boolean;
+    removeLast?: () => void;
+  };
+  const editorKeydowns = new WeakMap<KeyboardEvent, EditorKeydown>();
   const editorEscapes = new WeakSet<KeyboardEvent>();
   function editorRootKeyboard(event: KeyboardEvent) {
+    const started = editorKeydowns.get(event);
+    // The document listener also needs to know if Escape started with the editor closed.
+    if (event.key !== 'Escape' || started?.expanded !== false) editorKeydowns.delete(event);
+    const notify = started ? started.onKeyDown : componentDestroyed ? committedKeyDown : onKeyDown;
+    if (componentDestroyed) {
+      if (started?.preventEnterDefault) event.preventDefault();
+      notify?.(event);
+      return;
+    }
     if (editorEscapes.delete(event)) {
-      dismissSelectEditorEscape(event, onKeyDown, () => {
+      dismissSelectEditorEscape(event, notify, () => {
         if (!componentDestroyed) setOpen(false);
       });
       return;
     }
 
-    if (componentSpaceOpening.has(event)) {
-      setOpen(true, false, componentSpaceOpening.get(event));
-      componentSpaceOpening.delete(event);
+    if (started?.openFromSpace) {
+      setOpen(true, false, started.expanded);
     }
-    onKeyDown?.(event);
+    notify?.(event);
   }
   function componentRootKeyboard(event: KeyboardEvent) {
     const wasOpen = expanded;
@@ -1244,7 +1310,8 @@
     };
     const own = ownComponentProps(inputSlot);
     const merged = mergeSelectComponentAttributes<Record<string, unknown>>({},
-      typeof inputSlot === 'object' ? { placeholder, ...generated } : generated, own, 'input');
+      typeof inputSlot === 'object' ? { placeholder: placeholderText, ...generated } : generated,
+      own, 'input');
     // Keep merge/cloneElement key positions, but never pass a CSS object to a DOM spread.
     merged.style = styleText;
     return { attributes: merged, register: registerInput };
@@ -1363,41 +1430,56 @@
   }
 
   /** Saves selection data before binding or value callbacks can replace options. */
-  function rememberSelection(items: readonly SelectValueItem<RawValue>[]) {
+  function rememberSelection(items: readonly SelectValueItem<RawValue>[], options = dataMaps.valueOptions) {
     if (items.length) {
-      cachedData = rememberSelectOptions(cachedData, items, dataMaps.valueOptions);
+      cachedData = rememberSelectOptions(cachedData, items, options);
     }
     // The snapshot also supports enabling the label API after an ordinary selection.
     internalLabels = items;
     uncontrolledLabels = providedValue === undefined ? items : undefined;
   }
 
-  function changeMultiple(next: RawValue[], origin: 'select' | 'display' | 'raw' = 'select') {
-    if (!multiple) {
+  function readMultipleChangeState() {
+    return {
+      selectedValues, displayValues, selectionData, dataMaps, fields, optionLabelProp, labelInValue,
+      onChange: onChange as ((value: unknown, options: OptionSnapshot[]) => void) | undefined,
+      onValueChange: onValueChange as ((value: unknown) => void) | undefined
+    };
+  }
+
+  function changeMultiple(
+    next: RawValue[],
+    origin: 'select' | 'display' | 'raw' = 'select',
+    started?: ReturnType<typeof readMultipleChangeState>
+  ) {
+    if (!started && !multiple) {
       return;
     }
-    const changed = next.length !== selectedValues.length
-      || next.some((item, index) => item !== selectedValues[index]);
-    const previous = origin === 'display' ? displayValues : selectionData.values;
+
+    const state = started ?? readMultipleChangeState();
+    const changed = next.length !== state.selectedValues.length
+      || next.some((item, index) => item !== state.selectedValues[index]);
+    const previous = origin === 'display' ? state.displayValues : state.selectionData.values;
     const drafts = next.map(raw => origin === 'raw' ? raw : previous.find(item => item.value === raw) ?? raw);
-    const labeled = convertSelectValues(drafts, dataMaps, fields, optionLabelProp);
-    const output = selectValueOutput(labeled, true, Boolean(labelInValue));
-    const callback = onChange as ((value: unknown, options: OptionSnapshot[]) => void) | undefined;
-    const rawOptions = callback && changed ? next.map(callbackOption) : undefined;
+    const labeled = convertSelectValues(drafts, state.dataMaps, state.fields, state.optionLabelProp);
+    const output = selectValueOutput(labeled, true, Boolean(state.labelInValue));
+    const notifyChange = state.onChange;
+    const rawOptions = notifyChange && changed ? next.map(raw => {
+      const data = state.dataMaps.valueOptions.get(raw) ?? state.selectionData.options.get(raw);
+      return copySelectData(data);
+    }) : undefined;
+
     useDefault = false;
-    rememberSelection(labeled);
+    rememberSelection(labeled, state.dataMaps.valueOptions);
     // TypeScript cannot narrow the generic Mode or LabelInValue through a runtime check.
     value = output as typeof value;
-    (onValueChange as ((value: unknown) => void) | undefined)?.(output);
-    if (rawOptions) callback?.(output, rawOptions);
+    const notifyValue = started ? started.onValueChange : onValueChange as ((value: unknown) => void) | undefined;
+    notifyValue?.(output);
+    if (rawOptions) notifyChange?.(output, rawOptions);
   }
 
   function optionData(value: RawValue) {
     return dataMaps.valueOptions.get(value) ?? selectionData.options.get(value);
-  }
-
-  function callbackOption(value: RawValue): OptionSnapshot {
-    return copySelectData(optionData(value));
   }
 
   /** An owner can replace its callbacks and fields while accepting a selection. */
@@ -1430,6 +1512,37 @@
     }
     if (!componentDestroyed) {
       internalSearch = '';
+    }
+  }
+
+  function requestOpenAfterTagSubmit() {
+    if (componentDestroyed) {
+      committedOpenChange?.(true);
+    }
+    else {
+      openList();
+    }
+  }
+
+  function submitClosedEditorTag(event: KeyboardEvent, query: string) {
+    const notifyInput = onInputKeyDown;
+    const previousQuery = submittingTagQuery;
+    submittingTagQuery = query;
+    try {
+      submitTag(query);
+      notifyInput?.(event);
+      if (!componentDestroyed && resolvedDisabled) {
+        return;
+      }
+
+      event.preventDefault();
+      // The input and root can both ask to open after a controlled closed submission.
+      requestOpenAfterTagSubmit();
+      if (!event.cancelBubble) requestOpenAfterTagSubmit();
+    }
+    finally {
+      // A connected blur during submission must not submit the same draft again.
+      submittingTagQuery = previousQuery;
     }
   }
 
@@ -1569,9 +1682,16 @@
     chosenValue: RawValue | undefined;
     data: OptionType | undefined;
     usesCustomComponent: boolean;
+    restoreEditorFocus: boolean;
   };
 
-  function choose(option: Row | undefined) {
+  function chooseFromRow(option: Row, row: HTMLButtonElement) {
+    // An option press preserves the current focus. A focused native row may disappear on selection.
+    const focused = getPopupActiveElement(row);
+    choose(option, row.contains(focused));
+  }
+
+  function choose(option: Row | undefined, restoreEditorFocus = true) {
     if (resolvedDisabled || option && (option.group || option.value === undefined
       || isSelectOptionDisabled(option.data.disabled, selectedKeys.has(option.value), countReached))) {
       return;
@@ -1579,7 +1699,13 @@
     const usesCustomComponent = Boolean(rootSlot || inputSlot);
     const chosenValue = option?.value;
     const data = chosenValue === undefined ? undefined : optionData(chosenValue);
-    const choice = { hasOption: Boolean(option), chosenValue, data, usesCustomComponent };
+    const choice = {
+      hasOption: Boolean(option),
+      chosenValue,
+      data,
+      usesCustomComponent,
+      restoreEditorFocus: restoreEditorFocus && !usesCustomComponent
+    };
 
     if (multiple) {
       chooseMultiple(choice);
@@ -1589,7 +1715,7 @@
     chooseSingle(choice);
   }
 
-  function chooseMultiple({ hasOption, chosenValue, data, usesCustomComponent }: SelectionChoice) {
+  function chooseMultiple({ hasOption, chosenValue, data, restoreEditorFocus }: SelectionChoice) {
     const next = new Set(selectedValues);
     const clearQuery = tagMode && !hasOption && Boolean(search);
     const onClearSearch = clearQuery ? searchCallback : undefined;
@@ -1626,12 +1752,18 @@
       internalSearch = '';
     }
     onClearSearch?.('');
-    if (!usesCustomComponent) {
+    if (restoreEditorFocus) {
       control?.focus();
     }
   }
 
-  function chooseSingle({ hasOption, chosenValue, data, usesCustomComponent }: SelectionChoice) {
+  function chooseSingle({
+    hasOption,
+    chosenValue,
+    data,
+    usesCustomComponent,
+    restoreEditorFocus
+  }: SelectionChoice) {
     const changed = chosenValue !== selectedRaw;
     const callback = onChange as
       ((value: unknown, option: OptionSnapshot | undefined) => void) | undefined;
@@ -1684,7 +1816,9 @@
     }
     else {
       setOpen(false);
-      control?.focus();
+      if (restoreEditorFocus) {
+        control?.focus();
+      }
     }
   }
 
@@ -1714,6 +1848,26 @@
         control?.focus();
       }
     }
+  }
+
+  /** Prepares removal of the tag the editor displayed when Backspace began. */
+  function readKeyboardRemoval() {
+    const last = tags.findLast(tag => !tag.disabled);
+    if (!last) {
+      return;
+    }
+
+    const item = last.value;
+    const state = readMultipleChangeState();
+    const data = optionData(item);
+    const notify = selectionNotifier(false);
+    const next = new Set(state.selectedValues);
+    next.delete(item);
+    return () => {
+      changeMultiple([...next], 'display', state);
+      notify?.(item, data);
+      if (!componentDestroyed && !rootSlot && !inputSlot) control?.focus();
+    };
   }
 
   function componentTagClose(item: { value: RawValue }) {
@@ -1778,61 +1932,80 @@
   function handleKeydown(
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
+    if (componentDestroyed) {
+      return;
+    }
+
     const alreadyPrevented = inputSlot ? treeSelectNativeKeyCancelled(event, onkeydown)
       : (onkeydown?.(event), event.defaultPrevented);
-    const closedTagSubmit = !alreadyPrevented && !event.isComposing && !composing
-      && !resolvedDisabled && tagMode && providedOpen !== undefined && !expanded
-      && event.key === 'Enter' && search !== '';
-    // Preserve Native uncontrolled closed-Enter selection; controlled open uses
-    // Original's input submit before the public key hook.
-    if (closedTagSubmit) submitTag(search);
+    if (componentDestroyed) {
+      return;
+    }
+
+    // The options may change during the hook. The key keeps its original root action.
+    const started: EditorKeydown = {
+      expanded, multiple, search, onKeyDown,
+      preventEnterDefault: event.key === 'Enter' && !event.isComposing && !composing
+    };
+    if (!alreadyPrevented && !resolvedDisabled && !event.isComposing && !composing
+      && started.multiple && !started.search && event.key === 'Backspace'
+      && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      started.removeLast = readKeyboardRemoval();
+    }
+    editorKeydowns.set(event, started);
+
+    if (!alreadyPrevented && started.preventEnterDefault && !resolvedDisabled && tagMode
+      && providedOpen !== undefined && !started.expanded && started.search) {
+      submitClosedEditorTag(event, started.search);
+      return;
+    }
+
     const rawTextarea = inputSlot && customInput?.registration instanceof HTMLTextAreaElement;
-    const preventArrow = !rawTextarea && expanded && (event.key === 'ArrowDown' || event.key === 'ArrowUp');
+    const preventArrow = !rawTextarea && started.expanded && (event.key === 'ArrowDown' || event.key === 'ArrowUp');
     if (preventArrow) event.preventDefault();
     onInputKeyDown?.(event);
 
-    if (alreadyPrevented || resolvedDisabled || event.isComposing || composing) {
+    if (componentDestroyed || alreadyPrevented || resolvedDisabled || event.isComposing || composing) {
       return;
     }
-    const searchLocked = !componentDestroyed && !event.cancelBubble && searchKeyLock.observe(Boolean(search));
-    if (closedTagSubmit) {
-      event.preventDefault();
-      // Original submits at the input before its public hook; both input and
-      // root then request opening when the controlled owner keeps it closed.
-      openList();
-      if (!event.cancelBubble) openList();
-      return;
-    }
+    const searchLocked = !event.cancelBubble && searchKeyLock.observe(Boolean(started.search));
 
-    if (inputSlot && !expanded && canSearch && event.key === ' '
+    if (inputSlot && !started.expanded && !expanded && canSearch && event.key === ' '
       && !event.ctrlKey && !event.altKey && !event.metaKey) {
       // Input and bubbling BaseSelect independently request opening from the
       // same closed event snapshot, before the browser inserts the space.
-      componentSpaceOpening.set(event, false);
+      started.openFromSpace = true;
       setOpen(true, false, false);
       return;
     }
 
-    if (inputSlot && rawTextarea && !expanded && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    if (inputSlot && rawTextarea && !started.expanded
+      && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       return;
     }
     if (opensFromInputKey(event)) {
       // A valid key can cancel a pending close and opens an editable field before input arrives.
       if (inputSlot && componentCloseChannel && expanded) cancelComponentClose();
-      if (!expanded && canSearch && event.key !== 'Enter' && event.key !== 'ArrowDown') {
+      if (started.expanded && !expanded) {
+        setOpen(true);
+        if (componentDestroyed || resolvedDisabled) return;
+      }
+      else if (!expanded && canSearch && event.key !== 'Enter' && event.key !== 'ArrowDown') {
         setOpen(true);
         return;
       }
     }
-    if (expanded && event.cancelBubble) {
+    if ((started.expanded || expanded) && event.cancelBubble) {
       return;
     }
-    if (expanded && event.key === 'Escape' && (!customPopup || menuElement)) {
-      // The root hook observes dismissal even though the event stops there.
-      editorEscapes.add(event);
+    if (event.key === 'Escape') {
+      if (started.expanded && expanded && (!customPopup || menuElement)) {
+        // The root hook observes dismissal even though the event stops there.
+        editorEscapes.add(event);
+      }
       return;
     }
-    handleKeyboardNavigation(event, searchLocked);
+    handleKeyboardNavigation(event, searchLocked, started);
   }
 
   function handleKeyUp(event: KeyboardEvent) {
@@ -1853,9 +2026,10 @@
       && !(keyCode >= 112 && keyCode <= 123);
   }
 
-  function handleKeyboardNavigation(event: KeyboardEvent, searchLocked: boolean) {
+  function handleKeyboardNavigation(event: KeyboardEvent, searchLocked: boolean, started?: EditorKeydown) {
+    const wasExpanded = started?.expanded ?? expanded;
     const isEnter = event.key === 'Enter';
-    if (isEnter && expanded) {
+    if (isEnter && wasExpanded) {
       if (enterLocked) {
         event.preventDefault();
         return;
@@ -1863,19 +2037,15 @@
       enterLocked = true;
     }
 
-    const platformOffset = expanded ? selectPlatformKeyOffset(event) : 0;
+    const platformOffset = wasExpanded ? selectPlatformKeyOffset(event) : 0;
     if (platformOffset) {
       if (!customPopup || menuElement) {
-        const rows = optionList.items;
-        // An unset index starts at -1 on the cyclic list in rc-select.
-        const current = activeIndex === -1 ? rows.length - 1 : activeIndex;
-        const direction = platformOffset === 1 ? 'next' : 'previous';
-        activate(getEnabledIndex(rows, current, direction), true);
+        moveActiveOption(platformOffset === 1 ? 'next' : 'previous');
       }
       return;
     }
 
-    if (expanded && customPopup && !menuElement && (['ArrowDown', 'ArrowUp', 'Home', 'End',
+    if (wasExpanded && customPopup && !menuElement && (['ArrowDown', 'ArrowUp', 'Home', 'End',
       'Enter', 'Escape', 'Tab'].includes(event.key) || event.key === ' ' && !canSearch)) {
       // BaseSelect preserves input-level prevention. Without an OptionList, Escape neither selects
       // a value nor closes the popup. Tab uses ordinary blur.
@@ -1886,16 +2056,17 @@
     }
 
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (!wasExpanded && expanded) return;
       if (!(event.target instanceof HTMLTextAreaElement)) event.preventDefault();
 
-      if (!expanded) {
+      if (!wasExpanded) {
         openList(event.key === 'ArrowUp' ? 'last' : 'first');
       }
       else {
-        activate(enabledIndex(activeIndex, event.key === 'ArrowUp' ? 'previous' : 'next'), true);
+        moveActiveOption(event.key === 'ArrowUp' ? 'previous' : 'next');
       }
     }
-    else if ((event.key === 'Home' || event.key === 'End') && expanded) {
+    else if ((event.key === 'Home' || event.key === 'End') && wasExpanded) {
       event.preventDefault();
       activate(enabledIndex(-1, event.key === 'Home'
         ? 'first'
@@ -1904,36 +2075,42 @@
     else if (isEnter || (event.key === ' ' && !canSearch)) {
       event.preventDefault();
 
-      if (!expanded) {
+      if (!wasExpanded) {
+        if (expanded) return;
         openList();
         if (tagMode && isEnter && !enterLocked && activeIndex >= 0) {
           enterLocked = true;
           choose(filtered[activeIndex]);
         }
       }
+      else if (isEnter) {
+        confirmActiveOption();
+      }
       else if (activeIndex >= 0) {
         choose(filtered[activeIndex]);
       }
     }
-    else if (event.key === 'Escape' && expanded) {
+    else if (event.key === 'Escape' && wasExpanded) {
       event.preventDefault();
       event.stopPropagation();
       setOpen(false);
     }
     else if (event.key === 'Tab') {
-      setOpen(false);
+      if (wasExpanded || !expanded) setOpen(false);
     }
-    else if (multiple
+    else if ((started?.multiple ?? multiple)
       && event.key === 'Backspace'
-      && !search
+      && !(started?.search ?? search)
       && !searchLocked
       && !event.ctrlKey
       && !event.metaKey
       && !event.altKey) {
-      const last = [...tags].reverse().find((tag) => !tag.disabled);
-
       if (!rootSlot && !inputSlot) event.preventDefault();
-      if (last) remove(last.value, !rootSlot && !inputSlot);
+      if (started) started.removeLast?.();
+      else {
+        const last = tags.findLast(tag => !tag.disabled);
+        if (last) remove(last.value, !rootSlot && !inputSlot);
+      }
     }
     else if (!multiple
       && mergedAllowClear
@@ -2171,7 +2348,7 @@
 
   function finishEditorBlurQuery(state: typeof committedBlurState) {
     if (state.tagMode) {
-      if (!clearingSelection) submitTag(state.search);
+      if (!clearingSelection && state.search !== submittingTagQuery) submitTag(state.search);
     }
     else if (state.multiple) internalSearch = '';
   }
@@ -2471,7 +2648,7 @@
           <div data-ant-select-item-group class={[`${prefix}-item ${prefix}-item-group`,
             typeof data.className === 'string' && data.className]}
             title={nativeTitle(selectDataTitle(option))} {@attach info.attach}>
-            {#if typeof content !== 'boolean'}{content ?? ''}{/if}
+            <RenderContent value={content as RenderEmptyContent} />
           </div>
         {:else}
         {@const initialRowStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(semantics.styles.popup.listItem, data.style)))}
@@ -2524,9 +2701,12 @@
               if (typeof handler === 'function') handler(event);
               if (!rowDisabled && index !== activeIndex) activate(index);
             }}
-          onclick={() => choose(option)}
+          onclick={event => chooseFromRow(option, event.currentTarget)}
         >
-          <span class={`${prefix}-item-option-content`}>{#if renderOption}{@render renderOption(getRenderOption(option), { index })}{:else}<RenderContent value={content as RenderEmptyContent} />{/if}</span>{#if menuIcon.visible}<span {...{ class: `${prefix}-item-option-state`, unselectable: 'on', 'aria-hidden': 'true', style: 'user-select: none;', onmousedown: menuMouseDown }}>{#if menuIcon.fallback}<span class={`${prefix}-item-option-state-icon`}><RenderContent value={menuIcon.content} /></span>{:else}<RenderContent value={menuIcon.content} />{/if}</span>{/if}
+          <span class={`${prefix}-item-option-content`}>{#if typeof optionRender === 'function'}{@render optionRender(
+              getRenderOption(option), { index }
+            )}{:else if optionRender}<RenderContent value={optionRender.render(getRenderOption(option), { index })} />
+            {:else}<RenderContent value={content as RenderEmptyContent} />{/if}</span>{#if menuIcon.visible}<span {...{ class: `${prefix}-item-option-state`, unselectable: 'on', 'aria-hidden': 'true', style: 'user-select: none;', onmousedown: menuMouseDown }}>{#if menuIcon.fallback}<span class={`${prefix}-item-option-state-icon`}><RenderContent value={menuIcon.content} /></span>{:else}<RenderContent value={menuIcon.content} />{/if}</span>{/if}
         </button>
         {/if}
       {/snippet}
@@ -2556,6 +2736,24 @@
 {#snippet removeGlyph()}<SelectIcon name="close" />{/snippet}
 {#snippet clearGlyph()}<SelectIcon name="close-circle" />{/snippet}
 
+{#snippet restLabel()}
+  {#if typeof tagPlaceholder === 'function'}{@render tagPlaceholder(tagOverflow.omitted)}
+  {:else if tagPlaceholder == null}+ {tagOverflow.omitted.length} ...
+  {:else if typeof tagPlaceholder !== 'boolean'}{tagPlaceholder}{/if}
+{/snippet}
+{#snippet customTag(info: Extract<SelectTagInfo<RawValue>, { isMaxTag: false }>, rawLabel: unknown)}
+  {#if typeof renderTag === 'function'}{@render renderTag(info)}
+  {:else if renderTag}
+    {@const label = getSelectTagText(rawLabel, maxTagTextLength) as RenderEmptyContent}
+    <RenderContent value={renderTag.render({ ...info, label })} />
+  {/if}
+{/snippet}
+{#snippet customTagSummary()}
+  {#if typeof renderTag === 'function'}{@render renderTag({
+    label: restLabel, value: undefined, index: undefined, disabled: false,
+    closable: false, onClose: undefined, isMaxTag: true
+  })}{:else}<RenderContent value={tagView.summary} />{/if}
+{/snippet}
 <!-- The whitespace node before Select takes up width in an inline-block line. -->
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`select-prefix:${prefix}:${rootPrefix}`} />{/if}{#if motionCss}<ThemeScopeStyle css={motionCss} scope={`select-popup-motion:${prefix}:${rootPrefix}`} />{/if}{#if rootSlot && rootContext}
   <SelectComponent component={rootSlot} context={rootContext} root />
@@ -2621,14 +2819,14 @@
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)} title={hasSelectedStyle ? undefined : selectedTitle}>
         {#if selected}{#if hasSelectedStyle}<div class={[`${prefix}-content-value`, selectedClass]} style={serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, selectedStyle))} title={selectedTitle}><RenderContent value={selected.label as RenderEmptyContent} /></div>
           {:else}<RenderContent value={selected.label as RenderEmptyContent} />{/if}
-        {:else}<div class={`${prefix}-placeholder`} style={search ? 'visibility:hidden' : undefined}>{placeholder ?? ''}</div>{/if}<SelectComponent component={inputSlot} context={inputContext} />
+        {:else}<div class={`${prefix}-placeholder`} style={search ? 'visibility:hidden' : undefined}><RenderContent value={placeholder} /></div>{/if}<SelectComponent component={inputSlot} context={inputContext} />
       </div>
     {:else if inputSlot && inputContext && multiple}{@const multipleInputValue = componentInputValue}<div data-ant-select-content class={[`${prefix}-content`, semantics.classes.content]}
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)}
         {@attach selectStyle(() => semantics.styles.content)} bind:this={contentElement}>{#if !selectedValues.length && !multipleInputValue}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(semantics.styles.placeholder))}<div class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}
             style:opacity={1} style:order={responsiveTags ? -1 : undefined}><div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]}
               style={initialPlaceholderStyle} {...selectStyleAttributes(semantics.styles.placeholder)}
-              {@attach selectStyle(() => semantics.styles.placeholder)} aria-hidden="true">{placeholder ?? ''}</div></div>{/if}{#each renderedTags as tag, index (tag.value)}{@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}{@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}<div class={`${prefix}-content-item`}
+              {@attach selectStyle(() => semantics.styles.placeholder)} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div></div>{/if}{#each tagView.tags as tag, index (tag.value)}{@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}{@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}<div class={`${prefix}-content-item`}
             style:opacity={hidden ? 0 : 1} style:height={hidden ? 0 : undefined}
             style:overflow-y={hidden ? 'hidden' : undefined} style:order={responsiveTags ? index : undefined}
             style:pointer-events={hidden ? 'none' : undefined} style:position={hidden ? 'absolute' : undefined}
@@ -2641,11 +2839,11 @@
               title={renderTag ? undefined : selectValueTitle(tag)}
               data-select-custom-tag={renderTag ? '' : undefined}
               role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}
-              {@attach node => connectTagElement(node, tag.value)}>{#if renderTag}{@render renderTag({
+              {@attach node => connectTagElement(node, tag.value)}>{#if renderTag}{@render customTag({
                   label: componentTagLabel, value: tag.value, index, disabled: tag.disabled,
                   closable: !resolvedDisabled && !tag.disabled,
                   onClose: componentTagClose(tag), isMaxTag: false
-                })}{:else}{@const initialItemContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
+                }, tag.label)}{:else}{@const initialItemContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
                   style={initialItemContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)}
                   {@attach selectStyle(() => semantics.styles.itemContent)}>{@render componentTagLabel()}</span>{#if !resolvedDisabled && !tag.disabled}{@const initialRemoveStyle = untrack(() => serializeSelectStyle(semantics.styles.itemRemove))}{@const tagIcon = resolveSelectRemoveIcon(removeIcon, config.select?.removeIcon, removeGlyph)}<button type="button" data-ant-select-selection-item-remove
                     class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove]}
@@ -2666,16 +2864,15 @@
             style:order={responsiveTags ? hidden ? Number.MAX_SAFE_INTEGER
               : (componentOverflow?.omittedStart ?? tagOverflow.visible.length) - 1 : undefined}
             style:pointer-events={hidden ? 'none' : undefined} style:position={hidden ? 'absolute' : undefined}
-            data-select-rest={responsiveTags || undefined} aria-hidden={hidden || undefined} inert={hidden}>{#snippet componentRestLabel()}{#if typeof tagPlaceholder === 'function'}{@render tagPlaceholder(tagOverflow.omitted)}{:else if tagPlaceholder == null}+ {tagOverflow.omitted.length} ...{:else if typeof tagPlaceholder !== 'boolean'}{tagPlaceholder}{/if}{/snippet}<span data-ant-select-selection-item={!renderTag || undefined}
+            data-select-rest={responsiveTags || undefined} aria-hidden={hidden || undefined} inert={hidden}><span data-ant-select-selection-item={!renderTag || undefined}
               title={renderTag ? undefined : tagPlaceholderTitle}
               class={!renderTag ? [`${prefix}-selection-item`, semantics.classes.item] : undefined}
               style={initialRestStyle} {...selectStyleAttributes(!renderTag ? semantics.styles.item : undefined)}
               {@attach selectStyle(() => !renderTag ? semantics.styles.item : undefined)}
               data-select-custom-tag={renderTag ? '' : undefined}
-              role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}>{#if renderTag}{@render renderTag({ label: componentRestLabel, value: undefined, index: undefined,
-                disabled: false, closable: false, onClose: undefined, isMaxTag: true })}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
+              role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}>{#if renderTag}{@render customTagSummary()}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
                   style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)}
-                  {@attach selectStyle(() => semantics.styles.itemContent)}>{@render componentRestLabel()}</span>{/if}</span></div>{/if}<div class={[`${prefix}-content-item`, `${prefix}-content-item-suffix`]}
+                  {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}</span></div>{/if}<div class={[`${prefix}-content-item`, `${prefix}-content-item-suffix`]}
           bind:this={componentInputSuffix} style:opacity={1}
           style:order={responsiveTags ? (componentOverflow?.omittedStart ?? 1) - 1 : undefined}><SelectComponent component={inputSlot} context={inputContext} /></div></div>{:else}<div data-ant-select-content
       data-select-source-empty-input={multiple && !selectedValues.length && !leading && semantics.sourceControlColors || undefined}
@@ -2687,7 +2884,7 @@
         !multiple && expanded && canSearch && Boolean(search) && `${prefix}-content-has-search-value`, semantics.classes.content]}
       style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)}
       title={hasSelectedStyle ? undefined : selectedTitle}
-      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{placeholder ?? ''}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !search)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden="true">{placeholder ?? ''}</div>{/if}{#if selectedLayer && selected}
+      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{selectValueText(placeholder)}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !search)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div>{/if}{#if selectedLayer && selected}
         {@const initialSelectedStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(
           hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle)))}
         <div data-ant-select-value class={[hasSelectedStyle && `${prefix}-content-value`, selectedClass]}
@@ -2697,7 +2894,7 @@
             hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle))} title={hasSelectedStyle ? selectedTitle : undefined}>
           <RenderContent value={selected.label as RenderEmptyContent} />
         </div>{/if}{#if multiple}
-        {#each renderedTags as tag, index (tag.value)}
+        {#each tagView.tags as tag, index (tag.value)}
           {@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}
           {@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}
           {#snippet tagLabel()}<RenderContent value={getSelectTagText(tag.label, maxTagTextLength) as RenderEmptyContent} />{/snippet}
@@ -2716,14 +2913,14 @@
             aria-hidden={hidden || undefined} inert={hidden}
             {@attach node => connectTagElement(node, tag.value)}>
             {#if renderTag}
-              {@render renderTag({
+              {@render customTag({
                 label: tagLabel, value: tag.value, index, disabled: tag.disabled,
                 closable: !resolvedDisabled && !tag.disabled,
                 onClose: event => {
                   event?.stopPropagation();
                   remove(tag.value, false);
                 }, isMaxTag: false
-              })}
+              }, tag.label)}
             {:else}
               {@const initialItemContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}
               <span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialItemContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render tagLabel()}</span>{#if !resolvedDisabled && !tag.disabled}{@const initialRemoveStyle = untrack(() => serializeSelectStyle(semantics.styles.itemRemove))}{@const tagIcon = resolveSelectRemoveIcon(removeIcon, config.select?.removeIcon, removeGlyph)}<button type="button" data-ant-select-selection-item-remove class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove]} style={initialRemoveStyle} {...selectStyleAttributes(semantics.styles.itemRemove)} {@attach selectStyle(() => semantics.styles.itemRemove)} aria-label={`${config.locale.removeText
@@ -2731,11 +2928,6 @@
             {/if}
           </span>{/each}{#if tagOverflow.omitted.length || responsiveTags && tags.length}
           {@const initialRestStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}
-          {#snippet restLabel()}
-            {#if typeof tagPlaceholder === 'function'}{@render tagPlaceholder(tagOverflow.omitted)}
-            {:else if tagPlaceholder == null}+ {tagOverflow.omitted.length} ...
-            {:else if typeof tagPlaceholder !== 'boolean'}{tagPlaceholder}{/if}
-          {/snippet}
           <span data-ant-select-selection-item={!renderTag || undefined}
             class={[`${prefix}-selection-overflow-item-rest`,
               renderTag ? 'custom-tag' : `${prefix}-selection-item`,
@@ -2748,10 +2940,7 @@
             data-select-custom-tag={renderTag ? '' : undefined}
             role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}
             aria-hidden={!tagOverflow.omitted.length || undefined} inert={!tagOverflow.omitted.length}>
-            {#if renderTag}{@render renderTag({
-              label: restLabel, value: undefined, index: undefined,
-              disabled: false, closable: false, onClose: undefined, isMaxTag: true
-            })}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}
+            {#if renderTag}{@render customTagSummary()}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}
           </span>{/if}{/if}{#if inputSlot && inputContext}<SelectComponent component={inputSlot} context={inputContext} />{:else}<input
         {...nativeAttributes}
         {...selectEditorAutofocusAttributes(editorAutoFocus)}
@@ -2792,9 +2981,7 @@
         value={multiple
             ? search
             : expanded && canSearch ? search : selectedText}
-        placeholder={multiple
-            ? selectedValues.length ? undefined : placeholder
-            : selectedLayer && selected ? undefined : expanded && canSearch ? selectedText || placeholder : placeholder}
+        placeholder={editorPlaceholder}
         onkeydown={handleKeydown}
         onbeforeinput={handleBeforeInput}
         oninput={handleInput}
@@ -2842,7 +3029,7 @@
       {@attach portal}
       aria-busy={loading || undefined}
       onfocusout={handleListFocusOut}
-      aria-label={attributes['aria-label'] ?? placeholder ?? config.locale.searchText}
+      aria-label={listLabel}
     >
       <SelectPopupContent value={popupView.content} origin={originMenu} active={expanded} isolate={Boolean(popupRender)} />
     </div>

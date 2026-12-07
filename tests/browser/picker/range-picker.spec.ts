@@ -194,9 +194,17 @@ test(
   }
 );
 
-test(
-  'RangePicker allowEmpty accepts an open start boundary and clear emits null values and strings',
-  async ({ page }) => {
+for (const preview of [false, true]) {
+  const trigger = preview ? 'Enter with a date preview' : 'Tab without a date preview';
+
+  test(`RangePicker confirms an empty start on ${trigger}`, async ({ page }) => {
+    const value = page.getByLabel('Range value', { exact: true });
+    const changes = page.getByLabel('Range changes', { exact: true });
+    const openStart = [null, '2026-10-20'];
+    const confirmed = JSON.stringify({ values: openStart, texts: ['', '2026-10-20'] });
+    const cleared = JSON.stringify({ values: null, texts: null });
+    const previewDate = '2026-10-13';
+
     await page.getByLabel('Allow empty range start', { exact: true }).check();
     await page.getByRole('button', { name: 'Clear range owner', exact: true }).click();
     await end(page).click();
@@ -204,18 +212,41 @@ test(
 
     await expect(start(page)).toBeFocused();
 
-    await start(page).press('Enter');
+    if (preview) {
+      await cell(page, previewDate).hover();
+    }
+    else {
+      await start(page).hover();
+    }
+    await expect(start(page)).toHaveValue(preview ? previewDate : '');
+    await expect(end(page)).toHaveValue('2026-10-20');
+    await expect(value).toHaveText('null');
+    await expect(changes).toHaveText('[]');
 
-    await expect(page.getByLabel('Range value', { exact: true })).toHaveText('[null,"2026-10-20"]');
+    await page.keyboard.press('Enter');
+
+    await expect(start(page)).toBeFocused();
+    await expect(start(page)).toHaveValue('');
+    if (!preview) {
+      await expect(start(page)).toHaveAttribute('aria-expanded', 'true');
+      await expect(value).toHaveText('null');
+      await expect(changes).toHaveText('[]');
+
+      await page.keyboard.press('Tab');
+
+      await expect(end(page)).toBeFocused();
+    }
+
+    await expect(value).toHaveText(JSON.stringify(openStart));
+    await expect(changes).toHaveText(JSON.stringify([confirmed]));
 
     await start(page).locator('xpath=../..').getByRole('button', { name: 'Очистить', exact: true })
       .click();
 
-    await expect(page.getByLabel('Range value', { exact: true })).toHaveText('null');
-    await expect(page.getByLabel('Range changes', { exact: true }))
-      .toContainText('\\"texts\\":null');
-  }
-);
+    await expect(value).toHaveText('null');
+    await expect(changes).toHaveText(JSON.stringify([confirmed, cleared]));
+  });
+}
 
 test(
   'RangePicker controlled owner rejection restores inputs after completed selection',

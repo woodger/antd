@@ -100,6 +100,7 @@ supported. An explicit `pageSize` sets the controlled page size. Select
 current and invert act on the current page. Select all acts on all
 enabled rows in the results. Empty results reset the page and local
 page size. Temporarily disabling pagination preserves the current page.
+Paging arrows and ellipses follow `ConfigProvider.iconPrefixCls`.
 `oneWay` allows moves only to the right. Removal and remove current or
 all leave disabled rows in place. `showSelectAll=false` hides header
 controls while retaining the count.
@@ -113,8 +114,12 @@ is off. The `footer` Snippet receives the full list props and
 determines layout even when its contents are empty. It replaces the
 truthiness check of the returned ReactNode.
 
-`actions` accepts text or a Snippet with `disabled`, `direction`,
-`icon`, and `onClick`. For custom disabled state and callbacks, use
+`titles` and `locale.titles` accept nested arrays of text, numbers, and
+snippets. Provide `titles` to set both list headings directly.
+
+The first two entries in `actions` can label the built-in move buttons
+with text or nested content. A direct snippet owns its control and receives
+`disabled`, `direction`, `icon`, and `onClick`. For custom disabled state and callbacks, use
 `{ children, disabled, onClick }`. Connect `info.disabled` and
 `info.onClick` to the native control in place of React's
 `cloneElement`. A custom `onClick` runs before the move.
@@ -122,10 +127,15 @@ The requested keys and `onChange` belong to the initiating action.
 The selection notification uses the current `onSelectChange` and the
 current selection of the other list after the custom callback runs.
 `preventDefault` leaves the move intact, as in Ant Design. Additional
-actions render separately. In `oneWay` mode, these are all entries
-after the first. `selectAllLabels` accepts text or a callback returning
-text or a Snippet. `0` renders. `null`, `false`, and the empty
-string use the default count.
+actions render as separate content, including entries in nested arrays.
+With `oneWay`, this applies to every entry after the first.
+
+`selectAllLabels` accepts scalars, nested arrays, and callbacks returning
+composed content. The callback receives the selected and filtered counts.
+`0` renders. `null`, `false`, and the empty string use the default count.
+An empty array or a callback returning `null` leaves the label empty.
+[React measurements](../../../tests/reference/ant-design-transfer-rich-content-reference.json) ·
+[Browser comparison](../../../tests/browser/transfer/transfer-rich-content.spec.ts)
 
 `ConfigProvider.transfer` sets `class`, `style`, semantic
 `classNames` and `styles`, and `selectionsIcon`. Source and target slots
@@ -141,6 +151,21 @@ compact mode, RTL, and status are supported. The upstream
 `InputStatus` values `success` and `validating` retain their classes
 without separate styles. An empty status inherits from FormItem.
 [CSS object measurements](../../../tests/browser/fixtures/ant-design-transfer-css-object-reference.json)
+
+The built-in search, selection menu, move, and removal glyphs follow
+`ConfigProvider.iconPrefixCls` independently of the Transfer `prefixCls`.
+An authored glyph in an action Button receives the Transfer icon size
+when it uses the active namespace. Authored glyphs supply their own
+classes, and RTL mirrors the move arrows. A prefix change keeps the
+focused search input, its text and selection, and the open selection menu.
+
+The raw React trigger uses the Dropdown class and inherits the header font.
+The reference applies the source header icon token to the trigger for comparison with
+the Svelte button. It records the browser font on the raw React remove
+button and applies the row font in the native control comparison.
+[React measurements](../../../tests/reference/ant-design-transfer-icon-prefix.json) ·
+[Browser scenarios](../../../tests/browser/transfer/transfer-icon-prefix.spec.ts) ·
+[SSR](../../../tests/package/transfer/transfer-icon-prefix.ssr.test.ts)
 
 Only `aria-*` and `data-*` attributes pass to the root.
 `nativeElement` binds to the `div`. Internal checkboxes and search

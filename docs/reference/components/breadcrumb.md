@@ -87,13 +87,27 @@ upstream. Nested items use the Dropdown menu entry contract.
 default. `dropdownIcon` resolves from the local prop, then
 `ConfigProvider.breadcrumb.dropdownIcon`, then the standard arrow.
 `null` and `undefined` fall through, `false` hides it, and `0` renders.
+With a click trigger, the arrow toggles the menu on its own. The
+title link handles navigation and the title control runs `onClick`.
+The `-overlay-link` class covers the full trigger. Dropdown aligns
+to that area and returns focus to the title control when Escape
+closes the menu.
 Native links support Enter, Space, callbacks, typeahead, and disabled
 state. Selection, `preventDefault`, and popup behavior follow
 Dropdown. Theme, compact mode, and RTL come from ConfigProvider.
 [Structured content tests](../../../tests/browser/breadcrumb/breadcrumb-content.spec.ts)
 [Dropdown menu](dropdown.md) ·
 [React reference](../../../tests/reference/ant-design-breadcrumb-menu-reference.json) ·
+[React trigger traces](../../../tests/reference/ant-design-breadcrumb-trigger-reference.json) ·
 [Browser checks](../../../tests/browser/breadcrumb/breadcrumb-menu.spec.ts)
+
+The standard arrow follows `ConfigProvider.iconPrefixCls` and uses the global
+`fontSizeIcon` token. A title icon with the active class uses Breadcrumb's
+`iconFontSize` and adds `marginXXS` before a following `span` or `a`. Changing
+the namespace keeps the menu open and retains the focused command. In
+zero-runtime mode, supply prebuilt rules for authored icons in a custom
+namespace. The standard arrow keeps its size, spacing, and configured classes.
+[React reference](../../../tests/reference/ant-design-breadcrumb-icon-prefix.json) · [Browser tests](../../../tests/browser/breadcrumb/breadcrumb-icon-prefix.spec.ts)
 
 `undefined` inherits the parent configuration record. An explicit object,
 including `{}`, replaces it in full. Updating styles, separator, icon, or

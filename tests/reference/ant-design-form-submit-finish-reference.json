@@ -1,0 +1,213 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "native",
+        "submit": "Submit",
+        "update": "replace",
+        "provider": false
+      },
+      "pending": [
+        [
+          "validate",
+          "Ada"
+        ]
+      ],
+      "events": [
+        [
+          "validate",
+          "Ada"
+        ],
+        [
+          "finish",
+          1,
+          "Ada"
+        ]
+      ],
+      "revision": 1,
+      "mounted": true
+    },
+    {
+      "profile": {
+        "id": "model",
+        "submit": "Submit model",
+        "update": "replace",
+        "provider": true,
+        "inside": "replace"
+      },
+      "pending": [
+        [
+          "validate",
+          "Ada"
+        ]
+      ],
+      "events": [
+        [
+          "validate",
+          "Ada"
+        ],
+        [
+          "inner",
+          1,
+          "Ada"
+        ],
+        [
+          "outer",
+          1,
+          "Ada"
+        ],
+        [
+          "finish",
+          1,
+          "Ada"
+        ]
+      ],
+      "revision": 2,
+      "mounted": true
+    },
+    {
+      "profile": {
+        "id": "ref",
+        "submit": "Submit ref",
+        "update": "add",
+        "provider": true
+      },
+      "pending": [
+        [
+          "validate",
+          "Ada"
+        ]
+      ],
+      "events": [
+        [
+          "validate",
+          "Ada"
+        ],
+        [
+          "inner",
+          1,
+          "Ada"
+        ],
+        [
+          "outer",
+          1,
+          "Ada"
+        ],
+        [
+          "finish",
+          1,
+          "Ada"
+        ]
+      ],
+      "revision": 1,
+      "mounted": true
+    },
+    {
+      "profile": {
+        "id": "remove",
+        "submit": "Submit",
+        "update": "remove",
+        "provider": true
+      },
+      "pending": [
+        [
+          "validate",
+          "Ada"
+        ]
+      ],
+      "events": [
+        [
+          "validate",
+          "Ada"
+        ],
+        [
+          "inner",
+          1,
+          "Ada"
+        ],
+        [
+          "outer",
+          1,
+          "Ada"
+        ]
+      ],
+      "revision": 1,
+      "mounted": true
+    },
+    {
+      "profile": {
+        "id": "reject",
+        "submit": "Submit",
+        "update": "replace",
+        "provider": true,
+        "reject": true
+      },
+      "pending": [
+        [
+          "validate",
+          "Ada"
+        ]
+      ],
+      "events": [
+        [
+          "validate",
+          "Ada"
+        ],
+        [
+          "failed",
+          1,
+          "Ada",
+          "Rejected"
+        ]
+      ],
+      "revision": 1,
+      "mounted": true
+    },
+    {
+      "profile": {
+        "id": "unmount",
+        "submit": "Submit",
+        "update": "replace",
+        "provider": true,
+        "inside": "unmount"
+      },
+      "pending": [
+        [
+          "validate",
+          "Ada"
+        ]
+      ],
+      "events": [
+        [
+          "validate",
+          "Ada"
+        ],
+        [
+          "inner",
+          1,
+          "Ada"
+        ],
+        [
+          "outer",
+          1,
+          "Ada"
+        ],
+        [
+          "finish",
+          1,
+          "Ada"
+        ]
+      ],
+      "revision": 1,
+      "mounted": false
+    }
+  ]
+}

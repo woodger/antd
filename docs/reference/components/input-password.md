@@ -38,7 +38,8 @@ preserve focus and caret position. The Svelte toggle is a native button with
 type=button, equivalent interaction, and visible keyboard focus. It appears
 after Input clear and count controls and before the suffix. The vendored MIT
 license covers Eye and EyeInvisible from @ant-design/icons-svg 4.6.0.
-IconRender returns a scalar or snippet. An empty result leaves an accessible button.
+IconRender returns text, a number, a snippet, or a nested readonly array.
+An empty result leaves an accessible button.
 
 ConfigProvider.inputPassword supplies iconRender, variant, and semantic styles
 on top of ConfigProvider.input. CSS text and CSS objects follow the shared

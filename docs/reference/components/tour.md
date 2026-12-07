@@ -59,6 +59,12 @@ close button. The portal retains light, dark, compact, and RTL context. Physical
 text direction follows the actual container. Body stays LTR with RTL config,
 as in React, while the ant-tour-rtl class and button context remain active.
 
+The built-in close icon uses the nearest provider's `iconPrefixCls` across the
+portal. An empty icon prefix inherits from the parent, and `anticon` selects the
+default namespace. An authored close icon supplies its own classes. Changing the
+icon prefix updates the built-in glyph in place while the step and focus stay
+active. [React icon measurements](../../../tests/reference/ant-design-tour-icon-prefix.json)
+
 A nonempty prefixCls sets Tour classes. Empty and undefined inherit ConfigProvider.
 The panel, mask, placeholder, primary state, placements, and arrows use the same
 resolved prefix. The Button namespace and private Tooltip variables use the shared

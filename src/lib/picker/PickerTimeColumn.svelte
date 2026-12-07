@@ -56,11 +56,12 @@
 
   $effect(() => {
     const column = element;
-    const columnKey = JSON.stringify([value, optionalValue, signature]);
-    const memory = scrollMemory;
-    if (!column) {
+    if (!column || !scrollActive) {
       return;
     }
+
+    const columnKey = JSON.stringify([value, optionalValue, signature]);
+    const memory = scrollMemory;
 
     return untrack(() => {
       const selected = value ?? optionalValue;
@@ -104,7 +105,8 @@
 
   $effect(() => {
     const column = element;
-    if (!column) {
+    if (!column || !scrollActive) {
+      firstClickEnabled = false;
       return;
     }
     const handleBlankClick = (event: MouseEvent) => {

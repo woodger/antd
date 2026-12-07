@@ -23,6 +23,12 @@ on search input and is skipped on selection. A free value passes an empty
 object as the second onChange argument. Clearing the value list passes undefined.
 The Svelte API omits the React option.props wrapper.
 
+`placeholder` accepts text, numbers, Snippets, and nested arrays of content.
+The built-in editor shows that content while empty. Text and numbers
+also supply the native attribute. A replacement editor owns its markup
+and can set its own text placeholder.
+[React placeholder measurements](../../../tests/reference/ant-design-select-placeholder.json)
+
 `AutoCompleteOption.style` accepts CSS text and CSS objects. The option
 style applies after `styles.popup.listItem`. A property set to `null`
 clears its inline declaration. The AutoComplete wrapper forwards
@@ -30,11 +36,13 @@ clears its inline declaration. The AutoComplete wrapper forwards
 shared Select provider style for that slot.
 [Option style measurements](../../../tests/browser/fixtures/ant-design-select-option-css-object-reference.json)
 
-FilterOption defaults to false, matching rc-select combobox runtime. True
-matches value case-insensitively and preserves whitespace and Unicode forms.
-A matching group keeps all its children. Other groups filter their children.
-A predicate gets a shallow copy of the raw option or group. The showSearch
-object sets filterOption and onSearch. The old top-level props are removed.
+`showSearch.filterOption` defaults to `false`, matching rc-select combobox
+runtime. `true` matches option values and group labels case-insensitively
+and preserves whitespace and Unicode forms. A matching group keeps all its
+children. Option and group labels accept `RenderEmptyContent`. A group
+label contributes its scalar parts to the search, including those in nested
+arrays. Snippets contribute an empty field. A custom predicate gets a
+shallow copy of the raw option or group. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
 Use classNames.popup.root for the popup class. PopupClassName has been removed.
 A nested panel inherits the owner layer. PopupRender, prefix, semantic classNames
 and styles, and shared ConfigProvider.select follow Select except for the
@@ -42,11 +50,15 @@ suffix, item, itemContent, and itemRemove slots, which are absent in AutoComplet
 Consumers own data loading, debounce, and stale-response protection.
 [Owner layer](../theme-context.md#layering-nested-panels) · [Select reference](select.md#popup-and-semantic-styling)
 
-Open and defaultOpen control popup visibility. Without options or nonempty
-notFoundContent, it stays hidden even with open=true. SSR leaves it closed
-until mount like rc-select useOpen. OnOpenChange reports requested changes,
-including a request declined by controlled open=false. Include `'focus'` in
-`showAction` to request opening before `onFocus`. [Focus action](select.md#list-visibility)
+`open` and `defaultOpen` request popup visibility. An empty result opens only
+with truthy local `notFoundContent`. This prop accepts `RenderEmptyContent`,
+including snippets in nested readonly arrays. For example, `[0, message]`
+renders the number and the snippet. `true` and an empty array open a blank
+listbox. `false`, `null`, `undefined`, `''`, and `0` keep an empty result closed.
+AutoComplete uses local content only. SSR leaves the popup closed until mount.
+`onOpenChange` reports requested changes, including a request declined by
+controlled `open={false}`. Include `'focus'` in `showAction` to request opening
+before `onFocus`. [Empty states](../render-empty.md) · [Focus action](select.md#list-visibility)
 
 `autoFocus` and `tabIndex` follow Select. They also apply to a textarea
 provided through `components.input` or a registered `children` editor.
@@ -118,21 +130,44 @@ may be longer than the limit.
 [React editor length measurements](../../../tests/reference/ant-design-choice-editor-length-reference.json)
 
 Arrow keys skip unavailable options. Enter or Tab selects the active option,
-and IME Enter skips selection. Backfill temporarily changes display text
-until confirmation. Rc-select runtime defaults defaultActiveFirstOption to
+and IME Enter skips selection. Rc-select runtime defaults defaultActiveFirstOption to
 false, although the Ant Design table says true. A nonempty query can still
 activate the first prefix match. Home and End remain native input keys.
+ArrowUp from an open list with no active row follows the Select option cycle.
+[Select reference](select.md)
+
+`backfill` previews a keyboard suggestion while the list is open. Closing
+shows the query again. Reopening restores the preview when that option is
+still selectable. Typing, clearing, confirming, or changing the controlled
+value resets the preview. An empty option leaves the query visible until
+confirmed. Confirmation uses the active option, which a pointer hover can
+change independently of the keyboard preview.
+[Backfill measurements](../../../tests/reference/ant-design-auto-complete-keyboard-observation.json)
+
 On macOS, `Ctrl+N` and `Ctrl+P` move through the open suggestions and use
 the same backfill as arrow navigation. `onInputKeyDown` runs at the editor.
 `onKeyDown` and `onKeyUp` receive the events that bubble to the root.
 [Keyboard comparison](../../../tests/reference/ant-design-select-platform-keys-observation.json)
 
+Navigation uses the list visibility at the start of keydown. When
+`onInputKeyDown` opens a closed list, the next arrow key moves through it.
+When the hook replaces suggestions in an open list, navigation uses the new
+options. The same event reaches the original root `onKeyDown` listener.
+Removing the field during the hook ends selection and can dispatch native blur.
+
+Holding Enter confirms at most once before keyup or editor blur. Tab can still
+confirm the active suggestion and keep focus in the editor. Confirming without
+an active suggestion requests close after `onKeyDown`.
+[Keyboard dispatch and confirmation measurements](../../../tests/reference/ant-design-auto-complete-keyboard-observation.json)
+
 Escape reaches the root `onKeyDown` before an open option list closes.
+Escape reaches ancestors if `onInputKeyDown` opens a previously closed list.
 Stopping propagation at the editor keeps the popup open. When `popupRender`
 omits the option list, navigation leaves the popup open and `onActive` stays
 silent. Window listeners receive events that bubble to the window, with either
 the default editor or `components.input`.
-[Escape comparison](../../../tests/reference/ant-design-choice-escape-events-observation.json)
+[Escape comparison](../../../tests/reference/ant-design-choice-escape-events-observation.json) ·
+[Synchronous opening comparison](../../../tests/reference/ant-design-choice-keyboard-owner-observation.json)
 
 AllowClear accepts a boolean or { clearIcon, label }. For nonempty text,
 rc-select calls onClear, change(undefined), change(''), and search('') in that
@@ -178,20 +213,22 @@ scopes, custom Input and TextArea, and filled and disabled Input.
 
 FieldNames and generic AutoCompleteProps<OptionType> use the shared data layer.
 Free text stays a string. Raw OptionType needs no literal value or label and
-gets no added canonical fields. OptionRender is a snippet receiving a flattened
-option and { index }, as in Select. Index is absolute, including group
-headings and entries outside the virtual window. The renderer changes option
+gets no added canonical fields. `optionRender` accepts a Snippet or
+`{ render: (option, { index }) => content }`, as in Select. The index includes
+group headings and entries outside the virtual window. The renderer changes option
 content while preserving raw option, selected label, title, and filtering.
 After the list has been opened, a closed list applies a new renderer to cached
 options. Its next opening takes current options. SSR leaves optionRender
-inactive. [Shared option data](select.md#option-data-and-fieldnames)
+inactive. [Shared option data](select.md#option-data-and-fieldnames) ·
+[Computed option measurements](../../../tests/reference/ant-design-select-option-producer-reference.json)
 
 LabelRender is a pure function with Select metadata. Null and undefined fall
 back to raw value. It also works in SSR. The standard editor keeps a string
 value and transparent display DOM. A custom input suppresses that DOM while
 the producer still runs. Title uses the current raw option's literal title or
-label, then the display item. An outer title takes precedence. A passed
-tagRender stays in semantic metadata and the combobox leaves it unused.
+label, then the display item. An outer title takes precedence. Both
+forms of `tagRender` stay in semantic metadata. The combobox leaves
+the renderer unused. [Select tag rendering](./select.md#custom-tag-rendering)
 
 Suffix, suffixIcon, loadingIcon, showSearch.searchIcon, menuItemSelectedIcon,
 and allowClear follow the shared icon rules. Components.root and

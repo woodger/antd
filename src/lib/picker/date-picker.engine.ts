@@ -46,21 +46,24 @@ export function pickerFormats<DateType extends object = Dayjs>(
   if (props.format) {
     return normalizePickerFieldFormat<DateType>(props.format, 'YYYY-MM-DD').formats;
   }
+
+  // rc-picker fills the locale defaults even when an empty string overrides the inherited format.
   if (props.picker === 'week') {
     return [locale.fieldWeekFormat || 'gggg-wo'];
   }
   if (props.picker === 'quarter') {
-    return [locale.fieldQuarterFormat ?? 'YYYY-[Q]Q'];
+    return [locale.fieldQuarterFormat || 'YYYY-[Q]Q'];
   }
   if (props.picker === 'month') {
-    return [locale.fieldMonthFormat ?? 'YYYY-MM'];
+    return [locale.fieldMonthFormat || 'YYYY-MM'];
   }
   if (props.picker === 'year') {
-    return [locale.fieldYearFormat ?? 'YYYY'];
+    return [locale.fieldYearFormat || 'YYYY'];
   }
   if (!props.showTime) {
-    return [locale.fieldDateFormat ?? 'YYYY-MM-DD'];
+    return [locale.fieldDateFormat || 'YYYY-MM-DD'];
   }
+
   const config = typeof props.showTime === 'object' ? props.showTime : {};
   const columns = timeColumns(config, 'HH:mm:ss');
   const units = columns.filter(column => column.unit !== 'millisecond').map(
@@ -73,7 +76,7 @@ export function pickerFormats<DateType extends object = Dayjs>(
     : '') + (config.use12Hours
       ? ' A'
       : '');
-  return [locale.fieldDateTimeFormat ?? `YYYY-MM-DD ${time}`];
+  return [locale.fieldDateTimeFormat || `YYYY-MM-DD ${time}`];
 }
 
 // Resolves explicit column flags before analyzing the format with escaped literals excluded.

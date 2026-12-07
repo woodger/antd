@@ -9,7 +9,7 @@
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) [class^="ant-breadcrumb"],.ant-breadcrumb:where(.ant-breadcrumb-css-var) [class*=" ant-breadcrumb"]{box-sizing:border-box;}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) [class^="ant-breadcrumb"]::before,.ant-breadcrumb:where(.ant-breadcrumb-css-var) [class*=" ant-breadcrumb"]::before,.ant-breadcrumb:where(.ant-breadcrumb-css-var) [class^="ant-breadcrumb"]::after,.ant-breadcrumb:where(.ant-breadcrumb-css-var) [class*=" ant-breadcrumb"]::after{box-sizing:border-box;}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var){box-sizing:border-box;margin:0;padding:0;color:var(--ant-breadcrumb-item-color);font-size:var(--ant-font-size);line-height:var(--ant-line-height);list-style:none;font-family:var(--ant-font-family);}
-.ant-breadcrumb:where(.ant-breadcrumb-css-var) .anticon{font-size:var(--ant-breadcrumb-icon-font-size);}
+.ant-breadcrumb:where(.ant-breadcrumb-css-var):where(:not([data-ant-breadcrumb-icon-prefix])) .anticon{font-size:var(--ant-breadcrumb-icon-font-size);}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) ol{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none;}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-item a{color:var(--ant-breadcrumb-link-color);transition:color var(--ant-motion-duration-mid);padding:0 var(--ant-padding-xxs);border-radius:var(--ant-border-radius-sm);height:var(--ant-font-height);display:inline-block;margin-inline:calc(var(--ant-margin-xxs) * -1);}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-item a:hover{color:var(--ant-breadcrumb-link-hover-color);background-color:var(--ant-color-bg-text-hover);}
@@ -17,9 +17,9 @@
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-item:last-child{color:var(--ant-breadcrumb-last-item-color);}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-separator{margin-inline:var(--ant-breadcrumb-separator-margin);color:var(--ant-breadcrumb-separator-color);}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-link >svg{display:inline-block;vertical-align:middle;margin-block-end:0.2em;}
-.ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-link >.anticon+span,.ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-link >.anticon+a,.ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-link >svg+span,.ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-link >svg+a{margin-inline-start:var(--ant-margin-xxs);}
+.ant-breadcrumb:where(.ant-breadcrumb-css-var):where(:not([data-ant-breadcrumb-icon-prefix])) .ant-breadcrumb-link >.anticon+span,.ant-breadcrumb:where(.ant-breadcrumb-css-var):where(:not([data-ant-breadcrumb-icon-prefix])) .ant-breadcrumb-link >.anticon+a,.ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-link >svg+span,.ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-link >svg+a{margin-inline-start:var(--ant-margin-xxs);}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-overlay-link{border-radius:var(--ant-border-radius-sm);height:var(--ant-font-height);display:inline-block;padding:0 var(--ant-padding-xxs);margin-inline:calc(var(--ant-margin-xxs) * -1);}
-.ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-overlay-link >.anticon{margin-inline-start:var(--ant-margin-xxs);font-size:var(--ant-font-size-icon);}
+.ant-breadcrumb:where(.ant-breadcrumb-css-var):where(:not([data-ant-breadcrumb-icon-prefix])) .ant-breadcrumb-overlay-link >.anticon{margin-inline-start:var(--ant-margin-xxs);font-size:var(--ant-font-size-icon);}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-overlay-link:hover{color:var(--ant-breadcrumb-link-hover-color);background-color:var(--ant-color-bg-text-hover);}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-overlay-link:hover a{color:var(--ant-breadcrumb-link-hover-color);}
 .ant-breadcrumb:where(.ant-breadcrumb-css-var) .ant-breadcrumb-overlay-link a:hover{background-color:transparent;}

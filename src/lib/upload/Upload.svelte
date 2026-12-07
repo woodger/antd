@@ -2,6 +2,8 @@
   // Connects file selection, drag, and paste to the Upload controller. The controller prepares
   // batches, invokes callbacks, and cancels transport.
   import { onDestroy, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getUploadPrefixCss } from './upload-prefix.engine';
@@ -47,6 +49,7 @@
     maxCount,
     openFileDialogOnClick = true,
     hasControlInside = true,
+    supportServerRender = true,
     showUploadList = true,
     listType = 'text',
     locale,
@@ -75,8 +78,12 @@
     ? { ...config.upload?.progress, ...progress } : undefined);
   let componentPrefix = $derived(config.getPrefixCls('upload', customizePrefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   const runtimeStyles = useRuntimeStyles();
-  let prefixCss = $derived(runtimeStyles && getUploadPrefixCss(componentPrefix, rootPrefix));
+  const prefixCss = $derived(runtimeStyles && getUploadPrefixCss(componentPrefix, rootPrefix, iconPrefix));
+  const prefixScope = $derived(`upload-prefix:${componentPrefix}`
+    + (iconPrefix === undefined ? '' : `:${iconPrefix}`));
   // The browser retains upstream string attributes. SSR canonicalizes the boolean attribute.
   let directoryAttributes = $derived<Record<string, string>>(directory
     ? { directory: 'directory', webkitdirectory: 'webkitdirectory' } : {});
@@ -101,12 +108,15 @@
   );
   let listOptions = $derived(typeof showUploadList === 'object' ? showUploadList : {});
   let card = $derived(listType === 'picture-card' || listType === 'picture-circle');
+  // Visibility and the file input ID follow the value's truthiness. The content still renders zero.
+  let hasTriggerChildren = $derived(Boolean(children));
   let semanticInfo = $derived({ props: {
     ...suppliedProps,
     listType,
     type,
     multiple,
     hasControlInside,
+    supportServerRender,
     disabled: blocked,
     showUploadList
   } });
@@ -212,7 +222,7 @@
   });
 
   function openDialog(event: MouseEvent | KeyboardEvent) {
-    if (blocked || !openFileDialogOnClick || !children || event.defaultPrevented) {
+    if (blocked || !openFileDialogOnClick || event.defaultPrevented) {
       return;
     }
     if (event instanceof KeyboardEvent) {
@@ -297,7 +307,7 @@
       {...attributes}
       {...directoryAttributes}
       bind:this={inputElement}
-      id={children && !blocked ? id ?? field?.id : undefined}
+      id={hasTriggerChildren && !blocked ? id ?? field?.id : undefined}
       type="file"
       {name}
       accept={typeof accept === 'string' ? accept : accept.format}
@@ -310,8 +320,9 @@
       style="display:none"
       onchange={changed}
       onclick={event => event.stopPropagation()}
-    />
-    {#if children}{#if type === 'drag'}<div class={`${componentPrefix}-drag-container`}>{@render children()}</div>{:else}{@render children()}{/if}{/if}
+    />{#if type === 'drag'}
+      <div class={`${componentPrefix}-drag-container`}><RenderContent value={children} /></div>
+    {:else}<RenderContent value={children} />{/if}
   </span>
 {/snippet}
 {#snippet list()}
@@ -328,12 +339,14 @@
 {/snippet}
 {#snippet listTrigger(appear: boolean)}{@render selectTrigger(true, appear)}{/snippet}
 {#snippet selectTrigger(animated = false, appear = false)}
-  <UploadSelectTrigger prefixCls={componentPrefix} disabled={blocked} visible={!!children}
+  <UploadSelectTrigger prefixCls={componentPrefix} disabled={blocked} visible={hasTriggerChildren}
     {animated} motionAppear={appear}
     class={[sharedClasses.trigger, semanticClasses.trigger].filter(Boolean).join(' ') || undefined}
     style={triggerStyle} children={trigger} />
 {/snippet}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`upload-prefix:${componentPrefix}`} />{/if}<span data-ant-upload-root data-ant-upload-prefix={componentPrefix} bind:this={nativeElement} dir={config.direction} style={rootStyle} class={[
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<span data-ant-upload-root
+  data-ant-upload-prefix={componentPrefix} data-ant-upload-icon-prefix={iconPrefix}
+  bind:this={nativeElement} dir={config.direction} style={rootStyle} class={[
     `${componentPrefix}-wrapper ant-upload-css-var`,
     componentTheme.className,
     config.direction === 'rtl' && `${componentPrefix}-rtl`,

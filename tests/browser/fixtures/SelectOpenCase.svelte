@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Select, type RenderEmptyContent } from '@woodger/antd';
+  import { Select, type RenderEmptyContent, type SelectOption } from '@woodger/antd';
 
   export interface SelectOpenSample {
     id: string;
@@ -8,6 +8,7 @@
     defaultOpen?: boolean;
     open?: boolean | null;
     disabled?: boolean;
+    options?: readonly SelectOption[];
     empty?: boolean;
     noContent?: boolean;
     emptyText?: RenderEmptyContent;
@@ -18,8 +19,9 @@
   }
 
   let { sample }: { sample: SelectOpenSample } = $props();
-  const options = [{ value: 'a', label: 'Alpha' },
+  const defaultOptions = [{ value: 'a', label: 'Alpha' },
     { value: 'b', label: 'Bravo', disabled: true }, { value: 'g', label: 'Gamma' }];
+  const options = $derived(sample.options ?? defaultOptions);
   let ownerOpen = $state<boolean | undefined>(untrack(() => sample.open ?? undefined));
   let initialOpen = $state(untrack(() => sample.defaultOpen));
   let disabled = $state(untrack(() => sample.disabled ?? false));
@@ -67,7 +69,9 @@
 </form>
 <button type="button" onclick={update}>Update open sample</button>
 <button type="button" onclick={() => { disabled = false; }}>Enable open sample</button>
-<button type="button" onclick={() => { ownerOpen = ownerOpen ? false : true; }}>Toggle owner open</button>
+<button type="button" id="select-open-toggle" onclick={() => { ownerOpen = ownerOpen ? false : true; }}>
+  Toggle owner open
+</button>
 <output id="select-open-owner">{String(ownerOpen)}</output>
 <output id="select-open-events">{JSON.stringify(events)}</output>
 <output id="select-open-changes">{changes.join('|')}</output>

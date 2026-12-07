@@ -228,6 +228,17 @@ for its classes, affecting standalone positioning, overflow,
 and digit styles. The shared prefix applies to count and digit
 classes and CSS. Digit reduced motion is independent of prefix.
 
+Numeric, dot, and custom indicators with the `${iconPrefixCls}-spin` class
+use Badge's positioned animation. Its keyframe combines the rotation with the
+indicator's offset, including the upstream RTL interpolation. A custom count
+with a separate `scrollNumberPrefixCls` uses the caller's CSS for that class.
+With `zeroRuntime`, a custom namespace needs prebuilt spinner rules.
+
+React 6.6.8 retains the positioned animation on the previous class after a
+live namespace change. In a fresh document, that class uses its regular
+position. Svelte follows the fresh result after the change.
+[React measurements](../../../tests/reference/ant-design-badge-spin-prefix.json)
+
 The prefix fixtures are `?fixture=badge-prefix` and
 `?fixture=badge-prefix-motion`. [31 UMD class, style, and geometry variants](../../../tests/browser/fixtures/ant-design-badge-prefix-reference.json)
 · [Six zoom sequences and 30 frames](../../../tests/browser/fixtures/ant-design-badge-prefix-motion-reference.json) ·

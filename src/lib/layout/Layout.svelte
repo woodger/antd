@@ -13,6 +13,7 @@
   let {
     children,
     prefixCls,
+    suffixCls: _suffixCls,
     hasSider,
     class: className = '',
     rootClassName = '',

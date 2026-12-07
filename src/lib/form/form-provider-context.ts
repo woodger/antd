@@ -1,16 +1,20 @@
-// Coordinates the forms mounted in a provider subtree. Scope snapshots retain the same identity
-// until a named registration changes, and each provider receives an event before its ancestors.
+// Tracks the forms mounted in each provider subtree. The registry keeps its identity until a
+// named registration changes. Delivery selects listeners together and reads each registry
+// when its listener runs.
 import { getContext, setContext } from 'svelte';
 import type { FormFieldSnapshot, FormInstance } from './form.model.svelte';
 import type { FormProviderForms, FormProviderProps, FormProviderRefs, FormRef } from './form.types';
 import type { FormValues } from './validation.engine';
 
+type FormChangeHandler = (name: string | undefined, changedFields: FormFieldSnapshot[]) => void;
+type FormFinishHandler = (name: string | undefined, values: FormValues) => void;
+
 interface FormProviderContext {
   registerForm(
     name: string | undefined, form: FormInstance<FormValues>, ref: FormRef<FormValues>
   ): () => void;
-  notifyChange(name: string | undefined, changedFields: FormFieldSnapshot[]): void;
-  notifyFinish(name: string | undefined, values: FormValues): void;
+  captureChangeHandler(): FormChangeHandler;
+  captureFinishHandler(): FormFinishHandler;
 }
 
 interface NamedForm {
@@ -88,15 +92,29 @@ export function provideFormProvider(getProps: () => FormProviderProps) {
         removeAncestor?.();
       };
     },
-    /** Shares the same field snapshots with the surrounding scope. */
-    notifyChange(name, changedFields) {
-      getProps().onFormChange?.(name, { changedFields, ...snapshot });
-      parent?.notifyChange(name, changedFields);
+    /** Selects all listeners before an inner listener can update an enclosing provider. */
+    captureChangeHandler() {
+      const props = getProps();
+      const onFormChange = props.onFormChange;
+      const notifyParent = parent?.captureChangeHandler();
+
+      /** Shares the edited fields and reads each registry when its listener runs. */
+      return (name, changedFields) => {
+        onFormChange?.call(props, name, { changedFields, ...snapshot });
+        notifyParent?.(name, changedFields);
+      };
     },
-    /** Shares the successful submission snapshot with the surrounding scope. */
-    notifyFinish(name, values) {
-      getProps().onFormFinish?.(name, { values, ...snapshot });
-      parent?.notifyFinish(name, values);
+    /** Selects the listeners once the successful submission is ready to be delivered. */
+    captureFinishHandler() {
+      const props = getProps();
+      const onFormFinish = props.onFormFinish;
+      const notifyParent = parent?.captureFinishHandler();
+
+      /** Shares the submitted values and reads each registry when its listener runs. */
+      return (name, values) => {
+        onFormFinish?.call(props, name, { values, ...snapshot });
+        notifyParent?.(name, values);
+      };
     }
   });
 }

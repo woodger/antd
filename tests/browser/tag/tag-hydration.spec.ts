@@ -5,6 +5,9 @@ import { join } from 'node:path';
 import { createServer as createHttpServer } from 'node:http';
 import { createServer, type ViteDevServer } from 'vite';
 import { test, expect } from '../test';
+import type { renderTagRichContent } from '../fixtures/tag-rich-content.server';
+import { observeTagRichContent, tagRichContentProfiles, tagRichViewport } from './tag-rich-content-driver';
+import richContent from '../../reference/ant-design-tag-rich-content-reference.json' with { type: 'json' };
 
 let server: ViteDevServer;
 let cache: string;
@@ -57,3 +60,51 @@ for (const name of ['link-close', 'icon-snippet', 'reactive-aria']) {
     await expect(page.getByRole('status', { name: 'Tag close events' })).toHaveText('[]');
   });
 }
+
+test('Tag hydrates the composed close control and group without replacing the authored nodes', async ({
+  page
+}) => {
+  const profile = tagRichContentProfiles.find(entry => entry.contextClose);
+  const captured = richContent.cases.find(entry => entry.profile === profile?.id);
+  if (!profile || !captured) {
+    throw new Error('Missing the provider close reference');
+  }
+
+  const path = fileURLToPath(new URL('../fixtures/tag-rich-content.server.ts', import.meta.url));
+  const fixture = await server.ssrLoadModule(path);
+  const render: typeof renderTagRichContent = fixture.renderTagRichContent;
+  const { head, body } = render(profile);
+  await page.setViewportSize(tagRichViewport);
+  await page.goto(`/tag-close-hydration.html?case=${profile.id}&hydrate`);
+  await page.evaluate(({ head, body }) => {
+    const root = document.getElementById('root');
+    if (!root) {
+      throw new Error('Missing the server-rendered Tag host');
+    }
+
+    document.head.insertAdjacentHTML('beforeend', head);
+    root.innerHTML = body;
+  }, { head, body });
+
+  const close = page.locator('#tag-rich-primary .ant-tag-close-icon');
+  const authored = page.locator('[data-tag-content-part="tag-label"], [data-tag-content-part="group-label"]');
+  await expect(authored).toHaveCount(2);
+  const originals = await authored.elementHandles();
+  await close.focus();
+  try {
+    await page.addScriptTag({ type: 'module', url: '/tag-rich-content.client.ts' });
+    await expect(page.locator('#root')).toHaveAttribute('data-hydrated', 'true');
+    await expect(close).toBeFocused();
+    await expect(authored).toHaveCount(2);
+    expect(await authored.evaluateAll((nodes, before) => nodes.every((node, index) => node === before[index]),
+      originals)).toBe(true);
+
+    await close.blur();
+    expect(await observeTagRichContent(page)).toEqual({ frames: captured.frames, sameNodes: captured.sameNodes });
+  }
+  finally {
+    for (const original of originals) {
+      await original.dispose();
+    }
+  }
+});

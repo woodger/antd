@@ -1,0 +1,423 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "event": "change",
+        "update": "replace",
+        "at": "provider"
+      },
+      "events": [
+        [
+          "values",
+          0,
+          "source",
+          "first"
+        ],
+        [
+          "inner-change",
+          0,
+          "source",
+          "first",
+          [
+            "source"
+          ]
+        ],
+        [
+          "outer-change",
+          0,
+          "source",
+          "first",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "fields",
+          0,
+          "source",
+          "first"
+        ],
+        [
+          "values",
+          1,
+          "updated",
+          "second"
+        ],
+        [
+          "inner-change",
+          1,
+          "updated",
+          "second",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "outer-change",
+          1,
+          "updated",
+          "second",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "fields",
+          1,
+          "updated",
+          "second"
+        ]
+      ]
+    },
+    {
+      "profile": {
+        "event": "change",
+        "update": "remove",
+        "at": "provider"
+      },
+      "events": [
+        [
+          "values",
+          0,
+          "source",
+          "first"
+        ],
+        [
+          "inner-change",
+          0,
+          "source",
+          "first",
+          [
+            "source"
+          ]
+        ],
+        [
+          "outer-change",
+          0,
+          "source",
+          "first",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "fields",
+          0,
+          "source",
+          "first"
+        ],
+        [
+          "values",
+          1,
+          "updated",
+          "second"
+        ],
+        [
+          "inner-change",
+          1,
+          "updated",
+          "second",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "fields",
+          1,
+          "updated",
+          "second"
+        ]
+      ]
+    },
+    {
+      "profile": {
+        "event": "change",
+        "update": "add",
+        "at": "provider"
+      },
+      "events": [
+        [
+          "values",
+          0,
+          "source",
+          "first"
+        ],
+        [
+          "inner-change",
+          0,
+          "source",
+          "first",
+          [
+            "source"
+          ]
+        ],
+        [
+          "fields",
+          0,
+          "source",
+          "first"
+        ],
+        [
+          "values",
+          1,
+          "updated",
+          "second"
+        ],
+        [
+          "inner-change",
+          1,
+          "updated",
+          "second",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "outer-change",
+          1,
+          "updated",
+          "second",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "fields",
+          1,
+          "updated",
+          "second"
+        ]
+      ]
+    },
+    {
+      "profile": {
+        "event": "finish",
+        "update": "replace",
+        "at": "provider"
+      },
+      "events": [
+        [
+          "inner-finish",
+          0,
+          "source",
+          "initial",
+          [
+            "source"
+          ]
+        ],
+        [
+          "outer-finish",
+          0,
+          "source",
+          "initial",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "finish",
+          0,
+          "source",
+          "initial"
+        ],
+        [
+          "inner-finish",
+          1,
+          "updated",
+          "initial",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "outer-finish",
+          1,
+          "updated",
+          "initial",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "finish",
+          1,
+          "updated",
+          "initial"
+        ]
+      ]
+    },
+    {
+      "profile": {
+        "event": "finish",
+        "update": "remove",
+        "at": "provider"
+      },
+      "events": [
+        [
+          "inner-finish",
+          0,
+          "source",
+          "initial",
+          [
+            "source"
+          ]
+        ],
+        [
+          "outer-finish",
+          0,
+          "source",
+          "initial",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "finish",
+          0,
+          "source",
+          "initial"
+        ],
+        [
+          "inner-finish",
+          1,
+          "updated",
+          "initial",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "finish",
+          1,
+          "updated",
+          "initial"
+        ]
+      ]
+    },
+    {
+      "profile": {
+        "event": "finish",
+        "update": "add",
+        "at": "provider"
+      },
+      "events": [
+        [
+          "inner-finish",
+          0,
+          "source",
+          "initial",
+          [
+            "source"
+          ]
+        ],
+        [
+          "finish",
+          0,
+          "source",
+          "initial"
+        ],
+        [
+          "inner-finish",
+          1,
+          "updated",
+          "initial",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "outer-finish",
+          1,
+          "updated",
+          "initial",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "finish",
+          1,
+          "updated",
+          "initial"
+        ]
+      ]
+    },
+    {
+      "profile": {
+        "event": "change",
+        "update": "replace",
+        "at": "values"
+      },
+      "events": [
+        [
+          "values",
+          0,
+          "source",
+          "first"
+        ],
+        [
+          "inner-change",
+          1,
+          "updated",
+          "first",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "outer-change",
+          1,
+          "updated",
+          "first",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "fields",
+          1,
+          "updated",
+          "first"
+        ],
+        [
+          "values",
+          1,
+          "updated",
+          "second"
+        ],
+        [
+          "inner-change",
+          1,
+          "updated",
+          "second",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "outer-change",
+          1,
+          "updated",
+          "second",
+          [
+            "updated"
+          ]
+        ],
+        [
+          "fields",
+          1,
+          "updated",
+          "second"
+        ]
+      ]
+    }
+  ]
+}

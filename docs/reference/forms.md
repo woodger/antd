@@ -581,8 +581,14 @@ For example, `info.refs?.checkout?.submit()` submits the mounted checkout form.
 The handle follows the form through model and host changes.
 
 Events reach the nearest provider first, then enclosing providers, then the
-form's own callback. Successful submission uses the same values snapshot for
-these callbacks, including any unregistered values kept by the Svelte model.
+form's own callback. A field or finish notification uses the provider listeners
+installed when delivery begins. Synchronous listener replacements apply to
+subsequent notifications, including a field notification after `onValuesChange`.
+Each provider reads its registered forms and refs when its listener runs.
+[React observations](../../tests/reference/ant-design-form-provider-events-reference.json)
+
+Successful submission uses the same values snapshot for these callbacks,
+including any unregistered values kept by the Svelte model.
 Calling `form.submit(onFinish)` on a mounted model also notifies providers and
 uses the supplied callback. Validation errors and obsolete results leave
 `onFormFinish` uncalled.
@@ -695,8 +701,17 @@ model that requires an explicit submission callback. Read the supplied model
 from `current` or the snippet's `form`. Before mount and outside a Form, the
 contextual handle is undefined.
 
-Submitting with `<Button htmlType="submit">` inside Form calls onFinish after
-successful validation. Field errors go to onFinishFailed. Errors from
+After successful validation, Form selects the current `onFinish` and notifies
+its providers. The selected callback runs even if a provider replaces it or
+unmounts the form during that notification. This applies to native submit,
+including from `<Button htmlType="submit">`, `ref.submit()`, and the attached
+model's `submit()`.
+[React observations](../../tests/reference/ant-design-form-submit-finish-reference.json)
+
+An override of the model's `submit` that invokes the delegated callback
+itself uses the Form listener from the original request.
+
+Field errors go to onFinishFailed. Errors from
 onFinish go to onError and appear in a shared message. Form sets novalidate
 so its own rules control validation. Native submit is intercepted at the
 owning Form and respects its disabled state. A programmatic submission still
@@ -1358,6 +1373,14 @@ Status changes leave validation, errors, and warnings alone. A model error
 remains in the accessible description and aria-invalid even with another
 visual status. On Input and Select, the visual error status also sets
 aria-invalid in the absence of model errors.
+
+Select, AutoComplete, TreeSelect, Cascader, InputNumber, Mentions, Transfer,
+and the date and time pickers accept `error`, `warning`, `success`,
+`validating`, and `''` in `status`. An omitted or empty value inherits the
+FormItem status. A nonempty value sets the control's visual status. FormItem
+still supplies its feedback icon and error description. The Input family
+documents its own empty-status behavior.
+[Input status](./components/input.md) · [React status measurements](../../tests/reference/ant-design-control-status.json)
 
 FormItem.hasFeedback enables a status icon. Form.feedbackIcons supplies a
 function `({ status, errors, warnings }) => ({ success, error, warning, validating })`.

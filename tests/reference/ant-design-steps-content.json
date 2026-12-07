@@ -1,0 +1,246 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "cases": [
+    {
+      "profile": "steps",
+      "initial": [
+        {
+          "title": {
+            "text": "Phase 0: 0Ready!",
+            "fragments": [
+              "strong"
+            ]
+          },
+          "subtitle": {
+            "text": "State 0queued.",
+            "fragments": [
+              "em"
+            ]
+          },
+          "content": {
+            "text": "Details 0: 0end",
+            "fragments": [
+              "input"
+            ]
+          },
+          "icon": {
+            "text": "S0+",
+            "fragments": [
+              "span"
+            ]
+          }
+        },
+        {
+          "title": {
+            "text": "0",
+            "fragments": []
+          },
+          "subtitle": {
+            "text": "",
+            "fragments": []
+          },
+          "content": {
+            "text": "",
+            "fragments": []
+          },
+          "icon": {
+            "text": "2",
+            "fragments": []
+          }
+        },
+        {
+          "title": {
+            "text": "Missing content",
+            "fragments": []
+          },
+          "subtitle": null,
+          "content": null,
+          "icon": {
+            "text": "3",
+            "fragments": []
+          }
+        }
+      ],
+      "updated": [
+        {
+          "title": {
+            "text": "Phase 1: 0Ready!",
+            "fragments": [
+              "strong"
+            ]
+          },
+          "subtitle": {
+            "text": "State 0queued.",
+            "fragments": [
+              "em"
+            ]
+          },
+          "content": {
+            "text": "Details 1: 0end",
+            "fragments": [
+              "input"
+            ]
+          },
+          "icon": {
+            "text": "S0+",
+            "fragments": [
+              "span"
+            ]
+          }
+        },
+        {
+          "title": {
+            "text": "0",
+            "fragments": []
+          },
+          "subtitle": {
+            "text": "",
+            "fragments": []
+          },
+          "content": {
+            "text": "",
+            "fragments": []
+          },
+          "icon": {
+            "text": "2",
+            "fragments": []
+          }
+        },
+        {
+          "title": {
+            "text": "Missing content",
+            "fragments": []
+          },
+          "subtitle": null,
+          "content": null,
+          "icon": {
+            "text": "3",
+            "fragments": []
+          }
+        }
+      ],
+      "draft": {
+        "value": "edited draft",
+        "selection": [
+          1,
+          5
+        ],
+        "focused": true,
+        "retained": true
+      }
+    },
+    {
+      "profile": "timeline",
+      "initial": [
+        {
+          "title": {
+            "text": "Phase 0: 0Ready!",
+            "fragments": [
+              "strong"
+            ]
+          },
+          "subtitle": null,
+          "content": {
+            "text": "Details 0: 0end",
+            "fragments": [
+              "input"
+            ]
+          },
+          "icon": {
+            "text": "S0+",
+            "fragments": [
+              "span"
+            ]
+          }
+        },
+        {
+          "title": {
+            "text": "0",
+            "fragments": []
+          },
+          "subtitle": null,
+          "content": {
+            "text": "",
+            "fragments": []
+          },
+          "icon": {
+            "text": "0",
+            "fragments": []
+          }
+        },
+        {
+          "title": {
+            "text": "Missing content",
+            "fragments": []
+          },
+          "subtitle": null,
+          "content": null,
+          "icon": {
+            "text": "",
+            "fragments": []
+          }
+        }
+      ],
+      "updated": [
+        {
+          "title": {
+            "text": "Phase 1: 0Ready!",
+            "fragments": [
+              "strong"
+            ]
+          },
+          "subtitle": null,
+          "content": {
+            "text": "Details 1: 0end",
+            "fragments": [
+              "input"
+            ]
+          },
+          "icon": {
+            "text": "S0+",
+            "fragments": [
+              "span"
+            ]
+          }
+        },
+        {
+          "title": {
+            "text": "0",
+            "fragments": []
+          },
+          "subtitle": null,
+          "content": {
+            "text": "",
+            "fragments": []
+          },
+          "icon": {
+            "text": "0",
+            "fragments": []
+          }
+        },
+        {
+          "title": {
+            "text": "Missing content",
+            "fragments": []
+          },
+          "subtitle": null,
+          "content": null,
+          "icon": {
+            "text": "",
+            "fragments": []
+          }
+        }
+      ],
+      "draft": {
+        "value": "edited draft",
+        "selection": [
+          1,
+          5
+        ],
+        "focused": true,
+        "retained": true
+      }
+    }
+  ]
+}

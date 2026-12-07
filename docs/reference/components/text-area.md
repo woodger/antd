@@ -75,13 +75,14 @@ value and Form validation intact. Count.max=0 disables the soft range and clippi
 Count.strategy changes the count. Truncation requires count.max and
 count.exceedFormatter(value, { max }) and takes place after composition. External
 values stay intact, and native clamping preserves selection. Count.show overrides
-showCount, including explicitly passed show:undefined. ShowCount.formatter and
-the count.show formatter receive { value, count, maxLength } and return a string,
-number, or Snippet<[info]>. Use formatter:()=>snippet for rich content. The counter
-adds no live region.
+showCount, including explicitly passed show:undefined. Both formatters receive
+`{ value, count, maxLength }`. Their result can contain text, numbers, and
+`Snippet<[TextAreaCountInfo]>` values in nested readonly arrays. Each snippet
+receives the current formatter data. The counter adds no live region.
+[React comparison and hydration](../../../tests/browser/input/input-count-content.spec.ts)
 
-AllowClear accepts a boolean or { disabled, clearIcon }. The icon accepts a
-scalar or snippet. Omitted icon and disabled settings inherit
+AllowClear accepts a boolean or { disabled, clearIcon }. The icon accepts text,
+numbers, snippets, and nested readonly arrays. Omitted icon and disabled settings inherit
 ConfigProvider.textArea.allowClear. Explicit false disables clearing, and an
 object with disabled=false overrides context disabled. As upstream does, the
 button stays mounted with a hidden class for an empty, disabled, or readonly

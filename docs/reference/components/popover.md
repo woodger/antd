@@ -28,6 +28,13 @@ empty section, as in upstream `isReactRenderable`.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-overlay-content-reference.json) ·
 [Browser tests](../../../tests/browser/popup/overlay-content.spec.ts)
 
+Pass `{ render: () => content }` to compute `title` or `content`.
+Popover evaluates both producers while closed. Their results determine
+which sections exist. Results of `0`, `true`, and `[]` keep a section,
+and results of `false`, `null`, `undefined`, or `''` omit it. The `fresh`
+setting controls what a hidden panel displays as the results change.
+[React measurements](../../../tests/reference/ant-design-overlay-producer-reference.json)
+
 Fields rendered in `title` or `content` use their own field associations
 and validation styles. The trigger keeps its enclosing `FormItem` and
 `Space.Compact` settings. The popup keeps the owner's Form defaults in
@@ -42,7 +49,8 @@ The card has `role=dialog` and a name from `title`. Set
 
 `bind:open`, `defaultOpen`, and `onOpenChange(open)` follow the
 Svelte model as in Tooltip. `defaultOpen` is read once. External
-`open` changes and initial state do not call the callback.
+`open` changes and initial state do not call the callback. A supplied
+`open` controls visibility while the callback reports requests.
 Child handlers are preserved. Without explicit `showAction` or
 `hideAction`, `preventDefault` in the child's `onclick` cancels
 opening by click.
@@ -62,6 +70,15 @@ Touch does not simulate hover. In the existing native mode
 the card or focusing inside it keeps it visible. When click is
 combined with hover or focus, the first click pins the open
 card and the next closes it.
+
+An owned popup such as a Select list counts as inside the Popover,
+including with `unique={true}` and a separate list portal. Hovering,
+tapping inside, or selecting an option keeps the panel open. A mouse
+exit from both surfaces starts the hover delay. With touch dismissal
+enabled, a tap on the trigger or outside sends a single close request
+even if the owner declines it. Separate panels support this in a
+shared shadow root.
+[Pointer measurements](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json) · [Touch measurements](../../../tests/reference/ant-design-overlay-touch-portal-observation.json)
 
 In that mode, opening by click, Enter, or Space moves focus to
 the first accessible control in the content. The surface
@@ -259,6 +276,9 @@ Focus order excludes the card as soon as closing starts.
 Hidden content is available in `afterOpenChange(false)`. With
 `destroyOnHidden` and no `forceRender`, it is removed after
 the callback. [Tooltip motion rules](tooltip.md#opening-and-closing-completion)
+
+`onPopupClick` receives clicks that bubble from the content to a separate
+Popover panel. [Popup click rules](tooltip.md#popup-clicks)
 
 `arrow` and `autoAdjustOverflow` accept the same object settings
 as Tooltip and pass through Popconfirm and

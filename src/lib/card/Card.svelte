@@ -1,10 +1,11 @@
 <script lang="ts">
   import { onDestroy, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { provideCard } from './card-context';
-  import { getCardPrefixCss } from './card-prefix.engine';
+  import { getCardActionIconCss, getCardPrefixCss } from './card-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
@@ -54,6 +55,10 @@
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefixCls !== 'ant-card' || rootPrefixCls !== 'ant');
   let prefixCss = $derived(runtimeStyles && getCardPrefixCss(prefixCls, rootPrefixCls));
+  const iconPrefix = $derived(config.iconPrefixCls);
+  const actionIconCss = $derived(
+    runtimeStyles && actions?.length ? getCardActionIconCss(prefixCls, iconPrefix) : undefined
+  );
   provideCard({ get prefixCls() { return prefixCls; } });
   const focus = createSkeletonFocus();
   let body = $state<HTMLDivElement>();
@@ -167,10 +172,13 @@
   {:else if Array.isArray(node)}<RenderContent value={node} />
   {:else if typeof node !== 'boolean'}{node ?? ''}{/if}
 {/snippet}
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`card-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...rest} bind:this={nativeElement} dir={config.direction}
+{#if prefixCss}<ThemeScopeStyle
+  css={prefixCss} scope={`card-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}{#if actionIconCss}<ThemeScopeStyle
+  css={actionIconCss} scope={`card-action-icons:${prefixCls}:${iconPrefix}`} />{/if}<div {...rest} bind:this={nativeElement} dir={config.direction}
   data-ant-card-root data-ant-card-loading={loading || undefined}
   data-ant-card-prefix={hasCustomPrefix ? prefixCls : undefined}
   data-ant-card-global={hasCustomPrefix ? rootPrefixCls : undefined}
+  data-ant-card-icon-prefix={iconPrefix === defaultIconPrefix ? undefined : iconPrefix}
   data-ant-contain-grid={containGrid === false ? 'false' : undefined}
   class={[
       prefixCls,
@@ -198,10 +206,10 @@
         {#if cardHasContent(extra)}<div class={[`${prefixCls}-extra`, classes.extra]}
           style={inlineStyleText(slots.extra) || undefined}>{@render value(extra)}</div>{/if}
       </div>
-      {#if tabList}<Tabs {...tabProps} data-ant-card-head-tabs items={tabs}
+      {#if tabList}<Tabs size={mergedSize === 'small' ? 'small' : 'large'} {...tabProps}
+        data-ant-card-head-tabs items={tabs}
         bind:activeKey={readTabKey, writeTabKey} defaultActiveKey={defaultActiveTabKey ?? tabProps.defaultActiveKey}
-        {tabBarExtraContent} size={tabProps.size ?? (mergedSize === 'small' ? 'small' : 'large')}
-        class={`${prefixCls}-head-tabs`} onChange={onTabChange} />{/if}
+        {tabBarExtraContent} class={`${prefixCls}-head-tabs`} onChange={onTabChange} />{/if}
     </div>
   {/if}
   {#if cardHasContent(cover)}<div class={[`${prefixCls}-cover`, classes.cover]}

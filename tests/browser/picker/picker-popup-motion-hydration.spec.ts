@@ -68,7 +68,15 @@ for (const sample of [
 
       await actSelectPopupMotion(page, 'picker', { type: 'end', target: 'popup', event: sample.end });
       await page.evaluate(advanceTreeSelectMotionFrames, 4);
-      await expect(popup).toHaveCount(0);
+      await expect(popup).toHaveAttribute('hidden');
+      await expect(popup).toHaveAttribute('inert');
+      expect(await popup.evaluate((node, before) => node === before, serverPopup)).toBe(true);
+      await expect(editor).toBeFocused();
+
+      await actSelectPopupMotion(page, 'picker', { type: 'open' });
+      await page.evaluate(advanceTreeSelectMotionFrames, 6);
+      await expect(popup).toHaveClass(new RegExp(`${sample.motion}-enter-active`));
+      expect(await popup.evaluate((node, before) => node === before, serverPopup)).toBe(true);
       await expect(editor).toBeFocused();
     }
     finally {

@@ -1,7 +1,8 @@
 import {
   DatePicker, generatePicker, RangePicker, TimePicker,
   type DatePickerMode, type DatePickerPanelContext,
-  type DatePickerTimeProps, type TimePickerMultipleProps, type TimeRangePickerProps
+  type DatePickerTimeProps, type FormValidateStatus, type RangePickerProps,
+  type TimePickerMultipleProps, type TimeRangePickerProps
 } from '@woodger/antd';
 import registry from '../../porting-registry';
 import { createRawSnippet } from 'svelte';
@@ -49,6 +50,28 @@ it('exports an adapter-bound picker family with opaque values at every public bo
       | null | undefined>();
   expectTypeOf<DatePickerPanelContext<OpaquePickerDate>['generateConfig']>()
     .toEqualTypeOf<typeof opaquePickerAdapter>();
+});
+
+it('exposes and renders the full visual status across generated picker variants', () => {
+  const Picker = generatePicker(opaquePickerAdapter);
+  type OptionalStatus = FormValidateStatus | undefined;
+
+  expectTypeOf<ComponentProps<typeof Picker>['status']>().toEqualTypeOf<OptionalStatus>();
+  expectTypeOf<ComponentProps<typeof Picker.RangePicker>['status']>()
+    .toEqualTypeOf<OptionalStatus>();
+  expectTypeOf<ComponentProps<typeof Picker.TimePicker<true>>['status']>()
+    .toEqualTypeOf<OptionalStatus>();
+
+  const calendar = render(Picker, { props: { status: 'success' } }).body;
+  const rangeProps = { status: 'validating' } satisfies RangePickerProps<OpaquePickerDate>;
+  const range = render<typeof Picker.RangePicker, typeof rangeProps>(
+    Picker.RangePicker, { props: rangeProps }
+  ).body;
+  const time = render(Picker.TimePicker<true>, { props: { multiple: true, status: 'success' } }).body;
+
+  expect(calendar).toContain('ant-picker-status-success');
+  expect(range).toContain('ant-picker-status-validating');
+  expect(time).toContain('ant-picker-status-success');
 });
 
 it('renders the generated week, year and time range panels from opaque values', () => {

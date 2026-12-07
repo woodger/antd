@@ -18,8 +18,9 @@ export type SelectStyle = CSSStyle;
 export type SelectPopupAlign = Omit<PopupSourceAlign, '_experimental'>;
 export type SelectPopupContent = string | number | boolean | null | undefined
   | Snippet<[origin: Snippet]> | readonly SelectPopupContent[];
-/** Pure producer is also called when closed popup; nullish result does not replace the menu. */
+/** Produces popup content, including while closed. A nullish result leaves the popup empty. */
 export type SelectPopupRender = (originMenu: Snippet) => SelectPopupContent;
+export type SelectPopupOverride = Snippet<[originMenu: Snippet]> | { render: SelectPopupRender; };
 type SelectControlSlots<Content> = Partial<Record<
   'root' | 'prefix' | 'suffix' | 'input' | 'placeholder' | 'content'
   | 'item' | 'itemContent' | 'itemRemove' | 'clear', Content
@@ -86,6 +87,17 @@ export interface SelectFlattenOption<
   group?: boolean;
 }
 
+type SelectOptionRenderArguments<Value extends string | number, OptionType extends object> = [
+  option: SelectFlattenOption<Value, OptionType>,
+  info: { index: number; }
+];
+
+/** A Snippet or a value-producing callback for a leaf option in the current list. */
+export type SelectOptionRender<Value extends string | number, OptionType extends object> =
+  Snippet<SelectOptionRenderArguments<Value, OptionType>> | {
+    render: (...args: SelectOptionRenderArguments<Value, OptionType>) => RenderEmptyContent;
+  };
+
 /** The names of the original options fields; empty strings use standard names. */
 export interface SelectFieldNames {
   value?: string;
@@ -131,8 +143,7 @@ export interface SelectOmittedTag<Value extends string | number = string, Label 
 export type SelectTagPlaceholder<Value extends string | number = string> = string | number
   | boolean | null | Snippet<[SelectOmittedTag<Value>[]]>;
 
-/** Label – Snippet with final text; contains value/index/onClose: undefined. */
-export type SelectTagInfo<Value extends string | number = string> = { label: Snippet } & ({
+type TagInfo<Value extends string | number, Label> = { label: Label; } & ({
   isMaxTag: false;
   value: Value;
   index: number;
@@ -147,6 +158,13 @@ export type SelectTagInfo<Value extends string | number = string> = { label: Sni
   closable: false;
   onClose?: undefined;
 });
+
+/** The Snippet receives a label it can render and the action for an ordinary tag. */
+export type SelectTagInfo<Value extends string | number = string> = TagInfo<Value, Snippet>;
+
+/** A producer receives the displayed label content and returns the tag body. */
+export type SelectTagRender<Value extends string | number, SnippetInfo = SelectTagInfo<Value>> =
+  Snippet<[SnippetInfo]> | { render: (info: TagInfo<Value, RenderEmptyContent>) => RenderEmptyContent; };
 
 /** General record Select and AutoComplete; its own record replaces parental. */
 export interface SelectConfig {
@@ -199,7 +217,8 @@ export interface SelectProps<
   EditorElement extends HTMLElement = HTMLInputElement
 > extends Omit<
   HTMLInputAttributes,
-  'value' | 'size' | 'class' | 'style' | 'prefix' | 'onchange' | 'oninput' | 'type' | keyof DOMAttributes<HTMLInputElement>
+  'value' | 'size' | 'class' | 'style' | 'prefix' | 'placeholder'
+    | 'onchange' | 'oninput' | 'type' | keyof DOMAttributes<HTMLInputElement>
 >, Omit<DOMAttributes<EditorElement | HTMLInputElement>, 'children' | 'onchange' | 'oninput'> {
   /** Root replaces the entire field, the input is an editor inside the standard field. */
   components?: SelectComponents<RootElement, EditorElement>;
@@ -226,6 +245,8 @@ export interface SelectProps<
   _autoWidth?: boolean;
   /** Blank list by default; tags can create values without options. */
   options?: readonly OptionType[];
+  /** Visible hint while empty. Text and numbers also supply the native editor placeholder. */
+  placeholder?: RenderEmptyContent;
   /** Displays the original fields value/label/options/groupLabel; the groups have one level. */
   fieldNames?: SelectFieldNames;
   /** The selected label from the raw option; an empty line uses the final fieldNames.label. */
@@ -235,10 +256,7 @@ export interface SelectProps<
   /** Pure display renderer; returned Snippet render as Svelte content. */
   labelRender?: (info: SelectLabelRenderInfo<Mode extends 'tags' ? Value | string : Value>) => RenderEmptyContent;
   /** Passive content of the item; the selected label and native option button are saved. */
-  optionRender?: Snippet<[
-    SelectFlattenOption<Mode extends 'tags' ? Value | string : Value, OptionType>,
-    { index: number }
-  ]>;
+  optionRender?: SelectOptionRender<Mode extends 'tags' ? Value | string : Value, OptionType>;
   mode?: Mode;
   /** Manageable visibility; onOpenChange provides request. Maintained bind:open. */
   open?: boolean;
@@ -290,8 +308,8 @@ export interface SelectProps<
   maxTagCount?: number | 'responsive';
   /** Content of the summary tag without the remove button; o addicted labels remain full. */
   maxTagPlaceholder?: SelectTagPlaceholder<Mode extends 'tags' ? Value | string : Value>;
-  /** Render of ordinary and consolidated tags in multiple/tags; single ignores Snippet. */
-  tagRender?: Snippet<[SelectTagInfo<Mode extends 'tags' ? Value | string : Value>]>;
+  /** Renders ordinary and overflow tags in multiple and tags mode. */
+  tagRender?: SelectTagRender<Mode extends 'tags' ? Value | string : Value>;
   /** Bind:value; multiple preserves Value[], tags also allows new string values. */
   value?: SelectValueModel<Value, Mode, LabelInValue> | null;
   /** Initial local value. Later prop changes do not reinitialize state. */
@@ -316,7 +334,7 @@ export interface SelectProps<
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
   /** @defaultValue false */
   allowClear?: boolean | SelectAllowClear;
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   onValueChange?: (value: SelectValueModel<Value, Mode, LabelInValue>
     | (Mode extends 'multiple' | 'tags' ? never : undefined)) => void;
   /** Receives the selected option copies. A free tag without a source option contributes {}. */

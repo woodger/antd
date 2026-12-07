@@ -162,7 +162,9 @@
   const requestedPlacement = $derived(
     placement ?? (direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
   );
-  let { virtual, ...nativeAttributes } = $derived(attributes);
+  let { virtual, placeholder, ...nativeAttributes } = $derived(attributes);
+  let placeholderText = $derived(typeof placeholder === 'string' || typeof placeholder === 'number'
+    ? String(placeholder) : undefined);
   let editorTabIndex = $derived(Object.hasOwn(attributes, 'tabindex') ? attributes.tabindex : tabIndex);
   let editorMaxLength = $derived(Object.hasOwn(attributes, 'maxlength')
     ? attributes.maxlength : maxLength);
@@ -203,7 +205,9 @@
   );
   let semanticSize = $derived(size ?? compact?.size ?? config.explicitComponentSize);
   let resolvedSize = $derived(semanticSize ?? config.componentSize);
-  let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
+  let resolvedStatus = $derived(
+    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+  );
   let effectiveShowSearch = $derived(showSearch ?? config.select?.showSearch);
   let controlId = $derived(id ?? field?.id ?? `ant-auto-complete-${generated}`);
   let searchConfig = $derived<AutoCompleteSearchConfig<OptionType>>(
@@ -298,21 +302,26 @@
     void semantics;
     return { mounted, content: popupRender ? popupRender(menu) : menu };
   });
-  let count = $derived(entries.length);
   let hydrated = $state(false);
   let visible = $derived(
     hydrated
     && !blocked
     && !readonly
-    && (open
-      ?? innerOpen)
-    && Boolean(
-      entries.length || notFoundContent
-    )
+    && (open ?? innerOpen)
+    && (entries.length > 0 || Boolean(notFoundContent))
   );
   let active = $state(-1);
-  let preview = $state<string>();
-  let searchText = $derived(visible && preview !== undefined ? preview : text);
+  let keyboardPreview = $state<string>();
+  let searchText = $derived.by(() => {
+    const candidate = keyboardPreview;
+    if (!visible || candidate === undefined || candidate === '') {
+      return text;
+    }
+
+    // The preview survives closing and can outlive the options that produced it.
+    const available = entries.some(entry => !entry.group && entry.value === candidate && !entry.data.disabled);
+    return available ? candidate : text;
+  });
   let focused = $state(false);
   let resolvedSuffix = $derived(resolveSelectSuffix({ suffix,
     suffixIcon: Object.hasOwn(componentProps, 'suffixIcon') ? suffixIcon : null,
@@ -416,7 +425,7 @@
   let matchedWidth = $derived(popupMatchSelectWidth ?? config.popupMatchSelectWidth ?? true);
   let realVirtual = $derived(effectiveVirtual !== false && matchedWidth !== false);
   let itemHeight = $derived(listItemHeight ?? tokens.token.controlHeight);
-  let listLabel = $derived(attributes['aria-label'] ?? attributes.placeholder ?? config.locale.searchText);
+  let listLabel = $derived(attributes['aria-label'] ?? placeholderText ?? config.locale.searchText);
   const popupRootStyle = $derived(
     resolveSelectPopupRootStyle(semantics.styles.popup.root, layer.zIndex, authoredPopupStyle)
   );
@@ -494,7 +503,7 @@
     const next = { value, open };
     if (next.value !== previous.value) {
       innerValue = next.value;
-      preview = undefined;
+      keyboardPreview = undefined;
     }
     if (next.open !== previous.open) {
       cancelClearClose();
@@ -503,14 +512,7 @@
     previous = next;
   });
   $effect(() => {
-    void text;
-    void count;
-    const expanded = visible;
-    untrack(() => {
-      preview = undefined;
-      if (expanded)
-        mounted = true;
-    });
+    if (visible) mounted = true;
   });
   $effect(() => {
     if (!popupVisible || !popup || !root) {
@@ -540,7 +542,11 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => visible); },
-      get dismissOnEscape() { return !customPopup || Boolean(menuElement); },
+      dismissOnEscape: event => {
+        const started = editorKeydowns.get(event);
+        editorKeydowns.delete(event);
+        return started?.visible !== false && (!customPopup || Boolean(menuElement));
+      },
       // Deliver the native mousedown before canceling its focus action.
       preserveFocus: event => event.target !== node && !onMouseDown && preservesPopupFocus(event),
       anchorWidthVariable,
@@ -637,15 +643,15 @@
     active = index;
     const entry = optionList.items[index]?.item;
     notifyActive(entry?.value ?? null);
-    if (keyboard) optionList.scrollActive(index);
+    if (keyboard) {
+      optionList.scrollActive(index);
+      if (backfill && entry?.value !== undefined) keyboardPreview = entry.value;
+    }
   }
 
   function moveActive(rows: readonly SelectOptionListItem<Entry>[], index: number, offset: -1 | 1) {
     const entries = rows.map(row => row.item);
     activate(autoCompleteNext(entries, index, offset), true);
-    if (backfill) {
-      preview = optionList.items[active]?.item.value;
-    }
   }
 
   function reservePointerUpdate() {
@@ -786,7 +792,7 @@
   }
 
   function editQuery(next: string, componentInput = false) {
-    preview = undefined;
+    keyboardPreview = undefined;
     if (next !== text) {
       const search = searchConfig;
       const notifySearch = search.onSearch;
@@ -850,7 +856,7 @@
       return;
     }
 
-    preview = undefined;
+    keyboardPreview = undefined;
     scheduleClose(Boolean(pendingPointerUpdate));
     if (!overridden) editor?.focus({ preventScroll: true });
   }
@@ -887,72 +893,108 @@
       notifySearch?.call(search, '');
     }
 
-    if (!componentDestroyed) preview = undefined;
+    if (!componentDestroyed) keyboardPreview = undefined;
   }
+  const editorKeydowns = new WeakMap<KeyboardEvent, {
+    visible: boolean;
+    onKeyDown: typeof onKeyDown;
+  }>();
   const editorEscapes = new WeakSet<KeyboardEvent>();
+
+  function takeEditorKeydown(event: KeyboardEvent) {
+    const started = editorKeydowns.get(event);
+    // The document listener also needs to know if Escape started with the editor closed.
+    if (event.key !== 'Escape' || started?.visible !== false) editorKeydowns.delete(event);
+    return started;
+  }
+
+  function isEditorOpenKey(event: KeyboardEvent) {
+    if (event.ctrlKey || event.altKey || event.metaKey || !event.keyCode) {
+      return false;
+    }
+
+    return event.code !== 'Semicolon' && event.code !== 'Equal' && !/^F(?:[1-9]|1[0-2])$/.test(event.key)
+      && !['Escape', 'Shift', 'Backspace', 'Tab', 'Meta', 'OS', 'Alt', 'Control', 'CapsLock',
+        'ContextMenu', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key);
+  }
+
+  function confirmActiveOption(
+    event: KeyboardEvent,
+    rows: readonly SelectOptionListItem<Entry>[],
+    index: number
+  ) {
+    const option = rows[index]?.item;
+    if (!option || option.group || option.data.disabled) {
+      scheduleClose();
+      return;
+    }
+
+    event.preventDefault();
+    choose(option);
+  }
+
   function handleKeydown(event: KeyboardEvent) {
+    if (componentDestroyed) {
+      return;
+    }
+
+    // A committed owner update applies to the list, while this key keeps its original root action.
+    const wasVisible = visible;
+    editorKeydowns.set(event, { visible: wasVisible, onKeyDown });
+    const { key } = event;
+    const arrow = key === 'ArrowDown' || key === 'ArrowUp';
+    const textarea = editor instanceof HTMLTextAreaElement;
     const alreadyPrevented = event.defaultPrevented;
-    if (visible && !(editor instanceof HTMLTextAreaElement)
-      && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+    if (wasVisible && !textarea && arrow) {
       event.preventDefault();
     }
     onInputKeyDown?.(event);
-    if (alreadyPrevented || event.isComposing || blocked || readonly || visible && event.cancelBubble) {
+    if (componentDestroyed || alreadyPrevented || event.isComposing || blocked || readonly
+      || (wasVisible && event.cancelBubble)) {
       return;
     }
-    if (visible && customPopup && !menuElement) {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') event.preventDefault();
+    if (!wasVisible && arrow) {
+      if (!textarea) requestOpen(true);
       return;
     }
-    const platformOffset = visible ? selectPlatformKeyOffset(event) : 0;
+    if (wasVisible && customPopup && !menuElement) {
+      if (arrow) event.preventDefault();
+      return;
+    }
+
+    if ((!wasVisible && (key === 'Enter' || key === ' ')) || isEditorOpenKey(event)) {
+      requestOpen(true);
+    }
+    if (componentDestroyed || !wasVisible || blocked || readonly) {
+      return;
+    }
+
+    const platformOffset = selectPlatformKeyOffset(event);
     if (platformOffset) {
       moveActive(optionList.items, active, platformOffset);
       return;
     }
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (!visible) {
-        if (!(editor instanceof HTMLTextAreaElement))
-          requestOpen(true);
-        return;
-      }
+    if (arrow) {
       event.preventDefault();
-      const rows = optionList.items;
-      const up = event.key === 'ArrowUp';
-      moveActive(rows, active < 0 && up ? rows.length : active, up ? -1 : 1);
+      moveActive(optionList.items, active, key === 'ArrowUp' ? -1 : 1);
     }
-    else if ((event.key === 'Enter' || event.key === 'Tab') && visible && !enterLock) {
-      const option = optionList.items[active]?.item;
-      if (event.key === 'Enter')
-        enterLock = true;
-      if (option && !option.group && !option.data.disabled) {
-        event.preventDefault();
-        choose(option);
-      }
-      else {
-        requestOpen(false);
-      }
+    else if ((key === 'Enter' && !enterLock) || key === 'Tab') {
+      if (key === 'Enter') enterLock = true;
+      confirmActiveOption(event, optionList.items, active);
     }
-    else if (event.key === 'Escape' && visible) {
+    else if (key === 'Escape') {
       editorEscapes.add(event);
-    }
-    else if ((event.key === 'Enter' || event.key === ' ') && !visible) {
-      requestOpen(true);
-    }
-    else if (!event.ctrlKey && !event.altKey && !event.metaKey && event.keyCode
-      && event.code !== 'Semicolon' && event.code !== 'Equal' && !/^F(?:[1-9]|1[0-2])$/.test(event.key)
-      && !['Escape', 'Shift', 'Backspace', 'Tab', 'Meta', 'OS', 'Alt', 'Control', 'CapsLock',
-        'ContextMenu', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
-      requestOpen(true);
     }
   }
   function defaultRootKeydown(event: KeyboardEvent) {
+    const started = takeEditorKeydown(event);
+    const notify = started ? started.onKeyDown : onKeyDown;
     if (!editorEscapes.delete(event)) {
-      onKeyDown?.(event);
+      notify?.(event);
       return;
     }
 
-    preview = undefined;
-    dismissSelectEditorEscape(event, onKeyDown, () => {
+    dismissSelectEditorEscape(event, notify, () => {
       if (!componentDestroyed) requestOpen(false);
     });
   }
@@ -961,7 +1003,6 @@
     const state = committedComponentState;
     focused = false;
     enterLock = false;
-    preview = undefined;
     const target = event.relatedTarget;
     const press = componentDestroyed ? undefined : popupPress?.pressRegion(state.popup);
     if (press !== 'content' && (!state.customPopup || !(target instanceof Node && state.popup?.contains(target)))) {
@@ -986,18 +1027,17 @@
     }
     focused = false;
     enterLock = false;
-    preview = undefined;
     if (popupPress?.pressRegion(popup) !== 'content' && !scheduleBlurClose()) {
       requestOpen(false);
     }
   }
 
-  function scheduleBlurClose() {
+  function scheduleBlurClose(owner?: HTMLElement) {
     if (componentDestroyed) {
       return false;
     }
 
-    const selector = root;
+    const selector = owner ?? root;
     if (!selector?.isConnected) {
       return false;
     }
@@ -1063,7 +1103,7 @@
     queueMicrotask(() => {
       if (!event.defaultPrevented && editor?.isConnected) {
         innerValue = defaultValue;
-        preview = undefined;
+        keyboardPreview = undefined;
         innerOpen = false;
         editor.value = text;
       }
@@ -1075,7 +1115,7 @@
       id: controlId,
       value: searchText,
       name: name ?? field?.name,
-      placeholder: attributes.placeholder,
+      placeholder: placeholderText,
       ...(maxLength !== undefined ? { maxlength: editorMaxLength } : {}),
       ...selectEditorAutofocusAttributes(editorAutoFocus),
       ...(tabIndex !== undefined ? { tabindex: editorTabIndex } : {}),
@@ -1174,16 +1214,18 @@
   }
   function componentRootBlur(event: FocusEvent) {
     // The default root uses the same teardown guard as merged custom callbacks.
-    if ((event.currentTarget as Element | null)?.isConnected === false || isPopupEvent(event)) {
+    const owner = event.currentTarget;
+    if ((owner instanceof Element && !owner.isConnected) || isPopupEvent(event)) {
       return;
     }
     const state = committedComponentState;
+    // Focusout can reach the native root while its reactive state is being disposed.
+    const selector = owner instanceof HTMLElement ? owner : undefined;
     focused = false;
     enterLock = false;
-    preview = undefined;
     if (state.visible && popupPress?.pressRegion(state.popup) !== 'content'
       && !(event.relatedTarget instanceof Node && state.popup?.contains(event.relatedTarget))
-      && !scheduleBlurClose()) {
+      && !scheduleBlurClose(selector)) {
       scheduleClose();
     }
     if (!state.blocked) {
@@ -1198,7 +1240,6 @@
     if (componentInputBlurBlocked) {
       focused = false;
       enterLock = false;
-      preview = undefined;
       return;
     }
     componentRootBlur(event);
@@ -1214,45 +1255,40 @@
   }
   function componentRootKeydown(event: KeyboardEvent) {
     const state = committedComponentState;
-    if (cancelledComponentInputKeys.has(event)) {
-      state.onKeyDown?.(event);
+    const started = takeEditorKeydown(event);
+    const notify = started ? started.onKeyDown : state.onKeyDown;
+    if (componentDestroyed || cancelledComponentInputKeys.delete(event)) {
+      notify?.(event);
       return;
     }
-    const enter = event.key === 'Enter', space = event.key === ' ';
-    if ((enter || space) && !state.visible) requestComponentOpen(true, state.visible);
-    if (state.visible && (!enter || !enterLock) && !space) {
+
+    const wasVisible = started?.visible ?? state.visible;
+    const enter = event.key === 'Enter';
+    const space = event.key === ' ';
+    if ((enter || space) && !wasVisible) requestComponentOpen(true);
+    if (wasVisible && !state.blocked && !state.readonly && (!enter || !enterLock) && !space) {
       if (enter) enterLock = true;
       if (state.customPopup && !menuElement) {
-        state.onKeyDown?.(event);
+        notify?.(event);
         return;
       }
       const rows = state.rows;
-      const canUsePlatformKey = !state.blocked && !state.readonly && !event.isComposing;
-      const platformOffset = canUsePlatformKey ? selectPlatformKeyOffset(event) : 0;
+      const platformOffset = event.isComposing ? 0 : selectPlatformKeyOffset(event);
       if (platformOffset) {
         moveActive(rows, state.active, platformOffset);
       }
       else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        const up = event.key === 'ArrowUp';
-        moveActive(rows, state.active < 0 && up ? rows.length : state.active, up ? -1 : 1);
+        moveActive(rows, state.active, event.key === 'ArrowUp' ? -1 : 1);
       }
       else if (enter || event.key === 'Tab') {
-        const option = rows[state.active]?.item;
-        if (option && !option.group && !option.data.disabled) {
-          event.preventDefault();
-          choose(option);
-        }
-        else {
-          requestComponentOpen(false, state.visible);
-        }
+        confirmActiveOption(event, rows, state.active);
       }
       else if (event.key === 'Escape') {
         event.stopPropagation();
-        preview = undefined;
         scheduleClose();
       }
     }
-    state.onKeyDown?.(event);
+    notify?.(event);
   }
   function componentRootKeyup(event: KeyboardEvent) {
     if (event.key === 'Enter') enterLock = false;
@@ -1261,22 +1297,27 @@
   let componentComposing = false;
   const cancelledComponentInputKeys = new WeakSet<KeyboardEvent>();
   function componentInputKeydown(event: KeyboardEvent) {
+    if (componentDestroyed) {
+      return;
+    }
+
     const state = committedComponentState;
+    editorKeydowns.set(event, { visible: state.visible, onKeyDown: state.onKeyDown });
     const rawTextarea = customInput?.registration instanceof HTMLTextAreaElement;
-    if (!rawTextarea && state.visible && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) event.preventDefault();
+    if (!rawTextarea && state.visible && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+      event.preventDefault();
+    }
     onInputKeyDown?.(event);
-    if (event.isComposing || componentComposing || state.blocked || state.readonly) {
+    const current = committedComponentState;
+    if (componentDestroyed || event.isComposing || componentComposing || current.blocked || current.readonly) {
       cancelledComponentInputKeys.add(event);
       return;
     }
     if (rawTextarea && !state.visible && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       return;
     }
-    if (!event.ctrlKey && !event.altKey && !event.metaKey && event.keyCode
-      && event.code !== 'Semicolon' && event.code !== 'Equal' && !/^F(?:[1-9]|1[0-2])$/.test(event.key)
-      && !['Escape', 'Shift', 'Backspace', 'Tab', 'Meta', 'OS', 'Alt', 'Control', 'CapsLock',
-        'ContextMenu', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
-      requestComponentOpen(true, state.visible);
+    if (isEditorOpenKey(event)) {
+      requestComponentOpen(true);
     }
   }
   function componentInputPaste(event: ClipboardEvent) {
@@ -1322,7 +1363,7 @@
     void semantics;
     void resolvedSuffix;
     void displayLabel;
-    const { placeholder: _placeholder, tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
+    const { tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
       ...remaining } = nativeAttributes;
     const generated = { ...remaining,
       ...(localDirection !== undefined && remaining.dir === undefined ? { dir: localDirection } : {}),
@@ -1357,7 +1398,7 @@
       'aria-controls': visible ? `${controlId}_list` : undefined,
       'aria-activedescendant': visible ? `${controlId}_list_${active}` : undefined };
     const own = ownComponentProps(inputSlot);
-    const fallback = typeof inputSlot === 'object' ? { placeholder: attributes.placeholder } : {};
+    const fallback = typeof inputSlot === 'object' ? { placeholder: placeholderText } : {};
     const attrs = mergeSelectComponentAttributes<Record<string, unknown>>(
       {},
       { ...fallback, ...generated },
@@ -1372,7 +1413,7 @@
     return own && Object.hasOwn(own, 'style') ? Reflect.get(own, 'style') as SelectStyle | undefined : semantics.styles.input;
   }
   function componentDefaultRootAttributes() {
-    const { placeholder: _placeholder, tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
+    const { tabindex: _tabindex, maxlength: _maxlength, autofocus: _autofocus,
       onpaste: _onpaste, oncompositionstart: _oncompositionstart, oncompositionend: _oncompositionend,
       ...remaining } = nativeAttributes;
     return { ...Object.fromEntries(Object.entries(remaining).filter(([key]) => !key.startsWith('aria-'))),
@@ -1587,6 +1628,7 @@
     class={[`${prefix}-item ${prefix}-item-group`, entry.data.className as string | undefined]}
     {title} {@attach info.attach}><RenderContent value={content} /></div>
   {:else}
+    {@const optionForRender = entry as SelectFlattenOption<string, OptionType>}
     {@const rowStyle = createSelectStyle(() => mergeSelectStyle(semantics.styles.popup.listItem, entry.data.style))}
     {@const initialRowStyle = untrack(rowStyle.initialStyle)}
     {@const menuIcon = resolveSelectMenuIcon(menuItemSelectedIcon, config.select?.menuItemSelectedIcon, null,
@@ -1625,7 +1667,8 @@
         }}
       onclick={() => choose(entry)}>
       <span class={componentTheme.className ? `${prefix}-item-option-content` : undefined}>
-        {#if optionRender}{@render optionRender(entry as SelectFlattenOption<string, OptionType>, { index })}
+        {#if typeof optionRender === 'function'}{@render optionRender(optionForRender, { index })}
+        {:else if optionRender}<RenderContent value={optionRender.render(optionForRender, { index })} />
         {:else}<RenderContent value={content} />{/if}
       </span>{#if menuIcon.visible}<span {...{ class: `${prefix}-item-option-state`, unselectable: 'on', 'aria-hidden': 'true', style: 'user-select: none;', onmousedown: menuMouseDown }}>{#if menuIcon.fallback}<span class={`${prefix}-item-option-state-icon`}><RenderContent value={menuIcon.content} /></span>{:else}<RenderContent value={menuIcon.content} />{/if}</span>{/if}
     </button>
@@ -1637,7 +1680,10 @@
     bind:listElement={menuElement}
     {direction} {showScrollBar} activeIndex={active} ariaLabel={listLabel}
     onScroll={onPopupScroll} />
-{:else}<div bind:this={menuElement} class={`${prefix}-item-empty`} role="listbox" id={`${controlId}_list`} aria-label={listLabel}>{#if typeof notFoundContent === 'function'}{@render notFoundContent()}{:else}{notFoundContent ?? ''}{/if}</div>{/if}
+{:else}
+  <div bind:this={menuElement} class={`${prefix}-item-empty`} role="listbox"
+    id={`${controlId}_list`} aria-label={listLabel}><RenderContent value={notFoundContent} /></div>
+{/if}
 {/snippet}
 
 {#snippet downIcon()}<SelectIcon name="down" />{/snippet}
@@ -1665,9 +1711,7 @@
       {@attach popupStyle.attach}
       {@attach popupMotion.attach}
       {@attach portal}
-      aria-label={attributes['aria-label']
-          ?? attributes.placeholder
-          ?? config.locale.searchText}>
+      aria-label={listLabel}>
       <SelectPopupContent value={view.content} origin={menu} active={visible} isolate={Boolean(popupRender)} />
     </div>
   {/if}
@@ -1726,7 +1770,7 @@
           title={selectedTitle}><RenderContent value={displayLabel} /></div>
         {:else}<RenderContent value={displayLabel} />{/if}
       {:else}{@const placeholderStyle = createSelectStyle(() => mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))}{@const initialPlaceholderStyle = untrack(placeholderStyle.initialStyle)}<div data-ant-auto-complete-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]}
-          {...selectStyleAttributes(mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} style={initialPlaceholderStyle} {@attach placeholderStyle.attach}>{attributes.placeholder}</div>
+          {...selectStyleAttributes(mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} style={initialPlaceholderStyle} {@attach placeholderStyle.attach}><RenderContent value={placeholder} /></div>
       {/if}<input {...nativeAttributes} {...input.attributes} use:register data-ant-auto-complete-input
         class={[`${prefix}-input`, semantics.classes.input]} type="text" />
     {/if}

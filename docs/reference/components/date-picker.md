@@ -202,8 +202,12 @@ can accept `defaultOpenValue`. Root DatePicker passes
 Its type is exported as `TimePickerMultipleProps`. For `mount` and
 `render`, use `Picker.TimePicker<true>`.
 
-`maxTagCount` accepts a number or `'responsive'`. `tagRender` receives
-the label, Day.js object, `disabled`, `closable`, and `onClose`.
+`maxTagCount` accepts a number or `'responsive'`. `tagRender` accepts a
+Snippet or a descriptor with `render(info)` for ordinary selected tags.
+Both forms receive the formatted label, original date object, `disabled`,
+`closable`, and `onClose`. A producer can return composed content or an
+empty value. The picker renders the overflow count. Generated pickers
+pass through the original adapter value. [React tag measurements](../../../tests/reference/ant-design-picker-tag-producer-reference.json)
 `removeIcon` changes the remove button's contents. The field keeps
 `id`, `name`, and its accessible name. ArrowDown moves focus into
 the panel. FormData receives comma-separated value strings,
@@ -249,7 +253,9 @@ callback, or an object `{ format: 'YYYY-MM-DD', type: 'mask' }`.
 Without `type`, the object acts like a format string. A callback in the
 first position makes the editor read-only, including with
 `inputReadOnly={false}`. Date defaults to `YYYY-MM-DD` and
-showTime to `YYYY-MM-DD HH:mm:ss`. Parsing is strict, so overflow and
+showTime to `YYYY-MM-DD HH:mm:ss`. An empty locale format uses the active
+mode's default for display and manual input in DatePicker and RangePicker.
+An explicit `format` takes precedence. Parsing is strict, so overflow and
 invalid leap days are rejected. Invalid text preserves `value` and
 reverts on blur. With `preserveInvalidOnBlur`, the editor keeps that text
 and reports `aria-invalid="true"` for as long as it remains invalid.
@@ -287,7 +293,13 @@ endpoints. For example,
 `picker="month"` and `picker="year"` are supported on DatePicker
 and RangePicker. Their default formats are `YYYY-MM` and `YYYY`.
 Placeholders and formats come from their locale fields. Explicit
-`format` takes precedence. `showTime` is ignored in both modes.
+`format` and `placeholder` take precedence. After locale inheritance, an
+empty or missing period label uses the date label. When the period's pair
+of placeholders is missing, the range uses the date labels. An explicit
+empty `placeholder` hides the hint.
+[React placeholder measurements](../../../tests/reference/ant-design-picker-placeholder.json)
+
+`showTime` is ignored in both modes.
 `needConfirm` defaults to `false`, and explicit confirmation
 calls `onOk` before `onChange`. Period selection preserves hidden
 day and month with upstream Day.js clamping. For example, January
@@ -509,9 +521,8 @@ all 47 fields of `en_US` with unmodified React behavior. The
 manifest contains two independent CSR runs, each with four
 owners, 122 actions, and 126 states, plus eight closed SSR
 serializations per run. Complete source parts are kept in gzip.
-These comparisons retain the documented adaptation boundaries
-for React's retained popup, native input focus hooks, and
-Svelte Snippet lifecycle. [Render hook tests](../../../tests/browser/picker/date-picker-render-hooks.spec.ts) ·
+These comparisons record the native input focus hooks and the
+lifecycle of Svelte snippets. [Render hook tests](../../../tests/browser/picker/date-picker-render-hooks.spec.ts) ·
 [React reference](../../../tests/browser/fixtures/ant-design-date-picker-render-hooks-facts.json) · [Upstream manifest](../../../tests/browser/fixtures/ant-design-date-picker-render-hooks-source-manifest.json)
 
 Preset and transition captures contain 19 profiles, 181 actions,
@@ -520,9 +531,8 @@ each profile. The complete raw parts are retained without
 transformation. These comparisons use the native `HTMLInput` focus and
 blur handlers and the third `onCalendarChange` argument `{source}`. The
 composite focus callbacks are checked in the [focus tests](../../../tests/browser/picker/picker-focus.spec.ts).
-The removable native popup and Snippet lifecycle adapt the
-retained React popup. Browser tests record these boundaries
-separately. In 13 transition profiles, the initial unfocused
+Both pickers keep the visited popup mounted and hidden between openings.
+In 13 transition profiles, the initial unfocused
 caret at the end of the text has direction `none` in Svelte
 and `forward` in React. After interaction, direction is compared
 strictly. [Upstream preset captures](../../../tests/browser/fixtures/ant-design-date-picker-presets-source-manifest.json) ·
@@ -605,6 +615,10 @@ directly, for example `value={form.values.when}` and
 `onFinish` gets the Day.js object and `resetFields` restores the
 initial value. The consumer handles wire-format conversion,
 as upstream.
+
+DatePicker and RangePicker, including generated pickers, accept `error`,
+`warning`, `success`, `validating`, and `''` in `status`. Omission and `''`
+inherit the FormItem status. [Form status and feedback](../forms.md#status-and-feedback-icons)
 
 Enter opens or commits valid input. ArrowDown moves focus
 to the calendar. Arrows, PageUp, PageDown, Home, and End
@@ -720,8 +734,8 @@ if the date request removed the field.
 ### Semantic styling and provider settings
 
 DatePicker and RangePicker accept `prefix`, `classNames`, and
-`styles`. `prefix` renders a string, number, or Snippet
-before the editor. `classNames` and `styles` support `root`,
+`styles`. `prefix` renders text, numbers, snippets, or nested readonly
+arrays before the editor. `classNames` and `styles` support `root`,
 `prefix`, `input`, `suffix`, and `popup` roles `root`, `header`,
 `body`, `content`, `item`, `footer`, and `container`. A string
 `popup` applies to `popup.root`. `style` and `styles` accept CSS
@@ -747,7 +761,8 @@ omitted setting. An explicit object, including `{}`, replaces
 the parent setting in full.
 [Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
-`allowClear` accepts a boolean or `{ clearIcon }`. The local
+`allowClear` accepts a boolean or `{ clearIcon }`. The icon accepts the
+same content as `prefix`. The local
 value overrides the provider. When enabled, a local icon
 takes precedence and an omitted icon inherits. Clearing is
 enabled by default. The button retains an accessible name
@@ -757,13 +772,23 @@ DatePicker and RangePicker support `suffixIcon`. The local prop
 overrides `ConfigProvider.datePicker.suffixIcon`. `true` or
 `undefined` shows the calendar and Form feedback.
 `null`, `false`, and the empty string hide the entire suffix.
-A string, number including 0, or Snippet replaces the
-generated suffix and feedback. TimePicker and TimeRangePicker
+Text, a number including 0, a snippet, or a nested readonly array replaces
+the generated suffix and feedback. TimePicker and TimeRangePicker
 follow the same rules with a clock and
 `ConfigProvider.timePicker`. RangePicker uses shared
 `datePicker` configuration for the icon and `rangePicker`
 for existing `class`, `style`, `variant`, and `separator`.
 Suffix updates preserve the field and focus.
+
+`prevIcon`, `nextIcon`, `superPrevIcon`, and `superNextIcon` customize
+the calendar navigation buttons. These icons and `removeIcon` for multiple
+selections accept the same content as `prefix`.
+[React comparison and hydration](../../../tests/browser/input/input-affix-content.spec.ts)
+
+`ConfigProvider.iconPrefixCls` sets the namespace for the default calendar,
+clear, range separator, and multiple selection remove icons. The separator
+mirrors in RTL. A live prefix change preserves the focused editor, its text,
+and its selection. [Icon measurements](../../../tests/reference/ant-design-picker-icon-prefix.json)
 
 Semantic style updates preserve the field and open panel DOM,
 focus, selection, and draft. Slot precedence is compared with
@@ -866,9 +891,28 @@ bottom left. Numeric offsets are in pixels. Percentage
 is subtracted from the field's position and uses the field
 size. `overflow` governs flipping and shifting, and
 `htmlRegion` sets the area to check. With default settings,
-the panel also shifts inside the viewport when its size
-allows. Alignment respects scroll-container bounds and the
-panel stays in the browser's top layer.
+the panel also shifts inside the viewport when its size allows.
+The panel paints in the browser's top layer and uses its
+portal container's clipping bounds.
+
+The default panel takes its coordinate plane from `body`. CSS zoom
+on a local ancestor changes the field's painted bounds. The panel
+uses the body's scale and transform, or those of the explicit portal
+container. A live scale change preserves the panel node, focus, and
+text selection in authored content.
+[React measurements](../../../tests/reference/ant-design-picker-document-plane-reference.json) ·
+[Browser tests](../../../tests/browser/picker/picker-document-plane.spec.ts)
+
+When a panel is taller than the viewport, the default portal or a container
+of `body` or `documentElement` uses document positioning. The page can scroll
+to its lower controls by wheel or keyboard focus, even on a scaled page
+that fits entirely before opening. The extra scroll range lasts until the
+panel closes.
+With vertical adjustment enabled, a placement above the start of the document
+is shifted into the document. Ant Design 6.6.8 can flip the panel above that
+boundary at the bottom of a short page, clipping the upper controls.
+[React measurements](../../../tests/reference/ant-design-picker-document-scroll-reference.json) ·
+[Browser tests](../../../tests/browser/picker/picker-document-scroll.spec.ts)
 
 If the map has an entry for current `placement`, new offsets
 apply on the next measurement, for example after field
@@ -891,13 +935,19 @@ An explicit `undefined` or empty string turns off the named transition.
 `ConfigProvider.theme.token.motion` set to `false` skips the active
 animation after preparing the panel.
 
-The panel handles `appear`, `enter`, and `leave`. On close, the panel
-becomes inert and is removed after leave. Built-in calendars and time columns
-keep the last displayed period, mode, and selection during leave. Updates to
-the owner's values reach the editor immediately and the panel on reopen.
-Reopening during leave keeps the same panel and footer state. Reopening
-after removal creates a new panel. rc-trigger retains its visited panel
-after leave. [Closing view measurements](../../../tests/reference/ant-design-picker-leave-view-reference.json)
+The panel handles `appear`, `enter`, and `leave`. A closed picker mounts its
+panel on the first opening. Closing makes the panel inert. After leave, it
+stays mounted with the picker's `*-dropdown-hidden` class and releases
+positioning resources. Built-in calendars and time columns keep the displayed
+period, mode, and selection during leave and while hidden. Reopening reuses
+the panel and preserves footer input text and selection while the portal
+target stays the same. Owner value updates reach the editor immediately.
+[Closing view measurements](../../../tests/reference/ant-design-picker-leave-view-reference.json) ·
+[Popup retention measurements](../../../tests/reference/ant-design-picker-popup-retention-reference.json)
+
+An inline panel inside an HTML form moves outside that form after leave.
+Footer controls that inherit their form owner stay out of submission and
+native validation until reopening returns the panel to its original position.
 
 When the owner sets `open={false}` after a datetime panel selection,
 `needConfirm` restores the accepted value and reports the draft reset.
@@ -908,3 +958,22 @@ An initially open picker renders its hidden panel shell on the server.
 The client makes it visible after hydration. The tests check the panel
 and editor DOM identities, caret, callback order, and placement during
 motion. [Browser comparison](../../../tests/browser/picker/picker-popup-motion.spec.ts) · [Strict hydration](../../../tests/browser/picker/picker-popup-motion-hydration.spec.ts) · [Package SSR](../../../tests/package/picker/picker-popup-motion.ssr.test.ts)
+
+#### Retained panel content
+
+While closed, all four pickers retain the confirmation state, replacement
+panel values and locale, rendered time restrictions, and the inner container's
+semantic class and style. A range also retains the layout for the displayed
+picker mode and direction. Those inputs refresh when the panel reopens.
+
+The popup and panel prefix, popup root and footer styles, calendar cell
+styles, and confirmation button snippet and label follow the current context.
+A new `disabledDate` applies immediately to built-in calendar cells and the
+calendar's Today or Now action. Mounted Svelte snippets keep their own
+reactive dependencies.
+
+On reopen, Svelte revalidates the selection against the latest rules.
+Ant Design 6.6.8 can retain an enabled OK button when the same selection
+has since become unavailable.
+[React measurements](../../../tests/reference/ant-design-picker-retained-render-reference.json) ·
+[Browser comparison](../../../tests/browser/picker/picker-retained-render.spec.ts)

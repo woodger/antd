@@ -7,7 +7,8 @@
     "source": "package/dist/antd.min.js; runtime CSS-in-JS; React 18.3.1; inherited global-token typography/color; public consumer APIs and ConfigProvider.renderEmpty",
     "operation": "Open each actual public consumer and compare custom scalars/nodes/arrays, falsy OR/default vs Table.filter nullish fallback, local override, nested provider replacement and AutoComplete exclusion",
     "nativeBoundary": "Without renderEmpty, existing native localized text/loading/defaults remain. With renderEmpty, source default simple/small Empty is used after falsy output; Table.filter uses its own localized 24px image. Table empty snippet represents locale.emptyText. Callback scheduling is consumption-driven, except Transfer derives locale at root; React render counts and native popup/table DOM/open state are not compared. Empty native ARIA/paint/responsive contracts remain. Visibility/blank slots normalize to an empty array. Local zero Select/TreeSelect stays visible and is compared against fresh pre-migration library revision 8847e8d rather than source popup suppression.",
-    "scope": "Current consumers only; deprecated List cases removed. Retained raw measurements unchanged."
+    "scope": "Current consumers only. Existing measurements outside AutoComplete and Mentions are retained.",
+    "comboboxOperation": "Reopen each local and global case with public props and type @missing in Mentions to trigger a real empty list. Record visible blank panels separately from hidden panels."
   },
   "viewport": {
     "width": 1000,
@@ -760,61 +761,146 @@
       "name": "Mentions-text",
       "component": "Mentions",
       "renderer": "text",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "Global Mentions",
+          "empty": []
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-snippet",
       "component": "Mentions",
       "renderer": "snippet",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "Global customEmpty global action 0",
+          "empty": []
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-array",
       "component": "Mentions",
       "renderer": "array",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "Global Mentions|0Global customEmpty global action 0|end",
+          "empty": []
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-false",
       "component": "Mentions",
       "renderer": "false",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "No data",
+          "empty": [
+            {
+              "normal": true,
+              "small": true,
+              "description": "No data",
+              "imageHeight": "35px"
+            }
+          ]
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-null",
       "component": "Mentions",
       "renderer": "null",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "No data",
+          "empty": [
+            {
+              "normal": true,
+              "small": true,
+              "description": "No data",
+              "imageHeight": "35px"
+            }
+          ]
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-undefined",
       "component": "Mentions",
       "renderer": "undefined",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "No data",
+          "empty": [
+            {
+              "normal": true,
+              "small": true,
+              "description": "No data",
+              "imageHeight": "35px"
+            }
+          ]
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-zero",
       "component": "Mentions",
       "renderer": "zero",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "No data",
+          "empty": [
+            {
+              "normal": true,
+              "small": true,
+              "description": "No data",
+              "imageHeight": "35px"
+            }
+          ]
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-true",
       "component": "Mentions",
       "renderer": "true",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": true
     },
     {
       "name": "Mentions-empty",
       "component": "Mentions",
       "renderer": "empty",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "No data",
+          "empty": [
+            {
+              "normal": true,
+              "small": true,
+              "description": "No data",
+              "imageHeight": "35px"
+            }
+          ]
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-empty-array",
       "component": "Mentions",
       "renderer": "empty-array",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": true
     },
     {
       "name": "Table-text",
@@ -1059,61 +1145,71 @@
       "name": "AutoComplete-text",
       "component": "AutoComplete",
       "renderer": "text",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-snippet",
       "component": "AutoComplete",
       "renderer": "snippet",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-array",
       "component": "AutoComplete",
       "renderer": "array",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-false",
       "component": "AutoComplete",
       "renderer": "false",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-null",
       "component": "AutoComplete",
       "renderer": "null",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-undefined",
       "component": "AutoComplete",
       "renderer": "undefined",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-zero",
       "component": "AutoComplete",
       "renderer": "zero",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-true",
       "component": "AutoComplete",
       "renderer": "true",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-empty",
       "component": "AutoComplete",
       "renderer": "empty",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-empty-array",
       "component": "AutoComplete",
       "renderer": "empty-array",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "Select-local-null",
@@ -1367,35 +1463,55 @@
       "component": "Mentions",
       "renderer": "text",
       "local": "null",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": true
     },
     {
       "name": "Mentions-local-zero",
       "component": "Mentions",
       "renderer": "text",
       "local": "zero",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "0",
+          "empty": []
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-local-empty",
       "component": "Mentions",
       "renderer": "text",
       "local": "empty",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": true
     },
     {
       "name": "Mentions-local-text",
       "component": "Mentions",
       "renderer": "text",
       "local": "text",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "Local empty",
+          "empty": []
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Mentions-local-snippet",
       "component": "Mentions",
       "renderer": "text",
       "local": "snippet",
-      "snapshot": []
+      "snapshot": [
+        {
+          "text": "Local custom",
+          "empty": []
+        }
+      ],
+      "popupVisible": true
     },
     {
       "name": "Table-local-snippet",
@@ -1414,21 +1530,24 @@
       "component": "AutoComplete",
       "renderer": "text",
       "local": "null",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-local-zero",
       "component": "AutoComplete",
       "renderer": "text",
       "local": "zero",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-local-empty",
       "component": "AutoComplete",
       "renderer": "text",
       "local": "empty",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "AutoComplete-local-text",
@@ -1440,7 +1559,8 @@
           "text": "Local empty",
           "empty": []
         }
-      ]
+      ],
+      "popupVisible": true
     },
     {
       "name": "AutoComplete-local-snippet",
@@ -1452,7 +1572,8 @@
           "text": "Local custom",
           "empty": []
         }
-      ]
+      ],
+      "popupVisible": true
     },
     {
       "name": "Select-nested-text",
@@ -1499,7 +1620,8 @@
       "component": "AutoComplete",
       "renderer": "text",
       "nested": "text",
-      "snapshot": []
+      "snapshot": [],
+      "popupVisible": false
     },
     {
       "name": "Select-nested-false",
@@ -1574,6 +1696,81 @@
       "component": "AutoComplete",
       "renderer": "text",
       "nested": "false",
+      "snapshot": [],
+      "popupVisible": false
+    },
+    {
+      "name": "AutoComplete-local-array",
+      "component": "AutoComplete",
+      "renderer": "text",
+      "local": "array",
+      "popupVisible": true,
+      "snapshot": [
+        {
+          "text": "Local start|0Local custom|end",
+          "empty": []
+        }
+      ]
+    },
+    {
+      "name": "AutoComplete-local-empty-array",
+      "component": "AutoComplete",
+      "renderer": "text",
+      "local": "empty-array",
+      "popupVisible": true,
+      "snapshot": []
+    },
+    {
+      "name": "AutoComplete-local-true",
+      "component": "AutoComplete",
+      "renderer": "text",
+      "local": "true",
+      "popupVisible": true,
+      "snapshot": []
+    },
+    {
+      "name": "AutoComplete-local-false",
+      "component": "AutoComplete",
+      "renderer": "text",
+      "local": "false",
+      "popupVisible": false,
+      "snapshot": []
+    },
+    {
+      "name": "Mentions-local-array",
+      "component": "Mentions",
+      "renderer": "text",
+      "local": "array",
+      "popupVisible": true,
+      "snapshot": [
+        {
+          "text": "Local start|0Local custom|end",
+          "empty": []
+        }
+      ]
+    },
+    {
+      "name": "Mentions-local-empty-array",
+      "component": "Mentions",
+      "renderer": "text",
+      "local": "empty-array",
+      "popupVisible": true,
+      "snapshot": []
+    },
+    {
+      "name": "Mentions-local-true",
+      "component": "Mentions",
+      "renderer": "text",
+      "local": "true",
+      "popupVisible": true,
+      "snapshot": []
+    },
+    {
+      "name": "Mentions-local-false",
+      "component": "Mentions",
+      "renderer": "text",
+      "local": "false",
+      "popupVisible": true,
       "snapshot": []
     }
   ],

@@ -1,0 +1,904 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1040,
+      "height": 780
+    },
+    "repeat": 2,
+    "profiles": [
+      {
+        "id": "canonical",
+        "componentPrefix": "ant",
+        "tablePrefix": "ant-table"
+      },
+      {
+        "id": "provider",
+        "componentPrefix": "suite",
+        "tablePrefix": "suite-table"
+      },
+      {
+        "id": "local",
+        "componentPrefix": "suite",
+        "tablePrefix": "grid"
+      }
+    ]
+  },
+  "observation": {
+    "headers": {
+      "outside": {
+        "up": {
+          "classes": [
+            "anticon",
+            "anticon-caret-up"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024"
+        },
+        "down": {
+          "classes": [
+            "anticon",
+            "anticon-caret-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024"
+        },
+        "filter": {
+          "classes": [
+            "anticon",
+            "anticon-filter"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896"
+        },
+        "selection": {
+          "classes": [
+            "anticon",
+            "anticon-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "baseline",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896"
+        }
+      },
+      "primary": {
+        "up": {
+          "classes": [
+            "glyph",
+            "glyph-caret-up"
+          ],
+          "color": "rgb(20, 108, 172)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024",
+          "path": "M858.9 689L530.5 308.2c-9.4-10.9-27.5-10.9-37 0L165.1 689c-12.2 14.2-1.2 35 18.5 35h656.8c19.7 0 30.7-20.8 18.5-35z"
+        },
+        "down": {
+          "classes": [
+            "glyph",
+            "glyph-caret-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024",
+          "path": "M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z"
+        },
+        "filter": {
+          "classes": [
+            "glyph",
+            "glyph-filter"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896",
+          "path": "M349 838c0 17.7 14.2 32 31.8 32h262.4c17.6 0 31.8-14.3 31.8-32V642H349v196zm531.1-684H143.9c-24.5 0-39.8 26.7-27.5 48l221.3 376h348.8l221.3-376c12.1-21.3-3.2-48-27.7-48z"
+        },
+        "selection": {
+          "classes": [
+            "glyph",
+            "glyph-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "baseline",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896",
+          "path": "M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+        }
+      },
+      "inherit": {
+        "up": {
+          "classes": [
+            "glyph",
+            "glyph-caret-up"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024"
+        },
+        "down": {
+          "classes": [
+            "glyph",
+            "glyph-caret-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024"
+        },
+        "filter": {
+          "classes": [
+            "glyph",
+            "glyph-filter"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896"
+        },
+        "selection": {
+          "classes": [
+            "glyph",
+            "glyph-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "baseline",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896"
+        }
+      },
+      "local": {
+        "up": {
+          "classes": [
+            "local",
+            "local-caret-up"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024"
+        },
+        "down": {
+          "classes": [
+            "local",
+            "local-caret-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024"
+        },
+        "filter": {
+          "classes": [
+            "local",
+            "local-filter"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896"
+        },
+        "selection": {
+          "classes": [
+            "local",
+            "local-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "baseline",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896"
+        }
+      },
+      "reset": {
+        "up": {
+          "classes": [
+            "anticon",
+            "anticon-caret-up"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024"
+        },
+        "down": {
+          "classes": [
+            "anticon",
+            "anticon-caret-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "0 0 1024 1024"
+        },
+        "filter": {
+          "classes": [
+            "anticon",
+            "anticon-filter"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "-1.75px",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896"
+        },
+        "selection": {
+          "classes": [
+            "anticon",
+            "anticon-down"
+          ],
+          "color": "rgba(52, 73, 94, 0.65)",
+          "fontSize": "14px",
+          "verticalAlign": "baseline",
+          "width": "14px",
+          "height": "14px",
+          "viewBox": "64 64 896 896"
+        }
+      }
+    },
+    "filter": {
+      "initial": {
+        "classes": [
+          "glyph",
+          "glyph-search"
+        ],
+        "color": "rgb(101, 109, 120)",
+        "fontSize": "16px",
+        "verticalAlign": "-2px",
+        "width": "16px",
+        "height": "16px",
+        "viewBox": "64 64 896 896",
+        "path": "M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"
+      },
+      "transitions": [
+        {
+          "namespace": "moved",
+          "retained": {
+            "samePanel": true,
+            "sameEditor": true,
+            "sameGlyph": true,
+            "focused": true,
+            "query": "al",
+            "selection": [
+              0,
+              1,
+              "backward"
+            ],
+            "choices": [
+              true,
+              false
+            ]
+          },
+          "search": {
+            "classes": [
+              "moved",
+              "moved-search"
+            ],
+            "color": "rgb(101, 109, 120)",
+            "fontSize": "16px",
+            "verticalAlign": "-2px",
+            "width": "16px",
+            "height": "16px",
+            "viewBox": "64 64 896 896"
+          },
+          "headers": {
+            "outside": {
+              "up": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-up"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "anticon",
+                  "anticon-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "anticon",
+                  "anticon-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            },
+            "primary": {
+              "up": {
+                "classes": [
+                  "moved",
+                  "moved-caret-up"
+                ],
+                "color": "rgb(20, 108, 172)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "moved",
+                  "moved-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "moved",
+                  "moved-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "moved",
+                  "moved-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            },
+            "inherit": {
+              "up": {
+                "classes": [
+                  "moved",
+                  "moved-caret-up"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "moved",
+                  "moved-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "moved",
+                  "moved-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "moved",
+                  "moved-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            },
+            "local": {
+              "up": {
+                "classes": [
+                  "local",
+                  "local-caret-up"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "local",
+                  "local-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "local",
+                  "local-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "local",
+                  "local-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            },
+            "reset": {
+              "up": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-up"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "anticon",
+                  "anticon-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "anticon",
+                  "anticon-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            }
+          }
+        },
+        {
+          "namespace": "anticon",
+          "retained": {
+            "samePanel": true,
+            "sameEditor": true,
+            "sameGlyph": true,
+            "focused": true,
+            "query": "al",
+            "selection": [
+              0,
+              1,
+              "backward"
+            ],
+            "choices": [
+              true,
+              false
+            ]
+          },
+          "search": {
+            "classes": [
+              "anticon",
+              "anticon-search"
+            ],
+            "color": "rgb(101, 109, 120)",
+            "fontSize": "16px",
+            "verticalAlign": "-2px",
+            "width": "16px",
+            "height": "16px",
+            "viewBox": "64 64 896 896"
+          },
+          "headers": {
+            "outside": {
+              "up": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-up"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "anticon",
+                  "anticon-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "anticon",
+                  "anticon-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            },
+            "primary": {
+              "up": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-up"
+                ],
+                "color": "rgb(20, 108, 172)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "anticon",
+                  "anticon-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "anticon",
+                  "anticon-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            },
+            "inherit": {
+              "up": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-up"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "anticon",
+                  "anticon-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "anticon",
+                  "anticon-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            },
+            "local": {
+              "up": {
+                "classes": [
+                  "local",
+                  "local-caret-up"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "local",
+                  "local-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "local",
+                  "local-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "local",
+                  "local-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            },
+            "reset": {
+              "up": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-up"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "down": {
+                "classes": [
+                  "anticon",
+                  "anticon-caret-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "0 0 1024 1024"
+              },
+              "filter": {
+                "classes": [
+                  "anticon",
+                  "anticon-filter"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "-1.75px",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              },
+              "selection": {
+                "classes": [
+                  "anticon",
+                  "anticon-down"
+                ],
+                "color": "rgba(52, 73, 94, 0.65)",
+                "fontSize": "14px",
+                "verticalAlign": "baseline",
+                "width": "14px",
+                "height": "14px",
+                "viewBox": "64 64 896 896"
+              }
+            }
+          }
+        }
+      ],
+      "triggerColor": "rgb(20, 108, 172)",
+      "rows": [
+        "Alpha"
+      ]
+    },
+    "authored": [
+      "own-sort",
+      "own-filter"
+    ],
+    "events": "sort|filter"
+  }
+}

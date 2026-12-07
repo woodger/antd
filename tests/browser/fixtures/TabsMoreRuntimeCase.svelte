@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, untrack, type Snippet } from 'svelte';
   import { ConfigProvider, Tabs, Select, type TabsMoreProps } from '@woodger/antd';
-  import type { TabsMoreRuntimeCase } from './tabs-more-runtime-presets';
+  import { tabsMoreShadowHostId, type TabsMoreRuntimeCase } from './tabs-more-runtime-presets';
   import TabsMoreRuntimeContent from './TabsMoreRuntimeContent.svelte';
   import './tabs-more-runtime.css';
 
@@ -26,6 +26,7 @@
   let lifecycle = $state<string[]>([]);
   let events = $state<string[]>([]);
   let changes = $state<string[]>([]);
+  let nestedValue = $state<string | undefined>('a');
   let more = $derived.by(() => {
     const options: TabsMoreProps = {
       icon: 'Runtime More',
@@ -39,12 +40,16 @@
     };
     if (sample.raw) options.overlay = raw;
     if (sample.wrap) options.popupRender = wrapped;
+    if (sample.shadowPortal) options.getPopupContainer = portaledContainer;
     if (sample.controlled) options.visible = ownerVisible;
     if (sample.undefinedVisible) options.visible = undefined;
     if (sample.undefinedEnterDelay) options.mouseEnterDelay = undefined;
     if (sample.controlled || sample.callbackOnly) options.onVisibleChange = value => {
       events.push(`visible:${value}`);
-      if (sample.controlled) ownerVisible = value;
+      if (sample.controlled && (value || !sample.rejectClose)) ownerVisible = value;
+      if (sample.reportRequests) {
+        document.dispatchEvent(new CustomEvent('tabs-more-visibility-request', { detail: value }));
+      }
     };
     return options;
   });
@@ -58,6 +63,13 @@
     document.head.append(style);
     return () => style.remove();
   });
+
+  /** The shadow profile gives More and Select sibling portals inside the same host. */
+  function portaledContainer(trigger: HTMLElement) {
+    const document = trigger.ownerDocument;
+    const shadow = document.getElementById(tabsMoreShadowHostId)?.shadowRoot;
+    return shadow?.querySelector<HTMLElement>('[data-more-portal]') ?? document.body;
+  }
 </script>
 
 <style>
@@ -71,6 +83,13 @@
   <TabsMoreRuntimeContent {record} />
   {#if nested}
     <Select aria-label="Nested raw More select" options={[{ value: 'a', label: 'Alpha' }]} />
+  {/if}
+  {#if sample.externalNestedPortal}
+    <Select aria-label="Portaled More choice" value={nestedValue} virtual={false}
+      style="width:150px"
+      getPopupContainer={portaledContainer}
+      options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]}
+      onChange={value => nestedValue = value} />
   {/if}
 {/snippet}
 {#snippet wrapped(menu: Snippet)}
@@ -94,3 +113,6 @@
 <output aria-label="Runtime More lifecycle">{JSON.stringify(lifecycle)}</output>
 <output aria-label="Runtime More events">{JSON.stringify(events)}</output>
 <output aria-label="Runtime More changes">{JSON.stringify(changes)}</output>
+{#if sample.externalNestedPortal}
+  <output aria-label="Portaled More value">{nestedValue}</output>
+{/if}

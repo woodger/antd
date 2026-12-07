@@ -403,33 +403,6 @@
   color:inherit;
   pointer-events:none;
 }
-.ant-avatar.ant-avatar-icon >.anticon{margin:0;}
-.ant-avatar-lg.ant-avatar-icon >.anticon{margin:0;}
-.ant-avatar-sm.ant-avatar-icon >.anticon{margin:0;}
-.ant-badge .ant-badge-count.anticon-spin,.ant-badge .ant-badge-dot.anticon-spin,.ant-badge .ant-scroll-number-custom-component.anticon-spin {
-  animation-name:antBadgeLoadingCircle;
-  animation-duration:1s;
-  animation-iteration-count:infinite;
-  animation-timing-function:linear;
-}
-.ant-breadcrumb .anticon{font-size:var(--ant-breadcrumb-icon-font-size);}
-.ant-breadcrumb .ant-breadcrumb-link >.anticon+span,.ant-breadcrumb .ant-breadcrumb-link >.anticon+a,.ant-breadcrumb .ant-breadcrumb-link >svg+span,.ant-breadcrumb .ant-breadcrumb-link >svg+a{margin-inline-start:var(--ant-margin-xxs);}
-.ant-breadcrumb .ant-breadcrumb-overlay-link >.anticon {
-  margin-inline-start:var(--ant-margin-xxs);
-  font-size:var(--ant-font-size-icon);
-}
-.ant-card .ant-card-actions>li >span a:not(.ant-card-btn),.ant-card .ant-card-actions>li >span >.anticon {
-  display:inline-block;
-  width:100%;
-  color:var(--ant-color-icon);
-  line-height:var(--ant-font-height);
-  transition:color var(--ant-motion-duration-mid);
-}
-.ant-card .ant-card-actions>li >span a:not(.ant-card-btn):hover,.ant-card .ant-card-actions>li >span >.anticon:hover{color:var(--ant-color-primary);}
-.ant-card .ant-card-actions>li >span >.anticon {
-  font-size:var(--ant-font-size);
-  line-height:calc(var(--ant-font-size) * var(--ant-line-height));
-}
 .ant-cascader-dropdown.ant-select-dropdown{padding:0;}
 .ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-steppers.ant-input-number {
   font-size:var(--ant-font-size-sm);
@@ -1887,11 +1860,6 @@ input.ant-input-number-filled.ant-input-number-status-warning:not(.ant-input-num
 .ant-pagination .ant-pagination-jump-prev .ant-pagination-item-container .ant-pagination-item-ellipsis .anticon-ellipsis>svg,.ant-pagination .ant-pagination-jump-next .ant-pagination-item-container .ant-pagination-item-ellipsis .anticon-ellipsis>svg {
   width:var(--ant-size-lg);
   height:var(--ant-size-lg);
-}
-.ant-popconfirm .ant-popconfirm-message >.ant-popconfirm-message-icon .anticon {
-  font-size:var(--ant-font-size);
-  line-height:1;
-  margin-inline-end:var(--ant-margin-xs);
 }
 .ant-progress .ant-progress-indicator .anticon{font-size:var(--ant-font-size);}
 .ant-progress-circle .ant-progress-indicator .anticon{font-size:var(--ant-progress-circle-icon-font-size);}

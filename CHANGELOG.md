@@ -7,6 +7,136 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.6]
+
+### Added
+
+- Apply the ConfigProvider icon prefix to the built-in copy, edit, and confirmation icons in Typography.
+- Apply the ConfigProvider icon prefix to Table's sort arrows, filter trigger, filter search, and selection menu arrow.
+- Apply the ConfigProvider icon prefix to paging arrows and ellipses in Pagination, Table, and Transfer.
+- Apply the ConfigProvider icon prefix to Transfer's search, selection, move, and removal glyphs.
+- Apply the ConfigProvider icon prefix to Menu and Dropdown glyphs and the default Tabs overflow icon.
+- Apply the ConfigProvider icon prefix to editable Tabs controls, including the remove icon in the overflow menu.
+- Apply the ConfigProvider icon prefix to Tree and DirectoryTree icons and the switchers inside TreeSelect.
+- Apply the ConfigProvider icon prefix to Upload list icons and the authored icon styling in Dragger.
+- Apply the ConfigProvider icon prefix to FloatButton, Group, and BackTop icons and the sizing of authored glyphs in icon-only buttons.
+- Apply the ConfigProvider icon prefix to both layers of Rate's default star.
+- Apply the ConfigProvider icon prefix to the default close icon in Tour portals.
+- Match the Popconfirm warning glyph and apply icon sizing and spacing in the configured namespace.
+- Apply the ConfigProvider icon prefix to the expired QRCode refresh glyph.
+- Apply the ConfigProvider icon prefix and upstream glyph to loading Switch controls.
+- Apply the ConfigProvider icon prefix to Tag icons and preserve authored SVG dimensions in Tag and CheckableTag.
+- Apply the ConfigProvider icon prefix to Drawer and Modal close icons and Modal confirmation icons.
+- Apply the ConfigProvider icon prefix to Message and Notification icons inside App and holders.
+- Apply the ConfigProvider icon prefix and upstream artwork to Collapse and Steps icons.
+- Apply the ConfigProvider icon prefix to date and time picker icons, including range separators and tag removal.
+- Use the configured clear glyph and small Spin for Mentions.
+- Apply the ConfigProvider icon prefix to Image and PreviewGroup controls.
+- Match the built-in Sider arrows and zero-width glyph in the configured icon namespace.
+- Apply the ConfigProvider icon prefix and Collapse artwork to ColorPicker preset arrows.
+- Use the Ant Design dropdown arrow and apply icon sizing and spacing in Breadcrumb's configured icon namespace.
+- Apply Card's action sizing and hover colors in the configured icon namespace.
+- Reset Avatar icon margins in the configured icon namespace.
+- Apply the configured icon namespace to the positioned Badge spinner.
+- Accept snippets, numbers, and nested content in Select placeholders.
+- Render rich placeholder content in the standard AutoComplete editor.
+- Accept nested snippets, scalars, and booleans in AutoComplete and Mentions empty suggestions.
+- Render composed titles, descriptions, and icons in Steps and Timeline.
+- Accept nested content in Empty illustrations, descriptions, and footers.
+- Accept nested content in Masonry items.
+- Render composed descriptions and children in Spin.
+- Accept nested content from Input and TextArea count formatters.
+- Render composed affixes and icons in Input, Mentions, and the date and time pickers.
+- Render composed list titles, selection counts, and action labels in Transfer.
+- Render composed labels and graphics in Tag, CheckableTag, and CheckableTagGroup.
+- Render composed file-list details and action graphics in Upload and Dragger.
+- Accept composed content in Upload and Dragger triggers.
+- Render composed node icons and switcher graphics in Tree and DirectoryTree.
+- Accept composed drag handles in Tree and DirectoryTree.
+- Render state-driven expand and trailing item icons in Menu and Dropdown.
+- Accept content-producing callbacks in Tooltip and Popover, including Typography and AvatarGroup.
+- Evaluate computed Popconfirm titles and descriptions when the confirmation panel mounts.
+- Accept content-producing option renderers in Select and AutoComplete.
+- Accept content-producing option renderers in Cascader and CascaderPanel, and selected path renderers in Cascader.
+- Resolve Cascader search result producers before sorting and limiting the results.
+- Accept content-producing popup renderers in Cascader and TreeSelect.
+- Accept content-producing `tagRender` callbacks in Select, Cascader, and TreeSelect.
+- Accept content-producing `tagRender` callbacks for multiple date and time pickers.
+- Render nested Splitter panel content and custom bar icons.
+- Support Slider's `vertical` prop in single and range mode.
+- Enable shared tooltip panels through `ConfigProvider.tooltip.unique`.
+- Expose `supportServerRender` to Upload and Dragger semantic callbacks.
+- Render composed content in the normal and zero-width Layout Sider triggers.
+- Render composed thumbnail covers and close controls in Image and Image.PreviewGroup.
+- Render text, numbers, and nested content in Image loading placeholders.
+- Support the full `status` type on Select, AutoComplete, TreeSelect, Cascader,
+  InputNumber, Mentions, date and time pickers, and Space.Addon.
+- Support `onPopupClick` on separate Tooltip and Popover panels, including
+  the tooltips used by Slider and Typography.
+- Support `startPoint` as the origin of a scalar Slider's filled track.
+- Support `suffixCls` on Layout sections, including live changes to the class and section styles.
+
+### Fixed
+
+- Keep Cascader keyboard selection and menu ARIA tied to the rendered popup menu.
+- Mount Cascader tags within the numeric count and reserve hidden tags for responsive measurement.
+- Open the file chooser from an empty Dragger when dialog activation is enabled.
+- Render nested Mentions count content in the browser and during SSR.
+- Keep Slider tooltip blur requests safe when a focused handle is removed.
+- Unmount inline Steps tooltip content after closing.
+- Render rich Select group headings and search rich labels in Select, AutoComplete, and TreeSelect.
+- Keep selected text when confirming a Typography edit with Enter.
+- Use the disabled text color for arrows on disabled Dropdown submenus.
+- Keep TreeSelect text boundaries when registering prefix and popup styles.
+- Use the mode's default format when a DatePicker or RangePicker locale format is empty.
+- Fall back to date placeholders when a localized calendar or time mode has no label.
+- Report one Mentions change per multiline edit and forward every native input event.
+- Preserve multi-character separators around a selected Mentions suggestion.
+- Inherit FormItem status for `status=""` on Select, AutoComplete, TreeSelect,
+  Cascader, InputNumber, Mentions, and the date and time pickers.
+- Complete Table row and page selection with the original callbacks and
+  records when an input or selection callback changes the settings.
+- Scroll overflowing Tabs with either wheel axis and allow page scrolling
+  when all tab headers fit.
+- Keep the current Form.Provider notification with its original listeners when
+  an inner listener changes the settings of an enclosing provider.
+- Select the Form finish callback after validation, and complete that notification
+  when a provider changes or removes the form during delivery.
+- Keep date and time panel controls reachable by scrolling the document when
+  the panel is taller than the viewport.
+- Align date and time panels under CSS zoom and document transforms, including
+  tall panels opened in a scaled body portal.
+- Keep the last rendered values, confirmation state, and container styling in
+  closed date and time panels. Apply the hidden popup class and keep the
+  popup and footer context live.
+- Align ArrowUp on an open list with no active option in Select and AutoComplete.
+  Enter closes a single Select when the active row cannot be selected.
+- Keep AutoComplete navigation and key callbacks consistent through synchronous
+  editor updates. Tab can confirm a suggestion while Enter is held.
+- Restore AutoComplete's keyboard preview on reopening when its suggestion is still selectable.
+- Keep Select, TreeSelect, and Cascader keyboard actions consistent when the input listener
+  updates or removes the field.
+- Let Escape reach ancestors when its input listener opens a closed Select, TreeSelect,
+  AutoComplete, or Cascader.
+- Keep the controlled Sider width and complete breakpoint requests with the original callback.
+- Apply Menu mode changes together with their open keys and restore the last inline disclosure.
+- Toggle a Breadcrumb menu from its arrow independently of the title action.
+- Apply Button's Chinese label spacing when one snippet renders several nodes.
+- Preserve panel contents and footer input state when date and time pickers close
+  and reopen.
+- Deliver zero-delay Tabs overflow requests during the trigger event, honor outside context menus, and keep More open when selecting from nested portals.
+- Let Card tabs inherit their provider size when `tabProps.size` is explicitly undefined.
+- Keep Tabs More open while hovering an owned popup in a separate portal.
+- Keep Dropdown open while hovering or selecting from an owned popup in a separate portal.
+- Deliver Dropdown hover leave and entry in order when returning from a child portal to the trigger.
+- Toggle hover-only Dropdown menus once per tap and keep them open while using owned popups by touch.
+- Preserve the current focus when selecting an option from an externally opened Select.
+- Honor controlled visibility when a Tooltip, Popover, or Popconfirm owner declines a request.
+- Keep separate Tooltip, Popover, and Popconfirm panels open while using their portaled child popups.
+- Keep shared Tooltip, Popover, and Popconfirm panels open during hover and selection in owned portals.
+- Keep Tooltip, Popover, and Popconfirm open during taps inside their panels or owned portals.
+  Send one request for each enabled touch dismissal.
+
 ## [0.1.5]
 
 ### Added

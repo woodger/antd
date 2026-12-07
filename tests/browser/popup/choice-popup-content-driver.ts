@@ -100,3 +100,26 @@ export async function observePopupContent(page: Page, profile: ContentProfile) {
   }
   return frames;
 }
+
+/** Checks the editor's targets and selection with authored content in place of the menu. */
+export async function observeReplacementKeyboard(page: Page) {
+  const editor = page.getByRole('combobox');
+  await editor.click();
+  await page.locator('#content-background').waitFor();
+  await editor.press('ArrowDown');
+  const targets = await editor.evaluate(node => {
+    const doc = node.ownerDocument;
+    const controls = node.getAttribute('aria-controls');
+    const active = node.getAttribute('aria-activedescendant');
+    return {
+      controls: Boolean(controls && doc.getElementById(controls)),
+      active: Boolean(active && doc.getElementById(active))
+    };
+  });
+
+  await editor.press('Enter');
+  const state = await frame(editor);
+
+  return { targets, expanded: state.expanded, focused: state.active === 'editor',
+    changes: state.events.filter(event => event[0] === 'change') };
+}

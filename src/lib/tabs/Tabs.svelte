@@ -3,7 +3,8 @@
   import TabsPanel from './TabsPanel.svelte';
   import TabsEditIcon from './TabsEditIcon.svelte';
   import TabsNav from './TabsNav.svelte';
-  import TabsMoreIcon from './TabsMoreIcon.svelte';
+  import EllipsisIcon from '../icon/EllipsisIcon.svelte';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getTabsPrefixCss } from './tabs-prefix.engine';
@@ -71,15 +72,22 @@
     ? rest.direction ?? 'ltr' : config.direction);
   const rtl = $derived(navigationDirection === 'rtl');
   let attributes = $derived.by(() => {
-    const { getPopupContainer: _container, direction: _direction, ...attributes } = rest;
+    const {
+      getPopupContainer: _container, direction: _direction, onwheel: _wheel, ...attributes
+    } = rest;
     return attributes;
   });
   const componentTheme = useComponentTheme('Tabs');
   let prefixCls = $derived(config.getPrefixCls('tabs', customizePrefixCls));
   let rootPrefixCls = $derived(config.getPrefixCls());
+  const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix
+    ? undefined : config.iconPrefixCls);
   const runtimeStyles = useRuntimeStyles();
-  const hasCustomPrefix = $derived(prefixCls !== 'ant-tabs' || rootPrefixCls !== 'ant');
-  let prefixCss = $derived(runtimeStyles && getTabsPrefixCss(prefixCls, rootPrefixCls));
+  const hasCustomPrefix = $derived(prefixCls !== 'ant-tabs' || rootPrefixCls !== 'ant'
+    || iconPrefix !== undefined);
+  const prefixCss = $derived(runtimeStyles && getTabsPrefixCss(prefixCls, rootPrefixCls, iconPrefix));
+  const prefixScope = $derived(`tabs-prefix:${prefixCls}:${rootPrefixCls}`
+    + (iconPrefix === undefined ? '' : `:${iconPrefix}`));
   const designTokens = useToken();
   const generatedId = $props.id();
   const initialDefault = untrack(() => defaultActiveKey);
@@ -276,6 +284,20 @@
 
   onDestroy(() => { active = false; });
 
+  /** Lets the authored root listener cancel wheel navigation before Tabs consumes the event. */
+  function handleWheel(event: WheelEvent & { currentTarget: HTMLDivElement; }) {
+    rest.onwheel?.call(event.currentTarget, event);
+    if (event.defaultPrevented || event.ctrlKey) {
+      return;
+    }
+
+    for (const navigation of navigations) {
+      if (navigation.scrollWheel(event)) {
+        return;
+      }
+    }
+  }
+
   function focusTab(key: string | undefined) {
     for (const navigation of navigations) {
       if (navigation.element?.isConnected) {
@@ -334,16 +356,17 @@
   }
 </style>
 
-{#snippet defaultMore()}<TabsMoreIcon />{/snippet}
+{#snippet defaultMore()}<EllipsisIcon />{/snippet}
 {#snippet defaultAdd()}<TabsEditIcon name="plus" />{/snippet}
 {#snippet defaultRemove()}<TabsEditIcon name="close" />{/snippet}
 {#snippet defaultTabBar(props: TabsTabBarProps)}
   <TabsNav bar={tabsBarStyleLayers(props, authoredBar)} context={navContext} />
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`tabs-prefix:${prefixCls}:${rootPrefixCls}`} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId} onwheel={handleWheel}
   dir={navigationDirection} data-ant-tabs-root
   data-ant-tabs-prefix={hasCustomPrefix ? prefixCls : undefined}
+  data-ant-tabs-icon-prefix={iconPrefix}
   data-ant-tabs-global={hasCustomPrefix ? rootPrefixCls : undefined} class={[
     prefixCls,
     'ant-tabs-css-var',

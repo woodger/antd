@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type { VirtualScrollAlign } from '../virtual-list/virtual-list.engine';
 import type { VirtualScrollOffset, VirtualScrollOffsetInfo } from '../virtual-list/virtual-list.types';
 import type { TreeMotionConfig } from './tree-motion.types';
@@ -60,9 +61,9 @@ export interface TreeBasicDataNode<Data extends object = TreeDataNode> {
   checkable?: boolean;
   selectable?: boolean;
   isLeaf?: boolean;
-  icon?: Snippet<[TreeEventNode<Data>]>;
+  icon?: TreeIconContent<Data>;
   /** Own switcher overlaps general render and loading; isLeaf computed for the node. */
-  switcherIcon?: Snippet<[TreeEventNode<Data>]>;
+  switcherIcon?: TreeIconContent<Data>;
   class?: string;
   style?: CSSStyle;
 }
@@ -103,11 +104,16 @@ export type TreeEventNode<Data extends object = TreeDataNode> = {
   [Key in keyof Data as Key extends keyof TreeNodeState ? never : Key]: Data[Key];
 } & TreeNodeState & Omit<TreeBasicDataNode<Data>, 'icon' | 'switcherIcon'>;
 
+/** Node artwork or a callback that computes its content from the current Tree state. */
+export type TreeIconContent<Data extends object = TreeDataNode> =
+  TreeTitleContent<TreeEventNode<Data>>
+  | { render: (node: TreeEventNode<Data>) => TreeTitleContent<TreeEventNode<Data>>; };
+
 /** Predicate receives the original data; false disables both drag and drop on the line like Source. */
 export type TreeDraggableFn<Data extends object = TreeDataNode> = (node: Data) => boolean;
-/** False hides; handle snippet replaces Holder icon, including blank content. */
 export interface TreeDraggableConfig<Data extends object = TreeDataNode> {
-  icon?: Snippet | false | null;
+  /** False hides the handle. Other falsy values use the Holder icon. */
+  icon?: RenderEmptyContent;
   nodeDraggable?: TreeDraggableFn<Data>;
 }
 export type TreeDraggable<Data extends object = TreeDataNode> =
@@ -270,13 +276,14 @@ export interface TreeProps<Data extends object = TreeDataNode> extends Omit<
   /** @defaultValue false */
   showIcon?: boolean;
   /** @defaultValue false */
-  showLine?: boolean | { showLeafIcon: boolean | Snippet<[TreeEventNode<Data>]>; };
+  showLine?: boolean | { showLeafIcon: TreeIconContent<Data>; };
   /** @defaultValue false */
   blockNode?: boolean;
-  icon?: Snippet<[TreeEventNode<Data>]>;
+  icon?: TreeIconContent<Data>;
   /** Renderer branches; loading takes precedence. Argument contains the calculated isLeaf. */
-  switcherIcon?: Snippet<[TreeEventNode<Data>]>;
-  switcherLoadingIcon?: Snippet<[TreeEventNode<Data>]>;
+  switcherIcon?: TreeIconContent<Data>;
+  /** An authored Snippet replaces the spinner. Scalar and array values use the standard spinner. */
+  switcherLoadingIcon?: TreeTitleContent<TreeEventNode<Data>>;
   titleRender?: Snippet<[Data]>;
   filterTreeNode?: (node: TreeEventNode<Data>) => boolean;
   /** The selector's tab index. A native tabindex takes precedence. @defaultValue 0 */

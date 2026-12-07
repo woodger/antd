@@ -1,12 +1,16 @@
 <script lang="ts" generics="T = unknown">
   // Displays one Upload file's state and actions. Preview and download use the current row's data.
-  import { onMount, untrack } from 'svelte';
+  import { onMount, untrack, type Snippet } from 'svelte';
   import { createUploadMotion, type UploadItemMotionState } from './upload-motion.dom';
+  import RenderContent from '../RenderContent.svelte';
+  import { hasContentSlot } from '../render-content.engine';
+  import type { RenderEmptyContent } from '../types';
   import { useToken } from '../theme/theme-context.svelte';
   import type {
     UploadFile,
     UploadLocale,
     UploadProps,
+    UploadListContent,
     UploadListOptions,
     UploadItemRenderActions
   } from './upload.types';
@@ -117,6 +121,13 @@
   function show(flag: boolean | ((file: UploadFile<T>) => boolean) | undefined, fallback: boolean) {
     return typeof flag === 'function' ? flag(file) : flag ?? fallback;
   }
+  /** Keeps file Snippets opaque while resolving callbacks that return data. */
+  function resolveListContent(content: UploadListContent<T>) {
+    if (typeof content === 'object' && content !== null && 'render' in content) {
+      return content.render(file);
+    }
+    return content;
+  }
   function preview(event?: MouseEvent, currentFile = file) {
     if (onPreview) {
       event?.preventDefault();
@@ -191,9 +202,39 @@
   [data-ant-upload-item-name]:focus-visible { outline:2px solid var(--ant-color-primary); }
 </style>
 {#snippet fileIcon()}{#if iconRender}{@render iconRender(file, listType)}{:else}{#if file.status === 'uploading'}{#if card}{locale.uploading}{:else}<UploadIcon name="loading" />{/if}{:else}<UploadIcon name={picture ? image ? 'picture' : 'file' : 'paper-clip'} />{/if}{/if}{/snippet}
-{#snippet downloadIcon()}{#if options.downloadIcon}{@render options.downloadIcon(file)}{:else}<UploadIcon name="download" />{/if}{/snippet}
-{#snippet removeIcon()}{#if options.removeIcon}{@render options.removeIcon(file)}{:else}<UploadIcon name="delete" />{/if}{/snippet}
-{#snippet previewIcon()}{#if options.previewIcon}{@render options.previewIcon(file)}{:else}<UploadIcon name="eye" />{/if}{/snippet}
+{#snippet listContent(content: RenderEmptyContent | Snippet<[UploadFile<T>]>)}
+  {#if typeof content === 'function'}{@render content(file)}
+  {:else}<RenderContent value={content} />{/if}
+{/snippet}
+{#snippet fileExtra()}
+  {@const content = resolveListContent(options.extra)}
+  {#if typeof content === 'function' || hasContentSlot(content)}<span
+    class={`${prefixCls}-list-item-extra`}>{@render listContent(content)}</span>{/if}
+{/snippet}
+{#snippet previewIcon()}
+  {@const content = options.previewIcon}
+  {#if content}{@render listContent(resolveListContent(content))}
+  {:else}<UploadIcon name="eye" />{/if}
+{/snippet}
+{#snippet actionButton(
+  content: UploadListContent<T>,
+  defaultIcon: 'download' | 'delete',
+  label: string,
+  disabled: boolean,
+  activate: () => void
+)}
+  {@const graphic = resolveListContent(content)}
+  {@const bodyContent = graphic && typeof graphic !== 'function' ? graphic : undefined}
+  {#snippet actionContent()}<RenderContent value={bodyContent} />{/snippet}
+  {#snippet icon()}
+    {#if typeof graphic === 'function'}{@render graphic(file)}
+    {:else}<UploadIcon name={defaultIcon} />{/if}
+  {/snippet}
+  <Button type="text" size="small" class={`${prefixCls}-list-item-action`} {disabled}
+    aria-label={label} title={label} onclick={activate}
+    icon={bodyContent === undefined ? icon : undefined}
+    children={bodyContent === undefined ? undefined : actionContent} />
+{/snippet}
 {#snippet thumbnailContent()}
   {#if image && imageSource}
     <img class={`${prefixCls}-list-item-image`} src={imageSource} alt={file.name}
@@ -212,8 +253,24 @@
         title={locale.previewFile} onclick={() => preview()}>{@render previewIcon()}</button>
     {/if}
   {/if}
-  {#if show(options.showDownloadIcon, false) && status === 'done'}<Button type="text" size="small" class={`${prefixCls}-list-item-action`} disabled={false} aria-label={locale.downloadFile} title={locale.downloadFile} onclick={() => download(file)} icon={downloadIcon} />{/if}
-  {#if show(options.showRemoveIcon, !disabled)}<Button type="text" size="small" class={`${prefixCls}-list-item-action`} {disabled} aria-label={locale.removeFile} title={locale.removeFile} onclick={() => onRemove(file)} icon={removeIcon} />{/if}
+  {#if show(options.showDownloadIcon, false) && status === 'done'}
+    {@render actionButton(
+      options.downloadIcon,
+      'download',
+      locale.downloadFile,
+      false,
+      () => download(file)
+    )}
+  {/if}
+  {#if show(options.showRemoveIcon, !disabled)}
+    {@render actionButton(
+      options.removeIcon,
+      'delete',
+      locale.removeFile,
+      disabled,
+      () => onRemove(file)
+    )}
+  {/if}
 {/snippet}
 {#snippet item()}
 <div class={[
@@ -238,9 +295,11 @@
   {:else}<div class={`${prefixCls}-icon`}>{@render fileIcon()}</div>{/if}
   {#if fileHref}<a data-ant-upload-item-name class={`${prefixCls}-list-item-name`}
     title={file.name} target="_blank" {...linkAttributes} rel={linkRel} href={fileHref}
-    onclick={handleNameClick}>{file.name}{#if options.extra}<span class={`${prefixCls}-list-item-extra`}>{@render options.extra(file)}</span>{/if}</a>
-  {:else if onPreview}<button type="button" data-ant-upload-item-name class={`${prefixCls}-list-item-name`} title={file.name} onclick={() => onPreview?.(file)}>{file.name}{#if options.extra}<span class={`${prefixCls}-list-item-extra`}>{@render options.extra(file)}</span>{/if}</button>
-  {:else}<span data-ant-upload-item-name class={`${prefixCls}-list-item-name`} title={file.name}>{file.name}{#if options.extra}<span class={`${prefixCls}-list-item-extra`}>{@render options.extra(file)}</span>{/if}</span>{/if}
+    onclick={handleNameClick}>{file.name}{@render fileExtra()}</a>
+  {:else if onPreview}<button type="button" data-ant-upload-item-name class={`${prefixCls}-list-item-name`}
+    title={file.name} onclick={() => onPreview?.(file)}>{file.name}{@render fileExtra()}</button>
+  {:else}<span data-ant-upload-item-name class={`${prefixCls}-list-item-name`}
+    title={file.name}>{file.name}{@render fileExtra()}</span>{/if}
   {#if !card || status !== 'uploading'}<span class={[`${prefixCls}-list-item-actions`, listType === 'picture' && 'picture']}>{@render actions()}</span>{/if}
   {#if showProgress}<UploadProgress {file} {prefixCls} visible={status === 'uploading'}
     {progress} uploading={locale.uploading} />{/if}

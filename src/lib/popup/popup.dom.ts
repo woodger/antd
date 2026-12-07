@@ -1,5 +1,6 @@
-// Connects the popover to and manages its position, visibility, and. Interaction stack belongs to
-// the document. Connection holder protects retarget.
+// Connects popovers to their anchors and handles positioning, visibility, and interactions.
+// The stack belongs to the document. The connection identity protects retargeted surfaces.
+import { on } from 'svelte/events';
 import {
   getTooltipPosition,
   type TooltipPosition,
@@ -34,9 +35,9 @@ export function getPopupActiveElement(element: Element) {
   return root.activeElement ?? element.ownerDocument.activeElement;
 }
 
-/** Take into account the logical connection with the trigger, even when the panel is removed from the scope portal. */
-export function isPopupFocusWithin(scope: HTMLElement, element: Element | null): boolean {
-  let current = element;
+/** Checks containment through the anchors of open popups and through shadow hosts. */
+export function isPopupFocusWithin(scope: HTMLElement, target: EventTarget | null): boolean {
+  let current = target instanceof Element ? target : null;
   const visited = new Set<Element>();
   while (current && !visited.has(current)) {
     if (scope === current || scope.contains(current)) return true;
@@ -56,6 +57,80 @@ export function isPopupFocusWithin(scope: HTMLElement, element: Element | null):
   return false;
 }
 
+/** Reports mouse leave across owned surfaces, optionally excluding touch compatibility events. */
+export function watchPopupMouseLeave(
+  surface: HTMLElement,
+  root: Node,
+  ownsTarget: (target: Node) => boolean,
+  onLeave: (event: MouseEvent, origin: Node) => void,
+  { ignoreTouch = false }: { ignoreTouch?: boolean } = {}
+) {
+  const document = surface.ownerDocument;
+  const shadow = root instanceof ShadowRoot ? root : undefined;
+  const targets = shadow ? [document, shadow] : [document];
+  let touchPointer = false;
+  const remove = targets.map(target => on(target, 'mouseout', leave));
+
+  if (ignoreTouch) {
+    const capture = { capture: true };
+    for (const target of targets) {
+      remove.push(on(target, 'pointerover', trackPointer, capture));
+      remove.push(on(target, 'pointerout', trackPointer, capture));
+    }
+  }
+
+  // A tap's compatibility mouseout follows its native pointer events.
+  function trackPointer(event: Event) {
+    if (event instanceof PointerEvent) {
+      touchPointer = event.pointerType === 'touch';
+    }
+  }
+
+  // The shadow listener observes local transitions before retargeting and owns their delivery.
+  function leave(event: Event) {
+    if (touchPointer || !(event instanceof MouseEvent)) {
+      return;
+    }
+
+    const path = event.composedPath();
+    if (event.currentTarget === document && shadow && path.includes(shadow)) {
+      return;
+    }
+
+    const origin = path[0] ?? event.target;
+    const destination = event.relatedTarget;
+    if (!(origin instanceof Node) || !ownsTarget(origin)
+      || destination instanceof Node && ownsTarget(destination)) {
+      return;
+    }
+
+    onLeave(event, origin);
+  }
+
+  return () => {
+    for (const dispose of remove) {
+      dispose();
+    }
+  };
+}
+
+/** Reports departures from owned portals outside a surface's native pointerleave boundary. */
+export function watchPortaledPopupLeave(surface: HTMLElement, root: Node, onLeave: () => void) {
+  // The anchor chain determines ownership regardless of the portal's DOM location.
+  function ownsTarget(target: Node) {
+    return isPopupFocusWithin(surface, target);
+  }
+
+  // The surface handles native pointerleave for its own DOM descendants.
+  function leavePortal(_event: MouseEvent, origin: Node) {
+    if (!surface.contains(origin)) {
+      onLeave();
+    }
+  }
+
+  return watchPopupMouseLeave(surface, root, ownsTarget, leavePortal, { ignoreTouch: true });
+}
+
 // Starts measurement and returns one handle for popup updates and cleanup.
 export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   trigger?: Element;
@@ -71,8 +146,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   onAlign?: (position: TooltipPosition) => void;
   onPlacement: (placement: TooltipPlacement, position: TooltipPosition) => void;
   onDismiss: (reason: 'escape' | 'outside', outsideTarget?: Node) => void;
-  /** An internal opt-out for a surface without an Escape handler, such as a replaced Select menu. */
-  dismissOnEscape?: boolean;
+  /** Allows a surface to decline dismissal for the current Escape event. */
+  dismissOnEscape?: (event: KeyboardEvent) => boolean;
   outsideEvents?: 'pointer' | 'mouse';
   /** Takes into account the associated surfaces taken from the DOM popup individual portal. */
   isRelatedTarget?: (target: Node) => boolean;
@@ -343,9 +418,9 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     if (current && !event.defaultPrevented && event.key !== 'Escape')
       options.onKeydown?.(event);
     if (isTopInteractivePopup()
-      && options.dismissOnEscape !== false
       && event.key === 'Escape'
-      && !event.defaultPrevented) {
+      && !event.defaultPrevented
+      && (options.dismissOnEscape?.(event) ?? true)) {
       event.preventDefault();
       event.stopPropagation();
       options.onDismiss('escape');

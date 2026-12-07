@@ -205,107 +205,126 @@ export function createTableSelection<Row extends object>(input: SelectionInputs<
     return Boolean(props?.disabled);
   }
 
-  /** Publishes onSelect before changing keys and onChange after it. */
-  function announce(
-    requested: readonly TableKey[],
+  /** Captures the selection owner before callbacks can change the page, keys, or listeners. */
+  function prepareSelectionChange(
     type: TableRowSelectMethod,
     single?: { row: TableRow<Row>; checked: boolean; event: Event; }
   ) {
     const config = options;
+    const { onSelect, onChange } = config ?? {};
     const preserve = config?.preserveSelectedRowKeys === true;
     const live = liveRecords;
-    const owned = ownerKeys;
-    const entries = preserve ? keepRecords(requested, live, remembered) : live;
-    const result = selectionResult(requested, entries, nested && !preserve);
+    const owned = preserve ? [...ownerKeys] : [];
+    const cached = remembered;
+    const prune = nested && !preserve;
     const rootChange = input.rootChange();
-    const rootOwned = input.rootKeys() !== undefined;
-
-    if (single) {
-      const row = live.get(single.row.key) ?? single.row;
-      config?.onSelect?.(row.record, single.checked, [...result.rows], single.event);
-    }
-
-    if (preserve) {
-      // Accepting the key and replacing the page can occur in one onChange.
-      remembered = keepRecords([...owned, ...result.keys], live, remembered);
-    }
-    internal = result.keys;
-    if (config?.selectedRowKeys === undefined && (!nested || rootOwned)) {
-      input.setRootKeys(result.keys);
-    }
-
-    config?.onChange?.([...result.keys], [...result.rows], { type });
+    const writeRoot = config?.selectedRowKeys === undefined
+      && (!nested || input.rootKeys() !== undefined);
     const rootType = type === 'single' || type === 'multiple' ? 'single' : 'all';
-    rootChange?.([...result.keys], result.rows, { type: rootType });
+
+    /** Notifies onSelect before publishing keys and keeps the accepted records for the next render. */
+    return function completeSelectionChange(requested: readonly TableKey[]) {
+      const entries = preserve ? keepRecords(requested, live, cached) : live;
+      const result = selectionResult(requested, entries, prune);
+
+      if (single) {
+        const row = live.get(single.row.key) ?? single.row;
+        onSelect?.call(config, row.record, single.checked, [...result.rows], single.event);
+      }
+
+      if (preserve) {
+        // Accepting the key and replacing the page can occur in one onChange.
+        remembered = keepRecords([...owned, ...result.keys], live, remembered);
+      }
+      internal = result.keys;
+      if (writeRoot) {
+        input.setRootKeys(result.keys);
+      }
+
+      onChange?.call(config, [...result.keys], [...result.rows], { type });
+      rootChange?.([...result.keys], result.rows, { type: rootType });
+    };
   }
 
-  /** Applies a single action. Radio retains one checked option. */
-  function toggleRow(row: TableRow<Row>, event: Event) {
+  /** Resolves the action against the rows, checked keys, and Shift anchor at activation. */
+  function prepareRowToggle(row: TableRow<Row>, event: Event) {
     if (input.disabled() || isDisabled(row)) {
       return;
     }
 
     const wasChecked = checked.has(row.key);
     if (radio) {
-      if (!wasChecked) {
-        announce([row.key], 'single', { row, checked: true, event });
-      }
-      return;
+      if (wasChecked) return undefined;
+
+      const complete = prepareSelectionChange('single', { row, checked: true, event });
+      return () => complete([row.key]);
     }
 
     const index = available.indexOf(row.key);
     const shifted = 'shiftKey' in event && event.shiftKey;
+    let next: readonly TableKey[];
+    let complete: ReturnType<typeof prepareSelectionChange>;
     if (shifted && !linked && index >= 0 && available.some(key => checked.has(key))) {
-      const next = toggleRange(keys, available, rangeAnchor ?? index, index);
-      announce(next, 'multiple');
+      next = toggleRange(keys, available, rangeAnchor ?? index, index);
+      complete = prepareSelectionChange('multiple');
     }
     else {
-      const next = linked?.toggle(row.key, !wasChecked)
+      next = linked?.toggle(row.key, !wasChecked)
         ?? changeTableSelection(keys, [row.key], !wasChecked);
-      announce(next, 'single', { row, checked: !wasChecked, event });
+      complete = prepareSelectionChange('single', { row, checked: !wasChecked, event });
     }
 
-    rangeAnchor = wasChecked || index < 0 ? undefined : index;
+    /** Moves the Shift anchor only after the browser commits the row change. */
+    return function completeRowToggle() {
+      complete(next);
+      rangeAnchor = wasChecked || index < 0 ? undefined : index;
+    };
   }
 
-  /** Title checkbox changes the available lines of only the current page. */
-  function togglePage(next: boolean) {
+  /** Captures the enabled rows of the page before the title checkbox click listeners run. */
+  function preparePageToggle() {
     if (input.disabled() || header.disabled || radio) {
       return;
     }
 
-    const selected = changeTableSelection(keys, available, next);
-    announce(selected, 'all');
-    rangeAnchor = undefined;
+    const selectedKeys = [...keys];
+    const pageKeys = available;
+    const complete = prepareSelectionChange('all');
+
+    /** Applies the native checkbox value to the page that received the click. */
+    return function completePageToggle(next: boolean) {
+      const selected = changeTableSelection(selectedKeys, pageKeys, next);
+      complete(selected);
+      rangeAnchor = undefined;
+    };
   }
 
   /** Selects the available lines of the processed set and preserves already marked disabled. */
-  function selectAllData() {
+  function selectAllKeys() {
     const selected = [];
     for (const { row } of flattenTableRows(input.data())) {
       if (!isDisabled(row) || checked.has(row.key)) selected.push(row.key);
     }
-    announce(selected, 'all');
+    return selected;
   }
 
   /** Inverts the available page marks in its current order. */
-  function invertPage() {
+  function invertPageKeys() {
     const selected = new Set(keys);
     for (const key of available) {
       if (selected.has(key)) selected.delete(key);
       else selected.add(key);
     }
-    announce([...selected], 'invert');
+    return [...selected];
   }
 
   /** Puts disabled strings outside of the clearing, including saved records. */
-  function clearSelection() {
-    const selected = keys.filter(key => {
+  function retainedDisabledKeys() {
+    return keys.filter(key => {
       const row = liveRecords.get(key)
         ?? (options?.preserveSelectedRowKeys ? remembered.get(key) : undefined);
       return row && isDisabled(row);
     });
-    announce(selected, 'none');
   }
 
   /** Performs the command and resets the Shift support even at the user point. */
@@ -314,11 +333,24 @@ export function createTableSelection<Row extends object>(input: SelectionInputs<
       return;
     }
 
-    if (command === SELECTION_ALL) selectAllData();
-    else if (command === SELECTION_INVERT) invertPage();
-    else if (command === SELECTION_NONE) clearSelection();
-    else command.onSelect?.([...available]);
+    let action: { type: TableRowSelectMethod; keys: readonly TableKey[]; } | undefined;
+    if (command === SELECTION_ALL) {
+      action = { type: 'all', keys: selectAllKeys() };
+    }
+    else if (command === SELECTION_INVERT) {
+      action = { type: 'invert', keys: invertPageKeys() };
+    }
+    else if (command === SELECTION_NONE) {
+      action = { type: 'none', keys: retainedDisabledKeys() };
+    }
+    else {
+      command.onSelect?.([...available]);
+    }
 
+    if (action) {
+      const complete = prepareSelectionChange(action.type);
+      complete(action.keys);
+    }
     rangeAnchor = undefined;
   }
 
@@ -340,8 +372,8 @@ export function createTableSelection<Row extends object>(input: SelectionInputs<
     get commands() { return commands; },
     get header() { return header; },
     get title() { return title; },
-    toggleRow,
-    togglePage,
+    prepareRowToggle,
+    preparePageToggle,
     runCommand,
     control,
     indeterminate

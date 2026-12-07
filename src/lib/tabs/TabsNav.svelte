@@ -32,6 +32,7 @@
   let focusKey = $state<string | undefined>();
   let repairFocus = $state(false);
   let retainedFocus: HTMLElement | undefined;
+  let wheelAxis: 'x' | 'y' = 'y';
   let active = true;
   let root = $derived(context.root);
   let items = $derived(context.items);
@@ -67,8 +68,40 @@
 
   onMount(() => context.register({
     get element() { return element; },
-    focusTab
+    focusTab,
+    scrollWheel
   }));
+
+  /** Applies the dominant wheel delta to the native viewport on its current layout axis. */
+  function scrollWheel(event: WheelEvent): boolean {
+    const scroller = viewport;
+    if (!scroller || !event.composedPath().includes(scroller)) {
+      return false;
+    }
+
+    const magnitudeX = Math.abs(event.deltaX);
+    const magnitudeY = Math.abs(event.deltaY);
+    if (magnitudeX !== magnitudeY) {
+      wheelAxis = magnitudeX > magnitudeY ? 'x' : 'y';
+    }
+
+    const range = vertical ? scroller.scrollHeight - scroller.clientHeight
+      : scroller.scrollWidth - scroller.clientWidth;
+    if (range <= 0) {
+      return true;
+    }
+
+    event.preventDefault();
+    const delta = wheelAxis === 'x' ? event.deltaX : event.deltaY;
+    if (vertical) {
+      scroller.scrollTop += delta;
+    }
+    else {
+      scroller.scrollLeft += delta;
+    }
+
+    return true;
+  }
 
   $effect(() => {
     const ref = navRef;
@@ -400,9 +433,11 @@
   :global([data-ant-tabs-root]) [data-ant-tabs-part="nav"] [data-ant-tabs-part="nav-wrap"] {
     min-width: 0;
     overflow: auto;
-    overscroll-behavior: contain;
     scrollbar-width: none;
     scroll-behavior: auto;
+  }
+  :global([data-ant-tabs-root]) [data-ant-tabs-part="nav"] [data-tabs-overflow] {
+    overscroll-behavior: contain;
   }
   /* Operations does not inherit the hidden inner Add's inline gutter. The upstream card gutter remains. */
   :global([data-ant-tabs-root]) [data-ant-tabs-part="nav"] :global([data-tabs-add-in-operations]) {
@@ -491,7 +526,8 @@
   data-tabs-centered-vertical={context.centered && (context.rootPlacement === 'left' || context.rootPlacement === 'right') ? '' : undefined}
   style={headerStyle}>
   {#if extraLeft}<div data-ant-tabs-part="extra-content" class={`${prefixCls}-extra-content`}>{@render value(extraLeft)}</div>{/if}
-  <div bind:this={viewport} data-ant-tabs-part="nav-wrap" class={`${prefixCls}-nav-wrap`}>
+  <div bind:this={viewport} data-ant-tabs-part="nav-wrap" class={`${prefixCls}-nav-wrap`}
+    data-tabs-overflow={hiddenKeys.length ? '' : undefined}>
     <div bind:this={list} role="tablist" aria-label={ariaLabel} aria-labelledby={ariaLabelledby} aria-orientation={vertical ? 'vertical' : 'horizontal'} tabindex={tabStop === undefined ? 0 : undefined} data-ant-tabs-part="nav-list" class={`${prefixCls}-nav-list`} data-tabs-editable={editable ? '' : undefined} data-tabs-nested={nestedNavigation ? '' : undefined} onkeydown={handleKeydown} onfocusout={handleFocusout}>
       {#each items as item, index (item.key)}
         {@const attributes = nestedNavigation ? cellAttributes(item, index === 0)

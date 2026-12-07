@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from 'svelte/elements';
+import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { ComponentSize } from '../types';
 import type { SpaceContent, SpaceOrientation, SpaceProps } from './space.types';
@@ -35,7 +36,7 @@ export interface SpaceAddonProps extends Omit<
   /** @defaultValue 'outlined' */
   variant?: 'outlined' | 'filled' | 'borderless' | 'underlined';
   disabled?: boolean;
-  status?: 'error' | 'warning';
+  status?: FormValidateStatus;
   class?: string;
   style?: CSSStyle;
   /** The native ref is available after mount and cleared on unmount. */

@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test';
 import { drainSelectSurface } from './select-surface-driver';
-import { readDatePickerPresetTransitions as readSharedTransitions } from './date-picker-preset-transitions-metrics.mjs';
 import { readDatePickerPresetsCleanup as readSharedCleanup } from './date-picker-preset-transitions-read-core.mjs';
 import type {
   DatePickerPresetTransitionPoint as Point,
@@ -9,9 +8,7 @@ import type {
   DatePickerPresetTransitionAction as Action
 } from './date-picker-preset-transitions-native-types';
 
-// These are the unchanged shared reader function objects, typed for the ordinary
-// Native owner at the bridge; page.evaluate receives their actual frozen bodies.
-const readDatePickerPresetTransitions = readSharedTransitions as unknown as () => Point;
+// Runs the same shared cleanup reader against the ordinary Svelte fixture.
 const readDatePickerPresetsCleanup = readSharedCleanup as unknown as () => Cleanup;
 
 export async function openDatePickerPresetTransitions(page: Page, sample: Sample) {
@@ -29,22 +26,40 @@ export interface DatePickerPresetTransitionDisposal {
     alive?: boolean;
   }> };
 }
+/** Compares full observations in the browser to avoid retransmitting the callback ledger. */
 export async function settleDatePickerPresetTransitions(page: Page): Promise<Point> {
-  let previous = '', stable = 0, prior: Point | null = null, latest: Point | null = null;
-  for (let attempt = 0; attempt < 90; attempt++) {
-    await drainSelectSurface(page);
-    const actual = await page.evaluate(readDatePickerPresetTransitions);
-    const encoded = JSON.stringify(actual);
-    stable = encoded === previous ? stable + 1 : 0;
-    if (stable >= 3) {
-      return actual;
+  const settled = await page.evaluate(async () => {
+    let previous = '';
+    let stable = 0;
+    let prior: Point | null = null;
+    let latest: Point | null = null;
+
+    for (let attempt = 0; attempt < 90; attempt++) {
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      await new Promise(resolve => setTimeout(resolve));
+      await new Promise(resolve => setTimeout(resolve));
+
+      const actual = window.datePickerPresetTransitionsNative.readDOM();
+      const encoded = JSON.stringify(actual);
+      stable = encoded === previous ? stable + 1 : 0;
+      if (stable >= 3) {
+        return { point: actual };
+      }
+
+      previous = encoded;
+      prior = latest;
+      latest = actual;
     }
-    previous = encoded;
-    prior = latest;
-    latest = actual;
+
+    return { point: null, observation: { prior, latest } };
+  });
+
+  if (settled.point) {
+    return settled.point;
   }
+
   throw Object.assign(Error('Actual Native DatePicker transition owner did not settle'), {
-    observation: { prior, latest }
+    observation: settled.observation
   });
 }
 export async function actDatePickerPresetTransitions(

@@ -21,4 +21,15 @@ describe('Switch prefix stylesheet', () => {
     expect(getSwitchPrefixCss('toggle-$&')).toContain('.toggle-$&-handle');
     expect(getSwitchPrefixCss('toggle-</style><script>')).not.toContain('</style');
   });
+
+  it('keeps canonical loading rules scoped and preserves the checked and small overrides', () => {
+    const css = getSwitchPrefixCss('ant-switch', 'glyph.ant-switch') ?? '';
+    const selectors = css.split('\n').map(rule => rule.split('{')[0]);
+
+    expect(selectors).toHaveLength(3);
+    expect(selectors[0]).toContain('[data-ant-switch-icon-prefix="glyph.ant-switch"]');
+    expect(selectors[0]).toContain('.ant-switch-loading-icon[class~="glyph.ant-switch"]');
+    expect(selectors[1]).toContain('.ant-switch-checked');
+    expect(selectors[2]).toContain('.ant-switch-small');
+  });
 });

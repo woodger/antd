@@ -9,8 +9,13 @@
   import type { RadioChangeEvent } from '../radio/radio.types';
   import type { TableSelectionControlProps } from './table.types';
 
+  interface SelectionActivation {
+    complete?: (checked: boolean) => void;
+    notify?: TableSelectionControlProps['onChange'];
+  }
+
   let {
-    radio = false, checked, mixed = false, disabled, label, control = {}, onToggle
+    radio = false, checked, mixed = false, disabled, label, control = {}, prepareToggle
   }: {
     radio?: boolean;
     checked: boolean;
@@ -18,7 +23,7 @@
     disabled: boolean;
     label: string;
     control?: TableSelectionControlProps;
-    onToggle: (checked: boolean, event: Event) => void;
+    prepareToggle: (event: Event) => SelectionActivation['complete'];
   } = $props();
 
   isolateRadioContext();
@@ -30,15 +35,25 @@
   const radioValue = $derived(typeof value === 'string' || typeof value === 'number'
     || typeof value === 'boolean' ? value : undefined);
   let input = $state<HTMLInputElement>();
-  let activation: MouseEvent | undefined;
+  let activation = $state.raw<SelectionActivation>();
+  // A click callback can disable the control before the browser sends its change.
+  const inputDisabled = $derived(disabled && activation === undefined);
   let activationTimer: ReturnType<typeof setTimeout> | undefined;
 
   onDestroy(() => clearTimeout(activationTimer));
 
+  /** The click listener can replace the owner before the browser dispatches change. */
+  function prepareActivation(event: Event): SelectionActivation {
+    return { notify: onChange, complete: prepareToggle(event) };
+  }
+
   function handleClick(event: MouseEvent & { currentTarget: HTMLInputElement; }) {
-    activation = event;
-    clearTimeout(activationTimer);
-    activationTimer = setTimeout(() => { activation = undefined; }, 0);
+    if (!disabled) {
+      activation = prepareActivation(event);
+      clearTimeout(activationTimer);
+      activationTimer = setTimeout(() => { activation = undefined; }, 0);
+    }
+
     event.stopPropagation();
     onClick?.(event);
   }
@@ -81,14 +96,15 @@
   }
 
   function handleChange(change: CheckboxChangeEvent | RadioChangeEvent) {
-    const event = activation ?? change.nativeEvent;
+    const pending = activation;
     const element = input;
     activation = undefined;
     clearTimeout(activationTimer);
 
     try {
-      onToggle(change.target.checked, event);
-      onChange?.(change);
+      const { complete, notify } = pending ?? prepareActivation(change.nativeEvent);
+      complete?.(change.target.checked);
+      notify?.(change);
     }
     finally {
       void restoreInput(element);
@@ -103,7 +119,7 @@
     bind:checked={() => checked, keepOwnerValue}
     data-ant-table-selection-radio=""
     value={radioValue}
-    {disabled}
+    disabled={inputDisabled}
     aria-label={ariaLabel ?? label}
     onClick={handleClick}
     onChange={handleChange}
@@ -116,7 +132,7 @@
     bind:checked={() => checked, keepOwnerValue}
     bind:indeterminate={() => mixed, keepOwnerValue}
     {value}
-    {disabled}
+    disabled={inputDisabled}
     aria-label={ariaLabel ?? label}
     onClick={handleClick}
     onChange={handleChange}

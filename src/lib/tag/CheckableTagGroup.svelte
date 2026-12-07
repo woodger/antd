@@ -115,6 +115,7 @@
         ? ((selected as Value[]) || []).includes(option.value) : selected === option.value}
       disabled={groupProps.disabled}
       onChange={checked => handleChange(checked, option)}
-    >{#if typeof option.label === 'function'}{@render option.label()}{:else if typeof option.label !== 'boolean'}{option.label}{/if}</CheckableTag>
+      children={option.label}
+    />
   {/each}
 </div>

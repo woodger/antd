@@ -22,7 +22,7 @@ for (const sample of reference.cases) {
       separator: root + ' .ant-breadcrumb-separator:nth-child(2)',
       last: root + ' .ant-breadcrumb-item:last-child',
       overlay,
-      'overlay-text': overlay + ' > .breadcrumb-overlay-title',
+      'overlay-text': overlay + ' > .ant-breadcrumb-link',
       arrow: overlay + ' .breadcrumb-arrow',
       'bare-svg': bare + ' > svg',
       'bare-label': bare + ' > span',
@@ -79,8 +79,8 @@ for (const variant of reference.variants) {
     const overlay = page.locator('.breadcrumb-token-main .ant-breadcrumb-overlay-link');
     const targets = {
       overlay,
-      text: overlay.locator('> .breadcrumb-overlay-title'),
-      titleIcon: overlay.locator('.breadcrumb-overlay-title > .anticon'),
+      text: overlay.locator('> .ant-breadcrumb-link'),
+      titleIcon: overlay.locator('> .ant-breadcrumb-link > .anticon'),
       arrow: variant.kind === 'text' ? overlay
         : overlay.locator(variant.kind === 'default' ? '.breadcrumb-arrow' : '> [data-arrow-reference]')
     };

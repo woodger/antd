@@ -2,7 +2,7 @@
   // Routes text changes and clear clicks to the corresponding Transfer callbacks.
   import Input from '../input/Input.svelte';
   import type { InputChangeEvent } from '../input/input.types';
-  import Icon from '../icon/Icon.svelte';
+  import TransferIcon from './TransferIcon.svelte';
   import type { TransferSearchProps } from './transfer.types';
 
   let {
@@ -30,7 +30,7 @@
   }
 </script>
 
-{#snippet searchIcon()}<Icon name="search" />{/snippet}
+{#snippet searchIcon()}<TransferIcon name="search" />{/snippet}
 
 <Input
   class={prefixCls}

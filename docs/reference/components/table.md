@@ -311,8 +311,17 @@ keys on the current page. `hideSelectAll` hides the header menu
 and checkbox. Radio has neither header control.
 
 `getCheckboxProps` and `getTitleCheckboxProps` set control
-attributes and callbacks. Their `onChange` receives the DOM `change`
-after Table events. `columnWidth`, `align`, and `fixed` set the
+attributes and callbacks. Their `onChange` runs after Table events
+and exposes the DOM `change` as `nativeEvent`. If a click or selection
+callback updates settings or data, the `change` completes with the
+callbacks, selected keys, and records from the start of activation.
+If the click callback disables the control, the pending `change`
+still reaches Table. The next action uses the updated settings.
+Canceling the native click prevents the selection request.
+[React comparisons](../../../tests/reference/ant-design-table-selection-owner-reference.json) ·
+[Browser tests](../../../tests/browser/table/table-selection-owner.spec.ts)
+
+`columnWidth`, `align`, and `fixed` set the
 service column's width, alignment, and fixed position. The menu
 supports keyboard interaction and restores focus to its button.
 
@@ -1027,6 +1036,17 @@ controls survive prefix updates. An open filter retains
 draft, focus, and IDs. An expanded row keeps its editor,
 selection, and FormData. [Browser tests](../../../tests/browser/table/table-prefix.spec.ts) ·
 [SSR tests](../../../tests/package/table/table-prefix.ssr.test.ts)
+
+The sort arrows, filter trigger, filter search, and selection menu arrow use
+`ConfigProvider.iconPrefixCls` independently of `prefixCls` and
+`dropdownPrefixCls`. The selection arrow and filter glyphs use Table's color and
+size tokens. An open filter keeps its search text, selection, and focused input
+when the icon prefix changes, including in an external popup container.
+`sortIcon` and `filterIcon` snippets supply their own classes. Svelte keeps its
+named buttons and the CSS sort arrows used without a source theme.
+[React measurements](../../../tests/reference/ant-design-table-icon-prefix.json) ·
+[Browser scenarios](../../../tests/browser/table/table-icon-prefix.spec.ts) ·
+[SSR](../../../tests/package/table/table-icon-prefix.ssr.test.ts)
 
 ## Table component theme
 

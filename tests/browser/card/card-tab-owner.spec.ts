@@ -3,7 +3,10 @@ import reference from '../../reference/ant-design-card-tab-owner-reference.json'
   with { type: 'json' };
 import topReference from '../../reference/ant-design-card-top-tab-owner-reference.json'
   with { type: 'json' };
+import sizeReference from '../../reference/ant-design-card-tab-size-reference.json'
+  with { type: 'json' };
 import { expect, test } from '../test';
+import { cardTabSizeCases } from '../fixtures/card-tab-size-cases';
 
 test.use({ viewport: reference.reference.viewport, locale: 'en-US', reducedMotion: 'reduce' });
 
@@ -55,6 +58,31 @@ test('Card reads the tab default on remount after removing the nested owner', as
 
   await expect(selected).toHaveText('Gamma');
   await expect(page.locator('#card-tab-events')).toHaveText('[]');
+});
+
+test('Card applies live tab size overrides while keeping the selected tab and focus', async ({ page }) => {
+  await page.goto('/card-tab-owner.html?tab-size');
+  const tabs = page.locator('.ant-card-head-tabs');
+  const size = page.getByLabel('Card tab size', { exact: true });
+  const beta = page.getByRole('tab', { name: 'Beta', exact: true });
+  await beta.click();
+  const originalTab = await beta.elementHandle();
+
+  for (const { id } of cardTabSizeCases) {
+    await size.evaluate((element, value) => {
+      const select = element as HTMLSelectElement;
+      select.value = value;
+      const change = new Event('change', { bubbles: true });
+      select.dispatchEvent(change);
+    }, id);
+
+    await expect.poll(() => tabs.evaluate(node => [...node.classList]
+      .find(name => /^ant-tabs-(small|large)$/.test(name)) ?? null), id)
+      .toBe(sizeReference.cases[id]);
+    await expect(beta).toHaveAttribute('aria-selected', 'true');
+    await expect(beta).toBeFocused();
+    expect(await beta.evaluate((node, original) => node === original, originalTab)).toBe(true);
+  }
 });
 
 const controls = new Map(Object.entries(topReference.controls));

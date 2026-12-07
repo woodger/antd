@@ -98,6 +98,22 @@ target with the current `open` at the deadline and uses the current
 `onOpenChange`.
 [Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
+With `trigger="hover"`, tapping the trigger requests the opposite of
+its current visibility once, on `touchstart`. An owner can decline
+either request. A tap inside an owned child popup follows the same
+dismissal rules as a tap inside the panel. Mouse hover uses the
+configured delays.
+
+An owned popup, such as a Select list opened from `popupRender`,
+belongs to Dropdown's hover and click area even in a separate portal.
+Hover dismissal starts when the pointer leaves the panel and its
+owned popups. This also works when both surfaces share a shadow root.
+Returning from the child portal to the trigger applies the leave request
+before trigger entry. A zero leave delay requests closing immediately.
+If the owner closes the popup, trigger entry can reopen it after
+`mouseEnterDelay`. Trigger entry cancels a pending delayed close.
+[Portal interaction reference](../../../tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json)
+
 `contextMenu` opens the menu on right-click or a keyboard context
 menu event. Repeating it moves the open panel to the new point.
 An ordinary trigger click, scrolling the trigger's or panel's
@@ -153,6 +169,13 @@ prefixes. The native wrapper, links, reduced motion, and
 existing flex and min-width and the popup's explicit `dir`
 remain. The reference distinguishes these native details from
 Ant Design styles. [Raw reference and public styles.itemContent and root.direction comparisons](../../../tests/browser/fixtures/ant-design-dropdown-prefix-reference.json)
+
+The default submenu arrow uses `ConfigProvider.iconPrefixCls`, mirrors
+in RTL, and follows the submenu's disabled color. A down glyph in the
+active icon namespace uses the icon size token on a direct Button trigger
+with the shared Button prefix.
+Changing the icon namespace preserves the focused item and open branch.
+[Icon namespace measurements](../../../tests/reference/ant-design-menu-icon-prefix.json)
 
 `classNames` and `styles` accept slot objects or a function of
 the current props. `root` styles the Dropdown panel. `item`,
@@ -268,6 +291,12 @@ arrow geometry, event order, RTL, delays, and dismissal.
 
 Interaction comparisons also cover touch, delayed hover, menu
 scroll, and autofocus. [Interaction comparison](../../../tests/browser/fixtures/ant-design-dropdown-interactions-reference.json)
+
+On the first tap with zero hover delays, Ant Design React 6.6.8 opens
+on a touch-generated `pointerover` and closes on `touchstart`. Svelte
+uses the single request per tap observed with the default React delays.
+Mouse hover can open the panel after touch closes it.
+[Touch fallback observation](../../../tests/reference/ant-design-dropdown-hover-touch-observation.json)
 
 Built-in Menu measurements cover controlled closing, multiple
 selection, and styling. [Menu measurements](../../../tests/browser/fixtures/ant-design-dropdown-menu-reference.json)

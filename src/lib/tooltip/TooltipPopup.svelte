@@ -33,7 +33,9 @@
     hasTooltipContent,
     isTooltipCorner
   } from './tooltip.engine';
-  import { connectPopup, type PopupConnection } from '../popup/popup.dom';
+  import {
+    connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
+  } from '../popup/popup.dom';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
@@ -387,6 +389,7 @@
           + designTokens.state.token.marginXXS : undefined),
       get outsideEvents() { return outsideEvents; },
       onDismiss: reason => onDismiss(reason),
+      isRelatedTarget: target => isPopupFocusWithin(surface, target),
       portalAlignment: {
         getTarget: () => configuredContainer ? portal.getTarget() : undefined,
         getAuthoredStyle: () => rootStyle
@@ -402,6 +405,16 @@
       connection = undefined;
       disconnect();
     };
+  });
+
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !visible || !onHoverChange) {
+      return;
+    }
+
+    const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
+    return watchPortaledPopupLeave(surface, root, () => onHoverChange?.(false));
   });
 </script>
 
@@ -435,7 +448,10 @@
 </style>
 
 {#if prefixCss && (!grouped || group?.owner === owner)}<ThemeScopeStyle css={prefixCss}
-  scope={`tooltip-prefix:${prefix}`} />{/if}{#if !grouped}<span bind:this={popup} {id} role="tooltip" popover="manual" hidden dir={config.direction}
+  scope={`tooltip-prefix:${prefix}`} />{/if}{#if !grouped}<!-- svelte-ignore
+  a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions
+  (The popup observes clicks bubbling from its content.) --><span
+  bind:this={popup} {id} role="tooltip" popover="manual" hidden dir={config.direction}
   inert={motion.leaving || undefined}
   data-ant-tooltip="" data-ant-placement={classPlacement} data-ant-overlay-motion={motion.zoom}
   data-ant-tooltip-inline={!container || undefined} class={[
@@ -447,7 +463,12 @@
   onpointerenter={(event) => {
       if (event.pointerType !== 'touch')
         onHoverChange?.(true);
-    }} onpointerleave={() => onHoverChange?.(false)}
+    }} onpointerleave={event => {
+      if (event.pointerType !== 'touch'
+        && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
+        onHoverChange?.(false);
+      }
+    }} onclick={semanticProps?.onPopupClick}
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={arrowStyle} aria-hidden="true"></span>{/if}

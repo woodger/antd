@@ -112,21 +112,24 @@ effect on the popup. Use `styles.popup.root` for the surface.
 </ConfigProvider>
 ```
 
-`expandIcon` accepts text, numbers, nested arrays, and a Snippet with
-branch data, `eventKey`, and `isOpen`. A branch override is inherited
-by its descendants. `false` hides the icon throughout that branch.
+`expandIcon` accepts text, numbers, nested arrays, a Snippet, or
+`{ render: (info) => content }`. The Snippet and the `render` callback
+receive `MenuExpandIconInfo`, which includes branch data, `eventKey`,
+`isSubMenu`, `isOpen`, and `disabled`. A branch override is inherited by
+its descendants. `false` hides the icon throughout that branch.
 An explicit `null` hides the current branch's icon and leaves descendants
 on their inherited setting. This preserves the native behavior of `null`.
 The original Ant Design delegates branch nulls to an inherited icon.
 
-For Menu and provider settings, a local Snippet, `false`, or `null`
-takes precedence. If the local prop holds direct content, a provider
-Snippet, `false`, or `null` takes precedence as upstream does. With no
-local prop, ordinary menus use the provider and Dropdown uses its own
-arrow. Zero, the empty string, and `true` use the default arrow. An
-empty array suppresses the arrow. In horizontal mode, the first-level
-title has no expand icon.
+For Menu and provider settings, a local Snippet, renderer, `false`, or
+`null` takes precedence. A provider setting in one of those forms takes
+precedence over local direct content. With no local prop, ordinary menus
+use the provider and Dropdown uses its own arrow. Direct `0`, `''`, and
+`true` use the default arrow, and an empty array suppresses the arrow.
+A renderer uses its return value as content, including `0` and empty
+results. In horizontal mode, the first-level title has no expand icon.
 [Expand icon measurements](../../../tests/browser/fixtures/ant-design-menu-expand-content-reference.json)
+[State-driven icon measurements](../../../tests/reference/ant-design-menu-icon-render-reference.json)
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-config-reference.json)
 
 ## Selection and keyboard navigation
@@ -211,7 +214,8 @@ in width, items, or indicator size recalculate the row.
 `disabledOverflow` disables this behavior.
 
 `overflowedIndicator` accepts text, numbers, Snippets, and nested arrays. An
-omitted prop uses the Ant Design icon. Explicit `undefined`
+omitted prop uses the Ant Design ellipsis in the `ConfigProvider.iconPrefixCls`
+namespace. Explicit `undefined`
 renders `...`, and `null` and `false` leave its button without visible
 content. `overflowedIndicatorPopupClassName` styles the submenu
 surface.
@@ -232,11 +236,15 @@ widths, the submenu keeps all items.
 
 `inlineIndent` defaults to 24px. `inlineCollapsed` changes inline
 mode to vertical. If omitted, `LayoutSider.collapsed` is used.
-Returning to inline restores cached uncontrolled `openKeys`.
-Controlled `openKeys` remain with the owner. If it accepted `[]`
-when collapsing, Menu leaves that array as supplied. A first-level
-item without an icon shows its first character and retains its
-full accessible name.
+Switching to a popup mode requests `onOpenChange([])` while the
+previous mode is still rendered. The new mode and local open keys
+commit together, which avoids mounting popups for discarded keys.
+Returning to inline restores the local keys cached from key changes
+in inline mode. Controlled `openKeys` continue to determine which
+submenus are open, including when the owner rejects the reset.
+A first-level item without an icon shows its first character and
+retains its full accessible name.
+[Ant Design 6.6.8 mode traces](../../../tests/reference/ant-design-menu-mode-reference.json)
 
 Submenus mount on first opening. `forceSubMenuRender` mounts
 them ahead of time, keeping closed popups hidden in horizontal
@@ -350,15 +358,25 @@ submenu it applies to descendants. `undefined` and `null` inherit
 the parent setting. `false` disables the icon in a branch. An empty
 item value, including `false` and 0, uses the branch setting.
 
-Supply text, numbers, a nested content array, or a Snippet with
-`MenuItemIconInfo`. The Snippet receives item data, its string `eventKey`, and current
-`isSelected`. `icon` remains before the label, and `expandIcon`
-applies to the submenu title. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-item-icon-reference.json)
+Supply text, numbers, a nested content array, a Snippet, or
+`{ render: (info) => content }`. The Snippet and the `render` callback
+receive `MenuItemIconInfo`, including item data, its string `eventKey`,
+and current `isSelected`. A renderer's result occupies its slot, so it
+can return `0` or leave the slot empty independently of the inherited
+icon. `icon` remains before the label, and `expandIcon` applies to the
+submenu title.
+[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-item-icon-reference.json)
+[State-driven icon measurements](../../../tests/reference/ant-design-menu-icon-render-reference.json)
 
 The structured content checks cover leading and trailing icons, extras,
 collapsed titles, overflow commands, and Dropdown icons in LTR and RTL.
 They also cover focus, keyboard activation, and the original values in
 `itemData`. [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-content-reference.json)
+
+Menu applies its icon size and spacing tokens to authored glyphs in the
+active `ConfigProvider.iconPrefixCls` namespace, including in collapsed
+menus and submenu portals. Authored glyphs supply their own classes.
+[Icon namespace measurements](../../../tests/reference/ant-design-menu-icon-prefix.json)
 
 ### Submenu popup content
 

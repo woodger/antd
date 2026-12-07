@@ -236,13 +236,29 @@ RTL and prefix, and schema changes.
 [27 raw UMD scenarios and an observation](../../../tests/browser/fixtures/ant-design-tree-fields-reference.json) ·
 [Browser tests](../../../tests/browser/tree/tree-fields.spec.ts) · [SSR tests](../../../tests/package/tree/tree-fields.ssr.test.ts) · [Typed records](../../../tests/browser/fixtures/TreeGenericFields.svelte)
 
-`TreeDataNode.switcherIcon` sets the switcher for a node, including a
-leaf, and takes precedence over the shared renderer, lines, and
-loading icon. The shared `switcherIcon` applies to branches after
-loading. `showLine.showLeafIcon` also accepts a Snippet. Renderers
-receive calculated `isLeaf`. An empty Snippet leaves the native
-switcher without content. Snippet classes and content are kept
-without cloning React elements. `onMouseEnter` and `onMouseLeave`
+`icon`, `switcherIcon`, and `showLine.showLeafIcon` accept text,
+numbers, nested arrays, and Snippets. Use `{ render: (node) => content }`
+to compute a value from the current node. Branch and leaf switcher
+renderers receive the calculated `isLeaf`.
+
+A truthy `TreeDataNode.switcherIcon` takes precedence over the shared
+renderer, lines, and loading graphic. A node's `render` result of
+`false` hides its pointer switcher. The branch still responds to
+keyboard expansion. A shared `switcherIcon` applies to branches
+after loading. Its `undefined` result uses the default, and `0`
+renders as text. An empty Snippet retains the switcher and its
+authored classes.
+
+Use a Snippet in `switcherLoadingIcon` to supply custom loading
+markup. Scalar and array values keep the standard spinner.
+DirectoryTree uses its folder and file icons when `icon` is
+undefined. With `icon={null}`, the standard node icon slot is empty.
+
+[Published React graphics measurements](../../../tests/reference/ant-design-tree-graphics-reference.json) ·
+[Browser and hydration tests](../../../tests/browser/tree/tree-graphics.spec.ts) ·
+[Package SSR tests](../../../tests/package/tree/tree-graphics.ssr.test.ts)
+
+`onMouseEnter` and `onMouseLeave`
 receive `{event,node}` when entering or leaving row content,
 including disabled rows. Hovering the switcher is outside the row
 content. The event node keeps the original `isLeaf` and current
@@ -257,6 +273,12 @@ Native button reset keeps upstream `text-align: center` for the
 switcher. Row content retains inherited alignment.
 [14 raw UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-node-renderers-reference.json) · [Browser tests](../../../tests/browser/tree/tree-node-renderers.spec.ts)
 · [SSR tests](../../../tests/package/tree/tree-node-renderers.ssr.test.ts)
+
+Built-in switchers, loading indicators, and drag handles use
+`ConfigProvider.iconPrefixCls`. Tree keeps the component classes for
+styling the switcher and drag handle. The spinner rotates once per
+second, or once per two seconds when reduced motion is requested.
+[Icon namespace and loading measurements](../../../tests/reference/ant-design-tree-icon-prefix.json)
 
 `prefixCls` sets the namespace for the tree, nodes, checkbox,
 switcher, and lines. The empty string inherits
@@ -406,12 +428,17 @@ skips empty and invisible ranges and keeps expansion available.
 `draggable` enables HTML5 drag and drop in Tree and DirectoryTree.
 It takes a boolean, a predicate of the original data node, or
 `{ nodeDraggable, icon }`. A false predicate disables the row's
-drag start and drop handlers as upstream. The default is the
-Holder icon. `icon: false` removes the handle, and a Snippet
-replaces its content even when empty. Interactive handle
-content retains its controls and focus. Clicking a regular
-handle returns focus to the tree root. Draggable rows have
-`tabindex=-1` and add no tree Tab stops.
+drag start and drop handlers. The handle's `icon` accepts text,
+numbers, nested arrays, and Snippets. `icon: false` removes
+the handle. Other falsy values use the Holder icon. An empty
+array or a blank Snippet keeps an empty handle. The handle uses
+the switcher width by default.
+
+Interactive handle content retains its controls and focus.
+Clicking a regular handle returns focus to the tree root.
+Draggable rows have `tabindex=-1`. A drag can complete after
+the owner hides its handle. [Published React handle measurements](../../../tests/reference/ant-design-tree-drag-handle-reference.json) ·
+[Browser and hydration tests](../../../tests/browser/tree/tree-drag-handle.spec.ts)
 
 `allowDrop({ dragNode, dropNode, dropPosition })` receives original
 data objects and relative position -1, 0, or 1. Position depends
@@ -520,9 +547,11 @@ with those names are supported. [Upstream UMD reference](../../../tests/browser/
 The separate `DirectoryTree` export corresponds to React's
 `Tree.DirectoryTree` and uses the existing Tree. Defaults are
 `expandAction='click'`, `showIcon=true`, and `blockNode=true`.
-These props can be overridden. A leaf gets a file icon and
-a branch gets an open or closed folder. An `icon` Snippet
-replaces the default icon.
+These props can be overridden. A branch gets an open or closed folder.
+Explicit and inferred leaves get the file icon. In the React capture,
+the default icon for an inferred leaf is a folder. The built-in icons
+use `ConfigProvider.iconPrefixCls`. An `icon` Snippet replaces the
+default icon. [Icon namespace measurements](../../../tests/reference/ant-design-tree-icon-prefix.json)
 
 ```svelte
 <script lang="ts">

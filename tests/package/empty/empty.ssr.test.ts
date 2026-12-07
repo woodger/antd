@@ -1,6 +1,7 @@
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { Empty } from '@woodger/antd';
+import { renderEmptyContent } from '../../browser/fixtures/empty-content.server';
 import EmptySourceCase from '../../browser/fixtures/EmptySourceCase.svelte';
 
 describe('Empty public package SSR', () => {
@@ -34,6 +35,17 @@ describe('Empty public package SSR', () => {
       expect(boolean).toContain(`data-ant-empty-part="${part}"`);
     }
     expect(boolean).not.toContain('>true<');
+  });
+
+  it('renders structured illustrations, descriptions and footer controls in the public package', () => {
+    const { body } = renderEmptyContent();
+    const markup = body.replace(/<!--[\s\S]*?-->/g, '');
+
+    expect(markup).toContain('aria-hidden="true" inert="">Provider ');
+    expect(markup).toContain('data-empty-fragment="illustration">Illustration</a>0');
+    expect(markup).toContain('No <strong data-empty-fragment="description">records</strong> 0');
+    expect(markup).toContain('Draft 0<input data-empty-fragment="draft"');
+    expect(markup).toContain('data-empty-fragment="remove">Remove draft</button>');
   });
 
   it('merges context and function slots in source order with local plain style last', () => {

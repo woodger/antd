@@ -59,6 +59,8 @@ export interface SliderRangeProps extends Omit<
   /** @defaultValue true */
   included?: boolean;
   track?: boolean;
+  /** Scalar track origin. Range tracks connect adjacent handles. */
+  startPoint?: number;
   /** @defaultValue true */
   allowCross?: boolean;
   /** True uses step; at step=null, the points are pushed out to the neighboring marks. */
@@ -66,6 +68,8 @@ export interface SliderRangeProps extends Omit<
   /** Anyone shut-off point blocks editable and draggableTrack. */
   disabled?: boolean | readonly boolean[] | null;
   orientation?: 'horizontal' | 'vertical';
+  /** Selects the vertical axis when orientation is omitted. */
+  vertical?: boolean;
   reverse?: boolean;
   keyboard?: boolean;
   autoFocus?: boolean;

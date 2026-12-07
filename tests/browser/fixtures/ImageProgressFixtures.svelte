@@ -12,9 +12,13 @@
   ];
 
   let pending = $state(true);
+  let composed = $state(false);
   let percent = $state(20);
   let loads = $state(0);
   let imageElement = $state<HTMLImageElement>();
+  const loading = ['Thumbnail ', [loadingLabel, false, 0]] as const;
+  const placeholder = $derived(pending ? { progress: { percent } }
+    : composed ? loading : thumbnailLoading);
 </script>
 
 {#snippet progressContent(rail: Snippet, value: number)}
@@ -25,6 +29,7 @@
 {#snippet thumbnailLoading()}
   <span>Thumbnail loading</span>
 {/snippet}
+{#snippet loadingLabel()}<strong>loading</strong>{/snippet}
 
 <section id="image-progress-fixture">
   {#each examples as { id, progress } (id)}
@@ -44,12 +49,13 @@
   <ConfigProvider theme={{ components: { Image: { progressAnimationDuration: '5s' } } }}>
     <div data-image-progress="dynamic">
       <Image src={source} alt="Prepared thumbnail" width={220} height={112}
-        placeholder={pending ? { progress: { percent } } : thumbnailLoading} bind:imageElement
+        {placeholder} bind:imageElement
         onLoad={() => loads++} />
     </div>
   </ConfigProvider>
   <button type="button" onclick={() => percent = 64.6}>Advance image progress</button>
   <button type="button" onclick={() => pending = !pending}>Toggle image progress</button>
+  <label><input type="checkbox" bind:checked={composed} /> Composed image placeholder</label>
   <output aria-label="Thumbnail load count">{loads}</output>
   <output aria-label="Thumbnail ref">{imageElement?.tagName ?? 'none'}</output>
 </section>

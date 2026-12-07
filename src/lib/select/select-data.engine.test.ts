@@ -205,6 +205,18 @@ describe('Select raw filter and sorter', () => {
       filterOption: (_, item) => item.value === 'b' })).toEqual([data[1]]);
   });
 
+  it('searches nested cyclic metadata in an explicit option field', () => {
+    const nested: unknown[] = ['Lead'];
+    nested.push(nested, 0);
+    const option = { value: 'match', alias: [nested, [false, null, 'End']] };
+
+    const result = filterSelectData([option], 'Lead,,0false,,End', fields, {
+      optionFilterProp: 'alias'
+    });
+
+    expect(result).toEqual([option]);
+  });
+
   it('sorts copied literal options recursively while leaving mapped nodes untouched', () => {
     const nodes = Object.freeze([{ uid: 'b', text: 'Beta', rank: 2 }, {
       uid: 'a',

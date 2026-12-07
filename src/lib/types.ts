@@ -43,6 +43,10 @@ export type RenderEmptyComponent = 'Table' | 'Table.filter' | 'Select'
   | 'TreeSelect' | 'Cascader' | 'Transfer' | 'Mentions';
 export type RenderEmptyContent = string | number | boolean | null | undefined | Snippet
   | readonly RenderEmptyContent[];
+/** Produces content as data while preserving the distinct calling convention of a Svelte Snippet. */
+export interface ContentRenderer {
+  render: () => RenderEmptyContent;
+}
 /** Producer callback replaces ReactNode; falsy uses fallback, Table.filter – only nullish. */
 export type RenderEmptyHandler = (componentName?: RenderEmptyComponent) => RenderEmptyContent;
 

@@ -1,0 +1,852 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
+    "browser": "158.0.8127.88",
+    "locale": "en-US",
+    "timezoneId": "UTC"
+  },
+  "cases": {
+    "default": {
+      "initial": {
+        "anchor": [
+          188,
+          140,
+          235,
+          32
+        ],
+        "popup": [
+          188,
+          176,
+          235,
+          128
+        ],
+        "panel": [
+          188,
+          176,
+          212,
+          128
+        ],
+        "action": [
+          196,
+          276,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "nested-scroller": {
+      "initial": {
+        "anchor": [
+          188,
+          407,
+          235,
+          32
+        ],
+        "popup": [
+          188,
+          443,
+          235,
+          128
+        ],
+        "panel": [
+          188,
+          443,
+          212,
+          128
+        ],
+        "action": [
+          196,
+          543,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "nested-scroller-zoom": {
+      "initial": {
+        "anchor": [
+          216.19,
+          468.05,
+          270.25,
+          36.47
+        ],
+        "popup": [
+          216,
+          508,
+          270.25,
+          128
+        ],
+        "panel": [
+          216,
+          508,
+          212,
+          128
+        ],
+        "action": [
+          224,
+          608,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "nested-scale-up": {
+      "initial": {
+        "anchor": [
+          235,
+          175,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          218,
+          293.75,
+          128
+        ],
+        "panel": [
+          235,
+          218,
+          212,
+          128
+        ],
+        "action": [
+          243,
+          318,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      },
+      "updated": {
+        "anchor": [
+          159.8,
+          119,
+          199.75,
+          27.48
+        ],
+        "popup": [
+          159,
+          150,
+          212,
+          128
+        ],
+        "panel": [
+          159,
+          150,
+          212,
+          128
+        ],
+        "action": [
+          167,
+          250,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-draft"
+      }
+    },
+    "nested-scale-down": {
+      "initial": {
+        "anchor": [
+          150.39,
+          112,
+          188,
+          25.97
+        ],
+        "popup": [
+          150,
+          141,
+          212,
+          149.31
+        ],
+        "panel": [
+          150,
+          151.66,
+          212,
+          128
+        ],
+        "action": [
+          158,
+          251.66,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "body-scale-up": {
+      "initial": {
+        "anchor": [
+          235,
+          175,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          218.5,
+          293.75,
+          160
+        ],
+        "panel": [
+          235,
+          218.5,
+          265,
+          160
+        ],
+        "action": [
+          245,
+          344,
+          119.19,
+          29.5
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "body-scale-down": {
+      "initial": {
+        "anchor": [
+          150.39,
+          112,
+          188,
+          25.97
+        ],
+        "popup": [
+          150.38,
+          141.97,
+          188,
+          119.45
+        ],
+        "panel": [
+          150.38,
+          150.5,
+          169.59,
+          102.39
+        ],
+        "action": [
+          156.77,
+          232.11,
+          75.7,
+          17.59
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "html-scale": {
+      "initial": {
+        "anchor": [
+          206.8,
+          154,
+          258.5,
+          34.98
+        ],
+        "popup": [
+          206.78,
+          192.97,
+          258.5,
+          140.8
+        ],
+        "panel": [
+          206.78,
+          192.97,
+          233.19,
+          140.8
+        ],
+        "action": [
+          215.58,
+          303.19,
+          105.36,
+          26.19
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "combined-scales": {
+      "initial": {
+        "anchor": [
+          210.92,
+          157.08,
+          263.66,
+          35.64
+        ],
+        "popup": [
+          217,
+          201.61,
+          279.83,
+          168.95
+        ],
+        "panel": [
+          217,
+          201.61,
+          279.83,
+          168.95
+        ],
+        "action": [
+          227.55,
+          334.67,
+          125.64,
+          30.63
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "body-portal": {
+      "initial": {
+        "anchor": [
+          180.47,
+          134.39,
+          225.59,
+          30.77
+        ],
+        "popup": [
+          180.47,
+          169.16,
+          254.39,
+          179.19
+        ],
+        "panel": [
+          180.47,
+          181.95,
+          254.39,
+          153.59
+        ],
+        "action": [
+          190.06,
+          302.38,
+          114.63,
+          28.38
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "local-portal": {
+      "initial": {
+        "anchor": [
+          211.5,
+          157.5,
+          264.38,
+          35.75
+        ],
+        "popup": [
+          211.5,
+          197.23,
+          264.38,
+          144
+        ],
+        "panel": [
+          211.5,
+          197.23,
+          238.5,
+          144
+        ],
+        "action": [
+          220.5,
+          310.48,
+          107.73,
+          26.25
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "popup-scale": {
+      "initial": {
+        "anchor": [
+          165.44,
+          123.19,
+          206.8,
+          28.38
+        ],
+        "popup": [
+          165.42,
+          155.55,
+          291.5,
+          176
+        ],
+        "panel": [
+          165.42,
+          155.55,
+          291.5,
+          176
+        ],
+        "action": [
+          176.42,
+          294.3,
+          130.75,
+          31.75
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 0,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "document-transform": {
+      "initial": {
+        "anchor": [
+          213.31,
+          171.11,
+          236.66,
+          48.31
+        ],
+        "popup": [
+          201.84,
+          229.24,
+          236.58,
+          143.61
+        ],
+        "panel": [
+          201.84,
+          229.24,
+          220.41,
+          142.48
+        ],
+        "action": [
+          210.1,
+          329.55,
+          97.61,
+          30.65
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 103,
+        "hit": true,
+        "focus": "picker-document-start"
+      }
+    },
+    "tall-nested": {
+      "initial": {
+        "anchor": [
+          235,
+          60,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          103,
+          293.75,
+          420
+        ],
+        "panel": [
+          235,
+          103,
+          212,
+          420
+        ],
+        "action": [
+          243,
+          495,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 275,
+        "hit": false,
+        "focus": "picker-document-start"
+      },
+      "wheel": {
+        "anchor": [
+          235,
+          -215,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          -172,
+          293.75,
+          420
+        ],
+        "panel": [
+          235,
+          -172,
+          212,
+          420
+        ],
+        "action": [
+          243,
+          220,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 275,
+        "scrollRange": 275,
+        "hit": true,
+        "focus": "picker-document-start"
+      },
+      "keyboard": {
+        "anchor": [
+          235,
+          -215,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          -172,
+          293.75,
+          420
+        ],
+        "panel": [
+          233,
+          -172,
+          212,
+          420
+        ],
+        "action": [
+          241,
+          220,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 275,
+        "scrollRange": 275,
+        "hit": true,
+        "focus": "picker-document-action"
+      }
+    },
+    "tall-nested-small": {
+      "initial": {
+        "anchor": [
+          150.39,
+          38.39,
+          188,
+          25.97
+        ],
+        "popup": [
+          150,
+          68,
+          212,
+          420
+        ],
+        "panel": [
+          150,
+          68,
+          212,
+          420
+        ],
+        "action": [
+          158,
+          460,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 240,
+        "hit": false,
+        "focus": "picker-document-start"
+      },
+      "wheel": {
+        "anchor": [
+          150.39,
+          -201.61,
+          188,
+          25.97
+        ],
+        "popup": [
+          150,
+          -172,
+          212,
+          420
+        ],
+        "panel": [
+          150,
+          -172,
+          212,
+          420
+        ],
+        "action": [
+          158,
+          220,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 240,
+        "scrollRange": 240,
+        "hit": true,
+        "focus": "picker-document-start"
+      },
+      "keyboard": {
+        "anchor": [
+          150.39,
+          -201.61,
+          188,
+          25.97
+        ],
+        "popup": [
+          150,
+          -172,
+          212,
+          420
+        ],
+        "panel": [
+          148,
+          -172,
+          212,
+          420
+        ],
+        "action": [
+          156,
+          220,
+          96.17,
+          24
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 240,
+        "scrollRange": 240,
+        "hit": true,
+        "focus": "picker-document-action"
+      }
+    },
+    "tall-body": {
+      "initial": {
+        "anchor": [
+          235,
+          60,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          103.5,
+          293.75,
+          525
+        ],
+        "panel": [
+          235,
+          103.5,
+          265,
+          525
+        ],
+        "action": [
+          245,
+          594,
+          119.19,
+          29.5
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 381,
+        "hit": false,
+        "focus": "picker-document-start"
+      },
+      "wheel": {
+        "anchor": [
+          235,
+          -321,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          -277.5,
+          293.75,
+          525
+        ],
+        "panel": [
+          235,
+          -277.5,
+          265,
+          525
+        ],
+        "action": [
+          245,
+          213,
+          119.19,
+          29.5
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 381,
+        "scrollRange": 381,
+        "hit": true,
+        "focus": "picker-document-start"
+      },
+      "keyboard": {
+        "anchor": [
+          235,
+          -321,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          -277.5,
+          293.75,
+          525
+        ],
+        "panel": [
+          234,
+          -277.5,
+          265,
+          525
+        ],
+        "action": [
+          244,
+          213,
+          119.19,
+          29.5
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 381,
+        "scrollRange": 381,
+        "hit": true,
+        "focus": "picker-document-action"
+      }
+    },
+    "tall-body-portal": {
+      "initial": {
+        "anchor": [
+          235,
+          60,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          103.5,
+          293.75,
+          551.66
+        ],
+        "panel": [
+          235,
+          116.83,
+          265,
+          525
+        ],
+        "action": [
+          245,
+          607.33,
+          119.19,
+          29.5
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 0,
+        "scrollRange": 407,
+        "hit": false,
+        "focus": "picker-document-start"
+      },
+      "wheel": {
+        "anchor": [
+          235,
+          -347,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          -303.5,
+          293.75,
+          551.66
+        ],
+        "panel": [
+          235,
+          -290.17,
+          265,
+          525
+        ],
+        "action": [
+          245,
+          200.33,
+          119.19,
+          29.5
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 407,
+        "scrollRange": 407,
+        "hit": true,
+        "focus": "picker-document-start"
+      },
+      "keyboard": {
+        "anchor": [
+          235,
+          -347,
+          293.75,
+          39.5
+        ],
+        "popup": [
+          235,
+          -303.5,
+          293.75,
+          551.66
+        ],
+        "panel": [
+          234,
+          -290.17,
+          265,
+          525
+        ],
+        "action": [
+          244,
+          200.33,
+          119.19,
+          29.5
+        ],
+        "placement": "ant-picker-dropdown-placement-bottomLeft",
+        "scrollY": 407,
+        "scrollRange": 407,
+        "hit": true,
+        "focus": "picker-document-action"
+      }
+    }
+  }
+}

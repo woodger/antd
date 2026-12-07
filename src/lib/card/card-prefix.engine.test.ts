@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getCardPrefixCss } from './card-prefix.engine';
+import { getCardActionIconCss, getCardPrefixCss } from './card-prefix.engine';
 
 describe('Card prefix stylesheet', () => {
   it('keeps the default stylesheet for the default owner and global prefix', () => {
@@ -25,5 +25,16 @@ describe('Card prefix stylesheet', () => {
     expect(getCardPrefixCss('ant-card-meta')).not.toContain('meta-meta-meta');
     expect(getCardPrefixCss('panel-$&')).toContain('.panel-$&-body');
     expect(getCardPrefixCss('panel-</style><script>')).not.toContain('</style');
+  });
+
+  it('scopes the active icon selector to the owned action list and keeps anchor rules separate', () => {
+    const css = getCardActionIconCss('anticon', 'glyph:$&');
+
+    expect(css).toContain('.anticon:where(.ant-card-css-var)');
+    expect(css).toContain('[data-ant-card-icon-prefix="glyph:$&"]');
+    expect(css).toContain('>.anticon-actions>li >span >[class~="glyph:$&"]:hover');
+    expect(css).not.toContain('a:not(');
+    expect(getCardActionIconCss('panel', 'anticon')).toBeUndefined();
+    expect(getCardActionIconCss('panel', '</style>')).not.toContain('</style');
   });
 });

@@ -1,0 +1,277 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1100,
+      "height": 740
+    },
+    "repeat": 2,
+    "profiles": [
+      {
+        "id": "canonical",
+        "root": "ant",
+        "tabs": "ant-tabs",
+        "direction": "ltr"
+      },
+      {
+        "id": "provider-rtl",
+        "root": "suite",
+        "tabs": "suite-tabs",
+        "direction": "rtl"
+      },
+      {
+        "id": "local",
+        "root": "suite",
+        "tabs": "work-tabs",
+        "direction": "ltr"
+      }
+    ]
+  },
+  "directions": {
+    "ltr": {
+      "initial": {
+        "add": {
+          "classes": [
+            "glyph",
+            "glyph-plus"
+          ],
+          "name": "plus",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z",
+            "M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z"
+          ]
+        },
+        "remove": {
+          "classes": [
+            "glyph",
+            "glyph-close"
+          ],
+          "name": "close",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+          ]
+        },
+        "overflow": {
+          "classes": [
+            "glyph",
+            "glyph-close"
+          ],
+          "name": "close",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+          ]
+        },
+        "reset": {
+          "classes": [
+            "anticon",
+            "anticon-plus"
+          ]
+        },
+        "labelSpace": {
+          "marginLeft": "0px",
+          "marginRight": "11px",
+          "verticalAlign": "-1.75px"
+        },
+        "authorCloseSpace": {
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "verticalAlign": "middle"
+        },
+        "defaultCloseSpace": {
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "verticalAlign": "middle"
+        }
+      },
+      "moved": {
+        "add": {
+          "classes": [
+            "moved",
+            "moved-plus"
+          ]
+        },
+        "remove": {
+          "classes": [
+            "moved",
+            "moved-close"
+          ]
+        },
+        "overflow": {
+          "classes": [
+            "moved",
+            "moved-close"
+          ]
+        },
+        "reset": {
+          "classes": [
+            "anticon",
+            "anticon-plus"
+          ]
+        },
+        "labelSpace": {
+          "marginLeft": "0px",
+          "marginRight": "11px",
+          "verticalAlign": "-1.75px"
+        },
+        "authorCloseSpace": {
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "verticalAlign": "middle"
+        },
+        "defaultCloseSpace": {
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "verticalAlign": "middle"
+        }
+      },
+      "retained": {
+        "button": true,
+        "glyph": true,
+        "focused": true
+      },
+      "edits": "[[\"add\",\"click\"],[\"remove\",\"last\"]]",
+      "selectionBefore": "+First tab",
+      "selectionAfter": "Last overflow tab",
+      "selectionEvents": "[[\"click\",\"last\"],[\"change\",\"last\"]]"
+    },
+    "rtl": {
+      "initial": {
+        "add": {
+          "classes": [
+            "glyph",
+            "glyph-plus"
+          ],
+          "name": "plus",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z",
+            "M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z"
+          ]
+        },
+        "remove": {
+          "classes": [
+            "glyph",
+            "glyph-close"
+          ],
+          "name": "close",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+          ]
+        },
+        "overflow": {
+          "classes": [
+            "glyph",
+            "glyph-close"
+          ],
+          "name": "close",
+          "viewBox": "64 64 896 896",
+          "paths": [
+            "M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+          ]
+        },
+        "reset": {
+          "classes": [
+            "anticon",
+            "anticon-plus"
+          ]
+        },
+        "labelSpace": {
+          "marginLeft": "11px",
+          "marginRight": "11px",
+          "verticalAlign": "-1.75px"
+        },
+        "authorCloseSpace": {
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "verticalAlign": "middle"
+        },
+        "defaultCloseSpace": {
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "verticalAlign": "middle"
+        }
+      },
+      "moved": {
+        "add": {
+          "classes": [
+            "moved",
+            "moved-plus"
+          ]
+        },
+        "remove": {
+          "classes": [
+            "moved",
+            "moved-close"
+          ]
+        },
+        "overflow": {
+          "classes": [
+            "moved",
+            "moved-close"
+          ]
+        },
+        "reset": {
+          "classes": [
+            "anticon",
+            "anticon-plus"
+          ]
+        },
+        "labelSpace": {
+          "marginLeft": "11px",
+          "marginRight": "11px",
+          "verticalAlign": "-1.75px"
+        },
+        "authorCloseSpace": {
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "verticalAlign": "middle"
+        },
+        "defaultCloseSpace": {
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "verticalAlign": "middle"
+        }
+      },
+      "retained": {
+        "button": true,
+        "glyph": true,
+        "focused": true
+      },
+      "edits": "[[\"add\",\"click\"],[\"remove\",\"last\"]]",
+      "selectionBefore": "+First tab",
+      "selectionAfter": "Last overflow tab",
+      "selectionEvents": "[[\"click\",\"last\"],[\"change\",\"last\"]]"
+    }
+  }
+}

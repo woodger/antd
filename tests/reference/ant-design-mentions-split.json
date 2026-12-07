@@ -1,0 +1,496 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 920,
+      "height": 650
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "existing-left",
+        "split": ", ",
+        "prefix": "@",
+        "before": "Before, @a",
+        "after": ", tail",
+        "key": "l",
+        "option": "alice",
+        "pointer": false
+      },
+      "observed": {
+        "text": "Before, , @alice, tail",
+        "selection": [
+          18,
+          18
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "Before, @al, tail"
+          ],
+          [
+            "search",
+            "al",
+            "@"
+          ],
+          [
+            "change",
+            "Before, , @alice, tail"
+          ],
+          [
+            "select",
+            "alice",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "insert-left",
+        "split": ", ",
+        "prefix": "@",
+        "before": "Before@a",
+        "after": ", tail",
+        "key": "l",
+        "option": "alice",
+        "pointer": true
+      },
+      "observed": {
+        "text": "Before, @alice, tail",
+        "selection": [
+          16,
+          16
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "Before@al, tail"
+          ],
+          [
+            "search",
+            "al",
+            "@"
+          ],
+          [
+            "change",
+            "Before, @alice, tail"
+          ],
+          [
+            "select",
+            "alice",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "right-prefix-overlap",
+        "split": "::",
+        "prefix": "@",
+        "before": "@alph",
+        "after": "::buddy",
+        "key": "a",
+        "option": "alpha:beta",
+        "pointer": true
+      },
+      "observed": {
+        "text": "@alpha:beta:::buddy",
+        "selection": [
+          13,
+          13
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "@alpha::buddy"
+          ],
+          [
+            "search",
+            "alpha",
+            "@"
+          ],
+          [
+            "change",
+            "@alpha:beta:::buddy"
+          ],
+          [
+            "select",
+            "alpha:beta",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "right-delimiter-after-overlap",
+        "split": "::",
+        "prefix": "@",
+        "before": "@alph",
+        "after": "B::buddy",
+        "key": "a",
+        "option": "alphab:beta",
+        "pointer": false
+      },
+      "observed": {
+        "text": "@alphab:beta:::buddy",
+        "selection": [
+          14,
+          14
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "@alphaB::buddy"
+          ],
+          [
+            "search",
+            "alpha",
+            "@"
+          ],
+          [
+            "change",
+            "@alphab:beta:::buddy"
+          ],
+          [
+            "select",
+            "alphab:beta",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "right-partial-separator",
+        "split": "::",
+        "prefix": "@",
+        "before": "@alph",
+        "after": ":B::tail",
+        "key": "a",
+        "option": "alpha:b",
+        "pointer": false
+      },
+      "observed": {
+        "text": "@alpha:b::tail",
+        "selection": [
+          10,
+          10
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "@alpha:B::tail"
+          ],
+          [
+            "search",
+            "alpha",
+            "@"
+          ],
+          [
+            "change",
+            "@alpha:b::tail"
+          ],
+          [
+            "select",
+            "alpha:b",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "right-separator-in-option",
+        "split": "::",
+        "prefix": "@",
+        "before": "@alph",
+        "after": "B::buddy",
+        "key": "a",
+        "option": "alphab::buddy",
+        "pointer": false
+      },
+      "observed": {
+        "text": "@alphab::buddy::",
+        "selection": [
+          16,
+          16
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "@alphaB::buddy"
+          ],
+          [
+            "search",
+            "alpha",
+            "@"
+          ],
+          [
+            "change",
+            "@alphab::buddy::"
+          ],
+          [
+            "select",
+            "alphab::buddy",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "right-text-overlap",
+        "split": "::",
+        "prefix": "@",
+        "before": "@a",
+        "after": "ICE::tail",
+        "key": "l",
+        "option": "alice",
+        "pointer": false
+      },
+      "observed": {
+        "text": "@alice::tail",
+        "selection": [
+          8,
+          8
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "@alICE::tail"
+          ],
+          [
+            "search",
+            "al",
+            "@"
+          ],
+          [
+            "change",
+            "@alice::tail"
+          ],
+          [
+            "select",
+            "alice",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "utf16-leading-separator",
+        "split": "🧭",
+        "prefix": "@",
+        "before": "🧭@a",
+        "after": "🧭End",
+        "key": "l",
+        "option": "alice",
+        "pointer": false
+      },
+      "observed": {
+        "text": "🧭🧭@alice🧭End",
+        "selection": [
+          12,
+          12
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "🧭@al🧭End"
+          ],
+          [
+            "search",
+            "al",
+            "@"
+          ],
+          [
+            "change",
+            "🧭🧭@alice🧭End"
+          ],
+          [
+            "select",
+            "alice",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "repeated-separators",
+        "split": "::",
+        "prefix": "@",
+        "before": "Before::::@a",
+        "after": "::::tail",
+        "key": "l",
+        "option": "alice",
+        "pointer": false
+      },
+      "observed": {
+        "text": "Before::::::@alice::::tail",
+        "selection": [
+          20,
+          20
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "Before::::@al::::tail"
+          ],
+          [
+            "search",
+            "al",
+            "@"
+          ],
+          [
+            "change",
+            "Before::::::@alice::::tail"
+          ],
+          [
+            "select",
+            "alice",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "empty-separator",
+        "split": "",
+        "prefix": "::",
+        "before": "😀::a",
+        "after": "ICErest",
+        "key": "l",
+        "option": "alice",
+        "pointer": false
+      },
+      "observed": {
+        "text": "😀::alicerest",
+        "selection": [
+          9,
+          9
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "😀::alICErest"
+          ],
+          [
+            "search",
+            "al",
+            "::"
+          ],
+          [
+            "change",
+            "😀::alicerest"
+          ],
+          [
+            "select",
+            "alice",
+            "::"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "single-character-separator",
+        "split": ",",
+        "prefix": "@",
+        "before": "Before,@a",
+        "after": ",tail",
+        "key": "l",
+        "option": "alice",
+        "pointer": false
+      },
+      "observed": {
+        "text": "Before,@alice,tail",
+        "selection": [
+          14,
+          14
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            "Before,@al,tail"
+          ],
+          [
+            "search",
+            "al",
+            "@"
+          ],
+          [
+            "change",
+            "Before,@alice,tail"
+          ],
+          [
+            "select",
+            "alice",
+            "@"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "single-character-leading",
+        "split": ",",
+        "prefix": "@",
+        "before": ",@a",
+        "after": ",End",
+        "key": "l",
+        "option": "alice",
+        "pointer": false
+      },
+      "observed": {
+        "text": "@alice,End",
+        "selection": [
+          7,
+          7
+        ],
+        "focused": true,
+        "events": [
+          [
+            "change",
+            ",@al,End"
+          ],
+          [
+            "search",
+            "al",
+            "@"
+          ],
+          [
+            "change",
+            "@alice,End"
+          ],
+          [
+            "select",
+            "alice",
+            "@"
+          ]
+        ]
+      }
+    }
+  ]
+}

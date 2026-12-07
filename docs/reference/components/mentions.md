@@ -52,10 +52,15 @@ separately from `nativeEmpty`, a measurement with public
 Search runs on keyup, as in rc-mentions. Changing `value` programmatically
 does not start it. `onSearch(text,prefix)` lets the owner update
 `options` or `loading`. Mentions itself performs no network requests.
-Loading shows a disabled spinner in place of results and blocks
-Enter by default. `silent` controls Enter blocking while the list is
-open. With `silent={false}`, Enter closes a list of unavailable options.
-`notFoundContent` replaces the localized empty state.
+Loading shows the small Spin in a disabled option in place of results.
+It uses the provider's Spin theme and indicator, and the list signals its
+busy state with `aria-busy`. Enter is blocked by default.
+`silent` controls Enter blocking while the list is open. With
+`silent={false}`, Enter closes a list of unavailable options.
+A defined `notFoundContent` takes precedence over `ConfigProvider.renderEmpty` and the
+localized empty state. It accepts `RenderEmptyContent`, including snippets in
+nested readonly arrays. The empty row displays numeric `0` and stays visible
+with blank content for `false`, `true`, or `null`. [Empty states](../render-empty.md)
 
 Selection inserts prefix, value, and split at the caret, adds split
 before the token when needed, removes a matching suffix without
@@ -66,6 +71,14 @@ gets original option data without React's key suffix. The separate
 `getMentions(value,{prefix,split})` export corresponds to
 `Mentions.getMentions`. It extracts nonempty tokens at the start of
 each split segment without adding markup.
+
+Selection matches a complete `split` on either side of the mention. An
+existing separator between text segments is reused. A separator at the caret
+ends the suffix comparison. Farther into the suffix, a separator can match
+part of the selected value as a whole. An empty `split` still allows matching
+unfinished text at the caret.
+React 6.6.8 checks one character at these boundaries, which can duplicate
+or damage a multi-character separator. [React selection measurements](../../../tests/reference/ant-design-mentions-split.json)
 
 When `onChange` synchronously replaces options, prefixes, or callbacks,
 the current choice completes with the original option, prefix, and
@@ -198,8 +211,9 @@ removes the shadow node, ResizeObserver, frames, and listeners.
 omitted, the counter uses the native limit. `count.max: 0` disables the
 soft limit. The counter measures UTF-16 length by default.
 `count.strategy` replaces the count, and `count.show` accepts a flag or
-formatter. The formatter receives `{ value, count, maxLength }` and
-can return a Svelte Snippet with the same arguments.
+formatter. The formatter can return text, numbers, snippets, and nested
+readonly arrays. Every snippet receives the current `{ value, count, maxLength }`.
+[React comparison and hydration](../../../tests/browser/input/input-count-content.spec.ts)
 
 `count.exceedFormatter` transforms user input beyond `count.max`.
 IME keeps intermediate text until `compositionend`. After truncation,
@@ -209,6 +223,10 @@ insertion and clearing operate on the full string.
 `oncompositionstart` and `oncompositionend` do. Without `count`,
 composition completion retains the normal `onChange` order of input
 events.
+
+A multiline insertion reports `onChange` once for the resulting text.
+Every native input still reaches `oninput`. An owner can reject the value
+and receive the same proposed edit again on the next attempt.
 
 With `count.show`, the editor and counter sit inside
 `rc-textarea-affix-wrapper`. Toggling the counter replaces the textarea
@@ -240,9 +258,14 @@ leaves change callbacks idle. [React editor measurements](../../../tests/browser
 [React measurements](../../../tests/browser/fixtures/ant-design-mentions-count-reference.json) · [Browser and hydration tests](../../../tests/browser/mentions/mentions-count.spec.ts)
 · [SSR and type tests](../../../tests/package/mentions/mentions.ssr.test.ts)
 
-`allowClear` accepts a boolean or `{ clearIcon, disabled }`. Clearing
-calls change with `''` and then `onClear`. Size, status, variant, native
-`name`, `required`, `maxlength`, FormItem, validation, reset, Form and
+`allowClear` accepts a boolean or `{ clearIcon, disabled }`. The icon can
+contain text, numbers, snippets, and nested readonly arrays. Clearing
+calls change with `''` and then `onClear`. The built-in clear glyph uses
+`ConfigProvider.iconPrefixCls`. Updating the namespace keeps the focused
+editor, caret, and open loading row. [React measurements](../../../tests/reference/ant-design-mentions-loading.json)
+
+Size, status, variant, native `name`, `required`, `maxlength`, FormItem,
+validation, reset, Form and
 ConfigProvider disabled state, locale, themes, compact density, and RTL
 are supported. Focus, blur, and `bind:nativeElement` are the current ref
 API. Get the field with `nativeElement.querySelector('textarea')`.

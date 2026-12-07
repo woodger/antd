@@ -49,6 +49,22 @@ describe('Spin source API public package SSR', () => {
     expect(body).toContain('inert');
   });
 
+  it('renders composed descriptions and children during the first busy render', () => {
+    const count = createRawSnippet(() => ({ render: () => '<strong> checks</strong>' }));
+    const field = createRawSnippet(() => ({ render: () => '<input value="Composed draft" />' }));
+    const { body } = render(Spin, { props: {
+      description: ['Waiting: ', [0, false, count]],
+      children: ['Draft: ', [0, null, field]]
+    } });
+    const markup = body.replace(/<!--[\s\S]*?-->/g, '');
+
+    expect(markup).toContain('Waiting: 0<strong> checks</strong>');
+    expect(markup).toContain('Draft: 0<input value="Composed draft"');
+    expect(markup).toMatch(/data-ant-spin-part="container"[^>]*inert[^>]*aria-busy="true"/);
+    expect(markup).toContain('role="status"');
+    expect(markup).toContain('aria-label="Загрузка…"');
+  });
+
   it('passes numeric progress to the static fallback and gives local snippets priority', () => {
     const global = createRawSnippet<[SpinIndicatorInfo]>(info => ({
       render: () => `<span>Global ${info().percent}</span>`

@@ -11,13 +11,17 @@ async function select(page: Page, name: string) {
   await expect(page.locator('[data-tag-prefix-root]')).toBeVisible();
 }
 
+/** Sends the prefix inputs read by the browser measurement. */
+function snapshotArgs(sample: TagPrefixCase, changed = false) {
+  const { kind, prefixCls, color } = changed ? { ...sample, ...sample.patch } : sample;
+  return { kind, prefixCls, color };
+}
+
 for (const sample of reference.cases as TagPrefixCase[]) {
   test(`Tag prefixes match source classes and styles for ${sample.name}`, async ({ page }) => {
     await select(page, sample.name);
     const host = page.locator('#tag-prefix-surface');
-    const snapshot = (changed = false) => host.evaluate(snapshotTagPrefix, {
-      ...sample, ...(changed ? sample.patch : {})
-    });
+    const snapshot = (changed = false) => host.evaluate(snapshotTagPrefix, snapshotArgs(sample, changed));
 
     await expect.poll(() => snapshot()).toEqual(sample.snapshot);
     if (sample.patch) {
@@ -108,7 +112,7 @@ for (const name of [
       getComputedStyle(node.querySelector('[data-tag-prefix-root]')!).getPropertyValue('color');
       await Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished));
     });
-    const before = await host.evaluate(snapshotTagPrefix, sample);
+    const before = await host.evaluate(snapshotTagPrefix, snapshotArgs(sample));
     const wrappers = host.locator('.ant-tag-content, .ant-tag-icon');
     const boxes = await wrappers.evaluateAll(nodes => nodes.map(node =>
       getComputedStyle(node).boxSizing
@@ -124,7 +128,7 @@ for (const name of [
       await Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished));
     });
 
-    const after = await host.evaluate(snapshotTagPrefix, { ...sample, ...sample.patch });
+    const after = await host.evaluate(snapshotTagPrefix, snapshotArgs(sample, true));
     const normalize = (value: typeof after) => ({
       ...value,
       classes: value.classes.map(name => name.replace(/^next-tag/, 'ant-tag')),

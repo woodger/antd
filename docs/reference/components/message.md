@@ -88,6 +88,12 @@ surface options in `createMessage` or individual `MessageHolder`
 props, which take precedence. With App, set the same options
 through `App.message`.
 
+Built-in status icons follow the nearest `ConfigProvider.iconPrefixCls`,
+including in visible messages. The loading icon rotates on its wrapper.
+Message stops that animation under `prefers-reduced-motion`. React 6.6.8
+keeps its one-second cycle in the same mode.
+[React icon measurements](../../../tests/reference/ant-design-feedback-icon-prefix.json)
+
 `MessageHolder.prefixCls` changes the list and message namespace.
 The empty string inherits `ConfigProvider.prefixCls`. Canonical
 tokens and native popover, viewport, and motion behavior are

@@ -129,6 +129,14 @@ popup portal has its own DOM event boundary. SSR skips autofocus,
 callbacks, and timers. Hydration preserves focus on another
 control. [Trigger API comparison](../../../tests/browser/tree-select/tree-select-trigger.spec.ts)
 
+When `onInputKeyDown` changes visibility or tree data synchronously,
+the current key keeps its original root listener and opening state.
+An active choice uses the current tree data. Backspace targets the last
+eligible tag from the start of the event and removes it from the current
+selection. When the input callback opens the popup on Escape, that key
+still reaches ancestors.
+[Keyboard owner comparison](../../../tests/reference/ant-design-choice-keyboard-owner-observation.json)
+
 The standard selector and the popup content deliver `onMouseDown` with their
 own DOM `currentTarget`. Pressing a tree option preserves editor focus, and
 the popup delivers the callback before selection. Authored popup controls
@@ -262,13 +270,16 @@ An independent external draft remains intact.
 `maxTagPlaceholder` accepts a literal, array, or Snippet with
 omitted records `{value,label,halfChecked?,disabled?}`. Labels are
 untruncated and get no synthetic key. `null` and `undefined`
-choose `+ N ...`. `tagRender` receives `TreeSelectTagInfo`.
-`label` is a bound Snippet, `value`, `index`, and `disabled` are tag
-data, and `closable` and `onClose(event?)` control closing. The
-summary has `isMaxTag=true` and omits `value`, `index`, and
-`onClose`. The Ant wrapper enables the renderer through
-`multiple` or `treeCheckable`. Strict mode alone keeps ordinary
-tags. Custom mousedown toggles the popup. A `false` request is
+choose `+ N ...`. `tagRender` accepts a Snippet with `TreeSelectTagInfo`
+or a descriptor with `render(info)`. Both receive tag data and the
+`closable` and `onClose(event?)` controls. A producer receives the
+truncated scalar label or a bound Snippet for authored content. Bound
+Snippets keep the node data available to `treeTitleRender` and nested
+labels. The summary producer runs first, including when all tags fit,
+with `isMaxTag=true` and `value`, `index`, and `onClose` undefined.
+The Ant wrapper enables the renderer through `multiple` or `treeCheckable`.
+Strict mode alone keeps ordinary tags. Custom mousedown toggles the popup.
+A `false` request is
 deferred through MessageChannel to follow close and change
 callbacks. Opening again or unmount cancels pending close.
 Custom children can stop mousedown.
@@ -281,7 +292,7 @@ the public comparison changes only the unused placeholder
 at the same 320px width. Existing native tooltips for literal
 arrays and `treeTitleRender` are preserved, including accessible
 remove names after selection changes.
-[49 UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-select-tags-reference.json) · [55 DOM-free SSR renders](../../../tests/browser/fixtures/ant-design-tree-select-tags-ssr-reference.json)
+[49 UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-select-tags-reference.json) · [55 DOM-free SSR renders](../../../tests/browser/fixtures/ant-design-tree-select-tags-ssr-reference.json) · [React tag measurements](../../../tests/reference/ant-design-tag-producer-reference.json)
 · [Browser tests](../../../tests/browser/tree-select/tree-select-tags.spec.ts) · [Native lifecycle](../../../tests/browser/tree-select/tree-select-tags-native.spec.ts) ·
 [SSR tests](../../../tests/package/tree-select/tree-select-tags.ssr.test.ts) · [Hydration](../../../tests/browser/tree-select/tree-select-tags-hydration.spec.ts)
 
@@ -333,10 +344,14 @@ requests a close. `removeIcon` changes a regular tag's
 remove content, and `null` uses `×`. `tagRender` supplies the entire
 custom content.
 
-`popupRender` accepts `Snippet<[Snippet]>`. Call
-`{@render menu()}` within your Snippet to keep the tree or empty
-state in the panel. Nested fields can receive focus. Clicking the
-background of authored content keeps the panel and query. In multiple mode,
+`popupRender` accepts a Snippet receiving the original menu or a descriptor
+with `render(menu)`. Call `{@render menu()}` within a Snippet to keep
+the tree or empty state. A producer can return the original menu, a
+Snippet receiving it, a scalar, or a nested array. Empty results
+create a panel with no menu. The producer runs while closed, including
+on the server. A new result takes effect when the popup opens again.
+Nested fields can receive focus. Clicking the background of authored
+content keeps the panel and query. In multiple mode,
 moving focus into a control inside the popup clears uncontrolled search.
 The panel boundary clears outer FormItem binding and status and Space.Compact context.
 Content mounts on first open and retains state between openings.
@@ -350,7 +365,9 @@ keeps an empty panel open after Escape and creates the open panel
 DOM on the client. The separate Form.Item feedback icon remains
 part of the Form port. [UMD reference](../../../tests/browser/fixtures/ant-design-tree-select-surface-reference.json) · [Upstream SSR](../../../tests/browser/fixtures/ant-design-tree-select-surface-ssr-reference.json)
 · [Browser tests](../../../tests/browser/tree-select/tree-select-surface.spec.ts) · [SSR tests](../../../tests/package/tree-select/tree-select-surface.ssr.test.ts) ·
-[Hydration](../../../tests/browser/tree-select/tree-select-surface-hydration.spec.ts)
+[Hydration](../../../tests/browser/tree-select/tree-select-surface-hydration.spec.ts) ·
+[Popup producer measurements](../../../tests/reference/ant-design-path-popup-producer-reference.json) ·
+[Popup producer browser checks](../../../tests/browser/popup/path-popup-producer.spec.ts)
 
 `classNames` and `styles` accept a slot object or function with
 `TreeSelectSemanticInfo<ValueType, Data>`. `info.props` contains
@@ -398,6 +415,11 @@ boolean, content, or node-state Snippet. A branch shows the
 loading indicator while loading. The owner sets classes inside
 its Snippet.
 
+The built-in switchers, line glyphs, and loading indicator use
+`ConfigProvider.iconPrefixCls`, including in an external popup container.
+Changing the icon prefix keeps the open panel, focused combobox, and
+pending request. [Icon namespace measurements](../../../tests/reference/ant-design-tree-icon-prefix.json)
+
 24 UMD scenarios and 24 server renders record slots, style order,
 panel size, configuration scope, and switchers.
 [UMD reference](../../../tests/browser/fixtures/ant-design-tree-select-semantic-reference.json) · [Upstream SSR](../../../tests/browser/fixtures/ant-design-tree-select-semantic-ssr-reference.json) ·
@@ -414,13 +436,16 @@ input readonly. Independent observations and a case with explicit
 
 The default filter prop is literal `value`, even with
 `fieldNames.value='code'`. For a custom schema, set
-`treeNodeFilterProp`. Case-insensitive search retains ancestors of
+`treeNodeFilterProp`. Title or label fields can contain nested arrays.
+The built-in filter keeps their commas and represents a snippet as the
+source's `[object Object]` string. Popup highlights and the initial
+keyboard target use the raw field text. Case-insensitive search retains ancestors of
 matches and all children of a matching parent. `filterTreeNode=false`
 keeps the whole tree. A callback supplies a predicate. Checking a
 filtered parent still uses the full tree. `autoClearSearchValue=true`
 clears local search after selection, and the owner clears controlled
 search. Automatic clearing does not call `onSearch`. Node loading is
-disabled during search.
+disabled during search. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
 
 `tokenSeparators` accepts an array of delimiters or a function
 returning an array of strings. As in the pinned TreeSelect,
@@ -463,6 +488,13 @@ keys or the same in-flight request. Results after TreeSelect
 unmount are ignored.
 [Callback and retry comparison](../../../tests/browser/tree/tree-load-owner.spec.ts)
 
+In a separate React 6.6.8 probe, one click on a lazy branch invokes a
+stable `loadData` twice with the same pending promise. A synchronous
+owner counter update inside that callback produces 53 calls and
+React's maximum update depth error. The Svelte probe updates a
+reactive counter and records one call per pending branch.
+[Raw loader measurements](../../../tests/reference/ant-design-tree-icon-prefix.json)
+
 `treeExpandAction=false | 'click' | 'doubleClick'` enables title
 expansion through the existing Tree and defaults to `false`.
 In click mode, `onTreeExpand` precedes `onChange` and
@@ -474,10 +506,8 @@ expand through its title and cannot be selected, as upstream.
 Switcher, checkbox, and keyboard keep their actions. The owner
 accepts controlled expanded keys. Changing the action preserves
 DOM, refs, input focus, and active IDs. Tests compare visible
-tree and callback order. A separate raw observation records
-two React `loadData` calls for one pending node. Svelte keeps
-Tree's one-Promise-per-node guard and skips callbacks after
-unmount. SSR starts no load or timers, even with an initially
+tree and callback order, including Tree's one-Promise-per-node
+guard. SSR starts no load or timers, even with an initially
 open shell. [28 UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-select-expand-action-reference.json) · [Browser tests](../../../tests/browser/tree-select/tree-select-expand-action.spec.ts)
 · [SSR tests](../../../tests/package/tree-select/tree-select-expand-action.ssr.test.ts)
 
@@ -798,6 +828,9 @@ the shared namespace, and canonical token names persist.
 The shared native Tree adapter retains internal `ant-tree`
 classes and generated IDs. Prefix changes preserve search,
 selection, refs, focus, form values, and the open tree.
+Server rendering keeps the text boundaries of the native and replacement
+roots. The native field also preserves its boundaries during live prefix
+changes.
 Browser and SSR tests check 26 UMD configurations in normal,
 nested, and reset scopes. [26 UMD configurations](../../../tests/browser/fixtures/ant-design-tree-select-prefix-reference.json)
 · [Browser tests](../../../tests/browser/tree-select/tree-select-prefix.spec.ts) · [SSR tests](../../../tests/package/tree-select/tree-select-prefix.ssr.test.ts)

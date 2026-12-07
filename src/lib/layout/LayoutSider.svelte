@@ -12,7 +12,8 @@
   import { serializeCssProperties } from '../style/inline-style.engine';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { focusAfterNotice } from '../notice/notice.dom';
-  import Icon from '../icon/Icon.svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import { ruRU } from '../types';
   import type { LayoutCollapseType, LayoutSiderProps } from './layout.types';
 
@@ -20,6 +21,7 @@
     children,
     prefixCls,
     collapsed = $bindable<boolean | undefined>(),
+    collapsed: providedCollapsed,
     defaultCollapsed = false,
     collapsible = false,
     reverseArrow = false,
@@ -49,8 +51,10 @@
   const componentTheme = useComponentTheme('Layout');
   const layout = useLayout();
   const id = $props.id();
-  const initial = untrack(() => defaultCollapsed);
-  let selected = $derived(collapsed ?? initial);
+  let internalCollapsed = $state<boolean | undefined>(untrack(() => defaultCollapsed));
+  let previousProvidedCollapsed = untrack(() => providedCollapsed);
+  const selected = $derived(providedCollapsed ?? internalCollapsed);
+  const responsiveBreakpoint = $derived(breakpoint);
   let below = $state(false);
   let body = $state<HTMLDivElement>();
   let button = $state<HTMLButtonElement>();
@@ -60,6 +64,15 @@
   let zeroTrigger = $derived(Number.parseFloat(String(collapsedWidth || 0)) === 0);
   let showTrigger = $derived(trigger !== null && (collapsible || below && zeroTrigger));
   let reverseIcon = $derived((config.direction === 'rtl') === !reverseArrow);
+  const triggerIcon = $derived.by(() => {
+    if (zeroTrigger) {
+      return 'bars';
+    }
+    if (selected) {
+      return reverseIcon ? 'left' : 'right';
+    }
+    return reverseIcon ? 'right' : 'left';
+  });
   let strings = $derived({ ...ruRU.layout, ...config.locale.layout });
   let info = $derived(
     {
@@ -107,11 +120,19 @@
   );
   provideSider({
     get collapsed() {
-      return selected;
+      return Boolean(selected);
     }
   });
   onDestroy(() => {
     active = false;
+  });
+  $effect.pre(() => {
+    const next = providedCollapsed;
+    // rc-util resets its internal value when the owner releases control.
+    if (previousProvidedCollapsed !== undefined && next === undefined) {
+      internalCollapsed = undefined;
+    }
+    previousProvidedCollapsed = next;
   });
   $effect(() => untrack(() => layout?.register(id)));
   $effect(() => {
@@ -145,25 +166,48 @@
     });
   });
   $effect(() => {
-    const key = breakpoint;
+    // Replacing callbacks through a prop spread keeps the current media subscription.
+    const key = responsiveBreakpoint;
     if (!key) {
       return;
     }
-    return untrack(() => connectSiderBreakpoint(window, key, broken => {
-      const previous = selected;
-      below = broken;
-      onBreakpoint?.(broken);
-      if (previous !== broken)
-        collapse(broken, 'responsive');
-    }));
+    return untrack(() => connectSiderBreakpoint(window, key, handleBreakpoint));
   });
 
-  function collapse(next: boolean, source: LayoutCollapseType) {
+  function handleBreakpoint(broken: boolean) {
     if (!active) {
       return;
     }
-    collapsed = next;
-    onCollapse?.(next, source);
+    const previous = selected;
+    const notify = onCollapse;
+    below = broken;
+    onBreakpoint?.(broken);
+
+    if (previous !== broken) {
+      requestCollapse(broken, 'responsive', notify);
+    }
+  }
+
+  function handleTrigger() {
+    if (active) requestCollapse(!selected, 'clickTrigger', onCollapse);
+  }
+
+  function requestCollapse(
+    next: boolean,
+    source: LayoutCollapseType,
+    notify: LayoutSiderProps['onCollapse']
+  ) {
+    if (active && selected !== next) {
+      const uncontrolled = providedCollapsed === undefined;
+      collapsed = next;
+      // The bound setter can reject the assignment or take control during delivery.
+      if (active && uncontrolled && providedCollapsed === undefined && collapsed === next) {
+        internalCollapsed = next;
+      }
+    }
+
+    // The original request can finish after a callback has replaced or removed the owner.
+    notify?.(next, source);
   }
 </script>
 
@@ -176,10 +220,6 @@
   button:focus-visible, [data-ant-layout-sider]:focus-visible {
     outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
     outline-offset: -2px;
-  }
-  svg {
-    width: 1em;
-    height: 1em;
   }
   [data-ant-layout-compact] [data-ant-layout-zero-trigger] { font-size: 16px; }
   @media (prefers-reduced-motion: reduce) { [data-ant-layout-sider], button, button::after { transition: none; } }
@@ -216,12 +256,9 @@
             : 'left'}`
           : `${componentPrefix}-trigger`}
       style={zeroTrigger ? triggerStyle : `width:${actualWidth}`}
-      onclick={() => collapse(!selected, 'clickTrigger')}>
-      {#if typeof trigger === 'function'}{@render trigger()}{:else if trigger}{trigger}
-      {:else if zeroTrigger}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" /></svg>
-      {:else}<Icon name={selected
-          ? reverseIcon ? 'left' : 'right'
-          : reverseIcon ? 'right' : 'left'} />{/if}
+      onclick={handleTrigger}>
+      {#if trigger}<RenderContent value={trigger} />
+      {:else}<OutlinedIcon name={triggerIcon} />{/if}
     </button>
   {/if}
 </aside>

@@ -1,0 +1,108 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "initial": [
+    {
+      "text": "Provider Illustration0",
+      "fragments": [
+        [
+          "a",
+          "illustration"
+        ]
+      ]
+    },
+    {
+      "text": "No records 0",
+      "fragments": [
+        [
+          "strong",
+          "description"
+        ]
+      ]
+    },
+    {
+      "text": "Draft 0Remove draft",
+      "fragments": [
+        [
+          "input",
+          "draft"
+        ],
+        [
+          "button",
+          "remove"
+        ]
+      ]
+    }
+  ],
+  "updated": [
+    {
+      "text": "Local Illustration0",
+      "fragments": [
+        [
+          "em",
+          "local"
+        ]
+      ]
+    },
+    {
+      "text": "Updated records 0",
+      "fragments": [
+        [
+          "strong",
+          "description"
+        ]
+      ]
+    },
+    {
+      "text": "Ready 0Remove draft",
+      "fragments": [
+        [
+          "input",
+          "draft"
+        ],
+        [
+          "button",
+          "remove"
+        ]
+      ]
+    }
+  ],
+  "removed": [
+    {
+      "text": "Local Illustration0",
+      "fragments": [
+        [
+          "em",
+          "local"
+        ]
+      ]
+    },
+    {
+      "text": "Updated records 0",
+      "fragments": [
+        [
+          "strong",
+          "description"
+        ]
+      ]
+    },
+    {
+      "text": "Ready 0Remove draft",
+      "fragments": [
+        [
+          "button",
+          "remove"
+        ]
+      ]
+    }
+  ],
+  "draft": {
+    "value": "edited draft",
+    "selection": [
+      1,
+      5
+    ],
+    "focused": true,
+    "retained": true
+  }
+}

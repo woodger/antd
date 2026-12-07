@@ -1,8 +1,8 @@
 import type { StepsStatus } from './steps.types';
-import type { Snippet } from 'svelte';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
-export type StepsDataContent = string | number | boolean | null | undefined | Snippet;
+export type StepsDataContent = RenderEmptyContent;
 export type StepsSemanticSlots<Value = string> = Partial<
   Record<
     'root'

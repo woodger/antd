@@ -754,6 +754,57 @@ test(
 test.describe('mobile Dropdown', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
 
+  test('a tap toggles the default hover Dropdown', async ({ page }) => {
+    const button = page.getByRole('button', { name: 'Default hover Dropdown', exact: true });
+    const popup = menu(page, 'Default hover Dropdown');
+
+    await button.tap();
+
+    await expect(popup).toBeVisible();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+
+    await button.tap();
+
+    await expect(popup).toBeHidden();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('a tap on an open hover and click Dropdown toggles it once', async ({ page }) => {
+    await mode(page, 'both');
+    await trigger(page).scrollIntoViewIfNeeded();
+    await page.keyboard.press('F4');
+    await expect(menu(page)).toBeVisible();
+
+    await trigger(page).tap();
+
+    await expect(menu(page)).toBeHidden();
+    await expect(status(page, 'changes')).toHaveText('[false]');
+
+    await trigger(page).tap();
+
+    await expect(menu(page)).toBeVisible();
+    await expect(status(page, 'changes')).toHaveText('[false,true]');
+  });
+
+  test('a controlled hover Dropdown can reject opening on every tap', async ({ page }) => {
+    await page.getByLabel('Mount default Dropdown', { exact: true }).check();
+    await page.getByRole('button', { name: 'Hide default Dropdown externally', exact: true })
+      .dispatchEvent('click');
+    const button = page.getByRole('button', { name: 'Default Dropdown trigger', exact: true });
+    const popup = menu(page, 'Default menu');
+    const changes = page.getByRole('status', { name: 'Default Dropdown changes', exact: true });
+
+    await button.tap();
+
+    await expect(popup).toBeHidden();
+    await expect(changes).toHaveText('[true]');
+
+    await button.tap();
+
+    await expect(popup).toBeHidden();
+    await expect(changes).toHaveText('[true,true]');
+  });
+
   test('opens by touch and wraps long labels inside the viewport', async ({ page }, testInfo) => {
     await page.getByLabel('Long Dropdown labels', { exact: true }).check();
     await trigger(page).tap();

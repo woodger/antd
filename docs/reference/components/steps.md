@@ -38,11 +38,12 @@ and `wait` after it. `status` sets the current step to `wait`, `process`,
 Root `disabled` inherits `ConfigProvider.componentDisabled`. Explicit
 `false` overrides that while preserving `items.disabled`.
 
-The existing `StepsItem` accepts strings or Snippets for `title`,
-`subTitle`, and `content`. `StepsDataItem` also accepts numbers,
-booleans, and `null`. Zero is displayed and booleans produce no text.
-`icon` can be text, a number, or a decorative Snippet. Strings are
-escaped. Title and subtitle are inside the native selection button.
+`title`, `subTitle`, `content`, and `icon` accept text, numbers,
+booleans, snippets, and nested readonly arrays of content. A defined
+empty string keeps its content slot. Zero renders as text in titles,
+content, and dot icons. Booleans leave a blank slot. A falsy icon in
+numbered Steps uses the default icon. Strings are escaped. Title and
+subtitle are inside the native selection button.
 Use only text or phrasing content without nested controls for them.
 `content` is separate and accepts block markup. The owner handles
 panels with fields and actions. Icons and lines are `aria-hidden`,
@@ -50,6 +51,7 @@ and the icon is also `inert`. Check and close use the existing Icon.
 The selected step has `aria-current="step"`. Its button's accessible
 description includes the localized status and content. Steps adds
 no live region or autofocus.
+[React content measurements](../../../tests/reference/ant-design-steps-content.json)
 
 The list uses `ol` with list semantics. Buttons use native Tab,
 Shift+Tab, Enter, and Space. The owner controls content and transitions,
@@ -87,6 +89,10 @@ hides content in the row and shows it in a Tooltip on hover or focus.
 A title Snippet preserves rich content. Escape closes the tooltip
 without moving focus. The Tooltip wrapper sits inside the `li` to
 preserve native list semantics.
+
+Inline tooltip content mounts on opening and unmounts after the
+leave transition. The row keeps its content and DOM through each
+opening. [Tooltip lifetime measurements](../../../tests/reference/ant-design-steps-inline-tooltip.json)
 
 `initial` shifts numbering, `current`, and `onChange` into the upstream
 index space. Existing normalization of `current` and first-wins keys
@@ -157,6 +163,12 @@ inside Timeline. `ConfigProvider.timeline` settings and local Timeline
 layers retain precedence. The fixture is `?fixture=steps-config`.
 [36 upstream cases and four updates](../../../tests/browser/fixtures/ant-design-steps-config-reference.json) · [Browser tests](../../../tests/browser/steps/steps-config.spec.ts)
 · [Public types and SSR](../../../tests/package/steps/steps-config.ssr.test.ts)
+
+The built-in finish and error markers use `CheckOutlined` and `CloseOutlined`.
+Steps hidden by `maxCount` use `EllipsisOutlined`. Each glyph follows the nearest
+provider's `iconPrefixCls`, including in the navigation layout. The status
+classes follow the Steps component prefix independently.
+[React icon measurements](../../../tests/reference/ant-design-navigation-icon-prefix.json)
 
 `iconRender` is a `Snippet<[originalIcon, info]>`. `info` contains
 `index`, `active`, `item`, and `components.Icon`. Render the original

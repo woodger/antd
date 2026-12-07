@@ -33,6 +33,7 @@
     optionRender,
     optionId,
     id,
+    nativeElement: host = $bindable(),
     label,
     classes,
     styles,
@@ -64,6 +65,7 @@
     optionRender?: CascaderProps<OptionType>['optionRender'];
     optionId: (row: CascaderRow<OptionType>) => string;
     id: string;
+    nativeElement?: HTMLDivElement;
     label: string;
     classes: { list?: string; listItem?: string; };
     styles: { list?: string; listItem?: string; };
@@ -76,8 +78,6 @@
     onKeyUp: (event: KeyboardEvent) => void;
     onScroll?: CascaderProps['onPopupScroll'];
   } = $props();
-  let host = $state<HTMLDivElement>();
-
   $effect(() => {
     void active;
     void searchCursor;
@@ -148,7 +148,9 @@
   {:else}<RenderContent value={label} />{/if}
 {/snippet}
 {#snippet rowLabel(row: CascaderRow<OptionType>)}
-  {#if search && searchRender}
+  {#if 'searchLabel' in row}
+    <RenderContent value={row.searchLabel} />
+  {:else if search && searchRender}
     {@render searchRender(search, row.options, prefixCls, fields)}
   {:else if search}
     {#each row.options as option, index}{#if index > 0}{' / '}{/if}{@render
@@ -169,9 +171,11 @@
         {@const pending = loading.includes(row.key)}
         {@const current = activeKey === null
           ? row.option[fields.value] === active[0] : row.key === activeKey}
+        {@const hasLabelTitle = !search || typeof optionRender !== 'object'}
+        {@const originalLabel = hasLabelTitle ? row.option[fields.label] : undefined}
+        {@const titleContent = 'searchLabel' in row ? row.searchLabel : originalLabel}
         {@const title = typeof row.option.title === 'string' ? row.option.title
-          : typeof row.option[fields.label] === 'string' ? row.option[fields.label] as string
-          : undefined}
+          : typeof titleContent === 'string' ? titleContent : undefined}
         <li {...optionAttributes(row.option, 'data-')} role="presentation" class={[
           `${prefixCls}-menu-item`,
           !row.leaf && `${prefixCls}-menu-item-expand`,
@@ -217,9 +221,9 @@
             <span data-ant-cascader-content class={`${prefixCls}-menu-item-content`}>
               {#snippet originNode()}{@render rowLabel(row)}{/snippet}
               {#if optionRender}
-                {@render optionRender(row.option, {
-                  path: row.options, searchValue: search, originNode
-                })}
+                {@const info = { path: row.options, searchValue: search, originNode }}
+                {#if typeof optionRender === 'function'}{@render optionRender(row.option, info)}
+                {:else}<RenderContent value={optionRender.render(row.option, info)} />{/if}
               {:else}{@render originNode()}{/if}
             </span>
             {#if pending && loadingIcon !== false}

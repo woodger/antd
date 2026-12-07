@@ -1,0 +1,160 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "frames": [
+    [
+      {
+        "vertical": false,
+        "authored": "unset",
+        "effective": "false",
+        "handles": [
+          {
+            "orientation": "horizontal",
+            "value": "30"
+          }
+        ]
+      },
+      {
+        "vertical": false,
+        "authored": "unset",
+        "effective": "false",
+        "handles": [
+          {
+            "orientation": "horizontal",
+            "value": "15"
+          },
+          {
+            "orientation": "horizontal",
+            "value": "75"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "vertical": true,
+        "authored": "unset",
+        "effective": "true",
+        "handles": [
+          {
+            "orientation": "vertical",
+            "value": "30"
+          }
+        ]
+      },
+      {
+        "vertical": true,
+        "authored": "unset",
+        "effective": "true",
+        "handles": [
+          {
+            "orientation": "vertical",
+            "value": "15"
+          },
+          {
+            "orientation": "vertical",
+            "value": "75"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "vertical": false,
+        "authored": "horizontal",
+        "effective": "false",
+        "handles": [
+          {
+            "orientation": "horizontal",
+            "value": "30"
+          }
+        ]
+      },
+      {
+        "vertical": false,
+        "authored": "horizontal",
+        "effective": "false",
+        "handles": [
+          {
+            "orientation": "horizontal",
+            "value": "15"
+          },
+          {
+            "orientation": "horizontal",
+            "value": "76"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "vertical": true,
+        "authored": "vertical",
+        "effective": "true",
+        "handles": [
+          {
+            "orientation": "vertical",
+            "value": "30"
+          }
+        ]
+      },
+      {
+        "vertical": true,
+        "authored": "vertical",
+        "effective": "true",
+        "handles": [
+          {
+            "orientation": "vertical",
+            "value": "15"
+          },
+          {
+            "orientation": "vertical",
+            "value": "75"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "vertical": false,
+        "authored": "unset",
+        "effective": "false",
+        "handles": [
+          {
+            "orientation": "horizontal",
+            "value": "30"
+          }
+        ]
+      },
+      {
+        "vertical": false,
+        "authored": "unset",
+        "effective": "false",
+        "handles": [
+          {
+            "orientation": "horizontal",
+            "value": "15"
+          },
+          {
+            "orientation": "horizontal",
+            "value": "75"
+          }
+        ]
+      }
+    ]
+  ],
+  "keyValues": [
+    {
+      "phase": 1,
+      "value": "76"
+    },
+    {
+      "phase": 2,
+      "value": "75"
+    }
+  ],
+  "retained": {
+    "node": true,
+    "focus": true
+  }
+}

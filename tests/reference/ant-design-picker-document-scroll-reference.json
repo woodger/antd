@@ -1,0 +1,1377 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "width": 1280,
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "date",
+        "kind": "date",
+        "height": 240
+      },
+      "closed": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          179,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 0
+      },
+      "opened": {
+        "scrollRange": 196,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          48,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          410,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          86,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterWheel": {
+        "scrollRange": 196,
+        "scrollY": 196,
+        "popup": [
+          520,
+          -112,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          -148,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          -110,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterClick": {
+        "scrollRange": 196,
+        "scrollY": 196,
+        "popup": [
+          520,
+          -112,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          -148,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -110,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterClose": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          179,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 1
+      },
+      "afterTab": {
+        "scrollRange": 196,
+        "scrollY": 196,
+        "popup": [
+          520,
+          -112,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          -148,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -110,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterEnter": {
+        "scrollRange": 196,
+        "scrollY": 196,
+        "popup": [
+          520,
+          -112,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          -148,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -110,
+          81,
+          24
+        ],
+        "calls": 2
+      }
+    },
+    {
+      "profile": {
+        "id": "datetime",
+        "kind": "datetime",
+        "height": 240
+      },
+      "closed": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          252,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 0
+      },
+      "opened": {
+        "scrollRange": 196,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          457,
+          352
+        ],
+        "trigger": [
+          520,
+          48,
+          252,
+          32
+        ],
+        "action": [
+          522,
+          410,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          86,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterWheel": {
+        "scrollRange": 196,
+        "scrollY": 196,
+        "popup": [
+          520,
+          -112,
+          457,
+          352
+        ],
+        "trigger": [
+          520,
+          -148,
+          252,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          -110,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterClick": {
+        "scrollRange": 196,
+        "scrollY": 196,
+        "popup": [
+          520,
+          -112,
+          457,
+          352
+        ],
+        "trigger": [
+          520,
+          -148,
+          252,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -110,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterClose": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          252,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 1
+      },
+      "afterTab": {
+        "scrollRange": 196,
+        "scrollY": 196,
+        "popup": [
+          520,
+          -112,
+          457,
+          352
+        ],
+        "trigger": [
+          520,
+          -148,
+          252,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -110,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterEnter": {
+        "scrollRange": 196,
+        "scrollY": 196,
+        "popup": [
+          520,
+          -112,
+          457,
+          352
+        ],
+        "trigger": [
+          520,
+          -148,
+          252,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -110,
+          81,
+          24
+        ],
+        "calls": 2
+      }
+    },
+    {
+      "profile": {
+        "id": "range-body",
+        "kind": "range",
+        "height": 240,
+        "container": "body"
+      },
+      "closed": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          348,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 0
+      },
+      "opened": {
+        "scrollRange": 217,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          576,
+          373
+        ],
+        "trigger": [
+          520,
+          48,
+          348,
+          32
+        ],
+        "action": [
+          522,
+          421,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          97,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterWheel": {
+        "scrollRange": 217,
+        "scrollY": 209,
+        "popup": [
+          520,
+          -125,
+          576,
+          373
+        ],
+        "trigger": [
+          520,
+          -161,
+          348,
+          32
+        ],
+        "action": [
+          522,
+          212,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          -112,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterClick": {
+        "scrollRange": 217,
+        "scrollY": 209,
+        "popup": [
+          520,
+          -125,
+          576,
+          373
+        ],
+        "trigger": [
+          520,
+          -161,
+          348,
+          32
+        ],
+        "action": [
+          522,
+          212,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -112,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterClose": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          348,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 1
+      },
+      "afterTab": {
+        "scrollRange": 217,
+        "scrollY": 217,
+        "popup": [
+          520,
+          -133,
+          576,
+          373
+        ],
+        "trigger": [
+          520,
+          -169,
+          348,
+          32
+        ],
+        "action": [
+          522,
+          204,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -120,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterEnter": {
+        "scrollRange": 217,
+        "scrollY": 217,
+        "popup": [
+          520,
+          -133,
+          576,
+          373
+        ],
+        "trigger": [
+          520,
+          -169,
+          348,
+          32
+        ],
+        "action": [
+          522,
+          204,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -120,
+          81,
+          24
+        ],
+        "calls": 2
+      }
+    },
+    {
+      "profile": {
+        "id": "time",
+        "kind": "time",
+        "height": 240
+      },
+      "closed": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 0
+      },
+      "opened": {
+        "scrollRange": 115,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          329,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          86,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterWheel": {
+        "scrollRange": 115,
+        "scrollY": 115,
+        "popup": [
+          520,
+          -31,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          -67,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          -29,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterClick": {
+        "scrollRange": 115,
+        "scrollY": 115,
+        "popup": [
+          520,
+          -31,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          -67,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -29,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterClose": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 1
+      },
+      "afterTab": {
+        "scrollRange": 115,
+        "scrollY": 115,
+        "popup": [
+          520,
+          -31,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          -67,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -29,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterEnter": {
+        "scrollRange": 115,
+        "scrollY": 115,
+        "popup": [
+          520,
+          -31,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          -67,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          214,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -29,
+          81,
+          24
+        ],
+        "calls": 2
+      }
+    },
+    {
+      "profile": {
+        "id": "time-range",
+        "kind": "time-range",
+        "height": 240
+      },
+      "closed": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          316,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 0
+      },
+      "opened": {
+        "scrollRange": 136,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          316,
+          292
+        ],
+        "trigger": [
+          520,
+          48,
+          316,
+          32
+        ],
+        "action": [
+          522,
+          340,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          97,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterWheel": {
+        "scrollRange": 136,
+        "scrollY": 128,
+        "popup": [
+          520,
+          -44,
+          316,
+          292
+        ],
+        "trigger": [
+          520,
+          -80,
+          316,
+          32
+        ],
+        "action": [
+          522,
+          212,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          -31,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterClick": {
+        "scrollRange": 136,
+        "scrollY": 128,
+        "popup": [
+          520,
+          -44,
+          316,
+          292
+        ],
+        "trigger": [
+          520,
+          -80,
+          316,
+          32
+        ],
+        "action": [
+          522,
+          212,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -31,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterClose": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          316,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 1
+      },
+      "afterTab": {
+        "scrollRange": 136,
+        "scrollY": 136,
+        "popup": [
+          520,
+          -52,
+          316,
+          292
+        ],
+        "trigger": [
+          520,
+          -88,
+          316,
+          32
+        ],
+        "action": [
+          522,
+          204,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -39,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterEnter": {
+        "scrollRange": 136,
+        "scrollY": 136,
+        "popup": [
+          520,
+          -52,
+          316,
+          292
+        ],
+        "trigger": [
+          520,
+          -88,
+          316,
+          32
+        ],
+        "action": [
+          522,
+          204,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -39,
+          81,
+          24
+        ],
+        "calls": 2
+      }
+    },
+    {
+      "profile": {
+        "id": "long-page",
+        "kind": "date",
+        "height": 240,
+        "pageHeight": 960
+      },
+      "closed": {
+        "scrollRange": 736,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          179,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 0
+      },
+      "opened": {
+        "scrollRange": 736,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          48,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          410,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          86,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterWheel": {
+        "scrollRange": 736,
+        "scrollY": 198,
+        "popup": [
+          520,
+          -114,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          -150,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          212,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          -112,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterClick": {
+        "scrollRange": 736,
+        "scrollY": 198,
+        "popup": [
+          520,
+          -114,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          -150,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          212,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -112,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterClose": {
+        "scrollRange": 736,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          179,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 1
+      },
+      "afterTab": {
+        "scrollRange": 736,
+        "scrollY": 302,
+        "popup": [
+          520,
+          -218,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          -254,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          108,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -216,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterEnter": {
+        "scrollRange": 736,
+        "scrollY": 302,
+        "popup": [
+          520,
+          -218,
+          288,
+          352
+        ],
+        "trigger": [
+          520,
+          -254,
+          179,
+          32
+        ],
+        "action": [
+          522,
+          108,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          -216,
+          81,
+          24
+        ],
+        "calls": 2
+      }
+    },
+    {
+      "profile": {
+        "id": "fits",
+        "kind": "time",
+        "height": 420
+      },
+      "closed": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 0
+      },
+      "opened": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          329,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          86,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterWheel": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          329,
+          105,
+          24
+        ],
+        "focused": false,
+        "first": [
+          522,
+          86,
+          81,
+          24
+        ],
+        "calls": 0
+      },
+      "afterClick": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          329,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          86,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterClose": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": null,
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": null,
+        "focused": false,
+        "first": null,
+        "calls": 1
+      },
+      "afterTab": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          329,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          86,
+          81,
+          24
+        ],
+        "calls": 1
+      },
+      "afterEnter": {
+        "scrollRange": 0,
+        "scrollY": 0,
+        "popup": [
+          520,
+          84,
+          168,
+          271
+        ],
+        "trigger": [
+          520,
+          48,
+          163,
+          32
+        ],
+        "action": [
+          522,
+          329,
+          105,
+          24
+        ],
+        "focused": true,
+        "first": [
+          522,
+          86,
+          81,
+          24
+        ],
+        "calls": 2
+      }
+    }
+  ],
+  "aboveDocument": {
+    "profile": {
+      "id": "above-document",
+      "kind": "date",
+      "height": 240,
+      "anchorTop": 180
+    },
+    "closed": {
+      "scrollRange": 0,
+      "scrollY": 0,
+      "popup": null,
+      "trigger": [
+        520,
+        180,
+        179,
+        32
+      ],
+      "action": null,
+      "focused": false,
+      "first": null,
+      "calls": 0
+    },
+    "opened": {
+      "scrollRange": 0,
+      "scrollY": 0,
+      "popup": [
+        520,
+        -176,
+        288,
+        352
+      ],
+      "trigger": [
+        520,
+        180,
+        179,
+        32
+      ],
+      "action": [
+        522,
+        150,
+        105,
+        24
+      ],
+      "focused": false,
+      "first": [
+        522,
+        -174,
+        81,
+        24
+      ],
+      "calls": 0
+    }
+  }
+}

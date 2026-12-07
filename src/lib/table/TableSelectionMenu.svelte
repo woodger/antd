@@ -1,8 +1,8 @@
 <script lang="ts">
   // Header items use Dropdown for menus, keyboard navigation, and focus restoration.
   import Dropdown from '../dropdown/Dropdown.svelte';
-  import Icon from '../icon/Icon.svelte';
   import type { DropdownMenuEntry, DropdownProps } from '../dropdown/dropdown.types';
+  import TableIcon from './TableIcon.svelte';
   import type { ResolvedTableLocale } from './table-locale.engine';
   import { SELECTION_ALL, SELECTION_INVERT, SELECTION_NONE } from './table-selection.constants';
   import type { TableSelectionItem, TableSelectionPreset } from './table.types';
@@ -40,7 +40,7 @@
   <Dropdown {disabled} {getPopupContainer} menu={{ items }} trigger={['hover', 'click']}
     aria-label={label}>
     <button type="button" {disabled} aria-label={label}>
-      <span aria-hidden="true"><Icon name="down" /></span>
+      <TableIcon name="down" class="table-selection-icon" />
     </button>
   </Dropdown>
 </div>
@@ -54,5 +54,13 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
+  }
+  button :global(.table-selection-icon) {
+    color: var(--ant-table-header-icon-color);
+    font-size: var(--ant-font-size-icon);
+    vertical-align: baseline;
+  }
+  button :global(.table-selection-icon:hover) {
+    color: var(--ant-table-header-icon-hover-color);
   }
 </style>

@@ -1,0 +1,133 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "initial": {
+    "panels": [
+      {
+        "hidden": false,
+        "content": {
+          "text": "Panel 0: Alpha",
+          "parts": [
+            "alpha"
+          ]
+        },
+        "draft": "Alpha draft"
+      },
+      {
+        "hidden": false,
+        "content": {
+          "text": "Panel 0: Beta",
+          "parts": [
+            "beta"
+          ]
+        },
+        "draft": "Beta draft"
+      }
+    ],
+    "dragger": {
+      "text": "0 Drag",
+      "parts": [
+        "Drag"
+      ]
+    },
+    "start": {
+      "text": "0 Fold",
+      "parts": [
+        "Fold"
+      ]
+    },
+    "end": {
+      "text": "0 Expand",
+      "parts": [
+        "Expand"
+      ]
+    }
+  },
+  "collapsed": {
+    "panels": [
+      {
+        "hidden": false,
+        "content": {
+          "text": "Panel 0: Alpha",
+          "parts": [
+            "alpha"
+          ]
+        },
+        "draft": "Kept draft"
+      },
+      {
+        "hidden": true,
+        "content": {
+          "text": "",
+          "parts": []
+        },
+        "draft": null
+      }
+    ],
+    "dragger": {
+      "text": "0 Drag",
+      "parts": [
+        "Drag"
+      ]
+    },
+    "start": {
+      "text": "0 Fold",
+      "parts": [
+        "Fold"
+      ]
+    },
+    "end": null
+  },
+  "restored": {
+    "panels": [
+      {
+        "hidden": false,
+        "content": {
+          "text": "Panel 0: Alpha",
+          "parts": [
+            "alpha"
+          ]
+        },
+        "draft": "Kept draft"
+      },
+      {
+        "hidden": false,
+        "content": {
+          "text": "Panel 0: Beta",
+          "parts": [
+            "beta"
+          ]
+        },
+        "draft": "Beta draft"
+      }
+    ],
+    "dragger": {
+      "text": "0 Drag",
+      "parts": [
+        "Drag"
+      ]
+    },
+    "start": {
+      "text": "0 Fold",
+      "parts": [
+        "Fold"
+      ]
+    },
+    "end": {
+      "text": "0 Expand",
+      "parts": [
+        "Expand"
+      ]
+    }
+  },
+  "retained": {
+    "same": true,
+    "focus": true,
+    "selection": [
+      1,
+      4,
+      "backward"
+    ]
+  },
+  "recreated": true
+}

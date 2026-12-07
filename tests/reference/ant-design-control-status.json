@@ -1,0 +1,503 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "repeat": 2
+  },
+  "controlPrefixes": {
+    "mentions": "ant-mentions",
+    "number": "ant-input-number",
+    "select": "ant-select",
+    "tree": "ant-select",
+    "cascader": "ant-select",
+    "autocomplete": "ant-select",
+    "date": "ant-picker",
+    "range": "ant-picker",
+    "time": "ant-picker",
+    "time-range": "ant-picker",
+    "transfer": "ant-transfer",
+    "addon": "ant-space-addon"
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "local-success",
+        "status": "success"
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-success"
+        ],
+        "number": [
+          "ant-input-number-status-success"
+        ],
+        "select": [
+          "ant-select-status-success"
+        ],
+        "tree": [
+          "ant-select-status-success"
+        ],
+        "cascader": [
+          "ant-select-status-success"
+        ],
+        "autocomplete": [
+          "ant-select-status-success"
+        ],
+        "date": [
+          "ant-picker-status-success"
+        ],
+        "range": [
+          "ant-picker-status-success"
+        ],
+        "time": [
+          "ant-picker-status-success"
+        ],
+        "time-range": [
+          "ant-picker-status-success"
+        ],
+        "transfer": [
+          "ant-transfer-status-success"
+        ],
+        "addon": [
+          "ant-space-addon-status-success"
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "local-validating",
+        "status": "validating"
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-validating"
+        ],
+        "number": [
+          "ant-input-number-status-validating"
+        ],
+        "select": [
+          "ant-select-status-validating"
+        ],
+        "tree": [
+          "ant-select-status-validating"
+        ],
+        "cascader": [
+          "ant-select-status-validating"
+        ],
+        "autocomplete": [
+          "ant-select-status-validating"
+        ],
+        "date": [
+          "ant-picker-status-validating"
+        ],
+        "range": [
+          "ant-picker-status-validating"
+        ],
+        "time": [
+          "ant-picker-status-validating"
+        ],
+        "time-range": [
+          "ant-picker-status-validating"
+        ],
+        "transfer": [
+          "ant-transfer-status-validating"
+        ],
+        "addon": [
+          "ant-space-addon-status-validating"
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "local-warning",
+        "status": "warning"
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-warning"
+        ],
+        "number": [
+          "ant-input-number-status-warning"
+        ],
+        "select": [
+          "ant-select-status-warning"
+        ],
+        "tree": [
+          "ant-select-status-warning"
+        ],
+        "cascader": [
+          "ant-select-status-warning"
+        ],
+        "autocomplete": [
+          "ant-select-status-warning"
+        ],
+        "date": [
+          "ant-picker-status-warning"
+        ],
+        "range": [
+          "ant-picker-status-warning"
+        ],
+        "time": [
+          "ant-picker-status-warning"
+        ],
+        "time-range": [
+          "ant-picker-status-warning"
+        ],
+        "transfer": [
+          "ant-transfer-status-warning"
+        ],
+        "addon": [
+          "ant-space-addon-status-warning"
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "local-error",
+        "status": "error"
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-error"
+        ],
+        "number": [
+          "ant-input-number-status-error"
+        ],
+        "select": [
+          "ant-select-status-error"
+        ],
+        "tree": [
+          "ant-select-status-error"
+        ],
+        "cascader": [
+          "ant-select-status-error"
+        ],
+        "autocomplete": [
+          "ant-select-status-error"
+        ],
+        "date": [
+          "ant-picker-status-error"
+        ],
+        "range": [
+          "ant-picker-status-error"
+        ],
+        "time": [
+          "ant-picker-status-error"
+        ],
+        "time-range": [
+          "ant-picker-status-error"
+        ],
+        "transfer": [
+          "ant-transfer-status-error"
+        ],
+        "addon": [
+          "ant-space-addon-status-error"
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "empty-without-status",
+        "status": ""
+      },
+      "classes": {
+        "mentions": [],
+        "number": [],
+        "select": [],
+        "tree": [],
+        "cascader": [],
+        "autocomplete": [],
+        "date": [],
+        "range": [],
+        "time": [],
+        "time-range": [],
+        "transfer": [],
+        "addon": []
+      }
+    },
+    {
+      "profile": {
+        "id": "inherit-error",
+        "context": "error"
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-error"
+        ],
+        "number": [
+          "ant-input-number-status-error"
+        ],
+        "select": [
+          "ant-select-status-error"
+        ],
+        "tree": [
+          "ant-select-status-error"
+        ],
+        "cascader": [
+          "ant-select-status-error"
+        ],
+        "autocomplete": [
+          "ant-select-status-error"
+        ],
+        "date": [
+          "ant-picker-status-error"
+        ],
+        "range": [
+          "ant-picker-status-error"
+        ],
+        "time": [
+          "ant-picker-status-error"
+        ],
+        "time-range": [
+          "ant-picker-status-error"
+        ],
+        "transfer": [
+          "ant-transfer-status-error"
+        ],
+        "addon": []
+      }
+    },
+    {
+      "profile": {
+        "id": "empty-under-error",
+        "context": "error",
+        "status": ""
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-error"
+        ],
+        "number": [
+          "ant-input-number-status-error"
+        ],
+        "select": [
+          "ant-select-status-error"
+        ],
+        "tree": [
+          "ant-select-status-error"
+        ],
+        "cascader": [
+          "ant-select-status-error"
+        ],
+        "autocomplete": [
+          "ant-select-status-error"
+        ],
+        "date": [
+          "ant-picker-status-error"
+        ],
+        "range": [
+          "ant-picker-status-error"
+        ],
+        "time": [
+          "ant-picker-status-error"
+        ],
+        "time-range": [
+          "ant-picker-status-error"
+        ],
+        "transfer": [
+          "ant-transfer-status-error"
+        ],
+        "addon": []
+      }
+    },
+    {
+      "profile": {
+        "id": "success-under-error",
+        "context": "error",
+        "status": "success"
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-success"
+        ],
+        "number": [
+          "ant-input-number-status-success"
+        ],
+        "select": [
+          "ant-select-status-success"
+        ],
+        "tree": [
+          "ant-select-status-success"
+        ],
+        "cascader": [
+          "ant-select-status-success"
+        ],
+        "autocomplete": [
+          "ant-select-status-success"
+        ],
+        "date": [
+          "ant-picker-status-success"
+        ],
+        "range": [
+          "ant-picker-status-success"
+        ],
+        "time": [
+          "ant-picker-status-success"
+        ],
+        "time-range": [
+          "ant-picker-status-success"
+        ],
+        "transfer": [
+          "ant-transfer-status-success"
+        ],
+        "addon": [
+          "ant-space-addon-status-success"
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "empty-under-warning",
+        "context": "warning",
+        "status": ""
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-warning"
+        ],
+        "number": [
+          "ant-input-number-status-warning"
+        ],
+        "select": [
+          "ant-select-status-warning"
+        ],
+        "tree": [
+          "ant-select-status-warning"
+        ],
+        "cascader": [
+          "ant-select-status-warning"
+        ],
+        "autocomplete": [
+          "ant-select-status-warning"
+        ],
+        "date": [
+          "ant-picker-status-warning"
+        ],
+        "range": [
+          "ant-picker-status-warning"
+        ],
+        "time": [
+          "ant-picker-status-warning"
+        ],
+        "time-range": [
+          "ant-picker-status-warning"
+        ],
+        "transfer": [
+          "ant-transfer-status-warning"
+        ],
+        "addon": []
+      }
+    },
+    {
+      "profile": {
+        "id": "validating-under-success",
+        "context": "success",
+        "status": "validating"
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-validating"
+        ],
+        "number": [
+          "ant-input-number-status-validating"
+        ],
+        "select": [
+          "ant-select-status-validating"
+        ],
+        "tree": [
+          "ant-select-status-validating"
+        ],
+        "cascader": [
+          "ant-select-status-validating"
+        ],
+        "autocomplete": [
+          "ant-select-status-validating"
+        ],
+        "date": [
+          "ant-picker-status-validating"
+        ],
+        "range": [
+          "ant-picker-status-validating"
+        ],
+        "time": [
+          "ant-picker-status-validating"
+        ],
+        "time-range": [
+          "ant-picker-status-validating"
+        ],
+        "transfer": [
+          "ant-transfer-status-validating"
+        ],
+        "addon": [
+          "ant-space-addon-status-validating"
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "empty-under-validating",
+        "context": "validating",
+        "status": ""
+      },
+      "classes": {
+        "mentions": [
+          "ant-mentions-status-validating"
+        ],
+        "number": [
+          "ant-input-number-status-validating"
+        ],
+        "select": [
+          "ant-select-status-validating"
+        ],
+        "tree": [
+          "ant-select-status-validating"
+        ],
+        "cascader": [
+          "ant-select-status-validating"
+        ],
+        "autocomplete": [
+          "ant-select-status-validating"
+        ],
+        "date": [
+          "ant-picker-status-validating"
+        ],
+        "range": [
+          "ant-picker-status-validating"
+        ],
+        "time": [
+          "ant-picker-status-validating"
+        ],
+        "time-range": [
+          "ant-picker-status-validating"
+        ],
+        "transfer": [
+          "ant-transfer-status-validating"
+        ],
+        "addon": []
+      }
+    },
+    {
+      "profile": {
+        "id": "inherit-empty",
+        "context": ""
+      },
+      "classes": {
+        "mentions": [],
+        "number": [],
+        "select": [],
+        "tree": [],
+        "cascader": [],
+        "autocomplete": [],
+        "date": [],
+        "range": [],
+        "time": [],
+        "time-range": [],
+        "transfer": [],
+        "addon": []
+      }
+    }
+  ]
+}

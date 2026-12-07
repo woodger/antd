@@ -1,7 +1,6 @@
-import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { FormValidateStatus } from '../form/form-error-list.types';
-import type { ComponentSize, Variant } from '../types';
+import type { ComponentSize, RenderEmptyContent, Variant } from '../types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { InputAllowClear, InputCountConfig, InputShowCount } from './input-count.types';
 
@@ -14,7 +13,7 @@ export type {
 } from './input-count.types';
 
 export type InputVariant = Variant;
-export type InputContent = string | number | boolean | null | Snippet;
+export type InputContent = Exclude<RenderEmptyContent, undefined>;
 export type InputStyle = CSSStyle;
 export type InputSemanticSlots<Content = string> = Partial<
   Record<'root' | 'input' | 'prefix' | 'suffix' | 'clear' | 'count', Content>

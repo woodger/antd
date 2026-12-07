@@ -7,6 +7,8 @@
   // use the same element.
   import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
+  import { loadingIconPath } from '../icon/outline-icon-paths';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useWave } from '../wave/wave.svelte';
@@ -14,7 +16,6 @@
   import { getSwitchPrefixCss } from './switch-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import Icon from '../icon/Icon.svelte';
   import RenderContent from '../RenderContent.svelte';
   import type { SwitchEvent, SwitchProps } from './switch.types';
 
@@ -36,9 +37,14 @@
   const resets = new Set<ReturnType<typeof setTimeout>>();
   let alive = true;
   let prefix = $derived(config.getPrefixCls('switch', props.prefixCls));
+  const iconPrefix = $derived(config.iconPrefixCls);
+  const customIconPrefix = $derived(iconPrefix === defaultIconPrefix ? undefined : iconPrefix);
+  const loadingIconClass = $derived(prefixedIconClass(iconPrefix, 'loading', true));
   const runtimeStyles = useRuntimeStyles();
-  const hasCustomPrefix = $derived(prefix !== 'ant-switch');
-  let prefixCss = $derived(runtimeStyles && getSwitchPrefixCss(prefix));
+  const hasCustomPrefix = $derived(prefix !== 'ant-switch' || customIconPrefix !== undefined);
+  const prefixCss = $derived(runtimeStyles && getSwitchPrefixCss(prefix, iconPrefix));
+  const prefixScope = $derived(`switch-prefix:${prefix}`
+    + (customIconPrefix === undefined ? '' : `:${customIconPrefix}`));
   let resolvedChecked = $derived(checked ?? value ?? initialDefault);
   let resolvedDisabled = $derived(
     Boolean(props.loading || (props.disabled ?? field?.disabled ?? form?.disabled
@@ -208,14 +214,44 @@
 
 <style>
   [data-ant-switch-root] { max-width: 100%; }
+
+  [data-ant-switch-loader] {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+  }
+
+  [data-ant-switch-loader] > svg { display: inline-block; }
+
+  /* A custom icon namespace can use the prebuilt stylesheet without a runtime icon rule. */
+  [data-ant-switch-loader-fallback] {
+    position: relative;
+    top: calc((var(--ant-switch-handle-size) - var(--ant-font-size)) / 2);
+    color: rgba(0, 0, 0, var(--ant-opacity-loading));
+    vertical-align: top;
+    animation: loadingCircle 1s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-ant-switch-loader] { animation-duration: 2s; }
+  }
 </style>
 
+{#snippet loader()}
+  <span data-ant-switch-loader
+    data-ant-switch-loader-fallback={!runtimeStyles && customIconPrefix !== undefined || undefined}
+    class={[loadingIconClass, `${prefix}-loading-icon`]}><svg
+    viewBox="0 0 1024 1024" width="1em" height="1em" fill="currentColor"
+    data-icon="loading" focusable="false"><path d={loadingIconPath} /></svg></span>
+{/snippet}
+
 <svelte:document onreset={handleReset} />
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`switch-prefix:${prefix}`} />{/if}<!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and native autofocus.) --><button
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and native autofocus.) --><button
   {...attributes}
   bind:this={() => control, setControl}
   data-ant-switch-root
   data-ant-switch-prefix={hasCustomPrefix ? prefix : undefined}
+  data-ant-switch-icon-prefix={customIconPrefix}
   {@attach wave}
   type="button"
   role="switch"
@@ -265,7 +301,7 @@
   <span class={[`${prefix}-handle`, contextClasses?.indicator, localClasses?.indicator]}
     style={inlineStyleText(contextStyles?.indicator, localStyles?.indicator) || undefined}
     aria-hidden="true">
-    {#if props.loading}<span class={`${prefix}-loading-icon anticon`}><Icon name="loading" /></span>{/if}
+    {#if props.loading}{@render loader()}{/if}
   </span>
   <span class={`${prefix}-inner`} aria-hidden="true">
     <span class={[`${prefix}-inner-checked`, contextClasses?.content, localClasses?.content]}

@@ -41,6 +41,15 @@ export const pickerPopupMotionCases: readonly PickerPopupMotionCase[] = [
   { name: 'time-empty-transition', family: 'time', css: 'none', transitionName: '' }
 ];
 
+const retainedPicker = { css: 'none', motion: false, transitionName: '', draft: true } as const;
+
+export const pickerPopupRetentionCases: readonly PickerPopupMotionCase[] = [
+  { ...retainedPicker, name: 'retained-date', family: 'date' },
+  { ...retainedPicker, name: 'retained-range', family: 'range', portal: true },
+  { ...retainedPicker, name: 'retained-time', family: 'time', portal: true },
+  { ...retainedPicker, name: 'retained-time-range', family: 'time-range' }
+];
+
 /** Preserves the distinction between an omitted name and an explicit undefined. */
 export function pickerMotionProps(sample: PickerPopupMotionCase, name = sample.transitionName) {
   return name !== undefined || sample.ownUndefined ? { transitionName: name } : {};

@@ -1,0 +1,184 @@
+{
+  "version": "6.6.8",
+  "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+  "cases": [
+    {
+      "profile": {
+        "id": "single-element",
+        "content": "element",
+        "interactive": true
+      },
+      "initial": {
+        "text": "Choice",
+        "marker": "em",
+        "visible": true
+      },
+      "inputPlaceholder": null,
+      "interaction": {
+        "searched": {
+          "text": "Choice",
+          "marker": "em",
+          "visible": false
+        },
+        "selected": null,
+        "cleared": {
+          "text": "Choice",
+          "marker": "em",
+          "visible": true
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": "multiple-nodes",
+        "content": "nodes",
+        "mode": "multiple",
+        "interactive": true
+      },
+      "initial": {
+        "text": "0 Choice!",
+        "marker": "em",
+        "visible": true
+      },
+      "inputPlaceholder": null,
+      "interaction": {
+        "searched": null,
+        "selected": null,
+        "cleared": {
+          "text": "0 Choice!",
+          "marker": "em",
+          "visible": true
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": "tags-nodes",
+        "content": "nodes",
+        "mode": "tags",
+        "interactive": true
+      },
+      "initial": {
+        "text": "0 Choice!",
+        "marker": "em",
+        "visible": true
+      },
+      "inputPlaceholder": null,
+      "interaction": {
+        "searched": null,
+        "selected": null,
+        "cleared": {
+          "text": "0 Choice!",
+          "marker": "em",
+          "visible": true
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": "authored-input",
+        "content": "element",
+        "authored": true
+      },
+      "initial": {
+        "text": "Choice",
+        "marker": "em",
+        "visible": true
+      },
+      "inputPlaceholder": "[object Object]"
+    },
+    {
+      "profile": {
+        "id": "zero",
+        "content": "zero"
+      },
+      "initial": {
+        "text": "0",
+        "marker": null,
+        "visible": true
+      },
+      "inputPlaceholder": null
+    },
+    {
+      "profile": {
+        "id": "text",
+        "content": "text"
+      },
+      "initial": {
+        "text": "Choose value",
+        "marker": null,
+        "visible": true
+      },
+      "inputPlaceholder": null
+    },
+    {
+      "profile": {
+        "id": "auto-complete-element",
+        "content": "element",
+        "autocomplete": true,
+        "interactive": true
+      },
+      "initial": {
+        "text": "Choice",
+        "marker": "em",
+        "visible": true
+      },
+      "inputPlaceholder": null,
+      "interaction": {
+        "searched": null,
+        "selected": null,
+        "cleared": {
+          "text": "Choice",
+          "marker": "em",
+          "visible": true
+        }
+      }
+    },
+    {
+      "profile": {
+        "id": "auto-complete-nodes",
+        "content": "nodes",
+        "autocomplete": true
+      },
+      "initial": {
+        "text": "0 Choice!",
+        "marker": "em",
+        "visible": true
+      },
+      "inputPlaceholder": null
+    },
+    {
+      "profile": {
+        "id": "auto-complete-zero",
+        "content": "zero",
+        "autocomplete": true
+      },
+      "initial": {
+        "text": "0",
+        "marker": null,
+        "visible": true
+      },
+      "inputPlaceholder": null
+    },
+    {
+      "profile": {
+        "id": "auto-complete-authored-input",
+        "content": "element",
+        "autocomplete": true,
+        "authored": true
+      },
+      "initial": null,
+      "inputPlaceholder": "[object Object]"
+    },
+    {
+      "profile": {
+        "id": "auto-complete-authored-text",
+        "content": "text",
+        "autocomplete": true,
+        "authored": true
+      },
+      "initial": null,
+      "inputPlaceholder": "Choose value"
+    }
+  ]
+}

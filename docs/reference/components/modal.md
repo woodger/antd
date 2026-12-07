@@ -281,6 +281,11 @@ omitted, a separate `closeIcon={null}` or `closeIcon={false}`
 hides the button. In the object, `closeIcon: null` keeps an
 accessible button without an icon.
 
+The default close button uses `CloseOutlined` with the nearest
+`ConfigProvider.iconPrefixCls`. An open dialog keeps the button, glyph,
+and focus when the icon namespace changes.
+[React icon measurements](../../../tests/reference/ant-design-dialog-icon-prefix.json)
+
 An ordinary Modal calls local `closable.onClose` after
 `onOk` or `onCancel`. A confirmation calls it when a button
 action finishes, or immediately after `onCancel` for Escape,
@@ -384,6 +389,9 @@ confirmations and in `handle.update`.
 
 `ConfigProvider.modal` supplies `infoIcon`, `successIcon`,
 `errorIcon`, and `warningIcon`. Confirm uses `warningIcon`.
+Built-in status icons use the namespace from the holder's provider or
+from the global settings for static calls. They keep the status color
+and spacing with the prebuilt stylesheet in the default component prefix.
 Local `icon` takes precedence. `icon: null` and `icon: false`
 hide it. `okCancel`, `closable`, `keyboard`, `mask`,
 `focusable`, `scrollLock`, `getContainer`, and `class` apply

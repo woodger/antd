@@ -67,11 +67,28 @@ Svelte Snippets, and nested readonly arrays. An empty title string
 disables the card. The title supplies the dialog name and the
 description supplies its accessible description.
 [Rendering arrays and retaining content](popover.md#title-and-content)
+
+Both properties accept `{ render: () => content }`. Popconfirm calls these
+functions when the panel mounts in the browser, on first open or with
+`forceRender`. The functions stay deferred during SSR. A retained hidden
+panel keeps its last result by default and reads current results with
+`fresh`. After `destroyOnHidden` removes the content, the next read waits
+for it to mount again.
+
+A function can return `0`, return `true` for an empty section, or omit a
+section with `false`, `null`, `undefined`, or `''`. The confirmation buttons
+remain available when a function omits the title.
+[React measurements](../../../tests/reference/ant-design-popconfirm-producer-reference.json)
+
 `icon` accepts decorative Button content, including nested readonly arrays
-of strings, numbers, and Svelte Snippets. `undefined` keeps the warning sign.
-`null`, `false`, and
-the empty string remove the slot. `children` contains one main DOM node,
-usually a Button. Its attributes and handlers are preserved.
+of strings, numbers, and Svelte Snippets. `undefined` renders the upstream
+filled exclamation circle with the nearest `ConfigProvider.iconPrefixCls`.
+The active icon class receives the themed font size, line height, and inline
+end margin. Authored icons supply their own classes. The slot renders numeric
+zero and hides its content from assistive technology. `null`, `false`, and the
+empty string remove the slot. `children` contains one main DOM node, usually a
+Button. Its attributes and handlers are preserved.
+[React icon measurements](../../../tests/reference/ant-design-popconfirm-icon-prefix.json)
 
 Popover provides click and native button Enter and Space opening,
 the 12 Tooltip placements, `arrow`, and `autoAdjustOverflow`. Cancel
@@ -88,11 +105,12 @@ Tooltip, Popover, and Popconfirm order. Popconfirm prepares its own
 Popconfirm aliases. Theme changes preserve a pending confirmation.
 
 `bind:open`, `defaultOpen`, and `onOpenChange(open)` follow the Svelte
-model. `defaultOpen` is read once. External `open` changes leave
-`onOpenChange` uncalled. A pending trigger action uses the current
-`open` and `onOpenChange` when its delay elapses. Only the confirm button calls
-`onConfirm(event)`. Synchronous completion and a resolved Promise
-close the card. Without `onConfirm`, confirmation simply closes it.
+model. `defaultOpen` is read once. A supplied `open` controls visibility
+while `onOpenChange` reports requests. External `open` changes leave
+`onOpenChange` uncalled. A pending trigger action uses the current `open`
+and `onOpenChange` when its delay elapses. Only the confirm button calls
+`onConfirm(event)`. Synchronous completion and a resolved Promise request
+closure. Without `onConfirm`, confirmation requests closure directly.
 Only the cancel button calls `onCancel(event)`. Escape, outside click,
 and another trigger click change visibility through `onOpenChange`
 without calling `onCancel`.
@@ -196,3 +214,8 @@ including the confirmation title, description, and icon slots.
 
 Popconfirm supports click opening and all 12 Tooltip placements,
 as well as hover, focus, context menu, and independent action props.
+Hovering, tapping, or selecting from a portaled list opened by its
+content keeps Popconfirm open, including when `unique={true}` uses the
+shared panel. A touch dismissal allowed by the configured actions
+issues one close request.
+[Pointer measurements](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json) · [Touch measurements](../../../tests/reference/ant-design-overlay-touch-portal-observation.json)

@@ -1,6 +1,8 @@
 import { render } from 'svelte/server';
-import { describe, expect, it, vi } from 'vitest';
-import type { RenderEmptyComponent } from '@woodger/antd';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import type {
+  AutoCompleteProps, MentionsProps, RenderEmptyComponent, RenderEmptyContent
+} from '@woodger/antd';
 import RenderEmptyCase from '../../browser/fixtures/RenderEmptyCase.svelte';
 
 describe('ConfigProvider renderEmpty public consumers SSR', () => {
@@ -78,6 +80,21 @@ describe('ConfigProvider renderEmpty public consumers SSR', () => {
     expect(observed).toEqual([]);
     expect(body).not.toContain('Global AutoComplete');
   });
+
+  it.each(['AutoComplete', 'Mentions'] as const)(
+    'defers rich %s empty content until the browser opens it',
+    component => {
+      expectTypeOf<AutoCompleteProps['notFoundContent']>().toEqualTypeOf<RenderEmptyContent>();
+      expectTypeOf<MentionsProps['notFoundContent']>().toEqualTypeOf<RenderEmptyContent>();
+      const observed: RenderEmptyComponent[] = [];
+      const sample = { name: 'local-array', component, renderer: 'text', local: 'array' };
+      const { body } = render(RenderEmptyCase, { props: { observed, sample } });
+
+      expect(body).not.toContain('role="listbox"');
+      expect(body).not.toContain('Local custom');
+      expect(observed).toEqual([]);
+    }
+  );
 
   it('renders configured nested fallback without creating timers or browser work', () => {
     vi.useFakeTimers();

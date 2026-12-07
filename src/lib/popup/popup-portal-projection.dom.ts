@@ -206,10 +206,16 @@ export function createPopupPortalProjection(
     style: CSSStyleDeclaration,
     zoom: number,
     align: (geometry: PopupSurfaceGeometry) => Alignment,
-    untransformed = false
+    untransformed = false,
+    target?: HTMLElement | ShadowRoot
   ) {
     prepareProbe(style);
-    popup.before(probe);
+    if (target) {
+      target.append(probe);
+    }
+    else {
+      popup.before(probe);
+    }
     try {
       const fixed = view.getComputedStyle(probe).position === 'fixed';
       if (referencePosition) {
@@ -229,7 +235,7 @@ export function createPopupPortalProjection(
       fit?.();
       const bounds = probe.getBoundingClientRect();
       const projection = renderProjection(zoom, fixed, fit ? readSize() : undefined);
-      return projection ? { alignment, bounds, projection, scaleX: geometry.scaleX } : undefined;
+      return projection ? { alignment, bounds, projection, scaleX: geometry.scaleX, fixed } : undefined;
     }
     finally {
       probe.remove();

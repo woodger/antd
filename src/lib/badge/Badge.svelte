@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { presetColors } from '../theme/theme-token.types';
@@ -11,7 +12,7 @@
     type BadgeStyleInput
   } from './badge-style.engine';
   import { getBadgeState, normalizeBadgeOffset } from './badge.engine';
-  import { getBadgePrefixCss } from './badge-prefix.engine';
+  import { getBadgePrefixCss, getBadgeSpinCss } from './badge-prefix.engine';
   import { ruRU } from '../types';
   import type { BadgeContext, BadgeCountContext, BadgeProps, BadgeSemantic } from './badge.types';
   import RenderContent from '../RenderContent.svelte';
@@ -54,9 +55,12 @@
   let indicator = $state<HTMLElement>();
   let zoom = $state.raw<BadgeZoomState>({ rendered: false });
   let prefix = $derived(config.getPrefixCls('badge', prefixCls));
+  const rootPrefix = $derived(config.getPrefixCls());
   let numberPrefix = $derived(config.getPrefixCls('scroll-number', scrollNumberPrefixCls));
   const runtimeStyles = useRuntimeStyles();
-  let prefixCss = $derived(runtimeStyles && getBadgePrefixCss(prefix, config.getPrefixCls()));
+  let prefixCss = $derived(runtimeStyles && getBadgePrefixCss(prefix, rootPrefix));
+  const iconPrefix = $derived(config.iconPrefixCls);
+  const spinCss = $derived(runtimeStyles && getBadgeSpinCss(prefix, rootPrefix, iconPrefix));
   let nativeIndicator = $derived(prefix === 'ant-badge' && numberPrefix === 'ant-scroll-number');
   let motionClass = $derived(zoom.className?.split('ant-badge-zoom').join(`${prefix}-zoom`));
   const generatedId = $props.id();
@@ -251,7 +255,11 @@
   }
 </style>
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`badge-prefix:${prefix}`} />{/if}<span {...rest} data-ant-badge-native-status={prefix === 'ant-badge' && badgeState.statusStandalone ? '' : undefined} bind:this={nativeElement} id={rootId} role={role !== undefined ? role : ariaLabel || ariaLabelledby ? 'group' : undefined} aria-label={ariaLabel} aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby} dir={elementDirection !== undefined ? elementDirection : config.direction} title={nativeTitle} onclick={onclick ?? onClick} class={[
+{#if prefixCss}<ThemeScopeStyle
+  css={prefixCss} scope={`badge-prefix:${prefix}`} />{/if}{#if spinCss}<ThemeScopeStyle
+  css={spinCss} scope={`badge-icons:${prefix}:${rootPrefix}:${iconPrefix}`} />{/if}<span {...rest}
+  data-ant-badge-icon-prefix={iconPrefix === defaultIconPrefix ? undefined : iconPrefix}
+  data-ant-badge-native-status={prefix === 'ant-badge' && badgeState.statusStandalone ? '' : undefined} bind:this={nativeElement} id={rootId} role={role !== undefined ? role : ariaLabel || ariaLabelledby ? 'group' : undefined} aria-label={ariaLabel} aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby} dir={elementDirection !== undefined ? elementDirection : config.direction} title={nativeTitle} onclick={onclick ?? onClick} class={[
     prefix,
     'ant-badge-css-var',
     componentTheme.className,

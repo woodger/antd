@@ -1,3 +1,4 @@
+import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 import template from '../vendor/modal-prefix.css.js';
 
 // The rule of fixed Modal: an existing prefix-template excludes Skeleton.
@@ -9,13 +10,13 @@ const loadingTemplate = '.ant-modal .ant-modal-body .ant-modal-body-skeleton{wid
   + 'margin:var(--ant-margin) auto;}';
 
 /** Modal/Confirm share local classes and the general Button prefix; token marker remains canonical. */
-export function getModalPrefixCss(prefix: string, rootPrefix: string, iconPrefix = 'anticon') {
-  if (prefix === 'ant-modal' && rootPrefix === 'ant' && iconPrefix === 'anticon') {
+export function getModalPrefixCss(prefix: string, rootPrefix: string, iconPrefix = defaultIconPrefix) {
+  const customIcons = iconPrefix !== defaultIconPrefix;
+  if (prefix === 'ant-modal' && rootPrefix === 'ant' && !customIcons) {
     return undefined;
   }
 
-  const iconScope = iconPrefix === 'anticon'
-    ? '' : `[data-ant-modal-icon-prefix=${JSON.stringify(iconPrefix)}]`;
+  const iconScope = customIcons ? `[data-ant-modal-icon-prefix=${JSON.stringify(iconPrefix)}]` : '';
   const scope = `:where([data-ant-modal-prefix=${JSON.stringify(prefix)}]`
     + `[data-ant-modal-root-prefix=${JSON.stringify(rootPrefix)}]${iconScope})`;
   const roots = new Set([
@@ -38,7 +39,7 @@ export function getModalPrefixCss(prefix: string, rootPrefix: string, iconPrefix
         return `.${rootPrefix}-btn${button}`;
       }
       if (match === '.anticon') {
-        return `.${iconPrefix}`;
+        return customIcons ? iconClassSelector(iconPrefix) : match;
       }
       if (suffix === '-css-var') {
         return `.ant-modal-css-var${scope}`;

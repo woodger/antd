@@ -80,6 +80,11 @@ The icon can be a string, number, or Snippet. At the top level,
 keeps a button without an icon. `closeIcon: null` removes the button
 and keeps the header area.
 
+The default `CloseOutlined` uses the nearest `ConfigProvider.iconPrefixCls`.
+The default theme sizes it at 16 px inside a 24 px button. Changing the
+icon namespace in an open Drawer keeps the same button and keyboard focus.
+[React icon measurements](../../../tests/reference/ant-design-dialog-icon-prefix.json)
+
 `keyboard={false}` disables Escape dismissal for the top drawer.
 `mask` accepts a boolean or an object with `enabled`, `closable`,
 and `blur`. By default, the mask is enabled, closes on click, and

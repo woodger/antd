@@ -9,6 +9,13 @@ The button is 40px and fixed at inline-end 24px and bottom 48px. The standard ic
 is fontSizeIcon × 1.5, or 18px. Group shape takes priority over child shape.
 Native htmlType, disabled, and events use the Button API.
 
+The built-in FileText, Close, and BackTop icons follow the nearest provider's
+`iconPrefixCls`. An icon-only button applies `fontSizeIcon × 1.5` to glyphs with
+that class, including authored snippets. Buttons with text use the inherited
+text size. Changing the icon prefix keeps an open Group and its focused trigger
+in place and preserves BackTop's scroll position and progress.
+[React icon measurements](../../../tests/reference/ant-design-float-button-icon-prefix.json)
+
 Tooltip accepts scalars, Snippets, arrays of content, or Tooltip props. Zero
 displays a tooltip. In React 6.6.8, a direct array is interpreted as a props
 object and shows no tooltip. In Svelte it is rendered as Tooltip content.

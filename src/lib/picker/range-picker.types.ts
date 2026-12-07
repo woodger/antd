@@ -1,8 +1,8 @@
 import type { Dayjs } from 'dayjs';
-import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
+import type { InputContent } from '../input/input.types';
 import type {
   DatePickerProps,
   DatePickerTimeConfig,
@@ -42,7 +42,7 @@ export interface RangePickerConfig {
   class?: string;
   style?: CSSStyle;
   variant?: DatePickerProps['variant'];
-  separator?: string | Snippet;
+  separator?: InputContent;
 }
 /** A pair of dates with a common range panel, time and boundary confirmation. */
 export interface RangePickerProps<DateType extends object = Dayjs> extends Omit<
@@ -114,7 +114,7 @@ export interface RangePickerProps<DateType extends object = Dayjs> extends Omit<
   onFocus?: DatePickerFocusHandler<RangePickerInfo>;
   /** Reports blur with the editor's boundary or the panel's active boundary. */
   onBlur?: DatePickerFocusHandler<RangePickerInfo>;
-  separator?: string | Snippet;
+  separator?: InputContent;
   classNames?: DatePickerSemantic<RangePickerProps<DateType>>;
   styles?: DatePickerSemantic<RangePickerProps<DateType>, CSSStyle>;
   presets?: readonly RangePickerPreset<DateType>[];

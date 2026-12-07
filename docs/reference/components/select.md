@@ -22,7 +22,8 @@ a mixed value type from binding, use `Select<string | number>`.
 `fieldNames` sets `value`, `label`, `options`, and `groupLabel`.
 Empty names use standard fields. `groupLabel` defaults to the
 resolved `label`. Grouping has one level. A nested group within
-children acts as a terminal option, as upstream.
+children acts as a terminal option, as upstream. Option and group
+labels in typed records can contain snippets and nested content arrays.
 
 ```svelte
 <script lang="ts">
@@ -335,6 +336,15 @@ microtask keep only the last callback. After unmount it is
 skipped. Existing native values, forms, controlled search on
 close, and synchronous blur are preserved.
 
+When an open list has no active option, ArrowUp starts one row before the
+last row in the cycle and continues past group headings and disabled options.
+A changed query or row count resets activation. Reordering the same number
+of rows with the same query keeps the active index. Enter in a single Select
+closes the list if there is no selectable active row and retains the accepted
+value. After an uncontrolled search with no matches, this calls
+`onOpenChange(false)`, `onSearch('')`, then `onActive(null)`.
+[React keyboard measurements](../../../tests/reference/ant-design-select-active-keys-reference.json)
+
 On macOS, `Ctrl+N` and `Ctrl+P` move through enabled options in an open list.
 They keep focus on the editor and leave the browser's default key handling
 available. The shortcuts also apply to AutoComplete and custom editors.
@@ -388,6 +398,16 @@ Type the array explicitly, for example
 `createForm<{ teams: number[] }>({ initialValues: { teams: [] } })`.
 `required` rejects an empty array, and `min` and `max` bound the
 number of elements.
+
+## Placeholder
+
+`placeholder` accepts text, numbers, a Snippet, or nested arrays of content.
+For markup, pass a parameterless Snippet as `placeholder={hint}`.
+Text and numbers also supply the native editor's placeholder attribute.
+During search, the single selector hides its hint and multiple and tags
+remove theirs. Selecting an option removes the hint, and clearing
+restores it. With rich content, `aria-label` can name the editor and list.
+[React placeholder measurements](../../../tests/reference/ant-design-select-placeholder.json)
 
 ## List visibility
 
@@ -478,9 +498,11 @@ DOM boundary.
 `onMouseDown` reports a press at the standard selector after opening
 logic, and inside the popover content before option selection. A selector
 press that closes the menu reports the press before the close. Mouse and
-touch selection keep focus in the editor. Focusable content supplied by
-`popupRender` can receive focus, and native editor handlers keep their
-own targets and cancellation.
+touch selection preserve the current focus. An explicitly focused native
+option returns focus to the standard editor on selection. Focusable content
+supplied by `popupRender` can receive focus, and native editor handlers keep
+their own targets and cancellation.
+[Option focus reference](../../../tests/browser/fixtures/ant-design-select-option-focus-reference.json)
 
 A press on authored popup content can blur the editor and still deliver
 the content's click with the panel open. In `multiple` mode, moving focus
@@ -504,8 +526,9 @@ native handlers follow the popover's physical DOM path.
 
 ## Option content
 
-`optionRender` supplies a passive Snippet inside the existing
-native option button. It receives `(option, { index })` with
+`optionRender` accepts either a Snippet or
+`{ render: (option, { index }) => content }` for the contents of the
+native option button. Both receive `(option, { index })` with
 key, value, raw label, the current result record in `data`,
 and `groupOption=true` for group children or `false` for flat
 items. Group headings skip the renderer. Keys follow the
@@ -532,8 +555,9 @@ button availability and leaves raw `disabled` in `data` intact.
 Synthetic tags and selected values outside options receive
 the corresponding temporary object. Selected labels, token
 matching, callbacks, and FormData use the existing data
-independently of the Snippet. An empty renderer leaves a
-selectable option without content. Native option buttons
+independently of the renderer. A producer can return nested arrays,
+Snippets, or `0`. Empty results leave a selectable option without content.
+Native option buttons
 cannot contain nested interactive controls.
 
 Changing or removing the renderer in an open list preserves
@@ -542,6 +566,7 @@ not call `optionRender`. Native value keys and option
 styling are retained. Groups, `fieldNames`, and raw option
 attributes use the shared data pipeline. Semantic slots are
 described below. [16 upstream cases](../../../tests/browser/fixtures/ant-design-select-option-render-reference.json) ·
+[Computed option measurements](../../../tests/reference/ant-design-select-option-producer-reference.json) ·
 [Browser tests](../../../tests/browser/select/select-option-render.spec.ts) · [SSR and types](../../../tests/package/select/select-option-render.ssr.test.ts)
 
 ## Popup and semantic styling
@@ -734,6 +759,15 @@ in an open list. Native Select `onkeydown` can still cancel
 handling. Custom icons retain mousedown and click and editor
 focus on selection. This is also checked with standard
 declarative Svelte handlers.
+
+The key uses the opening state and the root listener present before
+`onInputKeyDown`. If that hook opens the list, a later key can navigate
+or confirm it. An open list uses the latest options after the hook.
+Removing the field stops option handling and keeps the bubbling key's
+original root listener. Backspace removes the last eligible tag seen
+when the key began. A closed tags submission still completes if the
+input hook removes the field during the same key event.
+[Keyboard owner comparison](../../../tests/reference/ant-design-choice-keyboard-owner-observation.json)
 
 When Escape dismisses the open list in the standard editor or `components.input`,
 `onInputKeyDown` and the selector's `onKeyDown` run before `onOpenChange(false)`.
@@ -1159,13 +1193,18 @@ widths. [Raw geometry](../../../tests/browser/fixtures/ant-design-select-respons
 
 ## Custom tag rendering
 
-`tagRender` is a Svelte Snippet with `SelectTagInfo`. A regular tag
-receives typed value, index, option disabled state, `closable`, and
-`onClose(event?)`. `label` is a Snippet with the truncated text.
+`tagRender` accepts a Svelte Snippet with `SelectTagInfo` or a descriptor
+with `render(info)`. A regular tag receives typed value, index, option
+disabled state, `closable`, and `onClose(event?)`. A Snippet receives
+`label` as a renderable Snippet. A producer receives the label content
+after `maxTagTextLength` and can return text, numbers, Snippets, nested
+arrays, or empty content.
 The summary receives `isMaxTag=true`, `disabled=false`,
 `closable=false`, and own `value`, `index`, and `onClose` fields set to
-`undefined`. Its label uses `maxTagPlaceholder`. Single ignores
-the renderer. Selected values and form fields remain.
+`undefined`. Its label uses `maxTagPlaceholder`, including numeric `0`.
+The summary producer runs before the item producers, including during SSR
+when all tags fit. Single ignores the renderer. Selected values and form
+fields remain. [React producer measurements](../../../tests/reference/ant-design-tag-producer-reference.json)
 
 ```svelte
 <script lang="ts">
@@ -1232,6 +1271,14 @@ filtering, and `true` retains label search. A
 nonempty query. In the same `showSearch` object, set
 `optionFilterProp` for explicit upstream fields and
 `autoClearSearchValue` for selection behavior.
+
+An explicit search field concatenates top-level array entries and
+uses commas inside nested arrays. Implicit label search in single
+and multiple modes retains commas at every level, trims the query,
+and compares normalized Unicode text. Both treat a snippet as an
+opaque element with the source's `[object Object]` string. Pass a
+text field in `optionFilterProp` or a custom predicate to search
+markup-associated text. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
 
 `searchValue` controls the query, and `onSearch` receives user
 input. The owner can reject an update by keeping `searchValue`

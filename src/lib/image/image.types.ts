@@ -1,7 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLImgAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { GetContainer } from '../types';
+import type { GetContainer, RenderEmptyContent } from '../types';
 import type { ImagePreviewGroupSemanticProps } from './image-preview-group.types';
 
 export interface ImageTransform {
@@ -74,6 +74,13 @@ export interface ImagePreviewRenderInfo {
   image: ImageInfo;
   actions: ImagePreviewActions;
 }
+
+/** Positions authored content on the thumbnail's preview cover. */
+export interface ImageCoverConfig {
+  coverNode?: RenderEmptyContent;
+  placement?: 'top' | 'bottom' | 'center';
+}
+
 /** Viewer settings: visibility, conversions, focus trap and render snippets. */
 export interface ImagePreviewConfig {
   /** Overrides the image source in the viewer. */
@@ -98,10 +105,12 @@ export interface ImagePreviewConfig {
   movable?: boolean;
   focusTrap?: boolean;
   mask?: boolean | { enabled?: boolean; blur?: boolean; closable?: boolean; };
-  closeIcon?: Snippet | boolean | null;
+  /** Passive button content. False and null hide the close button. */
+  closeIcon?: RenderEmptyContent;
   /** Accepted by Ant Design's preview config, whose wrapper supplies the built-in artwork. */
   icons?: ImagePreviewIcons;
-  cover?: boolean | Snippet | { coverNode?: Snippet; placement?: 'top' | 'bottom' | 'center'; };
+  /** Passive thumbnail content or placement options. False hides the cover. */
+  cover?: RenderEmptyContent | ImageCoverConfig;
   zIndex?: number;
   /** Snippet receives the original action bar and viewer context. */
   actionsRender?: Snippet<[Snippet, ImagePreviewRenderInfo]>;
@@ -118,8 +127,13 @@ export interface ImageProgressConfig {
   render?: Snippet<[Snippet, number]>;
 }
 
-/** Built-in loading placeholder, custom snippet, or owner-supplied progress. */
-export type PlaceholderType = boolean | Snippet | { progress?: boolean | ImageProgressConfig; };
+/** Owner-managed loading progress with the standard or custom progress markup. */
+export interface ImagePlaceholderConfig {
+  progress?: boolean | ImageProgressConfig;
+}
+
+/** Built-in loading background, authored content, or owner-supplied progress. */
+export type PlaceholderType = NonNullable<RenderEmptyContent> | ImagePlaceholderConfig;
 
 type ImageProgressSlot = 'root' | 'content' | 'rail' | 'indicator';
 type ImageProgressSlots<SlotValue> = Partial<Record<ImageProgressSlot, SlotValue>>;
@@ -190,7 +204,7 @@ export interface ImageProps extends Omit<
   preview?: boolean | ImagePreviewConfig;
   fallback?: string;
   /** Active progress occupies the Image root until the owner disables it. */
-  placeholder?: PlaceholderType;
+  placeholder?: PlaceholderType | null;
   rootClassName?: string;
   classNames?: ImageSemantic;
   /** Semantic CSS. The ordinary thumbnail applies the separate `style` prop to its img. */

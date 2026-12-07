@@ -2,14 +2,16 @@ import { render } from 'svelte/server';
 import type { ComponentProps, Snippet } from 'svelte';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import {
-  Popconfirm, Popover, Tooltip, type PopconfirmProps, type PopoverProps,
-  type SliderTooltipConfig, type TooltipProps
+  ConfigProvider, Popconfirm, Popover, Tooltip, type PopconfirmProps, type PopoverProps,
+  type SliderTooltipConfig, type TooltipConfig, type TooltipProps
 } from '@woodger/antd';
 import registry from '../../porting-registry';
 import Fixture from '../../browser/fixtures/TooltipUniqueFixtures.svelte';
 import Delegates from '../../browser/fixtures/TooltipUniqueDelegateFixtures.svelte';
+import ConfigFixture from '../../browser/fixtures/ConfigTooltipUniqueFixture.svelte';
 import reference from '../../browser/fixtures/ant-design-tooltip-unique-reference.json';
 import delegateReference from '../../browser/fixtures/ant-design-tooltip-unique-delegates-reference.json';
+import configReference from '../../reference/ant-design-config-tooltip-unique.json';
 
 describe('Compound Tooltip.UniqueProvider package API', () => {
   it('exports the shared-provider constructor and supports Tooltip and Slider opt-out', () => {
@@ -39,6 +41,29 @@ describe('Compound Tooltip.UniqueProvider package API', () => {
     expect(body).not.toContain('data-ant-tooltip-unique=');
     expect(body).not.toContain('data-ant-popover=""');
     expect(body).not.toContain('data-study-content=');
+  });
+
+  it('accepts tooltip.unique on ConfigProvider and leaves the shared panel lazy during SSR', () => {
+    expect(configReference).toMatchObject({
+      version: registry.upstream.version, revision: registry.upstream.revision
+    });
+    expectTypeOf<ComponentProps<typeof ConfigProvider>['tooltip']>()
+      .toEqualTypeOf<TooltipConfig | undefined>();
+    expectTypeOf<TooltipConfig['unique']>().toEqualTypeOf<boolean | undefined>();
+
+    vi.useFakeTimers();
+    try {
+      const { body } = render(ConfigFixture, { props: { mode: 'toggle', initialUnique: true } });
+
+      expect(body).toContain('id="config-unique-draft"');
+      expect(body).toContain('id="config-trigger-toggle"');
+      expect(body).not.toContain('role="tooltip"');
+      expect(body).not.toContain('id="config-tip-toggle"');
+      expect(vi.getTimerCount()).toBe(0);
+    }
+    finally {
+      vi.useRealTimers();
+    }
   });
 
   for (const initialMode of ['switch', 'default-open', 'nested-providers']) {

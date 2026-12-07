@@ -75,7 +75,7 @@
     if (row) void owner.choose(row.option);
   }
 
-  function revealOption(node: HTMLButtonElement) {
+  function revealOption(node: HTMLElement) {
     node.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 </script>
@@ -93,21 +93,37 @@
 <div id={listbox.id} role="listbox" class={`${prefix}-menu`}
   aria-label={label} onscroll={onScroll} aria-busy={loading || undefined} {@attach connectFocus}>
   {#each rows as { option, menuKey, domKey }, index (domKey)}
-    <button data-ant-mentions-option type="button" role="option" tabindex="-1"
-      id={optionId(index)} disabled={option.disabled} aria-selected={owner.active === index}
-      aria-disabled={option.disabled || undefined}
-      aria-label={option.label == null || option.label === loadingIndicator ? option.value : undefined}
-      class={[
+    {@const selected = owner.active === index}
+    {@const loadingLabel = option.label === loadingIndicator}
+    {@const optionAttributes = {
+      id: optionId(index),
+      'aria-selected': selected,
+      'aria-disabled': option.disabled || undefined,
+      'aria-label': option.label == null || loadingLabel ? option.value : undefined,
+      class: [
         `${prefix}-menu-item`,
         activeRow?.menuKey === menuKey && `${prefix}-menu-item-active`,
         option.disabled && `${prefix}-menu-item-disabled`,
         option.class
-      ]} style={option.style == null ? undefined : inlineStyleText(option.style)} onpointermove={() => {
-        if (!option.disabled) owner.activate(index);
-      }} onclick={() => chooseByKey(menuKey)}
-      {@attach opened && owner.active === index ? revealOption : undefined}>
-      <RenderContent value={option.label} />
-    </button>
+      ],
+      style: option.style == null ? undefined : inlineStyleText(option.style)
+    }}
+    {#if loadingLabel && option.disabled}
+      <!-- The disabled placeholder can host the block root of Spin. -->
+      <div data-ant-mentions-option role="option" {...optionAttributes}
+        {@attach opened && selected ? revealOption : undefined}>
+        {@render loadingIndicator()}
+      </div>
+    {:else}
+      <button data-ant-mentions-option type="button" role="option" tabindex="-1"
+        {...optionAttributes} disabled={option.disabled}
+        onpointermove={() => {
+          if (!option.disabled) owner.activate(index);
+        }} onclick={() => chooseByKey(menuKey)}
+        {@attach opened && selected ? revealOption : undefined}>
+        <RenderContent value={option.label} />
+      </button>
+    {/if}
   {:else}
     <div class={`${prefix}-menu-item ${prefix}-menu-item-disabled`}>{@render empty()}</div>
   {/each}

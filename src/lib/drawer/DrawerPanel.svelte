@@ -1,6 +1,6 @@
 <script lang="ts">
   // The Drawer section manages the header, body, and footer. Loading replaces only children.
-  import Icon from '../icon/Icon.svelte';
+  import CloseOutlined from '../icon/CloseOutlined.svelte';
   import RenderContent from '../RenderContent.svelte';
   import Skeleton from '../skeleton/Skeleton.svelte';
   import { useConfig } from '../config-provider/config-context';
@@ -66,7 +66,7 @@
     style={inlineStyleText(styles.close) || undefined}
     disabled={control.disabled}
     onclick={control.disabled ? undefined : requestClose}>
-    {#if control.icon === undefined}<Icon name="close" />
+    {#if control.icon === undefined}<CloseOutlined />
     {:else}<RenderContent value={control.icon} />{/if}
   </button>
 {/snippet}

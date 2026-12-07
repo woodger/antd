@@ -9,15 +9,12 @@ export function connectButtonText(
   notify: (twoCN: boolean) => void
 ) {
   let active = true;
-  // Checks whether spacing should be inserted when content has a single meaningful child node.
+  // The caller measures one authored Snippet, which may render several sibling nodes.
   const refresh = () => {
     if (!active) {
       return;
     }
-    const children = [...content.childNodes].filter(
-      node => node.nodeType === 1 || node.nodeType === 3 && node.textContent !== ''
-    );
-    notify(getEnabled() && children.length === 1 && buttonTwoCN(content.textContent ?? ''));
+    notify(getEnabled() && buttonTwoCN(content.textContent ?? ''));
   };
   const observer = new content.ownerDocument.defaultView!.MutationObserver(refresh);
   observer.observe(content, { childList: true, subtree: true, characterData: true });

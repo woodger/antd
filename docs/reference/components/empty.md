@@ -21,9 +21,10 @@ Empty shows a lack of data and offers an action through the children snippet.
 The owner handles data, filtering, and the action outcome. Empty has no
 requests or timers of its own.
 
-Image accepts default, simple, a URL, a custom snippet, or a scalar. The default
-is default. Empty.PRESENTED_IMAGE_DEFAULT and Empty.PRESENTED_IMAGE_SIMPLE
-keep their aliases. Other strings are URLs rendered as img with draggable=false.
+Image accepts default, simple, a URL, a custom snippet, a scalar, or a nested
+readonly array. The default is default. Empty.PRESENTED_IMAGE_DEFAULT and
+Empty.PRESENTED_IMAGE_SIMPLE keep their aliases. Other standalone strings are
+URLs rendered as img with draggable=false. Strings inside arrays are text.
 Alt comes from a string description, with empty as the fallback. False removes
 the image and container. The built-in illustrations are Ant Design 6.6.8 SVGs.
 In native mode, their colors use current CSS tokens. SVG patterns blend a
@@ -34,16 +35,18 @@ Empty component aliases. CSS variables stay unblended in advance. Decorative
 SVGs receive the upstream title. The image container is aria-hidden and inert,
 keeping its contents out of the accessibility tree, Tab order, and interaction.
 
-Description accepts a scalar or snippet. Undefined uses Locale.empty.description.
+Description accepts a scalar, snippet, or nested readonly array. Undefined
+uses Locale.empty.description.
 The `ruRU` locale supplies `Нет данных` and `enUS` supplies `No data`. Missing
 fields fall back to `ruRU`. False, null, and the empty string hide the description without
 fallback. Zero renders as text and true keeps an empty description div, as in
 upstream. Strings are escaped. Generic locale.emptyText for Select and other
 components keeps its existing meaning and values.
 
-Children accepts a scalar or snippet and renders in the footer with ordinary
-controls and Tab navigation. Zero is visible. False, null, and the empty string
-omit the footer, and true leaves an empty div. Changing image or description
+Children accepts a scalar, snippet, or nested readonly array and renders in the
+footer with ordinary controls and Tab navigation. Zero is visible. False, null,
+and the empty string omit the footer, and true leaves an empty div. Arrays
+render their entries in order. Changing image or description
 preserves mounted actions. An explicit aria-label or aria-labelledby gives
 the root a named group. Otherwise, it is an ordinary div. Id, class, style,
 and aria-describedby apply to the root. The owner handles announcements and
@@ -57,6 +60,8 @@ then the dialog itself. The check after tick preserves focus already chosen
 by the owner, including focus outside. Unmount clears focusin tracking and
 MutationObserver. SSR leaves the DOM alone. The containing Modal or Drawer
 owns Escape.
+[React content measurements](../../../tests/reference/ant-design-empty-content.json) ·
+[Browser and hydration tests](../../../tests/browser/empty/empty-content.spec.ts)
 
 The component inherits themes, compact, and RTL from ConfigProvider. Default
 image height is 2.5 controlHeightLG and simple is controlHeightLG. Compact

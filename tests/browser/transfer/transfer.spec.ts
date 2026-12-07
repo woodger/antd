@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import iconReference from '../../reference/ant-design-transfer-icon-prefix.json' with { type: 'json' };
 import { test, expect } from '../test';
 
 const control = (page: Page, name: string) => page.getByLabel(name, { exact: true });
@@ -745,6 +746,13 @@ test(
     await control(page, 'Right to left').check();
 
     await expect(root(page)).toHaveCSS('direction', 'rtl');
-    await expect(move(page).locator('path')).toHaveAttribute('d', 'm15 6-6 6 6 6');
+    const arrow = iconReference.directions.rtl.observation.initial.main.find(icon =>
+      icon.part === 'action' && icon.classes.includes('glyph-left'));
+    if (!arrow?.path || !arrow.viewBox) {
+      throw new Error('Missing the recorded left-facing move arrow');
+    }
+    const glyph = move(page).locator('svg');
+    await expect(glyph).toHaveAttribute('viewBox', arrow.viewBox);
+    await expect(glyph.locator('path')).toHaveAttribute('d', arrow.path);
   }
 );
