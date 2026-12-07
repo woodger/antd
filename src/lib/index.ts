@@ -565,6 +565,10 @@ export type {
   StatisticConfig,
   StatisticValue,
   StatisticContent,
+  StatisticValueNodeProps,
+  StatisticValueOverride,
+  StatisticValueRenderResult,
+  StatisticValueRenderer,
   StatisticSemanticSlots,
   StatisticSemanticInfo
 } from './statistic/statistic.types';

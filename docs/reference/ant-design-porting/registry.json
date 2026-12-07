@@ -25342,7 +25342,23 @@
             "tests/browser/statistic/statistic-content.spec.ts",
             "tests/package/statistic/statistic-content.ssr.test.ts"
           ],
-          "note": "RenderEmptyContent поддерживает скаляры, Snippets и вложенные readonly arrays в title/prefix/suffix и результате formatter. Пустой массив, true и Snippet создают слот; nullish/false/пустая строка пропускают заголовок и единицы. Три UMD-профиля сверяют порядок, пробелы, ноль, разметку valueRender, семантические стили, фокус при loading и слоты Timer. Пакетный SSR проверяет содержимое и ленивый formatter. По контракту Svelte valueRender получает Snippet; Timer оставляет собственный формат времени."
+          "note": "RenderEmptyContent поддерживает скаляры, Snippets и вложенные readonly arrays в title/prefix/suffix и результате formatter. Пустой массив, true и Snippet создают слот; nullish/false/пустая строка пропускают заголовок и единицы. Три UMD-профиля сверяют порядок, пробелы, ноль, разметку valueRender, семантические стили, фокус при loading и слоты Timer. Пакетный SSR проверяет содержимое и ленивый formatter. Прямой valueRender Snippet получает исходный фрагмент значения; Timer оставляет собственный формат времени."
+        },
+        {
+          "id": "computed-value-render",
+          "title": "Computed Statistic values and standard number overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/statistic/Statistic.svelte",
+            "src/lib/statistic/statistic.types.ts",
+            "tests/browser/fixtures/ant-design-statistic-value-render-capture.mjs",
+            "tests/reference/ant-design-statistic-value-render-reference.json",
+            "tests/package/statistic/statistic-value-render.ssr.test.ts",
+            "tests/browser/statistic/statistic-value-render.spec.ts",
+            "docs/reference/components/statistic.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures cover 16 SSR cases and 11 browser states. The value producer receives unformatted values and the default number props even while Skeleton is mounted. Only mounted number spans invoke their formatter, including two occurrences of the same origin. Results cover zero, empty values, nested content, and standard number copies with new formatting and styles. Browser comparisons cover dynamic values and prefixes, the renderer and formatter order, editable title focus, and strict hydration of the original nodes. Direct Svelte snippets keep their mount-time behavior. The comparison expects the two native inter-slot spaces verified against 85d1a6f1, while the React recording retains its exact text."
         },
         {
           "id": "loading",

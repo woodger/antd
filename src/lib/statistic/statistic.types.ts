@@ -5,6 +5,30 @@ import type { RenderEmptyContent } from '../types';
 
 export type StatisticValue = string | number;
 export type StatisticContent = RenderEmptyContent;
+
+/** Разрешённые свойства стандартного значения до вызова форматтера. */
+export interface StatisticValueNodeProps extends Pick<
+  StatisticProps, 'precision' | 'formatter' | 'class' | 'style'
+> {
+  value: StatisticValue;
+  prefixCls: string;
+  decimalSeparator: string;
+  groupSeparator: string;
+}
+
+/** Выводит стандартное значение с заменой указанных свойств. */
+export interface StatisticValueOverride {
+  valueNode: Partial<StatisticValueNodeProps>;
+}
+
+export type StatisticValueRenderResult = Exclude<StatisticContent, readonly StatisticContent[]>
+  | StatisticValueOverride | readonly StatisticValueRenderResult[];
+
+export interface StatisticValueRenderer {
+  /** Вычисляет результат до форматирования, в том числе при loading. */
+  render: (origin: Snippet, props: Readonly<StatisticValueNodeProps>) => StatisticValueRenderResult;
+}
+
 export type StatisticSemanticSlots<SlotValue = string> = Partial<
   Record<'root' | 'header' | 'title' | 'content' | 'value' | 'prefix' | 'suffix', SlotValue>
 >;
@@ -37,7 +61,7 @@ export interface StatisticProps extends Omit<
   suffix?: StatisticContent;
   /** @defaultValue false */
   loading?: boolean;
-  valueRender?: Snippet<[Snippet]>;
+  valueRender?: Snippet<[origin: Snippet]> | StatisticValueRenderer;
   class?: string;
   rootClassName?: string;
   style?: CSSStyle;

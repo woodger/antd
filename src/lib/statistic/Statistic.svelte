@@ -12,8 +12,12 @@
   import Skeleton from '../skeleton/Skeleton.svelte';
   import RenderContent from '../RenderContent.svelte';
   import type {
-    StatisticContent, StatisticProps, StatisticSemanticInfo, StatisticSemanticSlots
+    StatisticContent, StatisticProps, StatisticSemanticInfo, StatisticSemanticSlots,
+    StatisticValueNodeProps, StatisticValueRenderResult
   } from './statistic.types';
+
+  type ValueDisplay = { content: StatisticContent; }
+    | { parts: ReturnType<typeof formatStatisticValue>; };
 
   let {
     value = 0,
@@ -76,8 +80,23 @@
     semanticInfo.props,
     ['root', 'header', 'title', 'content', 'value', 'prefix', 'suffix']
   ));
-  let classes = $derived(semantic.classes);
-  let slotStyles = $derived(semantic.styles);
+  let valueProps = $derived<StatisticValueNodeProps>({
+    value, precision, decimalSeparator, groupSeparator, formatter, prefixCls: componentPrefix,
+    class: [`${componentPrefix}-content-value`, semantic.classes.value].filter(Boolean).join(' '),
+    style: semantic.styles.value
+  });
+  let view = $derived.by(() => {
+    const slots = semantic;
+    // Результат вычисляется до выбора Skeleton. Snippet монтируется только для видимого значения.
+    const pending = loading;
+    const renderer = valueRender;
+    const custom = renderer && typeof renderer !== 'function'
+      ? renderer.render(origin, valueProps) : undefined;
+
+    return { ...slots, pending, custom };
+  });
+  let classes = $derived(view.classes);
+  let slotStyles = $derived(view.styles);
   let formatted = $derived(typeof formatter === 'function' ? formatter(value) : undefined);
   let parts = $derived(formatStatisticValue(value, precision, decimalSeparator, groupSeparator));
 
@@ -98,12 +117,38 @@
 {/snippet}
 
 {#snippet valueNode()}
-  <span class={[`${componentPrefix}-content-value`, classes.value]}
-    style={inlineStyleText(slotStyles.value) || undefined}>
-    {#if typeof formatter === 'function'}{@render content(formatted)}
-    {:else if 'text' in parts}{parts.text}
-    {:else}<span class={`${componentPrefix}-content-value-int`}>{parts.integer}</span>{#if parts.decimal}<span class={`${componentPrefix}-content-value-decimal`}>{parts.decimal}</span>{/if}{/if}
+  {@render valueSpan(valueProps, typeof formatter === 'function' ? { content: formatted } : { parts })}
+{/snippet}
+
+{#snippet origin()}
+  {@render formatValueNode(valueProps)}
+{/snippet}
+
+{#snippet formatValueNode(props: StatisticValueNodeProps)}
+  {@const format = props.formatter}
+  {@const display = typeof format === 'function' ? { content: format(props.value) } : {
+    parts: formatStatisticValue(
+      props.value, props.precision, String(props.decimalSeparator), props.groupSeparator ?? ''
+    )
+  }}
+  {@render valueSpan(props, display)}
+{/snippet}
+
+{#snippet valueSpan(props: StatisticValueNodeProps, display: ValueDisplay)}
+  <span class={props.class} style={inlineStyleText(props.style) || undefined}>
+    {#if 'content' in display}{@render content(display.content)}
+    {:else if 'text' in display.parts}{display.parts.text}
+    {:else}<span class={`${props.prefixCls}-content-value-int`}>{display.parts.integer}</span>{#if display.parts.decimal}<span class={`${props.prefixCls}-content-value-decimal`}>{display.parts.decimal}</span>{/if}{/if}
   </span>
+{/snippet}
+
+{#snippet renderedValue(result: StatisticValueRenderResult)}
+  {#if Array.isArray(result)}
+    {#each result as node}{@render renderedValue(node)}{/each}
+  {:else if result && typeof result === 'object' && 'valueNode' in result}
+    {@render formatValueNode({ ...valueProps, ...result.valueNode })}
+  {:else if typeof result === 'function'}{@render result()}
+  {:else if typeof result !== 'boolean'}{result}{/if}
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`statistic-prefix:${componentPrefix}`} />{/if}<div {...rest} bind:this={nativeElement} dir={config.direction}
@@ -123,12 +168,14 @@
     style={inlineStyleText(slotStyles.header) || undefined}><div
     class={[`${componentPrefix}-title`, classes.title]}
     style={inlineStyleText(slotStyles.title) || undefined}>{@render content(title)}</div></div>{/if}
-  {#if loading}<Skeleton paragraph={false} active class={`${componentPrefix}-skeleton`} style={skeletonStyle} />
+  {#if view.pending}<Skeleton paragraph={false} active class={`${componentPrefix}-skeleton`} style={skeletonStyle} />
   {:else}
     <div class={[`${componentPrefix}-content`, classes.content]} style={inlineStyleText(slotStyles.content)}>
       {#if hasContent(prefix)}<span class={[`${componentPrefix}-content-prefix`, classes.prefix]}
         style={inlineStyleText(slotStyles.prefix) || undefined}>{@render content(prefix)}</span>{/if}
-      {#if valueRender}{@render valueRender(valueNode)}{:else}{@render valueNode()}{/if}
+      {#if typeof valueRender === 'function'}{@render valueRender(valueNode)}
+      {:else if valueRender}{@render renderedValue(view.custom)}
+      {:else}{@render valueNode()}{/if}
       {#if hasContent(suffix)}<span class={[`${componentPrefix}-content-suffix`, classes.suffix]}
         style={inlineStyleText(slotStyles.suffix) || undefined}>{@render content(suffix)}</span>{/if}
     </div>
