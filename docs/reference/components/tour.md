@@ -41,18 +41,31 @@ The types accept animated and builtinPlacements. Ant Design forces placeholder
 animation and supplies its own placements.
 
 Title, description, cover, and button labels accept text, arrays, and snippets.
-ActionsRender receives the original actions as a snippet and current and total.
-IndicatorsRender receives current and total. Step.renderPanel replaces the whole
-panel. An explicit renderPanel=undefined selects the base rc-tour panel with
-native Prev, Next, and Finish. A stable description snippet preserves native
-input drafts when changing steps.
+`indicatorsRender`, `actionsRender`, and `steps[].renderPanel` accept Snippets
+or objects with a `render` method returning `TourContent`.
+
+- `indicatorsRender` receives `(current, total)`. The method receives the
+  arguments for a single step as well, when the indicator section is hidden.
+- `actionsRender` receives `(original, { current, total })`. Return the
+  original Snippet to render the built-in buttons, including inside an array.
+- `steps[].renderPanel` receives `(step, current)`. It replaces the whole
+  panel and receives the merged step data and navigation handlers. Setting
+  `renderPanel: undefined` selects the base rc-tour panel with Prev, Next,
+  and Finish.
+
+A returned `0` appears as text. An empty result keeps the surrounding slot
+or popup and leaves its content empty. `TourContent` also renders `0n` as `0`.
+The pinned React 18.3.1 bundle leaves the bigint indicator empty. An editor
+returned as a stable Snippet preserves its draft, focus, and selection across
+steps that keep it mounted. [React measurements](../../../tests/reference/ant-design-tour-renderers-reference.json) ·
+[Browser and hydration scenarios](../../../tests/browser/tour/tour-renderers.spec.ts)
 
 ConfigProvider.tour sets class, style, closeIcon, and semantic slots or callbacks.
 The callback receives raw props with merged steps and primary classes. Root style
 and styles.root apply to the mask. Step styles and classNames replace panel slots
 in full. The provider, Tour, mask, steps, and navigation buttons accept CSS
 objects as well as CSS text. An empty or null property clears the inherited
-property. Custom renderPanel snippets receive styles as CSS text for native
+property. Custom `renderPanel` renderers receive styles as CSS text for native
 Svelte elements. Local layers take priority. Locale.tour and upstream Tour alias define
 button labels. Local Tour takes precedence over tour. Global.close names the
 close button. The portal retains light, dark, compact, and RTL context. Physical

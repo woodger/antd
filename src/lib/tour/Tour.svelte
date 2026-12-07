@@ -25,6 +25,7 @@
   import type { TourPanelInfo, TourProps, TourStepProps } from './tour.types';
   import TourPortal from './TourPortal.svelte';
   import TourPanel from './TourPanel.svelte';
+  import TourContent from './TourContent.svelte';
   import TourDefaultPanel from './TourDefaultPanel.svelte';
 
   let props: TourProps = $props();
@@ -336,6 +337,8 @@
         {#if panel.renderPanel === standardPanel}{@render standardPanel(panel)}
         {:else if typeof panel.renderPanel === 'function'}
           {@render panel.renderPanel(snippetInfo, panel.current)}
+        {:else if panel.renderPanel}
+          <TourContent value={panel.renderPanel.render(snippetInfo, panel.current)} />
         {:else}<TourDefaultPanel info={snippetInfo} />{/if}
       </div>
     </TourPortal>

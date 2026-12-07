@@ -28014,13 +28014,18 @@
         },
         {
           "id": "panel-rendering",
-          "title": "Default/primary, cover, actions/indicators и локальный panel snippet",
+          "title": "Default and primary panels, indicators, actions and step renderers",
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
-            "tests/browser/tour/tour.spec.ts"
+            "tests/browser/tour/tour.spec.ts",
+            "tests/reference/ant-design-tour-renderers-reference.json",
+            "tests/browser/tour/tour-renderers.spec.ts",
+            "tests/package/tour/tour.ssr.test.ts",
+            "tests/package/tour/tour-renderers.types.ts",
+            "docs/reference/components/tour.md"
           ],
-          "note": "Text/arrays/snippets, исходная проверка наличия content с нулём, Previous/Next/Finish, custom labels/classes/styles и native MouseEvent. Description snippet сохраняет native draft между шагами. Actions получают default snippet и current/total. Собственный step.renderPanel=undefined выбирает fallback rc-tour panel."
+          "note": "Tour renders text, arrays, and Snippets, preserving native Previous, Next, Finish, action styles, MouseEvent callbacks and the editor draft across steps. The three render methods receive the same arguments as the Snippets. A step renderer sees CSS text and the merged navigation callbacks. Own renderPanel=undefined selects the rc-tour panel. Two matching React 6.6.8 captures cover 12 browser frames and two DOM-free SSR states, including zero and empty results, one-step indicator arguments, authored navigation and completion order. Strict hydration and native keyboard tests check focus, editor identity and selection. Raw React 18.3.1 bigint output, Button whitespace and the new unfocused editor's selection are retained, with exact Svelte assertions for those differences."
         },
         {
           "id": "semantic-config",

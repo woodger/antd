@@ -52,6 +52,22 @@ describe('Tour public package', () => {
     expect(panel).not.toHaveBeenCalled();
   });
 
+  it.each([false, true])('defers value renderers with a custom panel set to %s', custom => {
+    const renderer = vi.fn(() => 0);
+    const steps: TourStepProps[] = [custom
+      ? { title: 'Client guide', renderPanel: { render: renderer } }
+      : { title: 'Client guide' }];
+
+    const { body } = render(Tour, { props: {
+      open: true, steps,
+      indicatorsRender: { render: renderer },
+      actionsRender: { render: renderer }
+    } });
+
+    expect(body).not.toMatch(/<(?:div|button)\b/);
+    expect(renderer).not.toHaveBeenCalled();
+  });
+
   it('does not create timers or emit navigation callbacks for default-open SSR', () => {
     const onChange = vi.fn();
     const onClose = vi.fn();
