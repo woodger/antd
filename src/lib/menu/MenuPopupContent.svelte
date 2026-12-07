@@ -1,6 +1,7 @@
 <script lang="ts">
   // Owns the original popup list and retains its row context when it is restyled.
   import type { Snippet } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { menuSubMenu, type MenuEntry } from './menu.engine';
   import type {
     MenuItemType, MenuPopupRender, MenuPopupRenderInfo, MenuTheme
@@ -83,5 +84,6 @@
   </ul>
 {/snippet}
 
-{#if popupRender}{@render popupRender(originMenu, info)}
+{#if typeof popupRender === 'function'}{@render popupRender(originMenu, info)}
+{:else if popupRender}<RenderContent value={popupRender.render(originMenu, info)} />
 {:else}{@render originMenu()}{/if}

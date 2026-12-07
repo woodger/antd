@@ -233,18 +233,20 @@ the live transform through native viewport positioning.
 
 ### Panel content and lifecycle
 
-`popupRender` takes a Snippet with an optional `origin` argument.
-To keep the built-in menu in custom markup, call
-`{@render origin?.()}`. When `menu.items` is supplied, including
-an empty array, `origin` contains the menu. A custom panel can
-omit `menu`. A `Menu` added through the Snippet uses the Dropdown
+`popupRender` accepts a Snippet or an object with a `render(origin)`
+method. Both receive an optional `origin` Snippet. Keep the built-in
+menu by rendering `{@render origin?.()}` in a Snippet or including
+`origin` in the method's result. The result can contain nested arrays,
+Snippets, scalars, or empty content. When `menu.items` is supplied,
+including an empty array, `origin` contains the menu. A custom panel
+can omit `menu`. A `Menu` added through `popupRender` uses the Dropdown
 prefix and `ConfigProvider.menu` settings. Dropdown's item slots
 apply to the built-in menu. Panel controls receive the
 `Form.Item` status and icon and keep their own values and field
 names.
 
 With custom content, a click leaves focus on the trigger when
-`autoFocus` is off. `autoFocus` focuses the Snippet's single
+`autoFocus` is off. `autoFocus` focuses a single
 focusable root or Menu. Arrow keys on the trigger move focus to
 the menu or a panel element. The trigger points to the panel as
 a dialog using `aria-haspopup` and `aria-controls`.
@@ -256,9 +258,10 @@ panel ahead of time on the client and keeps it on close, even
 with `destroyOnHidden`. Removing `forceRender` before first opening
 removes the prepared panel. Enabling `destroyOnHidden` on an
 already closed panel also removes its content. Captures from
-a mounted Snippet remain reactive while closed. Replacing the
-Snippet takes effect on the next open. A built-in menu without
+a mounted renderer remain reactive while closed. Replacing the
+renderer takes effect on the next open. A built-in menu without
 lifecycle settings keeps its existing hidden SSR shell.
+[Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json)
 
 The panel defaults to a slide animation based on the actual
 opening side. `transitionName` sets the base name for custom

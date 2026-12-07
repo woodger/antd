@@ -42,7 +42,9 @@ export interface TabsMoreRenderInfo {
 /** Hidden tab menu settings; popupRender gets the original listbox as snippet. */
 export interface TabsMoreProps {
   icon?: TabsContent;
-  popupRender?: Snippet<[Snippet, TabsMoreRenderInfo]>;
+  popupRender?: Snippet<[origin: Snippet, info: TabsMoreRenderInfo]> | {
+    render: (origin: Snippet, info: TabsMoreRenderInfo) => TabsContent;
+  };
   /** Names the popup shell and its states. Omitted uses the Tabs prefix, own undefined uses rc-dropdown. */
   prefixCls?: string;
   /** @defaultValue 'hover' */

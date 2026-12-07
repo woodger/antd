@@ -4,6 +4,7 @@ import type {
   MenuClickInfo, MenuDivider, MenuGroup, MenuItem, MenuProps, MenuSubMenu
 } from '../menu/menu.types';
 import type { AdjustOverflow, TooltipAlignConfig, TooltipPlacement } from '../tooltip/tooltip.types';
+import type { RenderEmptyContent } from '../types';
 
 /** Physical aspects and angles, including lateral placement. */
 export type DropdownPlacement = TooltipPlacement;
@@ -90,8 +91,10 @@ export interface DropdownProps {
   /** The class of open trigger after hydration. Empty string disables `${prefixCls}-open`. */
   openClassName?: string;
   menu?: DropdownMenuProps;
-  /** Wraps or replaces the panel. Origin is available when transferred menu.items. */
-  popupRender?: Snippet<[origin?: Snippet]>;
+  /** Wraps or replaces the panel. Origin is available when menu.items is supplied. */
+  popupRender?: Snippet<[origin?: Snippet]> | {
+    render: (origin?: Snippet) => RenderEmptyContent;
+  };
   /** Removes the panel after the animation is closed and completed. @defaultValue false */
   destroyOnHidden?: boolean;
   /** Mount the hidden panel on the client before the first opening. @defaultValue false */

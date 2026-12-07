@@ -909,9 +909,14 @@
       {/if}
       {#if rendered && more && Object.hasOwn(more, 'overlay')}
         {@render more.overlay?.()}
-      {:else if rendered && more?.popupRender}
-        {@render more.popupRender(menu, { restTabs: items, onClose: () => open = false })}
-      {:else if rendered}{@render menu()}{/if}
+      {:else if rendered}
+        {@const renderer = more?.popupRender}
+        {#if renderer}
+          {@const info = { restTabs: items, onClose: () => open = false }}
+          {#if typeof renderer === 'function'}{@render renderer(menu, info)}
+          {:else}<RenderContent value={renderer.render(menu, info)} />{/if}
+        {:else}{@render menu()}{/if}
+      {/if}
     </div>
   {/if}
 </div>

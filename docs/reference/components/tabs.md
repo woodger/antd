@@ -518,8 +518,10 @@ does not move focus via autofocus or Tab. Changing
 `visible` resets Trigger's internal value as in upstream
 `useControlledState`.
 
-`popupRender` receives the menu Snippet and
-`{ restTabs, onClose }`. `more.overlay` is a Snippet replacing
+`popupRender` accepts a Snippet or an object with a `render(origin, info)`
+method. Both receive the original menu Snippet and `{ restTabs, onClose }`.
+Include `origin` in the result to retain the options. The method can
+return a nested array of content or an empty result. `more.overlay` is a Snippet replacing
 both menu and `popupRender`. Keyboard selection from More
 works without the original menu DOM. Content is lazy and
 retained after first opening. `autoDestroy=true` removes
@@ -556,6 +558,10 @@ without content, unless `autoDestroy=true`.
 {/snippet}
 <Tabs {items} aria-label="Sections" more={{ trigger: 'click', popupRender: popup }} />
 ```
+
+The React comparison returns the same authored content in one element.
+Ant Design 6.6.8 raises React error 130 when More receives a raw array.
+[Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json)
 
 `renderTabBar` receives resolved navigation props and a
 Snippet for the default bar. It can wrap the bar, override

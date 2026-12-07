@@ -381,7 +381,9 @@ menus and submenu portals. Authored glyphs supply their own classes.
 ### Submenu popup content
 
 `popupRender` on Menu supplies popup branch content, including
-overflow. A branch's `popupRender` takes precedence for that branch.
+overflow. It accepts a Snippet or an object with a `render(origin, info)`
+method. Include `origin` in the result to retain the original list.
+A branch's `popupRender` takes precedence for that branch.
 Nested branches use their own setting or Menu's setting. Ordinary
 inline expansion keeps the default markup. `inlineCollapsed` uses
 the popup setting.
@@ -408,8 +410,9 @@ the popup setting.
 branch data, its `eventKey`, and immediate rows in `children`. To
 change row order, pass `origin(rows)` a Snippet that renders them
 via `{@render info.renderItem(child)}`. A full replacement can put
-those rows in its own `ul`. An empty Snippet leaves a popup without
-rows.
+those rows in its own `ul`. An empty result leaves a popup without
+rows. A producer can also return text, a number, a Snippet, or a nested
+array of content.
 
 Rows retain roles, selection, event paths, and `findItem`. Submenu
 entry keys, Up and Down, and Home and End follow the rendered row
@@ -417,7 +420,8 @@ order. Fields and buttons beside the list retain normal key
 handling. `aria-controls` points to the custom popup surface.
 Content mounts with that surface and persists after close.
 `forceSubMenuRender` mounts it ahead of time.
-[Upstream measurements](../../../tests/browser/fixtures/ant-design-menu-popup-render-reference.json)
+[Upstream measurements](../../../tests/browser/fixtures/ant-design-menu-popup-render-reference.json) ·
+[Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json)
 
 `getPopupContainer` sets an `HTMLElement` or `ShadowRoot` for each
 submenu popup. Omitting the local prop uses
