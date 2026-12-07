@@ -55,10 +55,18 @@ focus, and bind:nativeElement exposes the group div.
 
 Mask=true displays •. A string sets a custom symbol, including emoji. The real
 value stays in the input. A mask defaults to type=password, with explicit type
-taking precedence. Separator accepts a scalar or factory(index). The factory can
-return Snippet<[number]>, for example through () => snippet. Numeric 0 is preserved.
-False, null, undefined, and an empty string omit the separator. True leaves an
-empty wrapper as in upstream isReactRenderable.
+taking precedence.
+
+`separator` accepts a scalar, a nested array, or a function that receives the
+zero-based index of the preceding cell. A function can return a Snippet or a
+nested array. Snippets inside arrays receive the same index. For example,
+`separator={[0, marker]}` displays `0` next to the `marker` Snippet in each gap.
+The function runs only between cells.
+
+False, null, undefined, and an empty string omit the separator. True and arrays
+keep the separator wrapper, including an empty array. The wrapper keeps its
+semantic classes and styles. Changing the separator keeps the current code and
+the focused cell. [React measurements](../../../tests/reference/ant-design-input-otp-separator-reference.json) · [Chromium and hydration](../../../tests/browser/input/input-otp-separator.spec.ts)
 
 ConfigProvider.otp sets class, style, semantic root, input, and separator slots,
 and variant. `style` and each style slot accept CSS text and CSS objects.

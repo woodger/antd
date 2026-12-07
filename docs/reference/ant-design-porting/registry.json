@@ -12424,6 +12424,22 @@
           "note": "InputOTP сохраняет UTF-16 cells, sparse onInput перед onChange только полного изменившегося кода, formatter до ограничения length, paste/focus guard, arrows/backspace/undo, mask/type/autocomplete, semantic/otp config и Input fallback. Value синхронизируется при изменении prop после mount; локальный draft не отклоняется неизменённым prop, SSR использует defaultValue как upstream. Bind:value не добавлен; refs дают группу и focus/blur. FormItem association относится к группе, не к отдельным ячейкам; reset учитывает form.resetKey. Local/shared prefixCls и Input token engine подключены; React dev diagnostics остаются за пределами этого объёма. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены."
         },
         {
+          "id": "input-otp-separator-content",
+          "title": "Composed and indexed Input.OTP separators",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/InputOTP.svelte",
+            "src/lib/input/input-otp.types.ts",
+            "docs/reference/components/input-otp.md",
+            "tests/browser/fixtures/ant-design-input-otp-separator-capture.mjs",
+            "tests/reference/ant-design-input-otp-separator-reference.json",
+            "tests/browser/input/input-otp-separator.spec.ts",
+            "tests/package/input/input-otp-separator.ssr.test.ts"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures cover 14 SSR cases and live composition updates. Direct arrays and indexed results keep numeric zero and render nested content in order. Empty arrays keep the semantic wrapper and absent scalar results remove it. Functions receive the index of the preceding cell and are skipped after the last cell. Indexed Snippets accept both direct arrays and factory returns. Changing length and content preserves the surviving code cells, focus, selection, context and local styles, and the onInput/onChange order. Retained separator editors keep their drafts. Strict hydration keeps both the focused cell and the authored separator editor."
+        },
+        {
           "id": "input-otp-editing-callbacks",
           "title": "Input.OTP edits and focus through synchronous prop updates",
           "state": "supported",

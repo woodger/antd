@@ -18,7 +18,7 @@
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import type { InputOTPProps } from './input-otp.types';
+  import type { InputOTPProps, InputOTPSeparatorContent } from './input-otp.types';
 
   let {
     length = 6,
@@ -234,6 +234,13 @@
   }
 </script>
 
+{#snippet separatorPart(content: InputOTPSeparatorContent | undefined, index: number)}
+  {#if Array.isArray(content)}
+    {#each content as child}{@render separatorPart(child, index)}{/each}
+  {:else if typeof content === 'function'}{@render content(index)}
+  {:else if typeof content === 'string' || typeof content === 'number'}{content}{/if}
+{/snippet}
+
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-otp-prefix:${componentPrefix}`} />{/if}<!-- tabindex=-1 lets FormItem focus the group. An explicit native tabindex takes precedence. --><div
   {...(field ? { tabindex: -1 } : {})}
   {...attributes}
@@ -290,7 +297,7 @@
         <span
           class={[`${componentPrefix}-separator`, contextClasses?.separator, localClasses?.separator].filter(Boolean).join(' ')}
           style={separatorStyle}
-        >{#if typeof content === 'function'}{@render content(index)}{:else if content !== true}{content}{/if}</span>
+        >{@render separatorPart(content, index)}</span>
       {/if}
     {/if}
   {/each}

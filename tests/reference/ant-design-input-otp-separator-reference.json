@@ -1,0 +1,797 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1000,
+      "height": 760
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "ssr": [
+    {
+      "id": "omitted",
+      "length": 3,
+      "calls": [],
+      "separators": []
+    },
+    {
+      "id": "undefined",
+      "length": 3,
+      "calls": [],
+      "separators": []
+    },
+    {
+      "id": "null",
+      "length": 3,
+      "calls": [],
+      "separators": []
+    },
+    {
+      "id": "false",
+      "length": 3,
+      "calls": [],
+      "separators": []
+    },
+    {
+      "id": "empty-text",
+      "length": 3,
+      "calls": [],
+      "separators": []
+    },
+    {
+      "id": "true",
+      "length": 3,
+      "calls": [],
+      "separators": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "zero",
+      "length": 3,
+      "calls": [],
+      "separators": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "empty-array",
+      "length": 3,
+      "calls": [],
+      "separators": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "empty-children",
+      "length": 3,
+      "calls": [],
+      "separators": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "element",
+      "length": 3,
+      "calls": [],
+      "separators": [
+        "<b data-gap-piece=\"static\">Static</b>",
+        "<b data-gap-piece=\"static\">Static</b>"
+      ]
+    },
+    {
+      "id": "nested",
+      "length": 3,
+      "calls": [],
+      "separators": [
+        "0<b data-gap-piece=\"static\">Static</b> /Static",
+        "0<b data-gap-piece=\"static\">Static</b> /Static"
+      ]
+    },
+    {
+      "id": "indexed",
+      "length": 5,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "separators": [
+        "0<b data-gap-piece=\"1\">1</b>",
+        ""
+      ]
+    },
+    {
+      "id": "one-cell",
+      "length": 1,
+      "calls": [],
+      "separators": []
+    },
+    {
+      "id": "zero-cells",
+      "length": 0,
+      "calls": [],
+      "separators": []
+    }
+  ],
+  "transitions": {
+    "frames": [
+      {
+        "phase": "initial",
+        "cells": [
+          "1",
+          "2",
+          "",
+          ""
+        ],
+        "focused": null,
+        "selection": null,
+        "separators": [
+          {
+            "after": 0,
+            "text": "00 /0",
+            "part": "0",
+            "draft": "Draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 1,
+            "text": "01 /0",
+            "part": "1",
+            "draft": "Draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 2,
+            "text": "02 /0",
+            "part": "2",
+            "draft": "Draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          }
+        ],
+        "events": []
+      },
+      {
+        "phase": "focused",
+        "cells": [
+          "1",
+          "2",
+          "",
+          ""
+        ],
+        "focused": 1,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [
+          {
+            "after": 0,
+            "text": "00 /0",
+            "part": "0",
+            "draft": "Draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 1,
+            "text": "01 /0",
+            "part": "1",
+            "draft": "Kept draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 2,
+            "text": "02 /0",
+            "part": "2",
+            "draft": "Draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          }
+        ],
+        "events": []
+      },
+      {
+        "phase": "refresh",
+        "cells": [
+          "1",
+          "2",
+          "",
+          ""
+        ],
+        "focused": 1,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [
+          {
+            "after": 0,
+            "text": "00 /1",
+            "part": "0",
+            "draft": "Draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 1,
+            "text": "01 /1",
+            "part": "1",
+            "draft": "Kept draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 2,
+            "text": "02 /1",
+            "part": "2",
+            "draft": "Draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          }
+        ],
+        "events": []
+      },
+      {
+        "phase": "indexed",
+        "cells": [
+          "1",
+          "2",
+          "",
+          ""
+        ],
+        "focused": 1,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [
+          {
+            "after": 1,
+            "text": "01 /1",
+            "part": "1",
+            "draft": "Kept draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 2,
+            "text": "",
+            "part": null,
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          }
+        ],
+        "events": []
+      },
+      {
+        "phase": "shorten",
+        "cells": [
+          "1",
+          "2"
+        ],
+        "focused": 1,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [],
+        "events": []
+      },
+      {
+        "phase": "grow",
+        "cells": [
+          "1",
+          "2",
+          "",
+          ""
+        ],
+        "focused": 1,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [
+          {
+            "after": 1,
+            "text": "01 /1",
+            "part": "1",
+            "draft": "Draft",
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 2,
+            "text": "",
+            "part": null,
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          }
+        ],
+        "events": []
+      },
+      {
+        "phase": "rich",
+        "cells": [
+          "1",
+          "2",
+          "",
+          ""
+        ],
+        "focused": 1,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [
+          {
+            "after": 0,
+            "text": "0",
+            "part": "0",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 1,
+            "text": "1",
+            "part": "1",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 2,
+            "text": "2",
+            "part": "2",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          }
+        ],
+        "events": []
+      },
+      {
+        "phase": "omit",
+        "cells": [
+          "1",
+          "2",
+          "",
+          ""
+        ],
+        "focused": 1,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [],
+        "events": []
+      },
+      {
+        "phase": "restore",
+        "cells": [
+          "1",
+          "2",
+          "",
+          ""
+        ],
+        "focused": 1,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [
+          {
+            "after": 0,
+            "text": "0static /Static",
+            "part": "static",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 1,
+            "text": "0static /Static",
+            "part": "static",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 2,
+            "text": "0static /Static",
+            "part": "static",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          }
+        ],
+        "events": []
+      },
+      {
+        "phase": "finish",
+        "cells": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "focused": 3,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [
+          {
+            "after": 0,
+            "text": "0static /Static",
+            "part": "static",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 1,
+            "text": "0static /Static",
+            "part": "static",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 2,
+            "text": "0static /Static",
+            "part": "static",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          }
+        ],
+        "events": [
+          [
+            "input",
+            [
+              "1",
+              "2",
+              "3"
+            ]
+          ],
+          [
+            "input",
+            [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          ],
+          [
+            "change",
+            "1234"
+          ]
+        ]
+      },
+      {
+        "phase": "arrow-left",
+        "cells": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "focused": 2,
+        "selection": [
+          0,
+          1
+        ],
+        "separators": [
+          {
+            "after": 0,
+            "text": "0static /Static",
+            "part": "static",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 1,
+            "text": "0static /Static",
+            "part": "static",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          },
+          {
+            "after": 2,
+            "text": "0static /Static",
+            "part": "static",
+            "draft": null,
+            "classes": [
+              "ant-otp-separator",
+              "context-gap",
+              "local-gap"
+            ],
+            "padding": [
+              "7px",
+              "4px"
+            ]
+          }
+        ],
+        "events": [
+          [
+            "input",
+            [
+              "1",
+              "2",
+              "3"
+            ]
+          ],
+          [
+            "input",
+            [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          ],
+          [
+            "change",
+            "1234"
+          ]
+        ]
+      }
+    ],
+    "identity": [
+      {
+        "root": true,
+        "cell": true,
+        "separator": true,
+        "draft": true
+      },
+      {
+        "root": true,
+        "cell": true,
+        "separator": true,
+        "draft": true
+      },
+      {
+        "root": true,
+        "cell": true,
+        "separator": false,
+        "draft": false
+      },
+      {
+        "root": true,
+        "cell": true,
+        "separator": false,
+        "draft": false
+      },
+      {
+        "root": true,
+        "cell": true,
+        "separator": false,
+        "draft": false
+      },
+      {
+        "root": true,
+        "cell": true,
+        "separator": false,
+        "draft": false
+      },
+      {
+        "root": true,
+        "cell": true,
+        "separator": false,
+        "draft": false
+      }
+    ]
+  }
+}

@@ -12,7 +12,8 @@ export type InputOTPSemantic<Content = string> =
   | InputOTPSemanticSlots<Content>
   | ((info: { props: InputOTPProps; }) => InputOTPSemanticSlots<Content> | undefined);
 
-export type InputOTPSeparatorContent = string | number | boolean | null | Snippet<[number]>;
+export type InputOTPSeparatorContent = string | number | boolean | null | Snippet<[number]>
+  | readonly (InputOTPSeparatorContent | undefined)[];
 
 /**
  * Settings ConfigProvider.otp; local Props take precedence, nested config is replaced entirely.
@@ -50,8 +51,8 @@ export interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
    * Only a fully filled changed code; clearing and incomplete input do not cause a callback.
    */
   onChange?: (value: string) => void;
-  /** Scalar or factory(index); for rich content return Snippet through () = > snippet. */
-  separator?: string | number | boolean | null
+  /** Содержимое промежутков или функция от индекса. Сниппеты получают индекс при рендеринге. */
+  separator?: Exclude<InputOTPSeparatorContent, Snippet<[number]>>
     | ((index: number) => InputOTPSeparatorContent | undefined);
   /** true shows •, the line sets its own mask. The initial value is maintained. */
   mask?: boolean | string;
