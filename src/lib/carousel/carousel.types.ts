@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type CarouselContent = string | number | bigint | boolean | null | undefined | Snippet
@@ -31,13 +31,55 @@ export interface CarouselArrowProps {
   'data-role': 'none';
 }
 
-/** appendDots applies these props to its root. customPaging applies onClick to the button. */
+/** Props for the root element of the dots list. */
 export interface CarouselDotsProps {
   class: string;
   className: string;
   onMouseEnter?: () => void;
   onMouseOver?: () => void;
   onMouseLeave?: () => void;
+}
+
+/** Navigation command for the original dot index. */
+export interface CarouselPagingProps {
+  onClick: (event: MouseEvent) => void;
+}
+
+/** Native paging button. Slick supplies its click handler. */
+export interface CarouselPagingButton {
+  children?: CarouselContent;
+  style?: CSSStyle;
+  attributes?: Omit<HTMLButtonAttributes, 'children' | 'style'>;
+}
+
+export interface CarouselPagingRenderer {
+  /** Returns a native button description or a snippet that applies the navigation command. */
+  render(index: number, props: CarouselPagingProps): CarouselPagingButton | Snippet;
+}
+
+/** A dot and its active state before the list renderer selects and orders the dots. */
+export interface CarouselDot {
+  readonly index: number;
+  readonly active: boolean;
+  /** Value returned by the object's customPaging renderer, when supplied. */
+  readonly paging?: CarouselPagingButton | Snippet;
+}
+
+/** Root element for the dots. Slick supplies its class and hover handlers. */
+export interface CarouselDotsElement {
+  /** Defaults to ul. */
+  tag?: keyof HTMLElementTagNameMap;
+  /** Selects and orders the original dots. Defaults to all dots in their original order. */
+  items?: readonly CarouselDot[];
+  /** Wraps or replaces the selected dots inside the custom root. */
+  children?: Snippet<[dots: Snippet]>;
+  style?: CSSStyle;
+  attributes?: Omit<HTMLAttributes<HTMLElement>, 'children' | 'style'>;
+}
+
+export interface CarouselDotsRenderer {
+  /** Receives the original dots after customPaging has run for each dot. */
+  render(dots: readonly CarouselDot[], props: CarouselDotsProps): CarouselDotsElement;
 }
 
 /** Delegated react-slick 2.0.0 Settings. Defaults are defined in the implementation. */
@@ -48,7 +90,8 @@ export interface CarouselSlickSettings {
   adaptiveHeight?: boolean;
   /** Called after speed elapses. An interrupted transition reports the previous index. */
   afterChange?: (currentSlide: number) => void;
-  appendDots?: Snippet<[dots: Snippet, props: CarouselDotsProps]>;
+  /** A snippet applies root props explicitly. A renderer returns the root and its dot order. */
+  appendDots?: Snippet<[dots: Snippet, props: CarouselDotsProps]> | CarouselDotsRenderer;
   /** @defaultValue false */
   arrows?: boolean;
   asNavFor?: CarouselRef | null;
@@ -62,8 +105,8 @@ export interface CarouselSlickSettings {
   children?: CarouselContent;
   class?: string;
   cssEase?: string;
-  /** A custom renderer explicitly applies onClick to its own native button. */
-  customPaging?: Snippet<[index: number, props: { onClick: (event: MouseEvent) => void; }]>;
+  /** A snippet applies onClick explicitly. A renderer can return a button with onClick applied. */
+  customPaging?: Snippet<[index: number, props: CarouselPagingProps]> | CarouselPagingRenderer;
   dots?: boolean;
   dotsClass?: string;
   /** Mouse drag. Touch separately uses swipe and touchMove. @defaultValue false */

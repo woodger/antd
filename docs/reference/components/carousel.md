@@ -52,15 +52,44 @@ matchMedia event. Mount alone does not force the breakpoint.
 
 Keyboard handling uses physical Left and Right and RTL, skipping input, textarea,
 and select. Mouse drag requires draggable. Touch considers swipe, touchMove,
-touchThreshold, edgeFriction, and swipeToSlide. Controls are native buttons with
-type="button" and leave form submission alone. Arrows, dots, and slides have
+touchThreshold, edgeFriction, and swipeToSlide. Default controls are native
+buttons with `type="button"` and leave form submission alone. Arrows, dots, and slides have
 visible keyboard focus. An unavailable arrow keeps upstream class and pointer
 semantics without native disabled. FocusOnSelect focuses the previous current DOM
 slide before commit, as in react-slick.
 
-PrevArrow and nextArrow receive class, style, onClick, currentSlide, and slideCount.
-CustomPaging receives the index and onClick. AppendDots receives the default dots
-snippet and root props. Custom renderers apply these props explicitly.
+`prevArrow` and `nextArrow` snippets receive class, style, onClick, currentSlide,
+and slideCount. `customPaging` snippets receive the index and onClick.
+`appendDots` snippets receive the default dots snippet and root props. Snippets
+apply the supplied props to their own elements.
+
+`customPaging.render(index, { onClick })` can return a `CarouselPagingButton`
+with `children`, `style`, and native `attributes`. Carousel supplies the click
+handler, which prevents form submission and navigates to the original dot index.
+A renderer can also return a snippet that applies the supplied onClick.
+
+`appendDots.render(dots, props)` runs after the paging renderer prepares the
+buttons. Each dot exposes its `index`, `active` state, and any `paging` value
+from `customPaging.render`. Return a
+`CarouselDotsElement` to set the root `tag`, `style`, and `attributes`. Its
+`items` can omit or reorder the supplied dots. Its `children` snippet can wrap
+the selected dots. Carousel applies the configured class and hover handlers to
+the root. The default `tag` is `ul`, and the default `items` are all dots in
+their original order.
+
+```svelte
+<Carousel {items}
+  customPaging={{ render: index => ({
+    children: `Group ${index + 1}`,
+    attributes: { type: 'button' }
+  }) }}
+  appendDots={{ render: dots => ({ tag: 'ol', items: [...dots].reverse() }) }} />
+```
+
+[React 6.6.8 measurements](../../../tests/reference/ant-design-carousel-dots-renderer-reference.json) ·
+[Browser and hydration](../../../tests/browser/carousel/carousel-dots-renderer.spec.ts) ·
+[Package SSR](../../../tests/package/carousel/carousel.ssr.test.ts)
+
 ConfigProvider.carousel sets class and style on the inner slick-slider. Direct
 and provider styles accept CSS text or CSS objects. Local values take precedence,
 and a null object property clears the inline declaration. Responsive unslick

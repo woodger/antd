@@ -22297,6 +22297,9 @@
         "src/lib/vendor/carousel.css",
         "tests/package/carousel/carousel.ssr.test.ts",
         "tests/browser/carousel/carousel.spec.ts",
+        "tests/browser/carousel/carousel-dots-renderer.spec.ts",
+        "tests/browser/fixtures/ant-design-carousel-dots-renderer-capture.mjs",
+        "tests/reference/ant-design-carousel-dots-renderer-reference.json",
         "tests/browser/style/carousel-css-object.spec.ts",
         "tests/browser/fixtures/ant-design-carousel-css-object-reference.json",
         "tests/package/style/carousel-css-object.ssr.test.ts",
@@ -22374,6 +22377,18 @@
             "tests/browser/carousel/carousel.spec.ts"
           ],
           "note": "Custom arrows/paging/appendDots получают исходные render props. DotPlacement; ConfigProvider.carousel class/style относятся к inner slider, rootClassName/id — к wrapper. Locale.carousel и исходный Carousel alias. Light/dark/compact, CSS variables, source arrow spacing и duration keyframes; клавиатурный фокус имеет видимый outline."
+        },
+        {
+          "id": "dot-renderers",
+          "title": "Вычисляемые элементы customPaging и appendDots",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-carousel-dots-renderer-reference.json",
+            "tests/browser/carousel/carousel-dots-renderer.spec.ts",
+            "tests/package/carousel/carousel.ssr.test.ts"
+          ],
+          "note": "Описание кнопки получает команду перехода Slick. appendDots получает все точки после customPaging и выбирает порядок и корневой элемент. Сохраняются активная группа, настройки паузы, клавиатурная активация, фокус и исходные индексы. Два захвата сверены с Ant Design React 6.6.8."
         },
         {
           "id": "css-object-styles",

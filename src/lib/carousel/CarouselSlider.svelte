@@ -2,6 +2,7 @@
   // Renders the track, clones, dots, and arrows from Carousel's calculations. Custom elements
   // receive the existing navigation commands.
   import { untrack } from 'svelte';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import CarouselContent from './CarouselContent.svelte';
   import {
     carouselCanGoNext,
@@ -15,6 +16,7 @@
   import type {
     CarouselArrowProps,
     CarouselAutoplayState,
+    CarouselDot,
     CarouselDotsProps,
     CarouselInnerSlider,
     CarouselLocale
@@ -58,6 +60,22 @@
     onMouseEnter: settings.pauseOnDotsHover ? handleDotsEnter : undefined,
     onMouseOver: settings.pauseOnDotsHover ? handleDotsOver : undefined,
     onMouseLeave: settings.pauseOnDotsHover ? model.handleLeave : undefined
+  });
+  let renderedDots = $derived.by(() => {
+    const { customPaging, appendDots } = settings;
+    // Slick prepares every button before the list renderer selects which dots to keep.
+    const items: readonly CarouselDot[] = customPaging && typeof customPaging === 'object'
+      ? dots.map(dot => {
+        const { index } = dot;
+        const paging = customPaging.render(index, { onClick: event => dotClick(index, event) });
+        return { ...dot, paging };
+      })
+      : dots;
+    const root = appendDots && typeof appendDots === 'object'
+      ? appendDots.render(items, dotProps)
+      : undefined;
+
+    return { items, root };
   });
 
   $effect(() => {
@@ -151,15 +169,27 @@
   {/if}
 {/snippet}
 
+{#snippet dotItem(dot: CarouselDot)}
+  {@const paging = dot.paging}
+  <li class:slick-active={dot.active}>
+    {#if typeof paging === 'function'}
+      {@render paging()}
+    {:else if paging}
+      <button {...paging.attributes} style={inlineStyleText(paging.style) || undefined}
+        onclick={event => dotClick(dot.index, event)}>
+        <CarouselContent value={paging.children} />
+      </button>
+    {:else if typeof settings.customPaging === 'function'}
+      {@render settings.customPaging(dot.index, { onClick: event => dotClick(dot.index, event) })}
+    {:else}
+      <button type="button" onclick={event => dotClick(dot.index, event)}>{dot.index + 1}</button>
+    {/if}
+  </li>
+{/snippet}
+
 {#snippet dotsContent()}
-  {#each dots as dot}
-    <li class:slick-active={dot.active}>
-      {#if settings.customPaging}
-        {@render settings.customPaging(dot.index, { onClick: event => dotClick(dot.index, event) })}
-      {:else}
-        <button type="button" onclick={event => dotClick(dot.index, event)}>{dot.index + 1}</button>
-      {/if}
-    </li>
+  {#each renderedDots.items as dot}
+    {@render dotItem(dot)}
   {/each}
 {/snippet}
 
@@ -206,7 +236,22 @@
   </div>
   {#if settings.arrows && !settings.unslick}{@render arrow(false)}{/if}
   {#if settings.dots && groups.length >= settings.slidesToShow && !settings.unslick}
-    {#if settings.appendDots}{@render settings.appendDots(dotsContent, dotProps)}
+    {@const root = renderedDots.root}
+    {#if typeof settings.appendDots === 'function'}
+      {@render settings.appendDots(dotsContent, dotProps)}
+    {:else if root}
+      {#snippet selectedDots()}
+        {#each root.items ?? renderedDots.items as dot (dot.index)}
+          {@render dotItem(dot)}
+        {/each}
+      {/snippet}
+      <!-- svelte-ignore a11y_mouse_events_have_key_events (Hover pause depends on pauseOnDotsHover.) -->
+      <svelte:element this={root.tag ?? 'ul'} {...root.attributes} class={dotProps.class}
+        style={inlineStyleText(root.style) || undefined} onmouseenter={dotProps.onMouseEnter}
+        onmouseover={dotProps.onMouseOver} onmouseleave={dotProps.onMouseLeave}>
+        {#if root.children}{@render root.children(selectedDots)}
+        {:else}{@render selectedDots()}{/if}
+      </svelte:element>
     {:else}
       <!-- svelte-ignore a11y_mouse_events_have_key_events (Hover pause depends on pauseOnDotsHover.) -->
       <ul class={dotProps.class} style="display:block" onmouseenter={dotProps.onMouseEnter}

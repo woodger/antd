@@ -26,6 +26,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support value-producing Tour indicators, actions, and step panels.
 - Support value-producing Steps icons with a configurable standard icon.
 - Support value-producing Breadcrumb items and native menu triggers for passive content.
+- Support computed Carousel paging buttons and dot lists with the original navigation commands.
 
 ## [0.1.6]
 
