@@ -2,7 +2,7 @@ import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { TabsAnimatedConfig } from './tabs-motion.types';
-import type { TabsRenderTabBar } from './tabs-nav.types';
+import type { TabsRenderTabBar, TabsTabBarRenderer } from './tabs-nav.types';
 import type { PopupOffset, PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 
@@ -216,8 +216,8 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   /** @defaultValue false */
   destroyOnHidden?: boolean;
   tabBarExtraContent?: TabsExtraContent;
-  /** Snippet receives allowed props and standard navigation with replaceable props. */
-  renderTabBar?: TabsRenderTabBar;
+  /** Renders or replaces the navigation with resolved props and the default bar. */
+  renderTabBar?: TabsRenderTabBar | TabsTabBarRenderer;
   id?: string;
   'aria-label'?: string;
   'aria-labelledby'?: string;

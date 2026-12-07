@@ -73,6 +73,22 @@ export type TabsRenderTabBar = Snippet<[
   DefaultTabBar: TabsDefaultTabBar
 ]>;
 
+/** A default bar in computed content, optionally rendered inside a custom Snippet. */
+export interface TabsDefaultTabBarContent {
+  readonly defaultTabBar: TabsTabBarProps;
+  readonly wrap?: Snippet<[bar: Snippet]>;
+}
+
+export type TabsTabBarContent = TabsContent | TabsDefaultTabBarContent | readonly TabsTabBarContent[];
+
+/** Produces navigation content with the same resolved props as the bar Snippet. */
+export interface TabsTabBarRenderer {
+  render: (
+    props: TabsTabBarProps,
+    defaultTabBar: (props: TabsTabBarProps, wrap?: Snippet<[bar: Snippet]>) => TabsDefaultTabBarContent
+  ) => TabsTabBarContent;
+}
+
 export interface TabsNavApi {
   readonly element: HTMLDivElement | undefined;
   focusTab: (key: string | undefined) => void;

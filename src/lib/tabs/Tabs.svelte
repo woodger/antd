@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy, untrack } from 'svelte';
+  import { onDestroy, untrack, type Snippet } from 'svelte';
   import TabsPanel from './TabsPanel.svelte';
   import TabsEditIcon from './TabsEditIcon.svelte';
   import TabsNav from './TabsNav.svelte';
@@ -16,7 +16,9 @@
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getTabsClickEvent } from './tabs.dom';
   import { isTabsMobileDevice } from './tabs-overflow.engine';
-  import type { TabsNavApi, TabsNavContext, TabsTabBarProps } from './tabs-nav.types';
+  import type {
+    TabsDefaultTabBarContent, TabsNavApi, TabsNavContext, TabsTabBarContent, TabsTabBarProps
+  } from './tabs-nav.types';
   import {
     getTabsActiveKey,
     getTabsItemId,
@@ -311,6 +313,13 @@
     return getTabsItemId(rootId, key, kind);
   }
 
+  /** Captures props without mounting a bar until the returned content uses it. */
+  function createDefaultTabBar(
+    props: TabsTabBarProps, wrap?: Snippet<[bar: Snippet]>
+  ): TabsDefaultTabBarContent {
+    return { defaultTabBar: props, wrap };
+  }
+
   function activate(key: string, sourceEvent: MouseEvent | KeyboardEvent) {
     if (!active) return;
 
@@ -362,6 +371,18 @@
 {#snippet defaultTabBar(props: TabsTabBarProps)}
   <TabsNav bar={tabsBarStyleLayers(props, authoredBar)} context={navContext} />
 {/snippet}
+{#snippet producedTabBar(content: TabsTabBarContent)}
+  {#if Array.isArray(content)}
+    {#each content as entry}{@render producedTabBar(entry)}{/each}
+  {:else if content && typeof content === 'object' && 'defaultTabBar' in content}
+    {@const { defaultTabBar: props, wrap } = content}
+    {#if wrap}
+      {#snippet barToWrap()}{@render defaultTabBar(props)}{/snippet}
+      {@render wrap(barToWrap)}
+    {:else}{@render defaultTabBar(props)}{/if}
+  {:else if typeof content === 'function'}{@render content()}
+  {:else if typeof content !== 'boolean'}{content}{/if}
+{/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId} onwheel={handleWheel}
   dir={navigationDirection} data-ant-tabs-root
@@ -383,7 +404,10 @@
     rootClassName,
     classes.root
   ]} style={inlineStyleText(componentTheme.style, slots.root) || undefined}>
-  {#if renderTabBar}{@render renderTabBar(bar, defaultTabBar)}
+  {#if typeof renderTabBar === 'function'}{@render renderTabBar(bar, defaultTabBar)}
+  {:else if renderTabBar}
+    {@const content = renderTabBar.render(bar, createDefaultTabBar)}
+    {@render producedTabBar(content)}
   {:else}<TabsNav bar={authoredBar} context={navContext} />{/if}
   <div class={`${prefixCls}-body-holder`}><div bind:this={body} class={[
     `${prefixCls}-body`,

@@ -563,11 +563,11 @@ The React comparison returns the same authored content in one element.
 Ant Design 6.6.8 raises React error 130 when More receives a raw array.
 [Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json)
 
-`renderTabBar` receives resolved navigation props and a
-Snippet for the default bar. It can wrap the bar, override
-its props, or build a custom header. The resolved `style` and
-`styles` props use CSS text. Passing their values back to the default
-bar retains the authored CSS object layers for unchanged slots.
+`renderTabBar` accepts a Snippet or an object with a
+`render(props, defaultTabBar)` method. Both receive resolved navigation
+props. The Snippet can call `DefaultTabBar` to render the standard bar.
+The resolved `style` and `styles` props use CSS text. Passing their values
+back to the default bar retains the authored CSS object layers for those slots.
 
 ```svelte
 <script lang="ts">
@@ -583,6 +583,13 @@ bar retains the authored CSS object layers for unchanged slots.
 {/snippet}
 <Tabs {items} renderTabBar={bar} />
 ```
+
+In a `render` method, call `defaultTabBar({ ...props, className: 'custom-header' })`
+to create content for the standard bar. Pass an optional wrapping Snippet as
+its second argument. The wrapper receives a zero-argument Snippet for the
+configured bar. Return the configured bar by itself or include it in a nested
+array with strings, numbers, and Snippets. Returning `undefined` gives an empty
+header. [Producer comparison](../../../tests/reference/ant-design-tabs-bar-producer-reference.json)
 
 Spread the full prop set onto the default bar. Its overrides
 affect navigation only. For example, `activeKey` highlights

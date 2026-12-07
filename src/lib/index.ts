@@ -722,7 +722,10 @@ export type {
   TabsTabNode,
   TabsTabBarProps,
   TabsDefaultTabBar,
-  TabsRenderTabBar
+  TabsDefaultTabBarContent,
+  TabsRenderTabBar,
+  TabsTabBarContent,
+  TabsTabBarRenderer
 } from './tabs/tabs-nav.types';
 export type {
   TabsAnimatedConfig,
