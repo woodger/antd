@@ -263,6 +263,10 @@ settings. Placement changes and external prop updates alone emit no
 events.
 [Pagination](./pagination.md)
 
+Both pagers accept the Snippet and value-producing forms of
+`pagination.itemRender`, `pagination.showTotal`, and
+`pagination.components.sizeChanger`.
+
 Client total defaults to the root record count after filtering.
 Positive `pagination.total` specifies the overall record count.
 If fewer records have loaded and they fit within one page, Table

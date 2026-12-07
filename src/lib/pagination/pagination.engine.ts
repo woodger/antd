@@ -6,7 +6,8 @@ export interface PaginationState {
   range: [number, number];
 }
 
-export type PaginationItem = number | 'jump-prev' | 'jump-next';
+export type PaginationJump = 'jump-prev' | 'jump-next';
+export type PaginationItem = number | PaginationJump;
 
 function normalizeInteger(value: number, fallback: number, minimum: number): number {
   return Number.isFinite(value)
@@ -31,14 +32,19 @@ export function getPaginationState(total: number, current = 1, pageSize = 10): P
   };
 }
 
-/** rc-pagination 1.4.0, MIT ( vendor/LICENSE.rc-pagination); source buffers and jump boundaries. */
+/** Only overflowing lists consider the output of either jump renderer. */
+export function hasPaginationOverflow(pageCount: number, showLessItems: boolean): boolean {
+  return pageCount > (showLessItems ? 5 : 7);
+}
+
+/** rc-pagination 1.4.0, MIT (vendor/LICENSE.rc-pagination); source buffers and jump boundaries. */
 export function getPaginationItems(
   { current, pageCount }: Pick<PaginationState, 'current' | 'pageCount'>,
   showLessItems = false,
-  showPrevNextJumpers = true
+  jumpers: boolean | Record<PaginationJump, boolean> = true
 ): PaginationItem[] {
   const buffer = showLessItems ? 1 : 2;
-  if (pageCount <= 3 + buffer * 2) {
+  if (!hasPaginationOverflow(pageCount, showLessItems)) {
     return Array.from({ length: pageCount }, (_, index) => index + 1);
   }
 
@@ -48,9 +54,10 @@ export function getPaginationItems(
   if (current - 1 <= buffer) end = 1 + buffer * 2;
   if (pageCount - current <= buffer) start = pageCount - buffer * 2;
 
-  const previous = showPrevNextJumpers && current - 1 >= buffer * 2 && current !== 3;
-  const next = showPrevNextJumpers && pageCount - current >= buffer * 2
-    && current !== pageCount - 2;
+  const allowPrevious = typeof jumpers === 'boolean' ? jumpers : jumpers['jump-prev'];
+  const allowNext = typeof jumpers === 'boolean' ? jumpers : jumpers['jump-next'];
+  const previous = allowPrevious && current - 1 >= buffer * 2 && current !== 3;
+  const next = allowNext && pageCount - current >= buffer * 2 && current !== pageCount - 2;
   if (!showLessItems && previous && end !== pageCount) start += 1;
   if (!showLessItems && next && start !== 1) end -= 1;
   const items: PaginationItem[] = [];

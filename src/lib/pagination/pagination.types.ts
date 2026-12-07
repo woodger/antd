@@ -6,6 +6,9 @@ import type { CSSStyle } from '../style/inline-style.types';
 export type PaginationItemType = 'page' | 'prev' | 'next' | 'jump-prev' | 'jump-next';
 export type PaginationContent = Exclude<RenderEmptyContent, undefined>;
 
+type PaginationRenderer<Args extends unknown[]> = Snippet<Args>
+  | { render(...args: Args): RenderEmptyContent; };
+
 export interface PaginationItemInfo {
   disabled: boolean;
   active: boolean;
@@ -78,7 +81,7 @@ export interface PaginationProps {
   totalBoundaryShowSizeChanger?: number;
   /** @defaultValue false */
   hideOnSinglePage?: boolean;
-  showTotal?: Snippet<[total: number, range: [number, number]]>;
+  showTotal?: PaginationRenderer<[total: number, range: [number, number]]>;
   /** By default buffer 2; true sets buffer 1 and jump to 3. @defaultValue false */
   showLessItems?: boolean;
   /** @defaultValue true */
@@ -99,12 +102,14 @@ export interface PaginationProps {
   onChange?: (page: number, pageSize: number) => void;
   onShowSizeChange?: (current: number, pageSize: number) => void;
   /** OriginalElement – finished native button; info replaces cloneElement/LI click. */
-  itemRender?: Snippet<[number, PaginationItemType, Snippet, PaginationItemInfo]>;
+  itemRender?: PaginationRenderer<[
+    page: number, type: PaginationItemType, originalElement: Snippet, info: PaginationItemInfo
+  ]>;
   prevIcon?: PaginationContent;
   nextIcon?: PaginationContent;
   jumpPrevIcon?: PaginationContent;
   jumpNextIcon?: PaginationContent;
-  components?: { sizeChanger?: Snippet<[PaginationSizeChangerInfo]>; };
+  components?: { sizeChanger?: PaginationRenderer<[PaginationSizeChangerInfo]>; };
   classNames?: PaginationSemantic;
   styles?: PaginationSemantic<CSSStyle>;
   rootClassName?: string;

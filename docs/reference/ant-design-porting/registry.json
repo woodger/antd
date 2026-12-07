@@ -4676,6 +4676,22 @@
           "note": "OriginalElement snippet содержит готовый native button; info заменяет cloneElement и LI click. Prev/next/jump icons принимают вложенные массивы с текстом, 0 и snippets. Source UMD подтверждает порядок текста и реактивное обновление в normal LTR и simple RTL; SSR проверяет авторскую разметку. Root semantic соответствует nav, прежний class остаётся на ul; item охватывает страницы, prev/next и simple counter, исключая jumps. Context/local style priority, raw semantic props с явным resolved size, source locale aliases и сохранённый camelCase словарь. 115 CSS rules с двумя media scopes, source jump/ellipsis SVG и существующая MIT-лицензия. CSS objects and CSS text apply to direct style and root/item slots. The pinned comparison covers provider and local precedence, zero and clear values, and independent pagination state. A Table pager receives its authored slot layers before its own direct style."
         },
         {
+          "id": "pager-content-producers",
+          "title": "Value-producing pager controls, totals and size changers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/Pagination.svelte",
+            "src/lib/pagination/pagination.types.ts",
+            "tests/reference/ant-design-pagination-producers-reference.json",
+            "tests/browser/pagination/pagination-producers.spec.ts",
+            "tests/package/pagination/pagination-producers.ssr.test.ts",
+            "tests/package/pagination/pagination-producers.types.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 and rc-pagination 1.4.0 browser captures cover nine frames with Pagination and Table. Falsy item output removes the entire item. Absent jumps also change the numeric window and adjacent classes. A truthy array keeps the item. Total and size outputs have separate slot rules. The object render forms accept scalars and composed Snippets, including the original native button. An authored native control uses info.onClick to retain page actions. The browser replay covers strict hydration with retained focus, row changes, callback order, clamping and simple mode. Native keyboard and disabled cases and DOM-free package types and SSR are checked separately."
+        },
+        {
           "id": "layout-lifecycle",
           "title": "Align, responsive, темы/RTL, focus и SSR",
           "state": "supported",

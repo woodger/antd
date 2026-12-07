@@ -6,6 +6,7 @@
   // Coordinates the page, page size, and quick jump editors. Draft text may differ from the current
   // page until committed.
   import { tick, untrack } from 'svelte';
+  import type { Snippet } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -15,7 +16,10 @@
   import { getGridMediaQueries } from '../grid/grid.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { SelectLabelValue, SelectProps } from '../select/select.types';
-  import { getPaginationItems, getPaginationState, getPageSizeOptions } from './pagination.engine';
+  import {
+    getPaginationItems, getPaginationState, getPageSizeOptions, hasPaginationOverflow
+  } from './pagination.engine';
+  import type { PaginationJump } from './pagination.engine';
   import { ruRU } from '../types';
   import type {
     PaginationProps,
@@ -110,7 +114,6 @@
     current ?? initialCurrent,
     pageSize ?? initialSize
   ));
-  let items = $derived(getPaginationItems(pagination, showLessItems, showPrevNextJumpers));
   let displayedCurrent = $derived(pagination.current);
   let blocked = $derived(disabled ?? config.componentDisabled);
   let explicitSize = $derived(size ?? config.explicitComponentSize);
@@ -233,6 +236,39 @@
   let quickGo = $derived(Boolean(showQuickJumper)
     && pagination.total > pagination.pageSize);
   let count = $derived(Math.ceil(pagination.total / pagination.pageSize));
+  let jumpStep = $derived(showLessItems ? 3 : 5);
+  const jumpActions = {
+    'jump-prev': (event: MouseEvent) => followJump('jump-prev', event),
+    'jump-next': (event: MouseEvent) => followJump('jump-next', event)
+  };
+  let jumps = $derived({
+    'jump-prev': {
+      page: Math.max(1, pagination.current - jumpStep),
+      label: strings.jumpPrevious,
+      icon: jumpPrevIcon
+    },
+    'jump-next': {
+      page: Math.min(count, pagination.current + jumpStep),
+      label: strings.jumpNext,
+      icon: jumpNextIcon
+    }
+  });
+  let view = $derived.by(() => {
+    const totalContent = typeof showTotal === 'object'
+      ? showTotal?.render(pagination.total, pagination.range) : undefined;
+    if (hideOnSinglePage && pagination.total <= pagination.pageSize) {
+      return undefined;
+    }
+
+    // A suppressed jump makes room for one more number in the page window.
+    const jumpContent = resolveJumpContent();
+    const jumpers = Boolean(showPrevNextJumpers) && (jumpContent ? {
+      'jump-prev': Boolean(jumpContent['jump-prev']),
+      'jump-next': Boolean(jumpContent['jump-next'])
+    } : true);
+    const items = simple ? [] : getPaginationItems(pagination, showLessItems, jumpers);
+    return { totalContent, jumpContent, items };
+  });
   let rtl = $derived(config.direction === 'rtl');
   let forwarded = $derived(Object.fromEntries(Object.entries(attributes)
     .filter(([name]) => name.startsWith('aria-') || name.startsWith('data-'))));
@@ -259,6 +295,36 @@
   /** Uses the same normalized owner props for class and style callbacks. */
   function resolve<Value>(value: PaginationSemantic<Value> | undefined) {
     return (typeof value === 'function' ? value({ props: semanticProps }) : value) ?? {};
+  }
+
+  function resolveJumpContent() {
+    const renderer = itemRender;
+    if (!renderer || typeof renderer === 'function'
+      || !hasPaginationOverflow(pagination.pageCount, showLessItems)) {
+      return undefined;
+    }
+
+    // Both results must be known before deciding which jump slots fit.
+    const renderJump = (type: PaginationJump, original: Snippet) => {
+      const { page, label } = jumps[type];
+      return renderer.render(page, type, original, {
+        disabled: blocked, active: false, label, title: undefined, onClick: jumpActions[type]
+      });
+    };
+
+    return {
+      'jump-prev': renderJump('jump-prev', originalPreviousJump),
+      'jump-next': renderJump('jump-next', originalNextJump)
+    };
+  }
+
+  function followJump(type: PaginationJump, event: MouseEvent) {
+    if (blocked) {
+      event.preventDefault();
+      return;
+    }
+
+    void changePage(jumps[type].page, event);
   }
 
   async function changePage(requested: number, event?: MouseEvent) {
@@ -482,7 +548,17 @@
   </button>
 {/snippet}
 
-{#if !hideOnSinglePage || pagination.total > pagination.pageSize}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`pagination-prefix:${prefixCls}:${rootPrefix}`} />{/if}<nav {...forwarded} bind:this={navigation} {id} {role} aria-label={ariaLabel ?? strings.label}
+{#snippet jumpControl(type: PaginationJump, frame?: Snippet<[Snippet]>,
+  renderer?: PaginationProps['itemRender'])}
+  {@const { page, label, icon } = jumps[type]}
+  <PaginationControl {page} {type} disabled={blocked} {label} prefix={prefixCls} {rtl} {icon}
+    itemRender={renderer} {frame} onClick={jumpActions[type]} />
+{/snippet}
+
+{#snippet originalPreviousJump()}{@render jumpControl('jump-prev')}{/snippet}
+{#snippet originalNextJump()}{@render jumpControl('jump-next')}{/snippet}
+
+{#if view}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`pagination-prefix:${prefixCls}:${rootPrefix}`} />{/if}<nav {...forwarded} bind:this={navigation} {id} {role} aria-label={ariaLabel ?? strings.label}
     aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby} dir={config.direction}
     class={[componentTheme.className, config.pagination?.class, rootClassName,
       contextClasses.root, localClasses.root]}
@@ -500,16 +576,20 @@
           && `${prefixCls}-${variantContext.variant}`, className]}
       style={componentTheme.inheritedStyle}>
       {#if showTotal}<li class={`${prefixCls}-total-text`}>
-        {@render showTotal(pagination.total, pagination.range)}
+        {#if typeof showTotal === 'function'}{@render showTotal(pagination.total, pagination.range)}
+        {:else}<RenderContent value={view.totalContent} />{/if}
       </li>{/if}
-      <li data-ant-pagination-prev data-ant-pagination-disabled={blocked || pagination.current <= 1 || undefined} class={[`${prefixCls}-prev`, itemClass, (blocked || pagination.current <= 1)
-          && `${prefixCls}-disabled`]} style={itemStyle}
-        title={showTitle ? strings.previous : undefined}>
-        <PaginationControl page={Math.max(0, pagination.current - 1)} type="prev"
-          disabled={blocked || pagination.current <= 1} label={strings.previous}
-          prefix={prefixCls} {rtl} icon={prevIcon} {itemRender}
-          onClick={event => changePage(pagination.current - 1, event)} />
-      </li>
+      {#snippet previousItem(body: Snippet)}
+        <li data-ant-pagination-prev data-ant-pagination-disabled={blocked || pagination.current <= 1 || undefined} class={[`${prefixCls}-prev`, itemClass, (blocked || pagination.current <= 1)
+            && `${prefixCls}-disabled`]} style={itemStyle}
+          title={showTitle ? strings.previous : undefined}>
+          {@render body()}
+        </li>
+      {/snippet}
+      <PaginationControl page={Math.max(0, pagination.current - 1)} type="prev"
+        disabled={blocked || pagination.current <= 1} label={strings.previous}
+        prefix={prefixCls} {rtl} icon={prevIcon} {itemRender} frame={previousItem}
+        onClick={event => changePage(pagination.current - 1, event)} />
       {#if simple}
         <li class={[`${prefixCls}-simple-pager`, itemClass]} style={itemStyle}
           title={showTitle ? `${pagination.current}/${count}` : undefined}>
@@ -523,50 +603,59 @@
             }} />{/if}<span class={`${prefixCls}-slash`}>/</span>{count}
         </li>
       {:else}
-        {#each items as item (item)}
+        {@const { items, jumpContent } = view}
+        {#each items as item, index (item)}
           {#if typeof item === 'number'}
-            <li data-ant-pagination-item data-ant-pagination-active={pagination.total > 0 && item === pagination.current || undefined} class={[`${prefixCls}-item`, `${prefixCls}-item-${item}`, itemClass,
-                pagination.total > 0 && item === pagination.current && `${prefixCls}-item-active`,
-                pagination.total === 0 && `${prefixCls}-item-disabled`,
-                items[items.indexOf(item) - 1] === 'jump-prev' && `${prefixCls}-item-after-jump-prev`,
-                items[items.indexOf(item) + 1] === 'jump-next' && `${prefixCls}-item-before-jump-next`]}
-              style={itemStyle} title={showTitle ? String(item) : undefined}>
-              <PaginationControl page={item} type="page" label={`${strings.page} ${item}`}
-                title={showTitle ? String(item) : undefined}
-                active={pagination.total > 0 && item === pagination.current}
-                disabled={blocked || pagination.total === 0} prefix={prefixCls} {rtl} {itemRender}
-                onClick={event => changePage(item, event)} />
-            </li>
+            {#snippet pageItem(body: Snippet)}
+              <li data-ant-pagination-item data-ant-pagination-active={pagination.total > 0 && item === pagination.current || undefined} class={[`${prefixCls}-item`, `${prefixCls}-item-${item}`, itemClass,
+                  pagination.total > 0 && item === pagination.current && `${prefixCls}-item-active`,
+                  pagination.total === 0 && `${prefixCls}-item-disabled`,
+                  items[index - 1] === 'jump-prev' && `${prefixCls}-item-after-jump-prev`,
+                  items[index + 1] === 'jump-next' && `${prefixCls}-item-before-jump-next`]}
+                style={itemStyle} title={showTitle ? String(item) : undefined}>
+                {@render body()}
+              </li>
+            {/snippet}
+            <PaginationControl page={item} type="page" label={`${strings.page} ${item}`}
+              title={showTitle ? String(item) : undefined}
+              active={pagination.total > 0 && item === pagination.current}
+              disabled={blocked || pagination.total === 0} prefix={prefixCls} {rtl} {itemRender}
+              frame={pageItem} onClick={event => changePage(item, event)} />
           {:else}
-            {@const target = item === 'jump-prev'
-              ? Math.max(1, pagination.current - (showLessItems ? 3 : 5))
-              : Math.min(count, pagination.current + (showLessItems ? 3 : 5))}
-            {@const label = item === 'jump-prev' ? strings.jumpPrevious : strings.jumpNext}
-            {@const icon = item === 'jump-prev' ? jumpPrevIcon : jumpNextIcon}
-            <li class={[`${prefixCls}-${item}`,
-                (icon === undefined || Boolean(icon))
-                  && `${prefixCls}-${item}-custom-icon`]}
-              title={showTitle ? label : undefined}>
-              <PaginationControl page={target} type={item} disabled={blocked} {label}
-                prefix={prefixCls} {rtl} {itemRender}
-                {icon}
-                onClick={event => changePage(target, event)} />
-            </li>
+            {@const { label, icon } = jumps[item]}
+            {#snippet jumpItem(body: Snippet)}
+              <li class={[`${prefixCls}-${item}`,
+                  (icon === undefined || Boolean(icon))
+                    && `${prefixCls}-${item}-custom-icon`]}
+                title={showTitle ? label : undefined}>
+                {@render body()}
+              </li>
+            {/snippet}
+            {#if jumpContent}
+              {#snippet producedJump()}<RenderContent value={jumpContent[item]} />{/snippet}
+              {@render jumpItem(producedJump)}
+            {:else}
+              {@render jumpControl(item, jumpItem, itemRender)}
+            {/if}
           {/if}
         {/each}
       {/if}
-      <li data-ant-pagination-next data-ant-pagination-disabled={blocked || pagination.current >= count || undefined} class={[`${prefixCls}-next`, itemClass, (blocked || pagination.current >= count)
-          && `${prefixCls}-disabled`]} style={itemStyle}
-        title={showTitle ? strings.next : undefined}>
-        <PaginationControl page={Math.min(count, pagination.current + 1)} type="next"
-          disabled={blocked || pagination.current >= count} label={strings.next}
-          prefix={prefixCls} {rtl} icon={nextIcon} {itemRender}
-          onClick={event => changePage(pagination.current + 1, event)} />
-      </li>
+      {#snippet nextItem(body: Snippet)}
+        <li data-ant-pagination-next data-ant-pagination-disabled={blocked || pagination.current >= count || undefined} class={[`${prefixCls}-next`, itemClass, (blocked || pagination.current >= count)
+            && `${prefixCls}-disabled`]} style={itemStyle}
+          title={showTitle ? strings.next : undefined}>
+          {@render body()}
+        </li>
+      {/snippet}
+      <PaginationControl page={Math.min(count, pagination.current + 1)} type="next"
+        disabled={blocked || pagination.current >= count} label={strings.next}
+        prefix={prefixCls} {rtl} icon={nextIcon} {itemRender} frame={nextItem}
+        onClick={event => changePage(pagination.current + 1, event)} />
       {#if showChanger || quickGo}
         <li data-ant-pagination-options class={[`${prefixCls}-options`, !showChanger && 'quick-options-only']}>
           {#if showChanger}
-            {#if sizeRenderer}{@render sizeRenderer(sizeInfo)}
+            {#if typeof sizeRenderer === 'function'}{@render sizeRenderer(sizeInfo)}
+            {:else if sizeRenderer}<RenderContent value={sizeRenderer.render(sizeInfo)} />
             {:else}<SizeChangerSelect
               showSearch
               title={showTitle ? undefined : null}

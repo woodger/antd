@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import PaginationIcon from './PaginationIcon.svelte';
   import PaginationJumpIcon from './PaginationJumpIcon.svelte';
@@ -20,6 +21,7 @@
     rtl,
     icon,
     itemRender,
+    frame,
     onClick
   }: {
     page: number;
@@ -32,9 +34,12 @@
     rtl: boolean;
     icon?: PaginationContent;
     itemRender?: PaginationProps['itemRender'];
+    frame?: Snippet<[body: Snippet]>;
     onClick: (event: MouseEvent) => void;
   } = $props();
   let info: PaginationItemInfo = $derived({ disabled, active, label, title, onClick: handleClick });
+  const producer = $derived(typeof itemRender === 'object' ? itemRender : undefined);
+  const produced = $derived(producer?.render(page, type, originalElement, info));
   const direction = $derived((type === 'prev' || type === 'jump-prev') !== rtl ? 'left' : 'right');
 
   function handleClick(event: MouseEvent) {
@@ -93,5 +98,14 @@
   </button>
 {/snippet}
 
-{#if itemRender}{@render itemRender(page, type, originalElement, info)}
-{:else}{@render originalElement()}{/if}
+{#snippet controlContent()}
+  {#if typeof itemRender === 'function'}{@render itemRender(page, type, originalElement, info)}
+  {:else if producer}<RenderContent value={produced} />
+  {:else}{@render originalElement()}{/if}
+{/snippet}
+
+<!-- The value-producing form controls the whole item, including its list wrapper. -->
+{#if !producer || produced}
+  {#if frame}{@render frame(controlContent)}
+  {:else}{@render controlContent()}{/if}
+{/if}

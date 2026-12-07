@@ -22,6 +22,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support computed empty-cell content in `Table.locale.emptyText`.
 - Support value-producing `popupRender` in Dropdown, Menu, and the Tabs overflow menu.
 - Support value-producing `Tabs.renderTabBar` with a configurable default bar.
+- Support value-producing pagination items, totals, and size changers, including Table pagers.
 
 ## [0.1.6]
 
