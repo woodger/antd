@@ -29,6 +29,21 @@ export interface ColorPickerPreset {
   defaultOpen?: boolean;
 }
 
+/** Renders the trigger description from the current ColorPicker value. */
+export type ColorPickerTextRender = Snippet<[color: AggregationColor]> | {
+  render: (color: AggregationColor) => ColorPickerContent;
+};
+
+/** The built-in controls can be arranged independently of the original panel. */
+export interface ColorPickerPanelRenderInfo {
+  components: { Picker: Snippet; Presets: Snippet; };
+}
+
+/** Receives the original panel and its controls under the current picker context. */
+export type ColorPickerPanelRender = Snippet<[panel: Snippet, extra: ColorPickerPanelRenderInfo]> | {
+  render: (panel: Snippet, extra: ColorPickerPanelRenderInfo) => ColorPickerContent;
+};
+
 /** Ant Design ColorPicker. Supplied value, open, and format remain controlled by the owner. */
 export interface ColorPickerProps extends Omit<HTMLButtonAttributes,
   'value' | 'defaultValue' | 'children' | 'size' | 'style' | 'class' | 'disabled'
@@ -61,11 +76,8 @@ export interface ColorPickerProps extends Omit<HTMLButtonAttributes,
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement;
   /** A custom trigger retains its native semantics. */
   children?: Snippet;
-  showText?: boolean | Snippet<[color: AggregationColor]>;
-  /** Picker and Presets are snippets in place of React components. panel provides the original composition. */
-  panelRender?: Snippet<[panel: Snippet, extra: {
-    components: { Picker: Snippet; Presets: Snippet; };
-  }]>;
+  showText?: boolean | ColorPickerTextRender;
+  panelRender?: ColorPickerPanelRender;
   /** The CSS value is always RGB or linear-gradient regardless of editor format. */
   onChange?: (color: AggregationColor, css: string) => void;
   /** Separate completion callback. Allows committing a controlled value after dragging ends. */

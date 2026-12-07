@@ -52,9 +52,25 @@ Labels can combine text, numbers, and snippets in nested arrays. The heading
 remains focusable, and updating a keyed label preserves its expanded state.
 [React measurements](../../../tests/browser/fixtures/ant-design-color-picker-preset-content-reference.json) · [Browser test](../../../tests/browser/color-picker/preset-content.spec.ts)
 
-ShowText can be a snippet receiving Color. Children replaces the
-trigger. PanelRender receives the original panel snippet and
-`extra.components.Picker/Presets` for custom composition. ConfigProvider.colorPicker
+`showText` accepts a boolean, a Snippet receiving the current `Color`, or an
+object with a `render(color)` method. `panelRender` accepts a Snippet or a
+`render(panel, extra)` method. The original panel and
+`extra.components.Picker` and `extra.components.Presets` are Snippets.
+Both methods can return text, numbers, Snippets, and nested arrays. An empty
+result retains the description or popup shell with empty custom content.
+
+```svelte
+<ColorPicker
+  presets={[{ label: 'Brand', colors: ['#1677ff', '#ff5500'] }]}
+  showText={{ render: color => color.toHexString() }}
+  panelRender={{ render: (_panel, { components }) => [components.Presets, components.Picker] }}
+/>
+```
+
+[React measurements](../../../tests/reference/ant-design-color-picker-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/color-picker/color-picker-render-producer.spec.ts)
+
+`children` replaces the trigger. `ConfigProvider.colorPicker`
 sets class, style, semantic slots, and arrow. Local style takes precedence.
 Direct and semantic styles accept CSS text or CSS objects. An object
 property set to `null` clears its inline declaration. This includes the

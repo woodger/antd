@@ -472,7 +472,7 @@ export type { ColorMode, ColorFormat, ColorValue } from './color-picker/color-pi
 export type {
   ColorPickerProps, ColorPickerPreset, ColorPickerConfig, ColorPickerLocale,
   ColorPickerContent, ColorPickerPlacement, ColorPickerSlots, ColorPickerStyles,
-  ColorPickerSemantic
+  ColorPickerSemantic, ColorPickerTextRender, ColorPickerPanelRender, ColorPickerPanelRenderInfo
 } from './color-picker/color-picker.types';
 export { default as Tooltip } from './tooltip/tooltip.component';
 export { default as Popover } from './popover/Popover.svelte';

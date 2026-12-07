@@ -2,6 +2,7 @@
   // Manages the color value, format, and panel visibility. Editing and completing a selection emit
   // separate events.
   import { onDestroy, untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
@@ -451,6 +452,7 @@
       {#if props.showText}
         <span class={[`${prefixCls}-trigger-text`, classes.description]} style={styles.description}>
           {#if typeof props.showText === 'function'}{@render props.showText(color)}
+          {:else if typeof props.showText === 'object'}<RenderContent value={props.showText.render(color)} />
           {:else if color.cleared}{locale.transparent}
           {:else if color.isGradient()}
             {#each color.getColors() as stop, index}

@@ -8247,6 +8247,21 @@
           "note": "Одиночные/gradient presets, initial collapse state, native buttons и typed panelRender Picker/Presets snippets. Вложенные массивы preset.label сохраняют порядок текста/чисел/snippets. В LTR/RTL сверены состояние раскрытия, фокус и DOM заголовка при обновлении подписи, выбор цвета и порядок onChange → onChangeComplete. SSR проверяет прямую композицию по публичным типам. ConfigProvider.colorPicker, semantic layers/styles, inherited size и compact; существующие theme presets, en/ru и ColorPicker locale alias."
         },
         {
+          "id": "render-producers",
+          "title": "Value-producing showText and panelRender",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/color-picker.types.ts",
+            "tests/reference/ant-design-color-picker-render-producer-reference.json",
+            "tests/browser/fixtures/ant-design-color-picker-render-producer-capture.mjs",
+            "tests/browser/color-picker/color-picker-render-producer.spec.ts",
+            "tests/package/color-picker/color-picker.ssr.test.ts",
+            "docs/reference/components/color-picker.md"
+          ],
+          "note": "Два совпавших прогона Ant Design React 6.6.8 сверяют Color в showText, число 0, вложенные видимые значения, пустое содержимое, original panel, раздельные Picker/Presets и порядок onChange → onChangeComplete после выбора. SSR проверяет типы и перестановку частей панели. Strict hydration сохраняет DOM и черновик авторского поля; Escape возвращает фокус на trigger."
+        },
+        {
           "id": "preset-icon-prefix",
           "title": "Inherited icon namespace and Collapse rotation for ColorPicker presets",
           "state": "supported",
@@ -8275,7 +8290,7 @@
             "tests/browser/form/form-rich-labels.spec.ts",
             "tests/browser/fixtures/FormRichLabelControls.svelte"
           ],
-          "note": "Trigger/presets/clear/handler используют native buttons; popup — native popover. ReactNode renderers заменены snippets; внутренний Select сохраняет существующий native combobox. ColorPicker не добавляет скрытое поле FormData, как и исходный control. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены."
+          "note": "Trigger/presets/clear/handler используют native buttons; popup — native popover. showText и panelRender поддерживают snippets и return values через render; пользовательский trigger принимает Snippet. Внутренний Select сохраняет существующий native combobox. ColorPicker не добавляет скрытое поле FormData, как и исходный control. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены."
         },
         {
           "id": "popup-motion",
