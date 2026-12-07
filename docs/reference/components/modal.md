@@ -503,6 +503,8 @@ returns a passive handle. Contextual confirmations belong to
 their request.
 
 Separate roots receive global settings and `holderRender`.
+Computed holders can wrap or replace the original dialog.
+`destroy()` also releases a holder whose result omitted the dialog.
 When moved to `document.body` or a custom container, a dialog
 receives the computed CSS variables from its provider.
 Theme updates change colors on the open panel. Mounted

@@ -1,4 +1,4 @@
-// He has a separate confirmation, his postponed render and the liberation of the root.
+// Управляет статическим подтверждением, очередью рендера и освобождением отдельного корня.
 import { mount, tick, unmount } from 'svelte';
 import ModalStaticHolder from './ModalStaticHolder.svelte';
 import { readGlobalConfig, type GlobalConfigProps } from '../config-provider/config-provider-global';
@@ -14,6 +14,7 @@ export interface ModalStaticOwner {
   readonly confirmation: ModalConfirmation;
   readonly settings: Readonly<GlobalConfigProps>;
   readonly holderRender: GlobalConfigProps['holderRender'];
+  readonly renderedConfig: Readonly<ModalStaticConfig>;
   readonly locale: Locale;
   readonly document: Document;
   readonly runtime: ModalConfirmationRuntime;
@@ -50,6 +51,8 @@ function createStaticModal(
   let settings = $state.raw(initialSettings);
   let locale = $state.raw(readModalLocale());
   const holderRender = initialSettings.holderRender;
+  const computedHolder = holderRender != null && typeof holderRender !== 'function';
+  let renderedConfig = $state.raw<Readonly<ModalStaticConfig>>(current);
   let confirmation = $state.raw<ModalConfirmation>({
     id: 0, type, config: initial, open: true, pendingOk: false, pendingCancel: false
   });
@@ -69,6 +72,7 @@ function createStaticModal(
     get confirmation() { return confirmation; },
     get settings() { return settings; },
     get locale() { return locale; },
+    get renderedConfig() { return renderedConfig; },
     holderRender,
     document: page,
     runtime
@@ -117,27 +121,32 @@ function createStaticModal(
     panel = element;
   }
 
-  /** The settings of the global provider are recited at the render, holderRender is fixed when calling. */
+  /** Читает глобальные настройки при рендере и использует обёртку, выбранную при вызове. */
   function render() {
     timer = undefined;
-    const open = current.open === true;
-    if (closing && !open && (!panel?.isConnected || (!panel.open && !waitForClose))) {
-      dispose();
-      return;
-    }
-    if (!host && !open) {
-      return;
+    const options = current;
+    const open = options.open === true;
+    const closingRender = closing !== undefined && !open;
+    const releaseUnshown = closingRender && (!panel?.isConnected || (!panel.open && !waitForClose));
+    if (!computedHolder) {
+      if (releaseUnshown) {
+        dispose();
+        return;
+      }
+      if (!host && !open) {
+        return;
+      }
     }
 
     settings = readGlobalConfig();
     locale = readModalLocale();
-    const { afterOpenChange, getContainer } = current;
+    const { afterOpenChange, getContainer } = options;
     confirmation = {
       ...confirmation,
-      type: current.type,
+      type: options.type,
       open,
       config: {
-        ...current,
+        ...options,
         getContainer: getContainer === false ? undefined : getContainer,
         afterOpenChange(visible) {
           shown = visible;
@@ -146,6 +155,10 @@ function createStaticModal(
       },
       ...actionPending
     };
+    if (computedHolder) {
+      renderedConfig = { ...options };
+    }
+
     if (!host) {
       try {
         host = mount(ModalStaticHolder, { target, props: { owner } });
@@ -154,6 +167,15 @@ function createStaticModal(
         dispose();
         throw error;
       }
+    }
+
+    if (computedHolder && closingRender) {
+      // Обёртка может удалить панель. Тогда ждать события закрытия уже не у чего.
+      void tick().then(() => {
+        if (current === options && (releaseUnshown || !panel?.isConnected)) {
+          dispose();
+        }
+      });
     }
   }
 
@@ -167,7 +189,7 @@ function createStaticModal(
     waitForClose = shown || panel?.open === true;
     current = { ...current, open: false };
     invalidateActions();
-    if (reason === 'dismiss') {
+    if (reason === 'dismiss' && !computedHolder) {
       confirmation = { ...confirmation, open: false, ...actionPending };
     }
     schedule();

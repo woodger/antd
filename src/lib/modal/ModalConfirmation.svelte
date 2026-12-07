@@ -64,6 +64,8 @@
     return target === undefined ? 'ok' : target;
   });
   const visible = $derived(confirmation.open);
+  // Modal передаёт отмену через onCancel, а видимость обновляет контроллер подтверждения.
+  const keepOwnerVisibility = () => {};
   let body = $state<HTMLDivElement>();
   let panel = $state<HTMLDialogElement>();
   let previousAutofocus = untrack(() => autofocusButton);
@@ -241,7 +243,7 @@
 
 <Modal
   prefixCls={componentPrefix}
-  open={confirmation.open}
+  bind:open={() => confirmation.open, keepOwnerVisibility}
   title={options.title}
   width={options.width || 416}
   height={options.height}

@@ -41,6 +41,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support computed Form content, conditional items, list bodies, and required marks.
 - Support nested separator content in Input.OTP, including indexed Snippets.
 - Support composed FormItem tooltip icons and retain shared content when falling back to `children`.
+- Support computed static Modal holders with provider wrappers and conditional content.
 
 ## [0.1.6]
 

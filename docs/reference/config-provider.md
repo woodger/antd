@@ -259,5 +259,37 @@ calls. An empty prefix string restores the default.
 The snippet receives the standard content and can render it inside its own
 provider. The provider can set RTL, a shared prefix, locale, or `modal` button
 options. The default confirmation status and close icons use `iconPrefixCls`.
-Ordinary providers continue using their own context. Global call settings are
-stored only in the browser. [Global confirmations](components/modal.md#global-confirmations)
+
+For a computed holder, pass an object implementing `GlobalHolderRenderer`.
+Its `render` method receives the original content snippet and a read-only
+snapshot of the current static Modal options. Return the original, a wrapper
+as `{ wrap: snippet }`, or replacement content. Arrays can combine results.
+Returning `null` omits the dialog.
+
+```svelte
+<script lang="ts">
+  import { ConfigProvider, type GlobalHolderRenderer } from '@woodger/antd';
+  import type { Snippet } from 'svelte';
+
+  const holder: GlobalHolderRenderer = {
+    render(content, config) {
+      return config.type === 'confirm' ? { wrap: scoped } : content;
+    }
+  };
+  ConfigProvider.config({ holderRender: holder });
+</script>
+
+{#snippet scoped(content: Snippet)}
+  <ConfigProvider direction="rtl">
+    {@render content()}
+  </ConfigProvider>
+{/snippet}
+```
+
+The renderer runs for each deferred static render, including a close before
+the first show. The original content manages button loading within the dialog.
+Returned snippets retain their Svelte reactivity. Ordinary providers continue
+using their own context. Global call settings are stored only in the browser.
+[Global confirmations](components/modal.md#global-confirmations) ·
+[React reference](../../tests/reference/ant-design-global-holder-render-reference.json) ·
+[Browser scenarios](../../tests/browser/config-provider/global-holder-render.spec.ts)

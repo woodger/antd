@@ -33753,6 +33753,23 @@
           "note": "prefixCls, iconPrefixCls и theme применяются при отложенном рендере. Holder snippet захватывается в момент вызова, а его локальный провайдер управляет настройками собственных детей. Проверены общий префикс кнопок, пространство имён иконки, RTL, частичные локали с удалением провайдера и изоляция обычного App. На сервере глобальная конфигурация не меняется."
         },
         {
+          "id": "computed-global-holder-render",
+          "title": "Computed static Modal holders with the original dialog",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/config-provider.md",
+            "src/lib/config-provider/config-provider-global.ts",
+            "src/lib/modal/ModalStaticHolder.svelte",
+            "src/lib/modal/modal-static.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-global-holder-render-capture.mjs",
+            "tests/reference/ant-design-global-holder-render-reference.json",
+            "tests/browser/config-provider/global-holder-render.spec.ts",
+            "tests/package/modal/modal-static.ssr.test.ts"
+          ],
+          "note": "Two identical Ant Design 6.6.8 captures cover holder selection, deferred options, scoped tokens and locale, RTL, updates on the same panel, async OK, Escape, and null, false, and zero results. Svelte composes the original Snippet using a wrap result and releases closed holders even when the renderer leaves no dialog. The loading button retains the existing native disabled styling. Server calls allocate no global root or timer."
+        },
+        {
           "id": "use-config",
           "title": "ConfigProvider.useConfig for inherited size and disabled settings",
           "state": "supported",

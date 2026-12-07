@@ -1162,7 +1162,9 @@ export type {
   DialogPanelRender, DialogPanelRenderer, DialogPanelRenderResult, DialogPanelOverride,
   DialogPanelNodeProps
 } from './dialog/dialog-panel.types';
-export type { GlobalConfigProps } from './config-provider/config-provider-global';
+export type {
+  GlobalConfigProps, GlobalHolderRenderer, GlobalHolderRenderResult
+} from './config-provider/config-provider-global';
 export type {
   WaveConfig,
   WaveTriggerType,
