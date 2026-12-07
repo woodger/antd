@@ -11,7 +11,7 @@ export type CarouselSwipeDirection = 'left' | 'right' | 'up' | 'down' | 'vertica
 export type CarouselAutoplayState = 'playing' | 'paused' | 'hovered' | 'focused' | null;
 export type CarouselPlayType = 'update' | 'leave' | 'blur' | 'play' | 'playing';
 
-/** One original child. The snippet renders in its div, and width replaces React style.width. */
+/** One original div. The width property supplies the authored width for variableWidth. */
 export interface CarouselItem {
   children?: CarouselContent;
   width?: number | string;
@@ -19,6 +19,34 @@ export interface CarouselItem {
   style?: CSSStyle;
   attributes?: Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class' | 'style'>;
 }
+
+type CarouselElementTag = keyof HTMLElementTagNameMap | 'svg';
+
+/** An authored native child. Slick preserves its tag and applies the layout for each clone. */
+export type CarouselItemElement = {
+  [Tag in CarouselElementTag]: Pick<CarouselItem, 'children' | 'width' | 'class' | 'style'> & {
+    tag: Tag;
+    root?: never;
+    attributes?: Omit<SvelteHTMLElements[Tag], 'children' | 'class' | 'style'>;
+  };
+}[CarouselElementTag];
+
+export interface CarouselItemRootProps {
+  class?: string;
+  style: string;
+  /** Override supplied when Slick groups the slide. Responsive unslick leaves it undefined. */
+  tabindex?: number;
+}
+
+/** A custom child component can apply Slick's resolved props to its own root. */
+export interface CarouselItemRoot extends Omit<CarouselItem, 'attributes'> {
+  root: Snippet<[props: CarouselItemRootProps, children: Snippet]>;
+  tag?: never;
+  attributes?: never;
+}
+
+export type CarouselSlideItem = (CarouselItem & { tag?: never; root?: never; })
+  | CarouselItemElement | CarouselItemRoot;
 
 /** Root props for a custom arrow. onClick is omitted for a disabled direction. */
 export interface CarouselArrowProps {
@@ -31,15 +59,13 @@ export interface CarouselArrowProps {
   'data-role': 'none';
 }
 
-type CarouselArrowTag = keyof HTMLElementTagNameMap | 'svg';
-
 /** Authored arrow element. Slick supplies class, style, data-role, and onclick. */
 export type CarouselArrowElement = {
-  [Tag in CarouselArrowTag]: {
+  [Tag in CarouselElementTag]: {
     children?: CarouselContent;
     attributes?: Omit<SvelteHTMLElements[Tag], 'children' | 'style'> & { style?: CSSStyle; };
   } & (Tag extends 'button' ? { tag?: Tag; } : { tag: Tag; });
-}[CarouselArrowTag];
+}[CarouselElementTag];
 
 export interface CarouselArrowRenderer {
   /** Produces an element from the current arrow props, or leaves the slot empty. */
@@ -189,7 +215,7 @@ export interface CarouselProps extends Omit<
   'dots' | 'dotsClass' | 'autoplay' | 'verticalSwiping'
 > {
   /** Takes precedence over children. Snippets are not inspected as a React virtual tree. */
-  items?: readonly CarouselItem[];
+  items?: readonly CarouselSlideItem[];
   effect?: CarouselEffect;
   style?: CSSStyle;
   /** A nonempty local prefix takes precedence. Otherwise uses ConfigProvider.prefixCls. */

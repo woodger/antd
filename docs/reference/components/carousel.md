@@ -14,14 +14,25 @@ Carousel displays slides with scrolling and autoplay. [Props, snippets, and refs
 <button type="button" onclick={() => carousel?.goTo(0)}>First slide</button>
 ```
 
-Each entry in the children array is one logical slide. An opaque snippet also
-forms a single slide. Its internal DOM stays opaque. Use items for multiple
-snippets with metadata. Each entry supplies children, class, attributes, and
-width for the original child div. Items takes precedence over children.
-VariableWidth needs numeric width, including in SSR. Rows and slidesPerRow
-are grouped before creating clones. As in Slick, grouping gives the child
-its own width and display styles. Set custom content style inside the snippet.
-Clones create independent snippet instances, so use DOM IDs that allow repetition.
+Each entry in the `children` array is one slide before grouping. A snippet
+passed as `children` forms one slide with its content inside the default `div`.
+`items` takes precedence over `children` and accepts a `CarouselSlideItem` for
+each authored child. An item can supply a native `tag` and its attributes or a
+`root` snippet that receives the resolved `{ class, style, tabindex }` and a
+snippet for the item's content. The default item tag is `div`.
+
+Slick groups `rows` and `slidesPerRow` before creating clones. It applies
+`tabindex="-1"` and the grouped width and display styles to each child while
+keeping its native tag and other attributes. Responsive `unslick` renders the
+original tags, styles, and tab order. A custom root can use its authored tab
+index when the supplied `tabindex` is undefined. Each clone has its own DOM
+nodes, native form values, and element attachments. Generate unique IDs inside
+a root snippet when a slide needs IDs. Set numeric item `width` for
+`variableWidth` with SSR.
+
+[React item measurements](../../../tests/reference/ant-design-carousel-native-items-reference.json) ·
+[Browser and hydration](../../../tests/browser/carousel/carousel-native-items.spec.ts) ·
+[Package SSR](../../../tests/package/carousel/carousel-native-items.ssr.test.ts)
 
 Dots and infinite are enabled by default. Arrows, draggable, autoplay, and
 waitForAnimate are disabled. Speed defaults to 500ms. Effect="fade" enables

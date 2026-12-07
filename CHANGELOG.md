@@ -28,6 +28,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support value-producing Breadcrumb items and native menu triggers for passive content.
 - Support computed Carousel paging buttons and dot lists with the original navigation commands.
 - Support native elements and value-producing renderers for Carousel arrows.
+- Preserve authored Carousel item tags and support custom roots with Slick layout props.
 
 ## [0.1.6]
 

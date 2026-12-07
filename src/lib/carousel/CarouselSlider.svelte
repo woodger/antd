@@ -1,16 +1,11 @@
-<script module lang="ts">
-  // Void arrow elements need a childless template for both SSR and hydration.
-  const voidArrowTags = new Set([
-    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'
-  ]);
-</script>
-
 <script lang="ts">
   // Renders the track, clones, dots, and arrows from Carousel's calculations. Custom elements
   // receive the existing navigation commands.
   import { untrack } from 'svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import CarouselContent from './CarouselContent.svelte';
+  import CarouselItemView from './CarouselItemView.svelte';
+  import { isCarouselVoidElement } from './carousel.dom';
   import {
     carouselCanGoNext,
     carouselDotItems,
@@ -179,7 +174,7 @@
     <svg {...element.attributes} {...slickAttributes}>
       <CarouselContent value={element.children} />
     </svg>
-  {:else if voidArrowTags.has(tag)}
+  {:else if isCarouselVoidElement(tag)}
     <svelte:element this={tag} {...element.attributes} {...slickAttributes} />
   {:else}
     <svelte:element this={tag} {...element.attributes} {...slickAttributes}>
@@ -255,11 +250,7 @@
           {#if item.loaded}
             {#each groups[item.item].rows as row}
               <div>{#each row as child}
-                <div {...child.attributes} tabindex="-1" class={child.class}
-                  style={`width:${100 / settings.slidesPerRow}%;`
-                    + `display:inline-block`}>
-                  <CarouselContent value={child.children} />
-                </div>
+                <CarouselItemView item={child} slidesPerRow={settings.slidesPerRow} />
               {/each}</div>
             {/each}
           {/if}

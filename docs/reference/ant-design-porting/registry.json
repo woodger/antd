@@ -22287,6 +22287,7 @@
         "src/lib/carousel/Carousel.svelte",
         "src/lib/carousel/CarouselSlider.svelte",
         "src/lib/carousel/CarouselContent.svelte",
+        "src/lib/carousel/CarouselItemView.svelte",
         "src/lib/carousel/carousel.types.ts",
         "src/lib/carousel/carousel-settings.engine.ts",
         "src/lib/carousel/carousel.engine.ts",
@@ -22303,6 +22304,10 @@
         "tests/browser/carousel/carousel-dots-renderer.spec.ts",
         "tests/browser/fixtures/ant-design-carousel-dots-renderer-capture.mjs",
         "tests/reference/ant-design-carousel-dots-renderer-reference.json",
+        "tests/browser/carousel/carousel-native-items.spec.ts",
+        "tests/browser/fixtures/ant-design-carousel-native-items-capture.mjs",
+        "tests/reference/ant-design-carousel-native-items-reference.json",
+        "tests/package/carousel/carousel-native-items.ssr.test.ts",
         "tests/browser/style/carousel-css-object.spec.ts",
         "tests/browser/fixtures/ant-design-carousel-css-object-reference.json",
         "tests/package/style/carousel-css-object.ssr.test.ts",
@@ -22429,6 +22434,18 @@
           "note": "SSR использует исходные процентные/variable-width смещения и lazy placeholders без DOM, timers, callbacks или media listeners. При unmount очищаются animation/autoplay/progressive/resize timers, observers, image/touch listeners и refs; сохранённые методы не публикуют поздние события. Изображения проверяются после обновления children даже при прежнем количестве слайдов."
         },
         {
+          "id": "native-slide-items",
+          "title": "Нативные и составные дочерние элементы слайдов",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-carousel-native-items-reference.json",
+            "tests/browser/carousel/carousel-native-items.spec.ts",
+            "tests/package/carousel/carousel-native-items.ssr.test.ts"
+          ],
+          "note": "Items сохраняют нативный тег или передают props группировки root snippet. Slick переопределяет стиль и tabindex в группах. Responsive unslick восстанавливает исходный стиль и tab order. Два захвата React сверяют DOM, действия, независимые черновики, refs и SSR-геометрию. Отдельная строгая гидратация проверяет фокус и введённые до запуска клиента значения."
+        },
+        {
           "id": "svelte-content-refs",
           "title": "React children and instance boundary and Svelte snippets with typed refs",
           "state": "partial",
@@ -22437,7 +22454,7 @@
             "tests/package/carousel/carousel.ssr.test.ts",
             "tests/browser/carousel/carousel.spec.ts"
           ],
-          "note": "Items описывают исходный child div и его content/width/attributes; children принимает один snippet либо массив логических слайдов. Непрозрачный snippet не разбирается и не клонируется как React virtual tree; каждый clone получает собственный экземпляр snippet. Snippets стрелок и точек применяют переданные props явно. InnerSlider — typed adapter вместо React class; в responsive unslick отсутствует."
+          "note": "Children принимает один snippet либо массив исходных слайдов. Непрозрачный snippet из children остаётся содержимым слайда. Items задают нативный элемент или составной root snippet с props группировки. Каждый clone получает собственный экземпляр snippet. InnerSlider — typed adapter вместо React class; в responsive unslick отсутствует."
         },
         {
           "id": "component-theme-tokens",
