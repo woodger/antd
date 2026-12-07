@@ -2,6 +2,9 @@
   // Coordinates Drawer's native dialog, mask, and content visibility. Close requests go through the
   // owner's callbacks.
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
+  import RenderContent from '../RenderContent.svelte';
+  import DialogPanelContent from '../dialog/DialogPanelContent.svelte';
+  import type { DialogPanelNodeProps } from '../dialog/dialog-panel.types';
   import DrawerPanel from './DrawerPanel.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getDrawerPrefixCss } from './drawer-prefix.engine';
@@ -150,6 +153,19 @@
     onfocusin: props.onfocusin
   });
   let renderContent = $derived(open || closing || forceRender || mounted && !destroyOnHidden);
+  const sectionProps = $derived<DialogPanelNodeProps>({
+    ...sectionEvents,
+    class: [config.drawer?.class, classes.section].filter(Boolean).join(' '),
+    style: styles.section,
+    children: sectionContent
+  });
+  const computedSection = $derived.by(() => {
+    if (!drawerRender || typeof drawerRender === 'function' || (!open && !renderContent)) {
+      return undefined;
+    }
+
+    return drawerRender.render(section, sectionProps);
+  });
   const movingOrVisibleMask = $derived(
     open && interaction.mask.enabled || maskRequested || Boolean(maskCss.phase)
   );
@@ -470,6 +486,32 @@
   }
 </style>
 
+{#snippet sectionContent()}<DrawerPanel {props} prefix={componentPrefix} {titleId} {requestClose} />{/snippet}
+
+{#snippet sectionElement({
+  children, class: sectionClass, style, ontransitionend, onanimationend, ...attributes
+}: DialogPanelNodeProps)}
+  <div {...attributes} data-ant-drawer-section class={[`${componentPrefix}-section`, sectionClass]}
+    style={inlineStyleText(style) || undefined}
+    {@attach bindPanel} {@attach watermarkPanel}
+    ontransitionend={event => {
+      runtime?.end('panel', event);
+      ontransitionend?.(event);
+    }}
+    onanimationend={event => {
+      runtime?.end('panel', event);
+      onanimationend?.(event);
+    }}>
+    {#if children === sectionContent}{@render sectionContent()}
+    {:else}<RenderContent value={children} />{/if}
+  </div>
+{/snippet}
+
+{#snippet section()}{@render sectionElement(sectionProps)}{/snippet}
+{#snippet copySection(attributes: DialogPanelNodeProps)}
+  {@render sectionElement({ ...sectionProps, ...attributes })}
+{/snippet}
+
 <!-- The keyed range contains only the dialog being moved. The head style anchors stay outside. -->
 <NoCompactStyle>
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`drawer-prefix:${componentPrefix}`} />{/if}{#key container.key}<dialog
@@ -518,16 +560,8 @@
         resizing && `${componentPrefix}-resizable-dragger-dragging`,
         classes.dragger
       ]} style={inlineStyleText(styles.dragger) || undefined} {@attach connectResizeHandle}></div>{/if}
-      {#snippet section()}
-        <div {...sectionEvents} data-ant-drawer-section
-          class={[`${componentPrefix}-section`, config.drawer?.class, classes.section]}
-          style={inlineStyleText(styles.section) || undefined} {@attach bindPanel} {@attach watermarkPanel}
-          ontransitionend={event => runtime?.end('panel', event)}
-          onanimationend={event => runtime?.end('panel', event)}>
-          <DrawerPanel {props} prefix={componentPrefix} {titleId} {requestClose} />
-        </div>
-      {/snippet}
-      {#if drawerRender}{@render drawerRender(section)}
+      {#if typeof drawerRender === 'function'}{@render drawerRender(section)}
+      {:else if drawerRender}<DialogPanelContent value={computedSection} copy={copySection} />
       {:else}{@render section()}{/if}
     {/if}
   </div>

@@ -161,12 +161,17 @@ The Drawer boundary clears the outer `Form.Item` status and
 validation indicator. A local `Form.Item` and an explicit field
 `status` set styling within the panel. [Ant Design 6.6.8 comparison](../../../tests/browser/dialog/dialog-form-style.spec.ts)
 
-`drawerRender` receives a section Snippet to wrap or replace.
-Drawer still owns the mask, sliding wrapper, and resize handle.
+`drawerRender` accepts a section Snippet or an object with
+`render(original, props)`. The method receives the original section
+Snippet and its attributes. Return nested content or `{ panel: attributes }`
+to patch a copy. A supplied `style` or `children` replaces that field.
+The generated section class stays when a copy supplies its own class.
+The renderer applies updates while the section stays mounted after closing.
+Drawer owns the mask, sliding wrapper, and resize handle.
 If the replacement removes the title, name the dialog with
 `aria-label` or `aria-labelledby`. `bind:panelRef` receives the
 section `HTMLDivElement` at mount and clears to `undefined` when
-the section is removed.
+the section is removed. [React measurements](../../../tests/reference/ant-design-dialog-panel-render-reference.json)
 
 ```svelte
 {#snippet decorate(section)}

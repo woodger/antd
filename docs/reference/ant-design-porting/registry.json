@@ -29564,6 +29564,23 @@
           "note": "Два совпавших UMD-прогона Ant Design 6.6.8 покрывают 24 профиля и 48 кадров. Отдельные два прогона подтверждают приоритет transform и opacity в четырёх состояниях перехода и порядок afterOpenChange. Кнопка учитывает logical placement, disabled, locale/ARIA и приоритет иконок. Loading заменяет тело активным Skeleton из пяти строк. drawerRender переиспользует или заменяет секцию, bind:panelRef следует её lifecycle. Semantic callbacks получают props оболочки и содержимого раздельно. CSS declarations, snippets и bindable ref следуют публичным контрактам Svelte. Прежние class/style остаются на нативном dialog; ConfigProvider.drawer.class/style оформляют секцию. С CSS-объектами проверены все слоты и восстановление значений провайдера при обновлении. После строгой гидратации обновления сохраняют редактор, текст, выделение и фокус. Проверены RTL, custom prefix, forceRender, destroyOnHidden и строгая гидратация."
         },
         {
+          "id": "computed-drawer-render",
+          "title": "Computed Drawer sections and configurable panel copies",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/drawer/Drawer.svelte",
+            "src/lib/drawer/drawer.types.ts",
+            "src/lib/dialog/dialog-panel.types.ts",
+            "tests/browser/fixtures/ant-design-dialog-panel-render-capture.mjs",
+            "tests/reference/ant-design-dialog-panel-render-reference.json",
+            "tests/browser/dialog/dialog-panel-render.spec.ts",
+            "tests/package/dialog/dialog-panel-render.ssr.test.ts",
+            "docs/reference/components/drawer.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 and rc-drawer 1.4.2 captures cover lazy, forced, and destroyed sections. Computed copies preserve section content and accept replacement attributes, style, or children. Retained sections apply hidden updates and keep the same editor and draft. Full replacement releases the native section ref and still closes on Escape, with focus restored to the opener. Native SSR renders an already-open or forced section. React defers its portal and renderer until the browser."
+        },
+        {
           "id": "panel-dom",
           "title": "Содержимое, DOM-атрибуты и события секции",
           "state": "supported",
@@ -30554,6 +30571,23 @@
             "tests/package/modal/modal-actions.ssr.test.ts"
           ],
           "note": "Два независимых прогона 41 профиля UMD 6.6.8 проверяют okType, подписи, button props, порядок действий, футер, aria и disabled закрытия, настройки иконок и локальные close callbacks. Svelte использует snippets для штатной группы и отдельных кнопок, сохраняет вызовы onOk/onCancel без аргумента у обычного Modal и разрешает handle при запросе закрытия. Сохранён нативный disabled при loading. Наследуемый componentDisabled в футере обычного Modal сбрасывается. Проверены update действий и фокуса, ссылка с нативным событием, повторное нажатие при Promise, SSR и гидратация."
+        },
+        {
+          "id": "computed-modal-render",
+          "title": "Computed Modal containers and configurable panel copies",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/modal/Modal.svelte",
+            "src/lib/modal/modal.types.ts",
+            "src/lib/dialog/dialog-panel.types.ts",
+            "tests/browser/fixtures/ant-design-dialog-panel-render-capture.mjs",
+            "tests/reference/ant-design-dialog-panel-render-reference.json",
+            "tests/browser/dialog/dialog-panel-render.spec.ts",
+            "tests/package/dialog/dialog-panel-render.ssr.test.ts",
+            "docs/reference/components/modal.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 and rc-dialog 1.10.0 captures cover lazy, forced, and destroyed containers, attribute and style replacement, hidden updates, and Escape after full replacement. A retained lazy container evaluates the latest renderer while displaying the last visible result. A forced container applies hidden updates. Native SSR renders an already-open or forced container, and strict hydration retains the original panel. Contextual and static confirmations keep their actions and close lifecycle with a computed copy."
         },
         {
           "id": "modal-semantic-dom",

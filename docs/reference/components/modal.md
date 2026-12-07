@@ -170,9 +170,10 @@ preserve DOM, drafts, selection, and focus.
 ## Mounting and transition completion
 
 Without mount settings, Modal renders a closed dialog and
-its content, including in SSR. Ant Design 6.6.8 mounts an
-ordinary Modal at first open. Svelte `forceRender={false}`
-enables that lazy mode. `forceRender={true}` mounts the panel
+its ordinary or Snippet content, including in SSR. A computed
+`modalRender` waits for the first open, as in Ant Design 6.6.8.
+Svelte `forceRender={false}` enables lazy mounting for any content.
+`forceRender={true}` mounts the panel
 ahead of time. `destroyOnHidden` delays first mount until opening
 and removes the panel after hiding. With `forceRender={true}`,
 the panel is retained. Retaining it preserves DOM and drafts.
@@ -181,7 +182,10 @@ After removal, the next opening creates a new panel.
 A lazy panel retains its last authored title, body, close icon,
 footer, and action content while it stays mounted after closing.
 State inside mounted Snippets stays reactive. Eager panels continue
-to render new content while closed, including the Svelte default.
+to render new content while closed, including the Svelte default
+for ordinary and Snippet content. A lazy computed renderer continues
+to evaluate updates while closed. Its last visible result stays in the
+container until reopening.
 [React array measurements](../../../tests/browser/fixtures/ant-design-modal-arrays-reference.json)
 
 The panel scales from 0.2 to 1 on opening and reverses on close.
@@ -335,8 +339,14 @@ creates a DOM element beneath the panel. By default, the mask
 paints the backdrop and the wrapper receives clicks. The
 native dialog retains modality.
 
-`modalRender` receives the default container as a Snippet. It
-can wrap it or render custom content. `bind:panelRef` receives
+`modalRender` accepts a Snippet or an object with
+`render(original, props)`. The method receives the default container
+Snippet and its resolved attributes. It may return nested content or
+`{ panel: attributes }` to patch a copy of the container. A supplied
+`style` or `children` replaces that field on the copy. These settings
+also apply to contextual and static confirmations. [React measurements](../../../tests/reference/ant-design-dialog-panel-render-reference.json)
+
+`bind:panelRef` receives
 the `HTMLDialogElement` for the panel's lifetime. In a contextual
 confirmation, `panelRef` takes a callback and passes
 `undefined` when cleared. The confirmation's `body` slot styles

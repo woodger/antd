@@ -21,6 +21,8 @@
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { useWatermarkPanel } from '../watermark/watermark-context';
   import { createDialogContainer } from '../dialog/dialog-container.model.svelte.js';
+  import DialogPanelContent from '../dialog/DialogPanelContent.svelte';
+  import type { DialogPanelNodeProps, DialogPanelRenderResult } from '../dialog/dialog-panel.types';
   import { connectDialogFocus } from '../dialog/dialog-focus.dom';
   import { resolveDialogFocusable, resolveDialogMask } from '../dialog/dialog-interaction.engine';
   import { createModalMotion, type ModalMotionPart, type ModalMotionSettings }
@@ -181,10 +183,24 @@
   let maskMotion = $state.raw<CssMotionState>({});
   let transformOrigin = $state<string>();
   const maskLeaving = $derived(maskMotion.phase === 'leave');
-  // With no lifecycle options, eager SSR and mounting of closed snippets are preserved.
-  const preload = $derived(forceRender ?? (destroyOnHidden === undefined));
+  const modalRenderer = $derived(typeof modalRender === 'function' ? undefined : modalRender);
+  // У сниппетов сохраняется прежний eager SSR. Вычисляемый рендер ждёт открытия или forceRender.
+  const preload = $derived(forceRender ?? (destroyOnHidden === undefined && !modalRenderer));
   const renderPanel = $derived(open || presented || preload || (visited && !destroyOnHidden));
   const renderDialog = $derived(renderPanel || maskLeaving);
+  const panelNodeProps = $derived<DialogPanelNodeProps>({
+    class: [`${componentPrefix}-container`, classes.container].filter(Boolean).join(' '),
+    style: styles.container,
+    children: modalParts
+  });
+  const livePanel = $derived.by(() => ({
+    renderer: modalRender,
+    computed: Boolean(modalRenderer),
+    node: panelNodeProps,
+    content: modalRenderer && (open || renderPanel)
+      ? modalRenderer.render(modalContent, panelNodeProps)
+      : undefined
+  }));
   const authored = $derived({
     title,
     children,
@@ -198,20 +214,48 @@
     inheritedCancel: config.modal?.cancelButtonProps
   });
   let retained = $state.raw<typeof authored>();
+  let retainedPanel = $state.raw<typeof livePanel>();
   const cacheContent = $derived(!open && !preload && visited);
   const sections = $derived(cacheContent ? retained ?? authored : authored);
+  const panel = $derived(cacheContent && (modalRenderer || retainedPanel?.computed)
+    ? retainedPanel ?? livePanel
+    : livePanel);
   const hasTitle = $derived(!_renderSemanticContent
     && sections.title != null && sections.title !== false && sections.title !== '');
 
   $effect.pre(() => {
-    // A lazy retained panel keeps its last visible content. Mounted Snippet state stays live.
     if (!renderPanel) {
       retained = undefined;
+      retainedPanel = undefined;
     }
-    else if (!cacheContent) {
-      retained = captureContent();
+    else {
+      // Как в rc-dialog, рендер вычисляется и в скрытом состоянии, а показывается снимок.
+      const current = livePanel;
+      if (!cacheContent) {
+        retained = captureContent();
+        retainedPanel = { ...current, content: capturePanelContent(current.content) };
+      }
     }
   });
+
+  /** Кэширует состав результата и атрибуты копий без копирования Snippet. */
+  function capturePanelContent(value: DialogPanelRenderResult): DialogPanelRenderResult {
+    if (Array.isArray(value)) {
+      return value.map(capturePanelContent);
+    }
+    if (value && typeof value === 'object' && 'panel' in value) {
+      const props = { ...value.panel };
+      if (props.style && typeof props.style === 'object') {
+        props.style = inlineStyleText(props.style);
+      }
+      if (Array.isArray(props.children)) {
+        props.children = captureRenderContent(props.children);
+      }
+      return { panel: props };
+    }
+
+    return value;
+  }
 
   function captureContent(): typeof authored {
     const current = authored;
@@ -851,11 +895,7 @@
   ></div>
 {/snippet}
 
-{#snippet modalContent()}
-  <div data-ant-modal-container
-    class={[`${componentPrefix}-container`, classes.container]}
-    style={inlineStyleText(styles.container) || undefined}
-    {@attach modalRender ? undefined : watermarkPanel}>
+{#snippet modalParts()}
     {#if sections.close}
       <button type="button" data-ant-modal-close
         class={[`${componentPrefix}-close`, classes.close]}
@@ -905,7 +945,19 @@
         </ModalFooterScope>
       </div>
     {/if}
+{/snippet}
+
+{#snippet containerNode({ children, style, ...attributes }: DialogPanelNodeProps)}
+  <div {...attributes} data-ant-modal-container style={inlineStyleText(style) || undefined}
+    {@attach panel.renderer ? undefined : watermarkPanel}>
+    {#if children === modalParts}{@render modalParts()}
+    {:else}<RenderContent value={children} />{/if}
   </div>
+{/snippet}
+
+{#snippet modalContent()}{@render containerNode(panel.node)}{/snippet}
+{#snippet copyContainer(attributes: DialogPanelNodeProps)}
+  {@render containerNode({ ...panel.node, ...attributes })}
 {/snippet}
 
 <!-- The keyed range contains only the dialog being moved. The head style anchors stay outside. -->
@@ -964,9 +1016,10 @@
     {@attach listenForAnimationCancel}
     onanimationend={endPanelMotion}
     ontransitionend={endPanelMotion} ontransitioncancel={endPanelMotion}>
-    {#if modalRender}
+    {#if panel.renderer}
       <div data-ant-modal-render class={`${componentPrefix}-render`} {@attach watermarkPanel}>
-        {@render modalRender(modalContent)}
+        {#if typeof panel.renderer === 'function'}{@render panel.renderer(modalContent)}
+        {:else}<DialogPanelContent value={panel.content} copy={copyContainer} />{/if}
       </div>
     {:else}
       {@render modalContent()}

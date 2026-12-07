@@ -2,6 +2,7 @@ import type { Snippet } from 'svelte';
 import type { AriaAttributes, AriaRole, HTMLAttributes } from 'svelte/elements';
 import type { ButtonElementProps, ButtonType } from '../button/button.types';
 import type { DrawerFocusableConfig, DrawerMask, DrawerMaskConfig } from '../drawer/drawer.types';
+import type { DialogPanelRender } from '../dialog/dialog-panel.types';
 import type { GridResponsive } from '../grid/grid.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { GetContainer, Locale, RenderEmptyContent } from '../types';
@@ -48,7 +49,7 @@ export interface ModalSurfaceProps {
   bodyProps?: ModalPartProps;
   maskProps?: ModalPartProps;
   /** Receives the default container to wrap or replace it. */
-  modalRender?: Snippet<[content: Snippet]>;
+  modalRender?: DialogPanelRender;
 }
 
 /** Configured footer buttons with the same actions as with standard drawing. */

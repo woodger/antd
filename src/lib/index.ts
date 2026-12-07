@@ -1158,6 +1158,10 @@ export type {
   ModalWrapProps, ModalPartProps, ModalSurfaceProps, ModalLocale
 } from './modal/modal.types';
 export type { ConfigProviderProps } from './config-provider/ConfigProvider.svelte';
+export type {
+  DialogPanelRender, DialogPanelRenderer, DialogPanelRenderResult, DialogPanelOverride,
+  DialogPanelNodeProps
+} from './dialog/dialog-panel.types';
 export type { GlobalConfigProps } from './config-provider/config-provider-global';
 export type {
   WaveConfig,

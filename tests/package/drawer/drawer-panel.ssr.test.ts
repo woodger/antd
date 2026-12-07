@@ -2,7 +2,8 @@ import type { ComponentProps, Snippet } from 'svelte';
 import { render } from 'svelte/server';
 import { expect, expectTypeOf, it } from 'vitest';
 import {
-  ConfigProvider, Drawer, type DrawerClosable, type DrawerConfig, type DrawerSemantic
+  ConfigProvider, Drawer, type DialogPanelRenderer, type DrawerClosable,
+  type DrawerConfig, type DrawerSemantic
 } from '@woodger/antd';
 import registry from '../../porting-registry';
 import cssObjectReference from '../../browser/fixtures/ant-design-drawer-css-object-reference.json';
@@ -23,7 +24,7 @@ it('exports the verified Drawer close and semantic panel types', () => {
   expectTypeOf<ComponentProps<typeof Drawer>['classNames']>()
     .toEqualTypeOf<DrawerSemantic | undefined>();
   expectTypeOf<ComponentProps<typeof Drawer>['drawerRender']>()
-    .toEqualTypeOf<Snippet<[Snippet]> | undefined>();
+    .toEqualTypeOf<Snippet<[Snippet]> | DialogPanelRenderer | undefined>();
   expectTypeOf<ComponentProps<typeof Drawer>['panelRef']>()
     .toEqualTypeOf<HTMLDivElement | undefined>();
   expectTypeOf<ComponentProps<typeof ConfigProvider>['drawer']>()
