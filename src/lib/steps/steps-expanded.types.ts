@@ -1,9 +1,10 @@
-import type { Snippet } from 'svelte';
+import type { ComponentProps, Snippet } from 'svelte';
 import type StepIcon from './StepIcon.svelte';
 import type { StepsStatus } from './steps.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type {
   NormalizedStepsDataItem,
+  StepsDataContent,
   StepsDataItem,
   StepsSemanticSlots
 } from './steps-data.engine';
@@ -16,6 +17,27 @@ export interface StepsIconInfo {
   components: { Icon: typeof StepIcon; };
 }
 export type StepsIconRender = Snippet<[Snippet, StepsIconInfo]>;
+
+/** Props for a standard icon returned as part of value-producing content. */
+export type StepsIconProps = Omit<ComponentProps<typeof StepIcon>, 'children'> & {
+  children?: StepsIconContent;
+};
+
+export interface StepsIconNode {
+  readonly iconProps: StepsIconProps;
+}
+
+export type StepsIconContent = StepsDataContent | StepsIconNode | readonly StepsIconContent[];
+
+export interface StepsIconRendererInfo extends Omit<StepsIconInfo, 'components'> {
+  components: { Icon: (props?: StepsIconProps) => StepsIconNode; };
+}
+
+/** Produces an icon slot with the original icon and the current step metadata. */
+export interface StepsIconRenderer {
+  render(original: Snippet, info: StepsIconRendererInfo): StepsIconContent;
+}
+
 /** The internal display parameters of one Steps element. */
 export interface StepItemViewProps {
   prefixCls?: string;
@@ -34,7 +56,7 @@ export interface StepItemViewProps {
   panel?: boolean;
   inline?: boolean;
   percent?: number;
-  iconRender?: StepsIconRender;
+  iconRender?: StepsIconRender | StepsIconRenderer;
   ellipsis?: boolean;
   sourceKey?: string | number;
   onChoose?: (event: MouseEvent) => void;

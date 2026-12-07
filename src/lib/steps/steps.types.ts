@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { StepsDataContent, StepsDataItem, StepsSemanticSlots } from './steps-data.engine';
-import type { StepsType, StepsIconRender } from './steps-expanded.types';
+import type { StepsType, StepsIconRender, StepsIconRenderer } from './steps-expanded.types';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type StepsStatus = 'wait' | 'process' | 'finish' | 'error';
@@ -37,7 +37,7 @@ export interface StepsProps extends Omit<
   ellipsis?: boolean;
   /** @defaultValue 0 */
   offset?: number;
-  iconRender?: StepsIconRender;
+  iconRender?: StepsIconRender | StepsIconRenderer;
   classNames?: StepsSemanticSlots | ((info: { props: StepsProps; }) => StepsSemanticSlots);
   styles?: StepsSemanticSlots<CSSStyle>
     | ((info: { props: StepsProps; }) => StepsSemanticSlots<CSSStyle>);

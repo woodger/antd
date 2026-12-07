@@ -1,3 +1,12 @@
+<script module lang="ts">
+  import type { StepsIconNode, StepsIconProps } from './steps-expanded.types';
+
+  /** Defers mounting the standard icon until its content is rendered inside the step. */
+  function createStepIcon(props: StepsIconProps = {}): StepsIconNode {
+    return { iconProps: props };
+  }
+</script>
+
 <script lang="ts">
   import Tooltip from '../tooltip/Tooltip.svelte';
   import CloseOutlined from '../icon/CloseOutlined.svelte';
@@ -10,7 +19,7 @@
   import { stepsDataHasContent } from './steps-data.engine';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { encodeDomIdKey } from '../dom-id';
-  import type { StepItemViewProps } from './steps-expanded.types';
+  import type { StepItemViewProps, StepsIconContent } from './steps-expanded.types';
   let {
     prefixCls = 'ant-steps',
     item,
@@ -41,8 +50,12 @@
   const itemStyle = $derived(inlineStyleText(slots.item, localStyles.root, item.style));
   let iconItem = $derived.by(() => {
     const { originalKey: _originalKey, ...data } = item;
-    return { ...data, key: sourceKey, status };
+    return {
+      ...data, key: sourceKey, status,
+      ...(ellipsis ? { icon: ellipsisGlyph, class: `${prefixCls}-item-ellipsis` } : {})
+    };
   });
+  const iconInfo = $derived({ index, active, item: iconItem });
   let progress = $derived(!dot && !item.icon && status === 'process' && percent !== undefined);
   setStepsIcon({
     get prefixCls() {
@@ -105,9 +118,10 @@
   }
 </style>
 
+{#snippet ellipsisGlyph()}<EllipsisIcon />{/snippet}
 {#snippet originalIcon()}
   <StepIcon>
-    {#if ellipsis}<EllipsisIcon />
+    {#if ellipsis}{@render ellipsisGlyph()}
     {:else if dot || item.icon}<RenderContent value={item.icon} />
     {:else if status === 'finish'}<OutlinedIcon name="check" class={`${prefixCls}-item-icon-finish`} />
     {:else if status === 'error'}<CloseOutlined class={`${prefixCls}-item-icon-error`} />
@@ -123,6 +137,15 @@
     {/if}
   </StepIcon>
 {/snippet}
+{#snippet renderIconContent(content: StepsIconContent)}
+  {#if Array.isArray(content)}
+    {#each content as element}{@render renderIconContent(element)}{/each}
+  {:else if content && typeof content === 'object' && 'iconProps' in content}
+    {@const { children, ...props } = content.iconProps}
+    <StepIcon {...props}>{@render renderIconContent(children)}</StepIcon>
+  {:else if typeof content === 'function'}{@render content()}
+  {:else if typeof content !== 'boolean'}{content}{/if}
+{/snippet}
 {#snippet title()}
   {#if stepsDataHasContent(item.title)}<svelte:element this={composed ? 'div' : 'span'}
     data-ant-step-part="title" class={[`${prefixCls}-item-title`, classes.itemTitle, localClasses.title]}
@@ -137,10 +160,12 @@
 {#snippet tooltipContent()}<RenderContent value={item.content} />{/snippet}
 {#snippet wrapper()}
   <div data-ant-step-part="wrapper" class={[`${prefixCls}-item-wrapper`, classes.itemWrapper, localClasses.wrapper]} style={inlineStyleText(slots.itemWrapper, localStyles.wrapper)}>
-    {#if iconRender}{@render iconRender(
-        originalIcon,
-        { index, active, item: iconItem, components: { Icon: StepIcon } }
-      )}
+    {#if typeof iconRender === 'function'}
+      {@render iconRender(originalIcon, { ...iconInfo, components: { Icon: StepIcon } })}
+    {:else if iconRender}
+      {@render renderIconContent(iconRender.render(originalIcon, {
+        ...iconInfo, components: { Icon: createStepIcon }
+      }))}
     {:else}{@render originalIcon()}{/if}
     <div data-ant-step-part="section" class={[
         `${prefixCls}-item-section`,

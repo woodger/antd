@@ -5008,6 +5008,22 @@
           "note": "Native item buttons, rich inline Tooltip, root/item styles, iconRender через Snippet и components.Icon. Title/content принимают также число/boolean. Navigation arrow наследует colorTextDisabled активной темы с сохранением inline override. Deprecated direction/labelPlacement/progressDot и item.description удалены; текущие orientation/titlePlacement/type/iconRender/content сохранены."
         },
         {
+          "id": "icon-renderer-values",
+          "title": "Value-producing step icons and the standard Icon factory",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/steps/StepItem.svelte",
+            "src/lib/steps/steps-expanded.types.ts",
+            "tests/reference/ant-design-steps-icon-renderer-reference.json",
+            "tests/browser/steps/steps-icon-renderer.spec.ts",
+            "tests/package/steps/steps-icon-renderer.ssr.test.ts",
+            "tests/package/steps/steps-icon-renderer.types.ts",
+            "docs/reference/components/steps.md"
+          ],
+          "note": "Two matching React 6.6.8 captures cover nine browser frames and DOM-free SSR. Both forms receive real step indexes and ellipsis display positions, original keys, resolved status, and the synthetic glyph and class on collapsed items. A render method can return the original Snippet, scalar or nested content, or an Icon built with the current step's semantic styles. Zero renders as text and empty output leaves the step available. Native attachments follow the icon lifecycle. Strict hydration verifies the built icon and focused step keep their DOM nodes while prefix changes update class and style. Replacing or removing a step cleans up the attachment. Inline mode still omits the percentage icon."
+        },
+        {
           "id": "collapsed-progress",
           "title": "Initial, maxCount, percent, ellipsis и offset",
           "state": "supported",

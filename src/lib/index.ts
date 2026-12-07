@@ -873,7 +873,12 @@ export type {
   StepsSemanticSlots,
   StepsType,
   StepsIconInfo,
-  StepsIconRender
+  StepsIconRender,
+  StepsIconRenderer,
+  StepsIconRendererInfo,
+  StepsIconProps,
+  StepsIconNode,
+  StepsIconContent
 } from './steps/steps-expanded.types';
 export type { StepsLocale } from './types';
 export type {

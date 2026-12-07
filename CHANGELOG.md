@@ -24,6 +24,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support value-producing `Tabs.renderTabBar` with a configurable default bar.
 - Support value-producing pagination items, totals, and size changers, including Table pagers.
 - Support value-producing Tour indicators, actions, and step panels.
+- Support value-producing Steps icons with a configurable standard icon.
 
 ## [0.1.6]
 
