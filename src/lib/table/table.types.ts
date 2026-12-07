@@ -13,7 +13,7 @@ import type { PaginationSlots } from '../pagination/pagination.types';
 import type { RadioChangeEvent } from '../radio/radio.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { ComponentSize, RenderEmptyContent, TableLocale } from '../types';
+import type { ComponentSize, ContentRenderer, RenderEmptyContent, TableLocale } from '../types';
 
 export type TableKey = string | number;
 export type TableRowKey<Row extends object> = keyof Row | ((record: Row) => TableKey);
@@ -581,14 +581,16 @@ export interface TableChange<Row extends object> {
   currentDataSource: Row[];
 }
 
-type TableLocaleContentField = 'emptyText' | 'filterApply' | 'filterConfirm' | 'filterReset'
+type TableLocaleLabelField = 'filterApply' | 'filterConfirm' | 'filterReset'
   | 'filterEmptyText' | 'filterCheckAll' | 'selectionAll' | 'selectInvert' | 'selectNone';
 
-/** Local dictionary Table with accessibility strings and content based on Svelte snippets. */
+/** Local Table labels and contents of the empty cell. */
 export type TableLocaleOverrides =
-  Partial<Omit<TableLocale, TableLocaleContentField>>
-  & Partial<Record<TableLocaleContentField, RenderEmptyContent>>
+  Partial<Omit<TableLocale, TableLocaleLabelField | 'emptyText'>>
+  & Partial<Record<TableLocaleLabelField, RenderEmptyContent>>
   & {
+    /** A producer runs with no arguments when the empty cell uses this override. */
+    emptyText?: RenderEmptyContent | ContentRenderer;
     expand?: string;
     collapse?: string;
     triggerAsc?: string;

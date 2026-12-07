@@ -26107,13 +26107,15 @@
             "src/lib/table/TableFilterOptions.svelte",
             "src/lib/table/TableSelectionMenu.svelte",
             "tests/browser/fixtures/ant-design-table-locale-reference.json",
+            "tests/reference/ant-design-table-empty-producer-reference.json",
+            "tests/browser/fixtures/ant-design-table-empty-producer-capture.mjs",
             "tests/browser/table/table-locale.spec.ts",
             "tests/browser/table/table-column-layout-hydration.spec.ts",
             "tests/package/table/table-locale.ssr.test.ts",
             "tests/package/table/table-locale.types.ts",
             "docs/reference/components/table.md"
           ],
-          "note": "Два одинаковых прогона Ant Design 6.6.8 и rc-table 1.11.1 дают 52 состояния и 27 SSR-снимков. Локальный словарь наследует пропущенные поля. Проверены фильтр, поиск, раскрытие, сортировка, команды выбора с rich content, emptyText со строкой, 0, null, false, пустой строкой, массивом, undefined и snippet. Native сохраняет приоритет empty snippet, строковые доступные имена и ключ строки в имени раскрытия. Table использует truthy renderer fallback, Table.filter использует nullish fallback перед своим Empty. React показывает содержимое пустой ячейки при loading и явно переданном пустом массиве. Native выполняет согласованный loading-контракт и скрывает содержимое пустой ячейки. Проверены изоляция словаря, гидратация и сохранение активного редактора."
+          "note": "Два одинаковых прогона Ant Design 6.6.8 и rc-table 1.11.1 дают 52 состояния и 27 SSR-снимков. Локальный словарь наследует пропущенные поля. Проверены фильтр, поиск, раскрытие, сортировка, команды выбора с rich content, emptyText со строкой, 0, null, false, пустой строкой, массивом, undefined и snippet. Native сохраняет приоритет empty snippet, строковые доступные имена и ключ строки в имени раскрытия. Table использует truthy renderer fallback, Table.filter использует nullish fallback перед своим Empty. При loading=true и явном пустом массиве React показывает содержимое пустой ячейки. Native скрывает его согласно согласованному контракту. Два отдельных одинаковых прогона render() дают восемь состояний браузера и восемь SSR-снимков. Проверены пустой результат фильтра, переданный пустой массив при object loading, отсутствие вызова без данных во время загрузки, вызов без аргументов и undefined результата при локальном приоритете. React заранее вызывает provider для закрытого Table.filter. Svelte вызывает его при рендере пустого списка вариантов. Строгая гидратация сохраняет редактор, фокус, текст и выделение."
         },
         {
           "id": "popup-container",

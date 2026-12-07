@@ -1,6 +1,7 @@
 import '@woodger/antd/styles.css';
 import { hydrate } from 'svelte';
 import DefaultsFixture from './TableColumnDefaultsFixture.svelte';
+import EmptyProducerFixture from './TableEmptyProducerFixture.svelte';
 import Fixture from './TableColumnLayoutFixture.svelte';
 import LocaleFixture from './TableLocaleFixture.svelte';
 import PaginationFixture from './TablePaginationFixture.svelte';
@@ -17,6 +18,9 @@ const profileId = query.get('profile') ?? 'fixed-rtl';
 target.addEventListener('hydrate-table-column-layout', () => {
   if (query.has('table-locale')) {
     hydrate(LocaleFixture, { target, props: { profileId: 'body-snippet' }, recover: false });
+  }
+  else if (query.has('table-empty-producer')) {
+    hydrate(EmptyProducerFixture, { target, props: { profile: {} }, recover: false });
   }
   else if (query.has('pagination')) {
     hydrate(PaginationFixture, { target, props: { profileId: 'live' }, recover: false });

@@ -195,10 +195,14 @@ inside Empty. `undefined` uses the Empty dictionary.
 Empty cell content resolves from the `empty` Snippet, then
 `locale.emptyText`, then `ConfigProvider.renderEmpty('Table')` and
 simple Empty. Local `emptyText` replaces the full cell contents
-and can be a string, number, Snippet, or nested array. `0` renders
-as text. `null`, `false`, `''`, and `[]` leave the cell empty.
-`undefined` falls through. Empty cell display while waiting
-depends on loading mode and whether `dataSource` is supplied.
+and can be a string, number, Snippet, nested array, or object with a
+`render()` method. Table calls the method with no arguments when it
+uses this empty cell, including after a filter removes every row.
+`0` renders as text. `null`, `false`, `''`, and `[]` leave the cell
+empty. The method can also return `undefined` for an empty cell.
+An omitted or `undefined` `emptyText` uses the shared renderer.
+Empty cell display while waiting depends on loading mode and whether
+`dataSource` is supplied.
 [Loading](#loading)
 
 ```svelte
@@ -216,6 +220,11 @@ The comparison covers 52 browser states and 27 server snapshots
 from Ant Design 6.6.8. Locale updates preserve the open filter,
 search query, draft, and focus. [React snapshots](../../../tests/browser/fixtures/ant-design-table-locale-reference.json) ·
 [Chromium](../../../tests/browser/table/table-locale.spec.ts) · [Hydration](../../../tests/browser/table/table-column-layout-hydration.spec.ts) · [SSR](../../../tests/package/table/table-locale.ssr.test.ts)
+
+The `render()` comparison covers eight browser states and eight server
+snapshots. Strict hydration preserves an editor returned by the method,
+including its focus, draft, and selection when the empty description changes.
+[Computed empty-state snapshots](../../../tests/reference/ant-design-table-empty-producer-reference.json)
 
 ## Pagination settings
 

@@ -32,7 +32,9 @@ a Svelte snippet for markup. [RenderEmptyContent return types](../../src/lib/typ
 In Select, TreeSelect, Cascader, and Mentions, any local value other than `undefined`
 takes precedence without calling the global callback. `notFoundContent` accepts
 `RenderEmptyContent`, including nested readonly arrays with snippets and numbers.
-Table uses its `empty` snippet before `locale.emptyText`. [Table locale](components/table.md#table-locale)
+Table uses its `empty` snippet before `locale.emptyText`. The locale field
+accepts an object with a `render()` method for computed cell contents.
+[Table locale](components/table.md#table-locale)
 
 For most consumers, a global callback result of null, undefined, false, 0, or an
 empty string selects the upstream preset. True and an empty array are truthy and

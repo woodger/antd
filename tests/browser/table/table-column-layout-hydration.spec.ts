@@ -198,3 +198,38 @@ test('Table hydrates the editor from locale.emptyText and keeps it through local
     ])).toEqual([2, 9]);
   }
 );
+
+test('Table hydrates the editor returned by locale.emptyText and updates around it', async ({ page }) => {
+  const entry = new URL('../fixtures/table-column-layout.server.ts', import.meta.url);
+  const { renderTableEmptyProducer } = await server.ssrLoadModule(fileURLToPath(entry));
+  const { body, head } = renderTableEmptyProducer();
+  await page.goto('/select-components-hydration.html?table-empty-producer');
+  await page.addScriptTag({ type: 'module', url: '/table-column-layout.client.ts' });
+  const container = page.locator('#root');
+  await expect(container).toHaveAttribute('data-hydration-ready', 'true');
+  await container.evaluate((root, { head, body }) => {
+    document.head.insertAdjacentHTML('beforeend', head);
+    root.innerHTML = body;
+  }, { body, head });
+  const editor = container.getByRole('textbox', { name: 'Empty draft' });
+  const original = await editor.elementHandle();
+
+  try {
+    await editor.fill('Draft before hydration');
+    await editor.evaluate((input: HTMLInputElement) => input.setSelectionRange(2, 7));
+    await container.dispatchEvent('hydrate-table-column-layout');
+    await expect(container).toHaveAttribute('data-hydrated', 'true');
+    await container.getByRole('button', { name: 'Rename empty result' }).dispatchEvent('click');
+
+    await expect(container.locator('.ant-table-placeholder td')).toHaveText('Renamed result 0');
+    await expect(editor).toBeFocused();
+    await expect(editor).toHaveValue('Draft before hydration');
+    expect(await editor.evaluate((input, before) => input === before, original)).toBe(true);
+    expect(await editor.evaluate((input: HTMLInputElement) => [
+      input.selectionStart, input.selectionEnd
+    ])).toEqual([2, 7]);
+  }
+  finally {
+    await original.dispose();
+  }
+});

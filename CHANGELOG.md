@@ -19,6 +19,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support value-producing Table title and footer panels and summary rows.
 - Support value-producing Table expansion controls and detail rows.
 - Support value-producing Table column titles, sort and filter icons, and filter panels.
+- Support computed empty-cell content in `Table.locale.emptyText`.
 
 ## [0.1.6]
 

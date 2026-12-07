@@ -1,5 +1,6 @@
 import { render } from 'svelte/server';
 import DefaultsFixture from './TableColumnDefaultsFixture.svelte';
+import EmptyProducerFixture from './TableEmptyProducerFixture.svelte';
 import Fixture from './TableColumnLayoutFixture.svelte';
 import LocaleFixture from './TableLocaleFixture.svelte';
 import PaginationFixture from './TablePaginationFixture.svelte';
@@ -28,4 +29,9 @@ export function renderTablePagination() {
 /** Prepares an empty cell with an editor from a local vocabulary. */
 export function renderTableLocale() {
   return render(LocaleFixture, { props: { profileId: 'body-snippet' } });
+}
+
+/** Supplies the editor produced by locale.emptyText before hydration. */
+export function renderTableEmptyProducer() {
+  return render(EmptyProducerFixture, { props: { profile: {} } });
 }

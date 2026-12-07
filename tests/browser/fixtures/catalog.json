@@ -2663,6 +2663,11 @@
     "root": "table-locale-fixture"
   },
   {
+    "id": "table-empty-producer",
+    "module": "./TableEmptyProducerFixture.svelte",
+    "root": "table-empty-producer"
+  },
+  {
     "id": "table-loading",
     "module": "./TableLoadingFixture.svelte",
     "root": "table-loading-fixture"
