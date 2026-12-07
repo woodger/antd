@@ -55,6 +55,7 @@ export { getPaginationState } from './pagination/pagination.engine';
 export type {
   ImagePreviewGroupProps,
   ImagePreviewGroupConfig,
+  ImagePreviewCountRenderer,
   ImagePreviewGroupItem,
   ImagePreviewGroupSemanticProps
 } from './image/image-preview-group.types';
@@ -81,7 +82,14 @@ export type {
   ImageTransformAction,
   ImageInfo,
   ImagePreviewActions,
-  ImagePreviewRenderInfo
+  ImagePreviewRenderInfo,
+  ImagePreviewImageRenderInfo,
+  ImagePreviewImageRenderer,
+  ImagePreviewActionsRenderer,
+  ImagePreviewImageRenderResult,
+  ImagePreviewActionsRenderResult,
+  ImagePreviewImageNodeProps,
+  ImagePreviewActionsNodeProps
 } from './image/image.types';
 export { default as Mentions } from './mentions/mentions.component';
 export { getMentions } from './mentions/mentions.engine';

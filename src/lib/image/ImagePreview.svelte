@@ -6,12 +6,18 @@
     ImageElementData,
     ImageInfo,
     ImagePopupSlots,
+    ImagePreviewActionsNodeProps,
+    ImagePreviewActionsRenderResult,
     ImagePreviewIcons,
     ImagePreviewConfig,
+    ImagePreviewImageNodeProps,
+    ImagePreviewImageRenderInfo,
+    ImagePreviewImageRenderResult,
     ImagePreviewRenderInfo,
     ImageTransform,
     ImageTransformAction
   } from './image.types';
+  import type { ImagePreviewGroupConfig } from './image-preview-group.types';
   import type { ResolvedImagePreviewAppearance } from './image-semantic.engine';
   import { initialImageTransform, zoomImage, type ImagePoint } from './image-preview.engine';
   import {
@@ -22,7 +28,6 @@
   import {
     connectImagePreviewMotion, type ImagePreviewMotionFrame, type ImagePreviewMotionSettings
   } from './image-preview-motion.dom';
-  import { checkImageSource } from './image-status.dom';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { createDialogContainer } from '../dialog/dialog-container.model.svelte.js';
@@ -34,6 +39,7 @@
   import { getPopupActiveElement } from '../popup/popup.dom';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
+  import ImagePreviewPicture from './ImagePreviewPicture.svelte';
   import { defaultImagePreviewIcons } from './ImagePreviewIcons.svelte';
 
   type PreviewOperation = Exclude<keyof ImagePreviewIcons, 'close'>;
@@ -79,13 +85,14 @@
     count?: number;
     group?: boolean;
     onChange?: (next: number, previous: number) => void;
-    countRender?: import('svelte').Snippet<[number, number]>;
+    countRender?: ImagePreviewGroupConfig['countRender'];
   } = $props();
   const context = useConfig();
   const artwork = $derived<ImagePreviewIcons>(customIcons ?? (context.direction === 'rtl'
     ? { ...defaultImagePreviewIcons, prev: defaultImagePreviewIcons.next, next: defaultImagePreviewIcons.prev }
     : defaultImagePreviewIcons));
   const showSwitch = $derived(group && count > 1);
+  const showCount = $derived(group && count >= 1);
   let previewPrefix = $derived(customizePreviewPrefix ?? `${imagePrefix}-preview`);
   const componentTheme = useComponentTheme('Image');
   const design = useDesignTokenContext();
@@ -109,12 +116,10 @@
   }));
   let dialog = $state<HTMLDialogElement>();
   let element = $state<HTMLImageElement>();
+  const pictures = new Set<HTMLImageElement>();
   let mounted = $state(false);
   let transform = $state.raw(initialImageTransform());
   let moving = $state(false);
-  let failed = $state(false);
-  let originalSource = $derived(image.url);
-  let source = $derived(failed && fallback ? fallback : originalSource);
   let focusTrap = $derived(preview.focusTrap !== false);
   let min = $derived(preview.minScale ?? 1);
   let max = $derived(preview.maxScale ?? 50);
@@ -135,16 +140,6 @@
   $effect(() => {
     if (open)
       mounted = true;
-  });
-  $effect(() => {
-    const source = originalSource;
-    if (!dialog) {
-      return;
-    }
-    failed = false;
-    return checkImageSource(source, dialog.ownerDocument, () => {
-      failed = true;
-    });
   });
   $effect(() => {
     const next = open;
@@ -412,6 +407,49 @@
       });
     });
   }
+
+  /** Жесты работают с последним смонтированным изображением, включая его копию. */
+  function attachImage(node: HTMLImageElement) {
+    pictures.add(node);
+    element = node;
+
+    return () => {
+      pictures.delete(node);
+      if (element === node) {
+        element = [...pictures].at(-1);
+      }
+    };
+  }
+
+  const imageRender = $derived(preview.imageRender);
+  const actionsRender = $derived(preview.actionsRender);
+  const imageInfo = $derived<ImagePreviewImageRenderInfo>({
+    transform, image, ...(group ? { current } : {})
+  });
+  const imageNode = $derived.by<ImagePreviewImageNodeProps>(() => {
+    const { x, y, scale, rotate, flipX, flipY } = transform;
+    const scaleX = flipX ? -scale : scale;
+    const scaleY = flipY ? -scale : scale;
+    const placement = `translate3d(${x}px,${y}px,0) scale3d(${scaleX},${scaleY},1)`;
+
+    return {
+      ...imageAttributes,
+      src: image.url,
+      alt: image.alt,
+      draggable: false,
+      class: [`${previewPrefix}-img`, moving && 'moving'].filter(Boolean).join(' '),
+      fallback,
+      style: {
+        transform: `${placement} rotate(${rotate}deg)`,
+        transitionDuration: switching ? '0s' : undefined
+      }
+    };
+  });
+  const actionsNode = $derived<ImagePreviewActionsNodeProps>({
+    class: [`${previewPrefix}-actions`, classNames?.actions].filter(Boolean).join(' '),
+    style: styles?.actions
+  });
+
   let info = $derived<ImagePreviewRenderInfo>({
     icons: {
       prevIcon: showSwitch ? prevIcon : undefined,
@@ -435,12 +473,35 @@
       onRotateRight: () => update({ rotate: transform.rotate + 90 }, 'rotateRight'),
       onZoomOut: () => zoom(1 / (1 + (preview.scaleStep ?? 0.5)), 'zoomOut'),
       onZoomIn: () => zoom(1 + (preview.scaleStep ?? 0.5), 'zoomIn'),
-      onClose: requestClose,
       onReset: () => {
         cancelFrame();
         reset('reset');
-      }
+      },
+      onClose: requestClose
     }
+  });
+  const computedImage = $derived.by(() => {
+    if ((!open && !mounted) || !imageRender || typeof imageRender === 'function') {
+      return undefined;
+    }
+
+    return imageRender.render(defaultImage, imageInfo, imageNode);
+  });
+  const footer = $derived.by(() => {
+    // Переход к закрытому viewer обновляет рендеры до окончания фазы закрытия.
+    if (!open && !mounted) {
+      return undefined;
+    }
+
+    const renderInfo = info;
+    const progress = showCount && countRender && typeof countRender !== 'function'
+      ? countRender.render(renderInfo.current + 1, renderInfo.total)
+      : undefined;
+    const actions = actionsRender && typeof actionsRender !== 'function'
+      ? actionsRender.render(defaultActions, renderInfo, actionsNode)
+      : undefined;
+
+    return { progress, actions };
   });
 </script>
 
@@ -465,32 +526,19 @@
   .image-preview-dialog.image-preview-fade-start {
     transition-property: none;
   }
-  [data-ant-image-preview-img] { touch-action: none; }
-  [data-ant-image-preview-img].moving { transition-duration: 0s; }
   [data-ant-image-preview-action]:focus-visible {
     outline: 2px solid var(--ant-color-primary);
     outline-offset: 2px;
   }
-  @media (prefers-reduced-motion: reduce) { .image-preview-dialog [data-ant-image-preview-img] { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .image-preview-dialog :global([data-ant-image-preview-img]) {
+      transition: none;
+    }
+  }
 </style>
 
 {#snippet defaultImage()}
-  {#key source}<img {...imageAttributes} data-ant-image-preview-img bind:this={element} src={source || undefined} alt={image.alt} draggable="false" class={[`${previewPrefix}-img`, moving && 'moving']}
-    style={`transform:translate3d(${transform
-        .x}px,${transform
-          .y}px,0) scale3d(${transform
-            .flipX
-            ? '-'
-            : ''}${transform.scale},${transform.flipY
-              ? '-'
-              : ''}${transform.scale},1) rotate(${transform.rotate}deg);`
-      + `${switching
-                ? 'transition-duration:0s;'
-                : ''}`}
-    onerror={event => {
-        if (event.currentTarget === element)
-          failed = true;
-      }} />{/key}
+  <ImagePreviewPicture props={imageNode} {attachImage} />
 {/snippet}
 {#snippet actionButton(action: PreviewOperation, perform: () => void, disabled = false)}
   {@const glyph = artwork[action]}
@@ -510,13 +558,28 @@
 {#snippet rotateRightIcon()}{@render actionButton('rotateRight', info.actions.onRotateRight)}{/snippet}
 {#snippet zoomOutIcon()}{@render actionButton('zoomOut', info.actions.onZoomOut, transform.scale <= min)}{/snippet}
 {#snippet zoomInIcon()}{@render actionButton('zoomIn', info.actions.onZoomIn, transform.scale === max)}{/snippet}
-{#snippet defaultActions()}
-  <div class={[`${previewPrefix}-actions`, classNames?.actions]}
-    style={inlineStyleText(styles?.actions) || undefined}>
-    {@render flipYIcon()}{@render flipXIcon()}
-    {@render rotateLeftIcon()}{@render rotateRightIcon()}
-    {@render zoomOutIcon()}{@render zoomInIcon()}
+{#snippet toolbar(props: ImagePreviewActionsNodeProps)}
+  {@const { style, children, ...attributes } = props}
+  <div {...attributes} style={inlineStyleText(style) || undefined}>
+    {#if Object.hasOwn(props, 'children')}
+      <RenderContent value={children} />
+    {:else}
+      {@render flipYIcon()}{@render flipXIcon()}
+      {@render rotateLeftIcon()}{@render rotateRightIcon()}
+      {@render zoomOutIcon()}{@render zoomInIcon()}
+    {/if}
   </div>
+{/snippet}
+{#snippet defaultActions()}{@render toolbar(actionsNode)}{/snippet}
+{#snippet rendererOutput(node: ImagePreviewImageRenderResult | ImagePreviewActionsRenderResult)}
+  {#if Array.isArray(node)}
+    {#each node as child}{@render rendererOutput(child)}{/each}
+  {:else if node && typeof node === 'object' && 'imageNode' in node}
+    <ImagePreviewPicture props={{ ...imageNode, ...node.imageNode }} {attachImage} />
+  {:else if node && typeof node === 'object' && 'actionsNode' in node}
+    {@render toolbar({ ...actionsNode, ...node.actionsNode })}
+  {:else if typeof node === 'function'}{@render node()}
+  {:else if typeof node !== 'boolean'}{node}{/if}
 {/snippet}
 {#if mounted}{#key container.key}
   <NoCompactStyle>
@@ -545,10 +608,9 @@
               requestClose();
           }}></div>
       <div class={[`${previewPrefix}-body`, classNames?.body]} style={bodyStyle}>
-        {#if preview.imageRender}{@render preview.imageRender(
-            defaultImage,
-            { transform, image, ...(group ? { current } : {}) }
-          )}{:else}{@render defaultImage()}{/if}
+        {#if typeof imageRender === 'function'}{@render imageRender(defaultImage, imageInfo)}
+        {:else if imageRender}{@render rendererOutput(computedImage)}
+        {:else}{@render defaultImage()}{/if}
       </div>
       {#if appearance.closeIcon !== false && appearance.closeIcon !== null}
         <button type="button" class={[`${previewPrefix}-close`, classNames?.close]}
@@ -577,8 +639,14 @@
       {/if}
       <div class={[`${previewPrefix}-footer`, classNames?.footer]}
         style={inlineStyleText(styles?.footer) || undefined}>
-        {#if group && count >= 1}<div class={`${previewPrefix}-progress`}>{#if countRender}{@render countRender(current + 1, count)}{:else}<bdi>{current + 1} / {count}</bdi>{/if}</div>{/if}
-        {#if preview.actionsRender}{@render preview.actionsRender(defaultActions, info)}{:else}{@render defaultActions()}{/if}
+        {#if showCount}<div class={`${previewPrefix}-progress`}>
+          {#if typeof countRender === 'function'}{@render countRender(current + 1, count)}
+          {:else if countRender}<RenderContent value={footer?.progress} />
+          {:else}<bdi>{current + 1} / {count}</bdi>{/if}
+        </div>{/if}
+        {#if typeof actionsRender === 'function'}{@render actionsRender(defaultActions, info)}
+        {:else if actionsRender}{@render rendererOutput(footer?.actions)}
+        {:else}{@render defaultActions()}{/if}
       </div>
     </dialog>
   </NoCompactStyle>

@@ -173,11 +173,23 @@ release. Mouse rebound preserves the upstream check for changes on both axes.
 OnTransform({ transform, action }) reports changes through an animation frame
 queue. Close resets a changed transform. Actions include zoomIn, zoomOut,
 rotateLeft, rotateRight, flipX, flipY, wheel, doubleClick, move, dragRebound,
-touchZoom, and reset or close. ActionsRender(original, info) and
-imageRender(original, info) are snippets. Render original with @render. Info
-contains transform and image, and toolbar info also has current, total, and
-actions. Call info.actions.onReset to reset. Native Pointer Events and capture
-handle mouse and touch interaction and clean up on unmount.
+touchZoom, and reset or close. Native Pointer Events and capture handle mouse
+and touch interaction and clean up on unmount.
+
+## Preview renderers
+
+`imageRender` and `actionsRender` accept snippets or objects with a
+value-producing `render(original, info, props)` method. Both forms receive
+the configured image and transform. The group image renderer also receives
+the zero-based index. The toolbar renderer receives the index, total, icons,
+and actions. Call `info.actions.onReset` to reset the transform.
+
+The method can return the original snippet, custom content, or a nested list
+combining them. Return `{ imageNode: attributes }` to render a copy of the
+standard image with patched attributes. Return `{ actionsNode: attributes }`
+to patch the toolbar. A supplied `style` replaces the copy's style. The image
+loads the returned node's source and uses that node's fallback. The renderer
+info continues to describe the configured image. [React renderer measurements](../../../tests/reference/ant-design-image-preview-render-reference.json)
 
 ## Preview action buttons
 

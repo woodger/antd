@@ -23466,6 +23466,25 @@
           "note": "Twelve Ant Design 6.6.8 UMD cases establish the actionsRender info.icons buttons, render order, zoom bounds, group navigation and RTL glyphs. Svelte exposes the same controls as snippets, with previous and next available for groups of at least two images. The effective preview supplies built-in artwork. Top-level group icons replace that artwork in child-opened preview=false mode, with omitted, explicit undefined and partial records handled as in the source. Built-in navigation uses prev/next without deprecated left/right aliases."
         },
         {
+          "id": "computed-preview-renderers",
+          "title": "Computed Image preview images, toolbars, and group counters",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/ImagePreview.svelte",
+            "src/lib/image/ImagePreviewPicture.svelte",
+            "src/lib/image/image.types.ts",
+            "src/lib/image/image-preview-group.types.ts",
+            "tests/browser/fixtures/ant-design-image-preview-render-capture.mjs",
+            "tests/reference/ant-design-image-preview-render-reference.json",
+            "tests/browser/image/image-preview-render.spec.ts",
+            "tests/package/image/image-preview-render.ssr.test.ts",
+            "docs/reference/components/image.md",
+            "docs/reference/components/image-preview-group.md"
+          ],
+          "note": "Repeated Ant Design React 6.6.8 captures with rc-image 1.10.0 cover SSR deferral, renderer order, original nodes and patched copies, and empty or zero output. A returned image loads its own source and fallback while the renderer info describes the configured image. Group captures verify one-based count, zero-based index, zoom limits and commands, navigation event order, and retained editor state. Native strict hydration preserves the thumbnail and restores its focus on close."
+        },
+        {
           "id": "placeholder-content",
           "title": "Composed content in the Image loading placeholder",
           "state": "supported",

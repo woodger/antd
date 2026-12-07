@@ -75,6 +75,53 @@ export interface ImagePreviewRenderInfo {
   actions: ImagePreviewActions;
 }
 
+export interface ImagePreviewImageRenderInfo {
+  transform: ImageTransform;
+  image: ImageInfo;
+  current?: number;
+}
+
+/** Атрибуты исходного изображения и fallback, применяемый к его копии. */
+export interface ImagePreviewImageNodeProps extends Omit<HTMLImgAttributes, 'children' | 'style'> {
+  fallback?: string;
+  style?: CSSStyle;
+}
+
+/** Атрибуты панели. Переданный children заменяет стандартные кнопки. */
+export interface ImagePreviewActionsNodeProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'style'> {
+  children?: RenderEmptyContent;
+  style?: CSSStyle;
+}
+
+type PreviewRenderResult<Override> = Exclude<RenderEmptyContent, readonly RenderEmptyContent[]>
+  | Override | readonly PreviewRenderResult<Override>[];
+
+export type ImagePreviewImageRenderResult = PreviewRenderResult<{
+  imageNode: ImagePreviewImageNodeProps;
+}>;
+export type ImagePreviewActionsRenderResult = PreviewRenderResult<{
+  actionsNode: ImagePreviewActionsNodeProps;
+}>;
+
+export interface ImagePreviewImageRenderer {
+  /** Получает снимок атрибутов изображения до выбора fallback. */
+  render: (
+    original: Snippet,
+    info: ImagePreviewImageRenderInfo,
+    props: Readonly<ImagePreviewImageNodeProps>
+  ) => ImagePreviewImageRenderResult;
+}
+
+export interface ImagePreviewActionsRenderer {
+  /** Передаёт исходную панель, кнопки и действия активного viewer. */
+  render: (
+    original: Snippet,
+    info: ImagePreviewRenderInfo,
+    props: Readonly<ImagePreviewActionsNodeProps>
+  ) => ImagePreviewActionsRenderResult;
+}
+
 /** Positions authored content on the thumbnail's preview cover. */
 export interface ImageCoverConfig {
   coverNode?: RenderEmptyContent;
@@ -112,12 +159,10 @@ export interface ImagePreviewConfig {
   /** Passive thumbnail content or placement options. False hides the cover. */
   cover?: RenderEmptyContent | ImageCoverConfig;
   zIndex?: number;
-  /** Snippet receives the original action bar and viewer context. */
-  actionsRender?: Snippet<[Snippet, ImagePreviewRenderInfo]>;
-  /** Snippet receives the original image and current transform. */
-  imageRender?: Snippet<
-    [Snippet, { transform: ImageTransform; image: ImageInfo; current?: number; }]
-  >;
+  /** Receives the original action bar and viewer context. */
+  actionsRender?: Snippet<[Snippet, ImagePreviewRenderInfo]> | ImagePreviewActionsRenderer;
+  /** Receives the original image and current transform. */
+  imageRender?: Snippet<[Snippet, ImagePreviewImageRenderInfo]> | ImagePreviewImageRenderer;
 }
 
 /** Атрибуты стандартной полосы и содержимое её копии. */
