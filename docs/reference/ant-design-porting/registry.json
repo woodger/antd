@@ -23381,6 +23381,22 @@
           "note": "Pinned Ant Design 6.6.8 replaces the thumbnail while progress is active. Finite values are rounded and clamped and receive progressbar semantics. Indeterminate progress exposes a polite Loading status. The Svelte render snippet receives the default rail and percentage, and semantic slots take CSS text or objects. The official CSS supplies the ink and rail keyframes for the canonical and local prefixes. Existing boolean and snippet placeholders retain their Svelte behavior."
         },
         {
+          "id": "computed-progress-render",
+          "title": "Computed Image placeholder progress and configurable rail copies",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/image/ImageProgress.svelte",
+            "src/lib/image/image.types.ts",
+            "tests/browser/fixtures/ant-design-image-progress-render-capture.mjs",
+            "tests/reference/ant-design-image-progress-render-reference.json",
+            "tests/browser/image/image-progress-render.spec.ts",
+            "tests/package/image/image-progress-render.ssr.test.ts",
+            "docs/reference/components/image.md"
+          ],
+          "note": "Two Ant Design React 6.6.8 captures cover SSR and live transitions across rounded, clamped, indeterminate, zero, empty output, and thumbnail load. The producer receives an optional rail and its attributes. The computed percentage controls the original rail, while a copy can supply different attributes, content, and replacement style. Strict Svelte hydration retains the progress editor and its focus and selection. Raw React SSR at revision 984592267de88fbf9cdaecc96a56629e721c709d omits authored classes from classNames.placeholder.progress.root, content, and rail even though the semantic slots are declared. Svelte applies those classes."
+        },
+        {
           "id": "css-object-styles",
           "title": "CSS-объекты миниатюры, заставки и просмотра Image",
           "state": "supported",

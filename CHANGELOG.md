@@ -34,6 +34,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support computed Collapse arrows and authored icon buttons.
 - Support computed Statistic values and overrides of the standard number span.
 - Support computed Masonry item renderers and bigint keys.
+- Support computed Image progress and overrides of the default loading rail.
 
 ## [0.1.6]
 

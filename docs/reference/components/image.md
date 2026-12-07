@@ -53,10 +53,34 @@ Authored placeholder content can cover the resumed request until the image loads
 value gives the surface a progressbar role and a percentage label. An omitted
 or non-finite value sets `aria-busy` and announces `Loading` in a polite status.
 
-`progress.render` takes a snippet with the default rail and the rounded
-percentage. The rail snippet renders when a finite percentage is available.
-For indeterminate progress, the render snippet receives `0`. The `root`,
-`content`, `rail`, and `indicator` slots accept
+`progress.render` accepts a snippet with the default rail and rounded
+percentage, or an object with a value-producing `render` method. During
+indeterminate progress both receive `0` as the percentage. The snippet gets
+an empty rail snippet, and the method gets `null` for the rail and its
+attributes.
+
+```svelte
+<script lang="ts">
+  import { Image, type ImageProgressRenderer } from '@woodger/antd';
+
+  const progress: ImageProgressRenderer = {
+    render(rail, percent) {
+      return rail === null ? 'Preparing photo' : [rail, `Generating ${percent}%`];
+    }
+  };
+</script>
+
+<Image src="/photo.jpg" width={240}
+  placeholder={{ progress: { percent: 48, render: progress } }} />
+```
+
+The method can return text, numbers, snippets, or nested content. A result
+with `{ rail: { ...attributes } }` renders a copy of the default rail with
+the supplied attributes. A supplied `style` replaces that copy's style.
+An empty result leaves the loading surface active with empty content.
+[React renderer measurements](../../../tests/reference/ant-design-image-progress-render-reference.json)
+
+The `root`, `content`, `rail`, and `indicator` slots accept
 `classNames.placeholder.progress` and CSS text or objects in
 `styles.placeholder.progress`.
 The progress root takes `width`, `height`, `styles.root`, and `style`, followed
@@ -235,8 +259,9 @@ applies its resolved `z-index` after `styles.popup.root`.
 Preview mask fields inherit individually. An undefined close icon inherits from
 the provider. In the Svelte API, `closeIcon: null` hides the close button.
 The pinned React example with a provider icon renders that icon for a local
-`null`. React also flattens nested progress classes in the test case. Svelte
-applies the progress classes from both layers.
+`null`. The React progress render omits nested classes for `root`, `content`,
+and `rail`. Svelte applies the progress classes from both layers.
+[React renderer measurements](../../../tests/reference/ant-design-image-progress-render-reference.json)
 
 An Image semantic resolver receives the effective `preview`, including its
 container and a boolean `mask`. The resolver receives `preview: null` when

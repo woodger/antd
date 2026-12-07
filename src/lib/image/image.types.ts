@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { HTMLImgAttributes } from 'svelte/elements';
+import type { HTMLAttributes, HTMLImgAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { GetContainer, RenderEmptyContent } from '../types';
 import type { ImagePreviewGroupSemanticProps } from './image-preview-group.types';
@@ -120,11 +120,38 @@ export interface ImagePreviewConfig {
   >;
 }
 
+/** Атрибуты стандартной полосы и содержимое её копии. */
+export interface ImageProgressRailProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'style'> {
+  style?: CSSStyle;
+  children?: RenderEmptyContent;
+}
+
+/** Выводит стандартную полосу с заменой указанных свойств. */
+export interface ImageProgressRailOverride {
+  rail: ImageProgressRailProps;
+}
+
+export type ImageProgressRenderResult = Exclude<RenderEmptyContent, readonly RenderEmptyContent[]>
+  | ImageProgressRailOverride | readonly ImageProgressRenderResult[];
+
+export interface ImageProgressRenderer {
+  /**
+   * Вычисляет содержимое по округлённому проценту. При неопределённом прогрессе
+   * передаёт null вместо полосы и её свойств, а также нулевой процент.
+   */
+  render: (
+    rail: Snippet | null,
+    percent: number,
+    railProps: Readonly<ImageProgressRailProps> | null
+  ) => ImageProgressRenderResult;
+}
+
 /** The owner supplies progress independently of the image request. */
 export interface ImageProgressConfig {
   percent?: number;
   /** Receives the default rail and the current rounded percentage. */
-  render?: Snippet<[Snippet, number]>;
+  render?: Snippet<[Snippet, number]> | ImageProgressRenderer;
 }
 
 /** Owner-managed loading progress with the standard or custom progress markup. */
