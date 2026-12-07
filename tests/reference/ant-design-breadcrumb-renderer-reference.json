@@ -1,0 +1,293 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "repeat": 2,
+    "viewport": {
+      "width": 1152,
+      "height": 780
+    },
+    "browser": "158.0.8127.107"
+  },
+  "ssr": {
+    "cases": [
+      {
+        "reveal": false,
+        "calls": [
+          {
+            "key": 0,
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "omitted",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "menu",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "false",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "empty",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id",
+              "a b"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "array",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id",
+              "a b"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "last",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id",
+              "a b"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          }
+        ],
+        "body": "<nav class=\"ant-breadcrumb css-dev-only-do-not-override-1y106cm css-var-root\"><ol><li class=\"ant-breadcrumb-item\">0</li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">:</li><li class=\"ant-breadcrumb-item\"><span class=\"ant-dropdown-trigger ant-breadcrumb-overlay-link\"><span role=\"img\" aria-label=\"down\" class=\"anticon anticon-down\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"down\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z\"></path></svg></span></span></li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-item\"></li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-item\"></li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-item\"></li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-item\">0</li></ol></nav>"
+      },
+      {
+        "reveal": true,
+        "calls": [
+          {
+            "key": 0,
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "omitted",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "menu",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "false",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "empty",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id",
+              "a b"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "array",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id",
+              "a b"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          },
+          {
+            "key": "last",
+            "params": {
+              "id": 0,
+              "group": "a b"
+            },
+            "paths": [
+              "workspace",
+              "archived",
+              "",
+              "project/0/:id",
+              "a b"
+            ],
+            "sameItem": true,
+            "sameRoutes": true,
+            "sameParams": true
+          }
+        ],
+        "body": "<nav class=\"ant-breadcrumb css-dev-only-do-not-override-1y106cm css-var-root\"><ol><li class=\"ant-breadcrumb-item\">0</li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-item\">Recovered 0</li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">:</li><li class=\"ant-breadcrumb-item\"><span class=\"ant-dropdown-trigger ant-breadcrumb-overlay-link\"><span role=\"img\" aria-label=\"down\" class=\"anticon anticon-down\"><svg viewBox=\"64 64 896 896\" focusable=\"false\" data-icon=\"down\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z\"></path></svg></span></span></li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-item\"></li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-item\"></li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"ant-breadcrumb-item\"></li><li class=\"ant-breadcrumb-separator\" aria-hidden=\"true\">/</li></ol></nav>"
+      }
+    ],
+    "literalParameters": {
+      "calls": [
+        [
+          "Route :[",
+          "open",
+          "open"
+        ]
+      ],
+      "body": "<nav class=\"ant-breadcrumb css-dev-only-do-not-override-1y106cm css-var-root\"><ol><li class=\"ant-breadcrumb-item\">0</li></ol></nav>"
+    }
+  },
+  "frames": [
+    {"step":"initial items","entries":[{"kind":"item","text":"Workspace 00","href":"#workspace-0","overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"separator","text":":","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"Project 0+","href":null,"overlay":true,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"0","href":null,"overlay":false,"offset":"5px"}],"hash":"","menu":null,"events":[]},
+    {"step":"open passive menu","entries":[{"kind":"item","text":"Workspace 00","href":"#workspace-0","overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"separator","text":":","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"Project 0+","href":null,"overlay":true,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"0","href":null,"overlay":false,"offset":"5px"}],"hash":"","menu":{"href":"#/workspace/archived//project/0/:id/details","text":"Open Details","focused":true},"events":[["open",true,"trigger"]]},
+    {"step":"update open menu","entries":[{"kind":"item","text":"Workspace 420","href":"#workspace-42","overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"separator","text":":","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"Project 42+","href":null,"overlay":true,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"0","href":null,"overlay":false,"offset":"5px"}],"hash":"","menu":{"href":"#/workspace/archived//project/42/:id/details","text":"Open Details","focused":true},"events":[["open",true,"trigger"]]},
+    {"step":"choose command","entries":[{"kind":"item","text":"Workspace 420","href":"#workspace-42","overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"separator","text":":","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"Project 42+","href":null,"overlay":true,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"0","href":null,"overlay":false,"offset":"5px"}],"hash":"#/workspace/archived//project/42/:id/details","menu":null,"events":[["open",true,"trigger"],["command","details"],["open",false,"menu"]]},
+    {"step":"empty title with menu","entries":[{"kind":"item","text":"Workspace 420","href":"#workspace-42","overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"separator","text":":","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"+","href":null,"overlay":true,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"0","href":null,"overlay":false,"offset":"5px"}],"hash":"#/workspace/archived//project/42/:id/details","menu":{"href":"#/workspace/archived//project/42/:id/details","text":"Open Details","focused":true},"events":[["open",true,"trigger"],["command","details"],["open",false,"menu"],["open",true,"trigger"]]},
+    {"step":"authored trigger","entries":[{"kind":"item","text":"Workspace 420","href":"#workspace-42","overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"separator","text":":","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"Authored project 420+","href":"#authored-42","overlay":true,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"0","href":null,"overlay":false,"offset":"5px"}],"hash":"#authored-42","menu":{"href":"#/workspace/archived//project/42/:id/details","text":"Open Details","focused":true},"events":[["open",true,"trigger"],["command","details"],["open",false,"menu"],["open",true,"trigger"],["open",false,"trigger"],["open",true,"trigger"]]},
+    {"step":"replace item presence","entries":[{"kind":"item","text":"Workspace 420","href":"#workspace-42","overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"Recovered 0","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"separator","text":":","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"Authored project 420+","href":"#authored-42","overlay":true,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"},{"kind":"item","text":"","href":null,"overlay":false,"offset":"5px"},{"kind":"separator","text":"/","href":null,"overlay":false,"offset":"2px"}],"hash":"#authored-42","menu":null,"events":[["open",true,"trigger"],["command","details"],["open",false,"menu"],["open",true,"trigger"],["open",false,"trigger"],["open",true,"trigger"],["open",false,"trigger"]]}
+  ]
+}

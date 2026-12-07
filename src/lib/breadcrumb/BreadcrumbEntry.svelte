@@ -4,7 +4,7 @@
   import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import RenderContent from '../RenderContent.svelte';
-  import { breadcrumbAttributes, breadcrumbDropdownMenu } from './breadcrumb.engine';
+  import { breadcrumbAttributes, breadcrumbDropdownMenu, breadcrumbPlainText } from './breadcrumb.engine';
   import { focusPopover } from '../popover/popover.dom';
   import type { breadcrumbEntries } from './breadcrumb.engine';
   import type { BreadcrumbContent, BreadcrumbProps, BreadcrumbSlots } from './breadcrumb.types';
@@ -15,6 +15,7 @@
     params,
     routes,
     itemRender,
+    renderedItem,
     dropdownIcon,
     classes,
     styles
@@ -24,6 +25,7 @@
     params: Params;
     routes: readonly import('./breadcrumb.types').BreadcrumbItem[];
     itemRender?: BreadcrumbProps<Params>['itemRender'];
+    renderedItem?: BreadcrumbContent;
     dropdownIcon?: BreadcrumbContent;
     classes: BreadcrumbSlots;
     styles: BreadcrumbSlots;
@@ -32,6 +34,8 @@
   const usesDefaultIcons = $derived(config.iconPrefixCls === defaultIconPrefix);
   let attributes = $derived(breadcrumbAttributes(entry.item));
   let menu = $derived(breadcrumbDropdownMenu(entry.item.menu, entry.href));
+  const renderedText = $derived(entry.item.menu && itemRender && typeof itemRender !== 'function'
+    ? breadcrumbPlainText(renderedItem) : undefined);
   const separateArrow = $derived(Boolean(entry.item.menu && !itemRender
     && (entry.href !== undefined || entry.item.onClick)));
   const triggerClass = $derived([
@@ -39,6 +43,17 @@
     separateArrow && `${prefixCls}-overlay-link`,
     entry.item.dropdownProps?.class
   ].filter(Boolean).join(' '));
+
+  function passiveMenuLabel() {
+    const ownLabel = entry.item['aria-label'];
+    if (ownLabel !== undefined || renderedText?.trim()) return ownLabel;
+
+    const menuLabel = menu['aria-label'] ?? entry.item.dropdownProps?.['aria-label'];
+    if (menuLabel) return menuLabel;
+
+    const title = breadcrumbPlainText(entry.item.title)?.trim();
+    return title || (config.locale.global?.show ?? 'Показать');
+  }
 </script>
 
 <style>
@@ -101,6 +116,10 @@
 {#snippet overlayTitle()}
   <span class="breadcrumb-overlay-title" class:breadcrumb-default-icons={usesDefaultIcons}>{@render value(entry.title)}</span>
 {/snippet}
+{#snippet renderedTitle()}
+  {#if typeof itemRender === 'function'}{@render itemRender(entry.item, params, routes, entry.paths)}
+  {:else}{@render value(renderedItem)}{/if}
+{/snippet}
 {#snippet link(overlay: boolean)}
   {@const linkClasses = [
     `${prefixCls}-link`,
@@ -108,12 +127,15 @@
     entry.item.class
   ]}
   {#if itemRender}
-    {#if overlay}<span class={`${prefixCls}-overlay-link`} data-ant-breadcrumb-overlay tabindex="-1"
+    {#if overlay && renderedText !== undefined}
+      <button type="button" class={`${prefixCls}-overlay-link`} data-ant-breadcrumb-overlay
+        aria-label={passiveMenuLabel()} aria-labelledby={entry.item['aria-labelledby']}>{@render renderedTitle()}{@render arrow()}</button>
+    {:else if overlay}<span class={`${prefixCls}-overlay-link`} data-ant-breadcrumb-overlay tabindex="-1"
       onfocus={event => {
         // Dropdown returns focus to the overlay span. Tab should move directly into the native itemRender.
         focusPopover(event.currentTarget);
-      }}>{@render itemRender(entry.item, params, routes, entry.paths)}{@render arrow()}</span>
-    {:else}{@render itemRender(entry.item, params, routes, entry.paths)}{/if}
+      }}>{@render renderedTitle()}{@render arrow()}</span>
+    {:else}{@render renderedTitle()}{/if}
   {:else if entry.href !== undefined}
     <a {...attributes} href={entry.href} class={linkClasses}
       data-ant-breadcrumb-overlay={overlay || undefined}

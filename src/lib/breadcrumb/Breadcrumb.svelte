@@ -38,7 +38,7 @@
   const componentTheme = useComponentTheme('Breadcrumb');
   let mergedSeparator = $derived(separator ?? config.breadcrumb?.separator ?? '/');
   let mergedDropdownIcon = $derived(dropdownIcon ?? config.breadcrumb?.dropdownIcon);
-  let entries = $derived(breadcrumbEntries(items ?? [], params));
+  let entries = $derived(breadcrumbEntries(items ?? [], params, !itemRender));
   let info = $derived(
     {
       props: {
@@ -60,6 +60,18 @@
   let semantic = $derived(breadcrumbSemantics(config.breadcrumb, info.props));
   let classes = $derived(semantic.classes);
   let slots = $derived(semantic.styles);
+
+  function resolveItem(entry: ReturnType<typeof breadcrumbEntries>[number]) {
+    const renderer = itemRender;
+    if (renderer && typeof renderer !== 'function') {
+      const value = renderer.render(entry.item, params, items ?? [], entry.paths);
+
+      // A menu supplies its own wrapper even when the authored title is nullish.
+      return { value, visible: Boolean(entry.item.menu) || value !== null && value !== undefined };
+    }
+
+    return { value: undefined, visible: Boolean(renderer || entry.item.menu) || entry.title !== null };
+  }
 </script>
 
 <style>
@@ -91,9 +103,13 @@
   <ol>{#each entries as entry, index (entry.item.key ?? index)}
     {#if entry.item.type === 'separator'}
       <li class={[`${componentPrefix}-separator`, classes.separator]} style={slots.separator} aria-hidden="true">{@render value(entry.item.separator ?? '/')}</li>
-    {:else if itemRender || entry.item.menu || entry.title !== null}
-      <BreadcrumbEntry prefixCls={componentPrefix} {entry} {params} routes={items ?? []} {itemRender} dropdownIcon={mergedDropdownIcon} {classes} styles={slots} />
-      {#if index < entries.length - 1 && breadcrumbHasContent(mergedSeparator)}<li class={[`${componentPrefix}-separator`, classes.separator]} style={slots.separator} aria-hidden="true">{@render value(mergedSeparator)}</li>{/if}
+    {:else}
+      {@const content = resolveItem(entry)}
+      {#if content.visible}
+        <BreadcrumbEntry prefixCls={componentPrefix} {entry} {params} routes={items ?? []} {itemRender}
+          renderedItem={content.value} dropdownIcon={mergedDropdownIcon} {classes} styles={slots} />
+        {#if index < entries.length - 1 && breadcrumbHasContent(mergedSeparator)}<li class={[`${componentPrefix}-separator`, classes.separator]} style={slots.separator} aria-hidden="true">{@render value(mergedSeparator)}</li>{/if}
+      {/if}
     {/if}
   {/each}</ol>
 </nav>

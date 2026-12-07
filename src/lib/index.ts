@@ -389,6 +389,7 @@ export { default as Breadcrumb } from './breadcrumb/Breadcrumb.svelte';
 export type {
   BreadcrumbProps,
   BreadcrumbItem,
+  BreadcrumbItemRenderer,
   BreadcrumbMenuItem,
   BreadcrumbMenuEntry,
   BreadcrumbMenuProps,

@@ -65,6 +65,21 @@ export interface BreadcrumbItem extends AriaAttributes {
   separator?: BreadcrumbContent;
   [key: `data-${string}`]: string | undefined;
 }
+
+type BreadcrumbItemRenderArgs<Params extends Record<string, unknown>> = [
+  item: BreadcrumbItem,
+  params: Params,
+  items: readonly BreadcrumbItem[],
+  paths: readonly string[]
+];
+
+/** Produces the item contents with its original route data and cumulative paths. */
+export interface BreadcrumbItemRenderer<
+  Params extends Record<string, unknown> = Record<string, unknown>
+> {
+  render(...args: BreadcrumbItemRenderArgs<Params>): BreadcrumbContent;
+}
+
 /** Breadcrumb navigation with native links, separators, and item menus. */
 export interface BreadcrumbProps<
   Params extends Record<string, unknown> = Record<string, unknown>
@@ -78,7 +93,7 @@ export interface BreadcrumbProps<
   params?: Params;
   separator?: BreadcrumbContent;
   dropdownIcon?: BreadcrumbContent;
-  itemRender?: Snippet<[BreadcrumbItem, Params, readonly BreadcrumbItem[], readonly string[]]>;
+  itemRender?: Snippet<BreadcrumbItemRenderArgs<Params>> | BreadcrumbItemRenderer<Params>;
   classNames?: BreadcrumbSemantic<Params>;
   /** Root: context semantic → context style → local semantic → local style. */
   styles?: BreadcrumbSemantic<Params, CSSStyle>;

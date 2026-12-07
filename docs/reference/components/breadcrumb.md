@@ -49,11 +49,23 @@ attributes and classes pass through to the default `a`, `span`, or
 `button`. `onClick` without `href` uses a native `type=button` button in
 place of the clickable span in upstream.
 
-`itemRender` is a `Snippet<[route, params, originalItemsOrRoutes, paths]>`
-that supplies the entire `li` contents. `paths` contains the cumulative
-prefix for the current item. The parent treats the Snippet as opaque, so
-an empty Snippet leaves the `li` in place. A React callback returning
-`null` could remove it. Supply a native trigger in a custom menu template.
+`itemRender` accepts `Snippet<[route, params, items, paths]>` or an object
+with a `render(route, params, items, paths)` method. It supplies the item
+contents and receives the original route and items. `paths` contains the
+cumulative prefix for that item. Title substitution belongs to the
+standard renderer.
+
+For items without a menu, `null` and `undefined` from `render` remove the
+item and its own automatic separator. `0` renders as text, while a boolean,
+an empty string, or an empty array leaves an empty item. An empty Snippet
+also leaves the item in place.
+
+A menu keeps its trigger when the renderer returns an empty value. A
+scalar or an array of text and scalars supplies a native menu button.
+Snippets can supply their own native control. Menu command paths still
+resolve from the item's accumulated path, independently of an authored
+trigger link. [React measurements](../../../tests/reference/ant-design-breadcrumb-renderer-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/breadcrumb/breadcrumb-renderer.spec.ts)
 
 `classNames` and `styles` support `root`, `item`, and `separator`, as an
 object or a callback receiving `{ props }`. `ConfigProvider.breadcrumb`

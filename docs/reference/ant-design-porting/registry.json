@@ -3315,15 +3315,20 @@
         },
         {
           "id": "rendering",
-          "title": "Separator items, semantic styles и itemRender Snippet",
+          "title": "Separator items, semantic styles and item renderers",
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
             "src/lib/breadcrumb/breadcrumb.ssr.test.ts",
             "tests/browser/breadcrumb/breadcrumb.spec.ts",
-            "tests/browser/breadcrumb/breadcrumb-alignment.spec.ts"
+            "tests/browser/breadcrumb/breadcrumb-alignment.spec.ts",
+            "tests/reference/ant-design-breadcrumb-renderer-reference.json",
+            "tests/browser/breadcrumb/breadcrumb-renderer.spec.ts",
+            "tests/package/breadcrumb/breadcrumb-renderer.ssr.test.ts",
+            "tests/package/breadcrumb/breadcrumb-renderer.types.ts",
+            "docs/reference/components/breadcrumb.md"
           ],
-          "note": "React children sugar заменён items. ItemRender — Svelte Snippet с route/params/routes/paths; непрозрачный пустой Snippet сохраняет li. Item.style не применяется в исходнике 6.6.8; styles.item используется на li. Обёртка Dropdown выровнена по baseline только внутри пункта Breadcrumb; Range-метрики проверяют текст в native/source темах, RTL, переносе, ссылках, кнопках и custom itemRender без смены шрифтов."
+          "note": "Items replace the deprecated React children API. Item renderers receive the original item, params, and items, with a cumulative path snapshot. Custom rendering skips default title substitution. A nullish value removes the item and its automatic separator unless it has a menu. False, zero, empty text and arrays keep the item. Empty Snippets also keep the item. Passive computed menu content uses a native button, and authored Snippets use the existing custom focus handling. Two matching Ant Design React 6.6.8 runs capture seven browser states and three DOM-free SSR profiles, including literal parameter keys, live menu paths, and selection events. Strict hydration verifies keyboard access and focus across trigger changes. Item style stays on the semantic li layer. Dropdown baseline rules remain scoped to Breadcrumb."
         },
         {
           "id": "menu",
