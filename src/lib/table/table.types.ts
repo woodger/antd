@@ -258,6 +258,18 @@ export interface TableSelectionControlProps extends Omit<
   onChange?: (event: CheckboxChangeEvent | RadioChangeEvent) => void;
 }
 
+/** Renders the selection header, with a checkbox available in checkbox mode. */
+export type TableSelectionTitleRender = Snippet<[checkbox: Snippet | undefined]> | {
+  render: (checkbox: Snippet | undefined) => RenderEmptyContent;
+};
+
+/** Receives the current selection, sibling index, and the original interactive control. */
+export type TableSelectionCellRender<Row extends object> = Snippet<[
+  checked: boolean, record: Row, index: number, origin: Snippet
+]> | {
+  render: (checked: boolean, record: Row, index: number, origin: Snippet) => RenderEmptyContent;
+};
+
 export interface TableRowSelection<Row extends object> {
   /** Mode of one or more selected keys. @defaultValue 'checkbox' */
   type?: TableRowSelectionType;
@@ -275,10 +287,9 @@ export interface TableRowSelection<Row extends object> {
   /** Hide checkbox and menu in the column title. */
   hideSelectAll?: boolean;
   getTitleCheckboxProps?: () => TableSelectionControlProps;
-  /** Replacing the hat. Snippet of the top level receives checkbox, Radio it is missing. */
-  columnTitle?: Exclude<RenderEmptyContent, Snippet> | Snippet<[checkbox: Snippet | undefined]>;
-  /** Snippet receives a mark, a record, an index among neighbors and initial control. */
-  renderCell?: Snippet<[checked: boolean, record: Row, index: number, origin: Snippet]>;
+  /** Replaces the default header. In radio mode the checkbox argument is undefined. */
+  columnTitle?: Exclude<RenderEmptyContent, Snippet> | TableSelectionTitleRender;
+  renderCell?: TableSelectionCellRender<Row>;
   /** Attributes of the selection cell. The index refers to the entire opened page. */
   onCell?: TableColumn<Row>['onCell'];
   fixed?: TableFixed;

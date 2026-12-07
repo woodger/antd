@@ -360,16 +360,25 @@ order applies to the header, spans, virtual window, and physical
 `Table.Summary.Cell` indices.
 
 `rowSelection.columnTitle` accepts a string, number, nested array,
-or Snippet. `0`, `''`, `false`, `null`, and `undefined` keep the
-default header. An array replaces it in full, including when
-empty. A top-level Snippet receives the original checkbox and can
-render it even with `hideSelectAll: true`. In Radio mode, the
-argument is `undefined`. `renderCell(checked, record, index, origin)`
-replaces cell content. `{@render origin()}` renders the default
-control and all handlers. `index` is relative to siblings.
+Snippet, or object with a `render(checkbox)` method. Direct values
+`0`, `''`, `false`, `null`, and `undefined` keep the default header.
+An array or the result of a renderer replaces it in full, including when
+empty. A top-level Snippet or the `render` method receives the original
+checkbox and can include it even with `hideSelectAll: true`. In Radio mode,
+the argument is `undefined`.
+
+`rowSelection.renderCell` accepts a Snippet or an object with a
+`render(checked, record, index, origin)` method. Include the original
+control with `{@render origin()}` in a Snippet or return `origin` from the
+method. The control keeps its keyboard behavior and callbacks.
+Both methods can return text, numbers, Snippets, and nested arrays.
+A numeric result of `0` is visible. `index` is relative to siblings.
 `rowSelection.onCell(record, index)` receives the index across the
 expanded page and supplies attributes, events, `colSpan`, and
 `rowSpan` through the same contract as `columns.onCell`.
+
+[React renderer measurements](../../../tests/reference/ant-design-table-selection-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/table/table-selection-render-producer.spec.ts)
 
 The Ant Design 6.6.8 reference has 47 browser states and 16 server
 snapshots. Strict hydration preserves focus and the built-in input

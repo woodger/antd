@@ -1817,8 +1817,10 @@
         prepareToggle={event => selection.prepareRowToggle(row, event)}
       />
     {/snippet}
-    {#if renderCell}
+    {#if typeof renderCell === 'function'}
       {@render renderCell(checked, row.record, index, origin)}
+    {:else if renderCell}
+      <RenderContent value={renderCell.render(checked, row.record, index, origin)} />
     {:else}
       {@render origin()}
     {/if}
@@ -1857,8 +1859,11 @@
 
 {#snippet selectionHeading()}
   {@const title = selectionOptions?.columnTitle}
+  {@const checkbox = selection.radio ? undefined : selectPageControl}
   {#if typeof title === 'function'}
-    {@render title(selection.radio ? undefined : selectPageControl)}
+    {@render title(checkbox)}
+  {:else if title && typeof title === 'object' && 'render' in title}
+    <RenderContent value={title.render(checkbox)} />
   {:else if title}
     <RenderContent value={title} />
   {:else if !selection.hideHeader}

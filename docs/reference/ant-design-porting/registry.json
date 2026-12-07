@@ -25667,6 +25667,22 @@
           "note": "Two matching captures of the official Ant Design 6.6.8 UMD cover 14 profiles and 28 actions. Row Checkbox, Radio, header Checkbox, Space and Shift preserve the activated input's callbacks, keys, and records across owner replacement from onClick, onSelect and onChange. The cases cover synchronous unmount, rejected controlled selection, replacement of the record and page, and disabling the activated input during the click. The raw capture records missing entries from React onSelect after a page replacement. Svelte keeps its known-record payload and the input callback's native change event. Separate browser scenarios cover a canceled click and a change with no preceding click."
         },
         {
+          "id": "selection-render-producers",
+          "title": "Value-producing Table selection headers and cells",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/table.types.ts",
+            "tests/reference/ant-design-table-selection-render-producer-reference.json",
+            "tests/browser/fixtures/ant-design-table-selection-render-producer-capture.mjs",
+            "tests/browser/table/table-selection-render-producer.spec.ts",
+            "tests/package/table/table-selection.ssr.test.ts",
+            "tests/package/table/table-selection.types.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Два совпавших UMD-прогона React 6.6.8 и rc-table 1.11.1 проверяют columnTitle и renderCell в дереве, виртуальном дереве, Radio и с пустым результатом. Возвращаемые 0, null, false и вложенные значения, исходные Checkbox/Radio, индексы, mixed/disabled и события совпадают. Исходный checkbox доступен при hideSelectAll, а Radio передаёт undefined. Strict hydration сохраняет оба исходных input, фокус и выбор через Space."
+        },
+        {
           "id": "service-columns",
           "title": "Размещение и содержимое колонок выбора и раскрытия",
           "state": "supported",
