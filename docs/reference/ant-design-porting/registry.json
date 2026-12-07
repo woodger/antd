@@ -2276,7 +2276,23 @@
             "src/lib/masonry/masonry.engine.test.ts",
             "tests/browser/masonry/masonry.spec.ts"
           ],
-          "note": "Snippets заменяют React render nodes; 0/false/пустая строка children имеют приоритет над renderer. Callback сохраняет все поля item и computed column, сравнение util isEqual предотвращает повтор одинакового результата и feedback loop. CSSMotionList использует строковые ключи, geometry map сохраняет исходный key."
+          "note": "Snippets и вычисляемые рендеры дают содержимое ячейки. 0/false/пустая строка children имеют приоритет над renderer. Callback сохраняет все поля item и computed column, сравнение util isEqual предотвращает повтор одинакового результата и feedback loop. CSSMotionList использует строковые ключи, geometry map сохраняет исходный key, включая bigint."
+        },
+        {
+          "id": "computed-item-render",
+          "title": "Computed Masonry items and original callback keys",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/masonry/MasonryItem.svelte",
+            "src/lib/masonry/masonry.types.ts",
+            "tests/browser/fixtures/ant-design-masonry-item-render-capture.mjs",
+            "tests/reference/ant-design-masonry-item-render-reference.json",
+            "tests/package/masonry/masonry.ssr.test.ts",
+            "tests/browser/masonry/masonry-item-render.spec.ts",
+            "docs/reference/components/masonry.md"
+          ],
+          "note": "Two Ant Design React 6.6.8 captures cover the empty server root and five browser states. The item producer observes the initial and measured column, item index, original data identity and fields. Null and undefined children use the renderer. Zero, false, empty strings and empty arrays remain authored children. A fresh remeasurement changes top offsets with stable render inputs. Column and index changes update the affected cells, and replacing the renderer updates their content. Bigint keys are preserved in render and layout callbacks. Hydration reuses the server root and keeps focus on an existing control. Later reordering retains the editor, draft, focus, and selection."
         },
         {
           "id": "composed-cell-content",

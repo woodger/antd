@@ -3,7 +3,7 @@ import type { GridGutter, GridResponsive } from '../grid/grid.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 
-export type MasonryKey = string | number;
+export type MasonryKey = string | number | bigint;
 export type MasonryContent = Exclude<RenderEmptyContent, undefined>;
 
 /** The data of one cell; the key should be unique after converting into a string. */
@@ -24,6 +24,11 @@ export type MasonryRenderInfo<Data = unknown> = MasonryItemType<Data> & {
   index: number;
   column: number;
 };
+
+export interface MasonryItemRenderer<Data = unknown> {
+  /** Получает исходные поля элемента, его индекс и текущую вычисленную колонку. */
+  render: (info: MasonryRenderInfo<Data>) => RenderEmptyContent;
+}
 
 export type MasonrySemanticSlots<Value = string> = Partial<Record<'root' | 'item', Value>>;
 /** Semantic callbacks get Props with a permitted number of columns. */
@@ -47,8 +52,8 @@ export interface MasonryProps<Data = unknown> {
   children?: MasonryContent;
   /** Elements appear after mount, as in React useEffect; on SSR root empty. */
   items?: MasonryItemType<Data>[];
-  /** Svelte snippet instead of React renderer; called when item does not have children. */
-  itemRender?: Snippet<[MasonryRenderInfo<Data>]>;
+  /** Snippet или вычисляемое содержимое для элемента без заданных children. */
+  itemRender?: Snippet<[MasonryRenderInfo<Data>]> | MasonryItemRenderer<Data>;
   /**
    * Positive integer or responsive map. By default 3; for map without a match is taken xs, then 1.
    * The number is not rounded.

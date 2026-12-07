@@ -1,8 +1,18 @@
-import { createRawSnippet } from 'svelte';
+import { createRawSnippet, type Snippet } from 'svelte';
 import { render } from 'svelte/server';
-import { describe, expect, it } from 'vitest';
-import { Masonry, type MasonryProps } from '@woodger/antd';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import {
+  Masonry, type MasonryItemRenderer, type MasonryKey, type MasonryProps, type MasonryRenderInfo
+} from '@woodger/antd';
 import MasonryFixtures from '../../browser/fixtures/MasonryFixtures.svelte';
+import {
+  masonryRendererWideKey, readMasonryRendererMarkup
+} from '../../browser/masonry/masonry-item-render-driver';
+import reference from '../../reference/ant-design-masonry-item-render-reference.json';
+
+expectTypeOf<MasonryKey>().toEqualTypeOf<string | number | bigint>();
+expectTypeOf<MasonryProps<string>['itemRender']>()
+  .toEqualTypeOf<Snippet<[MasonryRenderInfo<string>]> | MasonryItemRenderer<string> | undefined>();
 
 describe('Masonry package SSR', () => {
   it('keeps the pinned empty server root and does not invoke item snippets or layout callbacks', () => {
@@ -48,5 +58,19 @@ describe('Masonry package SSR', () => {
     expect(body).toContain('masonry-context context-columns-3 local-columns-3');
     expect(body).toContain('height:0px;border-radius:4px;outline-offset:6px');
     expect(body).not.toContain('aria-label="Masonry draft a"');
+  });
+
+  it('matches the empty React root when cells use a value-producing renderer', () => {
+    const calls: string[] = [];
+    const { body } = render(Masonry<string>, { props: {
+      items: [{ key: masonryRendererWideKey, data: 'Computed item content', children: null }],
+      itemRender: { render(info) {
+        calls.push('render');
+        return info.data;
+      } },
+      onLayoutChange: () => calls.push('layout')
+    } });
+
+    expect({ calls, view: readMasonryRendererMarkup(body) }).toEqual(reference.ssr);
   });
 });

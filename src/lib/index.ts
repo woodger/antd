@@ -1231,6 +1231,7 @@ export type {
   MasonryProps,
   MasonryItemType,
   MasonryRenderInfo,
+  MasonryItemRenderer,
   MasonryKey,
   MasonryContent,
   MasonryConfig,

@@ -1,10 +1,10 @@
 <script lang="ts">
   import { ConfigProvider, Masonry } from '@woodger/antd';
-  import type { MasonryItemType, MasonryRenderInfo } from '@woodger/antd';
+  import type { MasonryItemType, MasonryKey, MasonryRenderInfo } from '@woodger/antd';
 
   let revision = $state(0);
   let height = $state(20);
-  let layouts = $state<[string | number, number, boolean][][]>([]);
+  let layouts = $state<[MasonryKey, number, boolean][][]>([]);
   const layoutStyle = {
     width: 360,
     fontSize: 16,

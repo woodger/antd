@@ -33,6 +33,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support computed list bodies and footers in Transfer and Transfer.List.
 - Support computed Collapse arrows and authored icon buttons.
 - Support computed Statistic values and overrides of the standard number span.
+- Support computed Masonry item renderers and bigint keys.
 
 ## [0.1.6]
 
