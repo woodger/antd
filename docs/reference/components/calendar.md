@@ -56,13 +56,26 @@ not clamp the day of the month to the range boundaries.
 `headerRender` receives `value`, `type`, `onChange`, and
 `onTypeChange` and replaces the entire header. `fullCellRender` replaces
 the cell contents and takes precedence over `cellRender`, which adds
-content to the standard date content. `originNode` in
+content to the standard date content. Each accepts a Svelte Snippet
+or an object with a `render` method that returns text, numbers, Snippets,
+or arrays of those values. An empty result still replaces the header
+or full cell content. The outer cell handles selection and keyboard input.
+
+```svelte
+<Calendar cellRender={{ render: (date, info) =>
+  info.type === 'date' && date.date() === 15 ? [info.originNode, 'Event'] : null
+}} />
+```
+
+`originNode` in
 `CalendarCellRenderInfo` is a Svelte Snippet for the original rc-picker
 inner content. For a date, `info.locale` contains the completed formats.
 For a month, it contains the original `lang`. `showWeek` adds separate
-cells without rendering Snippets. They select the start of the row with
+cells without invoking the renderers. They select the start of the row with
 `source=date`. Cells are preserved by row and column position as
 upstream.
+[React measurements](../../../tests/reference/ant-design-calendar-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/calendar/calendar-render-producer.spec.ts)
 
 Locale comes from `ConfigProvider.locale.calendar`, independent of
 DatePicker. The built-in `enUS` and `ruRU` and Ant Design dictionaries

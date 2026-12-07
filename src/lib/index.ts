@@ -1395,6 +1395,7 @@ export type {
   CalendarMode,
   CalendarSelectInfo,
   CalendarGenerateConfig,
+  CalendarHeaderRender,
   CalendarHeaderRenderInfo,
   CalendarCellRenderInfo,
   CalendarLang,

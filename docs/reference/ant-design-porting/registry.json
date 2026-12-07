@@ -21705,14 +21705,20 @@
         },
         {
           "id": "renderers-week",
-          "title": "Header/cell/full snippets, originNode и week column",
+          "title": "Header/cell/full renderers, originNode и week column",
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
+            "src/lib/calendar/calendar.types.ts",
             "src/lib/calendar/calendar.ssr.test.ts",
-            "tests/browser/calendar/calendar.spec.ts"
+            "tests/package/calendar/calendar.ssr.test.ts",
+            "tests/reference/ant-design-calendar-render-producer-reference.json",
+            "tests/browser/fixtures/ant-design-calendar-render-producer-capture.mjs",
+            "tests/browser/calendar/calendar-render-producer.spec.ts",
+            "tests/browser/calendar/calendar.spec.ts",
+            "docs/reference/components/calendar.md"
           ],
-          "note": "Svelte snippets вместо React renderers; fullCellRender приоритетнее cellRender. Full заменяет inner, cell добавляет content. Date info получает filled locale, month raw locale. Week cells не вызывают renderer и выбирают начало строки. Ячейки и черновики сохраняются по позиции строк/столбцов."
+          "note": "Header/cell/full принимают Svelte Snippet или объект с render. Full сохраняет приоритет при пустом результате и оставляет внешнюю ячейку доступной для выбора. Date info получает filled locale, month raw locale; week cells обходят renderer. Два совпавших React-прогона сверяют DOM, originNode, вложенные результаты, ноль, пустое содержимое, исключение disabled cell и события из пользовательского заголовка. Strict hydration проверяет сохранение DOM, фокуса и клавиатурного выбора. Package SSR использует Date adapter."
         },
         {
           "id": "factory-ssr-lifecycle",
