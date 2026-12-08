@@ -1,0 +1,472 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1120,
+      "height": 640
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "server": {
+    "ellipsis": {
+      "calls": [
+        [
+          "providerClasses",
+          {
+            "title": "Initial styled title",
+            "overlay": "producer",
+            "open": false,
+            "disabled": true,
+            "trigger": [],
+            "mouseEnterDelay": 0,
+            "mouseLeaveDelay": 0.4,
+            "destroyOnHidden": false,
+            "topOffset": [
+              0,
+              -4
+            ],
+            "localContainer": true
+          }
+        ],
+        [
+          "localClasses",
+          {
+            "title": "Initial styled title",
+            "overlay": "producer",
+            "open": false,
+            "disabled": true,
+            "trigger": [],
+            "mouseEnterDelay": 0,
+            "mouseLeaveDelay": 0.4,
+            "destroyOnHidden": false,
+            "topOffset": [
+              0,
+              -4
+            ],
+            "localContainer": true
+          }
+        ],
+        [
+          "providerStyles",
+          {
+            "title": "Initial styled title",
+            "overlay": "producer",
+            "open": false,
+            "disabled": true,
+            "trigger": [],
+            "mouseEnterDelay": 0,
+            "mouseLeaveDelay": 0.4,
+            "destroyOnHidden": false,
+            "topOffset": [
+              0,
+              -4
+            ],
+            "localContainer": true
+          }
+        ],
+        [
+          "localStyles",
+          {
+            "title": "Initial styled title",
+            "overlay": "producer",
+            "open": false,
+            "disabled": true,
+            "trigger": [],
+            "mouseEnterDelay": 0,
+            "mouseLeaveDelay": 0.4,
+            "destroyOnHidden": false,
+            "topOffset": [
+              0,
+              -4
+            ],
+            "localContainer": true
+          }
+        ]
+      ],
+      "hasPopup": false
+    },
+    "actions": {
+      "calls": [
+        [
+          "providerClasses",
+          {
+            "title": "Edit entry",
+            "trigger": "hover",
+            "mouseEnterDelay": 0.1,
+            "mouseLeaveDelay": 0.4,
+            "destroyOnHidden": false,
+            "topOffset": [
+              0,
+              -4
+            ],
+            "localContainer": false
+          }
+        ],
+        [
+          "providerStyles",
+          {
+            "title": "Edit entry",
+            "trigger": "hover",
+            "mouseEnterDelay": 0.1,
+            "mouseLeaveDelay": 0.4,
+            "destroyOnHidden": false,
+            "topOffset": [
+              0,
+              -4
+            ],
+            "localContainer": false
+          }
+        ],
+        [
+          "providerClasses",
+          {
+            "title": "Copy entry",
+            "trigger": "hover",
+            "mouseEnterDelay": 0.1,
+            "mouseLeaveDelay": 0.4,
+            "destroyOnHidden": false,
+            "topOffset": [
+              0,
+              -4
+            ],
+            "localContainer": false
+          }
+        ],
+        [
+          "providerStyles",
+          {
+            "title": "Copy entry",
+            "trigger": "hover",
+            "mouseEnterDelay": 0.1,
+            "mouseLeaveDelay": 0.4,
+            "destroyOnHidden": false,
+            "topOffset": [
+              0,
+              -4
+            ],
+            "localContainer": false
+          }
+        ]
+      ],
+      "hasPopup": false
+    }
+  },
+  "browser": {
+    "closed": {
+      "calls": {
+        "providerClasses": {
+          "title": "Initial styled title",
+          "overlay": "producer",
+          "open": false,
+          "disabled": true,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "localClasses": {
+          "title": "Initial styled title",
+          "overlay": "producer",
+          "open": false,
+          "disabled": true,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "providerStyles": {
+          "title": "Initial styled title",
+          "overlay": "producer",
+          "open": false,
+          "disabled": true,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "localStyles": {
+          "title": "Initial styled title",
+          "overlay": "producer",
+          "open": false,
+          "disabled": true,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        }
+      },
+      "popup": null
+    },
+    "changedWhileClosed": {
+      "calls": {
+        "providerClasses": {
+          "title": "Updated styled title",
+          "overlay": "producer",
+          "open": false,
+          "disabled": true,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "localClasses": {
+          "title": "Updated styled title",
+          "overlay": "producer",
+          "open": false,
+          "disabled": true,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "providerStyles": {
+          "title": "Updated styled title",
+          "overlay": "producer",
+          "open": false,
+          "disabled": true,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "localStyles": {
+          "title": "Updated styled title",
+          "overlay": "producer",
+          "open": false,
+          "disabled": true,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        }
+      },
+      "popup": null
+    },
+    "open": {
+      "calls": {
+        "providerClasses": {
+          "title": "Updated styled title",
+          "overlay": "producer",
+          "open": true,
+          "disabled": false,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "localClasses": {
+          "title": "Updated styled title",
+          "overlay": "producer",
+          "open": true,
+          "disabled": false,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "providerStyles": {
+          "title": "Updated styled title",
+          "overlay": "producer",
+          "open": true,
+          "disabled": false,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "localStyles": {
+          "title": "Updated styled title",
+          "overlay": "producer",
+          "open": true,
+          "disabled": false,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        }
+      },
+      "popup": {
+        "classes": [
+          "audit-provider",
+          "audit-updated"
+        ],
+        "outline": [
+          "5px",
+          "solid"
+        ],
+        "draft": "Initial overlay draft",
+        "focused": false,
+        "selection": null
+      }
+    },
+    "changedWhileOpen": {
+      "calls": {
+        "providerClasses": {
+          "title": "Initial styled title",
+          "overlay": "producer",
+          "open": true,
+          "disabled": false,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "localClasses": {
+          "title": "Initial styled title",
+          "overlay": "producer",
+          "open": true,
+          "disabled": false,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "providerStyles": {
+          "title": "Initial styled title",
+          "overlay": "producer",
+          "open": true,
+          "disabled": false,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        },
+        "localStyles": {
+          "title": "Initial styled title",
+          "overlay": "producer",
+          "open": true,
+          "disabled": false,
+          "trigger": [],
+          "mouseEnterDelay": 0,
+          "mouseLeaveDelay": 0.4,
+          "destroyOnHidden": false,
+          "topOffset": [
+            0,
+            -4
+          ],
+          "localContainer": true
+        }
+      },
+      "popup": {
+        "classes": [
+          "audit-initial",
+          "audit-provider"
+        ],
+        "outline": [
+          "3px",
+          "solid"
+        ],
+        "draft": "Edited overlay draft",
+        "focused": true,
+        "selection": [
+          1,
+          6
+        ]
+      }
+    },
+    "retained": true
+  }
+}

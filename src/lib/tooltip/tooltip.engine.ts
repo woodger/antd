@@ -108,6 +108,25 @@ export function getTooltipPlacementConfig(
   };
 }
 
+/** Builds the placement table shared by alignment and semantic callbacks. */
+export function getTooltipDefaultPlacements(
+  source: TooltipSourcePlacement | undefined,
+  autoAdjustOverflow: boolean | AdjustOverflow = true,
+  gap = 8
+) {
+  const placements = getPopupPlacements(
+    source?.pointAtCenter ?? false,
+    source?.arrowWidth ?? 0,
+    source?.offset ?? gap,
+    source?.radius ?? 6,
+    autoAdjustOverflow
+  );
+  for (const align of Object.values(placements)) {
+    align.htmlRegion = 'visibleFirst';
+  }
+  return placements;
+}
+
 type TooltipCornerPlacement = Exclude<TooltipPlacement, 'top' | 'bottom' | 'left' | 'right'>;
 
 export function isTooltipCorner(placement: TooltipPlacement): placement is TooltipCornerPlacement {
@@ -131,17 +150,8 @@ export function getTooltipSourceAlignment(
   context: TooltipPositionContext
 ) {
   const { placement, autoAdjustOverflow, gap = 8 } = options;
-  const source = context.source;
-  const placements = context.builtinPlacements || getPopupPlacements(
-    source?.pointAtCenter ?? false,
-    source?.arrowWidth ?? 0,
-    source?.offset ?? gap,
-    source?.radius ?? 6,
-    autoAdjustOverflow
-  );
-  if (!context.builtinPlacements) {
-    for (const align of Object.values(placements)) align.htmlRegion = 'visibleFirst';
-  }
+  const placements = context.builtinPlacements
+    || getTooltipDefaultPlacements(context.source, autoAdjustOverflow, gap);
 
   return getPopupPosition({
     ...geometry,

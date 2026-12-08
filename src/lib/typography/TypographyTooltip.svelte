@@ -1,17 +1,23 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
+  import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { isContentRenderer } from '../render-content.engine';
-  import { getTooltipActions, getTooltipDelay } from '../tooltip/tooltip.engine';
+  import {
+    getTooltipActions, getTooltipArrow, getTooltipDefaultPlacements, getTooltipDelay,
+    getTooltipPlacementConfig
+  } from '../tooltip/tooltip.engine';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
   import type { TypographyContent as Content } from './typography.types';
-  import type { TooltipContent, TooltipProps, TooltipTrigger } from '../tooltip/tooltip.types';
+  import type {
+    TooltipContent, TooltipProps, TooltipSemanticProps, TooltipTrigger
+  } from '../tooltip/tooltip.types';
   import type { ContentRenderer } from '../types';
 
-  let { target, title, enabled = true, options = {} }: {
+  let { target, title, enabled, options = {} }: {
     target?: HTMLElement;
     title?: Content | ContentRenderer;
     enabled?: boolean;
@@ -19,6 +25,7 @@
   } = $props();
 
   const config = useConfig();
+  const designTokens = useDesignTokenContext();
   const runtimeStyles = useRuntimeStyles();
   let contentSource = $derived(title === 0 ? title : options.overlay || title);
   let resolvedTitle = $derived(isContentRenderer(contentSource)
@@ -41,10 +48,45 @@
   let anchorPoint = $state.raw<PopupPoint>();
   let available = $derived(isContentRenderer(contentSource)
     || Boolean(resolvedTitle) || resolvedTitle === 0);
-  let visible = $derived(enabled && available && rawOpen);
+  let visible = $derived(enabled !== false && available && rawOpen);
   let mounted = $state(false);
-  // Read the producer before mounting the tooltip, including while the text fits and in SSR.
-  let panel = $derived({ mounted, title: resolvedTitle });
+  const authoredTitle = $derived(isContentRenderer(title) || isTooltipContent(title)
+    ? title : toTooltipContent(title));
+  const semanticProps = $derived({
+    ...options,
+    ...(enabled === undefined ? {} : { disabled: !enabled }),
+    title: authoredTitle,
+    trigger: resolvedTrigger,
+    mouseEnterDelay: enterDelay,
+    mouseLeaveDelay: leaveDelay
+  });
+  const builtinPlacements = $derived.by(() => {
+    if (options.builtinPlacements) {
+      return options.builtinPlacements;
+    }
+    const arrow = getTooltipArrow(options.arrow, config.tooltip?.arrow);
+    const source = getTooltipPlacementConfig(arrow, designTokens.state.token);
+    return getTooltipDefaultPlacements(source, options.autoAdjustOverflow);
+  });
+  const preparedSemantics = $derived.by(() => {
+    const inherited = config.tooltip;
+    if (typeof options.classNames !== 'function' && typeof options.styles !== 'function'
+      && typeof inherited?.classNames !== 'function' && typeof inherited?.styles !== 'function') {
+      return undefined;
+    }
+
+    const resolved: TooltipSemanticProps = {
+      ...semanticProps,
+      getPopupContainer: options.getPopupContainer || options.getTooltipContainer
+        || config.getPopupContainer,
+      destroyOnHidden: options.destroyOnHidden ?? false,
+      builtinPlacements
+    };
+    const slots = getOverlaySemantics(inherited, resolved.classNames, resolved.styles, resolved);
+    return { ...slots, builtinPlacements };
+  });
+  // Prepare the producer and semantic slots before any popup DOM, including during SSR.
+  let panel = $derived({ mounted, title: resolvedTitle, semantics: preparedSemantics });
 
   $effect.pre(() => {
     const next = controlledOpen;
@@ -74,7 +116,12 @@
 
   let dismiss: (reason?: 'escape' | 'outside') => void = () => {};
 
-  // Typography already supports bigint. Tooltip retains its text representation.
+  // Keep authored values intact when they already fit the Tooltip content type.
+  function isTooltipContent(value: Content): value is TooltipContent {
+    return Array.isArray(value) ? value.every(isTooltipContent) : typeof value !== 'bigint';
+  }
+
+  // Typography also has bigint children. Tooltip takes their string representation.
   function toTooltipContent(value: Content): TooltipContent {
     if (typeof value === 'object' && value !== null) {
       return value.map(toTooltipContent);
@@ -324,14 +371,7 @@
       sourcePortalGeometry open={visible} anchor={target} describe={target} trigger={target}
       {anchorPoint} onViewportChange={clickToHide ? () => dismiss() : undefined}
       color={options.color} prefixCls={options.prefixCls} openClassName={options.openClassName}
-      semanticProps={{
-        ...options,
-        disabled: !enabled,
-        title: isContentRenderer(title) ? title : panel.title,
-        trigger: resolvedTrigger,
-        mouseEnterDelay: enterDelay,
-        mouseLeaveDelay: leaveDelay
-      }}
+      {semanticProps} preparedSemantics={panel.semantics}
       placement={options.placement} arrow={options.arrow} autoAdjustOverflow={options.autoAdjustOverflow}
       outsideEvents={actionOverrides ? 'mouse' : undefined}
       getPopupContainer={options.getPopupContainer}

@@ -12,7 +12,7 @@
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
-  import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements } from '../popup/popup-position.engine';
+  import { getPopupArrowStyle, getPopupPlacement } from '../popup/popup-position.engine';
   import type { TooltipPosition } from './tooltip.engine';
   import { getTooltipColor } from './tooltip-color.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
@@ -28,6 +28,7 @@
   } from './tooltip.dom';
   import {
     getTooltipArrow,
+    getTooltipDefaultPlacements,
     getTooltipDelay,
     getTooltipPlacementConfig,
     hasTooltipContent,
@@ -71,6 +72,7 @@
     autoAdjustOverflow = true,
     getPopupContainer,
     semanticProps,
+    preparedSemantics,
     ownerClassName,
     sourceAnchor = false,
     sourcePortalGeometry = false,
@@ -126,44 +128,37 @@
   let destroy = $derived(destroyOnHidden ?? semanticProps?.destroyOnHidden ?? false);
   let localClassNames = $derived(ownerClassName
     ? { root: ownerClassName } : semanticProps?.classNames);
-  let callbackProps = $derived.by<TooltipSemanticProps>(() => {
-    const source = getTooltipPlacementConfig(arrowConfig, designTokens.state.token);
-    const placements = getPopupPlacements(
-      source.pointAtCenter ?? false,
-      source.arrowWidth,
-      source.offset,
-      source.radius,
-      autoAdjustOverflow
-    );
-    for (const align of Object.values(placements)) align.htmlRegion = 'visibleFirst';
-    return {
-      ...(semanticProps ?? {
-        title,
-        open: rawOpen,
-        placement,
-        arrow,
-        color,
-        prefixCls,
-        openClassName,
-        destroyOnHidden,
-        alignPoint,
-        align,
-        builtinPlacements,
-        onPopupAlign,
-        id: providedId,
-        disabled,
-        forceRender,
-        zIndex
-      }),
-      ...(ownerClassName ? { classNames: localClassNames } : {}),
-      trigger: semanticProps?.trigger || config.tooltip?.trigger
-        || (config.tooltip ? 'hover' : ['hover', 'focus']),
-      mouseEnterDelay: semanticProps?.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1,
-      mouseLeaveDelay: semanticProps?.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1,
-      getPopupContainer: configuredContainer,
-      destroyOnHidden: destroy,
-      builtinPlacements: configuredPlacements || placements
-    };
+  const resolvedPlacements = $derived(preparedSemantics?.builtinPlacements || configuredPlacements
+    || getTooltipDefaultPlacements(
+      getTooltipPlacementConfig(arrowConfig, designTokens.state.token), autoAdjustOverflow
+    ));
+  let callbackProps = $derived<TooltipSemanticProps>({
+    ...(semanticProps ?? {
+      title,
+      open: rawOpen,
+      placement,
+      arrow,
+      color,
+      prefixCls,
+      openClassName,
+      destroyOnHidden,
+      alignPoint,
+      align,
+      builtinPlacements,
+      onPopupAlign,
+      id: providedId,
+      disabled,
+      forceRender,
+      zIndex
+    }),
+    ...(ownerClassName ? { classNames: localClassNames } : {}),
+    trigger: semanticProps?.trigger || config.tooltip?.trigger
+      || (config.tooltip ? 'hover' : ['hover', 'focus']),
+    mouseEnterDelay: semanticProps?.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1,
+    mouseLeaveDelay: semanticProps?.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1,
+    getPopupContainer: configuredContainer,
+    destroyOnHidden: destroy,
+    builtinPlacements: resolvedPlacements
   });
   let classPlacement = $derived.by(() => {
     if (!customPosition) {
@@ -171,14 +166,14 @@
     }
     const align = actualPosition?.sourceAlign;
     return align
-      ? getPopupPlacement(callbackProps.builtinPlacements, align, pointAlignment) : undefined;
+      ? getPopupPlacement(resolvedPlacements, align, pointAlignment) : undefined;
   });
   let arrowPositionStyle = $derived(customPosition && actualPosition ? getPopupArrowStyle({
     align: actualPosition.sourceAlign,
     arrowX: actualPosition.arrowX,
     arrowY: actualPosition.arrowY
   }) : '');
-  let semantics = $derived(getOverlaySemantics(
+  let semantics = $derived(preparedSemantics ?? getOverlaySemantics(
     config.tooltip,
     localClassNames,
     semanticProps?.styles,
@@ -249,7 +244,7 @@
           ? getTooltipPlacementConfig(arrowConfig, designTokens.state.token) : undefined;
       },
       get sourceAlign() { return explicitGeometry ? resolvedAlign ?? {} : undefined; },
-      get placements() { return callbackProps.builtinPlacements; },
+      get placements() { return resolvedPlacements; },
       get gap() {
         return designTokens.enabled || isTooltipCorner(placement) || sourceGeometry
           ? designTokens.state.token.marginXXS : undefined;

@@ -155,8 +155,15 @@ React portal to the body. It supports the 12 shared placements,
 `getPopupContainer`, `getTooltipContainer`, color, local popup
 `prefixCls` and `openClassName`, and semantic styles. The container
 getters follow Tooltip precedence. Callbacks receive the resolved trigger,
-delays, and the owner's input `open` value. Configuration updates preserve
-popup DOM, input, selection, and focus. The ellipsis tooltip uses the nearest
+delays, placement table, container, and the owner's input `open` value.
+`classNames` and `styles` receive the authored `title` and `overlay`
+separately and can run before the popup opens, including during SSR.
+Provider callbacks also run for the rendered edit and copy buttons.
+The popup uses the resolved overlay content and keeps its lazy mount.
+[Semantic callback comparison](../../../tests/reference/ant-design-typography-tooltip-semantics.json)
+
+Configuration updates preserve popup DOM, input, selection, and focus.
+The ellipsis tooltip uses the nearest
 `Tooltip.UniqueProvider`. `ellipsis.tooltip.unique=false` keeps its own
 panel. Tooltip also defines the animation and lifecycle, the limits of
 `fresh` for opaque Snippets, and the behavior with CSS transforms and

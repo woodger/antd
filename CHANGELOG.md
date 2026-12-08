@@ -53,6 +53,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Report TextArea resize callbacks for observed layout changes and use the bounding dimensions at observation time.
 - Match Typography tooltip placement in clipped and transformed popup containers.
 - Close Typography ellipsis tooltips when the owner releases the controlled `open` value.
+- Prepare Typography tooltip semantics before opening and pass the authored `title` and `overlay` to callbacks.
 
 ## [0.1.6]
 
