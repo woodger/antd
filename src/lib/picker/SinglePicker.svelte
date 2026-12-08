@@ -2301,6 +2301,8 @@
       publishScalarAction(() => multiplePicker.preset(next));
       return;
     }
+    // A preset submits immediately, so closing settles it as a completed interaction.
+    timeInteraction.reset();
     submitImmediateSelection(next, 'time');
   }
   /** The action list aligns clock units and returns focus to the surviving editor. */
