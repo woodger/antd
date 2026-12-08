@@ -537,10 +537,9 @@ export function createForm<Values extends FormValues>({
     );
   }
 
-  // Filter callbacks can change the store. Read each value only after its filter runs.
   function projectFieldValues(selected: readonly FieldSelection[], filter?: FormFilterFunc) {
+    const paths: NamePath[] = [];
     const lists: NamePath[] = [];
-    let result: unknown = {};
 
     for (const { path, field } of selected) {
       if (field?.registration?.isList) {
@@ -555,7 +554,14 @@ export function createForm<Values extends FormValues>({
         }
       }
 
-      const currentValue = getFormValue(values, path);
+      paths.push(path);
+    }
+
+    // A later filter can write to a path selected by an earlier callback.
+    const store = values;
+    let result: unknown = {};
+    for (const path of paths) {
+      const currentValue = getFormValue(store, path);
       result = setFormValue(result, path, currentValue);
     }
 

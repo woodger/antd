@@ -1227,6 +1227,11 @@ path supplies null. True with a filter selects registered fields. Validated
 becomes true after regular validation or a value change through setFieldsValue.
 ValidateOnly leaves it intact.
 
+Filter callbacks receive current field metadata in selection order. Once all
+callbacks have finished, the method reads the selected values from the current
+store, including synchronous writes made by the callbacks.
+[React observations](../../tests/reference/ant-design-form-filter-order-reference.json)
+
 For FormList, this returns row fields and supplies an empty array for a missing
 list root. Roots stay out of the filter. For example,
 `getFieldsValue({ filter: () => false })` returns `{ people: [] }` for people.

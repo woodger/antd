@@ -1,5 +1,8 @@
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-form-get-fields-value-observation.json' with { type: 'json' };
+import filterReference from '../../reference/ant-design-form-filter-order-reference.json'
+  with { type: 'json' };
+import { filterOrderQueries, observeFilterOrder } from './form-filter-order-driver';
 
 test('Form getFieldsValue matches source projections, nullable filter metadata, lists and validation', async ({ page }) => {
   await page.goto('/?fixture=form-get-fields-value');
@@ -57,4 +60,21 @@ test('Form value queries react to native edits without replacing the focused con
   }).textContent())!)).toMatchObject({ values: {
     mounted: { user: { name: 'Draft' } }, store: { user: { name: 'Draft' }, unbound: 'Changed' }
   } });
+});
+
+test.describe('Form filter writes', () => {
+  const { viewport, locale, timeZone } = filterReference.reference;
+  test.use({ viewport, locale, timezoneId: timeZone });
+
+  for (const query of filterOrderQueries) {
+    test(`getFieldsValue reads final values after the ${query} filter`, async ({ page }) => {
+      await page.goto('/?fixture=form-get-fields-value');
+
+      const observation = await observeFilterOrder(page, query);
+
+      expect(observation).toEqual(filterReference.queries[query]);
+      await expect(page.getByLabel('Projected name', { exact: true }))
+        .toHaveValue(filterReference.queries[query].current);
+    });
+  }
 });
