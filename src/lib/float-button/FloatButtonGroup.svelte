@@ -7,6 +7,7 @@
   import SpaceCompact from '../space/SpaceCompact.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import { getFloatButtonPrefixCss } from './float-button-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -50,8 +51,8 @@
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefixCls !== 'ant-float-btn' || rootPrefixCls !== 'ant');
   let prefixCss = $derived(runtimeStyles && getFloatButtonPrefixCss(prefixCls, rootPrefixCls));
-  let internalOpen = $state(false);
-  let opened = $derived(open ?? internalOpen);
+  const openState = createPopupOpenState(() => open ?? undefined, false);
+  const opened = $derived(openState.value);
   let menu = $derived(trigger === 'click' || trigger === 'hover');
   let present = $state(untrack(() => !trigger || Boolean(open)));
   let flexList = $state<HTMLElement>();
@@ -153,8 +154,7 @@
     if (blocked || opened === next) {
       return;
     }
-    if (open === undefined)
-      internalOpen = next;
+    openState.setLocal(next);
     onOpenChange?.(next);
   }
   $effect(() => {
@@ -292,9 +292,12 @@
           ? closeIcon ?? config.floatButtonGroup?.closeIcon ?? defaultCloseIcon
           : icon === undefined ? defaultIcon : icon} disabled={blocked}
         class={`${prefixCls}-group-trigger`} aria-expanded={opened} onclick={event => {
-            if (trigger === 'click')
+            // The visibility request can replace the owner or remove the trigger.
+            const notifyClick = onclick ?? onClick;
+            if (trigger === 'click') {
               request(!opened);
-            (onclick ?? onClick)?.(event);
+            }
+            notifyClick?.(event);
           }} />
     </FloatButtonSlot>
   {/if}

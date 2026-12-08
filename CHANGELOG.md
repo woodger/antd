@@ -57,6 +57,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Prepare Typography tooltip semantics before opening and pass the authored `title` and `overlay` to callbacks.
 - Prepare Table and Menu tooltip semantics before opening and support `overlay` on sort hints.
 - Close Tooltip, Popover, Popconfirm, and Table sort hints when a controlled `open` value is released.
+- Close FloatButtonGroup when control is released and deliver trigger clicks to the initiating listener.
 
 ## [0.1.6]
 

@@ -49,10 +49,23 @@ the BackTop progress background. The reference keeps the fresh Inner measurement
 separate. The native implementation isolates the class and global namespace.
 
 Placement stays physical for top, bottom, left, and right, including in RTL.
-Open with onOpenChange is controlled, so the owner can decline a request.
-Without open, the group owns state. Disabled blocks menu toggling and leaves
-children's disabled state alone. Clicking outside closes the menu. Clicking an
-item keeps it open. `closeIcon` accepts Button content. The icon and the
+A supplied `open` controls visibility. `onOpenChange` reports requests that
+the owner can decline. Removing `open` closes the list and returns control to
+the group. The trigger's `onClick` follows the visibility request and uses the
+listener from the start of the click, even if the request replaces the listener
+or removes the group.
+
+In React 6.6.8, releasing control makes the value undefined. CSSMotion
+defaults to visible, so the list stays visible while the trigger shows the
+closed icon. The next outside click or pointer exit requests closure. In Svelte,
+the list and the icon both follow the closed state on release.
+[React measurements](../../../tests/reference/ant-design-float-group-owner.json) ·
+[Chromium](../../../tests/browser/float-button/float-group-owner.spec.ts)
+
+Disabled blocks menu toggling and leaves children's disabled state alone.
+Click-triggered menus close on an outside click. Hover-triggered menus close
+when the pointer leaves the group. Clicking an item keeps the menu open.
+`closeIcon` accepts Button content. The icon and the
 root, list, item, itemIcon, itemContent, trigger, triggerIcon, and
 triggerContent slots are available locally and through ConfigProvider.floatButtonGroup.
 Group applies provider styles before local styles on the wrapper, list, items,

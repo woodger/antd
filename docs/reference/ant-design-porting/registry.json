@@ -455,9 +455,24 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/float-button/FloatButtonGroup.svelte",
-            "tests/browser/float-button/float-button.spec.ts"
+            "tests/browser/float-button/float-button.spec.ts",
+            "tests/browser/float-button/float-group-owner.spec.ts"
           ],
           "note": "Owner rejection сохраняется; disabled блокирует открытие, не children. Structured items дают отдельные Compact slots; opaque children используют CSS siblings для геометрии краёв без точного воспроизведения Compact edge classes."
+        },
+        {
+          "id": "group-control-release-motion",
+          "title": "Upstream list remains visible after control is released",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popup/popup-open.model.svelte.ts",
+            "tests/reference/ant-design-float-group-owner.json",
+            "tests/browser/fixtures/ant-design-float-group-owner-capture.mjs",
+            "tests/browser/float-button/float-group-owner.spec.ts",
+            "docs/reference/components/float-button.md"
+          ],
+          "note": "Two runs of five Ant Design 6.6.8 profiles cover click and hover release and synchronous replacement or removal of the trigger listener. React useControlledState sets the released value to undefined. CSSMotion defaults to visible, leaving the list visible with the closed icon and allowing a subsequent outside click or pointer exit to request closure. Svelte resets to the closed state and preserves the initiating trigger callback through the visibility request."
         },
         {
           "id": "back-top",
