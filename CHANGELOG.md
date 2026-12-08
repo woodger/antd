@@ -85,6 +85,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Confirm the last parsed range draft on Tab and keep the initiating editor text through synchronous keyboard callbacks.
 - Retain unfinished range text through rejected focus moves and request each date range focus move once.
 - Wrap the mode buttons and align the selectors in constrained themed Calendar headers.
+- Size the themed Pagination selector from its selected label or configured width.
 - Keep a range preview visible when the owner keeps a controlled picker open after a close request.
 - Apply the ConfigProvider CSP nonce to Tour scroll locks and update it during an open tour.
 - Keep Upload error tooltips next to their file rows, including custom `itemRender` wrappers.

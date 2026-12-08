@@ -4776,6 +4776,20 @@
           "note": "The built-in changer delegates the Svelte single Select props, supports labeled values, and owns the selected numeric page size. The raw multiple and tags profiles pass arrays through rc-pagination and produce a NaN page size and range. The public changer keeps its single-size contract. Custom components use the sizeChanger Snippet. React development diagnostics remain a framework boundary. Native navigation, bindable numeric state, normalization and mobile size changer remain the documented Svelte contracts."
         },
         {
+          "id": "size-changer-intrinsic-width",
+          "title": "Themed size changer label width and live popup alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/pagination/Pagination.svelte",
+            "tests/browser/fixtures/ant-design-pagination-size-layout-capture.mjs",
+            "tests/reference/ant-design-pagination-size-layout-reference.json",
+            "tests/browser/pagination/pagination-size-layout.spec.ts",
+            "docs/reference/components/pagination.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures compare nine cases with default, short, long, localized, and authored widths. The themed built-in selector sizes its slot and control from the selected label or explicit width. A live label replacement keeps the active search and popup focus. The popup follows the selector with popupMatchSelectWidth enabled, and selection retains the size and page callback order. The legacy Svelte theme keeps the 90px minimum and the native pagination row retains its wrapping behavior."
+        },
+        {
           "id": "size-changer-prefix",
           "title": "Select namespace for the built-in size changer",
           "state": "supported",

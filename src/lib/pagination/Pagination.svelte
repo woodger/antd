@@ -460,6 +460,10 @@
     align-items: center;
   }
   [data-ant-pagination] [data-ant-pagination-options] :global(.container) { min-width: 90px; }
+  /* Source themes size the built-in changer from its current label and authored width. */
+  [data-ant-pagination-source-theme] [data-ant-pagination-options] :global(.pagination-size-control) {
+    min-width: 0;
+  }
   .quick-button {
     cursor: pointer;
     font: inherit;
@@ -664,9 +668,12 @@
               {...sizeSelectProps} options={selectConfig.options ?? sizeOptions}
               size={resolvedSize}
               disabled={sizeDisabled} aria-label={selectConfig['aria-label'] ?? strings.pageSize}
-              class={[`${prefixCls}-options-size-changer`,
-                  `${prefixCls}-options-size-changer-select`, selectConfig.class].filter(Boolean)
-                .join(' ')}
+              class={[
+                `${prefixCls}-options-size-changer`,
+                `${prefixCls}-options-size-changer-select`,
+                'pagination-size-control',
+                selectConfig.class
+              ].filter(Boolean).join(' ')}
               bind:value={() => selectPageSize, () => {}}
               onValueChange={chooseSelectSize}
             />{/if}

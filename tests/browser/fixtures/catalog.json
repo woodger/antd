@@ -1671,6 +1671,11 @@
     "root": "pagination-size-changer-fixture"
   },
   {
+    "id": "pagination-size-layout",
+    "module": "./PaginationSizeLayoutFixture.svelte",
+    "root": "pagination-size-layout"
+  },
+  {
     "id": "pagination-owner",
     "module": "./PaginationOwnerFixture.svelte",
     "root": "pagination-owner-fixture"

@@ -133,6 +133,13 @@ An empty result keeps the options row and leaves the selector slot empty.
 [React size changer reference](../../../tests/browser/fixtures/ant-design-pagination-size-changer-reference.json)
 [Size and callback measurements](../../../tests/reference/ant-design-pagination-size-value-reference.json)
 
+With upstream theme tokens, the built-in size selector fits its selected
+label or the supplied `showSizeChanger.style.width`. A label update while
+the popup is open keeps focus and the search draft. With
+`popupMatchSelectWidth={true}`, the popup follows the updated width.
+The legacy theme uses a 90px minimum width.
+[Size selector measurements](../../../tests/reference/ant-design-pagination-size-layout-reference.json)
+
 Each page or size action keeps the callbacks it started with.
 The size and page callbacks complete in order when `onShowSizeChange`
 synchronously updates the owner or removes the pager. The built-in
