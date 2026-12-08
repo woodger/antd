@@ -15,9 +15,10 @@ TimePicker selects a time. A nested panel inherits its owner layer. [Owner layer
 ```
 
 Value, open, and pickerValue are controlled through props and callbacks.
-Without value or open, use defaultValue and defaultOpen. An empty value stays
-empty. The panel starts at the current day with zero time. DefaultOpenValue
-sets the panel and the OK candidate and leaves input and onCalendarChange
+DefaultValue and defaultOpen supply initial state. Releasing a controlled value
+starts an empty local selection in single, range, and multiple modes.
+An empty value stays empty. The panel starts at the current day with zero time.
+DefaultOpenValue sets the panel and the OK candidate and leaves input and onCalendarChange
 untouched until selection. DefaultPickerValue sets panel time on open.
 `pickerValue` is independent of `value`. Passing `null` as `pickerValue` or
 `defaultPickerValue` uses the same panel date as omitting that option.

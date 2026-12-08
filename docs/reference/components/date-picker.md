@@ -26,6 +26,12 @@ navigation screen. `bind:nativeElement` points to the root `div`.
 `bind:this` supplies `focus({preventScroll,cursor:'start'|'end'|'all'})`
 and `blur()`.
 
+Releasing a controlled `value` to `undefined` silently starts an empty local
+selection, including when the owner changes `multiple` in the same update.
+`defaultValue` supplies the initial selection on mount. A subsequent choice
+updates the local selection and emits the usual callbacks.
+[React value measurements](../../../tests/reference/ant-design-picker-value-ownership-reference.json)
+
 `defaultValue={null}` starts with an empty selection. `defaultPickerValue={null}`
 uses the same starting date as an omitted default. Set `pickerValue={null}`
 or omit it to let the panel use its local date. The open editor stays mounted

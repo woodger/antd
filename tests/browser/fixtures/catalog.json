@@ -2378,6 +2378,11 @@
     "root": "picker-controlled-confirmation-fixture"
   },
   {
+    "id": "picker-value-ownership",
+    "module": "./PickerValueOwnershipFixtures.svelte",
+    "root": "picker-value-ownership"
+  },
+  {
     "id": "color-picker-theme",
     "module": "./ColorPickerThemeFixtures.svelte",
     "root": "color-picker-theme-fixture"

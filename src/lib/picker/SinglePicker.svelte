@@ -341,7 +341,7 @@
   let hoverValue = $state.raw<DateType | null>(null);
   let timeLocale = $derived(time ? timePickerLang(time, actualLocale) : undefined);
   let replacementValue = $derived(time ? panel : datePanelValue);
-  let previousValue = untrack(() => value);
+  let previousOwnerValue = untrack(() => multipleOptions ? multipleOptions.value : value);
   let previousMergedValue = untrack(() => mergedValue);
   let formattedDateValue = $derived(time ? undefined
     : formatPicker(mergedValue, actualLocale.locale, formats));
@@ -594,16 +594,31 @@
     nativeElement = rootElement;
     return () => { nativeElement = undefined; };
   });
-  $effect(() => {
-    if (time && !rootTimeProps && !multipleOptions && value !== previousValue) {
-      if (standaloneTime) {
-        internalValue = value ?? null;
-      }
-      else {
-        storeDate(value ?? null);
-      }
+  $effect.pre(() => {
+    const list = multipleOptions;
+    const next = list ? list.value : value;
+    if (next === previousOwnerValue) {
+      return;
     }
-    previousValue = value;
+
+    previousOwnerValue = next;
+    if (next === undefined) {
+      // A single owner update can release value and change the selection mode.
+      internalValue = null;
+      dateValues = emptyPickerDates;
+      return;
+    }
+    if (list || !time || rootTimeProps) {
+      return;
+    }
+
+    const ownerClockValue = value ?? null;
+    if (standaloneTime) {
+      internalValue = ownerClockValue;
+    }
+    else {
+      storeDate(ownerClockValue);
+    }
   });
   $effect(() => {
     const formatted = formattedDateValue;

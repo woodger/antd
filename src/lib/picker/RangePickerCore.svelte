@@ -544,7 +544,7 @@
   let previousVisible = untrack(() => visible);
   let previousCommitted = untrack(() => committed);
   let previousDateValue = untrack(() => value);
-  let previousValue = untrack(() => value);
+  let previousOwnerValue = untrack(() => value);
   let dateStartText = $derived(time ? undefined
     : formatPicker(committed[0], lang.locale, formats));
   let dateEndText = $derived(time ? undefined
@@ -615,9 +615,17 @@
     endInput = isPickerInput(endElement) ? endElement : undefined;
     return () => { endInput = undefined; };
   });
-  $effect(() => {
-    if (time && value !== previousValue) internalValue = rangePair(value);
-    previousValue = value;
+  $effect.pre(() => {
+    const next = value;
+    if (next === previousOwnerValue) {
+      return;
+    }
+
+    previousOwnerValue = next;
+    // The next draft starts from an empty range when the owner releases value.
+    if (next === undefined || time) {
+      internalValue = rangePair(next);
+    }
   });
   $effect(() => {
     const start = dateStartText;

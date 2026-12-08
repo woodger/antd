@@ -28,7 +28,8 @@ leaves the separator empty.
 
 Value and defaultValue are pairs of Dayjs, null, or undefined. Missing endpoints
 are normalized to null internally. Value=null clears both ends, and undefined
-uses internal state. OnChange gets a Dayjs or null pair, or null on complete
+uses internal state. Releasing a controlled value starts with two empty endpoints.
+OnChange gets a Dayjs or null pair, or null on complete
 clear. Its second argument is a pair of display strings, or null on complete
 clear. This is rc-picker 1.12.2 runtime behavior, although its declaration only
 lists a tuple. OnCalendarChange always gets a value pair, string pair, and
