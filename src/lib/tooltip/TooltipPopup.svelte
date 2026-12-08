@@ -40,6 +40,7 @@
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
@@ -119,16 +120,18 @@
   let container = $derived(configuredContainer
     || (sourceAnchor ? defaultTooltipContainer : undefined));
   let alignCallback = $derived(onPopupAlign ?? semanticProps?.onPopupAlign);
+  const classResolver = $derived(semanticProps?.getPopupClassNameFromAlign);
   const pointAlignment = $derived(Boolean((alignPoint ?? semanticProps?.alignPoint) && !grouped));
   let explicitGeometry = $derived(Boolean(resolvedAlign || configuredPlacements));
-  let customPosition = $derived(pointAlignment || explicitGeometry || Boolean(alignCallback));
+  const hasAlignmentCallback = $derived(Boolean(alignCallback || classResolver));
+  let customPosition = $derived(pointAlignment || explicitGeometry || hasAlignmentCallback);
   let arrowConfig = $derived(getTooltipArrow(arrow, config.tooltip?.arrow));
   const sourcePortal = $derived(sourcePortalGeometry && !grouped && Boolean(configuredContainer));
   let sourceGeometry = $derived(
     sourceAnchor || sourcePortal || Boolean(config.tooltip) || typeof arrow === 'object'
     || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment
   );
-  let sourcePlacement = $derived(sourceGeometry || Boolean(alignCallback));
+  let sourcePlacement = $derived(sourceGeometry || hasAlignmentCallback);
   let destroy = $derived(destroyOnHidden ?? semanticProps?.destroyOnHidden ?? false);
   let localClassNames = $derived(ownerClassName
     ? { root: ownerClassName } : semanticProps?.classNames);
@@ -164,7 +167,13 @@
     destroyOnHidden: destroy,
     builtinPlacements: resolvedPlacements
   });
+  const alignmentClass = usePopupAlignmentClass(
+    () => classResolver, () => resolvedPlacements[placement]
+  );
   let classPlacement = $derived.by(() => {
+    if (classResolver) {
+      return getPopupPlacement(resolvedPlacements, alignmentClass.alignment, pointAlignment);
+    }
     if (!customPosition) {
       return open ? actualPlacement : placement;
     }
@@ -249,6 +258,7 @@
       },
       get sourceAlign() { return explicitGeometry ? resolvedAlign ?? {} : undefined; },
       get placements() { return resolvedPlacements; },
+      get classFromAlignment() { return classResolver; },
       get gap() {
         return designTokens.enabled || isTooltipCorner(placement) || sourceGeometry
           ? designTokens.state.token.marginXXS : undefined;
@@ -403,8 +413,11 @@
         getAuthoredStyle: () => rootStyle
       },
       applyPosition: popupStyle.position,
-      onPlacement: (next) => {
+      onPlacement: (next, position) => {
         actualPlacement = next;
+        alignmentClass.update(position.sourceAlign ?? {
+          ...resolvedPlacements[placement], points: resolvedPlacements[next]?.points
+        });
       }
     }));
     connection = disconnect;
@@ -470,6 +483,7 @@
   data-ant-tooltip-inline={!container || undefined} class={[
     rootClasses,
     classPlacement && `${prefix}-placement-${classPlacement}`,
+    alignmentClass.className,
     motion.className
   ]} style={initialStyle}
   {@attach popupStyle.attach} {@attach portal}

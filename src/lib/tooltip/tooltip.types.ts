@@ -133,6 +133,8 @@ export interface TooltipProps extends PopupMaskOptions {
   builtinPlacements?: Readonly<Record<string, TooltipAlignConfig>>;
   /** Receives DOM popup and final align after flip, before new coordinates are applied. */
   onPopupAlign?: (popup: HTMLElement, align: TooltipAlignConfig) => void;
+  /** Returns popup classes from the initial or most recent resolved alignment. */
+  getPopupClassNameFromAlign?: (align: TooltipAlignConfig) => string;
   /** @defaultValue true */
   arrow?: TooltipArrow;
   /** @defaultValue true */
@@ -214,6 +216,7 @@ export interface SliderTooltipConfig extends PopupMaskOptions {
   align?: TooltipAlignConfig;
   builtinPlacements?: Readonly<Record<string, TooltipAlignConfig>>;
   onPopupAlign?: TooltipProps['onPopupAlign'];
+  getPopupClassNameFromAlign?: TooltipProps['getPopupClassNameFromAlign'];
   arrow?: TooltipArrow;
   /** Matches Tooltip. Boolean defaults retain native viewport behavior. */
   autoAdjustOverflow?: boolean | AdjustOverflow;

@@ -554,6 +554,9 @@ reactive. Switching to a different `overlay` Snippet mounts its own editor.
 `more.zIndex` sets the inline layer for both elements. `more.overlayStyle`
 can override the popup's layer. [Popup mask rules](tooltip.md#popup-mask)
 
+`more.getPopupClassNameFromAlign` adds classes based on the More panel's
+resolved alignment. [Alignment classes](tooltip.md#classes-from-alignment)
+
 By default More uses `ant-slide-up` with placement overrides.
 `transitionName` supplies another CSS motion prefix. An empty
 string disables motion. A nonempty `animation` takes

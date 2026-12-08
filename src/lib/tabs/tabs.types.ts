@@ -80,6 +80,8 @@ export interface TabsMoreProps extends PopupMaskOptions {
   alignPoint?: boolean;
   /** Receives popup and actual points after flip, before recording offsets in DOM. */
   onPopupAlign?: (popup: HTMLDivElement, align: TabsMoreAlign) => void;
+  /** Returns popup classes from the initial or most recent resolved alignment. */
+  getPopupClassNameFromAlign?: (align: TabsMoreAlign) => string;
   /** The original rc-dropdown adds div-arrow and show-arrow class without its own Tabs styles. */
   arrow?: boolean;
   /** Delays in seconds, as in the original Dropdown. @defaultValue 0.1 */

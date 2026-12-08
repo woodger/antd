@@ -14,6 +14,7 @@
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { getPopupPlacement } from '../popup/popup-position.engine';
   import { defaultTooltipContainer } from './tooltip.dom';
   import type { TooltipPosition } from './tooltip.engine';
@@ -31,6 +32,7 @@
   const owner = $derived(group.owner);
   const view = $derived(owner?.view);
   const activeMask = $derived(group.activeMask);
+  const alignmentClass = usePopupAlignmentClass(() => group.classFromAlignment);
   usePopupClick(() => popup, () => view?.onPopupClick);
   const tooltip = $derived(view?.kind === 'tooltip');
   const visible = $derived(Boolean(group.open && view?.available));
@@ -53,6 +55,9 @@
     themeStyle: serializeInlineStyleLayers(rootLayers)
   }));
   const placement = $derived.by(() => {
+    if (view && group.classFromAlignment) {
+      return getPopupPlacement(view.placements, alignmentClass.alignment);
+    }
     const position = layout?.owner === owner ? layout?.position : undefined;
     if (view?.sourceAlign) {
       const align = position?.sourceAlign;
@@ -166,6 +171,7 @@
       },
       onPlacement: (_next, position) => {
         layout = { owner: current, position };
+        alignmentClass.update(position.sourceAlign);
       },
       onVisibilityChange: next => {
         if (next) {
@@ -276,6 +282,7 @@
   class={[
     view?.rootClasses,
     placementClass,
+    alignmentClass.className,
     view && `${view.prefix}-unique-controlled`,
     motion.className
   ]}
@@ -298,6 +305,7 @@
       view?.backgroundClasses,
       view && `${view.prefix}-unique-container`,
       placementClass,
+      alignmentClass.className,
       view && group.ready && `${view.prefix}-unique-container-visible`,
       view && !presented && `${view.prefix}-unique-container-hidden`
     ]}

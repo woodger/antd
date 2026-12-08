@@ -1169,6 +1169,22 @@
             "docs/reference/components/typography.md"
           ],
           "note": "Unmodified UMD live transitions сохраняют старые edit/copy classes во вложенном provider, хотя root prefix уже изменён; оформление кнопок теряется. Base/Ellipsis finalContent memo dependencies не включают prefixCls. Raw result сохранён отдельно от freshResult с теми же public props и editing state. Native обновляет actions вместе с root и совпадает с fresh mount; дефект Source не перенесён."
+        },
+        {
+          "id": "popup-alignment-class",
+          "title": "Classes from resolved popup alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "src/lib/popup/popup-alignment-class.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-reference.json",
+            "tests/browser/popup/popup-alignment-class.spec.ts",
+            "tests/package/popup/popup-alignment-class.ssr.test.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "The ellipsis tooltip forwards getPopupClassNameFromAlign. A genuinely truncated paragraph retains the measured alignment between openings and updates the class when the resolver changes."
         }
       ]
     },
@@ -4018,6 +4034,22 @@
             "docs/reference/components/dropdown.md"
           ],
           "note": "Ant Design React 6.6.8 delegates mask, maskClosable and maskMotion to Trigger 3.10.1. The mask is a sibling with the same container and inline layer. The reference covers outside press, context menu, Escape, destruction and interrupted CSS motion. Styles returned by mask phase callbacks are unused, as in Trigger."
+        },
+        {
+          "id": "popup-alignment-class",
+          "title": "Classes from resolved popup alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/popup/popup-alignment-class.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-reference.json",
+            "tests/browser/popup/popup-alignment-class.spec.ts",
+            "tests/package/popup/popup-alignment-class.ssr.test.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Dropdown forwards the Trigger class resolver. The prepared and retained panel uses the preset or most recent result. The source comparison exercises a viewport flip and replacement of the resolver during open and closed states."
         }
       ]
     },
@@ -6097,6 +6129,22 @@
             "docs/reference/components/tabs.md"
           ],
           "note": "Tabs More forwards mask, maskClosable, maskMotion and zIndex to the delegated trigger. The reference covers the custom portal, the common z-index and interrupted mask motion while the popup uses its own transition settings."
+        },
+        {
+          "id": "popup-alignment-class",
+          "title": "Classes from resolved popup alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "src/lib/popup/popup-alignment-class.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-reference.json",
+            "tests/browser/popup/popup-alignment-class.spec.ts",
+            "tests/package/popup/popup-alignment-class.ssr.test.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Tabs More forwards getPopupClassNameFromAlign and reports the More placement table, including targetOffset and the final points after a flip. The comparison includes the retained panel and callback replacement."
         }
       ]
     },
@@ -17137,6 +17185,22 @@
             "tests/package/popup/popup-prefix.ssr.test.ts"
           ],
           "note": "Общий prefix наследуется; локальный непустой prefixCls имеет приоритет, empty/undefined наследуют provider. 45 unmodified UMD cases и 15 живых transitions проверяют local/global/nested/sibling/RTL, CSS-variable namespace, computed paint/classes, default open classes и непустые text nodes. Исходный textContent сохранён отдельно, Svelte whitespace между slots исключён из сравнения. Single/range Slider owner class не меняет независимо наследуемый Tooltip prefix; локальный Popconfirm prefix не меняет внешний Popover. Программное обновление контекста сохраняет control/trigger, открытый popup DOM, draft/focus/selection, keyboard и values Slider. Внешний pointerdown и Native dismiss contracts не меняются; SSR сохраняет hidden shells и CSS без DOM containers. Делегированные Button/другие class prefixes подключаются отдельно."
+        },
+        {
+          "id": "popup-alignment-class",
+          "title": "Classes from resolved popup alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/popup/popup-alignment-class.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-reference.json",
+            "tests/browser/popup/popup-alignment-class.spec.ts",
+            "tests/package/popup/popup-alignment-class.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "SliderTooltipConfig forwards getPopupClassNameFromAlign with the current handle tooltip options. The scalar browser scenario compares initial and flipped points and a resolver update while the panel is hidden."
         }
       ]
     },
@@ -22077,6 +22141,22 @@
             "tests/package/config-provider/status-prefix.ssr.test.ts"
           ],
           "note": "ConfigProvider prefix наследуется отдельно от локального непустого prefixCls; empty/undefined возвращают provider. Девять unmodified UMD cases для 17 вариантов и три transitions сверяют local/global priority, reset, nested/sibling scopes, RTL, независимый CSS-variable namespace, классы и computed styles. Обновления сохраняют все roots, draft/focus/selection; SSR публикует исходные классы и scoped CSS. Canonical markers, namespace и согласованные Native boundaries сохранены. Avatar участников получает общий prefix независимо от локального prefix группы; прежние wrap/overlap и padding-inline-start=8px сохранены. Делегированный Popover также подключён к общему prefix; сложные group lifecycle cases сохраняют собственные проверки."
+        },
+        {
+          "id": "popup-alignment-class",
+          "title": "Classes from resolved popup alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/AvatarGroupOverflow.svelte",
+            "src/lib/popup/popup-alignment-class.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-reference.json",
+            "tests/browser/popup/popup-alignment-class.spec.ts",
+            "tests/package/popup/popup-alignment-class.ssr.test.ts",
+            "docs/reference/components/avatar-group.md"
+          ],
+          "note": "AvatarGroup.max.popover forwards the resolver to the overflow panel. The comparison keeps the Popover open state and retained alignment while its owner replaces the resolver."
         }
       ]
     },
@@ -25654,6 +25734,22 @@
             "docs/reference/components/popover.md"
           ],
           "note": "Popover forwards the mask settings and renders the mask under the Popover prefix. The browser comparison includes real focus changes after an inside click and an outside press, live mask settings and Escape."
+        },
+        {
+          "id": "popup-alignment-class",
+          "title": "Classes from resolved popup alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popup/popup-alignment-class.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-reference.json",
+            "tests/browser/popup/popup-alignment-class.spec.ts",
+            "tests/package/popup/popup-alignment-class.ssr.test.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "Both independent and shared popovers use the delegated class resolver. The comparison covers the same class on the shared background and panel and the retained resolver until the next opening."
         }
       ]
     },
@@ -29035,6 +29131,24 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "An outside press can dismiss the standalone masked popup unless maskClosable is false. The shared holder takes mask settings when opening for an owner. Its mask does not dismiss on an outside press or context menu. Escape dismisses either panel. Ten profiles across all owners capture 74 states twice against the official 6.6.8 UMD. SliderTooltipConfig also exposes the delegated mask types."
+        },
+        {
+          "id": "popup-alignment-class",
+          "title": "Classes from resolved popup alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/tooltip/TooltipUniquePopup.svelte",
+            "src/lib/tooltip/tooltip-unique.model.svelte.ts",
+            "src/lib/popup/popup-alignment-class.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-reference.json",
+            "tests/browser/popup/popup-alignment-class.spec.ts",
+            "tests/package/popup/popup-alignment-class.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Two matching runs of the Ant Design React 6.6.8 UMD record 103 states across 13 profiles. The callback receives the prepared placement and the measured points while keeping requested offsets and overflow. Standalone panels use a live resolver and retain the last alignment while closed, including a resolver added after the first flip. A shared holder acquires the resolver when it opens and applies its result to the panel and background. A custom placement table and strict hydration exercise initial classes and DOM identity."
         }
       ]
     },
@@ -32871,6 +32985,22 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "The Popconfirm mask uses the outer Popover prefix and layer. Standalone and shared runtime comparisons cover inside clicks, an outside press, context menu, Escape and the next opening after disabling the mask."
+        },
+        {
+          "id": "popup-alignment-class",
+          "title": "Classes from resolved popup alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popup/popup-alignment-class.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-alignment-class-reference.json",
+            "tests/browser/popup/popup-alignment-class.spec.ts",
+            "tests/package/popup/popup-alignment-class.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Popconfirm forwards getPopupClassNameFromAlign to the outer Popover. The standalone and shared comparisons exercise overflow flips and callback replacement before and after a close."
         }
       ]
     },

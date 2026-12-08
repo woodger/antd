@@ -13,6 +13,7 @@
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupContentCache } from '../popup/popup-content.model.svelte';
+  import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { captureRenderContent } from '../render-content.engine';
   import { getTooltipDelay } from '../tooltip/tooltip.engine';
@@ -185,6 +186,9 @@
     placements[placement] ?? {},
     alignPoint
   ));
+  const alignmentClass = usePopupAlignmentClass(
+    () => more?.getPopupClassNameFromAlign, () => placements[placement]
+  );
   let containerGetter = $derived(more && Object.hasOwn(more, 'getPopupContainer')
     ? more.getPopupContainer : getPopupContainer);
   let customContainer = $derived(containerGetter !== undefined);
@@ -444,6 +448,7 @@
           more?.onPopupAlign?.(surface, result.align);
           if (active) {
             actualPlacement = result.placement;
+            alignmentClass.update(result.align);
             aligned = true;
           }
         }
@@ -964,6 +969,7 @@
         more?.arrow && `${triggerPrefix}-show-arrow`,
         (aligned ? actualPlacement : initialPlacement)
           && `${triggerPrefix}-placement-${aligned ? actualPlacement : initialPlacement}`,
+        alignmentClass.className,
         !ownOverlayClass && (rtl ?? config.direction === 'rtl')
           && `${dropdownPrefix}-rtl`,
         more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName

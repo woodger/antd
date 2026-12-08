@@ -129,6 +129,7 @@ export interface PopconfirmProps<
   builtinPlacements?: TooltipProps['builtinPlacements'];
   /** Receives external Popover DOM and the final align to the application of new coordinates. */
   onPopupAlign?: TooltipProps['onPopupAlign'];
+  getPopupClassNameFromAlign?: TooltipProps['getPopupClassNameFromAlign'];
   /** @defaultValue true */
   arrow?: TooltipArrow;
   /** Local trigger → ConfigProvider.popconfirm → click; [] leaves the software control. */

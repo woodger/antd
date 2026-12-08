@@ -240,6 +240,9 @@ timer fires. The owner can install the listener during the delay.
 `tooltip.onPopupClick` receives clicks that reach a separate tooltip panel
 in single, active range, and pinned range modes. [Popup click rules](./tooltip.md#popup-clicks)
 
+`tooltip.getPopupClassNameFromAlign` adds classes using the handle
+tooltip's resolved placement. [Alignment classes](tooltip.md#classes-from-alignment)
+
 A blur with a new focus target handles the close request during the event.
 A blur without a target uses the rendered close settings and checks that the
 handle is still mounted in a microtask. A removed handle drops its request.

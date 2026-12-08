@@ -25,6 +25,9 @@ stale-request protection. [Pointer alignment](tooltip.md#position-at-the-pointer
 `mask`, `maskClosable`, and `maskMotion` pass to Popover. The default mask
 class is `ant-popover-mask`. [Popup mask rules](tooltip.md#popup-mask)
 
+`getPopupClassNameFromAlign` supplies classes to the outer Popover.
+[Alignment classes](tooltip.md#classes-from-alignment)
+
 `destroyOnHidden` passes to Popover, including explicit `false`. Removing
 the content recreates the description Snippet and buttons next time.
 The confirmation controller still guards against an old Promise

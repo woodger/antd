@@ -505,6 +505,18 @@ move it in place. A popup shared by `Tooltip.UniqueProvider` tracks the
 trigger element. This option also reaches Typography ellipsis and the
 Form label tooltip. [Ant Design 6.6.8 observations](../../../tests/browser/fixtures/ant-design-overlay-point-reference.json)
 
+### Classes from alignment
+
+`getPopupClassNameFromAlign(align)` returns a CSS class string for the
+popup. Before the first measurement it receives the placement preset.
+After measurement, `align.points` reflects any overflow flip. Offsets
+and overflow settings still describe the requested alignment.
+
+A retained standalone popup keeps its last alignment while hidden. A
+replacement callback can use that alignment immediately. A shared panel
+acquires the callback when it opens for an owner and applies the result to
+the popup and its shared background. [React comparison](../../../tests/browser/fixtures/ant-design-popup-alignment-class-reference.json)
+
 ## ConfigProvider and semantic slots
 
 `ConfigProvider.tooltip`, `popover`, and `popconfirm` supply

@@ -136,6 +136,7 @@ export interface DropdownProps extends PopupMaskOptions {
   align?: TooltipAlignConfig;
   /** Receives the current popup and resolved alignment, including any overflow flip. */
   onPopupAlign?: TooltipProps['onPopupAlign'];
+  getPopupClassNameFromAlign?: TooltipProps['getPopupClassNameFromAlign'];
   /** @defaultValue false */
   arrow?: boolean | DropdownArrowOptions;
   /** @defaultValue true */

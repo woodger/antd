@@ -31,6 +31,7 @@
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import {
     getPopupEventPoint, watchPopupViewport, type PopupPoint
   } from '../popup/popup-geometry.dom';
@@ -192,11 +193,13 @@
   let mounted = $state(false);
   const pointAlignment = $derived(Boolean(props.alignPoint && !grouped));
   let explicitGeometry = $derived(Boolean(props.align || props.builtinPlacements));
-  let customPosition = $derived(pointAlignment || explicitGeometry || Boolean(props.onPopupAlign));
+  const classResolver = $derived(props.getPopupClassNameFromAlign);
+  const hasAlignmentCallback = $derived(Boolean(props.onPopupAlign || classResolver));
+  let customPosition = $derived(pointAlignment || explicitGeometry || hasAlignmentCallback);
   let sourceGeometry = $derived(typeof arrow === 'object'
     || Boolean(config.popover) || isPopconfirm && Boolean(config.popconfirm)
     || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment);
-  let sourcePlacement = $derived(sourceGeometry || Boolean(props.onPopupAlign));
+  let sourcePlacement = $derived(sourceGeometry || hasAlignmentCallback);
   let positionPlacements = $derived.by(() => {
     if (props.builtinPlacements) {
       return props.builtinPlacements;
@@ -213,7 +216,13 @@
     for (const align of Object.values(placements)) align.htmlRegion = 'visibleFirst';
     return placements;
   });
+  const alignmentClass = usePopupAlignmentClass(
+    () => classResolver, () => positionPlacements[placement]
+  );
   let classPlacement = $derived.by(() => {
+    if (classResolver) {
+      return getPopupPlacement(positionPlacements, alignmentClass.alignment, pointAlignment);
+    }
     if (!customPosition) {
       return shown ? actualPlacement : placement;
     }
@@ -295,6 +304,7 @@
       },
       get sourceAlign() { return explicitGeometry ? props.align ?? {} : undefined; },
       get placements() { return positionPlacements; },
+      get classFromAlignment() { return classResolver; },
       get gap() {
         return designTokens.enabled || isTooltipCorner(placement) || sourceGeometry
           ? designTokens.state.token.marginXXS : undefined;
@@ -524,8 +534,11 @@
       isRelatedTarget: target => isPopupFocusWithin(surface, target),
       portalAlignment: { getTarget: portal.getTarget, getAuthoredStyle: () => rootStyle },
       applyPosition: popupStyle.position,
-      onPlacement: (next) => {
+      onPlacement: (next, position) => {
         actualPlacement = next;
+        alignmentClass.update(position.sourceAlign ?? {
+          ...positionPlacements[placement], points: positionPlacements[next]?.points
+        });
       },
       onDismiss: dismiss,
       onVisibilityChange: (next) => {
@@ -951,6 +964,7 @@
     : undefined} aria-describedby={ariaDescribedby} aria-busy={ariaBusy} class={[
         rootClasses,
         classPlacement && `${prefix}-placement-${classPlacement}`,
+        alignmentClass.className,
         motion.className
       ]} style={initialStyle}
     {@attach popupStyle.attach} {@attach portal}

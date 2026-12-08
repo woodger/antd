@@ -116,6 +116,7 @@ export interface PopoverProps extends PopupMaskOptions {
   builtinPlacements?: TooltipProps['builtinPlacements'];
   /** Receives DOM popup and final align after flip, before new coordinates are applied. */
   onPopupAlign?: TooltipProps['onPopupAlign'];
+  getPopupClassNameFromAlign?: TooltipProps['getPopupClassNameFromAlign'];
   /** @defaultValue true */
   arrow?: TooltipArrow;
   /** @defaultValue true */

@@ -321,6 +321,9 @@ popup container. `maskClosable={false}` keeps an outside press or context
 menu from closing it. `maskMotion` configures the mask's CSS motion.
 [Popup mask rules](tooltip.md#popup-mask)
 
+`getPopupClassNameFromAlign` adds classes based on the popup's resolved
+placement, including overflow flips. [Alignment classes](tooltip.md#classes-from-alignment)
+
 The panel defaults to a slide animation based on the actual
 opening side. `transitionName` sets the base name for custom
 `*-appear`, `*-enter`, `*-leave`, and `*-active` CSS classes. An empty

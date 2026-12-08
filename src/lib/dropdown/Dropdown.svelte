@@ -18,7 +18,9 @@
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupContentCache } from '../popup/popup-content.model.svelte';
-  import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
+  import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
+  import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements }
+    from '../popup/popup-position.engine';
   import { createDropdownPosition, dropdownFitVariables } from './dropdown-position.dom';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
@@ -72,6 +74,7 @@
     placement,
     align,
     onPopupAlign,
+    getPopupClassNameFromAlign,
     arrow = false,
     autoAdjustOverflow = true,
     mouseEnterDelay = 0.15,
@@ -247,8 +250,8 @@
   });
   const builtinPlacements = $derived.by(() => {
     const lateral = requestedPlacement.startsWith('left') || requestedPlacement.startsWith('right');
-    if (!alignPoint && !lateral && !align && !onPopupAlign && typeof arrow !== 'object'
-      && typeof autoAdjustOverflow !== 'object') {
+    if (!alignPoint && !lateral && !align && !onPopupAlign && !getPopupClassNameFromAlign
+      && typeof arrow !== 'object' && typeof autoAdjustOverflow !== 'object') {
       return undefined;
     }
 
@@ -258,7 +261,13 @@
   const sourceAligned = $derived(Boolean(builtinPlacements) || portalAligned);
   const legacySuffix = $derived(legacyAlignment === 'left' ? 'Left'
     : legacyAlignment === 'right' ? 'Right' : '');
+  const alignmentClass = usePopupAlignmentClass(
+    () => getPopupClassNameFromAlign, () => sourcePlacements[requestedPlacement]
+  );
   const actualPlacement = $derived.by(() => {
+    if (getPopupClassNameFromAlign) {
+      return getPopupPlacement(sourcePlacements, alignmentClass.alignment, alignPoint);
+    }
     if (!shown) return requestedPlacement;
 
     return sourceAligned ? alignedPlacement : `${actualSide}${legacySuffix}`;
@@ -592,6 +601,10 @@
   }
 
   function updatePlacement(position: TooltipPosition) {
+    const fallback = sourcePlacements[`${position.placement}${legacySuffix}`];
+    alignmentClass.update(position.sourceAlign ?? {
+      ...sourcePlacements[requestedPlacement], points: fallback?.points
+    });
     portalAligned = Boolean(position.sourceAlign);
     if (builtinPlacements || portalAligned) {
       alignedPlacement = position.alignedPlacement;
@@ -1334,6 +1347,7 @@
     config.dropdown?.class,
     semantics.rootClass,
     actualPlacement && `${componentPrefix}-placement-${actualPlacement}`,
+    alignmentClass.className,
     config.direction === 'rtl' && `${componentPrefix}-rtl`,
     popupMotion.state.className
   ]} style={untrack(() => popupStyle)}

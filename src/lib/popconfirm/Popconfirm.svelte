@@ -400,6 +400,7 @@
   focusDelay={props.focusDelay} blurDelay={props.blurDelay}
   alignPoint={props.alignPoint}
   align={props.align} builtinPlacements={props.builtinPlacements} onPopupAlign={props.onPopupAlign}
+  getPopupClassNameFromAlign={props.getPopupClassNameFromAlign}
   id={props.id} forceRender={props.forceRender} fresh={props.fresh} zIndex={props.zIndex}
   {destroyOnHidden}
   unique={props.unique}

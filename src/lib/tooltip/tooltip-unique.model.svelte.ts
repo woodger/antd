@@ -7,7 +7,7 @@ import type { InlineStyleLayer } from '../style/inline-style.engine';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { PopupMaskOptions } from '../popup/popup-mask.types';
 import type { TooltipSourcePlacement } from './tooltip.engine';
-import type { AdjustOverflow, TooltipContent, TooltipPlacement } from './tooltip.types';
+import type { AdjustOverflow, TooltipContent, TooltipPlacement, TooltipProps } from './tooltip.types';
 
 export interface TooltipUniqueView extends Pick<PopupMaskOptions, 'mask' | 'maskMotion'> {
   readonly kind: 'tooltip' | 'dialog';
@@ -30,6 +30,7 @@ export interface TooltipUniqueView extends Pick<PopupMaskOptions, 'mask' | 'mask
   readonly sourcePlacement?: TooltipSourcePlacement;
   readonly sourceAlign?: PopupSourceAlign;
   readonly placements: Readonly<Record<string, PopupSourceAlign>>;
+  readonly classFromAlignment?: TooltipProps['getPopupClassNameFromAlign'];
   readonly gap?: number;
   readonly motion: boolean;
   readonly defaultMotionName: string;
@@ -88,6 +89,7 @@ export function hasTooltipPopupAncestor(anchor: Element | undefined) {
 export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | undefined) {
   let owner = $state.raw<TooltipUniqueOwner>();
   let activeMask = $state.raw<{ motion: PopupMaskOptions['maskMotion'] }>();
+  let classFromAlignment = $state.raw<TooltipProps['getPopupClassNameFromAlign']>();
   let open = $state(false);
   let ready = $state(false);
   let active = true;
@@ -123,8 +125,9 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
     queued = undefined;
     if (!open) entering = true;
     owner = next;
-    // The shared Trigger accepts mask settings when it acquires an owner.
+    // The shared Trigger accepts mask settings and the class resolver when it acquires an owner.
     activeMask = next.view.mask ? { motion: next.view.maskMotion } : undefined;
+    classFromAlignment = next.view.classFromAlignment;
     open = true;
   }
 
@@ -186,6 +189,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
     // The owner retains an identity, even if its props or DOM is updated.
     get owner() { return owner; },
     get activeMask() { return activeMask; },
+    get classFromAlignment() { return classFromAlignment; },
     // Switching between open participants retains the appearance of a common surface.
     get open() { return open; },
     // The background moves after the zoom entrance is completed, and when you leave, it retains the calculated position.
@@ -212,6 +216,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
         ready = false;
         owner = undefined;
         activeMask = undefined;
+        classFromAlignment = undefined;
       }
     },
     // Applies the last request received during the entry animation.
