@@ -2407,6 +2407,16 @@
     const reference = picker === 'quarter' || picker === 'week' ? undefined : from();
     return !invalid(selected, active, reference);
   }
+
+  /** Aligns Now to the active endpoint's clock rules before confirming it. */
+  function confirmCurrentEndpoint() {
+    const index = active;
+    const current = adapter.getNow();
+    const restrictions = time || showTime ? timeRestriction : undefined;
+    const next = validPickerTime(current, clock, restrictions);
+    send(index, 'confirm', next);
+  }
+
   function timeNowDisabled(date: DateType) {
     if (!time) {
       return false;
@@ -2679,11 +2689,7 @@
           {#if panelConfirm || showCurrentDate}<ul class={`${prefix}-ranges`}>{#if showCurrentDate}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(
             now,
             { minDate, maxDate, disabledDate: panelDisabled }
-          )} onclick={() => send(
-              active,
-              'confirm',
-              validPickerTime(adapter.getNow(), clock)
-            )}>{withTime ? lang.now : lang.today}</button></li>{/if}
+          )} onclick={confirmCurrentEndpoint}>{withTime ? lang.now : lang.today}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}>
               <PickerConfirmButton component={components?.button}
                 disabled={readConfirmDisabled()} onclick={confirmField} children={lang.ok} />
@@ -2745,9 +2751,7 @@
               type="button"
               data-picker-current class={`${prefix}-now-btn`}
               disabled={timeNowDisabled(now)}
-              onclick={() => send(active, 'confirm', validPickerTime(
-                adapter.getNow(), clock, timeRestriction
-              ))}
+              onclick={confirmCurrentEndpoint}
             >{lang.now}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={readConfirmDisabled()}

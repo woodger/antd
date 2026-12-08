@@ -9910,13 +9910,16 @@
             "tests/browser/fixtures/ant-design-datetime-config-reference.json",
             "tests/browser/fixtures/ant-design-picker-clock-options-reference.json",
             "tests/reference/ant-design-clock-alignment-observation.json",
+            "tests/reference/ant-design-picker-current-time-reference.json",
+            "tests/browser/fixtures/ant-design-picker-current-time-capture.mjs",
             "tests/browser/datetime-config-metrics.ts",
             "tests/browser/picker/datetime-config.spec.ts",
             "tests/browser/picker/picker-clock-options.spec.ts",
             "tests/browser/picker/clock-alignment.spec.ts",
+            "tests/browser/picker/picker-current-time.spec.ts",
             "tests/package/picker/datetime-config.ssr.test.ts"
           ],
-          "note": "ShowTime.format → первый элемент picker.format, если это строка → locale datetime format; явные show flags и use12Hours имеют приоритет. Date-only baseline восстанавливает часы/минуты/секунды, SSS включает millisecond column, одиночный S — нет. 40 UMD-измерений покрывают оба режима; подтверждение AM/PM сохраняет UTC, даты и исходную точность. Два совпавших прогона официального UMD 6.6.8 в UTC охватывают 14 профилей с top-level и вложенными настройками. Сверены колонки, формат поля, ограничения, скрытые шаги, шаблоны каждой границы и выбор при прокрутке у DatePicker и RangePicker, включая picker=time у диапазона. Одиночный defaultOpenValue в календарном диапазоне сохраняет нулевое время обеих границ, как в Source. Two captures at 984592267de88fbf9cdaecc96a56629e721c709d show unexpected calendar drafts when automatic time alignment finishes with changeOnScroll enabled in DatePicker and RangePicker. The native calendar ignores events from alignment and matches the source control for a subsequent manual scroll."
+          "note": "ShowTime.format → первый элемент picker.format, если это строка → locale datetime format; явные show flags и use12Hours имеют приоритет. Date-only baseline восстанавливает часы/минуты/секунды, SSS включает millisecond column, одиночный S — нет. 40 UMD-измерений покрывают оба режима; подтверждение AM/PM сохраняет UTC, даты и исходную точность. Два совпавших прогона официального UMD 6.6.8 в UTC охватывают 14 профилей с top-level и вложенными настройками. Сверены колонки, формат поля, ограничения, скрытые шаги, шаблоны каждой границы и выбор при прокрутке у DatePicker и RangePicker, включая picker=time у диапазона. Одиночный defaultOpenValue в календарном диапазоне сохраняет нулевое время обеих границ, как в Source. Two captures at 984592267de88fbf9cdaecc96a56629e721c709d show unexpected calendar drafts when automatic time alignment finishes with changeOnScroll enabled in DatePicker and RangePicker. The native calendar ignores events from alignment and matches the source control for a subsequent manual scroll. Two matching Now and Today captures cover seven profiles. DateTime RangePicker aligns hidden and visible units to top-level or nested restrictions for each endpoint, and the end can use the corrected start as from. The captures include focus and callback order."
         },
         {
           "id": "datetime-confirm-order",

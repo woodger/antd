@@ -65,6 +65,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep Picker placement in transformed portals during custom opacity animations and transitions.
 - Start DatePicker and TimePicker selections empty when the owner releases `value` in single, range, or multiple mode.
 - Close Picker panels and settle the draft when the owner releases `open`.
+- Align the datetime RangePicker’s Now action with the active endpoint’s `disabledTime` and time steps.
 
 ## [0.1.6]
 

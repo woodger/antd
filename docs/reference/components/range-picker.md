@@ -102,7 +102,11 @@ destination of the calendar it belongs to. [Calendar navigation](date-picker.md#
 
 Presets accept a pair or factory. PreviewValue defaults to
 'hover', and false disables preview. ShowNow defaults to off for ranges.
-Enabling it confirms the current endpoint.
+Enabling it confirms the current endpoint. With `showTime`, Now aligns the
+current time to the configured steps and the endpoint's `disabledTime` rules,
+including hidden time units. When confirming the end after the start, the
+rules receive the selected start as `from`.
+[Now and Today measurements](../../../tests/reference/ant-design-picker-current-time-reference.json)
 
 Erasing the text of an endpoint edits only the field. On blur, the
 editor restores the selected date unless `preserveInvalidOnBlur` is
