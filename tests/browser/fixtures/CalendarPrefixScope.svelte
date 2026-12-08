@@ -20,9 +20,10 @@
   import dayjs from 'dayjs';
   import { Calendar, type CalendarMode } from '@woodger/antd';
 
-  let { sample, rootPrefix, local = true }: {
+  let { sample, rootPrefix, width, local = true }: {
     sample: CalendarPrefixSample;
     rootPrefix: string;
+    width?: number;
     local?: boolean;
   } = $props();
   let prefix = $derived(local && sample.local || `${rootPrefix}-picker`);
@@ -40,7 +41,7 @@
     fullscreen={!sample.mini} showWeek={sample.week}
     validRange={sample.range ? [dayjs('2024-09-01'), dayjs('2024-11-30')] : undefined}
     disabledDate={date => date.date() === 18}
-    style={`width:${sample.mini ? 320 : 760}px;`
+    style={`width:${width ?? (sample.mini ? 320 : 760)}px;`
       + `${sample.priority ? 'font-size:28px;'
       + 'color:green' : ''}`}
     styles={sample.priority ? {

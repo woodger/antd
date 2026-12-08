@@ -116,11 +116,12 @@ The pinned bundle provides 123 Calendar CSS rules, including full and
 mini modes, week cells, and the mobile header. Themes, primary color,
 compact mode, and RTL use the library's current tokens. On desktop,
 without an upstream theme, the header's Select wrappers retain their
-80px and 70px widths. With an upstream theme,
+80px and 70px widths and the mode switch stays on one row. With an upstream theme,
 `yearControlWidth` and `monthControlWidth` set minimum widths as
 upstream. A hidden text sizer preserves the readonly input's intrinsic
-size even at 0px or 10px. The mode switch keeps individual buttons
-from wrapping. In viewports up to 480px, the year and month controls
+size even at 0px or 10px. Themed mode buttons wrap when space runs out.
+On desktop, the Select controls stretch to the height of the header row
+and center their inputs within it. In viewports up to 480px, the year and month controls
 sit side by side above the mode switch, as in upstream Calendar. A
 CSS margin sets the gap between selectors. The header test covers field
 and button bounds in 300px and 360px mini calendars, mobile and RTL
@@ -163,14 +164,15 @@ responsive boundary. Prefix stylesheet defaults leave the native bridge
 in effect. Dark backgrounds and compact metrics persist when switching
 from the canonical `ant` prefix to a shared prefix. [Official UMD comparison](../../../tests/browser/calendar/calendar-prefix.spec.ts)
 
-The existing rule keeping individual mode buttons from wrapping is
-preserved. With enlarged tokens at 320px, the raw upstream layout wraps
-buttons and stretches controls to 48px. For three header heights, there
-is a separate comparison with public `style.width=400px`. Other metrics
-are compared with the raw 320px layout. The native readonly Select shows
-the year label in the input. Upstream places it next to an empty search
-input. Native input value and selection are checked against their existing
-contract.
+With enlarged tokens at 320px, the mode buttons occupy two rows and both
+Select controls reach 48px. At 400px the buttons share a row. The reference
+compares each width directly and covers RTL and the 480px/481px breakpoint.
+Resizing while the year list is open preserves focus, options and placement.
+[Header layout measurements](../../../tests/reference/ant-design-calendar-header-layout-reference.json)
+
+The native readonly Select shows the year label in the input. Upstream
+places it next to an empty search input. Native input value and selection
+are checked against their existing contract.
 
 React warnings and Select and Radio features yet to be ported are outside
 the verified scope of this stage.

@@ -22541,7 +22541,7 @@
             "tools/ant-design-css-recipes.json",
             "tests/browser/calendar/calendar-header.spec.ts"
           ],
-          "note": "123 исходных CSS rules, full/mini и mobile header. Все шесть semantic slots, functions и root style priority, component config replacement. Calendar locale отдельна от DatePicker; props.locale deep merge. Default ruRU сохраняет библиотечный контракт. Grid/roving focus и Enter/Space/Home/End/arrows — явная Svelte accessibility adaptation к pointer-only standalone PickerPanel. Локальная геометрия CalendarHeader учитывает внешние div Select: desktop widths 80/70px без source theme, source min-width с intrinsic readonly text, nowrap mode switch. Select выводит служебный стиль вплотную к корню. На мобильной ширине год и месяц остаются в одном ряду блока CalendarHeader, переключатель режима ниже. Восемь профилей официального UMD 6.6.8 при 320/390px повторены дважды. Браузерные тесты проверяют реальные границы controls при 300/360px и viewport 1280/390/320, обе панели, en/ru, compact/RTL и клавиатуру без CSS сайта."
+          "note": "123 исходных CSS rules, full/mini и mobile header. Все шесть semantic slots, functions и root style priority, component config replacement. Calendar locale отдельна от DatePicker; props.locale deep merge. Default ruRU сохраняет библиотечный контракт. Grid/roving focus и Enter/Space/Home/End/arrows — явная Svelte accessibility adaptation к pointer-only standalone PickerPanel. Локальная геометрия CalendarHeader учитывает внешние div Select. Без source theme сохраняются desktop widths 80/70px и однорядный mode switch. Source theme использует min-width с intrinsic readonly text и переносит кнопки режима при нехватке места. Select выводит служебный стиль вплотную к корню. На мобильной ширине год и месяц остаются в одном ряду блока CalendarHeader, переключатель режима ниже. Восемь профилей официального UMD 6.6.8 при 320/390px повторены дважды. Браузерные тесты проверяют реальные границы controls при 300/360px и viewport 1280/390/320, обе панели, en/ru, compact/RTL и клавиатуру без CSS сайта."
         },
         {
           "id": "css-object-styles",
@@ -22609,18 +22609,21 @@
           "note": "Calendar использует getPrefixCls(picker, local) и добавляет -calendar для root/header/date classes; cellRender.info.prefixCls и originNode получают фактический picker prefix. Select/Radio сохраняют общий namespace, variables/marker canonical. 21 raw UMD case в normal/nested/sibling scopes покрывает full/mini, month/year, week, ranges, RTL, cssVar prefix, aliases/styles и media 480/481px. Prefix updates сохраняют DOM/ref/IDs, выбранную дату/timestamp, focus и Native selection, открытые options и keyboard selection. Source readonly Select хранит подпись вне пустого input; Native сохраняет существующее значение input и проверяет его отдельно от raw Source payload. Canonical Native default styles сравниваются с custom shared prefix в light/blue, dark/green и compact/purple, включая открытые панели и focus. Component defaults Date/TimePicker и Calendar имеют нулевую specificity и не перекрывают поздней вставкой Native bridge; Source theme overrides/aliases сохраняются."
         },
         {
-          "id": "native-header-nowrap",
-          "title": "Preserved native header without wrapping the individual mode buttons",
-          "state": "partial",
+          "id": "themed-header-reflow",
+          "title": "Mode button wrapping and Select alignment in themed headers",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/calendar/CalendarHeader.svelte",
             "tests/browser/calendar/calendar-header.spec.ts",
             "tests/browser/calendar/calendar-prefix.spec.ts",
             "tests/browser/fixtures/ant-design-calendar-prefix-reference.json",
-            "tests/package/calendar/calendar-prefix.ssr.test.ts"
+            "tests/browser/fixtures/ant-design-calendar-header-layout-capture.mjs",
+            "tests/reference/ant-design-calendar-header-layout-reference.json",
+            "tests/package/calendar/calendar-prefix.ssr.test.ts",
+            "docs/reference/components/calendar.md"
           ],
-          "note": "Raw UMD 6.6.8 при mini width=320 и увеличенных Calendar/Select/Radio tokens переносит mode labels и растягивает year/month controls до 48px. Native сохраняет существующие flex-shrink:0/flex-wrap:nowrap CalendarHeader. После всех raw cases/live transitions отдельно снят public Calendar style.width=400 counterpart; только mode/year/month heights сравниваются с ним (25.5625px), все остальные метрики — с raw 320px. Это сохранённая граница Native header, не новый перенос Source wrapping и не заявление одинаковой геометрии при разных widths."
+          "note": "Two matching React 6.6.8 captures cover eight themed headers at 300/320/380/400px and the 480/481px viewport boundary, including RTL. At 320px on desktop the mode buttons wrap and both Select surfaces stretch to 48px with centered editors. The raw 320px and 400px samples are replayed at their recorded widths. A live width change keeps the year editor and option nodes, focus, popup alignment, and callback order. The legacy header retains its fixed selector widths and single mode row."
         }
       ]
     },
