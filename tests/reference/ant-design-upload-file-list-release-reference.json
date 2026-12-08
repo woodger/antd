@@ -1,0 +1,79 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "rcUpload": "1.1.1",
+    "viewport": {
+      "width": 900,
+      "height": 680
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "profiles": [
+    {
+      "scenario": {"id":"controlled-upload","controlled":true,"actions":["pick:pending.txt","progress:pending.txt","release","progress:pending.txt","success:pending.txt","abort","pick:next.txt","success:next.txt"]},
+      "frames": [
+        {"action":"mount","rows":["owner.txt"],"files":[["owner.txt","done",null]],"events":[],"focused":true},
+        {"action":"pick:pending.txt","rows":["owner.txt","pending.txt"],"files":[["owner.txt","done",null],["pending.txt","uploading",0]],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"]],"focused":true},
+        {"action":"progress:pending.txt","rows":["owner.txt","pending.txt"],"files":[["owner.txt","done",null],["pending.txt","uploading",35]],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["change",["pending.txt","uploading",35],[["owner.txt","done",null],["pending.txt","uploading",35]]]],"focused":true},
+        {"action":"release","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["change",["pending.txt","uploading",35],[["owner.txt","done",null],["pending.txt","uploading",35]]]],"focused":true},
+        {"action":"progress:pending.txt","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["change",["pending.txt","uploading",35],[["owner.txt","done",null],["pending.txt","uploading",35]]]],"focused":true},
+        {"action":"success:pending.txt","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["change",["pending.txt","uploading",35],[["owner.txt","done",null],["pending.txt","uploading",35]]]],"focused":true},
+        {"action":"abort","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["change",["pending.txt","uploading",35],[["owner.txt","done",null],["pending.txt","uploading",35]]]],"focused":true},
+        {"action":"pick:next.txt","rows":["next.txt"],"files":[["next.txt","uploading",0]],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["change",["pending.txt","uploading",35],[["owner.txt","done",null],["pending.txt","uploading",35]]],["change",["next.txt","uploading",0],[["next.txt","uploading",0]]],["request","next.txt"]],"focused":true},
+        {"action":"success:next.txt","rows":["next.txt"],"files":[["next.txt","done",100]],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["change",["pending.txt","uploading",35],[["owner.txt","done",null],["pending.txt","uploading",35]]],["change",["next.txt","uploading",0],[["next.txt","uploading",0]]],["request","next.txt"],["change",["next.txt","done",100],[["next.txt","done",100]]]],"focused":true}
+      ]
+    },
+    {
+      "scenario": {"id":"dragger-after-takeover","drag":true,"actions":["pick:pending.txt","control","release","progress:pending.txt","abort","abort","drop:next.txt","success:next.txt"]},
+      "frames": [
+        {"action":"mount","rows":["default.txt"],"files":[["default.txt","done",null]],"events":[],"focused":true},
+        {"action":"pick:pending.txt","rows":["default.txt","pending.txt"],"files":[["default.txt","done",null],["pending.txt","uploading",0]],"events":[["change",["pending.txt","uploading",0],[["default.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"]],"focused":true},
+        {"action":"control","rows":["owner.txt"],"files":[["owner.txt","done",null]],"events":[["change",["pending.txt","uploading",0],[["default.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"]],"focused":true},
+        {"action":"release","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["default.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"]],"focused":true},
+        {"action":"progress:pending.txt","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["default.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"]],"focused":true},
+        {"action":"abort","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["default.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["abort","pending.txt"]],"focused":true},
+        {"action":"abort","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["default.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["abort","pending.txt"]],"focused":true},
+        {"action":"drop:next.txt","rows":["next.txt"],"files":[["next.txt","uploading",0]],"events":[["change",["pending.txt","uploading",0],[["default.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["abort","pending.txt"],["change",["next.txt","uploading",0],[["next.txt","uploading",0]]],["request","next.txt"]],"focused":true},
+        {"action":"success:next.txt","rows":["next.txt"],"files":[["next.txt","done",100]],"events":[["change",["pending.txt","uploading",0],[["default.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["abort","pending.txt"],["change",["next.txt","uploading",0],[["next.txt","uploading",0]]],["request","next.txt"],["change",["next.txt","done",100],[["next.txt","done",100]]]],"focused":true}
+      ]
+    },
+    {
+      "scenario": {"id":"release-in-change","controlled":true,"releaseInChange":true,"actions":["pick:pending.txt","success:pending.txt","pick:next.txt","success:next.txt"]},
+      "frames": [
+        {"action":"mount","rows":["owner.txt"],"files":[["owner.txt","done",null]],"events":[],"focused":true},
+        {"action":"pick:pending.txt","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"]],"focused":true},
+        {"action":"success:pending.txt","rows":[],"files":[],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"]],"focused":true},
+        {"action":"pick:next.txt","rows":["next.txt"],"files":[["next.txt","uploading",0]],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["change",["next.txt","uploading",0],[["next.txt","uploading",0]]],["request","next.txt"]],"focused":true},
+        {"action":"success:next.txt","rows":["next.txt"],"files":[["next.txt","done",100]],"events":[["change",["pending.txt","uploading",0],[["owner.txt","done",null],["pending.txt","uploading",0]]],["request","pending.txt"],["change",["next.txt","uploading",0],[["next.txt","uploading",0]]],["request","next.txt"],["change",["next.txt","done",100],[["next.txt","done",100]]]],"focused":true}
+      ]
+    }
+  ]
+}

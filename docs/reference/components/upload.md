@@ -38,6 +38,11 @@ parameterized by the response type: `UploadProps<T>`,
 label uses `name`, and images use `thumbUrl` or `url`. These
 metadata fields alone do not change display.
 
+Removing a previously supplied `fileList` clears the list in Upload
+and Dragger. The next upload starts a local list. Pending transports
+can be canceled through `upload.abort`.
+[React measurements](../../../tests/reference/ant-design-upload-file-list-release-reference.json)
+
 `bind:this` exposes the same `UploadRef<T>` on Upload and Dragger:
 `onBatchStart`, `onProgress`, `onSuccess`, `onError`, the current
 `fileList`, and `upload.abort`. `onBatchStart` takes an already
@@ -53,7 +58,8 @@ A request can still be canceled after a direct `onSuccess` call.
 
 Direct `abort`, `bind:nativeElement`, and `bind:inputElement`
 are preserved. The same DOM refs are available through
-`bind:this` and clear on unmount. Retained callbacks after
+`bind:this`. They follow the mounted nodes through prop updates
+and clear on unmount. Retained callbacks after
 unmount publish no changes. Nested `upload` exposes `abort`.
 The base `React.Component` methods and `saveUploader` belong
 to the React renderer. [18 raw cases](../../../tests/browser/fixtures/ant-design-upload-ref-reference.json) ·

@@ -3258,6 +3258,11 @@
     "root": "upload-ref-fixture"
   },
   {
+    "id": "upload-file-list-release",
+    "module": "./UploadFileListReleaseFixture.svelte",
+    "root": "upload-file-list-release-fixture"
+  },
+  {
     "id": "tree-expand-action",
     "module": "./TreeExpandActionFixtures.svelte",
     "root": "tree-expand-action-fixture"

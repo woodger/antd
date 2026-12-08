@@ -20319,9 +20319,11 @@
             "src/lib/upload/upload.engine.test.ts",
             "src/lib/upload/upload-request.dom.test.ts",
             "tests/package/upload/upload.ssr.test.ts",
-            "tests/browser/upload/upload.spec.ts"
+            "tests/browser/upload/upload.spec.ts",
+            "tests/browser/upload/upload-file-list-release.spec.ts",
+            "tests/reference/ant-design-upload-file-list-release-reference.json"
           ],
-          "note": "Stable uid, batch start после async beforeUpload, false/rejection оставляют файл без uploading; UPLOAD_LIST_IGNORE исключает файл. Async onRemove veto, abort и фильтрация callbacks для удалённых владельцем файлов. Native file input сбрасывается для повторного выбора."
+          "note": "Stable uid, batch start после async beforeUpload, false/rejection оставляют файл без uploading; UPLOAD_LIST_IGNORE исключает файл. Async onRemove veto, abort и фильтрация callbacks для удалённых владельцем файлов. Native file input сбрасывается для повторного выбора. Два одинаковых прогона UMD Ant Design 6.6.8 и rc-upload 1.1.1 подтверждают пустой список после снятия fileList у Upload и Dragger, включая снятие внутри onChange. Видимые строки и ref.fileList следуют текущему списку. Поздние progress/success старого файла не публикуют onChange. Оставшийся запрос отменяется один раз через upload.abort, а новый файл добавляется в локальный список."
         },
         {
           "id": "transport",
@@ -20863,6 +20865,7 @@
             "src/lib/upload/upload.types.ts",
             "src/lib/index.ts",
             "tests/browser/upload/upload-ref.spec.ts",
+            "tests/browser/upload/upload-file-list-release.spec.ts",
             "tests/browser/upload-ref-metrics.ts",
             "tests/browser/fixtures/UploadRefScope.svelte",
             "tests/browser/fixtures/UploadRefFixtures.svelte",
@@ -20873,7 +20876,7 @@
             "tests/package/upload/upload-ref.types.ts",
             "docs/reference/components/upload.md"
           ],
-          "note": "Активный UploadRef из Upload.tsx предоставляет onBatchStart/onProgress/onSuccess/onError, getter текущего fileList и upload.abort; Dragger передаёт те же методы. 18 raw UMD cases задают manual/mixed batch, LIST_IGNORE, maxCount, controlled hold/accept, membership guards, JSON/plain success, xhr и error. onBatchStart не запускает beforeUpload или транспорт. Два дополнительных raw UMD cases проверяют реальный customRequest, imperative completion, повторный abort и следующий progress. Прямые callbacks не закрывают transport request; imperative success сохраняет возможность abort. Прежний прямой abort и bindable nativeElement/inputElement сохранены, refs также доступны через bind:this. Native held ref после unmount не публикует callbacks и очищает DOM refs/делегированный upload; внешний draft/focus сохраняется. SSR не запускает callbacks или browser resources. React.Component/saveUploader renderer binding и opaque ReactElement rendering относятся к отдельной framework boundary."
+          "note": "Активный UploadRef из Upload.tsx предоставляет onBatchStart/onProgress/onSuccess/onError, getter текущего fileList и upload.abort; Dragger передаёт те же методы. 18 raw UMD cases задают manual/mixed batch, LIST_IGNORE, maxCount, controlled hold/accept, membership guards, JSON/plain success, xhr и error. onBatchStart не запускает beforeUpload или транспорт. Два дополнительных raw UMD cases проверяют реальный customRequest, imperative completion, повторный abort и следующий progress. Прямые callbacks не закрывают transport request; imperative success сохраняет возможность abort. Прежний прямой abort и bindable nativeElement/inputElement сохранены, refs также доступны через bind:this. Native held ref после unmount не публикует callbacks и очищает DOM refs/делегированный upload; внешний draft/focus сохраняется. SSR не запускает callbacks или browser resources. React.Component/saveUploader renderer binding и opaque ReactElement rendering относятся к отдельной framework boundary. При обновлении spread-пропсов nativeElement, inputElement и upload.abort остаются доступны через bind:this. Браузерные сценарии также проверяют drop на тот же Dragger после снятия fileList."
         },
         {
           "id": "native-batch-disposal",
