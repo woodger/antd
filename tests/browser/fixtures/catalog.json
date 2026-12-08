@@ -3198,6 +3198,11 @@
     "root": "upload-error-message-fixture"
   },
   {
+    "id": "upload-error-portal",
+    "module": "./UploadErrorPortalFixture.svelte",
+    "root": "upload-error-portal-fixture"
+  },
+  {
     "id": "upload-thumbnail-fallback",
     "module": "./UploadThumbnailFallbackFixtures.svelte",
     "root": "upload-thumbnail-fallback-fixture"

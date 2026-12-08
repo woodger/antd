@@ -269,6 +269,12 @@ The logic tests also cover locale fallback.
 [Ten upstream cases and four transitions](../../../tests/browser/fixtures/ant-design-upload-error-message-reference.json) ·
 [Browser tests](../../../tests/browser/upload/upload-error-message.spec.ts) · [SSR tests](../../../tests/package/upload/upload-error-message.ssr.test.ts) · [Logic tests](../../../src/lib/upload/upload.engine.test.ts)
 
+A standalone error tooltip uses the parent of the rendered row. When
+`itemRender` wraps `originNode`, that wrapper holds the tooltip. This local
+container takes precedence over `ConfigProvider.getPopupContainer`. Clearing the
+error or unmounting Upload removes the tooltip. [React measurements](../../../tests/reference/ant-design-upload-error-portal.json) ·
+[Browser checks](../../../tests/browser/upload/upload-error-portal.spec.ts)
+
 The `extra`, `previewIcon`, `downloadIcon`, and `removeIcon` slots
 accept text, numbers, nested arrays, and Snippets. A file Snippet
 receives the current `UploadFile<T>`. For a function that returns

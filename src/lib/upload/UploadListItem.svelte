@@ -119,6 +119,13 @@
       appear
     }));
   });
+
+  /** Keeps the popup beside the item, outside the native Tooltip trigger wrapper. */
+  function getErrorPopupContainer(item: HTMLElement) {
+    const trigger = item.parentElement;
+    return trigger?.parentElement ?? item.ownerDocument.body;
+  }
+
   function show(flag: boolean | ((file: UploadFile<T>) => boolean) | undefined, fallback: boolean) {
     return typeof flag === 'function' ? flag(file) : flag ?? fallback;
   }
@@ -360,7 +367,8 @@
     {progress} uploading={locale.uploading} />{/if}
 </div>
 {/snippet}
-{#snippet originNode()}{#if status === 'error'}<Tooltip title={message}>{@render item()}</Tooltip>{:else}{@render item()}{/if}{/snippet}<div data-ant-upload-item-container
+{#snippet originNode()}{#if status === 'error'}<Tooltip title={message}
+  getPopupContainer={getErrorPopupContainer}>{@render item()}</Tooltip>{:else}{@render item()}{/if}{/snippet}<div data-ant-upload-item-container
   bind:this={root} class={[`${prefixCls}-list-item-container`, motionState.className]}
   style={motionState.style}>{#if typeof row.renderer === 'function'}
     {@render row.renderer(originNode, file, fileList, renderActions)}

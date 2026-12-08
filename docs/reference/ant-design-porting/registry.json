@@ -20568,6 +20568,21 @@
           "note": "Непустой string response идёт перед error.statusText, error.message и locale.uploadError, как ListItem 6.6.8. Error/ProgressEvent сохранены; controlled string metadata включены в тип UploadFile.error. Пустые значения и response object не подменяют fallback; primitive/unavailable metadata не вызывают in-operator TypeError. Десять raw UMD cases и четыре live transitions измеряют строковые metadata и Error/ProgressEvent. Обновление открытого Tooltip сохраняет row/input DOM. SSR сохраняет прежний hidden popover без browser resources; ReactNode-valued arbitrary error metadata не заявлены."
         },
         {
+          "id": "error-tooltip-container",
+          "title": "Row-local container for Upload error tooltips",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/upload/UploadListItem.svelte",
+            "tests/browser/fixtures/ant-design-upload-error-portal-capture.mjs",
+            "tests/browser/fixtures/UploadErrorPortalFixture.svelte",
+            "tests/reference/ant-design-upload-error-portal.json",
+            "tests/browser/upload/upload-error-portal.spec.ts",
+            "docs/reference/components/upload.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 UMD captures cover a text row, a picture card under a provider with a different popup container, and an itemRender wrapper. The tooltip uses the rendered row parent and stays above the row in these profiles. The provider fallback receives no calls. Updating error text retains the row and tooltip. Clearing the error and unmounting with an open error remove the popup. The port retains the native trigger wrapper, row description, and file input."
+        },
+        {
           "id": "thumbnail-url-fallback",
           "title": "Thumbnail/preview URL fallback при пустом thumbUrl",
           "state": "supported",

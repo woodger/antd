@@ -69,6 +69,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Evaluate lazy picker presets without a receiver and preserve the current range preview when preview updates are disabled.
 - Keep a range preview visible when the owner keeps a controlled picker open after a close request.
 - Apply the ConfigProvider CSP nonce to Tour scroll locks and update it during an open tour.
+- Keep Upload error tooltips next to their file rows, including custom `itemRender` wrappers.
 
 ## [0.1.6]
 
