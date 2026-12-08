@@ -12,6 +12,7 @@
   import { ruRU } from '../types';
   import { createPopconfirmAction } from './popconfirm.model.svelte.js';
   import { getPopupActiveElement } from '../popup/popup.dom';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
@@ -106,12 +107,8 @@
   const generatedId = $props.id();
   const titleId = `ant-popconfirm-${generatedId}-title`;
   const descriptionId = `ant-popconfirm-${generatedId}-description`;
-  const initialDefault = untrack(() => defaultOpen);
-  // The raw open state survives updates to spread props when no open prop is supplied.
-  let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(
-    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
-  );
+  const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
+  const rawOpen = $derived(openState.value);
   let overlay = $state<HTMLDivElement | null>();
   let errorSession = $state.raw<object>();
   let active = true;
@@ -244,7 +241,7 @@
   function commitOpen(
     next: boolean, notifyOpen: PopconfirmProps<OkHref, CancelHref>['onOpenChange']
   ) {
-    uncontrolledOpen = next;
+    openState.setLocal(next);
     open = next;
     notifyOpen?.(next);
   }

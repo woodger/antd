@@ -51,6 +51,14 @@ the requested visibility and the owner can keep its current value.
 own visibility from `defaultOpen` in uncontrolled mode. External `open`
 changes and initial state leave the callback uncalled.
 
+Releasing a supplied `open` returns to local control with the popup closed.
+Retained content keeps its state and a scheduled trigger action keeps its
+delay. React 6.6.8 also reports `afterOpenChange(false)` when an already
+hidden popup returns to local control in the measured scenarios. Svelte
+reports completion for actual visibility changes.
+[React measurements](../../../tests/reference/ant-design-overlay-open-release.json) ·
+[Chromium](../../../tests/browser/popup/overlay-open-release.spec.ts)
+
 The `onOpenChange` listener is read before the `bind:open` setter
 receives a request. The request reaches that listener even if the
 setter replaces props or removes Tooltip. Delayed triggers read

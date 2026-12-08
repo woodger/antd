@@ -1691,6 +1691,10 @@ during SSR, and receive the authored `open` value and sorter
 target. The popup mounts lazily.
 [Semantic callback comparison](../../../tests/reference/ant-design-native-tooltip-semantics.json)
 
+Releasing a supplied `open` closes the tooltip and resumes local visibility
+control. A pending trigger keeps its delay and the sort order stays in place.
+[Visibility comparison](../../../tests/browser/popup/overlay-open-release.spec.ts)
+
 Changing the target area or disabling Tooltip cancels pending opening.
 The button keeps its DOM, focus, and direction. Its accessible description
 reports the next direction when closed. An open header

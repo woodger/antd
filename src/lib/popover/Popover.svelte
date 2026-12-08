@@ -14,6 +14,7 @@
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements } from '../popup/popup-position.engine';
   import { getTooltipColor } from '../tooltip/tooltip-color.engine';
@@ -158,12 +159,8 @@
   const generatedId = $props.id();
   const fallbackId = `ant-popover-${generatedId}`;
   const titleId = `${fallbackId}-title`;
-  const initialDefault = untrack(() => defaultOpen);
-  // The raw open state survives updates to spread props when no open prop is supplied.
-  let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(
-    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
-  );
+  const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
+  const rawOpen = $derived(openState.value);
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
@@ -617,7 +614,7 @@
 
       if (next !== rawOpen) {
         const notifyOpen = onOpenChange;
-        uncontrolledOpen = next;
+        openState.setLocal(next);
         open = next;
         notifyOpen?.(next);
       }

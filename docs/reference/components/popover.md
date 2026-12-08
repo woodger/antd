@@ -55,6 +55,9 @@ Child handlers are preserved. Without explicit `showAction` or
 `hideAction`, `preventDefault` in the child's `onclick` cancels
 opening by click.
 
+Releasing a supplied `open` closes the card and resumes local control.
+Pending trigger actions keep their delays.
+
 Visibility requests retain the `onOpenChange` listener through
 synchronous changes made by the `bind:open` setter. Removing
 Popover during the request ends its popup and focus work.

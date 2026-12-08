@@ -7,6 +7,8 @@
     enabled: () => boolean;
     connectClick: (handler: (event: MouseEvent) => void) => () => void;
     connectDescription?: (id: string) => () => void;
+    /** Mounts retained content while an owner releases to closed local state. */
+    prepareHiddenPopup?: boolean;
     /** Supplies authored values when the anchor owner passes effective visibility or content. */
     getSemanticProps?: () => Pick<TooltipProps, 'open' | 'overlay'>;
   }
@@ -28,6 +30,7 @@
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { isContentRenderer } from '../render-content.engine';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import {
     getTooltipActions,
@@ -84,12 +87,8 @@
   let sourceTouch = $derived(actionOverrides || Boolean(external || config.tooltip));
   let sourceTrigger = $derived(Boolean(external || config.tooltip) || resolvedTrigger.length === 0
     || supports('click') || supports('contextMenu') || actionOverrides);
-  const initialDefault = untrack(() => defaultOpen);
-  // Separate raw state survives spread prop updates without an open prop.
-  let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(
-    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
-  );
+  const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
+  const rawOpen = $derived(openState.value);
   let wrapper = $state<HTMLSpanElement>();
   let childAnchor = $state<Element>();
   let host = $derived(external ? external.element() : wrapper);
@@ -134,7 +133,9 @@
   });
 
   $effect.pre(() => {
-    if (external && (visible || props.forceRender)) popupVisited = true;
+    if (external && (visible || props.forceRender || available && external.prepareHiddenPopup)) {
+      popupVisited = true;
+    }
   });
 
   onMount(() => {
@@ -241,7 +242,7 @@
       const notifyOpen = onOpenChange;
       // When attached to an existing node, state belongs to its owner.
       if (!external) {
-        uncontrolledOpen = next;
+        openState.setLocal(next);
         open = next;
       }
       notifyOpen?.(next);
