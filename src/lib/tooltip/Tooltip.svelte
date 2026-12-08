@@ -392,8 +392,8 @@
   }
 
   function dismiss(reason?: 'escape' | 'outside') {
-    if (reason === 'outside' && actionOverrides && !actions.hide.has('click')
-      && !actions.hide.has('contextMenu') && !actions.hide.has('touch')) {
+    if (reason === 'outside' && (props.mask || actionOverrides)
+      && !clickToHide && !actions.hide.has('touch')) {
       return;
     }
 

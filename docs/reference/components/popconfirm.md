@@ -22,6 +22,9 @@ and parked focus. The result still follows controlled ownership and
 stale-request protection. [Pointer alignment](tooltip.md#position-at-the-pointer) ·
 [Nested popup layers](../theme-context.md#layering-nested-panels) · [Custom portal geometry](./tooltip.md#clipped-and-transformed-portals)
 
+`mask`, `maskClosable`, and `maskMotion` pass to Popover. The default mask
+class is `ant-popover-mask`. [Popup mask rules](tooltip.md#popup-mask)
+
 `destroyOnHidden` passes to Popover, including explicit `false`. Removing
 the content recreates the description Snippet and buttons next time.
 The confirmation controller still guards against an old Promise

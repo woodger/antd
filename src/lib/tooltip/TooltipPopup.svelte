@@ -38,6 +38,7 @@
     connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
@@ -256,6 +257,9 @@
       get defaultMotionName() { return `${config.getPrefixCls()}-zoom-big-fast`; },
       get motionName() { return semanticProps?.motion?.motionName; },
       get outsideEvents() { return outsideEvents; },
+      get mask() { return semanticProps?.mask; },
+      get maskMotion() { return semanticProps?.maskMotion; },
+      get zIndex() { return layer.zIndex; },
       onDismiss: reason => onDismiss(reason),
       onHoverChange: next => onHoverChange?.(next)
     },
@@ -389,7 +393,9 @@
       gap: () => untrack(() => designTokens.enabled || isTooltipCorner(placement) || sourcePlacement
         ? (arrowConfig.show ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
-      get outsideEvents() { return outsideEvents; },
+      get outsideEvents() { return semanticProps?.mask ? 'mouse' : outsideEvents; },
+      get mask() { return semanticProps?.mask; },
+      get maskClosable() { return semanticProps?.maskClosable; },
       onDismiss: reason => onDismiss(reason),
       isRelatedTarget: target => isPopupFocusWithin(surface, target),
       portalAlignment: {
@@ -450,7 +456,12 @@
 </style>
 
 {#if prefixCss && (!grouped || group?.owner === owner)}<ThemeScopeStyle css={prefixCss}
-  scope={`tooltip-prefix:${prefix}`} />{/if}{#if !grouped}<!-- svelte-ignore
+  scope={`tooltip-prefix:${prefix}`} />{/if}{#if !grouped}
+{#if semanticProps?.mask && renderContent}
+  <PopupMask open={visible} {prefix} {popup} container={portal.getTarget()} zIndex={layer.zIndex}
+    forceRender={force} motion={semanticProps.maskMotion} motionEnabled={designTokens.state.token.motion} />
+{/if}
+<!-- svelte-ignore
   a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions
   (The popup observes clicks bubbling from its content.) --><span
   bind:this={popup} {id} role="tooltip" popover="manual" hidden dir={config.direction}

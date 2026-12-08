@@ -29,6 +29,7 @@
     type PopupConnection
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import {
     getPopupEventPoint, watchPopupViewport, type PopupPoint
@@ -308,6 +309,9 @@
       get ariaDescribedby() { return ariaDescribedby; },
       get ariaBusy() { return ariaBusy; },
       get outsideEvents() { return actionOverrides ? 'mouse' : undefined; },
+      get mask() { return props.mask; },
+      get maskMotion() { return props.maskMotion; },
+      get zIndex() { return layer.zIndex; },
       onDismiss: dismiss,
       get onPopupClick() { return popconfirm?.onPopupClick; },
       onHoverChange: handlePopupHover,
@@ -489,7 +493,9 @@
       trigger: host,
       get interactive() { return visible; },
       pauseAlignment: () => motion.pauseAlignment,
-      get outsideEvents() { return actionOverrides ? 'mouse' : undefined; },
+      get outsideEvents() { return props.mask || actionOverrides ? 'mouse' : undefined; },
+      get mask() { return props.mask; },
+      get maskClosable() { return props.maskClosable; },
       get placement() {
         return placement;
       },
@@ -838,7 +844,8 @@
         return;
       }
 
-      if (actionOverrides || sourceTrigger && !supports('focus')) {
+      // Route click dismissal through the mask gate even when the press moves focus.
+      if (actionOverrides || (props.mask || sourceTrigger) && !supports('focus')) {
         return;
       }
 
@@ -857,8 +864,8 @@
   }
 
   function dismiss(reason: 'escape' | 'outside' | 'trigger') {
-    if (reason === 'outside' && actionOverrides && !actions.hide.has('click')
-      && !actions.hide.has('contextMenu') && !actions.hide.has('touch')) {
+    if (reason === 'outside' && (props.mask || actionOverrides)
+      && !clickToHide && !actions.hide.has('touch')) {
       return;
     }
 
@@ -928,7 +935,12 @@
 {#snippet sharedBody()}{@render popupSections(payload)}{/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`popover-prefix:${prefix}`} />{/if}<span bind:this={host} role="presentation" class={['ant-popover-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>
-{#if !grouped}<PopupContentContext>
+{#if !grouped}
+{#if props.mask && renderContent}
+  <PopupMask open={visible} {prefix} {popup} container={portal.getTarget()} zIndex={layer.zIndex}
+    {forceRender} motion={props.maskMotion} motionEnabled={designTokens.state.token.motion} />
+{/if}
+<PopupContentContext>
 <!-- svelte-ignore a11y_click_events_have_key_events (The root receives bubbled clicks from accessible controls.) -->
 <div bind:this={popup} {id} role="dialog" popover="manual" hidden tabindex="-1" dir={config.direction}
   inert={motion.leaving || undefined}

@@ -15,6 +15,7 @@
     type PopupConnection
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupContentCache } from '../popup/popup-content.model.svelte';
   import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
@@ -52,6 +53,9 @@
     popupRender,
     forceRender,
     fresh,
+    mask,
+    maskClosable,
+    maskMotion,
     destroyOnHidden,
     transitionName,
     defaultOpen = false,
@@ -468,7 +472,9 @@
       get sourceAlign() { return align; },
       get builtinPlacements() { return builtinPlacements; },
       get alignPoint() { return alignPoint; },
-      get outsideEvents() { return actionOverrides || contextMenuTrigger ? 'mouse' : 'pointer'; },
+      get outsideEvents() { return mask || actionOverrides || contextMenuTrigger ? 'mouse' : 'pointer'; },
+      get mask() { return mask; },
+      get maskClosable() { return maskClosable; },
       get interactive() { return visible; },
       pauseAlignment: () => leaving || popupMotion.state.step === 'start'
         || popupMotion.state.step === 'active',
@@ -767,7 +773,7 @@
 
   // An outside click can move focus to the same control after requesting close.
   function handleDismiss(reason: 'escape' | 'outside', target?: Node) {
-    if (reason === 'outside' && actionOverrides && !clickToHide && !actions.hide.has('touch')) {
+    if (reason === 'outside' && (mask || actionOverrides) && !clickToHide && !actions.hide.has('touch')) {
       return;
     }
 
@@ -1099,7 +1105,9 @@
     const clickedOutside = outsideTarget && next instanceof Node
       && (next.contains(outsideTarget) || outsideTarget.contains(next));
     const returnsToTrigger = next instanceof Node && host?.contains(next);
-    const keepOpen = !leavingByTab && (actionOverrides || clickedOutside || returnsToTrigger);
+    const maskLocked = mask && maskClosable === false;
+    const keepOpen = !leavingByTab
+      && (maskLocked || actionOverrides || clickedOutside || returnsToTrigger);
     menuFocused = false;
     focusedMenu = undefined;
     leavingByTab = false;
@@ -1306,6 +1314,9 @@
   onfocusin={handleTriggerFocus} onfocusout={handleTriggerBlur}
   onkeydown={handleTriggerKeydown}>{@render children()}</span>
 <NoCompactStyle>{#if rendered}
+{#if mask}<PopupMask open={visible} prefix={componentPrefix} {popup} container={portal.getTarget()}
+  zIndex={layer.zIndex} {forceRender} motion={maskMotion}
+  motionEnabled={designTokens.state.token.motion} />{/if}
 <div data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}
   data-ant-dropdown-source-align={sourceAligned || undefined}
   data-ant-dropdown-motion data-ant-dropdown-static-motion={!runtimeStyles || undefined}

@@ -248,6 +248,24 @@ pinned React UMD, each measured twice.
 [Reference](../../../tests/browser/fixtures/ant-design-overlay-motion-reference.json) · [Browser scenarios](../../../tests/browser/popup/overlay-motion.spec.ts) ·
 [SSR test](../../../tests/package/popup/overlay-motion.ssr.test.ts)
 
+## Popup mask
+
+Set `mask` to render an empty `${prefixCls}-mask` sibling in the popup's
+container. For Tooltip the default class is `ant-tooltip-mask`. Supply CSS
+for the coverage and appearance. The mask uses the popup's `zIndex` layer
+and has no focusable content.
+
+`maskClosable` defaults to `true`. On a standalone panel, `false` suppresses
+dismissal by an outside press or context menu while the mask is enabled.
+Escape still dismisses the top popup. Shared panels take their mask settings
+when the group opens for an owner. A masked shared panel handles dismissal
+through the trigger or Escape.
+
+`maskMotion` sets the mask's CSS phase classes, callbacks, and deadline
+independently of the panel's motion settings. Callback return styles from
+the phases are unused by the mask. Theme motion and reduced motion settings
+apply. [React comparison](../../../tests/browser/fixtures/ant-design-popup-mask-reference.json)
+
 ## Popup clicks
 
 `onPopupClick` receives the native `MouseEvent` when a click bubbles to

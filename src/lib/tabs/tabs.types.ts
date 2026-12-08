@@ -4,6 +4,7 @@ import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { TabsAnimatedConfig } from './tabs-motion.types';
 import type { TabsRenderTabBar, TabsTabBarRenderer } from './tabs-nav.types';
 import type { PopupOffset, PopupSourceAlign } from '../popup/popup-position.engine';
+import type { PopupMaskOptions } from '../popup/popup-mask.types';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type TabsType = 'line' | 'card' | 'editable-card';
@@ -40,7 +41,7 @@ export interface TabsMoreRenderInfo {
 }
 
 /** Hidden tab menu settings; popupRender gets the original listbox as snippet. */
-export interface TabsMoreProps {
+export interface TabsMoreProps extends PopupMaskOptions {
   icon?: TabsContent;
   popupRender?: Snippet<[origin: Snippet, info: TabsMoreRenderInfo]> | {
     render: (origin: Snippet, info: TabsMoreRenderInfo) => TabsContent;
@@ -93,6 +94,8 @@ export interface TabsMoreProps {
   onVisibleChange?: (visible: boolean) => void;
   overlayClassName?: string;
   overlayStyle?: CSSStyle;
+  /** Inline layer for the popup and its mask. overlayStyle has priority on the popup. */
+  zIndex?: number;
   /** Overrides the root or provider function, including with an own undefined value. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   autoFocus?: boolean;

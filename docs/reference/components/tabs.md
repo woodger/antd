@@ -549,6 +549,11 @@ refreshes them while hidden. Captures inside mounted Snippets are
 reactive. Switching to a different `overlay` Snippet mounts its own editor.
 [Cache and mounting comparison](../../../tests/browser/fixtures/ant-design-popup-content-cache-reference.json)
 
+`more.mask` adds an `ant-tabs-dropdown-mask` sibling in the popup container.
+`more.maskClosable` and `more.maskMotion` follow the standalone popup rules.
+`more.zIndex` sets the inline layer for both elements. `more.overlayStyle`
+can override the popup's layer. [Popup mask rules](tooltip.md#popup-mask)
+
 By default More uses `ant-slide-up` with placement overrides.
 `transitionName` supplies another CSS motion prefix. An empty
 string disables motion. A nonempty `animation` takes

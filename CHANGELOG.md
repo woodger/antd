@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Support `mask`, `maskClosable`, and `maskMotion` in Dropdown, Tabs More, Tooltip, Popover, and Popconfirm.
 - Support `fresh` in Dropdown and Tabs More, and `forceRender` in Tabs More.
 - Forward clicks from owned portals to Tooltip, Popover, Popconfirm, and Tabs More callbacks.
 - Report clicks in Dropdown content and its owned popup portals through `onOverlayClick`.

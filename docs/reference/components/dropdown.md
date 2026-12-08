@@ -316,6 +316,11 @@ open. Captures inside mounted Svelte Snippets are reactive.
 [Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json) ·
 [Cache and mounting comparison](../../../tests/browser/fixtures/ant-design-popup-content-cache-reference.json)
 
+`mask` adds a sibling with the default class `ant-dropdown-mask` in the
+popup container. `maskClosable={false}` keeps an outside press or context
+menu from closing it. `maskMotion` configures the mask's CSS motion.
+[Popup mask rules](tooltip.md#popup-mask)
+
 The panel defaults to a slide animation based on the actual
 opening side. `transitionName` sets the base name for custom
 `*-appear`, `*-enter`, `*-leave`, and `*-active` CSS classes. An empty

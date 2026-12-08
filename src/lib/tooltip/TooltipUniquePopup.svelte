@@ -12,6 +12,7 @@
     connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { getPopupPlacement } from '../popup/popup-position.engine';
   import { defaultTooltipContainer } from './tooltip.dom';
@@ -29,6 +30,7 @@
 
   const owner = $derived(group.owner);
   const view = $derived(owner?.view);
+  const activeMask = $derived(group.activeMask);
   usePopupClick(() => popup, () => view?.onPopupClick);
   const tooltip = $derived(view?.kind === 'tooltip');
   const visible = $derived(Boolean(group.open && view?.available));
@@ -141,6 +143,9 @@
       maxWidth: selected.kind === 'dialog' ? '100vw' : undefined,
       get interactive() { return visible && group.owner === current; },
       get outsideEvents() { return selected.outsideEvents; },
+      get mask() { return Boolean(activeMask); },
+      // The shared Trigger has no outside-press handler for its mask.
+      maskClosable: false,
       get placement() { return selected.placement; },
       get autoAdjustOverflow() { return selected.autoAdjustOverflow; },
       get sourcePlacement() { return selected.sourcePlacement; },
@@ -247,6 +252,10 @@
   }
 </style>
 
+{#if view && activeMask}
+  <PopupMask open={visible} prefix={view.prefix} {popup} container={portal.getTarget()}
+    zIndex={view.zIndex} motion={activeMask.motion} motionEnabled={view.motion} />
+{/if}
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (Only the dialog receives a negative tabindex.) -->
 <div bind:this={popup}
   id={view?.id}

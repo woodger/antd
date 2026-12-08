@@ -396,6 +396,7 @@
   trigger={resolvedDisabled ? [] : resolvedTrigger} mouseEnterDelay={enterDelay} mouseLeaveDelay={leaveDelay}
   showAction={props.showAction} hideAction={props.hideAction}
   motion={props.motion} afterOpenChange={props.afterOpenChange}
+  mask={props.mask} maskClosable={props.maskClosable} maskMotion={props.maskMotion}
   focusDelay={props.focusDelay} blurDelay={props.blurDelay}
   alignPoint={props.alignPoint}
   align={props.align} builtinPlacements={props.builtinPlacements} onPopupAlign={props.onPopupAlign}

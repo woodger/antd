@@ -4000,6 +4000,24 @@
             "tests/package/popup/z-index-context.ssr.test.ts"
           ],
           "note": "Dropdown прибавляет 50 к слою владельца. Явное целое значение в итоговом inline CSS имеет приоритет с учётом important. Ненулевой числовой слой передаётся потомкам. Смена на ноль и снятие локального значения возвращают исходные уровни, сохраняя узлы. Подменю без унаследованного числа использует токен Dropdown."
+        },
+        {
+          "id": "popup-mask",
+          "title": "Dropdown popup mask and dismissal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "src/lib/popup/PopupMask.svelte",
+            "src/lib/popup/popup-mask.types.ts",
+            "tests/browser/fixtures/ant-design-popup-mask-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-mask-reference.json",
+            "tests/browser/popup/popup-mask.spec.ts",
+            "tests/package/popup/popup-mask.ssr.test.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Ant Design React 6.6.8 delegates mask, maskClosable and maskMotion to Trigger 3.10.1. The mask is a sibling with the same container and inline layer. The reference covers outside press, context menu, Escape, destruction and interrupted CSS motion. Styles returned by mask phase callbacks are unused, as in Trigger."
         }
       ]
     },
@@ -6061,6 +6079,24 @@
             "docs/reference/components/tabs.md"
           ],
           "note": "При отсутствии фокуса в заголовке Native раньше показывал только внутренний tab button: remove оставался за viewport, а активная внешняя ячейка попадала в More. Reveal теперь измеряет весь data-tabs-cell для editable/custom wrappers, как rc-tabs, включая текущий Ant prefix. Source popup options после выбора третьей вкладки совпадают; default prefix отдельно защищён полной геометрией ячейки. Focused header controls и plain tabs сохраняют прежний путь."
+        },
+        {
+          "id": "popup-mask",
+          "title": "Tabs More popup mask and dismissal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "src/lib/tabs/tabs.types.ts",
+            "src/lib/popup/PopupMask.svelte",
+            "src/lib/popup/popup-mask.types.ts",
+            "tests/browser/fixtures/ant-design-popup-mask-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-mask-reference.json",
+            "tests/browser/popup/popup-mask.spec.ts",
+            "tests/package/popup/popup-mask.ssr.test.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Tabs More forwards mask, maskClosable, maskMotion and zIndex to the delegated trigger. The reference covers the custom portal, the common z-index and interrupted mask motion while the popup uses its own transition settings."
         }
       ]
     },
@@ -25601,6 +25637,23 @@
             "tests/browser/tooltip/tooltip-unique-hydration.spec.ts"
           ],
           "note": "По умолчанию собственная поверхность. Явный unique=true использует общий div и фон без стрелки, в том числе при смене Tooltip на Popover. Четыре профиля и 17 кадров официального UMD 6.6.8 проверяют DOM identity, placements, пользовательские callbacks и обращение к portal getter. Svelte связывает фактический ID с aria-controls, возвращает общий PopoverRef только владельцу и применяет preset color к фону. Проверены click и клавиатурный фокус, Escape и гидратация defaultOpen."
+        },
+        {
+          "id": "popup-mask",
+          "title": "Popover popup mask and dismissal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popup/PopupMask.svelte",
+            "src/lib/popup/popup-mask.types.ts",
+            "tests/browser/fixtures/ant-design-popup-mask-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-mask-reference.json",
+            "tests/browser/popup/popup-mask.spec.ts",
+            "tests/package/popup/popup-mask.ssr.test.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "Popover forwards the mask settings and renders the mask under the Popover prefix. The browser comparison includes real focus changes after an inside click and an outside press, live mask settings and Escape."
         }
       ]
     },
@@ -28963,6 +29016,25 @@
             "tests/package/tooltip/tooltip-unique.ssr.test.ts"
           ],
           "note": "Общая native панель с отдельным движением фона, сохранением DOM между целями и очередью во время enter. Opt-out unique=false, независимые провайдеры, controlled/default open и двухэтапные задержки сверены с 10 профилями и 52 кадрами React UMD 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d). Группа разрешает config/theme/locale владельца, отдаёт активной цели общий popupElement и связывает реальный ID с aria-describedby. Source в профилях controlled/remove:a и nested-popup оставляет панель после удаления trigger либо пропускает вложенный Tooltip. Svelte освобождает удалённый trigger и сохраняет самостоятельную вложенную подсказку с родным Escape. Source switch/hover:a при color=blue окрашивает общий фон в colorBgSpotlight. Svelte применяет выбранный preset. Отмена ожидающей цели во время enter закрывает панель после ухода с обоих триггеров."
+        },
+        {
+          "id": "popup-mask",
+          "title": "Tooltip standalone and shared popup masks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/tooltip/TooltipUniquePopup.svelte",
+            "src/lib/tooltip/tooltip.types.ts",
+            "src/lib/popup/PopupMask.svelte",
+            "src/lib/popup/popup-mask.types.ts",
+            "tests/browser/fixtures/ant-design-popup-mask-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-mask-reference.json",
+            "tests/browser/popup/popup-mask.spec.ts",
+            "tests/package/popup/popup-mask.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "An outside press can dismiss the standalone masked popup unless maskClosable is false. The shared holder takes mask settings when opening for an owner. Its mask does not dismiss on an outside press or context menu. Escape dismisses either panel. Ten profiles across all owners capture 74 states twice against the official 6.6.8 UMD. SliderTooltipConfig also exposes the delegated mask types."
         }
       ]
     },
@@ -32780,6 +32852,25 @@
             "tests/package/popconfirm/popconfirm-action-links.ssr.test.ts"
           ],
           "note": "Обе опции принимают ButtonLinkProps с href и выводят нативный currentTarget в обработчиках клика. Без href используется HTMLButtonElement. В UMD 6.6.8 проверены href, target, rel, пустой адрес, disabled и порядок навигации после событий мыши и клавиатуры. Обновление href в Svelte сохраняет открытую карточку. В UMD обе ссылки сохраняют href и tabindex во время Promise. Согласованная блокировка Popconfirm в Svelte отключает обе и удерживает фокус в карточке."
+        },
+        {
+          "id": "popup-mask",
+          "title": "Popconfirm standalone and shared popup masks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popover/Popover.svelte",
+            "src/lib/tooltip/TooltipUniquePopup.svelte",
+            "src/lib/popup/PopupMask.svelte",
+            "src/lib/popup/popup-mask.types.ts",
+            "tests/browser/fixtures/ant-design-popup-mask-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-mask-reference.json",
+            "tests/browser/popup/popup-mask.spec.ts",
+            "tests/package/popup/popup-mask.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "The Popconfirm mask uses the outer Popover prefix and layer. Standalone and shared runtime comparisons cover inside clicks, an outside press, context menu, Escape and the next opening after disabling the mask."
         }
       ]
     },

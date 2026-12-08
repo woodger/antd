@@ -5,10 +5,11 @@ import { getContext, onDestroy, setContext } from 'svelte';
 import type { ClassValue } from 'svelte/elements';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
+import type { PopupMaskOptions } from '../popup/popup-mask.types';
 import type { TooltipSourcePlacement } from './tooltip.engine';
 import type { AdjustOverflow, TooltipContent, TooltipPlacement } from './tooltip.types';
 
-export interface TooltipUniqueView {
+export interface TooltipUniqueView extends Pick<PopupMaskOptions, 'mask' | 'maskMotion'> {
   readonly kind: 'tooltip' | 'dialog';
   readonly id: string;
   readonly prefix: string;
@@ -33,6 +34,7 @@ export interface TooltipUniqueView {
   readonly motion: boolean;
   readonly defaultMotionName: string;
   readonly motionName?: string;
+  readonly zIndex?: number;
   readonly ariaLabel?: string;
   readonly ariaLabelledby?: string;
   readonly ariaDescribedby?: string;
@@ -85,6 +87,7 @@ export function hasTooltipPopupAncestor(anchor: Element | undefined) {
 /** Stores the group’s last request and holds only one owner of the content. */
 export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | undefined) {
   let owner = $state.raw<TooltipUniqueOwner>();
+  let activeMask = $state.raw<{ motion: PopupMaskOptions['maskMotion'] }>();
   let open = $state(false);
   let ready = $state(false);
   let active = true;
@@ -120,6 +123,8 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
     queued = undefined;
     if (!open) entering = true;
     owner = next;
+    // The shared Trigger accepts mask settings when it acquires an owner.
+    activeMask = next.view.mask ? { motion: next.view.maskMotion } : undefined;
     open = true;
   }
 
@@ -180,6 +185,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
   const group = {
     // The owner retains an identity, even if its props or DOM is updated.
     get owner() { return owner; },
+    get activeMask() { return activeMask; },
     // Switching between open participants retains the appearance of a common surface.
     get open() { return open; },
     // The background moves after the zoom entrance is completed, and when you leave, it retains the calculated position.
@@ -205,6 +211,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
         open = false;
         ready = false;
         owner = undefined;
+        activeMask = undefined;
       }
     },
     // Applies the last request received during the entry animation.

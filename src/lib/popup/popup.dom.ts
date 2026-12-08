@@ -148,6 +148,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   onDismiss: (reason: 'escape' | 'outside', outsideTarget?: Node) => void;
   /** Allows a surface to decline dismissal for the current Escape event. */
   dismissOnEscape?: (event: KeyboardEvent) => boolean;
+  mask?: boolean;
+  maskClosable?: boolean;
   outsideEvents?: 'pointer' | 'mouse';
   /** Takes into account the associated surfaces taken from the DOM popup individual portal. */
   isRelatedTarget?: (target: Node) => boolean;
@@ -435,6 +437,10 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
 
   // Considers popup and their Shadow DOM hosts to be part of a single interaction surface.
   function handleOutside(event: MouseEvent | PointerEvent) {
+    if (options.mask && options.maskClosable === false) {
+      return;
+    }
+
     const target = event.composedPath()[0] ?? event.target;
     const popupRoot = popup.getRootNode();
     const trigger = options.trigger ?? anchor;

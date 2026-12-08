@@ -10,6 +10,7 @@
     connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupContentCache } from '../popup/popup-content.model.svelte';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
@@ -191,7 +192,7 @@
   let overlayStyle = $derived.by(() => {
     const style = more && Object.hasOwn(more, 'overlayStyle') ? more.overlayStyle : popupStyle;
 
-    return inlineStyleText(style) || undefined;
+    return inlineStyleText({ zIndex: more?.zIndex }, style) || undefined;
   });
   let ownOverlayClass = $derived(Boolean(more && Object.hasOwn(more, 'overlayClassName')));
   let popupDirection = $derived(ownOverlayClass || rtl === undefined
@@ -456,6 +457,8 @@
         preserveFocus: false,
         // Dropdown dismisses on mouse events and includes child popups mounted in other portals.
         outsideEvents: 'mouse',
+        get mask() { return more?.mask; },
+        get maskClosable() { return more?.maskClosable; },
         isRelatedTarget: target => isMorePopupTarget(surface, target),
         allowOffscreenAnchor: Boolean(requestedPoint),
         getPosition(anchor) {
@@ -941,6 +944,12 @@
     {@render value(icon)}
   </button>
   {#if !autoDestroy || contentRendered}
+    {#if more?.mask}
+      <PopupMask open={visible} prefix={triggerPrefix} {popup}
+        container={customContainer ? portalTarget ?? popup?.ownerDocument.body : undefined}
+        zIndex={more.zIndex} {forceRender} motion={more.maskMotion}
+        motionEnabled={tokens.token.motion} />
+    {/if}
     <div data-ant-tabs-part="dropdown"
       data-ant-tabs-prefix={prefixCls} data-ant-tabs-global={rootPrefixCls}
       bind:this={popup} popover="manual" hidden={!shown || !present} role="presentation"

@@ -283,6 +283,9 @@ the callback. [Tooltip motion rules](tooltip.md#opening-and-closing-completion)
 `onPopupClick` receives clicks from the content and its owned popup portals.
 [Popup click rules](tooltip.md#popup-clicks)
 
+`mask`, `maskClosable`, and `maskMotion` use the Tooltip popup rules with
+the default mask class `ant-popover-mask`. [Popup mask rules](tooltip.md#popup-mask)
+
 `arrow` and `autoAdjustOverflow` accept the same object settings
 as Tooltip and pass through Popconfirm and
 `AvatarGroup.max.popover`. Context menu and color follow the
