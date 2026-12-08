@@ -31,6 +31,24 @@ Keys preserve zero and the empty string. Duplicate keys keep the records and
 use internal occurrence keys to avoid a Svelte error. Use unique keys for
 correct identity. [Source types](../../../src/lib/listy/listy.types.ts)
 
+`itemRender` and `group.title` accept a Snippet or an object with a `render`
+method. The method can return text, numbers, Snippets, and nested arrays.
+
+```svelte
+<Listy {items} rowKey="id"
+  itemRender={{ render: (item, index) => [index + 1, '. ', item.name] }}
+  group={{
+    key: item => item.team,
+    title: { render: (team, members) => `${team} (${members.length})` }
+  }} />
+```
+
+Virtual rows compute their content when they render in the window. The
+virtual sticky header receives the same full group as the heading in the list.
+[React measurements](../../../tests/reference/ant-design-listy-renderers.json) ·
+[Browser and hydration](../../../tests/browser/listy/listy-renderers.spec.ts) ·
+[SSR](../../../tests/package/listy/listy-renderers.ssr.test.ts)
+
 Virtual resolves as `local ?? ConfigProvider.virtual ?? false`. Without a nonzero
 height, the virtual branch renders all rows. Height=0 in raw mode collapses the
 viewport. The virtual window uses the upstream height estimate, row measurements

@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type ListyKey = string | number | bigint;
 export type ScrollAlign = 'top' | 'bottom' | 'auto';
@@ -28,11 +29,21 @@ export type ListySemantic<Value = string> = ListySlots<Value> | ((info: {
   props: ListySemanticProps;
 }) => ListySlots<Value>);
 
-/** Groups gather all over items, keeping the order of the first appearance of the key. */
+/** Computes row content from the original record and index in items. */
+export interface ListyItemRenderer<T> {
+  render: (item: T, index: number) => RenderEmptyContent;
+}
+
+/** Computes a heading from the group key and all of its original records. */
+export interface ListyGroupTitleRenderer<T, K extends ListyKey = ListyKey> {
+  render: (groupKey: K, items: T[]) => RenderEmptyContent;
+}
+
+/** Groups all items in order of each key's first appearance. */
 export interface ListyGroup<T, K extends ListyKey = ListyKey> {
   key: (item: T) => K;
-  /** Snippet receives the key and source objects of the group; index itemRender does not change. */
-  title: Snippet<[groupKey: K, items: T[]]>;
+  /** Receives the original key and all items in the group. */
+  title: Snippet<[groupKey: K, items: T[]]> | ListyGroupTitleRenderer<T, K>;
 }
 
 /** Align by default auto; group target - section in raw mode, header row in virtual mode. */
@@ -68,8 +79,8 @@ export interface ListyProps<T = unknown, K extends ListyKey = ListyKey> {
   items?: readonly T[];
   /** Required stable key; fallback on index is missing. */
   rowKey: keyof T | ((item: T) => ListyKey);
-  /** Straight Svelte snippet instead of ReactNode callback; index - in the original items. */
-  itemRender: Snippet<[item: T, index: number]>;
+  /** Renders a row using its index in the original items array. */
+  itemRender: Snippet<[item: T, index: number]> | ListyItemRenderer<T>;
   group?: ListyGroup<T, K>;
   /** @defaultValue false */
   sticky?: boolean;

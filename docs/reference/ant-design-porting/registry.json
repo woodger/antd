@@ -23937,7 +23937,24 @@
             "tests/package/listy/listy.ssr.test.ts",
             "tests/browser/listy/listy.spec.ts"
           ],
-          "note": "Обязательный rowKey без fallback; tagged keys с 0/empty/bigint и CSS escape. Группы Map по всему items сохраняют first-seen order и original index; itemRender/group.title — direct generic snippets. Duplicate records не удаляются, occurrence key предотвращает Svelte duplicate-key exception."
+          "note": "Обязательный rowKey без fallback; tagged keys с 0/empty/bigint и CSS escape. Группы Map по всему items сохраняют first-seen order и original index. Duplicate records не удаляются, occurrence key предотвращает Svelte duplicate-key exception."
+        },
+        {
+          "id": "content-renderers",
+          "title": "Computed rows and group headers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/listy/ListyItem.svelte",
+            "src/lib/listy/ListyGroupHeader.svelte",
+            "src/lib/listy/listy.types.ts",
+            "tests/reference/ant-design-listy-renderers.json",
+            "tests/browser/fixtures/ant-design-listy-renderers-capture.mjs",
+            "tests/browser/listy/listy-renderers.spec.ts",
+            "tests/package/listy/listy-renderers.ssr.test.ts",
+            "docs/reference/components/listy.md"
+          ],
+          "note": "Four profiles repeated against the pinned UMD compare raw and virtual lists, including sticky groups. The item render method receives the original record and index. The group title render method receives the original key and all group members, including for a fixed heading. Both accept Snippets and computed content through the public types. Virtual SSR evaluates the initial window. Scrolling evaluates newly visible rows. Updating data preserves the draft and focus of retained rows. Strict hydration retains the server editor and selection."
         },
         {
           "id": "raw-scroll",

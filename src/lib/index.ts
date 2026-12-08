@@ -1345,6 +1345,8 @@ export type {
   ListyRef,
   ListyKey,
   ListyGroup,
+  ListyItemRenderer,
+  ListyGroupTitleRenderer,
   ListyConfig,
   ListyScrollAlign,
   ScrollAlign,
