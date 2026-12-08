@@ -1,5 +1,7 @@
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes } from 'svelte/elements';
+import type {
+  FocusEventHandler, HTMLAttributes, MouseEventHandler, TouchEventHandler
+} from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { TabsAnimatedConfig } from './tabs-motion.types';
 import type { TabsRenderTabBar, TabsTabBarRenderer } from './tabs-nav.types';
@@ -102,6 +104,15 @@ export interface TabsMoreProps extends PopupMaskOptions {
   onVisibleChange?: (visible: boolean) => void;
   /** Reports completed visibility changes, before removing content on close. */
   afterOpenChange?: (open: boolean) => void;
+  /** Native events from the More button. Mouse entry and exit report its outer boundary. */
+  onMouseEnter?: MouseEventHandler<HTMLButtonElement>;
+  onMouseLeave?: MouseEventHandler<HTMLButtonElement>;
+  onMouseDown?: MouseEventHandler<HTMLButtonElement>;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+  onContextMenu?: MouseEventHandler<HTMLButtonElement>;
+  onTouchStart?: TouchEventHandler<HTMLButtonElement>;
+  onFocus?: FocusEventHandler<HTMLButtonElement>;
+  onBlur?: FocusEventHandler<HTMLButtonElement>;
   overlayClassName?: string;
   overlayStyle?: CSSStyle;
   /** Inline layer for the popup and its mask. overlayStyle has priority on the popup. */

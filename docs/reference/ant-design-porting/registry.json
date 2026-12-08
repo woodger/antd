@@ -6203,6 +6203,22 @@
             "docs/reference/components/tabs.md"
           ],
           "note": "Ant Design 6.6.8 delegates afterOpenChange, defaultPopupVisible, focusDelay and blurDelay through rc-tabs 1.13.0 OperationNode and rc-dropdown 1.0.3 to rc-trigger 3.10.1. Completion follows the accepted visibility and CSS phase, reads the latest listener, and precedes autoDestroy. The Trigger default is used with own visible=undefined. Releasing a closed controlled surface with a stored open state can complete a leave without reporting the transient opening. Native blur cleanup and hydration preserve the existing control and focus."
+        },
+        {
+          "id": "more-trigger-events",
+          "title": "Native event callbacks on the Tabs More button",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "src/lib/tabs/tabs.types.ts",
+            "tests/browser/fixtures/ant-design-tabs-more-trigger-events-capture.mjs",
+            "tests/browser/fixtures/ant-design-tabs-more-trigger-events-reference.json",
+            "tests/browser/tabs/tabs-more-trigger-events.spec.ts",
+            "tests/package/tabs/tabs-more-trigger-events.ssr.test.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "The eight Trigger callbacks forwarded by Ant Design 6.6.8 through rc-tabs and rc-dropdown are delivered with the More button as currentTarget. Two UMD captures cover event order, descendant targets, the button and panel boundary, listener replacement, and synchronous removal. Svelte delivers the native blur during removal of a focused button, which React suppresses. The click still reaches the original listener and no visibility request outlives the removed button. Strict hydration retains the server button."
         }
       ]
     },

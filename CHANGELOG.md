@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Forward native mouse, focus, and touch callbacks from the Tabs More button.
 - Support Tabs More completion callbacks, focus delays, and initial trigger visibility.
 - Support trigger-based popup width and height through `stretch` in Tooltip, Popover, Popconfirm, and their delegates.
 - Resolve popup classes from placement with `getPopupClassNameFromAlign`.

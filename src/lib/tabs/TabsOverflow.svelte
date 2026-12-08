@@ -2,6 +2,7 @@
   // Displays hidden tabs in a popup. A change in list state cancels pending focus and hover
   // requests.
   import { flushSync, onDestroy, untrack, type Snippet } from 'svelte';
+  import type { FocusEventHandler, TouchEventHandler } from 'svelte/elements';
   import { on } from 'svelte/events';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
@@ -37,6 +38,8 @@
     TabsMoreRenderInfo,
     TabsMoreTrigger
   } from './tabs.types';
+
+  type MoreMouseEvent = MouseEvent & { currentTarget: HTMLButtonElement };
 
   type TabsMoreContent = {
     items: readonly TabsItem[];
@@ -131,6 +134,14 @@
   let focusFrame = 0;
   let focusView: Window | undefined;
   let active = true;
+  let renderedBlurListener: FocusEventHandler<HTMLButtonElement> | undefined;
+
+  $effect.pre(() => {
+    // Native blur can run while the owning reactive scope is being removed.
+    const options = more;
+    renderedBlurListener = options?.onBlur?.bind(options);
+  });
+
   usePopupClick(() => popup, () => {
     const options = more;
     const notify = options?.onOverlayClick;
@@ -683,7 +694,17 @@
     return (show ? actions.show : actions.hide).has(kind);
   }
 
+  function handleMoreFocus(event: FocusEvent & { currentTarget: HTMLButtonElement }) {
+    const options = more;
+    const notify = options?.onFocus;
+    if (supports('focus', true)) {
+      requestVisible(true, getTooltipDelay(options?.focusDelay, 0));
+    }
+    notify?.call(options, event);
+  }
+
   function handleMoreBlur(event: FocusEvent & { currentTarget: HTMLButtonElement }) {
+    const notify = renderedBlurListener;
     const source = event.currentTarget;
     const withoutTarget = event.relatedTarget === null;
     if (withoutTarget) {
@@ -693,6 +714,7 @@
     else {
       closeOnBlur();
     }
+    notify?.(event);
 
     function closeOnBlur() {
       if (!active || withoutTarget && getPopupActiveElement(source) === source) return;
@@ -700,6 +722,51 @@
       if (supports('focus', false)) requestVisible(false, getTooltipDelay(more?.blurDelay, 0));
     }
   }
+
+  function handleMoreClick(event: MoreMouseEvent) {
+    // A visibility request can replace the listener or remove the button during this click.
+    const options = more;
+    const notify = options?.onClick;
+
+    if (!visible && supports('click', true)) {
+      mousePoint = { left: event.clientX, top: event.clientY };
+    }
+    if (visible ? supports('click', false) || supports('contextMenu', false)
+      : supports('click', true)) {
+      requestVisible(!visible);
+    }
+    if (active && (supports('click', true) || supports('click', false)
+      || supports('contextMenu', false))) {
+      touched = false;
+    }
+
+    notify?.call(options, event);
+  }
+
+  function handleMoreContextMenu(event: MoreMouseEvent) {
+    const options = more;
+    const notify = options?.onContextMenu;
+    if (supports('contextMenu', true)) {
+      event.preventDefault();
+      if (!visible || !supports('contextMenu', false)) {
+        mousePoint = { left: event.clientX, top: event.clientY };
+      }
+      requestVisible(visible && supports('contextMenu', false) ? false : true);
+    }
+    notify?.call(options, event);
+  }
+
+  const handleMoreTouch: TouchEventHandler<HTMLButtonElement> = event => {
+    const options = more;
+    const notify = options?.onTouchStart;
+    if (supports('touch', true) || supports('touch', false)) {
+      touched = true;
+      if (supports('touch', !visible)) {
+        requestVisible(!visible);
+      }
+    }
+    notify?.call(options, event);
+  };
 
   function requestVisible(next: boolean, delay = 0) {
     cancelPending();
@@ -741,14 +808,17 @@
     requestVisible(next, getTooltipDelay(seconds, fallback));
   }
 
-  function hoverFromMouse(next: boolean, event: MouseEvent & { currentTarget: HTMLElement }) {
+  function hoverFromMouse(next: boolean, event: MoreMouseEvent) {
     // rc-trigger also handles compatibility mouse events at the surface boundary.
     const relatedTarget = event.relatedTarget;
     if (relatedTarget instanceof Node && event.currentTarget.contains(relatedTarget)) {
       return;
     }
 
+    const options = more;
+    const notify = next ? options?.onMouseEnter : options?.onMouseLeave;
     hover(next, event);
+    notify?.call(options, event);
   }
 
   function isMorePopupTarget(surface: HTMLElement, target: EventTarget | null | undefined) {
@@ -960,28 +1030,10 @@
     onpointerenter={event => hover(true, event)} onpointerleave={event => hover(false, event)}
     onmouseover={event => hoverFromMouse(true, event)}
     onmouseout={event => hoverFromMouse(false, event)}
-    onfocus={() => {
-      if (supports('focus', true)) requestVisible(true, getTooltipDelay(more?.focusDelay, 0));
-    }} onblur={handleMoreBlur} onclick={event => {
-      if (!visible && supports('click', true))
-        mousePoint = { left: event.clientX, top: event.clientY };
-      if (visible ? supports('click', false) || supports('contextMenu', false)
-        : supports('click', true)) requestVisible(!visible);
-      if (supports('click', true) || supports('click', false) || supports('contextMenu', false))
-        touched = false;
-    }} ontouchstart={() => {
-      if (!supports('touch', true) && !supports('touch', false)) return;
-      touched = true;
-      if (supports('touch', !visible)) requestVisible(!visible);
-    }}
-    oncontextmenu={event => {
-      if (supports('contextMenu', true)) {
-        event.preventDefault();
-        if (!visible || !supports('contextMenu', false))
-          mousePoint = { left: event.clientX, top: event.clientY };
-        requestVisible(visible && supports('contextMenu', false) ? false : true);
-      }
-    }} onkeydown={handleKeydown}>
+    onfocus={handleMoreFocus} onblur={handleMoreBlur}
+    onclick={handleMoreClick} onmousedown={event => more?.onMouseDown?.(event)}
+    ontouchstart={handleMoreTouch} oncontextmenu={handleMoreContextMenu}
+    onkeydown={handleKeydown}>
     {@render value(icon)}
   </button>
   {#if !autoDestroy || contentRendered}

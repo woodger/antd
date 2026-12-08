@@ -544,6 +544,16 @@ An interrupted transition produces only the completion that settles.
 Replacing the listener during a transition delivers to the current listener.
 [React comparison](../../../tests/browser/fixtures/ant-design-tabs-more-completion-reference.json)
 
+`more.onClick`, `onContextMenu`, `onMouseDown`, `onTouchStart`, `onFocus`,
+`onBlur`, `onMouseEnter`, and `onMouseLeave` receive native events with
+the More button as `currentTarget`. Entry and exit use `mouseover` and
+`mouseout` at the button boundary, including when the pointer is over a
+custom icon. An immediate visibility request runs before the listener
+captured for that event. A delayed request runs when its timer completes.
+Removing a focused More button can dispatch native `blur` during removal.
+Clicks that bubble to the panel reach `more.onOverlayClick`.
+[React event traces](../../../tests/browser/fixtures/ant-design-tabs-more-trigger-events-reference.json)
+
 `popupRender` accepts a Snippet or an object with a `render(origin, info)`
 method. Both receive the original menu Snippet and `{ restTabs, onClose }`.
 Include `origin` in the result to retain the options. The method can
