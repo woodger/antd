@@ -77,6 +77,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Match Tree key handling when releasing controlled selection, checks, expansion, or loaded state.
 - Restore TreeSelect expansion and reload eligible branches when controlled keys are released.
 - Clear Cascader loading when a lazy option becomes an inferred leaf.
+- Preserve the initiating Cascader row action through synchronous `loadData` updates.
 
 ## [0.1.6]
 

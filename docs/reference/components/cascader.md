@@ -256,6 +256,12 @@ stays mounted, a close request uses the current `onOpenChange`. When the
 owner removes the field during selection, it uses the callback captured
 at the start. [Selection measurements](../../../tests/reference/ant-design-cascader-selection-owner-observation.json)
 
+A click on an option decides whether to select and close before
+`loadData` runs. A synchronous option or mode update can change the
+data and handler for `onChange`. If loading removes the field, the
+selection uses the last committed option data and handler.
+[Load callback measurements](../../../tests/reference/ant-design-cascader-load-owner-reference.json)
+
 `ConfigProvider.cascader` supplies `variant`, `class`, `style`,
 semantic slots, and icons. Local fields refine the configuration.
 The field accepts CSS text and CSS objects in `style` and `styles`.

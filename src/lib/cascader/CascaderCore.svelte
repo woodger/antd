@@ -385,8 +385,19 @@
   let committedInputValue: string | undefined;
   let disposed = false;
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  function readChoiceState() {
+    return {
+      options,
+      fields,
+      index,
+      checks,
+      strategy: showCheckedStrategy,
+      multiple: isMultiple,
+      onChange
+    };
+  }
   function readControlState() {
-    return { visible, blocked, multiple: isMultiple, editor, onChange, onOpenChange, onBlur, onblur };
+    return { visible, blocked, editor, onOpenChange, onBlur, onblur, ...readChoiceState() };
   }
   let committedControl: ReturnType<typeof readControlState> | undefined;
   $effect(() => { committedControl = readControlState(); });
@@ -808,10 +819,13 @@
       }
     }, 0);
   }
-  function publish(next: CascaderInternalPath[]) {
-    internalValue = next;
-    const selected = next.map(path => cascaderPathOptions(path, options, fields));
-    notifyPaths(next, selected, isMultiple, onChange);
+  type ChoiceState = ReturnType<typeof readChoiceState>;
+  function publish(next: CascaderInternalPath[], state: ChoiceState) {
+    if (!disposed) {
+      internalValue = next;
+    }
+    const selected = next.map(path => cascaderPathOptions(path, state.options, state.fields));
+    notifyPaths(next, selected, state.multiple, state.onChange);
   }
 
   type Change = NonNullable<CascaderProps<OptionType, Multiple, ValueField>['onChange']>;
@@ -829,13 +843,22 @@
     callback?.(value as ChangeArguments[0], options as ChangeArguments[1]);
   }
   function choose(path: CascaderInternalPath) {
-    if (blocked) {
+    // An owner can remove the field during loadData. Finish with its committed option data.
+    const state = disposed ? committedControl : readChoiceState();
+    if (!state) {
       return;
     }
-    if (!isMultiple || searchConfig.autoClearSearchValue !== false) internalSearch = '';
-    publish(isMultiple ? toggleCascader(path, checks, showCheckedStrategy, index) : [path]);
+    if (!disposed && (!state.multiple || searchConfig.autoClearSearchValue !== false)) {
+      internalSearch = '';
+    }
+
+    const next = state.multiple
+      ? toggleCascader(path, state.checks, state.strategy, state.index)
+      : [path];
+    publish(next, state);
   }
-  function selectRow(row: CascaderRow<OptionType>, keyboard = false) {
+  // The initiating row and mode determine whether to select and close after activation.
+  function prepareRowSelection(row: CascaderRow<OptionType>, keyboard = false) {
     if (blocked || row.disabled || !(row.leaf || changeOnSelect || isMultiple)) {
       return;
     }
@@ -843,8 +866,12 @@
     const closeAfterSelection = !panel && !isMultiple
       && (row.leaf || changeOnSelect && (expandTrigger === 'hover' || keyboard));
     const notifyCloseOnRemoval = closeAfterSelection && visible ? onOpenChange : undefined;
+    return { path: row.path, closeAfterSelection, notifyCloseOnRemoval };
+  }
 
-    choose(row.path);
+  type RowSelection = NonNullable<ReturnType<typeof prepareRowSelection>>;
+  function finishRowSelection({ path, closeAfterSelection, notifyCloseOnRemoval }: RowSelection) {
+    choose(path);
     if (!closeAfterSelection) {
       return;
     }
@@ -855,6 +882,17 @@
     }
 
     requestOpen(false);
+  }
+  function clickRow(row: CascaderRow<OptionType>, checkbox: boolean) {
+    const selects = !row.option.disableCheckbox && (checkbox || !isMultiple || row.leaf);
+    const selection = selects ? prepareRowSelection(row) : undefined;
+
+    if (!checkbox) {
+      activate(row, expandTrigger === 'hover');
+    }
+    if (selection) {
+      finishRowSelection(selection);
+    }
   }
   function activate(row: CascaderRow<OptionType>, hover: boolean) {
     if (blocked || row.disabled) {
@@ -1138,22 +1176,15 @@
     onClear?.();
 
     if (!disposed) focus();
-    publishClear();
+    // The current change handler and mode may have changed during onClear or focus.
+    const state = disposed ? committedControl : readChoiceState();
+    if (state) {
+      publish([], state);
+    }
 
     if (splitAllowed && splitsSearch('', searchState)) scheduleClose();
     changeSearch('', searchState);
     if (closeAfterClear) finishClearClose();
-  }
-
-  function publishClear() {
-    // rc-cascader uses the current change handler and mode after onClear and focus.
-    if (!disposed) {
-      publish([]);
-      return;
-    }
-
-    const state = committedControl;
-    if (state) notifyPaths([], [], state.multiple, state.onChange);
   }
 
   function finishClearClose() {
@@ -1171,7 +1202,9 @@
   }
 
   function removeTag(path: CascaderInternalPath) {
-    choose(path);
+    if (!disposed && !blocked) {
+      choose(path);
+    }
   }
   type ControlMouseEvent = MouseEvent & { currentTarget: HTMLDivElement; };
   let clearButton = $state<HTMLButtonElement>();
@@ -1486,7 +1519,10 @@
         requestOpen(true);
       }
       else if (wasOpen && (key === 'Enter' || panel) && !enterHeld && menuMounted) {
-        if (activeRow) selectRow(activeRow, true);
+        const selection = activeRow && prepareRowSelection(activeRow, true);
+        if (selection) {
+          finishRowSelection(selection);
+        }
       }
       if (key === 'Enter') enterHeld = true;
     }
@@ -1823,7 +1859,7 @@
       : config.locale.searchText)}
     classes={classes.popup} styles={css.popup}
     {panel} {empty}
-    onActivate={activate} onSelect={selectRow}
+    onActivate={activate} onRowClick={clickRow}
     onClose={changeOnSelect ? () => requestOpen(false) : undefined}
     onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onScroll={onPopupScroll} />
 {/snippet}

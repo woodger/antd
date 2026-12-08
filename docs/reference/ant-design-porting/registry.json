@@ -7540,6 +7540,21 @@
           "note": "Four repeated captures from Ant Design 6.6.8 and the previous Svelte package cover both selection mode changes and removal on mouse or keyboard selection. The initial mode determines whether to close. A mounted control uses the new close handler supplied by the owner. A removed control completes the close with the original handler."
         },
         {
+          "id": "selection-owner-load",
+          "title": "Cascader selection during synchronous loadData updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/CascaderColumns.svelte",
+            "tests/browser/fixtures/ant-design-cascader-load-owner-capture.mjs",
+            "tests/reference/ant-design-cascader-load-owner-reference.json",
+            "tests/browser/cascader/cascader-load-owner.spec.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two matching React 6.6.8 captures compare twelve option clicks with synchronous changes from loadData. The initiating row, checkbox state and selection mode determine eligibility and the close request. The latest committed callback, option data and mode supply onChange. This covers enabling and disabling intermediate selection, changes to leaf and disabled flags, both mode switches, disabling the field, and removing the option or the whole field. A separate commit before removal supplies the new selection mode and option data."
+        },
+        {
           "id": "selector-affixes",
           "title": "Authored suffix state, accessible clear labels, and inherited root priority",
           "state": "supported",
