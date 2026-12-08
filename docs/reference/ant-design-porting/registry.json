@@ -3702,6 +3702,23 @@
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-dropdown 1.0.3 и rc-trigger 3.10.1. 43 профиля и 225 состояний официального UMD повторены, включая шесть боковых placements, corner flip, проценты и точки align, arrow.pointAtCenter, коррекцию по осям, RTL/portal и controlled hold/accept. ContextMenu сохраняет координату, повторное открытие перемещает тот же popup, hover leave сохраняет pending show. Click, resize и scroll родительских контейнеров запрашивают закрытие; прокрутка menu сохраняет наблюдаемую видимость и scrollTop. Fit-content и динамические insets сохраняют ширину у правого края и узкого позиционированного контейнера. Native fixed top layer, принятый click bubble, keyboard focus recovery, SSR-оболочка и обычные шесть placements сохранены. Журналы включают оба источника onOpenChange. Изменение trigger при открытом popup сохраняет DOM и активный пункт. Поведение произвольных CSS-трансформаций portal и фазы popup motion в эту сверку не входят."
         },
         {
+          "id": "delegated-anchor-options",
+          "title": "Dropdown point alignment, trigger width and alignment callback",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/dropdown/dropdown.types.ts",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/ant-design-dropdown-anchor-options-capture.mjs",
+            "tests/browser/fixtures/ant-design-dropdown-anchor-options-reference.json",
+            "tests/browser/dropdown/dropdown-anchor-options.spec.ts",
+            "tests/package/dropdown/dropdown-anchor-options.ssr.test.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Ant Design 6.6.8 delegates alignPoint, minOverlayWidthMatchTrigger and onPopupAlign to the installed overlay packages at runtime. Nine profiles and 40 frames from two matching UMD runs cover click and hover points, repeated context menus, element anchoring, explicitly undefined options, stretch updates, overflow flips, and resize dismissal. Dropdown exposes the three options in its Svelte types. The alignment callback receives the actual panel and carries no work beyond its removal. SSR emits the trigger without calling alignment."
+        },
+        {
           "id": "popup-portal-geometry",
           "title": "Dropdown portal placement, content fitting and built-in slides",
           "state": "supported",

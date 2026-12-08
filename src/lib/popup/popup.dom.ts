@@ -314,6 +314,9 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
         + `:${layout.bounds.width}:${layout.bounds.height}`;
       if (manual || geometry !== lastAlignment) {
         onAlign(position);
+        if (disposed) {
+          return;
+        }
         lastAlignment = geometry;
       }
     }

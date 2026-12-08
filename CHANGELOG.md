@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Support Dropdown point alignment, trigger-width matching, and alignment callbacks.
 - Expose `Slider.tooltip.styles` for the tooltip root, container, and arrow.
 - Support computed `maxTagPlaceholder` content in Select, Cascader, and TreeSelect with full omitted tag labels and metadata.
 - Support computed `removeIcon` content in Cascader and TreeSelect.

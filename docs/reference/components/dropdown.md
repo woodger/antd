@@ -115,11 +115,10 @@ If the owner closes the popup, trigger entry can reopen it after
 [Portal interaction reference](../../../tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json)
 
 `contextMenu` opens the menu on right-click or a keyboard context
-menu event. Repeating it moves the open panel to the new point.
-An ordinary trigger click, scrolling the trigger's or panel's
-container, and window resize request closing. The internal list
-can scroll while open. When combined with `hover`, a scheduled
-open still runs after the pointer leaves.
+menu event. Repeating it moves a point-positioned panel to the new
+point. An ordinary trigger click requests closing. With `hover`
+and `contextMenu`, a scheduled open still runs after the pointer
+leaves.
 
 Hover leaves current focus in place by default. `autoFocus` also
 moves it into the menu on hover, context menu, and owner-driven
@@ -204,10 +203,19 @@ points, offsets, and overflow rules for the selected placement.
 `autoAdjustOverflow` defaults to `true`. An object configures
 each axis. `false` disables flipping and shifting.
 
-A panel anchored to an element has a minimum width based on
-the trigger width. In `contextMenu` mode, width depends on
-content and available container space. Set a minimum through
-`styles.root`. `arrow` defaults to `false`.
+`alignPoint` uses the pointer coordinates when available and defaults
+to `true` for `contextMenu`. A point-positioned popup with a click or
+context-menu trigger closes on ancestor scroll or window resize.
+The menu list can scroll while open. `minOverlayWidthMatchTrigger`
+sets the trigger width as the panel's minimum and defaults to
+`true` for element alignment. An explicitly supplied `undefined`
+disables either option. `styles.root` can set a custom minimum.
+`onPopupAlign(popup, align)` receives the panel and resolved points
+and offsets before the position is applied.
+[React measurements](../../../tests/browser/fixtures/ant-design-dropdown-anchor-options-reference.json) ·
+[Browser tests](../../../tests/browser/dropdown/dropdown-anchor-options.spec.ts)
+
+`arrow` defaults to `false`.
 `arrow={{ pointAtCenter: true }}` enables the arrow and points it
 at the element center or the specified coordinate. Long lists
 scroll. The surface uses a native popover, preserves theme
@@ -226,8 +234,7 @@ to the menu, including wrapped items, trigger-width stretching, and
 relative sizes supplied through `styles.root`. Scale, zoom, rotation,
 and perspective carry through to the open panel and its built-in
 slides. On scroll, an element-anchored panel follows its trigger
-with its content and focus intact. A context menu closes as its
-container scrolls. An enabled custom `transitionName` controls
+with its content and focus intact. An enabled custom `transitionName` controls
 the live transform through native viewport positioning.
 [Portal geometry measurements](../../../tests/reference/ant-design-dropdown-portal-geometry-reference.json)
 

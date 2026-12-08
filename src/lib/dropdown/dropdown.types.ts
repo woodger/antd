@@ -3,7 +3,9 @@ import type { CSSStyle } from '../style/inline-style.types';
 import type {
   MenuClickInfo, MenuDivider, MenuGroup, MenuItem, MenuProps, MenuSubMenu
 } from '../menu/menu.types';
-import type { AdjustOverflow, TooltipAlignConfig, TooltipPlacement } from '../tooltip/tooltip.types';
+import type {
+  AdjustOverflow, TooltipAlignConfig, TooltipPlacement, TooltipProps
+} from '../tooltip/tooltip.types';
 import type { RenderEmptyContent } from '../types';
 
 /** Physical aspects and angles, including lateral placement. */
@@ -111,8 +113,14 @@ export interface DropdownProps {
   autoFocus?: boolean;
   disabled?: boolean;
   placement?: DropdownPlacement;
+  /** Uses the pointer position when available. Defaults to true for the contextMenu trigger. */
+  alignPoint?: boolean;
+  /** Uses the trigger width as the minimum. Defaults to false for point alignment. */
+  minOverlayWidthMatchTrigger?: boolean;
   /** Overrides the points, displacements and correction rules of the selected placement. */
   align?: TooltipAlignConfig;
+  /** Receives the current popup and resolved alignment, including any overflow flip. */
+  onPopupAlign?: TooltipProps['onPopupAlign'];
   /** @defaultValue false */
   arrow?: boolean | DropdownArrowOptions;
   /** @defaultValue true */

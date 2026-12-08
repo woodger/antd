@@ -61,6 +61,7 @@
     disabled,
     placement,
     align,
+    onPopupAlign,
     arrow = false,
     autoAdjustOverflow = true,
     mouseEnterDelay = 0.15,
@@ -148,7 +149,13 @@
   let resolvedDisabled = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
   let visible = $derived(!resolvedDisabled && isOpen);
   const expanded = $derived(visible && shown);
-  const alignPoint = $derived(supports('contextMenu'));
+  const contextMenuTrigger = $derived(supports('contextMenu'));
+  // The delegated options treat an explicitly supplied undefined as false.
+  const alignPoint = $derived('alignPoint' in dropdownProps
+    ? Boolean(dropdownProps.alignPoint) : contextMenuTrigger);
+  const matchTriggerWidth = $derived('minOverlayWidthMatchTrigger' in dropdownProps
+    ? Boolean(dropdownProps.minOverlayWidthMatchTrigger) : !alignPoint);
+  const dismissOnPointScroll = $derived(alignPoint && (contextMenuTrigger || supports('click')));
   const requestedContent = $derived({ renderer: popupRender, hasMenu: Boolean(menu?.items) });
   let acceptedContent = $state.raw<typeof requestedContent>();
   const content = $derived(visible || !acceptedContent ? requestedContent : acceptedContent);
@@ -209,7 +216,7 @@
   });
   const builtinPlacements = $derived.by(() => {
     const lateral = requestedPlacement.startsWith('left') || requestedPlacement.startsWith('right');
-    if (!alignPoint && !lateral && !align && typeof arrow !== 'object'
+    if (!alignPoint && !lateral && !align && !onPopupAlign && typeof arrow !== 'object'
       && typeof autoAdjustOverflow !== 'object') {
       return undefined;
     }
@@ -396,7 +403,7 @@
       get sourceAlign() { return align; },
       get builtinPlacements() { return builtinPlacements; },
       get alignPoint() { return alignPoint; },
-      get outsideEvents() { return alignPoint ? 'mouse' : 'pointer'; },
+      get outsideEvents() { return contextMenuTrigger ? 'mouse' : 'pointer'; },
       get interactive() { return visible; },
       pauseAlignment: () => leaving || popupMotion.state.step === 'start'
         || popupMotion.state.step === 'active',
@@ -405,7 +412,7 @@
         ? (arrow ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
       anchorWidthVariable: '--ant-dropdown-anchor-width',
-      getAnchorWidth: () => alignPoint ? 0 : undefined,
+      getAnchorWidth: () => matchTriggerWidth ? undefined : 0,
       getAnchorRect(rect) {
         return alignPoint && pointer ? new DOMRect(pointer.x, pointer.y) : rect;
       },
@@ -426,6 +433,12 @@
       },
       preserveFocus: false,
       isRelatedTarget: ownsInteractionTarget,
+      get onAlign() {
+        const notify = onPopupAlign;
+        return visible && notify
+          ? (position: TooltipPosition) => notify(surface, position.sourceAlign ?? {})
+          : undefined;
+      },
       onPlacement: (_, current) => updatePlacement(current),
       onDismiss: handleDismiss,
       onVisibilityChange: (next) => {
@@ -474,14 +487,14 @@
   $effect(() => {
     const source = anchor;
     const surface = popup;
-    if (expanded && alignPoint && source && surface) {
+    if (expanded && dismissOnPointScroll && source && surface) {
       return connectPointDismissal(source, surface);
     }
   });
 
   $effect(() => {
     const surface = popup;
-    if (!surface || !expanded || alignPoint || !supports('hover')) {
+    if (!surface || !expanded || contextMenuTrigger || !supports('hover')) {
       return;
     }
 
@@ -577,7 +590,7 @@
     cancelPending();
     const requestAnchor = anchor;
     // hover combined with contextMenu has no hideAction=hover. Leaving the trigger does not cancel the opening delay.
-    const retainedHover = next && delay > 0 && alignPoint;
+    const retainedHover = next && delay > 0 && contextMenuTrigger;
 
     function apply() {
       pending = undefined;
@@ -585,7 +598,7 @@
 
       if (source === 'trigger') {
         const canOpen = !next || !resolvedDisabled
-          && (wanted() || retainedHover && alignPoint && supports('hover'));
+          && (wanted() || retainedHover && contextMenuTrigger && supports('hover'));
         if (!canOpen || !requestAnchor?.isConnected || requestAnchor !== anchor) {
           return;
         }
@@ -772,7 +785,7 @@
   }
 
   function requestHoverClose() {
-    if (!alignPoint && supports('hover') && !wanted()) {
+    if (!contextMenuTrigger && supports('hover') && !wanted()) {
       request(false, getTooltipDelay(mouseLeaveDelay));
     }
   }
@@ -784,7 +797,7 @@
 
     if (visible) {
       // With contextMenu, the click action handles dismissal after the touch.
-      if (!alignPoint) {
+      if (!contextMenuTrigger) {
         close('trigger');
       }
       return;
@@ -804,7 +817,7 @@
     }
 
     const clickToOpen = supports('click');
-    if (alignPoint) {
+    if (contextMenuTrigger) {
       // A regular click closes a contextMenu panel even without trigger=click.
       if (visible) close('trigger');
       else if (clickToOpen) openFromClick(event);
@@ -829,7 +842,7 @@
   }
 
   function handleContextMenu(event: MouseEvent) {
-    if (!alignPoint || event.defaultPrevented || isTriggerDisabled()) return;
+    if (!contextMenuTrigger || event.defaultPrevented || isTriggerDisabled()) return;
 
     event.preventDefault();
     rememberPointer(event);
