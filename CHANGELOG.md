@@ -74,6 +74,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Align the datetime RangePicker’s Now action with the active endpoint’s `disabledTime` and time steps.
 - Evaluate lazy picker presets without a receiver and preserve the current range preview when preview updates are disabled.
 - Complete date and time preset submissions when `onCalendarChange` replaces props or removes the picker.
+- Complete Today and Now submissions across synchronous picker owner updates.
 - Keep a range preview visible when the owner keeps a controlled picker open after a close request.
 - Apply the ConfigProvider CSP nonce to Tour scroll locks and update it during an open tour.
 - Keep Upload error tooltips next to their file rows, including custom `itemRender` wrappers.

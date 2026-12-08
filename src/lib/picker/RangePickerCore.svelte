@@ -2499,7 +2499,11 @@
     const current = adapter.getNow();
     const restrictions = time || showTime ? timeRestriction : undefined;
     const next = validPickerTime(current, clock, restrictions);
-    send(index, 'confirm', next);
+    const finishRemoved = onCalendarChange
+      && retainRangeConfirmation(index, undefined, visible, next);
+
+    const outcome = send(index, 'confirm', next);
+    if (outcome === 'removed-before-submit') finishRemoved?.();
   }
 
   function timeNowDisabled(date: DateType) {

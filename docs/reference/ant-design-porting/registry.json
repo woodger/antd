@@ -9052,7 +9052,7 @@
         },
         {
           "id": "preset-owner-updates",
-          "title": "Date preset submission across synchronous owner updates",
+          "title": "Date presets and current-time actions across synchronous owner updates",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -9061,9 +9061,11 @@
             "src/lib/picker/date-picker-multiple.model.svelte.ts",
             "tests/browser/fixtures/ant-design-picker-preset-owner-capture.mjs",
             "tests/reference/ant-design-picker-preset-owner-reference.json",
-            "tests/browser/picker/picker-preset-owner.spec.ts"
+            "tests/reference/ant-design-picker-current-time-owner-reference.json",
+            "tests/browser/picker/picker-preset-owner.spec.ts",
+            "tests/browser/picker/picker-current-time-owner.spec.ts"
           ],
-          "note": "Two Ant Design 6.6.8 captures compare callback revisions, argument text, and final editor states in single, range, and multiple modes. Submissions retain the initiating callback and format when onCalendarChange replaces props or removes the picker. The range decision retains the original allowEmpty and checks the updated date restrictions. Successful single and range submissions retain the latest close handler through removal."
+          "note": "Two Ant Design 6.6.8 captures compare callback revisions, argument text, and editor states in single, range, and multiple modes. Presets retain the initiating callback and format when onCalendarChange replaces props or removes the picker. Range presets retain the original allowEmpty and check the updated date restrictions. In single mode Today and Now follow the preset path, including a declined value and updated restrictions. In range mode the last endpoint submits after its calendar callback, including when that callback removes the picker. Removal during the first endpoint leaves the range unsubmitted."
         },
         {
           "id": "render-hooks",
@@ -17484,7 +17486,7 @@
         },
         {
           "id": "preset-owner-updates",
-          "title": "Clock preset submission across synchronous owner updates",
+          "title": "Clock presets and Now across synchronous owner updates",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -17492,9 +17494,11 @@
             "src/lib/picker/RangePickerCore.svelte",
             "src/lib/picker/date-picker-multiple.model.svelte.ts",
             "tests/reference/ant-design-picker-preset-owner-reference.json",
-            "tests/browser/picker/picker-preset-owner.spec.ts"
+            "tests/reference/ant-design-picker-current-time-owner-reference.json",
+            "tests/browser/picker/picker-preset-owner.spec.ts",
+            "tests/browser/picker/picker-current-time-owner.spec.ts"
           ],
-          "note": "Two Ant Design 6.6.8 captures verify that TimePicker and TimeRangePicker retain the in-flight callback and its format, and that a new disabled time can prevent submission. Multiple TimePicker updates its tags in the latest format and keeps the panel open."
+          "note": "Two Ant Design 6.6.8 captures verify that presets and scalar Now retain the in-flight callback and its format. New time restrictions can prevent submission. Multiple TimePicker presets format tags with the latest format and keep the panel open. TimeRangePicker Now confirms one endpoint at a time and publishes a valid final pair and close when its last calendar callback removes the picker."
         },
         {
           "id": "editor-options",

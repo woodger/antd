@@ -126,6 +126,12 @@ including hidden time units. When confirming the end after the start, the
 rules receive the selected start as `from`.
 [Now and Today measurements](../../../tests/reference/ant-design-picker-current-time-reference.json)
 
+After the final draft update, submission uses the current `onChange`
+and format. If that update removes the picker, a valid pair still reports
+the value and close request with the last available callbacks. Removal
+during the first confirmation of two fields leaves the range unsubmitted.
+[Current-time callback measurements](../../../tests/reference/ant-design-picker-current-time-owner-reference.json)
+
 Erasing the text of an endpoint edits only the field. On blur, the
 editor restores the selected date unless `preserveInvalidOnBlur` is
 enabled. The clear button still clears the selected range.

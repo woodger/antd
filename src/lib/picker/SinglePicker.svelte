@@ -2006,41 +2006,47 @@
       publishScalarAction(() => multiplePicker.preset(next));
       return;
     }
+
+    if (submitDatePanelSelection(next)) blurClosedDatePanel();
+  }
+  /** Presets and Today retain the selected calendar draft when the owner declines the value. */
+  function submitDatePanelSelection(next: DateType) {
     retainedDateSelection = 'preset';
     dirty = false;
     draftSource = 'panel';
     setFormattedText(formatPicker(next, actualLocale.locale, formats));
-    submitPresetSelection(next, 'date');
+    return submitImmediateSelection(next, 'date');
   }
-  /** A preset submits with the initiating callback and the latest available restrictions. */
-  function submitPresetSelection(next: DateType, source: 'date' | 'time') {
+  /** Submits a preset or current value with its original callback and current restrictions. */
+  function submitImmediateSelection(next: DateType, source: 'date' | 'time') {
+    const timeSelection = source === 'time';
     const publication = captureValueChange(mergedValue);
     const retainedClose = captureClose();
     const retainedRules = validationRules();
-    const timePreset = source === 'time';
 
-    if (timePreset || !timePickerSameValue(next, draft)) {
+    if (timeSelection || !timePickerSameValue(next, draft)) {
       setDraft(next, source);
     }
 
     const rules = destroyed ? retainedRules : validationRules();
-    const allowed = fields.isValidate(next) && (timePreset
+    const allowed = fields.isValidate(next) && (timeSelection
       ? selectionIsAllowed(next, rules)
       : dateSelectionIsAllowed(next, rules));
     if (!allowed) {
-      return;
+      return false;
     }
 
     const close = destroyed ? retainedClose : captureClose();
     if (!destroyed) {
       storeSelection(next);
-      if (timePreset) dirty = false;
+      if (timeSelection) dirty = false;
     }
 
     const changed = !timePickerSameValue(next, publication.previous);
     publishScalarAction(() => publishCapturedChange(next, publication, changed));
+    // Closing still uses the active field interaction to settle the calendar draft.
     completeClose(close);
-    if (!timePreset) blurClosedDatePanel();
+    return true;
   }
   /** Authored date selections check disabledDate before the period and clock limits. */
   function dateSelectionIsAllowed(next: DateType, rules: ReturnType<typeof validationRules>) {
@@ -2223,8 +2229,27 @@
       publishScalarAction(() => multiplePicker.preset(next));
       return;
     }
-    timeInteraction.reset();
-    submitPresetSelection(next, 'time');
+    submitImmediateSelection(next, 'time');
+  }
+  /** The action list aligns clock units and returns focus to the surviving editor. */
+  function selectCurrentDate(inActionList: boolean) {
+    const current = adapter.getNow();
+    const next = inActionList
+      ? validPickerTime(current, clock, disabledTime)
+      : validPickerTime(current);
+
+    if (submitDatePanelSelection(next) && inActionList && !destroyed) {
+      input?.focus();
+    }
+  }
+  /** Applies Now with the clock settings before the draft callback can update them. */
+  function selectCurrentTime() {
+    if (!time) {
+      return;
+    }
+
+    const next = timePickerValidTime(adapter.getNow(), time);
+    submitImmediateSelection(next, 'time');
   }
   export function focus(options?: FocusOptions & { cursor?: 'start' | 'end' | 'all'; }) {
     input?.focus(options);
@@ -2367,23 +2392,25 @@
             {:else}<RenderContent value={authoredPanel.footer} />{/if}
           </div>{/if}
           {#if (panelConfirm || withTime) && (panelConfirm || showCurrent)}<ul class={`${prefix}-ranges`}>
-            {#if showCurrent}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
-                const next = validPickerTime(adapter.getNow(), clock, disabledTime);
-                if (commit(next)) {
-                  requestOpen(false);
-                  input?.focus();
-                }
-              }}>{withTime ? actualLocale.now : actualLocale.today}</button></li>{/if}
+            {#if showCurrent}<li class={`${prefix}-now`}><button
+              type="button"
+              data-picker-current
+              class={`${prefix}-now-btn`}
+              disabled={pickerDateDisabled(now, restrictions)}
+              onclick={() => selectCurrentDate(true)}
+            >{withTime ? actualLocale.now : actualLocale.today}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={readConfirmDisabled()} onclick={() => {
                 finish(true);
                 if (!destroyed) input?.focus();
               }} children={actualLocale.ok} /></li>{/if}
-          </ul>{:else if showCurrent}<button type="button" data-picker-current class={`${prefix}-today-btn`} disabled={pickerDateDisabled(now, restrictions)} onclick={() => {
-              const next = validPickerTime(adapter.getNow());
-              if (commit(next))
-                requestOpen(false);
-            }}>{actualLocale.today}</button>{/if}
+          </ul>{:else if showCurrent}<button
+            type="button"
+            data-picker-current
+            class={`${prefix}-today-btn`}
+            disabled={pickerDateDisabled(now, restrictions)}
+            onclick={() => selectCurrentDate(false)}
+          >{actualLocale.today}</button>{/if}
         </div>{/if}
       </div></div>
 {/snippet}
@@ -2445,13 +2472,7 @@
               type="button"
               data-picker-current class={`${prefix}-now-btn`}
               disabled={time && timePickerDateDisabled(now, time)}
-              onclick={() => {
-                if (!time) return;
-                const next = timePickerValidTime(adapter.getNow(), time);
-                timeInteraction.reset();
-                setDraft(next, 'time');
-                if (commit(next)) requestOpen(false);
-              }}
+              onclick={selectCurrentTime}
             >{actualLocale.now}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={readConfirmDisabled()}

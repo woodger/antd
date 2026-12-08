@@ -1,14 +1,17 @@
-// Captures the callbacks and constraints used by a preset that updates its owner synchronously.
+// Captures callbacks and constraints from a preset or current-time action during an owner update.
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
-import { chooseOwnerPreset, readPresetOwner } from '../picker/picker-preset-owner-driver.ts';
+import {
+  chooseOwnerCurrentTime, chooseOwnerPreset, readPresetOwner
+} from '../picker/picker-preset-owner-driver.ts';
 
 const { version, locale, timeZone } = antDesignReactReference;
 const viewport = { width: 1000, height: 720 };
-const fixedTime = new Date('2024-06-19T12:34:56Z');
-const profiles = [
+const currentTime = process.argv[3] === 'current';
+const fixedTime = new Date(currentTime ? '2024-06-19T12:34:56.789Z' : '2024-06-19T12:34:56Z');
+const presetProfiles = [
   ['range', 'replace'],
   ['range', 'accept'],
   ['range', 'unmount-calendar'],
@@ -31,6 +34,37 @@ const profiles = [
   ['multiple', 'unmount-calendar'],
   ['multiple-clock', 'replace']
 ];
+const currentTimeProfiles = [
+  ['date-plain', 'replace'],
+  ['date-plain', 'reject'],
+  ['date-plain', 'disable-date'],
+  ['date-plain', 'unmount-calendar'],
+  ['date', 'accept'],
+  ['date', 'unmount-change'],
+  ['date', 'replace-and-unmount'],
+  ['date-time', 'replace'],
+  ['date-time', 'reject'],
+  ['date-time', 'unmount-calendar'],
+  ['date-time', 'disable-time'],
+  ['clock', 'replace'],
+  ['clock', 'reject'],
+  ['clock', 'unmount-calendar'],
+  ['clock', 'replace-and-unmount'],
+  ['clock', 'disable-time'],
+  ['family-clock', 'replace'],
+  ['range', 'replace'],
+  ['range', 'replace-final'],
+  ['range', 'accept-final'],
+  ['range', 'unmount-calendar-first'],
+  ['range', 'unmount-calendar-final'],
+  ['range', 'unmount-change'],
+  ['date-time-range', 'replace-final'],
+  ['date-time-range', 'unmount-calendar-final'],
+  ['clock-range', 'replace'],
+  ['clock-range', 'replace-final'],
+  ['clock-range', 'unmount-calendar-final'],
+  ['clock-range', 'disable-time-final']
+];
 
 /** Mounts one picker with an owner that can update between draft and submission. */
 async function mount(page, scripts, profile) {
@@ -39,31 +73,37 @@ async function mount(page, scripts, profile) {
     await page.addScriptTag({ content });
   }
 
-  const actualVersion = await page.evaluate(([kind, reaction]) => {
+  const actualVersion = await page.evaluate(({ profile: [kind, reaction], currentTime }) => {
     const { React, ReactDOM, dayjs, antd } = window;
     const h = React.createElement;
     const range = kind.endsWith('range');
     const clock = kind.includes('clock');
+    const familyClock = kind === 'family-clock';
+    const datetime = kind.includes('date-time');
     const multiple = kind.startsWith('multiple');
+    const acceptsValue = reaction.startsWith('accept');
+    const controlsValue = acceptsValue || reaction === 'reject';
     const Picker = range
       ? clock ? antd.TimePicker.RangePicker : antd.DatePicker.RangePicker
-      : clock ? antd.TimePicker : antd.DatePicker;
-    const first = dayjs('2024-06-11T08:09:10');
-    const last = dayjs('2024-06-13T18:19:20');
+      : clock && !familyClock ? antd.TimePicker : antd.DatePicker;
+    const first = dayjs(currentTime && range ? '2024-06-19T08:09:10' : '2024-06-11T08:09:10');
+    const last = dayjs(currentTime ? '2024-06-19T18:19:20' : '2024-06-13T18:19:20');
     const candidate = dayjs('2024-06-22T11:24:35');
     const candidateEnd = dayjs('2024-06-26T22:44:55');
+    const actionValue = currentTime ? dayjs('2024-06-19T12:34:56.789') : candidate;
     const initial = range ? [first, last] : multiple ? [first] : first;
     const selected = range ? [reaction === 'require-start' ? null : candidate, candidateEnd]
       : candidate;
-    const originalFormat = clock ? 'HH:mm:ss' : 'YYYY-MM-DD';
-    const revisedFormat = clock ? 'HH-mm-ss' : 'YYYY/MM/DD';
+    const originalFormat = clock ? 'HH:mm:ss' : datetime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD';
+    const revisedFormat = clock ? 'HH-mm-ss' : datetime ? 'YYYY/MM/DD HH-mm-ss' : 'YYYY/MM/DD';
     const log = document.getElementById('preset-owner-events');
     const events = [];
 
     /** Preserves full date and time values even when the editor displays fewer units. */
     function recordValue(value) {
       if (Array.isArray(value)) return value.map(recordValue);
-      return dayjs.isDayjs(value) ? value.format('YYYY-MM-DD HH:mm:ss') : null;
+      return dayjs.isDayjs(value)
+        ? value.format(currentTime ? 'YYYY-MM-DD HH:mm:ss.SSS' : 'YYYY-MM-DD HH:mm:ss') : null;
     }
 
     /** Keeps the ledger available when a callback removes the picker. */
@@ -82,7 +122,7 @@ async function mount(page, scripts, profile) {
       /** Commits an owner update before returning to the old preset handler. */
       function update(next, remove = false) {
         ReactDOM.flushSync(() => {
-          if (reaction === 'accept') setValue(next);
+          if (acceptsValue) setValue(next);
           setRevision(1);
           if (remove) setMounted(false);
         });
@@ -92,22 +132,27 @@ async function mount(page, scripts, profile) {
       return h(antd.ConfigProvider, { theme: { token: { motion: false } } },
         h('section', { id: 'preset-owner-host' }, h(Picker, {
           defaultOpen: true,
-          needConfirm: true,
-          ...(reaction === 'accept' ? { value } : { defaultValue: initial }),
+          needConfirm: kind !== 'date-plain',
+          ...(currentTime ? { showNow: true } : {}),
+          ...(familyClock ? { picker: 'time' } : {}),
+          ...(datetime ? { showTime: true } : {}),
+          ...(controlsValue ? { value } : { defaultValue: initial }),
           ...(multiple ? { multiple: true } : {}),
           format: replacedFormat ? revisedFormat : originalFormat,
           ...(reaction === 'require-start' ? { allowEmpty: [revision === 0, false] } : {}),
           ...(reaction === 'disable-date' && revision ? {
-            disabledDate: date => date.isSame(candidate, 'day')
+            disabledDate: date => date.isSame(actionValue, 'day')
           } : {}),
-          ...(reaction === 'disable-time' && revision ? {
-            disabledTime: () => ({ disabledHours: () => [candidate.hour()] })
+          ...(reaction.startsWith('disable-time') && revision ? {
+            disabledTime: () => ({ disabledHours: () => [actionValue.hour()] })
           } : {}),
           presets: [{ label: 'Chosen preset', value: selected }],
           onCalendarChange(next, text, info) {
-            record(['calendar', revision, recordValue(next), text, info?.range ?? null]);
-            if (!revision && reaction !== 'unmount-change') {
-              update(next, reaction === 'unmount-calendar');
+            const part = info?.range ?? null;
+            record(['calendar', revision, recordValue(next), text, part]);
+            const canUpdate = !reaction.endsWith('-final') || part === 'end';
+            if (!revision && reaction !== 'unmount-change' && canUpdate) {
+              update(next, reaction.startsWith('unmount-calendar'));
             }
           },
           onChange(next, text) {
@@ -124,14 +169,14 @@ async function mount(page, scripts, profile) {
     const root = ReactDOM.createRoot(document.getElementById('root'));
     ReactDOM.flushSync(() => root.render(h(Owner)));
     return antd.version;
-  }, profile);
+  }, { profile, currentTime });
   assert.equal(actualVersion, version);
 }
 
 /** Replays each profile in a separate browser context with the pinned assets. */
 async function capture(browser, scripts) {
   const samples = [];
-  for (const profile of profiles) {
+  for (const profile of currentTime ? currentTimeProfiles : presetProfiles) {
     const page = await browser.newPage({ locale, timezoneId: timeZone, viewport });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -142,9 +187,17 @@ async function capture(browser, scripts) {
     try {
       await page.clock.setFixedTime(fixedTime);
       await mount(page, scripts, profile);
-      await chooseOwnerPreset(page);
-      samples.push({ profile, ...await readPresetOwner(page) });
-      assert.deepEqual(errors, [], profile.join(' / '));
+      if (currentTime) {
+        const count = profile[0].endsWith('range') && profile[1] !== 'unmount-calendar-first'
+          ? 2 : 1;
+        const frames = await chooseOwnerCurrentTime(page, count);
+        samples.push({ profile, count, frames, errors });
+      }
+      else {
+        await chooseOwnerPreset(page);
+        samples.push({ profile, ...await readPresetOwner(page) });
+        assert.deepEqual(errors, [], profile.join(' / '));
+      }
     }
     finally {
       await page.close();

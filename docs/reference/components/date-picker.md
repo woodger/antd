@@ -402,8 +402,11 @@ are confirmed. Calendar OK requires a valid date in the active
 field even with `allowEmpty`. Enter in a single date field or in
 a range field commits valid text without `onOk`. Escape and
 outside click discard an unconfirmed draft. In a single field,
-Now applies a valid current time immediately through the preset
-path.
+Today and Now submit through the preset path without `onOk`.
+The action retains its `onChange` and format if `onCalendarChange`
+updates the owner. Validation uses the latest available restrictions.
+A declined controlled value can stay visible as the calendar draft.
+[Today and Now callback measurements](../../../tests/reference/ant-design-picker-current-time-owner-reference.json)
 
 In single selection, `onOk` can synchronously replace the owner's callbacks
 or remove the field. A mounted picker uses the current callbacks for the
