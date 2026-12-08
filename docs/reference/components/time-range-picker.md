@@ -86,6 +86,11 @@ disabled. Switching off preview keeps the displayed pair until an enabled
 preview event changes it or the popup closes.
 [Preset evaluation measurements](../../../tests/reference/ant-design-picker-preset-value-reference.json)
 
+As in RangePicker, the preset keeps the original pair and `onChange`
+callback format through synchronous `onCalendarChange` updates. The current
+time restrictions determine whether submission and close proceed.
+[Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json)
+
 If `onOk` removes the picker after the last enabled endpoint is confirmed,
 the action still reports both values and the close request. Removing the
 picker during the first confirmation of two enabled fields leaves the range

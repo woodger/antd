@@ -14,7 +14,9 @@ interface MultiplePickerOptions<DateType extends object> {
   locale: string;
   formats: DatePickerFormat<DateType>[];
   disabled: boolean;
+  active: boolean;
   valid: (value: DateType) => boolean;
+  captureValidation: () => (value: DateType) => boolean;
   calendarChange?: (value: DateType[], text: string[]) => void;
 }
 
@@ -67,6 +69,8 @@ export function createMultiplePicker<DateType extends object>(
       draft = next;
       options.calendarChange?.(next, next.map(format));
     }
+
+    return next;
   }
 
   /** The tag button removes all values in the same period or at the same time to the second. */
@@ -140,8 +144,30 @@ export function createMultiplePicker<DateType extends object>(
     },
     /** A preset applies the period immediately and keeps the panel open. */
     preset(value: DateType) {
-      update(toggle(value));
-      publish();
+      const { props, disabled, locale, formats } = options;
+      if (!props || disabled) {
+        return;
+      }
+
+      const previous = saved;
+      const notify = props.onChange;
+      const retainedValidation = options.captureValidation();
+      const selection = update(toggle(value));
+      // The draft may already have been replaced or disposed by onCalendarChange.
+      const allowed = selection.every(date => options.active
+        ? options.valid(date) : retainedValidation(date));
+      if (!allowed) {
+        return;
+      }
+
+      const next = [...selection];
+      const changed = !sameDates(previous, next);
+      const current = options.active ? options.props : undefined;
+      if (current && current.value === undefined) options.local = next;
+      if (changed && notify) {
+        const text = next.length ? next.map(date => formatPicker(date, locale, formats)) : null;
+        notify.call(props, next, text);
+      }
     },
     /** Removal in the open panel stays in the draft until the panel closes. */
     remove(value: DateType, open: boolean) {

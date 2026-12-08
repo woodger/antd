@@ -1032,17 +1032,32 @@
       completeClose(close);
     }
   }
+  /** Captures the endpoint and ordering options that shape the submission. */
+  function rangeSelectionOptions() {
+    return {
+      disabledFields: blocked, allowsEmpty: empty, ordering: order, selectionPicker: picker,
+      locale: lang.locale
+    };
+  }
+  /** Checks the range structure, then reads the live restrictions for each endpoint. */
+  function validLiveRange(
+    pair: RangePickerValue<DateType>, settings: ReturnType<typeof rangeSelectionOptions>
+  ) {
+    const { allowsEmpty, ordering, disabledFields, selectionPicker, locale } = settings;
+
+    return time
+      ? validTimeRange(pair, allowsEmpty, ordering, disabledFields,
+        (date, index, info) => timeRangeInvalid(date, time, clock, index, info))
+      : validRange(pair, allowsEmpty, ordering, disabledFields,
+        (date, index, reference) => invalid(date, index, reference, selectionPicker,
+          selectionPicker === 'date' && index === 0), selectionPicker, locale);
+  }
   function commit(next: RangePickerValue<DateType> | null, accepted?: RangePickerValue<DateType>) {
     const pair: RangePickerValue<DateType> = next === null
       ? [blocked[0] ? submit[0] : null, blocked[1] ? submit[1] : null]
       : orderedRange(next, order, blocked);
     changeCalendar(pair);
-    const passed = next === null || (time
-      ? validTimeRange(pair, empty, order, blocked,
-        (date, index, info) => timeRangeInvalid(date, time, clock, index, info))
-      : validRange(pair, empty, order, blocked,
-        (date, index, reference) => invalid(date, index, reference, picker,
-          picker === 'date' && index === 0), picker, lang.locale));
+    const passed = next === null || validLiveRange(pair, rangeSelectionOptions());
     if (passed) {
       const previous = accepted ?? committed;
       const changed = time ? !sameTimeRange(pair, previous) : !sameRange(pair, previous);
@@ -2285,9 +2300,34 @@
     const next = rangePair(value);
     interaction.reset();
     revision++;
-    if (commit(next)) {
-      requestOpen(false);
+    submitPresetRange(next);
+  }
+
+  /** Keeps the submitted pair and publication stable while the owner changes restrictions. */
+  function submitPresetRange(next: RangePickerValue<DateType>) {
+    const selection = rangeSelectionOptions();
+    const pair = orderedRange(next, selection.ordering, selection.disabledFields);
+    const previous = committed;
+    const samePair = time ? sameTimeRange : sameRange;
+    const notify = onChange?.bind(callbackOwner);
+    const textSettings = { locale: selection.locale, formats };
+    const retainedClose = captureClose();
+    const restrictions = retainRangeRestrictions();
+
+    changeCalendar(pair);
+    const allowed = destroyed ? allowedRemovedRange(pair, selection, restrictions)
+      : validLiveRange(pair, selection);
+    if (!allowed) {
+      return;
     }
+
+    const close = destroyed ? retainedClose : captureClose();
+    if (!destroyed && (time || value === undefined)) internalValue = [...pair];
+    if (!samePair(pair, previous) && notify) {
+      const text = pair.some(Boolean) ? dateTexts(pair, textSettings) : null;
+      publishRangeAction(() => notify([...pair], text));
+    }
+    completeClose(close);
   }
   function setTimePanel(
     index: number,
@@ -2362,8 +2402,8 @@
     const original: RangePickerValue<DateType> = selectedDate === undefined
       ? calendar : [...calendar];
     if (selectedDate !== undefined) original[index] = selectedDate;
-    const disabledFields = blocked;
-    const allowsEmpty = empty;
+    const selection = rangeSelectionOptions();
+    const { disabledFields, allowsEmpty, ordering, locale } = selection;
     const touchedFields = interaction.triggeredFields;
     const submittedCount = touchedFields.length + Number(!touchedFields.includes(index));
     const enabledCount = disabledFields.filter(value => !value).length;
@@ -2375,9 +2415,7 @@
     const next: RangePickerValue<DateType> = [...submit];
     next[index] = original[index];
     const previous = accepted ?? committed;
-    const selectionPicker = picker;
-    const ordering = order;
-    const textSettings = { locale: lang.locale, formats };
+    const textSettings = { locale, formats };
     const close = captureClose(opened);
     const publishCalendar = onCalendarChange?.bind(callbackOwner);
     const publishValue = onChange?.bind(callbackOwner);
@@ -2392,9 +2430,7 @@
         publishCalendar?.([...pair], dateTexts(pair, textSettings), { range });
       }
 
-      const allowed = allowedRemovedRange(
-        pair, disabledFields, allowsEmpty, ordering, selectionPicker, settings
-      );
+      const allowed = allowedRemovedRange(pair, selection, settings);
       if (allowed && !samePair(previous, pair)) {
         publishValue?.([...pair], pair.some(Boolean) ? dateTexts(pair, textSettings) : null);
       }
@@ -2425,14 +2461,13 @@
     };
   }
 
+  /** Validates a captured pair without reading from the removed endpoints. */
   function allowedRemovedRange(
     pair: RangePickerValue<DateType>,
-    disabledFields: [boolean, boolean],
-    allowsEmpty: [boolean, boolean],
-    ordering: boolean,
-    selectionPicker: typeof picker,
+    selection: ReturnType<typeof rangeSelectionOptions>,
     settings: ReturnType<typeof retainRangeRestrictions>
   ) {
+    const { disabledFields, allowsEmpty, ordering, selectionPicker } = selection;
     if (settings.time) {
       const { time: rules, clock: clockRules } = settings;
       return validTimeRange(pair, allowsEmpty, ordering, disabledFields,

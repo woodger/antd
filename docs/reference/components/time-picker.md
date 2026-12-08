@@ -90,6 +90,10 @@ A lazy preset runs without a receiver on hover and again on selection.
 It is evaluated even when `previewValue={false}`.
 [Preset evaluation measurements](../../../tests/reference/ant-design-picker-preset-value-reference.json)
 
+If `onCalendarChange` replaces the format or handlers, the preset uses the
+original `onChange` and format and checks the current time restrictions.
+[Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json)
+
 On outside dismissal, `onBlur` precedes the close request. With
 `needConfirm={false}`, closing submits the last parsed draft. Returning
 focus before the next frame or holding `open={true}` keeps the draft open.

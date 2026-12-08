@@ -9051,6 +9051,21 @@
           "note": "Two matching Ant Design 6.6.8 captures compare date, datetime, month, and picker=time ranges, including a controlled popup. Factories run unbound on pointer entry and again on selection. The datetime preview follows the pointer from a clock cell to a preset. With previewValue=false, the existing preview keeps its text and month range markers through further hover and clears on controlled close. The fresh selection publishes the complete pair and display strings without onOk. The native month cell retains first-editor focus during pointer selection, where the React editor loses focus. Both raw behaviors are tested with the native focus expectation scoped to that profile."
         },
         {
+          "id": "preset-owner-updates",
+          "title": "Date preset submission across synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/date-picker-multiple.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-picker-preset-owner-capture.mjs",
+            "tests/reference/ant-design-picker-preset-owner-reference.json",
+            "tests/browser/picker/picker-preset-owner.spec.ts"
+          ],
+          "note": "Two Ant Design 6.6.8 captures compare callback revisions, argument text, and final editor states in single, range, and multiple modes. Submissions retain the initiating callback and format when onCalendarChange replaces props or removes the picker. The range decision retains the original allowEmpty and checks the updated date restrictions. Successful single and range submissions retain the latest close handler through removal."
+        },
+        {
           "id": "render-hooks",
           "title": "Cell renderer, полная panel layout и режим extra footer",
           "state": "supported",
@@ -17466,6 +17481,20 @@
             "docs/reference/components/time-range-picker.md"
           ],
           "note": "Standalone TimePicker and TimeRangePicker match the Ant Design 6.6.8 receiver, factory call count, and field text when the owner disables and re-enables hover preview. Selection uses a fresh value with full timestamp precision and bypasses onOk. Open SSR renders preset labels without evaluating factories."
+        },
+        {
+          "id": "preset-owner-updates",
+          "title": "Clock preset submission across synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/date-picker-multiple.model.svelte.ts",
+            "tests/reference/ant-design-picker-preset-owner-reference.json",
+            "tests/browser/picker/picker-preset-owner.spec.ts"
+          ],
+          "note": "Two Ant Design 6.6.8 captures verify that TimePicker and TimeRangePicker retain the in-flight callback and its format, and that a new disabled time can prevent submission. Multiple TimePicker updates its tags in the latest format and keeps the panel open."
         },
         {
           "id": "editor-options",

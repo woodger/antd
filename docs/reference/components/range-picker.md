@@ -114,6 +114,11 @@ closes or an enabled preview event replaces or clears it. Selecting a valid
 preset submits the fresh pair without `onOk`.
 [Preset evaluation measurements](../../../tests/reference/ant-design-picker-preset-value-reference.json)
 
+The pair uses the `order`, `disabled`, and `allowEmpty` options from the start
+of submission. If `onCalendarChange` updates these options, the selection still
+uses that pair and checks the new date and time restrictions.
+[Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json)
+
 ShowNow defaults to off for ranges.
 Enabling it confirms the current endpoint. With `showTime`, Now aligns the
 current time to the configured steps and the endpoint's `disabledTime` rules,

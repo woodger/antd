@@ -443,11 +443,13 @@
     get locale() { return actualLocale.locale; },
     get formats() { return formats; },
     get disabled() { return blocked; },
+    get active() { return !destroyed; },
     get calendarChange() {
       return dateMultipleProps?.onCalendarChange || timeMultipleProps?.onCalendarChange
         ? notifyMultipleCalendar : undefined;
     },
-    valid
+    valid,
+    captureValidation
   }, dates, calendar);
   let multipleText = $derived(multipleOptions ? multiplePicker.values.map(multiplePicker.format).join(',') : '');
   let replacementSelection = $derived(multipleOptions ? multiplePicker.values : draft ? [draft] : []);
@@ -787,6 +789,13 @@
       : pickerDateDisabled(next, rules.dateBounds, rules.picker, rules.locale);
     return !disabled && !pickerTimeDisabled(next, rules.timeRules);
   }
+  /** Keeps the last available restrictions if a preset removes its editor. */
+  function captureValidation() {
+    const rules = validationRules();
+
+    /** Checks the selected value without reading from a disposed picker. */
+    return (next: DateType) => fields.isValidate(next) && selectionIsAllowed(next, rules);
+  }
   function requestOpen(next: boolean, options?: { preserveDraft?: boolean; opened?: boolean; }) {
     container.cancelClose();
     if (blocked || (options?.opened ?? visible) === next) {
@@ -894,8 +903,8 @@
       notify: onChange?.bind(callbackOwner), locale: actualLocale.locale, formats
     };
   }
-  /** Publishes a value already selected by an action after the picker has been removed. */
-  function notifyRemovedChange(
+  /** Publishes a selection with the callback and format retained by its action. */
+  function publishCapturedChange(
     next: DateType | null,
     publication: ReturnType<typeof captureValueChange>,
     changed = !publication.compare(next, publication.previous)
@@ -914,21 +923,25 @@
     const changed = !publication.compare(next, previous);
     setDraft(next, time ? 'time' : 'date');
     if (destroyed) {
-      notifyRemovedChange(next, publication, changed);
+      publishCapturedChange(next, publication, changed);
       return true;
     }
 
+    storeSelection(next);
+    dirty = false;
+    if (changed)
+      onChange?.(next, formatPicker(next, actualLocale.locale, formats));
+    if (!destroyed && !time && !keepEditorText) void tick().then(() => resetDateEditor());
+    return true;
+  }
+  /** Updates local storage while leaving an owner-provided calendar value in control. */
+  function storeSelection(next: DateType | null) {
     if (time && standaloneTime) {
       internalValue = next;
     }
     else if (time && !rootTimeProps || value === undefined) {
       storeDate(next);
     }
-    dirty = false;
-    if (changed)
-      onChange?.(next, formatPicker(next, actualLocale.locale, formats));
-    if (!destroyed && !time && !keepEditorText) void tick().then(() => resetDateEditor());
-    return true;
   }
   /** A typed value keeps its editor display even if the owner declines the submitted value. */
   function submitClosedDraft(_index: number, all: boolean) {
@@ -1017,7 +1030,7 @@
     onOk?.(selected);
     if (destroyed) {
       if (fields.isValidate(selected) && selectionIsAllowed(selected, rules)) {
-        notifyRemovedChange(selected, publication);
+        publishCapturedChange(selected, publication);
         completeClose(close);
       }
       return;
@@ -1072,7 +1085,7 @@
       onOk?.(selected);
       if (destroyed) {
         if (fields.isValidate(selected) && selectionIsAllowed(selected, rules)) {
-          notifyRemovedChange(selected, publication);
+          publishCapturedChange(selected, publication);
         }
         completeClose(close);
         return;
@@ -1280,7 +1293,7 @@
     if (destroyed) {
       if (removedSubmission && fields.isValidate(candidate)
         && selectionIsAllowed(candidate, removedSubmission.rules)) {
-        notifyRemovedChange(candidate, removedSubmission.change);
+        publishCapturedChange(candidate, removedSubmission.change);
         completeClose(removedSubmission.close);
       }
     }
@@ -1400,15 +1413,11 @@
   function retainReplacementSubmission(date: DateType) {
     const close = captureClose();
     const publication = captureValueChange(mergedValue);
-    const { dateBounds, picker: selectionMode, locale: selectionLocale, timeRules } = validationRules();
-    const { disabledDate: checkDate, ...limits } = dateBounds;
-    const disabled = checkDate?.bind(callbackOwner);
+    const rules = validationRules();
 
     return () => {
-      if (fields.isValidate(date) && !disabled?.(date, { type: selectionMode })
-        && !pickerDateDisabled(date, limits, selectionMode, selectionLocale)
-        && !pickerTimeDisabled(date, timeRules)) {
-        notifyRemovedChange(date, publication, !timePickerSameValue(date, publication.previous));
+      if (fields.isValidate(date) && dateSelectionIsAllowed(date, rules)) {
+        publishCapturedChange(date, publication, !timePickerSameValue(date, publication.previous));
       }
       completeClose(close);
     };
@@ -1976,7 +1985,11 @@
   }
   function closeDateSelection() {
     requestOpen(false);
-    if (!visible && datePanelContainer
+    blurClosedDatePanel();
+  }
+  /** Releases the panel's temporary focus once the owner accepts close. */
+  function blurClosedDatePanel() {
+    if (!destroyed && !visible && datePanelContainer
       && getPopupActiveElement(datePanelContainer) === datePanelContainer) {
       datePanelContainer.blur();
       focused = false;
@@ -1990,14 +2003,53 @@
     focused = true;
     const next = readPresetDate(preset);
     if (multipleOptions) {
-      multiplePicker.preset(next);
+      publishScalarAction(() => multiplePicker.preset(next));
       return;
     }
     retainedDateSelection = 'preset';
     dirty = false;
     draftSource = 'panel';
     setFormattedText(formatPicker(next, actualLocale.locale, formats));
-    if (submitDateSelection(next)) closeDateSelection();
+    submitPresetSelection(next, 'date');
+  }
+  /** A preset submits with the initiating callback and the latest available restrictions. */
+  function submitPresetSelection(next: DateType, source: 'date' | 'time') {
+    const publication = captureValueChange(mergedValue);
+    const retainedClose = captureClose();
+    const retainedRules = validationRules();
+    const timePreset = source === 'time';
+
+    if (timePreset || !timePickerSameValue(next, draft)) {
+      setDraft(next, source);
+    }
+
+    const rules = destroyed ? retainedRules : validationRules();
+    const allowed = fields.isValidate(next) && (timePreset
+      ? selectionIsAllowed(next, rules)
+      : dateSelectionIsAllowed(next, rules));
+    if (!allowed) {
+      return;
+    }
+
+    const close = destroyed ? retainedClose : captureClose();
+    if (!destroyed) {
+      storeSelection(next);
+      if (timePreset) dirty = false;
+    }
+
+    const changed = !timePickerSameValue(next, publication.previous);
+    publishScalarAction(() => publishCapturedChange(next, publication, changed));
+    completeClose(close);
+    if (!timePreset) blurClosedDatePanel();
+  }
+  /** Authored date selections check disabledDate before the period and clock limits. */
+  function dateSelectionIsAllowed(next: DateType, rules: ReturnType<typeof validationRules>) {
+    const { dateBounds, picker, locale, timeRules } = rules;
+    const { disabledDate, minDate, maxDate } = dateBounds;
+
+    return !disabledDate?.call(callbackOwner, next, { type: picker })
+      && !pickerDateDisabled(next, { minDate, maxDate }, picker, locale)
+      && !pickerTimeDisabled(next, timeRules);
   }
   /** Commits the draft from a preset or custom panel when the interaction ends. */
   function submitDraftSelection(all: boolean, accepted?: DateType | null, opened?: boolean) {
@@ -2168,12 +2220,11 @@
   function selectPreset(preset: TimePickerPreset<DateType>) {
     const next = readPresetDate(preset);
     if (multipleOptions) {
-      multiplePicker.preset(next);
+      publishScalarAction(() => multiplePicker.preset(next));
       return;
     }
     timeInteraction.reset();
-    setDraft(next, 'time');
-    if (commit(next)) requestOpen(false);
+    submitPresetSelection(next, 'time');
   }
   export function focus(options?: FocusOptions & { cursor?: 'start' | 'end' | 'all'; }) {
     input?.focus(options);

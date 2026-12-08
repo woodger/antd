@@ -2423,6 +2423,11 @@
     "root": "picker-open-ownership"
   },
   {
+    "id": "picker-preset-owner",
+    "module": "./PickerPresetOwnerFixture.svelte",
+    "root": "picker-preset-owner-fixture"
+  },
+  {
     "id": "color-picker-theme",
     "module": "./ColorPickerThemeFixtures.svelte",
     "root": "color-picker-theme-fixture"

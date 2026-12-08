@@ -463,6 +463,14 @@ If the controlled owner rejects a valid preset, `value`
 stays the same while calendar and text retain the submitted
 date until reset.
 
+If `onCalendarChange` synchronously replaces the owner's props, the preset
+keeps its selection, `onChange` handler, and callback format. Validation
+uses the latest date and time restrictions. If the owner removes the picker,
+submission uses the last available restrictions. A successful single or range
+preset requests close through the latest open handler. Multiple selection
+keeps the panel open.
+[Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json)
+
 ### Cell rendering
 
 `cellRender` accepts a Snippet or `{ render(current, info) }`
