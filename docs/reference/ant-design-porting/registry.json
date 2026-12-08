@@ -16547,6 +16547,23 @@
           "note": "Два одинаковых прогона UMD 6.6.8 сверяют значение 0, вложенные массивы, узел со значением, пустой true, formatter=null и rootClassName вместе с классом владельца. Покрыты single, активный диапазон и обе закреплённые подсказки, фокус, шаг клавиатуры и порядок onChange/onChangeComplete. В UMD null result оставляет переданную открытую панель пустой. Native сохраняет действующее скрытие панели и aria-describedby в этом случае. SSR проверяет Snippet, оба значения диапазона и публичные типы."
         },
         {
+          "id": "tooltip-semantic-styles",
+          "title": "Semantic styles on Slider tooltips",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderSingle.svelte",
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/tooltip/tooltip.types.ts",
+            "tests/browser/fixtures/ant-design-slider-tooltip-styles-capture.mjs",
+            "tests/browser/fixtures/ant-design-slider-tooltip-styles-reference.json",
+            "tests/browser/slider/slider-tooltip-styles.spec.ts",
+            "tests/package/slider/slider-tooltip-styles.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Ant Design 6.6.8 forwards styles to Tooltip at runtime. SliderTooltipConfig exposes the same slots and callback as Svelte Tooltip. Twenty-six frames from two matching UMD runs cover single mode, the active range tooltip and both pinned tooltips. They verify provider and color precedence, explicit clears, current callback inputs, focused keyboard changes and hidden container caching with and without fresh. The package tests verify per-handle style callbacks during SSR and the public style types."
+        },
+        {
           "id": "source-point-alignment",
           "title": "Pointer alignment for Slider tooltips",
           "state": "supported",

@@ -207,15 +207,24 @@
   let tooltipState = $derived(
     { ownerOpen: configuredTooltipOpen, disabled: resolvedDisabled, dismissed: false }
   );
-  let tooltipContent = $derived(
-    tooltip === false || configuredTooltipOpen === false && !tooltip?.onOpenChange
-      ? ''
-      : tooltip?.formatter === null
-        ? ''
-        : tooltip?.formatter ? tooltip.formatter(resolvedValue) ?? '' : String(resolvedValue)
+  // Root and arrow callbacks can update while the hidden container retains its cached content.
+  const updateClosedTooltip = $derived(tooltip !== false && (tooltip?.fresh === true
+    || typeof tooltip?.styles === 'function' || typeof config.tooltip?.styles === 'function'));
+  const tooltipContent = $derived.by(() => {
+    if (tooltip === false
+      || (configuredTooltipOpen === false && !tooltip?.onOpenChange && !updateClosedTooltip)) {
+      return '';
+    }
+
+    if (tooltip?.formatter === null) {
+      return '';
+    }
+
+    return tooltip?.formatter ? tooltip.formatter(resolvedValue) ?? '' : String(resolvedValue);
+  });
+  const tooltipTitle = $derived(
+    resolvedDisabled || (configuredTooltipOpen === false && !updateClosedTooltip) ? '' : tooltipContent
   );
-  const tooltipTitle = $derived(resolvedDisabled || configuredTooltipOpen === false
-    ? '' : tooltipContent);
   let tooltipOpen = $derived(
     !resolvedDisabled
     && !tooltipState.dismissed

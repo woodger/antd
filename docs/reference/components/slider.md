@@ -196,6 +196,18 @@ error. Tooltip display does not call numeric callbacks.
 [React measurements](../../../tests/browser/fixtures/ant-design-slider-formatted-tooltip-reference.json) ·
 [Browser tests](../../../tests/browser/slider/slider-formatted-tooltip.spec.ts)
 
+`tooltip.styles` accepts a slot record or a `({ props })` callback for
+`root`, `container`, and `arrow`. Each slot accepts CSS text or a CSS
+object and overrides the corresponding `ConfigProvider.tooltip` styles.
+`tooltip.color` takes precedence for the container background. The callback
+receives the handle's formatted title, open state, resolved Tooltip prefix,
+placement, trigger, and delays. Root and arrow styles can update while the
+popup is closed. `fresh=true` also keeps the hidden container's content and
+styles current. With the default `fresh=false`, the hidden container retains
+its last open content and styles.
+[React measurements](../../../tests/browser/fixtures/ant-design-slider-tooltip-styles-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-tooltip-styles.spec.ts)
+
 After mouseup or the end of a captured mouse drag, Slider clears the
 tooltip's focus state on the second animation frame. The handle stays
 focused. Hover and `open: true` can keep the tooltip visible. A new

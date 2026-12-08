@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Expose `Slider.tooltip.styles` for the tooltip root, container, and arrow.
 - Support computed `maxTagPlaceholder` content in Select, Cascader, and TreeSelect with full omitted tag labels and metadata.
 - Support computed `removeIcon` content in Cascader and TreeSelect.
 - Support computed TreeSelect node, branch, and leaf icons.
@@ -53,6 +54,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the formatted value current in closed single Slider tooltips with `fresh` enabled.
 - Clear Input, TextArea, Input.Password, and Input.Search when the owner releases `value`.
 - Clear Upload and Dragger when the owner releases `fileList` and retain their DOM refs through prop updates.
 - Clear InputNumber when the owner removes `value` after providing it, including in stringMode.

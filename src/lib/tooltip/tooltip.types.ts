@@ -203,6 +203,8 @@ export interface SliderTooltipConfig {
   prefixCls?: string;
   /** Adds a class to the popup surface alongside the Slider's tooltip class. */
   rootClassName?: TooltipProps['rootClassName'];
+  /** Styles the root, container, and arrow of each handle's tooltip. */
+  styles?: TooltipProps['styles'];
   /** DOM-class open handle after hydration; default - `${prefixCls}-open`. */
   openClassName?: string;
   placement?: TooltipPlacement;
