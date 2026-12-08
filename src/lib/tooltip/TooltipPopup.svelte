@@ -37,6 +37,7 @@
   import {
     connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
@@ -467,7 +468,7 @@
         && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
         onHoverChange?.(false);
       }
-    }} onclick={semanticProps?.onPopupClick}
+    }} onclick={event => notifyPopupClick(event, semanticProps?.onPopupClick)}
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={arrowStyle} aria-hidden="true"></span>{/if}

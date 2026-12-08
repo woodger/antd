@@ -10,6 +10,7 @@ import {
 } from '../tooltip/tooltip.engine';
 import type { PopupFlipCache, PopupSourceAlign } from './popup-position.engine';
 import type { PopupPoint } from './popup-geometry.dom';
+import { popupConnections, retainPopupClickCapture } from './popup-ownership.dom';
 import type { AdjustOverflow, TooltipPlacement } from '../tooltip/tooltip.types';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import {
@@ -19,7 +20,6 @@ import {
 } from './overlay-portal-alignment.dom';
 
 const openPopups = new WeakMap<Document, HTMLElement[]>();
-const popupConnections = new WeakMap<HTMLElement, { anchor: Element; }>();
 
 /** Cleanup remains a called function; forceAlign uses the same position controller. */
 export interface PopupConnection {
@@ -177,6 +177,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   const view = document.defaultView!;
   const owner = { anchor };
   popupConnections.set(popup, owner);
+  const releasePopupClick = retainPopupClickCapture(popup);
   const portal = options.portalAlignment && options.applyPosition
     ? createOverlayPortalAlignment(popup, options.portalAlignment, options.applyPosition)
     : undefined;
@@ -489,6 +490,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     view.removeEventListener('mousedown', handleMousedown, true);
     view.removeEventListener('contextmenu', handleMousedown, true);
     popup.removeEventListener('pointerdown', preserveFocus);
+    releasePopupClick();
     // The surface remains open if a new owner has already joined it.
     const release = () => {
       if (popupConnections.get(popup) !== owner) {

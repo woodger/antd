@@ -28,6 +28,7 @@
     connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPortaledPopupLeave,
     type PopupConnection
   } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import {
     getPopupEventPoint, watchPopupViewport, type PopupPoint
   } from '../popup/popup-geometry.dom';
@@ -948,7 +949,8 @@
         handlePopupHover(false);
       }
     }} onfocusin={handlePopupFocus}
-    onfocusout={handlePopupBlur} onclick={popconfirm?.onPopupClick ?? props.onPopupClick}
+    onfocusout={handlePopupBlur}
+    onclick={event => notifyPopupClick(event, popconfirm?.onPopupClick ?? props.onPopupClick)}
     onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined}

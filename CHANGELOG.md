@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Report clicks in Dropdown content and its owned popup portals through `onOverlayClick`.
 - Report completed Dropdown visibility changes through `afterOpenChange`.
 - Support independent Dropdown opening and closing actions and focus delays.
 - Support Dropdown point alignment, trigger-width matching, and alignment callbacks.

@@ -85,6 +85,20 @@ the callback returns unless `forceRender` keeps it mounted.
 [React lifecycle measurements](../../../tests/browser/fixtures/ant-design-dropdown-open-completion-reference.json) ·
 [Browser comparison](../../../tests/browser/dropdown/dropdown-open-completion.spec.ts)
 
+`onOverlayClick(event)` receives the native `MouseEvent` after the
+content handles the click. `preventDefault()` remains visible to the
+listener. `stopPropagation()` prevents delivery to enclosing overlays.
+The click keeps the listener captured before the content runs, including
+when a command replaces that listener or removes Dropdown.
+
+Owned popups can deliver clicks from a separate portal. The event's
+`currentTarget` is the native surface where it bubbles. For example,
+a Select list in a separate portal delivers its click with the list's
+popup as `currentTarget`. Passive content clicks leave visibility
+under the existing owner and trigger rules.
+[React click measurements](../../../tests/browser/fixtures/ant-design-dropdown-overlay-click-reference.json) ·
+[Browser comparison](../../../tests/browser/dropdown/dropdown-overlay-click.spec.ts)
+
 On command selection, Dropdown reads `menu.selectable` and
 `menu.multiple` after `menu.onClick`. When both are true, it keeps
 the panel open. Otherwise, it reports `false` and `source: 'menu'`

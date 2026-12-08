@@ -42,6 +42,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import {
     createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
@@ -3014,6 +3015,7 @@
       {@attach container.attachMotion}
       {@attach container.portal}
       {@attach container.attachFormBoundary}
+      onclick={notifyPopupClick}
       onkeydown={event => {
           if (visible && event.key === 'Escape') {
             event.preventDefault();

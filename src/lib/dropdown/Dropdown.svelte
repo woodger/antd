@@ -14,6 +14,7 @@
     connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave,
     type PopupConnection
   } from '../popup/popup.dom';
+  import { notifyPopupClick, observePopupClick } from '../popup/popup-ownership.dom';
   import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
   import { createDropdownPosition, dropdownFitVariables } from './dropdown-position.dom';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
@@ -53,6 +54,7 @@
     defaultOpen = false,
     onOpenChange,
     afterOpenChange,
+    onOverlayClick,
     trigger = ['hover'],
     showAction,
     hideAction,
@@ -192,6 +194,7 @@
   const notifyingClose = $derived(afterOpenChange !== undefined
     && pendingVisibilityChange?.open === false);
   const rendered = $derived(nativeShell || mounted && (renderRequested || leaving || notifyingClose));
+  const observesOverlayClicks = $derived(Boolean(onOverlayClick));
   const popupStyleLayers = $derived([
     componentTheme.style,
     popupMotion.state.style,
@@ -430,6 +433,13 @@
     }
 
     return untrack(() => connectPosition(surface, source));
+  });
+
+  $effect(() => {
+    const surface = popup;
+    if (surface && observesOverlayClicks) {
+      return observePopupClick(surface, () => onOverlayClick);
+    }
   });
 
   // Owns the ordinary fit-content insets and the portal projection for this surface.
@@ -1309,6 +1319,7 @@
   onpointerenter={event => enterPopup(event.currentTarget, event)}
   onpointerleave={event => leavePopup(event.currentTarget, event)}
   onfocusin={handleFocusin} onfocusout={handleFocusout}
+  onclick={notifyPopupClick}
   onkeydown={customContent ? handlePopupKeydown : undefined}
   onanimationend={popupMotion.end} ontransitionend={popupMotion.end}>
   {#if arrow}<span data-ant-dropdown-arrow class={`${componentPrefix}-arrow`}

@@ -55,6 +55,7 @@
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { connectPopup } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
@@ -1701,7 +1702,7 @@
       data-ant-select-popup-motion
       data-ant-auto-complete-source-popup={Boolean(componentTheme.className) && entries.length > 0 || undefined}
       data-ant-auto-complete-custom-popup={customPopup || undefined}
-      bind:this={popup} popover="manual" hidden={!popupVisible || !shown}
+      bind:this={popup} popover="manual" hidden={!popupVisible || !shown} onclick={notifyPopupClick}
       class={[`popup ${prefix}-dropdown ant-select-css-var`, componentTheme.className,
           componentTheme.className && entries.length > 0 && `${prefix}-source-popup`,
           componentTheme.className && direction === 'rtl' && `${prefix}-dropdown-rtl`,

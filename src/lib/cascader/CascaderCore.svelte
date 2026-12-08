@@ -91,6 +91,7 @@
   import { resolveSelectStyleFrame } from '../select/select-style.engine';
   import { hasSelectDisplayContent } from '../select/select-semantic.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
@@ -2061,10 +2062,12 @@
   <NoCompactStyle>
     {#if popupView.mounted}
       {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (The panel observes clicks from its controls, which own activation and keyboard handling.) -->
       <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix}
         data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
         data-ant-cascader-motion
         bind:this={popup} popover="manual" hidden={!popupPresent || !shown}
+        onclick={notifyPopupClick}
         class={[
           `popup ${selectPrefix}-dropdown ant-select-css-var ${cascaderPrefix}-dropdown ant-cascader-css-var`,
           cascaderTheme.className,

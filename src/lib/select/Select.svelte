@@ -23,6 +23,7 @@
   import { createSelectActive } from './select-active.model.svelte';
   import { dismissSelectEditorEscape, selectPlatformKeyOffset } from './select-keyboard.dom';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
@@ -3034,7 +3035,7 @@
       data-ant-select-component-popup={rootSlot || inputSlot ? '' : undefined}
       data-ant-select-source-popup={Boolean(componentTheme.className) && filtered.length > 0 || undefined}
       data-ant-select-custom-popup={customPopup || undefined}
-      popover="manual"
+      popover="manual" onclick={notifyPopupClick}
       hidden={!popupVisible || !shown}
       dir={direction}
       class={[`popup ${prefix}-dropdown`, componentTheme.className && 'ant-select-css-var',

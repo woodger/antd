@@ -84,6 +84,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
@@ -2215,7 +2216,8 @@
 <div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
   data-ant-tree-select-motion
   data-ant-tree-select-prefix={treePrefix} data-ant-tree-select-root-prefix={rootPrefix}
-  bind:this={popup} role="presentation" popover="manual" hidden={!popupPresent || !shown} dir={config.direction} class={[
+  bind:this={popup} role="presentation" popover="manual" hidden={!popupPresent || !shown} dir={config.direction}
+  onclick={notifyPopupClick} class={[
     `popup ${prefix}-dropdown ant-select-css-var ${treePrefix}-dropdown ant-tree-select-css-var`,
     selectTheme.className,
     selectTheme.className && 'ant-tree-select-source-popup',

@@ -10,6 +10,7 @@
   import { getMenuPopupAlignment } from './menu-popup-align.engine';
   import { createMenuPopupPosition } from './menu-popup-align.dom';
   import { connectPopup, type PopupConnection } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { getPopupPlacement, type PopupSourceAlign } from '../popup/popup-position.engine';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { getMenuHoverRelatedTarget, withMenuCurrentTarget } from './menu-event.dom';
@@ -659,7 +660,7 @@
         data-ant-dropdown-source-theme={dropdown?.sourceTheme || undefined}
         data-menu-popup-path={popupPath} id={popupRender && !context.exiting ? surfaceId : undefined}
         data-ant-menu-motion={context.rootPrefixCls}
-        bind:this={popup} role="presentation" popover="manual"
+        bind:this={popup} role="presentation" popover="manual" onclick={notifyPopupClick}
         hidden={!popupPresented || !shown}
         inert={popupLeaving || context.locked || undefined}
         aria-hidden={popupLeaving || context.locked || undefined}

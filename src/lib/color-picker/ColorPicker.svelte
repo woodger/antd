@@ -11,6 +11,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
@@ -501,8 +502,9 @@
       });
     });
   }}>
+  <!-- svelte-ignore a11y_click_events_have_key_events (The panel observes clicks from its controls, which own activation and keyboard handling.) -->
   <div bind:this={popup} id={`ant-color-picker-${id}`} role="dialog" aria-label="Color picker"
-    popover="manual" hidden tabindex="-1" dir={config.direction}
+    popover="manual" hidden tabindex="-1" dir={config.direction} onclick={notifyPopupClick}
     inert={motion.leaving || undefined} data-ant-overlay-motion={motion.zoom}
     data-ant-color-picker-prefix={prefixCls} data-ant-color-picker-root-prefix={rootPrefix}
     class={[popoverPrefix, 'ant-color-picker-css-var', 'color-picker-popup',

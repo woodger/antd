@@ -9,6 +9,7 @@
   import {
     connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave
   } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { getTooltipDelay } from '../tooltip/tooltip.engine';
   import { getPopupPlacement, type PopupFlipCache } from '../popup/popup-position.engine';
@@ -903,7 +904,8 @@
         more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
       ]} style={initialStyle}
       onpointerenter={enterPopup}
-      onclickcapture={captureOverlayClick} onclick={notifyOverlayClick}>
+      onclickcapture={captureOverlayClick}
+      onclick={event => notifyPopupClick(event, notifyOverlayClick)}>
       {#if rendered && more?.arrow}
         <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
       {/if}

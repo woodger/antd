@@ -34,6 +34,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import {
     createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
@@ -2680,6 +2681,7 @@
     {@const initialPopupStyle = untrack(() => container.style)}
     {@const panelContainer = readPanelContainer()}
     {@const panelHidden = !shown || !container.present}
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus (The panel observes descendant clicks. The input and panel controls own focus and keyboard activation.) -->
     <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-picker-${generatedId}`} popover="manual" role="dialog" aria-label={attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin} class={[
         `${prefix}-dropdown ant-picker-css-var`,
         panelHidden && `${prefix}-dropdown-hidden`,
@@ -2691,7 +2693,7 @@
         time && rootClassName
       ]} style={initialPopupStyle}
       {@attach container.attachStyle} {@attach container.attachMotion} {@attach container.portal}
-      {@attach container.attachFormBoundary}>
+      {@attach container.attachFormBoundary} onclick={notifyPopupClick}>
       {#if renderedPanel.clockEditor}
         <div
           class={[`${prefix}-panel-container`,

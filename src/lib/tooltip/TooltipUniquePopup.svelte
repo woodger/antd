@@ -11,6 +11,7 @@
   import {
     connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { getPopupPlacement } from '../popup/popup-position.engine';
   import { defaultTooltipContainer } from './tooltip.dom';
   import type { TooltipPosition } from './tooltip.engine';
@@ -279,7 +280,7 @@
   }}
   onfocusin={event => view?.onFocusIn?.(event)}
   onfocusout={event => view?.onFocusOut?.(event)}
-  onclick={view?.onPopupClick}
+  onclick={event => notifyPopupClick(event, view?.onPopupClick)}
   onanimationend={motion.end} ontransitionend={motion.end}>
   <span data-ant-tooltip-unique-background="" aria-hidden="true"
     class={[

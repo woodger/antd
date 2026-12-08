@@ -3700,6 +3700,23 @@
           "note": "Ant Design 6.6.8 forwards afterOpenChange through rc-dropdown to rc-trigger. Two matching UMD runs capture 28 frames across seven profiles with built-in, custom and disabled motion. They cover initial open, declined controlled requests, forceRender, destroyOnHidden, reversal, listener replacement and owner removal. The Svelte callback sees the native popup hidden and the content still connected on close. The paused custom leave probe in React sees the portal still painted at that instant. SSR emits no notification."
         },
         {
+          "id": "delegated-overlay-click",
+          "title": "Dropdown click callbacks in content, menus, and owned portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/dropdown/dropdown.types.ts",
+            "src/lib/popup/popup-ownership.dom.ts",
+            "tests/browser/fixtures/ant-design-dropdown-overlay-click-capture.mjs",
+            "tests/browser/fixtures/ant-design-dropdown-overlay-click-reference.json",
+            "tests/browser/dropdown/dropdown-overlay-click.spec.ts",
+            "tests/package/dropdown/dropdown-overlay-click.ssr.test.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Ant Design 6.6.8 exposes onOverlayClick through rc-dropdown. Two matching UMD runs capture 25 frames across eight profiles covering mouse and keyboard clicks, prevention, listener replacement, owner removal, menu command order, and nested Select, Popover and Tooltip portals. Svelte preserves the native MouseEvent. Its currentTarget is the physical portaled popup when a click reaches an enclosing Dropdown through its anchor. A child that stops propagation prevents notification of enclosing overlays. SSR emits no click callbacks."
+        },
+        {
           "id": "hover-touch-fallback",
           "title": "Touch fallback for a hover-only trigger",
           "state": "supported",

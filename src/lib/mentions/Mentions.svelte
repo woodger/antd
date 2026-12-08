@@ -39,6 +39,7 @@
   import { useCompact } from '../space/space-compact-context';
   import Spin from '../spin/Spin.svelte';
   import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import MentionsListbox, {
@@ -947,6 +948,7 @@
     {#if renderPopup}
       {@const initialPopupStyle = untrack(popupStyle.initialStyle)}
       <div {...prefixAttributes} bind:this={popup} popover="manual" hidden={!popupShown}
+        onclick={notifyPopupClick}
         class={['popup', `${componentPrefix}-dropdown ant-mentions-css-var`,
           componentTheme.className, semantics.classes.popup, popupClassName, rootClassName,
           alignedPlacement && `${componentPrefix}-dropdown-placement-${alignedPlacement}`,
