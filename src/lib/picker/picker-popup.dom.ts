@@ -24,6 +24,7 @@ type ConnectionOptions = Pick<Parameters<typeof connectPopup>[2],
   getMotion: () => PopupCssMotionState;
   getSlide: () => 'up' | 'down' | undefined;
   canProject: () => boolean;
+  releaseProjectionForMotion: () => boolean;
   getTarget: () => HTMLElement | ShadowRoot | undefined;
   getAuthoredStyle: () => string | undefined;
 };
@@ -161,7 +162,9 @@ export function connectPickerPopup(
   let position: TooltipPosition | undefined;
   let projection: Projection | undefined;
   let scrollInDocument = false;
-  const measurePortal = createPickerPopupPortal(popup, options.getTarget, options.getAuthoredStyle);
+  const measurePortal = createPickerPopupPortal(
+    popup, options.getTarget, options.getAuthoredStyle, options.canProject
+  );
 
   /** The following dimension reads actual props after scroll or resize. */
   function invalidateAlignment() {
@@ -208,8 +211,9 @@ export function connectPickerPopup(
     const placements = current.builtinPlacements ?? defaultPlacements;
     const frame = options.getMotion();
     const paintedMotion = !frame.renderReady || frame.running && frame.step !== 'prepare';
-    if (!position || !paintedMotion && options.interactive !== false) {
-      let projected = options.canProject() ? measurePortal(reference.width, alignInPortal) : undefined;
+    const releaseProjection = projection && frame.running && options.releaseProjectionForMotion();
+    if (!position || releaseProjection || !paintedMotion && options.interactive !== false) {
+      let projected = measurePortal(reference.width, alignInPortal);
       if (projected) {
         const tall = usesDocumentPortal() && (projected.plane?.bounds.height ?? 0) > viewport.height;
         if (popup.hasAttribute(pickerPopupDocumentScroll) !== tall) {

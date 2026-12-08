@@ -954,11 +954,22 @@ DatePicker, RangePicker, TimePicker, and TimeRangePicker accept
 `transitionName`, including controls returned by `generatePicker`.
 The default uses the shared `ConfigProvider.prefixCls`, so the standard
 name is `ant-slide-up`. The built-in animation follows the resolved
-placement inside the portal's CSS plane. An enabled custom transition
-uses viewport positioning so the application's CSS controls the transform.
+placement inside the portal's CSS plane. Custom opacity animations and
+transitions retain that plane when the phase styles can be measured and leave
+the panel's geometry intact. The panel uses viewport positioning for geometric
+effects and for custom styles whose effect cannot be determined in the portal.
+This preserves authored transforms, including animations on `:popover-open`.
 An explicit `undefined` or empty string turns off the named transition.
 `ConfigProvider.theme.token.motion` set to `false` skips the active
 animation after preparing the panel.
+
+The range panels use their remeasured offsets throughout these effects.
+The Ant Design 6.6.8 motion captures record a position change after appearance
+for the rotated and RTL range panels. The separate portal measurements show
+the range offsets after layout.
+[React motion measurements](../../../tests/reference/ant-design-picker-portal-motion-reference.json) ·
+[React portal measurements](../../../tests/reference/ant-design-picker-portal-reference.json) ·
+[Browser tests](../../../tests/browser/picker/picker-portal-motion.spec.ts)
 
 The panel handles `appear`, `enter`, and `leave`. A closed picker mounts its
 panel on the first opening. Closing makes the panel inert. After leave, it

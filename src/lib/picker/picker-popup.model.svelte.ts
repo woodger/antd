@@ -5,6 +5,7 @@ import { getPopupActiveElement } from '../popup/popup.dom';
 import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
 import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
 import { connectPickerPopup } from './picker-popup.dom';
+import { createPickerPaintMotionProbe, getPickerMotionEffect } from './picker-popup-paint-motion.dom';
 import { pickerPopupAnchorWidth, pickerPopupViewportWidth } from './picker-popup-portal.dom';
 import type { DatePickerFocusEvent, DatePickerMode, DatePickerProps } from './date-picker.types';
 import type { DatePickerPanel, PickerModeFooter, PickerPanelRender } from './picker-components.types';
@@ -347,19 +348,41 @@ export function createPickerPopup(
     options: Pick<Parameters<typeof connectPickerPopup>[3],
       'preserveFocus' | 'onDismiss' | 'onVisibilityChange' | 'onPlacement'>
   ) {
+    const getAuthoredStyle = () => getOptions().themeStyle;
+    const usesPaintOnlyMotion = createPickerPaintMotionProbe(popup, getAuthoredStyle);
+    let viewportMotion: string | undefined;
     const current = connectPickerPopup(popup, root, props, {
       ...options,
       get interactive() { return motionOptions.open; },
       getMotion: () => frame,
       getSlide,
-      canProject: () => !motionOptions.enabled || !motionOptions.name || getSlide() !== undefined,
+      canProject() {
+        const name = getCustomMotionName();
+        return !name || (name !== viewportMotion && usesPaintOnlyMotion(name, frame.revision));
+      },
+      releaseProjectionForMotion() {
+        const name = getCustomMotionName();
+        if (!name || getPickerMotionEffect(popup) !== 'geometry') {
+          return false;
+        }
+
+        // Selectors such as :popover-open can start effects only on the actual panel.
+        viewportMotion = name;
+        return true;
+      },
       getTarget: portal.getTarget,
-      getAuthoredStyle: () => getOptions().themeStyle,
+      getAuthoredStyle,
       applyPosition(value, projection) {
         if (styleNode === popup) style.position(value, projection);
       }
     });
     alignment = current;
+
+    /** Built-in slides compose with the portal plane without reading authored CSS. */
+    function getCustomMotionName() {
+      const { enabled, name } = motionOptions;
+      return enabled && name && getSlide() === undefined ? name : undefined;
+    }
 
     /** Disposes geometry after the surface or its portal is released. */
     return () => {

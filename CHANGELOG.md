@@ -62,6 +62,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Keep standalone Checkbox, Radio, and RadioButton selection consistent with the supplied `checked` value and preserve local choices through prop updates.
 - Honor Switch `checked` and `value` through rejected changes, alias handoff, and native reset.
 - Honor supplied Slider values during rejected key and drag requests, native input, and form reset.
+- Keep Picker placement in transformed portals during custom opacity animations and transitions.
 
 ## [0.1.6]
 
