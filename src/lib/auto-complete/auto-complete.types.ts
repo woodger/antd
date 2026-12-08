@@ -131,10 +131,10 @@ export interface AutoCompleteProps<
   labelRender?: (info: SelectLabelRenderInfo<string>) => RenderEmptyContent;
   /** Passed to semantic metadata. Combobox mode does not call the tag renderer. */
   tagRender?: SelectTagRender<string>;
-  /** Arbitrary string. It does not have to match an option. */
-  value?: string;
-  /** Initial local value. Later prop changes do not reinitialize state. */
-  defaultValue?: string;
+  /** Arbitrary text, or null for a controlled empty editor. Undefined uses local state. */
+  value?: string | null;
+  /** Initial local text. Null starts empty. Later changes do not reinitialize state. */
+  defaultValue?: string | null;
   open?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;

@@ -47,6 +47,10 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support computed Mentions suggestion popups with optional use of the original list.
 - Support computed QRCode status covers with localized labels and the current refresh callback.
 
+### Fixed
+
+- Treat AutoComplete `value={null}` as controlled empty text, including with an initial default.
+
 ## [0.1.6]
 
 ### Added

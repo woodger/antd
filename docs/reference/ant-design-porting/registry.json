@@ -6025,7 +6025,23 @@
             "src/lib/auto-complete/auto-complete.engine.test.ts",
             "tests/browser/auto-complete/auto-complete.spec.ts"
           ],
-          "note": "String value/defaultValue, controlled/default open, groups и rich Snippet labels. Filter по умолчанию false, true фильтрует value без trim/accent folding; group match сохраняет всех детей. OnChange(value,option), onSearch только search-путь, onSelect только выбор. Clear сохраняет последовательность rc-select: onClear, change(undefined), затем change('')/search('') для непустого текста."
+          "note": "String text values, controlled/default open, groups и rich Snippet labels. Filter по умолчанию false, true фильтрует value без trim/accent folding; group match сохраняет всех детей. OnChange(value,option), onSearch только search-путь, onSelect только выбор. Clear сохраняет последовательность rc-select: onClear, change(undefined), затем change('')/search('') для непустого текста."
+        },
+        {
+          "id": "nullable-value",
+          "title": "Nullable controlled and default AutoComplete text",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "docs/reference/components/auto-complete.md",
+            "tests/browser/fixtures/ant-design-auto-complete-null-value-capture.mjs",
+            "tests/reference/ant-design-auto-complete-null-value-reference.json",
+            "tests/browser/auto-complete/auto-complete-null-value.spec.ts",
+            "tests/package/auto-complete/auto-complete.ssr.test.ts"
+          ],
+          "note": "Two matching captures of Ant Design 6.6.8 / rc-select 1.10.1 establish the precedence of controlled null over an initial default and the empty uncontrolled default. For the stock input and an authored textarea, they track rejected typing and selection, owner updates, release of control, caret, focus, and callback order. Before the port, both native SSR cases displayed the initial default for controlled null. Strict hydration keeps the original editor and the native form receives empty text while the owner value is null. Text and callback formats retain the Svelte string contract."
         },
         {
           "id": "keyboard-input",

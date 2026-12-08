@@ -14,7 +14,12 @@ AutoComplete accepts free text and offers suggestions from a list.
   showSearch={{ onSearch: next => { search = next; } }} aria-label="Email" />
 ```
 
-Value and defaultValue are arbitrary strings and need no match in options.
+Text in `value` or `defaultValue` can be any string, including one absent
+from `options`. `value={null}` keeps the editor controlled and empty,
+overriding `defaultValue`. Input and selection still notify the owner.
+`defaultValue={null}` initializes an uncontrolled editor with empty text.
+Set `value` to `undefined` to use local state.
+[React measurements](../../../tests/reference/ant-design-auto-complete-null-value-reference.json)
 A selection displays option.value. Label accepts a string, number, or snippet
 and appears only in the list. Options also accepts { label, options } groups.
 Disabled entries are skipped. OnChange(value, option) runs on input or selection

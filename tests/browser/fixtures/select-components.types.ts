@@ -95,7 +95,7 @@ export function selectComponentProps(
     },
     styles({ props }) {
       const slots: SelectComponents<HTMLButtonElement, HTMLTextAreaElement> | undefined = props.components;
-      const text: string | undefined = props.value;
+      const text: string | null | undefined = props.value;
       void [slots, text];
       return { input: { color: 'navy' } };
     }

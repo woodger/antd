@@ -194,9 +194,12 @@
   const componentTheme = useComponentTheme('Select');
   const layer = useZIndex('popup');
   const generated = $props.id();
-  let innerValue = $state<string | undefined>(untrack(() => value ?? defaultValue));
+  let innerValue = $state<string | undefined>(untrack(() => {
+    const initialValue = value === undefined ? defaultValue : value;
+    return initialValue ?? undefined;
+  }));
   let innerOpen = $state(untrack(() => open ?? defaultOpen));
-  let actualValue = $derived(value ?? innerValue);
+  let actualValue = $derived((value === undefined ? innerValue : value) ?? undefined);
   let openOnFocus = $derived(showAction?.includes('focus') === true);
   let text = $derived(components ? String(actualValue ?? '') : actualValue ?? '');
   let listSearch = $state(untrack(() => text));
@@ -502,7 +505,7 @@
   $effect(() => {
     const next = { value, open };
     if (next.value !== previous.value) {
-      innerValue = next.value;
+      innerValue = next.value ?? undefined;
       keyboardPreview = undefined;
     }
     if (next.open !== previous.open) {
@@ -1102,7 +1105,7 @@
     }
     queueMicrotask(() => {
       if (!event.defaultPrevented && editor?.isConnected) {
-        innerValue = defaultValue;
+        innerValue = defaultValue ?? undefined;
         keyboardPreview = undefined;
         innerOpen = false;
         editor.value = text;
