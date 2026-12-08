@@ -40,6 +40,7 @@
   import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
+  import { resolveSelectTagRemoveIcon, selectRemoveFallbackClass } from '../select/select-icons.engine';
   import {
     getSelectTagPlaceholderTitle, isSelectTagPlaceholderProducer, resolveSelectTagView
   } from '../select/select-tag-render.engine';
@@ -1882,6 +1883,7 @@
     [data-ant-tree-choice-source-theme]:has(.clear) .suffix { opacity:0; }
   }
 </style>
+{#snippet removeGlyph()}<Icon name="close" iconName="close" />{/snippet}
 {#snippet labelNode(item: TreeSelectLabeledValue, tag = false)}
   {@const node = index.values.get(item.value)}
   {#if titleSnippet && node}
@@ -2038,12 +2040,16 @@
           }
         }, item)}{:else}
           <span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render tagLabel()}</span>{#if !blocked && !item.disabled}
+            {@const tagIcon = resolveSelectTagRemoveIcon(removeIcon, removeGlyph)}
             <button type="button" data-ant-tree-choice-selection-item-remove
               class={[`${prefix}-selection-item-remove`, classes.itemRemove]} style={css.itemRemove}
               aria-label={`${config.locale.removeText ?? 'Remove'} ${tagRemoveText(item)}`}
               onpointerdown={event => event.preventDefault()} onclick={() => choose(item.value, 'selection')}>
-              {#if removeIcon === undefined}<Icon name="close" iconName="close" />
-              {:else}<RenderContent value={removeIcon ?? '×'} />{/if}
+              {#if tagIcon.fallback}
+                <span class={selectRemoveFallbackClass(prefix, classes.itemRemove)}>
+                  <RenderContent value={tagIcon.content} />
+                </span>
+              {:else}<RenderContent value={tagIcon.content} />{/if}
             </button>{/if}
         {/if}
       </span>

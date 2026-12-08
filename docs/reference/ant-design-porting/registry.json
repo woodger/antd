@@ -7267,6 +7267,23 @@
           "note": "The callback receives the path key, original disabled state, visible label, and close action. The original Snippet continues to receive its bound label and existing metadata. Repeated 6.6.8 browser and server captures establish the callback fields, summary preparation order, omitted and empty content, and owner selection after closing. Responsive measurement and strict hydration preserve the editor, tag nodes, and focus."
         },
         {
+          "id": "tag-remove-icon-producer",
+          "title": "Computed remove icons for selected path tags",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/cascader.types.ts",
+            "src/lib/select/select-icons.engine.ts",
+            "tests/browser/fixtures/ant-design-path-remove-icons-capture.mjs",
+            "tests/reference/ant-design-path-remove-icons-reference.json",
+            "tests/browser/select/path-remove-icons.spec.ts",
+            "tests/package/select/path-remove-icons.ssr.test.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two matching React 6.6.8 browser and server captures cover 12 profiles. A defined local removeIcon takes precedence over ConfigProvider. The descriptor receives one undefined argument, and an undefined result uses the shared Select fallback span. Literal null renders × directly. Null and false results leave the glyph empty. Custom, disabled, and numerically omitted tags skip the producer. Browser checks preserve the editor and remove button through an icon update, retain focus and query, and compare the selection after removal. The native button keeps its localized accessible name and existing close SVG."
+        },
+        {
           "id": "option-display-producers",
           "title": "Value-producing option and selected path renderers",
           "state": "supported",
@@ -19128,6 +19145,23 @@
             "docs/reference/components/tree-select.md"
           ],
           "note": "Two identical React 6.6.8 SSR captures verify call order, omitted data, scalar titles, and empty content. Records preserve label, value, halfChecked, and disabled without a synthetic key. Authored tree titles are bound to their node. Responsive starts with the entries after the first tag and updates after measurement. Svelte keeps its own responsive markup for measurement and hydration."
+        },
+        {
+          "id": "tag-remove-icon-producer",
+          "title": "Computed remove icons for selected tree tags",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/tree-select/tree-select.types.ts",
+            "src/lib/select/select-icons.engine.ts",
+            "tests/browser/fixtures/ant-design-path-remove-icons-capture.mjs",
+            "tests/reference/ant-design-path-remove-icons-reference.json",
+            "tests/browser/select/path-remove-icons.spec.ts",
+            "tests/package/select/path-remove-icons.ssr.test.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two matching React 6.6.8 browser and server captures cover 12 profiles. TreeSelect uses its local removeIcon. The descriptor receives one undefined argument, and an undefined result uses the shared Select fallback span. Literal null renders × directly. Null and false results leave the glyph empty. Custom, disabled, and numerically omitted tags skip the producer. Browser checks cover live glyph replacement and actual selection changes. The native button keeps its localized accessible name and existing close SVG."
         },
         {
           "id": "source-tag-text-unicode",

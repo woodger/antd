@@ -356,9 +356,15 @@ latest committed handler and selection mode. The empty search uses the
 splitter and search handler from the start of the action. A pointer click
 closes a single popup, including when the owner removes the field during
 clear. Keyboard activation preserves visibility unless tokenization
-requests a close. `removeIcon` changes a regular tag's
-remove content, and `null` uses `×`. `tagRender` supplies the entire
-custom content.
+requests a close.
+
+`removeIcon` accepts content, a Snippet, or a descriptor with `render(info)`.
+The producer receives `undefined` for each removable standard tag. Returning
+`undefined` renders `×` in the fallback span. Returning `null` or `false`
+leaves the glyph empty. A literal `removeIcon={null}` renders `×` directly.
+The native button keeps its localized accessible name. `tagRender` supplies
+the entire custom tag.
+[React browser and server measurements](../../../tests/reference/ant-design-path-remove-icons-reference.json)
 
 `popupRender` accepts a Snippet receiving the original menu or a descriptor
 with `render(menu)`. Call `{@render menu()}` within a Snippet to keep

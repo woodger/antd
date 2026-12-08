@@ -3,6 +3,7 @@ import type { CSSStyle } from '../style/inline-style.types';
 import type { DOMAttributes, HTMLInputAttributes, HTMLAttributes } from 'svelte/elements';
 import type { ComponentSize, Variant } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
+import type { SelectTagRemoveIcon } from '../select/select-icons.types';
 import type {
   TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent, TreeTitleRender
 } from '../tree/tree.types';
@@ -246,8 +247,8 @@ export interface TreeSelectProps<
   /** @defaultValue false */
   allowClear?: boolean | TreeSelectAllowClear;
   onClear?: () => void;
-  /** The icon of removal of the usual tag. Customary tagRender sets its content. */
-  removeIcon?: TreeSelectLabel;
+  /** Content, snippet, or a descriptor that renders a removable tag's glyph. */
+  removeIcon?: SelectTagRemoveIcon;
   /** Receives the original menu. The producer form also runs while the popup is closed. */
   popupRender?: SelectPopupOverride;
   notFoundContent?: TreeSelectLabel | null;

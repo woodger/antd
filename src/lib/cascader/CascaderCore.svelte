@@ -67,7 +67,10 @@
   import { getVisibleTags } from '../select/select-tag-overflow.engine';
   import { isSelectCountReached } from '../select/select.engine';
   import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
-  import { resolveSelectSuffix, resolveSelectSuffixOverride } from '../select/select-icons.engine';
+  import {
+    resolveSelectSuffix, resolveSelectSuffixOverride, resolveSelectTagRemoveIcon,
+    selectRemoveFallbackClass
+  } from '../select/select-icons.engine';
   import SelectComponent from '../select/SelectComponent.svelte';
   import type { SelectInputRegistration } from '../select/select-components.types';
   import {
@@ -471,7 +474,7 @@
   let clearLabel = $derived(
     (typeof allowClear === 'object' ? allowClear?.label : undefined) ?? config.locale.clearText
   );
-  let remove = $derived(removeIcon === undefined ? context?.removeIcon : removeIcon);
+  let tagRemoveIcon = $derived(removeIcon === undefined ? context?.removeIcon : removeIcon);
   // Cascader resolves the loading glyph using nullish fallback before delegating to Select.
   let fallbackSuffix = $derived(resolveSelectSuffix({
     suffixIcon,
@@ -1770,6 +1773,7 @@
 {#snippet suffixDown()}<Icon name="down" iconName="down" />{/snippet}
 {#snippet suffixSearch()}<Icon name="search" iconName="search" />{/snippet}
 {#snippet suffixLoading()}<Icon name="loading" iconName="loading" />{/snippet}
+{#snippet removeGlyph()}<Icon name="close" iconName="close" />{/snippet}
 {#snippet displayLabel(item: typeof display[number], truncate = false)}
   {#if typeof displayRender === 'function'}{@render displayRender(item.labels, item.options)}
   {:else if item.text !== undefined}{truncate ? tagText(item) : item.text}
@@ -1916,6 +1920,7 @@
                   <span class={[`${selectPrefix}-selection-item-content`, classes.itemContent]}
                     style={css.itemContent}>{@render label()}</span>
                   {#if !blocked && !item.disabled}
+                    {@const tagIcon = resolveSelectTagRemoveIcon(tagRemoveIcon, removeGlyph)}
                     <button type="button" data-ant-path-choice-selection-item-remove
                       class={[`${selectPrefix}-selection-item-remove`, classes.itemRemove]}
                       style={css.itemRemove} tabindex="-1"
@@ -1925,8 +1930,11 @@
                         event.stopPropagation();
                         removeTag(item.path);
                       }}>
-                      {#if remove === undefined}<Icon name="close" iconName="close" />
-                      {:else}<RenderContent value={remove} />{/if}
+                      {#if tagIcon.fallback}
+                        <span class={selectRemoveFallbackClass(selectPrefix, classes.itemRemove)}>
+                          <RenderContent value={tagIcon.content} />
+                        </span>
+                      {:else}<RenderContent value={tagIcon.content} />{/if}
                     </button>
                   {/if}
                 {/if}

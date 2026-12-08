@@ -5,7 +5,9 @@ import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { SelectInputComponent, SelectRootComponent } from '../select/select-components.types';
-import type { SelectAllowClear, SelectRenderNode, SelectSuffixInfo } from '../select/select-icons.types';
+import type {
+  SelectAllowClear, SelectRenderNode, SelectSuffixInfo, SelectTagRemoveIcon
+} from '../select/select-icons.types';
 import type {
   SelectPopupOverride, SelectTagPlaceholderProducer, SelectTagRender, SelectTokenSeparators
 } from '../select/select.types';
@@ -163,7 +165,7 @@ export interface CascaderConfig {
   expandIcon?: CascaderContent;
   loadingIcon?: CascaderContent;
   clearIcon?: CascaderContent;
-  removeIcon?: CascaderContent;
+  removeIcon?: SelectTagRemoveIcon;
   suffixIcon?: CascaderContent;
   searchIcon?: CascaderContent;
 }
@@ -310,7 +312,8 @@ export interface CascaderProps<
   /** Content or a producer with selector state. A nullish prop uses the existing suffix icon. */
   suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: CascaderContent;
-  removeIcon?: CascaderContent;
+  /** Content, snippet, or a descriptor that renders a removable tag's glyph. */
+  removeIcon?: SelectTagRemoveIcon;
   loading?: boolean;
   size?: ComponentSize;
   status?: FormValidateStatus;

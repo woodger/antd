@@ -1596,6 +1596,11 @@
     "root": "cascader-suffix-icons-fixture"
   },
   {
+    "id": "path-remove-icons",
+    "module": "./PathRemoveIconsFixture.svelte",
+    "root": "path-remove-icons-fixture"
+  },
+  {
     "id": "cascader-style",
     "module": "./CascaderStyleFixtures.svelte",
     "root": "cascader-style-fixture"

@@ -357,6 +357,14 @@ the stock summary title. A boolean or nullish result leaves it empty.
 [React tag measurements](../../../tests/reference/ant-design-tag-producer-reference.json) ·
 [React overflow measurements](../../../tests/reference/ant-design-tag-placeholder-reference.json)
 
+`removeIcon` accepts content, a Snippet, or a descriptor with `render(info)`.
+A defined local value overrides `ConfigProvider.cascader.removeIcon`.
+The producer receives `undefined` for each removable standard tag. Returning
+`undefined` renders `×` in the fallback span. Returning `null` or `false`
+leaves the glyph empty. A literal `removeIcon={null}` renders `×` directly.
+The native button keeps its localized accessible name.
+[React browser and server measurements](../../../tests/reference/ant-design-path-remove-icons-reference.json)
+
 Svelte renders rows on the server for Panel and an initially open popup.
 React renders popup rows after mount.
 [React measurements](../../../tests/reference/ant-design-cascader-producers-reference.json) ·
