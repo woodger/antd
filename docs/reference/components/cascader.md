@@ -146,12 +146,14 @@ semantic callbacks. `styles.popup.root` sets the actual popup style.
 
 `loadData` receives the original options of the active path when its
 last node is not a leaf. Its Promise is neither awaited nor used to
-clear loading. The indicator disappears when `children` changes,
-`isLeaf` becomes `true`, or the node is removed from `options`.
-Empty `children=[]` also clears it. Search does not trigger loading.
+clear loading. The indicator disappears when the option has a
+`children` array, is a leaf, or is removed from `options`.
+An empty `children=[]` also clears it. Removing `isLeaf: false` from
+a node without children makes it a leaf. Search does not trigger loading.
 Explicit `isLeaf=false` stays in search results. Single mode without
 `changeOnSelect` skips selection of such a node. The consumer owns
 requests, errors, and option updates, as upstream.
+[Loading settlement measurements](../../../tests/reference/ant-design-cascader-load-settle-reference.json)
 
 The popup supports controlled `open` or `defaultOpen`,
 `changeOnSelect`, click and hover, placement, width, and

@@ -639,13 +639,15 @@
     focused = false;
   });
   $effect(() => {
-    void index;
+    const entries = index.paths;
     const pending = loadingKeys.filter(key => {
-      const entry = index.paths.get(key);
+      const entry = entries.get(key);
       const option = entry?.options.at(-1);
-      return option && !option[fields.children] && !option.isLeaf;
+      return option !== undefined && !option[fields.children] && !cascaderLeaf(option, fields);
     });
-    if (pending.length !== loadingKeys.length) loadingKeys = pending;
+    if (pending.length !== loadingKeys.length) {
+      loadingKeys = pending;
+    }
   });
   $effect(() => {
     if (!defaultEditor || !isMultiple || inputSlot) {

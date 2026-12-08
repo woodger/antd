@@ -126,17 +126,24 @@
     events.push(`load:${selected.map(option => option.value).join('/')}`);
     return Promise.resolve().then(() => { events.push('load-promise-resolved'); });
   }
-  function finishLazy(empty: boolean, leaf = false) {
-    if (!pending) {
+  function finishLazy(result: 'children' | 'empty' | 'explicit-leaf' | 'inferred-leaf') {
+    const branch = pending;
+    if (!branch) {
       return;
     }
-    if (leaf) {
-      pending.isLeaf = true;
+    if (result === 'inferred-leaf') {
+      const { isLeaf: _isLeaf, ...leaf } = branch;
+      data = data.map(option => option === branch ? leaf : option);
     }
     else {
-      pending.children = empty ? [] : [{ value: 'child', label: 'Loaded child' }];
+      if (result === 'explicit-leaf') {
+        branch.isLeaf = true;
+      }
+      else {
+        branch.children = result === 'empty' ? [] : [{ value: 'child', label: 'Loaded child' }];
+      }
+      data = [...data];
     }
-    data = [...data];
     pending = undefined;
   }
   function reset() {
@@ -205,11 +212,13 @@
       onclick={() => { footerCount++; }}>Popup action</button>
     {#if lazy}
       <button type="button" onmousedown={event => event.preventDefault()}
-        onclick={() => finishLazy(false)}>Finish lazy children</button>
+        onclick={() => finishLazy('children')}>Finish lazy children</button>
       <button type="button" onmousedown={event => event.preventDefault()}
-        onclick={() => finishLazy(true)}>Finish empty children</button>
+        onclick={() => finishLazy('empty')}>Finish empty children</button>
       <button type="button" onmousedown={event => event.preventDefault()}
-        onclick={() => finishLazy(false, true)}>Mark lazy leaf</button>
+        onclick={() => finishLazy('explicit-leaf')}>Mark lazy leaf</button>
+      <button type="button" onmousedown={event => event.preventDefault()}
+        onclick={() => finishLazy('inferred-leaf')}>Finish inferred leaf</button>
     {/if}
   </section>
 {/snippet}

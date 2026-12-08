@@ -76,6 +76,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Honor empty Cascader icon overrides and preserve the suffix space used by Ant Design.
 - Match Tree key handling when releasing controlled selection, checks, expansion, or loaded state.
 - Restore TreeSelect expansion and reload eligible branches when controlled keys are released.
+- Clear Cascader loading when a lazy option becomes an inferred leaf.
 
 ## [0.1.6]
 

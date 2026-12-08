@@ -7358,9 +7358,12 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/cascader/cascader.ssr.test.ts",
-            "tests/browser/cascader/cascader.spec.ts"
+            "tests/browser/cascader/cascader.spec.ts",
+            "tests/browser/fixtures/ant-design-cascader-load-settle-capture.mjs",
+            "tests/reference/ant-design-cascader-load-settle-reference.json",
+            "tests/browser/cascader/cascader-load-settle.spec.ts"
           ],
-          "note": "Promise callback не ожидается. Children (включая []), isLeaf=true или удаление options снимают loading. Загрузка не вызывается при SSR и поиске; сетевой транспорт, обработка ошибок и обновление options остаются у потребителя. Явный isLeaf=false сохраняется в поисковой выдаче; single без changeOnSelect не выбирает такой узел."
+          "note": "Loading follows option state. A children array, an explicit or inferred leaf, or a removed option clears the indicator. Two React 6.6.8 captures compare populated and empty children, an explicit leaf, and removing isLeaf=false from a childless option. The Promise finishes before each update, and the inferred leaf can then be selected. SSR and search start no loads. The consumer owns requests, errors and option updates. Search keeps explicit isLeaf=false nodes, and single mode without changeOnSelect skips selecting them."
         },
         {
           "id": "columns-panel",
