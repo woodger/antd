@@ -96,6 +96,7 @@ export interface PopoverProps extends PopupMaskOptions {
   fresh?: boolean;
   /** Clear z-index; semantic root styles take precedence. */
   zIndex?: number;
+  stretch?: TooltipProps['stretch'];
   /** Basic events; [] disables them without separate showAction/hideAction. */
   trigger?: PopoverTrigger | readonly PopoverTrigger[];
   /** Replacing opening events; undefined uses trigger, [] disables them. */

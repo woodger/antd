@@ -1,7 +1,7 @@
 // Measures the ordinary portal plane used by rc-trigger 3.10.1 (MIT, vendor/LICENSE.rc-trigger).
 // The probe carries coordinates and intrinsic dimensions. The live surface stays in the top layer.
 import { getPopupPlaneProjection } from './popup-plane.engine';
-import { getPopupBoxEdges } from './popup-geometry.dom';
+import { getPopupBoxEdges, getPopupBoxScale } from './popup-geometry.dom';
 import type { getPopupPosition, PopupSurfaceGeometry } from './popup-position.engine';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 
@@ -89,8 +89,7 @@ export function createPopupPortalProjection(
     fit?.();
     const rect = probe.getBoundingClientRect();
     const style = view.getComputedStyle(probe);
-    const scaleX = Math.round(rect.width / Number.parseFloat(style.width) * 1000) / 1000;
-    const scaleY = Math.round(rect.height / Number.parseFloat(style.height) * 1000) / 1000;
+    const scale = getPopupBoxScale(rect, style);
 
     probe.style.left = 'auto';
     probe.style.top = 'auto';
@@ -102,8 +101,7 @@ export function createPopupPortalProjection(
     return {
       popup: rect,
       mirror: { right: mirror.right, bottom: mirror.bottom },
-      scaleX,
-      scaleY
+      ...scale
     };
   }
 
@@ -235,7 +233,9 @@ export function createPopupPortalProjection(
       fit?.();
       const bounds = probe.getBoundingClientRect();
       const projection = renderProjection(zoom, fixed, fit ? readSize() : undefined);
-      return projection ? { alignment, bounds, projection, scaleX: geometry.scaleX, fixed } : undefined;
+      return projection ? {
+        alignment, bounds, projection, scaleX: geometry.scaleX, scaleY: geometry.scaleY, fixed
+      } : undefined;
     }
     finally {
       probe.remove();

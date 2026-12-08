@@ -108,6 +108,7 @@ export interface PopconfirmProps<
   fresh?: boolean;
   /** Forwarded to Popover before semantic root styles. */
   zIndex?: number;
+  stretch?: TooltipProps['stretch'];
   disabled?: boolean;
   /** @defaultValue true */
   showCancel?: boolean;

@@ -289,6 +289,9 @@ the default mask class `ant-popover-mask`. [Popup mask rules](tooltip.md#popup-m
 `getPopupClassNameFromAlign` supplies popup classes from the resolved
 placement. `AvatarGroup.max.popover` forwards it. [Alignment classes](tooltip.md#classes-from-alignment)
 
+`stretch` sets the popup dimensions from its trigger.
+[Sizing rules](tooltip.md#size-from-the-trigger)
+
 `arrow` and `autoAdjustOverflow` accept the same object settings
 as Tooltip and pass through Popconfirm and
 `AvatarGroup.max.popover`. Context menu and color follow the

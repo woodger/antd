@@ -517,6 +517,40 @@ replacement callback can use that alignment immediately. A shared panel
 acquires the callback when it opens for an owner and applies the result to
 the popup and its shared background. [React comparison](../../../tests/browser/fixtures/ant-design-popup-alignment-class-reference.json)
 
+### Size from the trigger
+
+Use `stretch` to set the popup's `width`, `minWidth`, `height`, or `minHeight`
+from the trigger. Combine settings to control both axes. `width` takes
+precedence over `minWidth`, and `height` takes precedence over `minHeight`.
+CSS constraints still apply to the result.
+
+```svelte
+<Tooltip title="Details" stretch="width minHeight">
+  <button type="button">Details</button>
+</Tooltip>
+```
+
+The popup reads the trigger's border box on opening and when the trigger
+resizes while open. With `alignPoint`, it still measures the real trigger.
+A retained popup keeps its last measurement while hidden. If `stretch` is
+first supplied while the popup is open, sizing starts at the next trigger
+resize or reopening. SSR prepares the popup and leaves measuring to the browser.
+
+Explicit `styles.root` dimensions take precedence. A `null` or empty value
+clears the corresponding generated property. A transformed portal uses its
+own CSS scale. Relative dimensions resolve in the configured portal's
+containing block and are projected as used pixel sizes onto the native surface.
+
+The same sizing rules apply to standalone Tooltip, Popover, and Popconfirm
+panels opened through other components. They include `FormItem.tooltip`,
+`Segmented.options[].tooltip`, `Rate.tooltips`, `FloatButton.tooltip`,
+the collapsed Menu's `tooltip`, and Table's `showSorterTooltip`.
+The shared panel from `Tooltip.UniqueProvider` takes its size from its own
+styles and content. Dropdown and Tabs More control trigger-width matching through
+`minOverlayWidthMatchTrigger`.
+[React comparison](../../../tests/browser/fixtures/ant-design-popup-stretch-reference.json) ·
+[Browser checks](../../../tests/browser/popup/popup-stretch.spec.ts)
+
 ## ConfigProvider and semantic slots
 
 `ConfigProvider.tooltip`, `popover`, and `popconfirm` supply

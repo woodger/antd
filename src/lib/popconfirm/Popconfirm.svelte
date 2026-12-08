@@ -402,6 +402,7 @@
   align={props.align} builtinPlacements={props.builtinPlacements} onPopupAlign={props.onPopupAlign}
   getPopupClassNameFromAlign={props.getPopupClassNameFromAlign}
   id={props.id} forceRender={props.forceRender} fresh={props.fresh} zIndex={props.zIndex}
+  stretch={props.stretch}
   {destroyOnHidden}
   unique={props.unique}
   {placement} {arrow} {color} {openClassName} {autoAdjustOverflow} {getPopupContainer}

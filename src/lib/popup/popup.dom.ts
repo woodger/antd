@@ -9,7 +9,7 @@ import {
   type TooltipSourcePlacement
 } from '../tooltip/tooltip.engine';
 import type { PopupFlipCache, PopupSourceAlign } from './popup-position.engine';
-import type { PopupPoint } from './popup-geometry.dom';
+import { getPopupBoxScale, type PopupPoint } from './popup-geometry.dom';
 import { popupConnections, retainPopupClickCapture } from './popup-ownership.dom';
 import type { AdjustOverflow, TooltipPlacement } from '../tooltip/tooltip.types';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
@@ -161,6 +161,12 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   anchorWidthVariable?: string;
   getAnchorWidth?: () => number | undefined;
   constrainWidth?: boolean;
+  /** Samples two-axis sizing independently of the optional pointer anchor. */
+  stretch?: {
+    readonly measured: boolean;
+    measure: (anchor: DOMRectReadOnly) => void;
+    rescale: (scaleX: number, scaleY: number) => boolean;
+  };
   gap?: number | (() => number | undefined);
   allowZeroSize?: boolean | (() => boolean);
   allowOffscreenAnchor?: boolean;
@@ -191,6 +197,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   let lastAlignment = '';
   let flips: PopupFlipCache | undefined;
   let stretchScaleX = 1;
+  const stretch = options.stretch;
+  let lastAnchorSize: Pick<DOMRectReadOnly, 'width' | 'height'> | undefined;
 
   // rc-trigger stretches to the physical anchor width converted to the portal's CSS plane.
   function applyAnchorWidth(width: number, match?: boolean, variable?: string) {
@@ -201,6 +209,31 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     if (variable && popup.style.getPropertyValue(variable) !== value) {
       popup.style.setProperty(variable, value);
     }
+  }
+
+  /** Retains a stretch sample only from opening or a size change of the actual trigger. */
+  function measureStretch(rect: DOMRectReadOnly) {
+    if (!stretch || lastAnchorSize?.width === rect.width && lastAnchorSize.height === rect.height) {
+      return;
+    }
+
+    lastAnchorSize = { width: rect.width, height: rect.height };
+    stretch.measure(rect);
+  }
+
+  /** Reads the normal popup plane when the layout has no separate portal projection. */
+  function rescaleStretch(layout: PopupMeasuredPosition) {
+    if (!stretch?.measured) return false;
+
+    const scale = layout.scaleX !== undefined && layout.scaleY !== undefined ? layout
+      : getPopupBoxScale(layout.bounds, view.getComputedStyle(popup));
+    const { scaleX = 1, scaleY = 1 } = scale;
+    return stretch.rescale(validScale(scaleX), validScale(scaleY));
+  }
+
+  /** Keeps temporary zero or degenerate boxes from producing an invalid inline value. */
+  function validScale(value: number) {
+    return Number.isFinite(value) && value > 0 ? value : 1;
   }
 
   // Removes the popup from the interaction stack before notification and hiding.
@@ -217,11 +250,17 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
       popup.hidePopover();
     popup.hidden = true;
     shown = false;
+    lastAnchorSize = undefined;
   }
 
   // Verifies the availability of anchor, measures the popup and publishes the changed position.
   function update(manual = false) {
-    if (disposed || shown && options.pauseAlignment?.()) {
+    if (disposed) return;
+
+    const interactive = options.interactive !== false;
+    if (!interactive) lastAnchorSize = undefined;
+    if (shown && options.pauseAlignment?.()) {
+      if (stretch && interactive && anchor.isConnected) measureStretch(anchor.getBoundingClientRect());
       return;
     }
 
@@ -272,6 +311,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
         : Math.min(anchorWidth, Math.max(0, viewport.width - 16));
       applyAnchorWidth(stretchWidth, matchAnchorWidth, anchorWidthVariable);
     }
+    if (interactive) measureStretch(rect);
     popup.hidden = false;
 
     if (!popup.matches(':popover-open')) {
@@ -295,6 +335,10 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
       // The corrected minimum width can change the box before the first visible alignment.
       stretchScaleX = scaleX;
       applyAnchorWidth(stretchWidth, matchAnchorWidth, anchorWidthVariable);
+      const resized = options.measurePopup?.() ?? popup.getBoundingClientRect();
+      layout = resolvePosition(positionRect, resized, viewport);
+    }
+    if (interactive && rescaleStretch(layout)) {
       const resized = options.measurePopup?.() ?? popup.getBoundingClientRect();
       layout = resolvePosition(positionRect, resized, viewport);
     }

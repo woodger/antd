@@ -123,6 +123,8 @@ export interface TooltipProps extends PopupMaskOptions {
   forceRender?: boolean;
   /** Clear z-index popup; semantic root styles take precedence. */
   zIndex?: number;
+  /** Matches width, height, minWidth or minHeight to the standalone popup's trigger. */
+  stretch?: string;
   /** @defaultValue 'top' */
   placement?: TooltipPlacement;
   /** Positions a separate popup at the click, context menu, or pointer-entry coordinates. */
@@ -206,6 +208,8 @@ export interface SliderTooltipConfig extends PopupMaskOptions {
   prefixCls?: string;
   /** Adds a class to the popup surface alongside the Slider's tooltip class. */
   rootClassName?: TooltipProps['rootClassName'];
+  /** Uses the dimensions of the handle's tooltip anchor. */
+  stretch?: TooltipProps['stretch'];
   /** Styles the root, container, and arrow of each handle's tooltip. */
   styles?: TooltipProps['styles'];
   /** DOM-class open handle after hydration; default - `${prefixCls}-open`. */

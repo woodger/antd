@@ -179,6 +179,9 @@ Position updates preserve the open popup, draft, selection, and focus.
 `ellipsis.tooltip.getPopupClassNameFromAlign` adds classes using the
 Tooltip alignment result. [Alignment classes](tooltip.md#classes-from-alignment)
 
+`ellipsis.tooltip.stretch` measures the truncated element.
+[Sizing rules](tooltip.md#size-from-the-trigger)
+
 Upstream Ellipsis memoization overlooks prefix and semantic style changes.
 Inside a nested provider, copy and edit buttons can retain old classes and lose their
 styles. The prefix reference records raw live measurements and a fresh

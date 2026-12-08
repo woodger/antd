@@ -601,6 +601,20 @@
             "docs/reference/components/float-button.md"
           ],
           "note": "Raw result сохраняет Source global-prefix children/trigger внутри local Group. Matched использует public child prefixCls, trigger semantic owner class aliases и public trigger styles position:relative/inset:auto. Native undefined child prefix наследует owner. Aliases matched сохраняет потерю nested Inner BackTop background-image и border progress; freshNested — unmodified Source fresh Inner provider с теми же public theme/props, expectedNative меняет только этот scope. Native two-axis CSS и общий namespace progress обходят stale Source cache. Явные child overrides не заменяются owner prefix."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/float-button/FloatButton.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "An independent tooltip matches the existing FloatButton anchor."
         }
       ]
     },
@@ -1185,6 +1199,20 @@
             "docs/reference/components/typography.md"
           ],
           "note": "The ellipsis tooltip forwards getPopupClassNameFromAlign. A genuinely truncated paragraph retains the measured alignment between openings and updates the class when the resolver changes."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "A truncated paragraph passes stretch to its standalone Tooltip and measures the text element."
         }
       ]
     },
@@ -4598,6 +4626,20 @@
             "tests/package/popup/z-index-context.ssr.test.ts"
           ],
           "note": "Menu берёт слой владельца плюс 50. В Dropdown подменю использует собственный слой и CSS-токен Dropdown как fallback. Явные popupStyle и semantic popup root styles сохраняют приоритет."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/MenuItemTooltip.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The collapsed row forwards stretch and matches the full row anchor."
         }
       ]
     },
@@ -12504,6 +12546,20 @@
             "tests/browser/fixtures/form-feedback-picker-hydration.server.ts"
           ],
           "note": "FormItem.hasFeedback=true/{icons}, Form.feedbackIcons, FormFeedbackIcons/FormFeedbackInfo и отдельный внутренний feedback context сохраняют публичный useFormItemStatus. Custom false подавляет значок, прочие falsy значения выбирают default, true/empty arrays сохраняют пустой wrapper. Local renderer заменяет Form defaults целиком. Validated success при untouched включается только с hasFeedback. Styled Item вычисляет renderer и без consumer; noStyle наследует parent icon/flag при undefined, локальный false подавляет их. Hidden noStyle использует styled scope. Form сбрасывает feedback/status, сохраняя outer metadata/isFormItemInput; InputOTP и TreeSelect popup изолируют feedback. TreeSelect использует Form status context, включая маску вложенного Form, и добавляет in-form-item/has-feedback. Его local status не меняет Form icon. 45 unmodified UMD6.6.8 случаев /31 действие, 12 DOM-free SSR, отдельный SSR no-consumer callback, generic public types, strict hydration, async completion/reset/disposal и live prefixes. Четыре SVG glyphs извлечены из закреплённого UMD; общие Native icons не менялись. Source useStatus diagnostic после nested Form reset записан raw; Native hook сохраняет отсутствие React diagnostics. Input/TextArea/InputNumber/Select и составные InputPassword/InputSearch используют общий renderer; 128 дополнительных unmodified UMD случаев /118 переходов /20 DOM-free SSR. Input/InputNumber добавляют значок после пользовательского suffix, TextArea — между clear и счётчиком. InputNumber/Select добавляют has-feedback/in-form-item. Calendar header сохраняет feedback/status и сбрасывает только isFormItemInput, Pagination наследует оба признака. ColorPicker panel и Mentions popupRender сбрасывают feedback/status. Переключение hasFeedback у Input/TextArea может менять wrapper и снимать focus, как в Source; смена status/icon сохраняет input, native refs/values/events и ARIA. Strict hydration проверена для четырёх controls. Остальные Form feedback consumers подключены отдельным этапом: Cascader, AutoComplete, Mentions, Transfer и date/time single/range. 184 дополнительных UMD cases/192actions/47DOM-freeSSR плюс3 callback traces; raw Source replay совпадает побайтно. Source affix/editor lifecycle Mentions,2 Transfer search icons,2 icons custom AutoComplete Input/TextArea и Date/Range suffixIcon prop/config сверены; статус/иконка сохраняют editor, feedback toggle следует Source affix boundaries. Pickers не получают in-form-item. Native Mentions root остаётся DIV. Анимация и геометрия сообщений FormItem проверяются в item-message-motion. Сохранён согласованный focus recovery SpaceCompact: после toggle hasFeedback InputSearch получает новый input с восстановленным focus; raw UMD6.6.8 при тех же переходах меняет input и теряет focus. Browser test явно выделяет только это отличие, исходная запись не меняется."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/FormItemTooltip.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The standalone FormItem label tooltip takes its exact size from the label icon surface."
         }
       ]
     },
@@ -14754,6 +14810,20 @@
             "src/lib/rate/Rate.svelte"
           ],
           "note": "Rate local/shared prefixCls перенесён отдельно. Rate.tooltips передаёт параметры общему Tooltip, включая getTooltipContainer для нативного li. Остальной объём зависит от покрытия общего Tooltip. Строковые компонентные токены и algorithms подключены; CSSObject transform имеет явную native boundary. Новая матрица подтверждает приоритет обоих getter."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/rate/RateStarTooltip.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Rate matches the current star box, follows its font-size resize while open, and retains the measurement while closed."
         }
       ]
     },
@@ -17201,6 +17271,20 @@
             "docs/reference/components/slider.md"
           ],
           "note": "SliderTooltipConfig forwards getPopupClassNameFromAlign with the current handle tooltip options. The scalar browser scenario compares initial and flipped points and a resolver update while the panel is hidden."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/Slider.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Single-handle and pinned range tooltips forward stretch. The comparison verifies dimensions and the native inactive range shell separately."
         }
       ]
     },
@@ -22157,6 +22241,20 @@
             "docs/reference/components/avatar-group.md"
           ],
           "note": "AvatarGroup.max.popover forwards the resolver to the overflow panel. The comparison keeps the Popover open state and retained alignment while its owner replaces the resolver."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/AvatarGroupOverflow.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The overflow Popover follows the resize of the +N anchor with explicit popup content and title."
         }
       ]
     },
@@ -25750,6 +25848,20 @@
             "docs/reference/components/popover.md"
           ],
           "note": "Both independent and shared popovers use the delegated class resolver. The comparison covers the same class on the shared background and panel and the retained resolver until the next opening."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "A standalone Popover sets its exact or minimum dimensions from the real trigger and retains the last sample while closed."
         }
       ]
     },
@@ -26310,6 +26422,20 @@
             "tests/package/config-provider/core-prefix.ssr.test.ts"
           ],
           "note": "Общий getPrefixCls подключён; локальная непустая строка имеет приоритет, empty/undefined наследуют provider. Девять unmodified UMD cases и три live transitions сверяют default/empty/local/nested/sibling/RTL и отдельный CSS-variable prefix. Root/parts CSS, SSR head, DOM/radio identity, selection, callbacks, draft/focus/selection и текущий FormData сохраняются. Source и Native radio не имеют value-атрибута: FormData отправляет on, типизированное значение передаётся через value/onChange. Raw результат сохранён для отдельного разбора; текущий контракт не меняется."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/segmented/Segmented.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "An option forwards stretch to the Tooltip for its label."
         }
       ]
     },
@@ -27653,6 +27779,20 @@
             "docs/reference/components/table.md"
           ],
           "note": "Table prefixCls разрешается через getPrefixCls(table, local); dropdownPrefixCls задаёт menu namespace фильтров, shell/Checkbox/Button/Pagination сохраняют общий namespace. 187 правил scoped по owner/shared prefix; private nested-border-top следует общему prefix, public component tokens/marker canonical. Raw UMD: 23 cases x normal/nested/reset, текущий medium, RTL/sizes, selection/expanded/sorted/hover/filter/paging, aliases/cssVar prefix. Три live transitions сохраняют Table/editor/checkbox DOM, draft/focus/selection. Native filter popover/expanded viewport и fixed geometry/scroll сохраняются; открытый filter draft, keyboard sort/selection, IDs/FormData и canonical Native default styling в трёх palette проверяются отдельно. Raw Source custom dropdownPrefixCls оставляет menu background прозрачным из-за отсутствующих CSS selectors; отдельный public inherited-dropdown counterpart используется только для этого background, Native сохраняет прежнее оформление списка. Радиовыбор, virtual/tree/summary и полный filter menu API этим этапом не добавляются."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/TableSorterTooltip.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "A sorter icon tooltip takes its stretch dimensions from the icon anchor."
         }
       ]
     },
@@ -29149,6 +29289,22 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Two matching runs of the Ant Design React 6.6.8 UMD record 103 states across 13 profiles. The callback receives the prepared placement and the measured points while keeping requested offsets and overflow. Standalone panels use a live resolver and retain the last alignment while closed, including a resolver added after the first flip. A shared holder acquires the resolver when it opens and applies its result to the panel and background. A custom placement table and strict hydration exercise initial classes and DOM identity."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/popup/popup-stretch.model.svelte.ts",
+            "tests/package/popup/popup-stretch.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Standalone Trigger sizing, author styles, portal scale and sizing, pointer alignment, delayed measurement, motion, and hidden retention. Shared Tooltip takes dimensions from its own styles and content. Dropdown and Tabs More keep their own width matching."
         }
       ]
     },
@@ -33001,6 +33157,20 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "Popconfirm forwards getPopupClassNameFromAlign to the outer Popover. The standalone and shared comparisons exercise overflow flips and callback replacement before and after a close."
+        },
+        {
+          "id": "popup-stretch",
+          "title": "Popup sizing from the trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "tests/browser/fixtures/ant-design-popup-stretch-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-stretch-reference.json",
+            "tests/browser/popup/popup-stretch.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Popconfirm forwards stretch to its outer Popover. The comparison exercises exact sizes on a narrow panel and minimum sizes that exceed both intrinsic content boxes."
         }
       ]
     },

@@ -41,6 +41,8 @@
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
+  import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
+  import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
@@ -131,7 +133,6 @@
     sourceAnchor || sourcePortal || Boolean(config.tooltip) || typeof arrow === 'object'
     || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment
   );
-  let sourcePlacement = $derived(sourceGeometry || hasAlignmentCallback);
   let destroy = $derived(destroyOnHidden ?? semanticProps?.destroyOnHidden ?? false);
   let localClassNames = $derived(ownerClassName
     ? { root: ownerClassName } : semanticProps?.classNames);
@@ -193,6 +194,12 @@
     callbackProps
   ));
   let colorInfo = $derived(getTooltipColor(color, prefix));
+  const stretch = usePopupStretch(
+    () => grouped ? undefined : semanticProps?.stretch,
+    () => semantics.styles.root,
+    () => popupStyle.refresh()
+  );
+  let sourcePlacement = $derived(sourceGeometry || hasAlignmentCallback || stretch.enabled);
   let rootClasses = $derived([
     prefix,
     'ant-tooltip-css-var',
@@ -207,7 +214,7 @@
     componentTheme.style,
     layer.style,
     colorInfo.arrowStyle,
-    inlineStyleText(semantics.styles.root) || undefined
+    stretch.style
   ]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
@@ -373,9 +380,13 @@
       return;
     }
 
+    const view = surface.ownerDocument.defaultView;
+    const portalFit = view && createPopupPortalFit(surface, view);
     const disconnect = untrack(() => connectPopup(surface, reference, {
       trigger: source,
       get interactive() { return visible; },
+      stretch,
+      get maxWidth() { return stretch.hasAuthorMaxWidth ? false : undefined; },
       pauseAlignment: () => motion.pauseAlignment,
       get placement() { return placement; },
       get alignPoint() { return pointAlignment; },
@@ -410,7 +421,8 @@
       isRelatedTarget: target => isPopupFocusWithin(surface, target),
       portalAlignment: {
         getTarget: () => configuredContainer ? portal.getTarget() : undefined,
-        getAuthoredStyle: () => rootStyle
+        getAuthoredStyle: () => rootStyle,
+        get fitPopup() { return stretch.fitsPortal ? portalFit ?? undefined : undefined; }
       },
       applyPosition: popupStyle.position,
       onPlacement: (next, position) => {

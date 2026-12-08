@@ -32,6 +32,8 @@
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
+  import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
+  import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import {
     getPopupEventPoint, watchPopupViewport, type PopupPoint
   } from '../popup/popup-geometry.dom';
@@ -147,18 +149,22 @@
       || undefined
   );
   let colorInfo = $derived(getTooltipColor(color, prefix));
+  const stretch = usePopupStretch(
+    () => grouped ? undefined : props.stretch,
+    () => semantics.styles.root,
+    () => popupStyle.refresh()
+  );
   let rootLayers = $derived([
     popupThemeStyle,
     layer.style,
     colorInfo.arrowStyle,
-    inlineStyleText(semantics.styles.root) || undefined
+    stretch.style
   ]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
     inlineStyleText(semantics.styles.container) || undefined,
     colorInfo.overlayStyle
   ]);
-  const initialStyle = untrack(() => rootStyle);
   const popupStyle = createOverlayStyle(() => rootLayers);
   const generatedId = $props.id();
   const fallbackId = `ant-popover-${generatedId}`;
@@ -172,6 +178,7 @@
   const grouped = $derived(Boolean(
     group && props.unique === true && !hasTooltipPopupAncestor(anchor)
   ));
+  const initialStyle = untrack(() => rootStyle);
   let shown = $state(false);
   let actualPlacement = $state(untrack(() => placement));
   let actualPosition = $state.raw<TooltipPosition>();
@@ -199,7 +206,7 @@
   let sourceGeometry = $derived(typeof arrow === 'object'
     || Boolean(config.popover) || isPopconfirm && Boolean(config.popconfirm)
     || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment);
-  let sourcePlacement = $derived(sourceGeometry || hasAlignmentCallback);
+  let sourcePlacement = $derived(sourceGeometry || hasAlignmentCallback || stretch.enabled);
   let positionPlacements = $derived.by(() => {
     if (props.builtinPlacements) {
       return props.builtinPlacements;
@@ -499,9 +506,12 @@
     }
 
     // Updates position without hiding and showing the surface again, preserving input and focus.
+    const view = surface.ownerDocument.defaultView;
+    const portalFit = view && createPopupPortalFit(surface, view);
     const disconnect = untrack(() => connectPopup(surface, source, {
       trigger: host,
       get interactive() { return visible; },
+      stretch,
       pauseAlignment: () => motion.pauseAlignment,
       get outsideEvents() { return props.mask || actionOverrides ? 'mouse' : undefined; },
       get mask() { return props.mask; },
@@ -526,13 +536,17 @@
           props.onPopupAlign?.(surface, position.sourceAlign ?? {});
         } : undefined;
       },
-      maxWidth: '100vw',
+      get maxWidth() { return stretch.hasAuthorMaxWidth ? false : '100vw'; },
       gap: () => untrack(() => designTokens.enabled || isTooltipCorner(placement) || sourcePlacement
         ? (arrowConfig.show ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
       preserveFocus: false,
       isRelatedTarget: target => isPopupFocusWithin(surface, target),
-      portalAlignment: { getTarget: portal.getTarget, getAuthoredStyle: () => rootStyle },
+      portalAlignment: {
+        getTarget: portal.getTarget,
+        getAuthoredStyle: () => rootStyle,
+        get fitPopup() { return stretch.fitsPortal ? portalFit ?? undefined : undefined; }
+      },
       applyPosition: popupStyle.position,
       onPlacement: (next, position) => {
         actualPlacement = next;
