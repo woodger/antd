@@ -954,8 +954,7 @@
         container={customContainer ? portalTarget ?? popup?.ownerDocument.body : undefined}
         zIndex={more.zIndex} {forceRender} motion={more.maskMotion}
         motionEnabled={tokens.token.motion} />
-    {/if}
-    <div data-ant-tabs-part="dropdown"
+    {/if}<div data-ant-tabs-part="dropdown"
       data-ant-tabs-prefix={prefixCls} data-ant-tabs-global={rootPrefixCls}
       bind:this={popup} popover="manual" hidden={!shown || !present} role="presentation"
       inert={!visible} aria-hidden={!visible}

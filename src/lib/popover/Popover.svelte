@@ -966,8 +966,7 @@
 {#if props.mask && renderContent}
   <PopupMask open={visible} {prefix} {popup} container={portal.getTarget()} zIndex={layer.zIndex}
     {forceRender} motion={props.maskMotion} motionEnabled={designTokens.state.token.motion} />
-{/if}
-<PopupContentContext>
+{/if}<PopupContentContext>
 <!-- svelte-ignore a11y_click_events_have_key_events (The root receives bubbled clicks from accessible controls.) -->
 <div bind:this={popup} {id} role="dialog" popover="manual" hidden tabindex="-1" dir={config.direction}
   inert={motion.leaving || undefined}

@@ -1329,8 +1329,8 @@
 <NoCompactStyle>{#if rendered}
 {#if mask}<PopupMask open={visible} prefix={componentPrefix} {popup} container={portal.getTarget()}
   zIndex={layer.zIndex} {forceRender} motion={maskMotion}
-  motionEnabled={designTokens.state.token.motion} />{/if}
-<div data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}
+  motionEnabled={designTokens.state.token.motion} />{/if}<div
+  data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}
   data-ant-dropdown-source-align={sourceAligned || undefined}
   data-ant-dropdown-motion data-ant-dropdown-static-motion={!runtimeStyles || undefined}
   data-ant-dropdown-placement={actualPlacement}

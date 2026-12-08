@@ -261,9 +261,8 @@
 {#if view && activeMask}
   <PopupMask open={visible} prefix={view.prefix} {popup} container={portal.getTarget()}
     zIndex={view.zIndex} motion={activeMask.motion} motionEnabled={view.motion} />
-{/if}
-<!-- svelte-ignore a11y_no_noninteractive_tabindex (Only the dialog receives a negative tabindex.) -->
-<div bind:this={popup}
+{/if}<!-- svelte-ignore a11y_no_noninteractive_tabindex
+  (Only the dialog receives a negative tabindex.) --><div bind:this={popup}
   id={view?.id}
   role={view?.kind ?? 'tooltip'}
   tabindex={tooltip ? undefined : -1}

@@ -63,6 +63,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep popup mask markup from adding whitespace to trigger text and form labels.
 - Reopen Dropdown content in a custom portal after `destroyOnHidden` removes it.
 - Anchor Rate tooltips to the original stars and describe the focusable rating controls.
 - Keep the formatted value current in closed single Slider tooltips with `fresh` enabled.

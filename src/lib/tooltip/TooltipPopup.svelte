@@ -485,8 +485,7 @@
 {#if semanticProps?.mask && renderContent}
   <PopupMask open={visible} {prefix} {popup} container={portal.getTarget()} zIndex={layer.zIndex}
     forceRender={force} motion={semanticProps.maskMotion} motionEnabled={designTokens.state.token.motion} />
-{/if}
-<!-- svelte-ignore
+{/if}<!-- svelte-ignore
   a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions
   (The popup observes clicks bubbling from its content.) --><span
   bind:this={popup} {id} role="tooltip" popover="manual" hidden dir={config.direction}
