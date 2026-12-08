@@ -81,6 +81,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Preserve Form errors and warnings on unchanged fields during partial value merges.
 - Include synchronous filter writes in the values returned by `Form.getFieldsValue`.
 - Preserve the selected tab when the owner releases the controlled `Tabs.activeKey` prop.
+- Apply repeated Segmented selections and Sider collapse requests after the owner releases control.
 
 ## [0.1.6]
 

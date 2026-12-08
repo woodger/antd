@@ -50,6 +50,7 @@
     const first = options[0];
     return defaultValue ?? (typeof first === 'object' ? first.value : first);
   }));
+  let wasControlled = untrack(() => providedValue !== undefined);
   let selected = $derived(providedValue ?? localValue);
   let items = $derived(normalizeSegmentedOptions(options));
   let nativeName = $derived(name ?? `ant-segmented-${generatedId}`);
@@ -116,7 +117,15 @@
   let retainedFocus: HTMLInputElement | undefined;
 
   $effect.pre(() => {
-    if (providedValue !== undefined) localValue = undefined;
+    const controlled = providedValue !== undefined;
+    if (controlled) {
+      localValue = undefined;
+    }
+    else if (wasControlled) {
+      // Refresh the bindable value before a new choice repeats a previously cached value.
+      untrack(() => value);
+    }
+    wasControlled = controlled;
   });
 
   $effect(() => {

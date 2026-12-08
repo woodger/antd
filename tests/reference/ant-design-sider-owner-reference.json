@@ -923,6 +923,173 @@
           "events": []
         }
       ]
+    },
+    {
+      "profile": {
+        "id": "release-and-toggle",
+        "start": "narrow",
+        "control": "reject",
+        "initialCollapsed": true,
+        "steps": [
+          "release",
+          "click",
+          "refresh",
+          "click"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "sider": {
+            "width": "80px",
+            "below": true,
+            "sameNode": true
+          },
+          "events": [
+            [
+              "breakpoint",
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "sider": {
+            "width": "200px",
+            "below": true,
+            "sameNode": true
+          },
+          "events": []
+        },
+        {
+          "step": "click",
+          "sider": {
+            "width": "80px",
+            "below": true,
+            "sameNode": true
+          },
+          "events": [
+            [
+              "collapse",
+              0,
+              true,
+              "clickTrigger"
+            ]
+          ]
+        },
+        {
+          "step": "refresh",
+          "sider": {
+            "width": "80px",
+            "below": true,
+            "sameNode": true
+          },
+          "events": []
+        },
+        {
+          "step": "click",
+          "sider": {
+            "width": "200px",
+            "below": true,
+            "sameNode": true
+          },
+          "events": [
+            [
+              "collapse",
+              1,
+              false,
+              "clickTrigger"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "release-and-repeat-rejected-toggle",
+        "control": "reject",
+        "steps": [
+          "click",
+          "release",
+          "click",
+          "click"
+        ]
+      },
+      "frames": [
+        {
+          "step": "initial",
+          "sider": {
+            "width": "200px",
+            "below": false,
+            "sameNode": true
+          },
+          "events": [
+            [
+              "breakpoint",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": "click",
+          "sider": {
+            "width": "200px",
+            "below": false,
+            "sameNode": true
+          },
+          "events": [
+            [
+              "collapse",
+              0,
+              true,
+              "clickTrigger"
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "sider": {
+            "width": "200px",
+            "below": false,
+            "sameNode": true
+          },
+          "events": []
+        },
+        {
+          "step": "click",
+          "sider": {
+            "width": "80px",
+            "below": false,
+            "sameNode": true
+          },
+          "events": [
+            [
+              "collapse",
+              0,
+              true,
+              "clickTrigger"
+            ]
+          ]
+        },
+        {
+          "step": "click",
+          "sider": {
+            "width": "200px",
+            "below": false,
+            "sameNode": true
+          },
+          "events": [
+            [
+              "collapse",
+              0,
+              false,
+              "clickTrigger"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

@@ -2006,7 +2006,7 @@
             "tests/browser/layout/sider-owner.spec.ts",
             "tests/reference/ant-design-sider-owner-reference.json"
           ],
-          "note": "Ten independently repeated Ant Design 6.6.8 profiles compare real viewport changes and trigger actions. The supplied collapsed value controls width, releasing control clears the local value, and uncontrolled choices survive owner prop updates. The original onCollapse completes the action after onBreakpoint replaces or clears callbacks, changes the media query, accepts the value, or unmounts Sider. Svelte binding cases verify rejection, early acceptance without duplicate writes, and completion after the setter replaces or unmounts the owner. SSR applies the supplied state before media subscriptions."
+          "note": "Twelve independently repeated Ant Design 6.6.8 profiles compare real viewport changes and trigger actions. The supplied collapsed value controls width, releasing control clears the local value, and uncontrolled choices survive owner prop updates. The first trigger after release collapses the same Sider when repeating either the previous owner state or a rejected request. The original onCollapse completes the action after onBreakpoint replaces or clears callbacks, changes the media query, accepts the value, or unmounts Sider. Svelte binding cases verify rejection, early acceptance without duplicate writes, and completion after the setter replaces or unmounts the owner. SSR applies the supplied state before media subscriptions."
         },
         {
           "id": "sider-icon-prefix",
@@ -25641,11 +25641,14 @@
           "evidence": [
             "src/lib/segmented/Segmented.svelte",
             "tests/reference/ant-design-segmented-owner-reference.json",
+            "tests/reference/ant-design-segmented-reselect-reference.json",
             "tests/browser/fixtures/SegmentedOwnerFixture.svelte",
+            "tests/browser/fixtures/ant-design-segmented-reselect-capture.mjs",
+            "tests/browser/segmented/segmented-owner-driver.ts",
             "tests/browser/segmented/segmented-owner.spec.ts",
             "docs/reference/components/segmented.md"
           ],
-          "note": "Два одинаковых прогона UMD 6.6.8 дали 16 профилей и 57 действий. При отказе сохраняются checked, стили, FormData и исходный value для семантических callbacks. Снятие управления очищает выбор, дальнейший локальный выбор переживает обновление props и options. Function binding подтверждает запись до исходного onChange при замене props или unmount. Перестановка сохраняет фокус на доступном radio. Браузерные проверки закрепляют Svelte-контракты: один запрос на стрелку, восстановление фокуса при удалении, синхронизация checked после native reset и отказ binding при undefined."
+          "note": "Два одинаковых прогона UMD 6.6.8 дали 16 профилей и 57 действий. При отказе сохраняются checked, стили, FormData и исходный value для семантических callbacks. Снятие управления очищает выбор, дальнейший локальный выбор переживает обновление props и options. Function binding подтверждает запись до исходного onChange при замене props или unmount. Перестановка сохраняет фокус на доступном radio. Браузерные проверки закрепляют Svelte-контракты: один запрос на стрелку, восстановление фокуса при удалении, синхронизация checked после native reset и отказ binding при undefined. Two repeated release profiles verify that reselecting the previous value 0 or repeating a rejected choice updates checked, selection, and FormData with one change event. The result survives an owner update or reordered options."
         },
         {
           "id": "layout",

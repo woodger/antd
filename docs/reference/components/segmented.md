@@ -62,6 +62,10 @@ Disabled applies to all radios, and option.disabled to one. Pass disabled
 explicitly because Segmented follows Ant Design 6.6.8 and reads no
 ConfigProvider.componentDisabled.
 
+After release, selecting the previous value or repeating a rejected choice
+checks the radio and restores its entry in `FormData`.
+[React traces for repeating a choice](../../../tests/reference/ant-design-segmented-reselect-reference.json)
+
 The radiogroup contains native label, input[type=radio], and div labels. Name
 is shared by the inputs and unique between instances by default. The root has
 tabindex=0 when enabled. Native Tab also reaches the selected radio. Arrow keys
