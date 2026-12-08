@@ -66,7 +66,8 @@
         ledger.dataset.invalidConstraints = String(Number(ledger.dataset.invalidConstraints ?? 0) + 1);
       }
     }
-    return false;
+    const excluded = validPair[profile.range ? 1 : 0];
+    return Boolean(profile.excludeCandidate && dayjs.isDayjs(date) && date.isSame(excluded));
   }
 
   /** The draft event can synchronously dispose the picker before final validation. */
@@ -84,7 +85,8 @@
   }
 
   function formatDate(date: Dayjs) {
-    return date.isValid() ? date.format('YYYY-MM-DD') : 'Unavailable';
+    return date.isValid() ? date.format('YYYY-MM-DD')
+      : profile.customFormat === 'empty' ? '' : 'Unavailable';
   }
 
   function formatOpaqueDate(date: OpaquePickerDate) {
@@ -94,6 +96,7 @@
 
   const shared = {
     defaultOpen: !profile.replaceValue, needConfirm: true,
+    inputReadOnly: profile.readOnly,
     disabledDate, onCalendarChange, onChange, onOpenChange
   };
 </script>
@@ -114,7 +117,7 @@
         {:else if profile.range}
           <RangePicker {...shared} order={false} defaultValue={defaults}
             value={profile.replaceValue ? ownerValue : undefined} defaultPickerValue={rangeView}
-            presets={rangePresets} picker={profile.week ? 'week' : 'date'}
+            presets={rangePresets} picker={profile.picker}
             showTime={profile.datetime} allowEmpty={profile.emptyEnd ? [false, true] : undefined}
             disabled={profile.disabledStart ? [true, false] : undefined}
             format={profile.customFormat ? formatDate : undefined} />
@@ -128,7 +131,8 @@
           <TimePicker {...shared} defaultValue={first}
             defaultPickerValue={scalarView} presets={scalarPresets} />
         {:else}
-          <DatePicker {...shared} defaultValue={first}
+          <DatePicker {...shared} defaultValue={first} format={profile.customFormat ? formatDate : undefined}
+            value={profile.replaceValue ? ownerValue[0] : undefined}
             defaultPickerValue={scalarView} presets={scalarPresets} />
         {/if}
       </section>

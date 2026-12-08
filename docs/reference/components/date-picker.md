@@ -274,6 +274,10 @@ and reports `aria-invalid="true"` for as long as it remains invalid.
 clear. As in Ant Design, mask keys can change segments even when
 readonly. `allowClear` defaults to `true`.
 
+A read-only editor reports `aria-invalid="true"` for a date rejected by
+the adapter or picker constraints, including when its formatter returns
+an empty string. [Read-only validation measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
+
 A changed, nonempty draft in a plain editor requests the panel before
 the new value is parsed. Each input event uses its initiating format.
 If opening changes the format, the draft callback and displayed value

@@ -9079,9 +9079,10 @@
             "tests/browser/fixtures/ant-design-picker-invalid-value-capture.mjs",
             "tests/reference/ant-design-picker-invalid-value-reference.json",
             "tests/browser/picker/picker-invalid-value.spec.ts",
+            "tests/package/picker/date-picker.ssr.test.ts",
             "tests/package/picker/range-picker.ssr.test.ts"
           ],
-          "note": "Two matching Ant Design 6.6.8 captures cover 18 profiles across the date and time picker families. Invalid values pass through the configured formatter and calendar callback. Range validation rejects an invalid enabled endpoint, including with order=false, while skipping disabled endpoints. Without an explicit view date, the native single and range calendars keep valid cells and accept a replacement selection. Both upstream invalid-cell and constraint-call counts remain in the raw measurements. SSR distinguishes a missing endpoint from an invalid date."
+          "note": "Two matching Ant Design 6.6.8 captures cover 26 profiles across the date and time picker families. Invalid values pass through the configured formatter and calendar callback. Range validation rejects an invalid enabled endpoint, including with order=false, while skipping disabled endpoints. Read-only editors report validation of the selection through aria-invalid, including empty formatter output and dates excluded by disabledDate. The server preserves the distinction between missing and invalid dates. Without an explicit view date, the native single and range calendars keep valid cells and accept a replacement selection. Both upstream invalid-cell and constraint-call counts remain in the raw measurements."
         },
         {
           "id": "render-hooks",

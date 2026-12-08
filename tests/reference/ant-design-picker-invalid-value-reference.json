@@ -46,6 +46,14 @@
             "2024-06-14",
             "2024-06-26"
           ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            false,
+            false
+          ],
           "tags": [],
           "open": false,
           "mounted": true,
@@ -94,6 +102,14 @@
             "Invalid Date",
             "2024-06-26"
           ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            true,
+            false
+          ],
           "tags": [],
           "open": true,
           "mounted": true,
@@ -132,6 +148,14 @@
             "Invalid Date",
             "2024-06-26"
           ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            true,
+            false
+          ],
           "tags": [],
           "open": true,
           "mounted": true,
@@ -158,6 +182,14 @@
           "fields": [
             "2024-06-14",
             "2024-06-26"
+          ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            false,
+            false
           ],
           "tags": [],
           "open": false,
@@ -224,6 +256,14 @@
             "2024-06-14",
             "Invalid Date"
           ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            false,
+            true
+          ],
           "tags": [],
           "open": true,
           "mounted": true,
@@ -250,6 +290,14 @@
           "fields": [
             "2024-06-14",
             "2024-06-26"
+          ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            false,
+            false
           ],
           "tags": [],
           "open": false,
@@ -311,6 +359,14 @@
             "Invalid Date",
             ""
           ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            true,
+            false
+          ],
           "tags": [],
           "open": true,
           "mounted": true,
@@ -348,6 +404,14 @@
           "fields": [
             "Invalid Date",
             "2024-06-26"
+          ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            true,
+            false
           ],
           "tags": [],
           "open": false,
@@ -397,6 +461,14 @@
             "2024-06-14 08:00:00",
             "Invalid Date"
           ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            false,
+            true
+          ],
           "tags": [],
           "open": true,
           "mounted": true,
@@ -429,6 +501,14 @@
           "fields": [
             "2024-24th",
             "Invalid Date"
+          ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            false,
+            true
           ],
           "tags": [],
           "open": true,
@@ -463,6 +543,14 @@
             "08:00:00",
             "Invalid Date"
           ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            false,
+            true
+          ],
           "tags": [],
           "open": true,
           "mounted": true,
@@ -496,6 +584,14 @@
             "Unavailable",
             "2024-06-26"
           ],
+          "readOnly": [
+            true,
+            true
+          ],
+          "invalid": [
+            true,
+            false
+          ],
           "tags": [],
           "open": true,
           "mounted": true,
@@ -527,10 +623,292 @@
       ]
     },
     {
+      "id": "range-read-only",
+      "frames": [
+        {
+          "fields": [
+            "2024-06-14",
+            "Invalid Date"
+          ],
+          "readOnly": [
+            true,
+            true
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "tags": [],
+          "open": true,
+          "mounted": true,
+          "confirmDisabled": false,
+          "calendarCells": 84,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-14 08:00:00",
+                "invalid"
+              ],
+              [
+                "2024-06-14",
+                "Invalid Date"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-14",
+            "2024-06-26"
+          ],
+          "readOnly": [
+            true,
+            true
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "tags": [],
+          "open": false,
+          "mounted": true,
+          "confirmDisabled": null,
+          "calendarCells": 0,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-14 08:00:00",
+                "invalid"
+              ],
+              [
+                "2024-06-14",
+                "Invalid Date"
+              ],
+              "start"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-14 08:00:00",
+                "2024-06-26 16:00:00"
+              ],
+              [
+                "2024-06-14",
+                "2024-06-26"
+              ],
+              "end"
+            ],
+            [
+              "change",
+              [
+                "2024-06-14 08:00:00",
+                "2024-06-26 16:00:00"
+              ],
+              [
+                "2024-06-14",
+                "2024-06-26"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "range-empty-format",
+      "frames": [
+        {
+          "fields": [
+            "",
+            "2024-06-26"
+          ],
+          "readOnly": [
+            true,
+            true
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "tags": [],
+          "open": true,
+          "mounted": true,
+          "confirmDisabled": true,
+          "calendarCells": 84,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              [
+                "invalid",
+                "2024-06-26 16:00:00"
+              ],
+              [
+                "",
+                "2024-06-26"
+              ],
+              "start"
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-14",
+            "2024-06-26"
+          ],
+          "readOnly": [
+            true,
+            true
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "tags": [],
+          "open": false,
+          "mounted": true,
+          "confirmDisabled": null,
+          "calendarCells": 0,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              [
+                "invalid",
+                "2024-06-26 16:00:00"
+              ],
+              [
+                "",
+                "2024-06-26"
+              ],
+              "start"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-14 08:00:00",
+                "2024-06-26 16:00:00"
+              ],
+              [
+                "2024-06-14",
+                "2024-06-26"
+              ],
+              "start"
+            ],
+            [
+              "change",
+              [
+                "2024-06-14 08:00:00",
+                "2024-06-26 16:00:00"
+              ],
+              [
+                "2024-06-14",
+                "2024-06-26"
+              ]
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "level": "error",
+          "content": "Warning: Invalidate date pass to `value` or `defaultValue`."
+        }
+      ]
+    },
+    {
+      "id": "month-range-format",
+      "frames": [
+        {
+          "fields": [
+            "2024-06-14",
+            "Unavailable"
+          ],
+          "readOnly": [
+            true,
+            true
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "tags": [],
+          "open": true,
+          "mounted": true,
+          "confirmDisabled": false,
+          "calendarCells": 24,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-14 08:00:00",
+                "invalid"
+              ],
+              [
+                "2024-06-14",
+                "Unavailable"
+              ],
+              "start"
+            ]
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "range-excluded-value",
+      "frames": [
+        {
+          "fields": [
+            "2024-06-14",
+            "2024-06-26"
+          ],
+          "readOnly": [
+            true,
+            true
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "tags": [],
+          "open": false,
+          "mounted": true,
+          "confirmDisabled": null,
+          "calendarCells": 0,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": []
+        }
+      ],
+      "warnings": []
+    },
+    {
       "id": "range-unmount",
       "frames": [
         {
           "fields": [],
+          "readOnly": [],
+          "invalid": [],
           "tags": [],
           "open": false,
           "mounted": false,
@@ -564,6 +942,14 @@
             "2024-06-14",
             "Invalid Date"
           ],
+          "readOnly": [
+            false,
+            false
+          ],
+          "invalid": [
+            false,
+            true
+          ],
           "tags": [],
           "open": false,
           "mounted": true,
@@ -583,6 +969,14 @@
           "fields": [
             "2024-06-14",
             "Unavailable"
+          ],
+          "readOnly": [
+            true,
+            true
+          ],
+          "invalid": [
+            false,
+            true
           ],
           "tags": [],
           "open": true,
@@ -616,6 +1010,12 @@
           "fields": [
             "Invalid Date"
           ],
+          "readOnly": [
+            false
+          ],
+          "invalid": [
+            true
+          ],
           "tags": [],
           "open": true,
           "mounted": true,
@@ -647,6 +1047,12 @@
           "fields": [
             "Invalid Date"
           ],
+          "readOnly": [
+            false
+          ],
+          "invalid": [
+            true
+          ],
           "tags": [],
           "open": true,
           "mounted": true,
@@ -666,6 +1072,12 @@
         {
           "fields": [
             "2024-06-14"
+          ],
+          "readOnly": [
+            false
+          ],
+          "invalid": [
+            false
           ],
           "tags": [],
           "open": false,
@@ -707,11 +1119,276 @@
       ]
     },
     {
+      "id": "single-read-only",
+      "frames": [
+        {
+          "fields": [
+            "Invalid Date"
+          ],
+          "readOnly": [
+            true
+          ],
+          "invalid": [
+            true
+          ],
+          "tags": [],
+          "open": true,
+          "mounted": true,
+          "confirmDisabled": true,
+          "calendarCells": 42,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              "invalid",
+              "Invalid Date",
+              null
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-14"
+          ],
+          "readOnly": [
+            true
+          ],
+          "invalid": [
+            false
+          ],
+          "tags": [],
+          "open": false,
+          "mounted": true,
+          "confirmDisabled": null,
+          "calendarCells": 0,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              "invalid",
+              "Invalid Date",
+              null
+            ],
+            [
+              "calendar",
+              "2024-06-14 08:00:00",
+              "2024-06-14",
+              null
+            ],
+            [
+              "change",
+              "2024-06-14 08:00:00",
+              "2024-06-14"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "level": "error",
+          "content": "Warning: Invalidate date pass to `value` or `defaultValue`."
+        }
+      ]
+    },
+    {
+      "id": "single-custom-format",
+      "frames": [
+        {
+          "fields": [
+            "Unavailable"
+          ],
+          "readOnly": [
+            true
+          ],
+          "invalid": [
+            true
+          ],
+          "tags": [],
+          "open": true,
+          "mounted": true,
+          "confirmDisabled": true,
+          "calendarCells": 42,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              "invalid",
+              "Unavailable",
+              null
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-14"
+          ],
+          "readOnly": [
+            true
+          ],
+          "invalid": [
+            false
+          ],
+          "tags": [],
+          "open": false,
+          "mounted": true,
+          "confirmDisabled": null,
+          "calendarCells": 0,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              "invalid",
+              "Unavailable",
+              null
+            ],
+            [
+              "calendar",
+              "2024-06-14 08:00:00",
+              "2024-06-14",
+              null
+            ],
+            [
+              "change",
+              "2024-06-14 08:00:00",
+              "2024-06-14"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "level": "error",
+          "content": "Warning: Invalidate date pass to `value` or `defaultValue`."
+        }
+      ]
+    },
+    {
+      "id": "single-empty-format",
+      "frames": [
+        {
+          "fields": [
+            ""
+          ],
+          "readOnly": [
+            true
+          ],
+          "invalid": [
+            true
+          ],
+          "tags": [],
+          "open": true,
+          "mounted": true,
+          "confirmDisabled": true,
+          "calendarCells": 42,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              "invalid",
+              "",
+              null
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-14"
+          ],
+          "readOnly": [
+            true
+          ],
+          "invalid": [
+            false
+          ],
+          "tags": [],
+          "open": false,
+          "mounted": true,
+          "confirmDisabled": null,
+          "calendarCells": 0,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": [
+            [
+              "calendar",
+              "invalid",
+              "",
+              null
+            ],
+            [
+              "calendar",
+              "2024-06-14 08:00:00",
+              "2024-06-14",
+              null
+            ],
+            [
+              "change",
+              "2024-06-14 08:00:00",
+              "2024-06-14"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "level": "error",
+          "content": "Warning: Invalidate date pass to `value` or `defaultValue`."
+        }
+      ]
+    },
+    {
+      "id": "single-excluded-value",
+      "frames": [
+        {
+          "fields": [
+            "2024-06-14"
+          ],
+          "readOnly": [
+            true
+          ],
+          "invalid": [
+            true
+          ],
+          "tags": [],
+          "open": false,
+          "mounted": true,
+          "confirmDisabled": null,
+          "calendarCells": 0,
+          "invalidCells": 0,
+          "invalidConstraints": 0,
+          "events": []
+        }
+      ],
+      "warnings": []
+    },
+    {
       "id": "single-clock",
       "frames": [
         {
           "fields": [
             "Invalid Date"
+          ],
+          "readOnly": [
+            false
+          ],
+          "invalid": [
+            true
           ],
           "tags": [],
           "open": true,
@@ -743,6 +1420,12 @@
         {
           "fields": [
             "2024-06-12,2024-06-25,Invalid Date"
+          ],
+          "readOnly": [
+            true
+          ],
+          "invalid": [
+            false
           ],
           "tags": [
             "2024-06-12",
@@ -787,6 +1470,12 @@
           "fields": [
             "08:00:00,16:00:00,Invalid Date"
           ],
+          "readOnly": [
+            true
+          ],
+          "invalid": [
+            false
+          ],
           "tags": [
             "08:00:00",
             "16:00:00",
@@ -827,5 +1516,14 @@
   "serverFields": [
     "",
     "Invalid Date"
-  ]
+  ],
+  "serverInvalid": {
+    "single": [
+      true
+    ],
+    "range": [
+      false,
+      true
+    ]
+  }
 }

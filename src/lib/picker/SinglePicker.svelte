@@ -321,8 +321,10 @@
   let invalid = $derived(
     time
       ? !!draft && !valid(draft) || invalidTimeInput
-      : text !== '' && !valid(dateEditorValidationValue()) && !readOnly
+      : !readOnly && text !== '' && !valid(dateEditorValidationValue())
   );
+  // A read-only formatter can hide the text of an invalid date.
+  let reportedInvalid = $derived(!time && readOnly ? draft !== null && !valid(draft) : invalid);
   let clockFormat = $derived(typeof rootTimeProps?.showTime === 'object'
     ? rootTimeProps.showTime?.format : undefined);
   let clock = $derived(time ? timePickerClock(
@@ -1724,7 +1726,7 @@
     const previousEscape = escapeEditor;
     const calendarText = !time && draftSource === 'input' && !readOnly
       ? formatPicker(draft, actualLocale.locale, formats) : undefined;
-    escapeEditor = previousEscape ?? { text: displayText, invalid, calendarText };
+    escapeEditor = previousEscape ?? { text: displayText, invalid: reportedInvalid, calendarText };
     try {
       if (time) {
         timeInteraction.trigger(0, 'esc');
@@ -1866,7 +1868,7 @@
   function editorAttributes(): DatePickerEditorAttributes {
     const nativeAttributes: object = attributes;
     const describedBy = [attributes['aria-describedby'], field?.describedBy].filter(Boolean);
-    const editorInvalid = escapeEditor?.invalid ?? invalid;
+    const editorInvalid = escapeEditor?.invalid ?? reportedInvalid;
     return {
       ...nativeAttributes,
       ...pickerEditorServerAutofocus(autofocusRequest),

@@ -124,6 +124,8 @@ An adapter-invalid preset endpoint is formatted and reported in
 submission and keeps the popup open. Validation skips disabled fields,
 and `allowEmpty` continues to govern missing values. Without an explicit
 view date, the calendar stays usable after an invalid selection.
+In read-only mode, `aria-invalid` follows each endpoint's date even if
+the formatter displays an empty string for it.
 [Invalid value measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
 
 ShowNow defaults to off for ranges.

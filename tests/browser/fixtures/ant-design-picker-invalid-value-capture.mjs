@@ -73,14 +73,16 @@ async function mount(page, scripts, profile) {
       if (recordValue(value) === 'invalid') {
         log.dataset.invalidConstraints = String(Number(log.dataset.invalidConstraints ?? 0) + 1);
       }
-      return false;
+      const excluded = validPair[profile.range ? 1 : 0];
+      return Boolean(profile.excludeCandidate && !adapter && value.isSame(excluded));
     }
 
     /** Makes formatter calls for invalid dates visible in the displayed value and events. */
     function format(value) {
       if (adapter) return adapter.isValidate(value)
         ? adapter.locale.format('en_US', value, 'YYYY-MM-DD') : 'Unavailable';
-      return value.isValid() ? value.format('YYYY-MM-DD') : 'Unavailable';
+      return value.isValid() ? value.format('YYYY-MM-DD')
+        : profile.customFormat === 'empty' ? '' : 'Unavailable';
     }
 
     /** Supplies either a controlled replacement or a preset for the same invalid value. */
@@ -90,16 +92,17 @@ async function mount(page, scripts, profile) {
       const preset = profile.emptyEnd ? () => target : target;
 
       return h(antd.ConfigProvider, { theme: { token: { motion: false } } },
-        profile.replaceValue ? h('button', { onClick: () => setValue(pair) }, 'Replace value') : null,
+        profile.replaceValue ? h('button', { onClick: () => setValue(target) }, 'Replace value') : null,
         mounted ? h('section', { id: 'invalid-picker-host' }, h(Picker, {
           defaultValue: initial,
           ...(profile.replaceValue ? { value } : {}),
           ...(profile.unpinned ? {} : { defaultPickerValue: profile.range ? [first, last] : first }),
           defaultOpen: !profile.replaceValue,
           needConfirm: true,
+          inputReadOnly: profile.readOnly,
           ...(profile.range ? { order: false } : {}),
           ...(profile.multiple ? { multiple: true } : {}),
-          ...(profile.week ? { picker: 'week' } : {}),
+          ...(profile.picker ? { picker: profile.picker } : {}),
           ...(profile.datetime ? { showTime: true } : {}),
           ...(profile.customFormat || profile.generated ? { format } : {}),
           ...(profile.emptyEnd ? { allowEmpty: [false, true] } : {}),
@@ -160,10 +163,19 @@ async function capture(browser, scripts) {
 function captureServer() {
   const context = createAntDesignReactServerContext();
   const fields = runInContext(String.raw`JSON.stringify((() => {
-    const body = ReactDOMServer.renderToString(React.createElement(antd.DatePicker.RangePicker, {
-      value: [null, dayjs(NaN)], allowEmpty: true
-    }));
-    return [...body.matchAll(/<input[^>]* value="([^"]*)"/g)].map(match => match[1]);
+    const invalid = dayjs(NaN);
+    const render = (Picker, props) => ReactDOMServer.renderToString(React.createElement(Picker, props));
+    const range = render(antd.DatePicker.RangePicker, {
+      value: [null, invalid], allowEmpty: true, inputReadOnly: true
+    });
+    const single = render(antd.DatePicker, { value: invalid, format: () => '' });
+    const invalidEditors = html => (html.match(/<input\b[^>]*>/g) ?? [])
+      .map(field => field.includes('aria-invalid="true"'));
+
+    return {
+      serverFields: [...range.matchAll(/<input[^>]* value="([^"]*)"/g)].map(match => match[1]),
+      serverInvalid: { single: invalidEditors(single), range: invalidEditors(range) }
+    };
   })())`, context);
   return JSON.parse(fields);
 }
@@ -175,13 +187,13 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXE
 try {
   const cases = await capture(browser, scripts);
   assert.deepEqual(await capture(browser, scripts), cases);
-  const serverFields = captureServer();
-  assert.deepEqual(captureServer(), serverFields);
+  const server = captureServer();
+  assert.deepEqual(captureServer(), server);
   const reference = {
     ...antDesignReactReference, rcPicker: '1.12.2', viewport, time: time.toISOString(),
     browser: browser.version(), repeat: 2
   };
-  writeFileSync(output, JSON.stringify({ reference, cases, serverFields }, null, 2) + '\n');
+  writeFileSync(output, JSON.stringify({ reference, cases, ...server }, null, 2) + '\n');
 }
 finally {
   await browser.close();

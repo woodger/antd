@@ -1907,6 +1907,18 @@
           ))
       );
   }
+
+  /** Reports restrictions on the selected endpoint without parsing a read-only label. */
+  function readOnlyDateInvalid(index: number) {
+    const date = calendar[index];
+    if (!date) {
+      return false;
+    }
+
+    return !fields.isValidate(date)
+      || invalidCalendarDate(date, index, undefined, picker, true, liveDateRestrictions);
+  }
+
   function editorInput(index: number, event: PickerEditorEvent<Event>) {
     if (!maskInputs[index].nativeInput(event)) {
       inputChange(index, event.currentTarget.value);
@@ -2021,8 +2033,9 @@
     const fieldId = index === 0
       ? typeof id === 'string' ? id : id?.start ?? field?.id
       : typeof id === 'object' ? id.end : undefined;
-    const invalid = inputInvalid(index);
-    const editorInvalid = escapeEditors?.invalid[index] ?? invalid;
+    const inputError = inputInvalid(index);
+    const editorInvalid = escapeEditors?.invalid[index]
+      ?? (!time && readOnly ? readOnlyDateInvalid(index) : inputError);
     return {
       ...nativeAttributes,
       ...pickerEditorServerAutofocus(editorAutofocus(index)),
@@ -2053,7 +2066,7 @@
       oninput: event => editorInput(index, event),
       onclick: editorClick,
       onfocus: event => editorFocus(index, event),
-      onblur: event => editorBlur(index, event, invalid),
+      onblur: event => editorBlur(index, event, inputError),
       onkeydown: event => keyboard(event, index)
     };
   }

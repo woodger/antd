@@ -7,10 +7,12 @@ export interface PickerInvalidValueProfile {
   clock?: boolean;
   datetime?: boolean;
   multiple?: boolean;
-  week?: boolean;
+  picker?: 'week' | 'month';
   emptyEnd?: boolean;
   disabledStart?: boolean;
-  customFormat?: boolean;
+  customFormat?: 'label' | 'empty';
+  readOnly?: boolean;
+  excludeCandidate?: boolean;
   generated?: boolean;
   recover?: boolean;
   replaceValue?: boolean;
@@ -26,14 +28,22 @@ export const pickerInvalidValueProfiles: readonly PickerInvalidValueProfile[] = 
   { id: 'range-empty-end', range: true, invalid: 'start', emptyEnd: true },
   { id: 'range-disabled-start', range: true, invalid: 'start', disabledStart: true },
   { id: 'datetime-range', range: true, invalid: 'end', datetime: true },
-  { id: 'week-range', range: true, invalid: 'end', week: true },
+  { id: 'week-range', range: true, invalid: 'end', picker: 'week' },
   { id: 'clock-range', range: true, invalid: 'end', clock: true },
-  { id: 'range-custom-format', range: true, invalid: 'start', customFormat: true },
+  { id: 'range-custom-format', range: true, invalid: 'start', customFormat: 'label' },
+  { id: 'range-read-only', range: true, invalid: 'end', readOnly: true, recover: true },
+  { id: 'range-empty-format', range: true, invalid: 'start', customFormat: 'empty', recover: true },
+  { id: 'month-range-format', range: true, invalid: 'end', picker: 'month', customFormat: 'label' },
+  { id: 'range-excluded-value', range: true, excludeCandidate: true, readOnly: true, replaceValue: true },
   { id: 'range-unmount', range: true, invalid: 'end', unmount: true },
   { id: 'range-replace-value', range: true, invalid: 'end', replaceValue: true },
   { id: 'generated-range', range: true, invalid: 'end', generated: true },
   { id: 'single-date', invalid: 'start' },
   { id: 'single-date-unpinned', invalid: 'start', unpinned: true, recover: true },
+  { id: 'single-read-only', invalid: 'start', readOnly: true, recover: true },
+  { id: 'single-custom-format', invalid: 'start', customFormat: 'label', recover: true },
+  { id: 'single-empty-format', invalid: 'start', customFormat: 'empty', recover: true },
+  { id: 'single-excluded-value', excludeCandidate: true, readOnly: true, replaceValue: true },
   { id: 'single-clock', invalid: 'start', clock: true },
   { id: 'multiple-date', invalid: 'start', multiple: true },
   { id: 'multiple-clock', invalid: 'start', multiple: true, clock: true }
@@ -54,6 +64,8 @@ export function readInvalidPickerValue(page: Page) {
 
     return {
       fields: Array.from(inputs, input => input.value),
+      readOnly: Array.from(inputs, input => input.readOnly),
+      invalid: Array.from(inputs, input => input.getAttribute('aria-invalid') === 'true'),
       tags: Array.from(tags, tag => tag.textContent),
       open: Boolean(popup?.getClientRects().length),
       mounted: host !== null,
