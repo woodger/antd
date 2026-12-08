@@ -80,6 +80,7 @@ export interface TextAreaProps extends Omit<
   /** A stable copy of target/currentTarget, nativeEvent contains the original DOM Event. */
   onChange?: (event: TextAreaChangeEvent) => void;
   onClear?: () => void;
+  /** Reports the editor's bounding dimensions, rounded down, after an observed layout resize. */
   onResize?: (size: { width: number; height: number; }) => void;
   onFocus?: HTMLTextareaAttributes['onfocus'];
   onBlur?: HTMLTextareaAttributes['onblur'];

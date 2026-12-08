@@ -62,11 +62,17 @@ and wrapping. Vertical scrolling starts at the maxRows limit. Below it,
 overflowY is hidden. AutoSize sets resize:none. Disabling it restores authored
 styles. One hidden textarea per document reproduces upstream measurement.
 Svelte gives it native tabIndex=-1 and removes it after the last consumer.
-ResizeObserver deduplicates floor and offset sizes, calls onResize({ width, height }),
-and schedules measurement in an animation frame. Frames, observers, a mouseup
-listener, and ref bindings are cleaned up. Mousedown with manual resize:both
-marks the wrapper dirty. OnResize also preserves upstream height:auto for a
-nonempty wrapper after setting textarea.height.
+`onResize({ width, height })` follows observed layout changes. The callback
+receives bounding dimensions rounded down in a microtask. Both bounding
+and offset dimensions participate in deduplication. A CSS transform
+affects the bounds reported at the next layout resize. Text and prop updates
+apply autosize directly. Layout observations schedule follow-up measurement
+in an animation frame.
+Frames, observers, a mouseup listener, and ref bindings are cleaned up.
+[React resize comparison](../../../tests/reference/ant-design-textarea-resize-observation-reference.json)
+
+Mousedown with manual `resize: both` marks the wrapper dirty. OnResize also
+preserves upstream height:auto for a nonempty wrapper after setting textarea.height.
 
 ShowCount=true displays UTF-16 length, with two units for a surrogate pair.
 Native maxLength or maxlength stays a browser limit. Count.max overrides the

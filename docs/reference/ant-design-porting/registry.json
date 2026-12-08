@@ -12248,6 +12248,21 @@
           "note": "AutoSize/row limits, счётчик с UTF-16 length по умолчанию и custom strategy, soft count.max и opt-in exceedFormatter с IME/selection. Поддержаны native clear button/callbacks, explicit/component variants, semantic slots и textArea config. Сохранены bind:value/string, onValueChange/oninput и nativeElement=textarea. RootElement представляет внешний элемент."
         },
         {
+          "id": "textarea-resize-observation",
+          "title": "TextArea resize notifications from layout observation",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input/textarea.dom.ts",
+            "docs/reference/components/text-area.md",
+            "tests/browser/fixtures/ant-design-textarea-resize-observation-capture.mjs",
+            "tests/reference/ant-design-textarea-resize-observation-reference.json",
+            "tests/browser/input/textarea-resize-observation.spec.ts",
+            "tests/browser/input/textarea-owner.spec.ts"
+          ],
+          "note": "Two identical captures of Ant Design 6.6.8 cover eight stages each with fixed and autosize heights. Applying or removing a transform changes the bounding box without a resize callback. Changing width while scaled reports the scaled bounds. Text reflow and toggling autosize report actual layout changes and retain the focused editor. The old port emitted callbacks for both transform-only changes. The observer now captures dimensions before queuing the notification and guards delivery at unmount, while autosize updates the editor on text and configuration changes."
+        },
+        {
           "id": "input-extended",
           "title": "Input prefix/suffix, clear/count, variants, semantic slots и input config",
           "state": "supported",
