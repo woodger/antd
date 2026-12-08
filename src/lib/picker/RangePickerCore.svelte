@@ -285,7 +285,7 @@
     flushSubmit: submitField,
     resetValue: index => {
       if (index === undefined) {
-        changeCalendar(committed, escapeEditors ? 'esc' : undefined);
+        changeCalendar(committed, editorKeySnapshot?.kind === 'escape' ? 'esc' : undefined);
         submit = [...committed];
       }
       else {
@@ -453,13 +453,14 @@
     className: semantic?.classes.popup.container,
     style: semantic?.styles.popup.container
   }));
-  let escapeEditors = $state.raw<{
+  let editorKeySnapshot = $state.raw<{
+    kind: 'confirm' | 'escape';
     texts: [string, string];
     invalid: (boolean | undefined)[];
   }>();
   let displayedTexts = $derived.by(() => {
-    if (escapeEditors) {
-      return escapeEditors.texts;
+    if (editorKeySnapshot) {
+      return editorKeySnapshot.texts;
     }
 
     if (presetHover) {
@@ -2017,7 +2018,7 @@
       ? typeof id === 'string' ? id : id?.start ?? field?.id
       : typeof id === 'object' ? id.end : undefined;
     const inputError = inputInvalid(index);
-    const editorInvalid = escapeEditors?.invalid[index]
+    const editorInvalid = editorKeySnapshot?.invalid[index]
       ?? (!time && readOnly ? readOnlyDateInvalid(index) : inputError);
     return {
       ...nativeAttributes,
@@ -2109,7 +2110,7 @@
       return false;
     }
     if (event.key === 'Enter') {
-      confirmClockOnEnter(event, index, notify, maskKey);
+      withRangeEditorKey('confirm', () => confirmClockOnEnter(event, index, notify, maskKey));
       return !destroyed;
     }
     if (event.key === 'Escape') {
@@ -2117,7 +2118,8 @@
       return false;
     }
     if (event.key === 'Tab') {
-      send(active, 'keyboard-submit-weak');
+      confirmRangeOnTab(event, notify);
+      return !destroyed && !event.defaultPrevented;
     }
 
     notify?.(event);
@@ -2179,14 +2181,11 @@
       return;
     }
     if (event.key === 'Enter') {
-      confirmRangeOnEnter(event, index, notify, maskKey);
+      withRangeEditorKey('confirm', () => confirmRangeOnEnter(event, index, notify, maskKey));
       return;
     }
     if (event.key === 'Tab') {
-      if (!inputInvalid(index)) {
-        send(index, 'keyboard-submit-weak');
-      }
-      notify?.(event);
+      confirmRangeOnTab(event, notify);
       return;
     }
 
@@ -2215,17 +2214,24 @@
       focused = true;
       applyRangeAction(index, 'field-switch');
     }
-    if (!destroyed && (!maskKey || maskKey.enterValid) && !inputInvalid(index)) {
-      const text = event.currentTarget.value;
-      const validText = maskKey?.enterValid
-        || text !== '' && (opened || parseFieldInput(text, calendar[index]));
-      if (validText) {
-        applyRangeAction(index, 'keyboard-submit');
+    if (!destroyed) {
+      const text = maskInputs[index].value;
+      const canSubmit = maskKey ? maskKey.enterValid : parseFieldInput(text, calendar[index]) !== null;
+      if (canSubmit && !destroyed) {
+        applyRangeAction(active, 'keyboard-submit');
       }
     }
 
     completeRangeEnter(event, notify, opened);
     focusNextRangeField(heldClosed);
+  }
+
+  /** Tab confirms the last calendar draft before the browser moves focus. */
+  function confirmRangeOnTab(event: PickerEditorEvent<KeyboardEvent>, notify: typeof onKeyDown) {
+    withRangeEditorKey('confirm', () => {
+      send(active, 'keyboard-submit-weak');
+      notify?.(event);
+    });
   }
 
   /** The Enter that began in a closed editor can still request opening after owner removal. */
@@ -2240,29 +2246,35 @@
     }
   }
 
-  /** Keeps the editor text and its displayed validation during synchronous rollback. */
+  /** Reports Escape after the rollback and before requesting close. */
   function cancelRangeOnEscape(
     event: PickerEditorEvent<KeyboardEvent>, index: number, notify: typeof onKeyDown
   ) {
     const close = captureClose();
-    const previous = escapeEditors;
-    if (!previous) {
-      const invalid = inputs().map(editor =>
-        editor && editor.getAttribute('aria-invalid') === 'true');
-      escapeEditors = { texts: displayedTexts, invalid };
-    }
-
-    try {
+    withRangeEditorKey('escape', () => {
       send(index, 'esc');
       notify?.(event);
-    }
-    finally {
-      escapeEditors = previous;
-    }
+    });
 
     event.preventDefault();
     event.stopPropagation();
     completeClose(close);
+  }
+
+  /** Keeps the initiating editor readable during synchronous owner replacement or rollback. */
+  function withRangeEditorKey(kind: 'confirm' | 'escape', handle: () => void) {
+    const previous = editorKeySnapshot;
+    const texts = previous?.texts ?? displayedTexts;
+    const invalid = previous?.invalid ?? inputs().map(editor =>
+      editor && editor.getAttribute('aria-invalid') === 'true');
+    editorKeySnapshot = { kind, texts, invalid };
+
+    try {
+      handle();
+    }
+    finally {
+      editorKeySnapshot = previous;
+    }
   }
 
   /** Clearing the selection cannot reopen the panel through the selector. */

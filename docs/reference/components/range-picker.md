@@ -44,6 +44,20 @@ for datetime. Unconfirmed changes are discarded. Controlled value and open
 can decline proposed changes. Releasing `open` closes the panel and settles the
 active endpoint by the normal close rules.
 
+Enter requires parseable text in the editor. The complete range is checked
+against the selection restrictions when it is submitted. Tab confirms the
+active endpoint's last parsed draft before native focus moves, even if the
+current text is unfinished. It can also confirm an endpoint that allows an
+empty value. A synchronous owner update can replace the range or close the
+panel during submission. The initiating `onKeyDown` still reads the text
+that was in the editor when the key was pressed.
+
+With `needConfirm` and a required empty start, a rejected Tab move restores
+the empty field in Svelte. React 6.6.8 keeps the unfinished text until focus
+leaves the picker. With controlled `open={false}`, the Svelte focus handoff
+can issue a separate open request.
+[Range keyboard measurements](../../../tests/reference/ant-design-picker-range-editor-actions-reference.json)
+
 Keeping `open={true}` after `onOpenChange(false)` preserves the current preview.
 A valid preset selection can update the range while the owner keeps the panel
 open. The preview clears on actual close, revealing the selected values.

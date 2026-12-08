@@ -9689,6 +9689,21 @@
           "note": "The repeated capture adds 32 profiles for erased or unfinished input, parsed but restricted dates, hidden time, and explicit clear. Enter requires parseable text. Tab submits the current eligible calendar draft and leaves the field to native focus. The Svelte calendar remains focusable while a controlled owner keeps it open. React moves focus outside in the recorded held-open case and requests closure again on blur. Svelte clears the parse error when a formatted date replaces unfinished input. The clear button targets the current draft, and rejecting a clear can restore the accepted date on actual close. The native replay also verifies Escape from the panel after erasing the field."
         },
         {
+          "id": "range-editor-keyboard-confirmation",
+          "title": "Range draft confirmation and the initiating keyboard event",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-range-editor-actions-capture.mjs",
+            "tests/reference/ant-design-picker-range-editor-actions-reference.json",
+            "tests/browser/picker/picker-range-editor-actions.spec.ts",
+            "docs/reference/components/range-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "Two matching React 6.6.8 captures cover 32 date, datetime, generated, and clock range profiles. Tab confirms the last parsed draft or an allowed empty endpoint. Enter requires parseable text, and submission checks the full selection. The key reports the initiating text through synchronous replacement, closure, and removal. The Svelte replay clears stale validation when text is replaced. A rejected Tab move from a required empty start restores the empty field in Svelte before focus returns. A controlled closed range can issue a separate open request from the Svelte focus handoff."
+        },
+        {
           "id": "range-editor-validation",
           "title": "Validation of preserved date range text",
           "state": "supported",

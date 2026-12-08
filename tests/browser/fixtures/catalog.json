@@ -2448,6 +2448,11 @@
     "root": "picker-editor-submission-fixture"
   },
   {
+    "id": "picker-range-editor-actions",
+    "module": "./PickerRangeEditorActionsFixture.svelte",
+    "root": "picker-range-editor-actions"
+  },
+  {
     "id": "color-picker-theme",
     "module": "./ColorPickerThemeFixtures.svelte",
     "root": "color-picker-theme-fixture"

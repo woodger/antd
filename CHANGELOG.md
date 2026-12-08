@@ -82,6 +82,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Restore the accepted date after a rejected keyboard submission when the picker actually closes.
 - Keep the DatePicker selection when Enter is pressed on erased text and submit the calendar draft on Tab.
 - Expose the clear button for a typed calendar draft and report rollback after a rejected clear.
+- Confirm the last parsed range draft on Tab and keep the initiating editor text through synchronous keyboard callbacks.
 - Keep a range preview visible when the owner keeps a controlled picker open after a close request.
 - Apply the ConfigProvider CSP nonce to Tour scroll locks and update it during an open tour.
 - Keep Upload error tooltips next to their file rows, including custom `itemRender` wrappers.

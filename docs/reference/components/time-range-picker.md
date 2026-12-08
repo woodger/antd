@@ -46,6 +46,9 @@ that choice can reopen the second panel as in upstream useFocusLock.
 process confirmation before reporting the key. The final confirmation can
 emit `onChange` and request closure before the initiating key handler runs,
 including when the owner replaces the handler or removes the picker.
+The key handler reads the initiating editor text even if the owner changes
+the accepted range or visibility synchronously. Enter requires parseable
+text. Tab confirms the current clock draft before native focus moves.
 Escape publishes the rollback, reports the key with both editors' draft text
 and validation, and requests closure. A synchronous change to the owner can
 restore one endpoint while the neighboring endpoint keeps its own error.
@@ -57,6 +60,7 @@ The native input's `onkeydown` takes precedence when supplied and can cancel
 the picker action itself.
 Keys during composition are reported without confirming or closing the range.
 [React keyboard measurements](../../../tests/reference/ant-design-time-range-keyboard-reference.json)
+[Range editor measurements](../../../tests/reference/ant-design-picker-range-editor-actions-reference.json)
 [Range Escape validation measurements](../../../tests/reference/ant-design-range-escape-validation-reference.json)
 
 Outside dismissal settles a typed endpoint after the clock panel closes.
