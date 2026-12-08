@@ -3666,6 +3666,24 @@
           "note": "Как rc-trigger 3.10.1, pointer leave запрашивает закрытие при наличии hover без contextMenu. Внешне открытое меню с click или пустым массивом trigger сохраняет видимость и не вызывает onOpenChange при уходе указателя. Задержки и закрытие contextMenu описаны в placement-and-context. Two matching Ant Design 6.6.8 captures record 45 states across eleven profiles. A portaled Select inside popupRender belongs to the parent hover and outside press boundary. On return to the trigger, a zero-delay departure requests closing before entry requests opening. A rejected close retains the panel and receives just the close request. A delayed enter leaves the panel closed until its deadline, and entry cancels a delayed close. The profiles include a shared shadow root and the corresponding departure from the main panel."
         },
         {
+          "id": "delegated-trigger-actions",
+          "title": "Dropdown independent show and hide actions and focus delays",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/dropdown/dropdown.engine.ts",
+            "src/lib/dropdown/dropdown.types.ts",
+            "src/lib/tabs/tabs-more.engine.ts",
+            "tests/browser/fixtures/ant-design-dropdown-trigger-actions-capture.mjs",
+            "tests/browser/fixtures/ant-design-dropdown-trigger-actions-reference.json",
+            "tests/browser/dropdown/dropdown-trigger-actions.spec.ts",
+            "tests/package/dropdown/dropdown-trigger-actions.ssr.test.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Ant Design 6.6.8 forwards showAction, hideAction, focusDelay and blurDelay through rc-dropdown 1.0.3 to rc-trigger 3.10.1. Two matching UMD runs cover 13 profiles and 74 frames, including independent fallbacks, empty action lists, context-menu toggle, touch, delayed focus and blur, current listeners, unmount, and controlled duplicate hover requests. Dropdown and Tabs More share action resolution. Svelte preserves native keyboard navigation and returns focus to the trigger when a focused popup closes. SSR starts no trigger timers."
+        },
+        {
           "id": "hover-touch-fallback",
           "title": "Touch fallback for a hover-only trigger",
           "state": "supported",

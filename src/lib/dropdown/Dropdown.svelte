@@ -27,16 +27,12 @@
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getTooltipDelay, type TooltipPosition } from '../tooltip/tooltip.engine';
   import {
-    dropdownSemantics, getDropdownMatch, getDropdownMotionName, getDropdownSlideDirection,
-    isDropdownMenuKey
+    dropdownSemantics, getDropdownActions, getDropdownMatch, getDropdownMotionName,
+    getDropdownSlideDirection, isDropdownMenuKey
   } from './dropdown.engine';
   import type { DropdownMenuContext, DropdownMenuView } from './dropdown-menu-context';
   import { useMenuMotion } from '../menu/menu-motion.svelte';
-  import type {
-    DropdownOpenChangeInfo,
-    DropdownProps,
-    DropdownTrigger
-  } from './dropdown.types';
+  import type { DropdownOpenChangeInfo, DropdownProps } from './dropdown.types';
 
   let {
     open = $bindable<boolean | undefined>(),
@@ -57,6 +53,10 @@
     defaultOpen = false,
     onOpenChange,
     trigger = ['hover'],
+    showAction,
+    hideAction,
+    focusDelay,
+    blurDelay,
     autoFocus = false,
     disabled,
     placement,
@@ -127,6 +127,7 @@
   let pending: ReturnType<typeof setTimeout> | undefined;
   let focusPending: 'first' | 'last' | null = null;
   let hovered = false;
+  let touched = false;
   let returningFromPortal = false;
   const hoveredSurfaces = new Set<HTMLElement>();
   const nestedPopups = new Set<HTMLElement>();
@@ -149,13 +150,17 @@
   let resolvedDisabled = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
   let visible = $derived(!resolvedDisabled && isOpen);
   const expanded = $derived(visible && shown);
-  const contextMenuTrigger = $derived(supports('contextMenu'));
+  const contextMenuTrigger = $derived(typeof trigger === 'string'
+    ? trigger === 'contextMenu' : trigger.includes('contextMenu'));
+  const actionOverrides = $derived(showAction !== undefined || hideAction !== undefined);
+  const actions = $derived(getDropdownActions(trigger, showAction, hideAction));
+  const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   // The delegated options treat an explicitly supplied undefined as false.
   const alignPoint = $derived('alignPoint' in dropdownProps
     ? Boolean(dropdownProps.alignPoint) : contextMenuTrigger);
   const matchTriggerWidth = $derived('minOverlayWidthMatchTrigger' in dropdownProps
     ? Boolean(dropdownProps.minOverlayWidthMatchTrigger) : !alignPoint);
-  const dismissOnPointScroll = $derived(alignPoint && (contextMenuTrigger || supports('click')));
+  const dismissOnPointScroll = $derived(alignPoint && clickToHide);
   const requestedContent = $derived({ renderer: popupRender, hasMenu: Boolean(menu?.items) });
   let acceptedContent = $state.raw<typeof requestedContent>();
   const content = $derived(visible || !acceptedContent ? requestedContent : acceptedContent);
@@ -403,7 +408,7 @@
       get sourceAlign() { return align; },
       get builtinPlacements() { return builtinPlacements; },
       get alignPoint() { return alignPoint; },
-      get outsideEvents() { return contextMenuTrigger ? 'mouse' : 'pointer'; },
+      get outsideEvents() { return actionOverrides || contextMenuTrigger ? 'mouse' : 'pointer'; },
       get interactive() { return visible; },
       pauseAlignment: () => leaving || popupMotion.state.step === 'start'
         || popupMotion.state.step === 'active',
@@ -494,7 +499,7 @@
 
   $effect(() => {
     const surface = popup;
-    if (!surface || !expanded || contextMenuTrigger || !supports('hover')) {
+    if (!surface || !expanded || !actions.hide.has('hover')) {
       return;
     }
 
@@ -518,10 +523,6 @@
   // For prepare, the browser measures the original panel size before scaling begins.
   function preparePopup() {
     popupConnection?.forceAlign();
-  }
-
-  function supports(kind: DropdownTrigger) {
-    return typeof trigger === 'string' ? trigger === kind : trigger.includes(kind);
   }
 
   function updatePlacement(position: TooltipPosition) {
@@ -579,7 +580,7 @@
 
   function wanted() {
     return !dismissed && (clicked || menuFocused || hoveredSurfaces.size > 0
-      || hovered && supports('hover'));
+      || hovered && actions.show.has('hover'));
   }
 
   function request(
@@ -589,6 +590,8 @@
   ) {
     cancelPending();
     const requestAnchor = anchor;
+    // The action remains queued if the owner replaces its options before the timer fires.
+    const independentAction = actionOverrides;
     // hover combined with contextMenu has no hideAction=hover. Leaving the trigger does not cancel the opening delay.
     const retainedHover = next && delay > 0 && contextMenuTrigger;
 
@@ -597,8 +600,9 @@
       if (!active) return;
 
       if (source === 'trigger') {
-        const canOpen = !next || !resolvedDisabled
-          && (wanted() || retainedHover && contextMenuTrigger && supports('hover'));
+        const canOpen = !next || !isTriggerDisabled()
+          && (independentAction || actionOverrides || wanted()
+            || retainedHover && contextMenuTrigger && actions.show.has('hover'));
         if (!canOpen || !requestAnchor?.isConnected || requestAnchor !== anchor) {
           return;
         }
@@ -703,6 +707,10 @@
 
   // An outside click can move focus to the same control after requesting close.
   function handleDismiss(reason: 'escape' | 'outside', target?: Node) {
+    if (reason === 'outside' && actionOverrides && !clickToHide && !actions.hide.has('touch')) {
+      return;
+    }
+
     const label = target instanceof Element ? target.closest<HTMLLabelElement>('label') : null;
     dismissedFocusTarget = target && focusedInPopup() ? label?.control ?? target : undefined;
     close(reason);
@@ -748,7 +756,7 @@
 
   function handleEnter(event: PointerEvent) {
     returningFromPortal = false;
-    if (isTriggerDisabled() || event.pointerType === 'touch') {
+    if (isTriggerDisabled() || event.pointerType === 'touch' || actionOverrides && touched) {
       return;
     }
 
@@ -756,12 +764,12 @@
   }
 
   function handleMouseReturn(event: MouseEvent) {
-    if (!returningFromPortal) {
+    if (!returningFromPortal && !actionOverrides) {
       return;
     }
 
     returningFromPortal = false;
-    if (!isTriggerDisabled()) {
+    if (!isTriggerDisabled() && !(actionOverrides && touched)) {
       enterTrigger(event);
     }
   }
@@ -769,14 +777,14 @@
   function enterTrigger(event: MouseEvent) {
     hovered = true;
     dismissed = false;
-    if (supports('hover')) {
+    if (actions.show.has('hover')) {
       rememberPointer(event);
       request(true, getTooltipDelay(mouseEnterDelay));
     }
   }
 
   function handleLeave(event: PointerEvent) {
-    if (event.pointerType === 'touch') {
+    if (event.pointerType === 'touch' || actionOverrides && touched) {
       return;
     }
 
@@ -784,22 +792,61 @@
     requestHoverClose();
   }
 
+  // The source trigger also receives compatibility mouse events at its boundaries.
+  function handleMouseLeave() {
+    if (actionOverrides && !touched) {
+      hovered = false;
+      requestHoverClose();
+    }
+  }
+
   function requestHoverClose() {
-    if (!contextMenuTrigger && supports('hover') && !wanted()) {
+    if (actions.hide.has('hover') && (actionOverrides || !wanted())) {
       request(false, getTooltipDelay(mouseLeaveDelay));
     }
   }
 
-  function handleTouchStart() {
-    if (!supports('hover') || supports('click') || isTriggerDisabled()) {
+  function handleTriggerFocus() {
+    if (!active || closing || isTriggerDisabled() || !actions.show.has('focus')) {
       return;
     }
 
-    if (visible) {
-      // With contextMenu, the click action handles dismissal after the touch.
-      if (!contextMenuTrigger) {
-        close('trigger');
+    dismissed = false;
+    request(true, getTooltipDelay(focusDelay, 0));
+  }
+
+  function handleTriggerBlur(event: FocusEvent) {
+    if (closing || !actions.hide.has('focus')
+      || event.relatedTarget instanceof Node && host?.contains(event.relatedTarget)) {
+      return;
+    }
+
+    const target = anchor;
+    const delay = getTooltipDelay(blurDelay, 0);
+    function dismissAfterBlur() {
+      if (active && !closing && target?.isConnected && target === anchor) {
+        request(false, delay);
       }
+    }
+
+    // A blur with no destination can be caused by removal of the trigger.
+    if (event.relatedTarget === null) queueMicrotask(dismissAfterBlur);
+    else dismissAfterBlur();
+  }
+
+  function handleTouchStart() {
+    const show = actions.show.has('touch');
+    const hide = actions.hide.has('touch');
+    if ((!show && !hide) || isTriggerDisabled()) {
+      return;
+    }
+
+    if (actionOverrides) touched = true;
+    if (visible && hide) {
+      close('trigger');
+      return;
+    }
+    if (visible || !show) {
       return;
     }
 
@@ -816,14 +863,20 @@
       return;
     }
 
-    const clickToOpen = supports('click');
+    const clickToOpen = actions.show.has('click');
+    if (actionOverrides) {
+      if (visible && clickToHide) close('trigger');
+      else if (!visible && clickToOpen) openFromClick(event);
+      if (active && (clickToOpen || clickToHide)) touched = false;
+      return;
+    }
     if (contextMenuTrigger) {
       // A regular click closes a contextMenu panel even without trigger=click.
       if (visible) close('trigger');
       else if (clickToOpen) openFromClick(event);
       return;
     }
-    if (!clickToOpen && !(event.detail === 0 && supports('hover'))) return;
+    if (!clickToOpen && !(event.detail === 0 && actions.show.has('hover'))) return;
 
     if (clicked || visible && !wanted()) {
       close('trigger');
@@ -842,9 +895,14 @@
   }
 
   function handleContextMenu(event: MouseEvent) {
-    if (!contextMenuTrigger || event.defaultPrevented || isTriggerDisabled()) return;
+    if (!actions.show.has('contextMenu') || event.defaultPrevented || isTriggerDisabled()) return;
 
     event.preventDefault();
+    if (visible && actions.hide.has('contextMenu')) {
+      close('trigger');
+      return;
+    }
+
     rememberPointer(event);
     clicked = true;
     dismissed = false;
@@ -854,7 +912,7 @@
 
   function handleTriggerKeydown(event: KeyboardEvent) {
     if (event.defaultPrevented || event.isComposing || isTriggerDisabled()
-      || !visible && !supports('click') && !supports('hover')) {
+      || !visible && !actions.show.has('click') && !actions.show.has('hover')) {
       return;
     }
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
@@ -872,7 +930,12 @@
     if (!visible || event.pointerType === 'touch') return;
 
     hoveredSurfaces.add(surface);
-    cancelPending();
+    if (actionOverrides) {
+      if (actions.show.has('hover')) request(true, getTooltipDelay(mouseEnterDelay));
+    }
+    else {
+      cancelPending();
+    }
   }
 
   function leavePopup(surface: HTMLElement, event: PointerEvent) {
@@ -951,7 +1014,7 @@
     menuFocused = true;
     dismissedFocusTarget = undefined;
     leavingByTab = false;
-    cancelPending();
+    if (!actionOverrides) cancelPending();
   }
 
   function handleFocusout(event: FocusEvent) {
@@ -976,7 +1039,7 @@
     const clickedOutside = outsideTarget && next instanceof Node
       && (next.contains(outsideTarget) || outsideTarget.contains(next));
     const returnsToTrigger = next instanceof Node && host?.contains(next);
-    const keepOpen = !leavingByTab && (clickedOutside || returnsToTrigger);
+    const keepOpen = !leavingByTab && (actionOverrides || clickedOutside || returnsToTrigger);
     menuFocused = false;
     focusedMenu = undefined;
     leavingByTab = false;
@@ -1177,8 +1240,9 @@
   data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix}
   data-ant-dropdown-icon-prefix={iconPrefix} bind:this={host} id={triggerId} role="presentation"
   class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter}
-  onmouseenter={handleMouseReturn} onpointerleave={handleLeave} ontouchstart={handleTouchStart}
-  onclick={handleClick} oncontextmenucapture={handleContextMenu}
+  onmouseenter={handleMouseReturn} onpointerleave={handleLeave} onmouseleave={handleMouseLeave}
+  ontouchstart={handleTouchStart} onclick={handleClick} oncontextmenucapture={handleContextMenu}
+  onfocusin={handleTriggerFocus} onfocusout={handleTriggerBlur}
   onkeydown={handleTriggerKeydown}>{@render children()}</span>
 <NoCompactStyle>{#if rendered}
 <div data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}

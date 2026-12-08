@@ -6,9 +6,22 @@ import type {
 import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { MenuClickInfo, MenuItem, MenuItemType } from '../menu/menu.types';
+import { getTooltipActions } from '../tooltip/tooltip.engine';
+import type { TooltipTrigger } from '../tooltip/tooltip.types';
 
 const menuSlots = ['item', 'itemTitle', 'itemIcon', 'itemContent'] as const;
 const dropdownSlots = ['root', ...menuSlots] as const;
+
+/** rc-dropdown gives context-menu triggers a click-only closing action by default. */
+export function getDropdownActions(
+  trigger: TooltipTrigger | readonly TooltipTrigger[],
+  showAction?: readonly TooltipTrigger[],
+  hideAction?: readonly TooltipTrigger[]
+) {
+  const defaults = typeof trigger === 'string' ? [trigger] : trigger;
+  const hide = hideAction ?? (defaults.includes('contextMenu') ? ['click'] : undefined);
+  return getTooltipActions(defaults, showAction, hide);
+}
 
 // The first item with this key remains in the rendering list.
 export function normalizeDropdownItems<T extends DropdownMenuEntry>(items: readonly T[]): T[] {

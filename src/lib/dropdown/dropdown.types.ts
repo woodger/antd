@@ -109,6 +109,14 @@ export interface DropdownProps {
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean, info: DropdownOpenChangeInfo) => void;
   trigger?: DropdownTrigger | readonly DropdownTrigger[];
+  /** Replaces the opening actions. An empty list leaves opening to the owner. */
+  showAction?: TooltipProps['showAction'];
+  /** Replaces the closing actions. A context-menu trigger defaults to closing on click. */
+  hideAction?: TooltipProps['hideAction'];
+  /** Opening delay for a focus action in seconds. @defaultValue 0 */
+  focusDelay?: TooltipProps['focusDelay'];
+  /** Closing delay when a focus action loses focus, in seconds. @defaultValue 0 */
+  blurDelay?: TooltipProps['blurDelay'];
   /** It also focuses the menu when opened by guidance or by an external owner. */
   autoFocus?: boolean;
   disabled?: boolean;

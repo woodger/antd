@@ -68,10 +68,10 @@ fallback to the initial `defaultOpen`.
 button, hover, Escape, Tab, and outside click pass
 `source: 'trigger'`. A request uses the listener current when it
 is issued, including when a `bind:open` setter replaces that listener
-or removes Dropdown. A delayed hover reads the listener when its
-timer runs. Owner-driven `open` and closing due to `disabled` do not
-call the callback. One Escape press sends one close request, even
-when the owner rejects it.
+or removes Dropdown. A delayed hover, focus, or blur reads the listener
+when its timer runs. Owner-driven `open` and closing due to `disabled`
+do not call the callback. One Escape press sends one close request,
+even when the owner rejects it.
 
 On command selection, Dropdown reads `menu.selectable` and
 `menu.multiple` after `menu.onClick`. When both are true, it keeps
@@ -92,11 +92,24 @@ The owner handles asynchronous operations and errors.
 `trigger` accepts `'hover'`, `'click'`, `'contextMenu'`, or an array
 of these, defaulting to `['hover']`. An empty array leaves opening to
 the owner. `mouseEnterDelay` defaults to 0.15 seconds and
-`mouseLeaveDelay` to 0.1 seconds. Pointer leave requests closing with
-`hover` and no `contextMenu`. A pending trigger request compares its
-target with the current `open` at the deadline and uses the current
-`onOpenChange`.
+`mouseLeaveDelay` to 0.1 seconds. With the default action lists,
+`hover` closes on pointer leave and `contextMenu` switches the closing
+action to `click`. A pending trigger request compares its target with
+the current `open` at the deadline.
 [Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
+
+`showAction` and `hideAction` replace the opening and closing actions
+independently. Each list accepts `hover`, `click`, `contextMenu`, and
+`focus`. An empty list disables that side's trigger actions. Escape
+and Tab use the menu's keyboard handling. A `hover` action also handles
+touch on a side that has no `click` action.
+
+`focusDelay` and `blurDelay` set the focus opening and closing delays
+in seconds, with a default of zero. A focus closing action starts when
+focus leaves the trigger, including a move into the popup. If focus is
+inside the popup when it closes, Dropdown returns it to the trigger.
+[React measurements](../../../tests/browser/fixtures/ant-design-dropdown-trigger-actions-reference.json) ·
+[Browser comparison](../../../tests/browser/dropdown/dropdown-trigger-actions.spec.ts)
 
 With `trigger="hover"`, tapping the trigger requests the opposite of
 its current visibility once, on `touchstart`. An owner can decline
@@ -111,14 +124,16 @@ owned popups. This also works when both surfaces share a shadow root.
 Returning from the child portal to the trigger applies the leave request
 before trigger entry. A zero leave delay requests closing immediately.
 If the owner closes the popup, trigger entry can reopen it after
-`mouseEnterDelay`. Trigger entry cancels a pending delayed close.
+`mouseEnterDelay`. Trigger entry with a hover opening action replaces
+a pending delayed close.
 [Portal interaction reference](../../../tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json)
 
 `contextMenu` opens the menu on right-click or a keyboard context
 menu event. Repeating it moves a point-positioned panel to the new
-point. An ordinary trigger click requests closing. With `hover`
-and `contextMenu`, a scheduled open still runs after the pointer
-leaves.
+point. The default closing action is `click`. With `contextMenu`
+in both action lists, a right-click toggles visibility. With `hover`
+and `contextMenu` in `trigger`, a scheduled hover open can finish
+after the pointer leaves.
 
 Hover leaves current focus in place by default. `autoFocus` also
 moves it into the menu on hover, context menu, and owner-driven
