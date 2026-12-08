@@ -71,11 +71,17 @@
     if (profile.kind === 'textarea' && event.key === 'Enter') event.preventDefault();
   }
 
+  /** Rejects the later parsed date while the first draft remains eligible. */
+  function disabledDate(date: Dayjs | OpaquePickerDate) {
+    return dateText(date)?.startsWith('2024-06-24') ?? false;
+  }
+
   const common = $derived({
-    id: 'submission-input', defaultOpen: true, open, format, allowClear: false,
+    id: 'submission-input', defaultOpen: true, open, format, allowClear: profile.allowClear ?? false,
     needConfirm: profile.confirm, preserveInvalidOnBlur: profile.preserve,
+    disabledDate: profile.edit === 'blocked' ? disabledDate : undefined,
     onCalendarChange: calendarChange, onChange: change, onOpenChange: openChange,
-    onKeyDown: keyDown, onOk: () => events.push(['ok'])
+    onKeyDown: keyDown, onOk: () => events.push(['ok']), onClear: () => events.push(['clear'])
   });
 </script>
 
@@ -99,3 +105,11 @@
   <output id="submission-events" hidden>{JSON.stringify(events)}</output>
   <output id="submission-value" hidden>{JSON.stringify(dateText(value))}</output>
 </section>
+
+<style>
+  #submission-next {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+  }
+</style>

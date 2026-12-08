@@ -2176,6 +2176,1864 @@
         }
       ],
       "sameEditor": false
+    },
+    {
+      "id": "erased-enter",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-enter-confirm",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-enter-closed",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": false,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "",
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-enter-after-draft",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "key",
+              "Delete",
+              "2024-06-23",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "key",
+              "Delete",
+              "2024-06-23",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-enter-textarea",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-enter-generated",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-enter",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": []
+        },
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Enter",
+              "2024-06-2",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-enter-after-draft",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "key",
+              "Enter",
+              "2024-06-2",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "blocked-enter-after-draft",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-24",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "calendar",
+              "2024-06-24T00:00:00.000Z",
+              "2024-06-24",
+              {}
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "calendar",
+              "2024-06-24T00:00:00.000Z",
+              "2024-06-24",
+              {}
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "2024-06-24",
+              false
+            ],
+            [
+              "calendar",
+              "2024-06-19T00:00:00.000Z",
+              "2024-06-19",
+              {}
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "accept-hidden-time-same-display",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "19/06/2024 13:37",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-19T13:37:00.000Z",
+              "2024-06-19",
+              {}
+            ]
+          ]
+        },
+        {
+          "field": "19/06/2024 13:37",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": "2024-06-19T13:37:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-19T13:37:00.000Z",
+              "2024-06-19",
+              {}
+            ],
+            [
+              "change",
+              "2024-06-19T13:37:00.000Z",
+              "2024-06-19"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "19/06/2024 13:37",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-mask-enter",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "YYYY-06-19",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Backspace",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "YYYY-06-19",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Backspace",
+              "2024-06-19",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "YYYY-06-19",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-tab",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-tab-preserve",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-tab-with-confirmation",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-tab-empty-model",
+      "before": {
+        "field": "",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": null,
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-2",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": null,
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-2",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "",
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-tab-closed",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": false,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-tab-reject-draft",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "key",
+              "Delete",
+              "2024-06-23",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "key",
+              "Delete",
+              "2024-06-23",
+              false
+            ],
+            [
+              "change",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "",
+              false
+            ],
+            [
+              "calendar",
+              "2024-06-19T00:00:00.000Z",
+              "2024-06-19",
+              {}
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-tab-accept-draft",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "key",
+              "Delete",
+              "2024-06-23",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-23",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-23T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "key",
+              "Delete",
+              "2024-06-23",
+              false
+            ],
+            [
+              "change",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-tab",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": []
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": true,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "2024-06-2",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-tab-preserve",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": []
+        },
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "2024-06-2",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-tab-accept-draft",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-23",
+          "invalid": true,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-23T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "change",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "2024-06-2",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-tab-accept-and-preserve",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-23T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "change",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "2024-06-2",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-tab-reject-draft",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": true,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "change",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "2024-06-2",
+              false
+            ],
+            [
+              "calendar",
+              "2024-06-19T00:00:00.000Z",
+              "2024-06-19",
+              {}
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-tab-hold",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-next",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "change",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "2024-06-2",
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": true,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "change",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "2024-06-2",
+              false
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "calendar",
+              "2024-06-19T00:00:00.000Z",
+              "2024-06-19",
+              {}
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-mask-tab",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "YYYY-06-19",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Backspace",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Backspace",
+              "2024-06-19",
+              false
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "YYYY-06-19",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "blocked-tab-after-draft",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-24",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "calendar",
+              "2024-06-24T00:00:00.000Z",
+              "2024-06-24",
+              {}
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "calendar",
+              "2024-06-24T00:00:00.000Z",
+              "2024-06-24",
+              {}
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "2024-06-24",
+              false
+            ],
+            [
+              "calendar",
+              "2024-06-19T00:00:00.000Z",
+              "2024-06-19",
+              {}
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "erased-outside",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": false,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "partial-outside-after-draft",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": []
+      },
+      "frames": [
+        {
+          "field": "2024-06-2",
+          "invalid": true,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ]
+          ]
+        },
+        {
+          "field": "2024-06-23",
+          "invalid": true,
+          "focused": "submission-next",
+          "open": false,
+          "value": "2024-06-23T00:00:00.000Z",
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "change",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23"
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "clear-erased-accepted",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": [],
+        "clear": true
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ],
+          "clear": true
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": null,
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "calendar",
+              null,
+              null,
+              {}
+            ],
+            [
+              "change",
+              null,
+              null
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "clear"
+            ]
+          ],
+          "clear": false
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "clear-erased-rejected",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": [],
+        "clear": true
+      },
+      "frames": [
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ]
+          ],
+          "clear": true
+        },
+        {
+          "field": "2024-06-19",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "key",
+              "Delete",
+              "2024-06-19",
+              false
+            ],
+            [
+              "calendar",
+              null,
+              null,
+              {}
+            ],
+            [
+              "change",
+              null,
+              null
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "clear"
+            ],
+            [
+              "calendar",
+              "2024-06-19T00:00:00.000Z",
+              "2024-06-19",
+              {}
+            ]
+          ],
+          "clear": true
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "clear-unaccepted-draft",
+      "before": {
+        "field": "",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": true,
+        "value": null,
+        "events": [],
+        "clear": false
+      },
+      "frames": [
+        {
+          "field": "2024-06-23",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": true,
+          "value": null,
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ]
+          ],
+          "clear": true
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": null,
+          "events": [
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "calendar",
+              null,
+              null,
+              {}
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "clear"
+            ]
+          ],
+          "clear": false
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "clear-rejected-while-closed",
+      "before": {
+        "field": "2024-06-19",
+        "invalid": false,
+        "focused": "submission-input",
+        "open": false,
+        "value": "2024-06-19T00:00:00.000Z",
+        "events": [],
+        "clear": true
+      },
+      "frames": [
+        {
+          "field": "2024-06-23",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ]
+          ],
+          "clear": true
+        },
+        {
+          "field": "",
+          "invalid": false,
+          "focused": "submission-input",
+          "open": false,
+          "value": "2024-06-19T00:00:00.000Z",
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              "2024-06-23T00:00:00.000Z",
+              "2024-06-23",
+              {}
+            ],
+            [
+              "calendar",
+              null,
+              null,
+              {}
+            ],
+            [
+              "change",
+              null,
+              null
+            ],
+            [
+              "clear"
+            ]
+          ],
+          "clear": false
+        }
+      ],
+      "sameEditor": true
     }
   ]
 }

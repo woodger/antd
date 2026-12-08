@@ -658,8 +658,10 @@
     }
 
     const rendered = formatted ?? formatPicker(mergedValue, actualLocale.locale, formats);
-    const keepText = !switchedEditorMode && untrack(() => preserveInvalidOnBlur && !visible
-      && formatPicker(draft, actualLocale.locale, formats) === rendered);
+    const keepText = !switchedEditorMode && untrack(() => {
+      const retainsEdit = retainedDateSelection === 'editor' || preserveInvalidOnBlur && !visible;
+      return retainsEdit && formatPicker(draft, actualLocale.locale, formats) === rendered;
+    });
     if (!keepText) setFormattedText(rendered);
     draft = mergedValue;
     dirty = false;
@@ -887,7 +889,7 @@
     }
 
     const keepText = previousText !== undefined && previousText === formattedDateValue;
-    if (submitted) parsedDateInput = undefined;
+    if (submitted && parsedDateInput !== null) parsedDateInput = undefined;
     resetDateEditor(keepText);
   }
 
@@ -1028,16 +1030,10 @@
       return;
     }
 
-    if (!confirm && dirty) {
-      if (!text) {
-        commit(null);
-      }
-      else {
-        const parsed = draftSource === 'panel'
-          ? draft
-          : parsePicker(text, actualLocale.locale, formats);
-        if (valid(parsed))
-          commit(parsed);
+    if (!confirm && dirty && text !== '') {
+      const parsed = draftSource === 'panel' ? draft : parsePicker(text, actualLocale.locale, formats);
+      if (valid(parsed)) {
+        commit(parsed);
       }
     }
     if (!preserveInvalidOnBlur || !invalid)
@@ -1710,7 +1706,11 @@
     maskKey?: PickerMaskSharedKey
   ) {
     const previous = editorKeySnapshot;
-    if (!time && draftSource === 'input' && (dirty || retainedDateSelection === 'editor')) {
+    const maskedEdit = maskKey !== undefined && maskKey.text !== displayText
+      && (draft !== null || maskKey.text !== maskFormat);
+    const hasEditorDraft = !time && draftSource === 'input'
+      && (dirty || retainedDateSelection === 'editor' || maskedEdit);
+    if (hasEditorDraft) {
       editorKeySnapshot = previous ?? {
         text: displayText, invalid: reportedInvalid, submitting: true
       };
@@ -1718,11 +1718,15 @@
 
     try {
       if (event.key === 'Enter') {
-        confirmEditorOnEnter(event, notify, maskKey);
+        confirmEditorOnEnter(event, notify, hasEditorDraft, maskKey);
       }
       else {
-        confirmEditorOnTab();
+        const leavingEmptyEditor = hasEditorDraft && draft === null;
+        confirmEditorOnTab(hasEditorDraft);
         notify?.(event);
+        if (leavingEmptyEditor && !destroyed && !event.defaultPrevented) {
+          requestOpen(false);
+        }
       }
     }
     finally {
@@ -1734,26 +1738,26 @@
   function confirmEditorOnEnter(
     event: PickerEditorEvent<KeyboardEvent>,
     notify: typeof onKeyDown,
+    hasEditorDraft: boolean,
     maskKey?: PickerMaskSharedKey
   ) {
     const opened = visible;
-    if (time) {
-      const parsed = maskKey ? maskKey.enterValid : parsePicker(text, actualLocale.locale, formats);
-      if (parsed) {
+    const inputText = time ? text : maskInput.value;
+    const canSubmit = maskKey ? maskKey.enterValid
+      : parsePicker(inputText, actualLocale.locale, formats) !== null;
+    if (canSubmit && !destroyed) {
+      if (time) {
         timeInteraction.trigger(0, 'keyboard-submit');
       }
-    }
-    else if (retainedDateSelection && retainedDateSelection !== 'editor') {
-      const parsed = parsePicker(event.currentTarget.value, actualLocale.locale, formats);
-      if (maskKey ? maskKey.enterValid : parsed) {
+      else if (retainedDateSelection && retainedDateSelection !== 'editor') {
         dateSelectionInteraction.trigger(0, 'keyboard-submit');
       }
-    }
-    else if (opened || dirty && text !== '' || retainedDateSelection === 'editor') {
-      submitCalendarEditor(maskKey);
-    }
-    else if (parsePicker(text, actualLocale.locale, formats)) {
-      dateSelectionInteraction.reset();
+      else if (draft && (opened || dirty || hasEditorDraft)) {
+        submitCalendarEditor(draft, hasEditorDraft);
+      }
+      else {
+        dateSelectionInteraction.reset();
+      }
     }
 
     notify?.(event);
@@ -1797,26 +1801,16 @@
     completeClose(close);
   }
 
-  /** Tab first confirms the current selection, then lets the browser move focus. */
-  function confirmEditorOnTab() {
+  /** Tab handles the latest calendar draft before letting the browser move focus. */
+  function confirmEditorOnTab(hasEditorDraft: boolean) {
     if (time) {
       timeInteraction.trigger(0, 'keyboard-submit-weak');
     }
-    else if (retainedDateSelection === 'editor') {
-      submitCalendarEditor();
-    }
-    else if (retainedDateSelection) {
+    else if (retainedDateSelection && retainedDateSelection !== 'editor') {
       dateSelectionInteraction.trigger(0, 'keyboard-submit-weak');
     }
-    else if (dirty && draft) {
-      if (invalid || !text && confirm) {
-        // A rejected edit keeps the accepted value. Native blur still owns text cleanup.
-        dateSelectionInteraction.reset();
-        requestOpen(false);
-      }
-      else {
-        submitCalendarEditor();
-      }
+    else if (draft && (hasEditorDraft || dirty)) {
+      submitCalendarEditor(draft, hasEditorDraft);
     }
     else if (draft) {
       // An untouched editor leaves the open panel in the native tab order.
@@ -1824,36 +1818,13 @@
     }
   }
 
-  /** A rejected typed candidate must never submit an older valid internal draft. */
-  function submitCalendarEditor(maskKey?: PickerMaskSharedKey) {
-    if (maskKey && !maskKey.enterValid) {
-      return;
-    }
-    // A cancelled edit can still be visible until blur.
-    if (!dirty && (text === '' || invalid)) {
-      return;
-    }
+  /** Submits a calendar date and settles a rejected proposal on actual close. */
+  function submitCalendarEditor(next: DateType, retainDraft: boolean) {
+    const close = captureClose();
+    if (retainDraft) retainedDateSelection = 'editor';
 
-    const typed = dirty && draftSource === 'input' && text !== '';
-    if (typed && parsedDateInput === null) {
-      return;
-    }
-
-    const next = text ? draft : null;
-    if (!text || valid(next)) {
-      const previous = retainedDateSelection;
-      const retainDraft = typed || previous === 'editor';
-      const close = captureClose();
-      if (retainDraft) retainedDateSelection = 'editor';
-
-      const committed = publishScalarAction(() => commit(next, undefined, retainDraft));
-      if (!committed && retainDraft) retainedDateSelection = previous;
-      completeClose(close);
-    }
-    else if (typed && parsedDateInput) {
-      dateSelectionInteraction.reset();
-      requestOpen(false);
-    }
+    publishScalarAction(() => commit(next, undefined, retainDraft));
+    completeClose(close);
   }
   function editorInput(event: PickerEditorEvent<Event>) {
     if (!maskInput.nativeInput(event)) {
@@ -2193,12 +2164,17 @@
     if (multipleOptions) {
       multiplePicker.clear();
     }
-    else {
-      if (!time && hoverValue) {
-        hoverValue = null;
-        retainedDateSelection = undefined;
-      }
+    else if (time) {
       commit(null);
+    }
+    else {
+      const previous = retainedDateSelection;
+      hoverValue = null;
+      retainedDateSelection = 'editor';
+
+      const cleared = commit(null, undefined, true);
+      if (cleared && !destroyed) setFormattedText(formatPicker(draft, actualLocale.locale, formats));
+      if (!cleared) retainedDateSelection = previous;
     }
 
     completeClose(close);
@@ -2581,9 +2557,7 @@
     itemStyle={semantic?.styles.popup.item}
   />{/if}
 {/snippet}{#snippet clearButton()}
-  {#if clearEnabled
-      && (multipleOptions ? multiplePicker.values.length
-        : time ? hoverValue || draft : hoverValue || (retainedDateSelection ? draft : mergedValue))
+  {#if clearEnabled && (multipleOptions ? multiplePicker.values.length : hoverValue || draft)
       && !blocked}
     <button
       type="button"

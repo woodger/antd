@@ -9676,6 +9676,19 @@
           "note": "Two matching React captures record 29 keyboard submission profiles, including Enter, Tab, accepted and rejected values, controlled visibility, replacement and removal, masks, generated adapters and hidden time. The current draft stays visible through the key callback. An actual close restores a rejected date and delivers its calendar event. The Svelte replay preserves a single submission if an owner closes inside the change or close request callback. React reenters submission and fires twice in three captured sequences. Scalar Svelte events retain their source and use an empty formatted string for an empty date."
         },
         {
+          "id": "unfinished-editor-input",
+          "title": "Unfinished text, calendar submission and explicit clear",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "tests/reference/ant-design-picker-editor-submission-reference.json",
+            "tests/browser/picker/picker-editor-submission.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "The repeated capture adds 32 profiles for erased or unfinished input, parsed but restricted dates, hidden time, and explicit clear. Enter requires parseable text. Tab submits the current eligible calendar draft and leaves the field to native focus. The Svelte calendar remains focusable while a controlled owner keeps it open. React moves focus outside in the recorded held-open case and requests closure again on blur. Svelte clears the parse error when a formatted date replaces unfinished input. The clear button targets the current draft, and rejecting a clear can restore the accepted date on actual close. The native replay also verifies Escape from the panel after erasing the field."
+        },
+        {
           "id": "range-editor-validation",
           "title": "Validation of preserved date range text",
           "state": "supported",

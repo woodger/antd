@@ -1,4 +1,4 @@
-// Captures keyboard confirmation against the verified Ant Design React release.
+// Captures DatePicker editor actions against the verified Ant Design React release.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
@@ -19,6 +19,11 @@ const opaqueSource = stripTypeScriptTypes(readFileSync(
 /** Mounts one owner with synchronous handlers for submission and close. */
 async function mount(page, scripts, profile) {
   await page.setContent('<main id="root"></main><output id="submission-events" hidden>[]</output>');
+  await page.addStyleTag({ content: `#submission-next {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+  }` });
   for (const content of scripts) await page.addScriptTag({ content });
 
   if (profile.kind === 'generated') {
@@ -104,13 +109,16 @@ async function mount(page, scripts, profile) {
       const picker = profile.kind === 'week' || profile.kind === 'year' ? profile.kind : 'date';
       return h(antd.ConfigProvider, { theme: { token: { motion: false } } },
         mounted ? h('div', { id: 'submission-host' }, h(Picker, {
-          id: 'submission-input', defaultOpen: true, open, format, allowClear: false,
+          id: 'submission-input', defaultOpen: true, open, format,
+          allowClear: profile.allowClear ?? false,
           picker, showTime: profile.kind === 'datetime',
           value, defaultValue: initial, needConfirm: profile.confirm,
           preserveInvalidOnBlur: profile.preserve,
+          disabledDate: profile.edit === 'blocked'
+            ? date => dateText(date)?.startsWith('2024-06-24') : undefined,
           components: profile.kind === 'textarea' ? { input: Textarea } : undefined,
           onCalendarChange: calendarChange, onChange: change, onOpenChange: openChange,
-          onKeyDown: keyDown, onOk: () => record('ok')
+          onKeyDown: keyDown, onOk: () => record('ok'), onClear: () => record('clear')
         })) : null,
         h('button', { id: 'submission-next', type: 'button' }, 'Next control'),
         h('button', { id: 'submission-close', type: 'button', onClick: () => setOpen(false) }, 'Close'),

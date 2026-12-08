@@ -98,10 +98,12 @@ the tab order as focus moves inside the picker. Escape rolls back the calendar,
 reports the key with the draft text and its validation still in the editor, and
 requests closure. If rollback leaves the same formatted value, the focused field
 keeps empty or unparsed text. After a parsed edit, Escape restores the accepted
-date and its validation even when both dates format to the same text. A retained
-empty or invalid edit stays ineligible for Enter confirmation. On blur,
-`preserveInvalidOnBlur` controls whether to keep the raw text. The editor can
-confirm typed text while `open={false}` holds the panel closed.
+date and its validation even when both dates format to the same text. Enter
+requires parseable field text. Erasing the field or typing an incomplete date
+keeps the calendar draft. Tab can submit that draft if it passes the selection
+rules. When the owner keeps the panel open, Tab can move focus into the calendar.
+After blur, `preserveInvalidOnBlur` controls whether the editor keeps the raw
+text. The editor can confirm typed text while `open={false}` holds the panel closed.
 
 After Enter or Tab submits an edit, the key callback still sees the typed
 draft when a handler changes `value` synchronously. A rejected submission
@@ -141,8 +143,10 @@ with the selector as `currentTarget`. A mouse press on an adornment preserves
 the editor focus. `onclick` is the native HTML input callback and runs before
 the selector's `onClick`. These rules apply to `picker="time"` on DatePicker.
 Panel content owns its own clicks, including when mounted inside the selector.
-Clearing stops the click at the clear button and reports `onClear` after any
-value and close events.
+The clear button is available for a calendar draft, including a typed date
+the owner has yet to accept. Clearing stops the click at the clear button and
+reports `onClear` after the value and the close request. If the owner rejects
+the clear, the calendar returns to the accepted date after the panel closes.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-selector-reference.json)
 
 In a single picker, a synchronous update from `onChange` can replace the
