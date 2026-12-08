@@ -53,6 +53,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Clear Input, TextArea, Input.Password, and Input.Search when the owner releases `value`.
 - Clear Upload and Dragger when the owner releases `fileList` and retain their DOM refs through prop updates.
 - Clear InputNumber when the owner removes `value` after providing it, including in stringMode.
 - Treat AutoComplete `value={null}` as controlled empty text, including with an initial default.

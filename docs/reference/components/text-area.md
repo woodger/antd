@@ -5,9 +5,8 @@ API includes string bind:value, defaultValue, name, rows, cols, maxlength,
 minlength, required, disabled, readonly, placeholder, autocomplete, and native
 textarea attributes. As upstream does, the browser enforces maxlength on user
 input. Programmatic values can exceed it. DefaultValue is captured on creation
-and value takes precedence. After an edit, value=undefined clears the field as
-in the local Input. When the owner omits value, the local draft survives
-updates to props supplied through spreads.
+and value takes precedence. Removing a previously supplied `value` clears
+the editor. A local draft survives updates to props supplied through spreads.
 
 In a native form, `form.reset()` uses the current text as the reset value,
 including line breaks. The Svelte `defaultvalue` prop sets an explicit reset

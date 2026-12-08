@@ -12518,17 +12518,19 @@
         },
         {
           "id": "input-local-draft",
-          "title": "Local draft across parent prop spreads",
+          "title": "Local draft across parent prop spreads and control release",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/input/input-value.svelte.ts",
             "tests/browser/fixtures/InputValueSpreadFixtures.svelte",
             "tests/browser/input/input-value-spread.spec.ts",
+            "tests/browser/input/input-value-release.spec.ts",
+            "tests/reference/ant-design-input-value-release-reference.json",
             "docs/reference/components/input.md",
             "docs/reference/components/text-area.md"
           ],
-          "note": "На 9b391182 обновление spread со строковым style очищало локальный ввод при отсутствующем value в Input, TextArea, Input.Password и Input.Search. Ant Design 6.6.8 сохраняет черновик при смене авторских props. Svelte удерживает принятый локальный черновик при отсутствии значения владельца. Проверяются ширина, DOM identity, фокус и выделение, сброс связанного значения в undefined и отклонение правки сеттером."
+          "note": "На 9b391182 обновление spread со строковым style очищало локальный ввод при отсутствующем value в Input, TextArea, Input.Password и Input.Search. Ant Design 6.6.8 сохраняет черновик при смене авторских props. Svelte удерживает принятый локальный черновик при отсутствии значения владельца. Проверяются ширина, DOM identity, фокус и выделение, сброс связанного значения в undefined и отклонение правки сеттером. Два совпавших UMD-прогона добавляют внутренний переход на пустой черновик при снятии value у всех четырёх полей, включая пустой controlled Input.Search и TextArea со взятием управления после mount. Сверяются native reset, FormData, методы фокуса и новый локальный ввод. Input.Password сохраняет ранее согласованное отсутствие атрибута значения у скрытого пароля."
         },
         {
           "id": "input-validation-status",

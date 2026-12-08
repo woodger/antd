@@ -2563,6 +2563,11 @@
     "root": "input-value-spread-fixture"
   },
   {
+    "id": "input-value-release",
+    "module": "./InputValueReleaseFixture.svelte",
+    "root": "input-value-release-fixture"
+  },
+  {
     "id": "table-column-hidden",
     "module": "./TableColumnHiddenFixtures.svelte",
     "root": "table-column-hidden-fixture"

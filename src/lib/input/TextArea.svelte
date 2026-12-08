@@ -97,9 +97,12 @@
   const field = useFormField(() => controlRef);
   const itemStatus = useFormItemStatusContext();
   const feedback = useFormFeedback();
-  const initialDefault = untrack(() => defaultValue);
-  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
-  let useDefault = $state(true);
+  const fieldValue = createInputValue(
+    () => value,
+    () => providedValue,
+    next => { value = next; },
+    untrack(() => defaultValue)
+  );
   let focused = $state(false);
   let mouseDown = $state(false);
   let resized = $state(false);
@@ -111,7 +114,7 @@
   let wrapper = $state<HTMLSpanElement>();
   let measure: ReturnType<typeof createTextAreaMeasure> | undefined;
   let removeMouseUp: (() => void) | undefined;
-  let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
+  let text = $derived(String(fieldValue.current ?? ''));
   let blurCallbacks = untrack(readBlurCallbacks);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived(status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
@@ -364,7 +367,6 @@
 
     // The formatter may dispose the editor. The originating notification still completes.
     if (alive) {
-      useDefault = false;
       fieldValue.update(next);
     }
     if (reportValue) notifyValue?.(next);
@@ -458,7 +460,6 @@
     const notifyValue = onValueChange;
     const notifyChange = onChange;
     const notifyClear = onClear;
-    useDefault = false;
     fieldValue.update('');
 
     const wasMounted = alive;
