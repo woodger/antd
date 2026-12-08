@@ -28627,9 +28627,10 @@
           "requiredForV1": true,
           "evidence": [
             "tests/package/tour/tour.ssr.test.ts",
-            "tests/browser/tour/tour.spec.ts"
+            "tests/browser/tour/tour.spec.ts",
+            "tests/browser/tour/tour-csp.spec.ts"
           ],
-          "note": "SSR не рендерит слои и не вызывает DOM getters/snippets. Physical Left/Right игнорируют editable targets; Escape учитывает closable/keyboard и 200ms IME tail. Исходно нет focus trap/autofocus. Portals переносят живые CSS variables; внутри native Modal/Drawer стандартный container остаётся в dialog top layer. Listeners, observers, queued work, locks и portal DOM очищаются."
+          "note": "SSR не рендерит слои и не вызывает DOM getters/snippets. Physical Left/Right игнорируют editable targets; Escape учитывает closable/keyboard и 200ms IME tail. Исходно нет focus trap/autofocus. Portals переносят живые CSS variables; внутри native Modal/Drawer стандартный container остаётся в dialog top layer. Body lock получает действующий nonce ConfigProvider для стандартного портала и явного document.body. Listeners, observers, queued work, locks и portal DOM очищаются."
         },
         {
           "id": "advanced-source-api",
@@ -36015,12 +36016,17 @@
             "src/lib/config-provider/config-context.ts",
             "src/lib/theme/ThemeScopeStyle.svelte",
             "src/lib/dialog/dialog-container.model.svelte.ts",
+            "src/lib/popup/popup-portal.dom.ts",
+            "src/lib/tour/TourPortal.svelte",
             "tests/browser/fixtures/ant-design-config-provider-csp-reference.json",
             "tests/browser/fixtures/ConfigProviderCspFixture.svelte",
             "tests/browser/config-provider/config-provider-csp.spec.ts",
-            "tests/package/config-provider/config-provider-csp.ssr.test.ts"
+            "tests/package/config-provider/config-provider-csp.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-tour-csp-capture.mjs",
+            "tests/reference/ant-design-tour-csp-scroll-reference.json",
+            "tests/browser/tour/tour-csp.spec.ts"
           ],
-          "note": "Nonce наследуется, переопределяется локальным CSP record и сбрасывается при csp={}. Префиксные стили Button и CSSOM сверены с UMD 6.6.8 при действующей style-src-elem. Все стили общего ThemeScopeStyle получают nonce, в том числе до гидратации. Native пересоздаёт стили при обновлении nonce, а UMD оставляет значение у закэшированных стилей. Стиль блокировки прокрутки нативного диалога в ShadowRoot также получает nonce и удаляется при закрытии."
+          "note": "Nonce наследуется, переопределяется локальным CSP record и сбрасывается при csp={}. Префиксные стили Button и CSSOM сверены с UMD 6.6.8 при действующей style-src-elem. Все стили общего ThemeScopeStyle получают nonce, в том числе до гидратации. Native пересоздаёт стили при обновлении nonce, а UMD оставляет значение у закэшированных стилей. Стиль блокировки прокрутки нативного диалога в ShadowRoot также получает nonce и удаляется при закрытии. Два совпадающих замера Ant Design 6.6.8 на закреплённой ревизии показывают обычную блокировку body для стандартного и явного body-порталов Tour. При действующей style-src-elem исходный useScrollLocker создаёт два стиля без nonce, браузер отклоняет их, overflow-y остаётся visible. В Svelte стили используют наследуемый nonce. Смена nonce сохраняет узел панели и фокус, Escape или удаление владельца снимает блокировку."
         }
       ]
     },

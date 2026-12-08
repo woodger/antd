@@ -45,9 +45,14 @@
         getPopupContainer: getter,
         reference: trigger,
         autoLock: !popup,
+        lockNonce: config.csp?.nonce,
         origin,
         marker
       });
+      if (!popup) {
+        // Update the style without reattaching the portal or moving its children.
+        $effect(() => dispose.syncLockNonce(config.csp?.nonce));
+      }
       onReady?.(true);
       return () => untrack(() => {
         onReady?.(false);

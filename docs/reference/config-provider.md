@@ -236,7 +236,8 @@ icon uses the tooltip's text styling. [Selection control measurements](../../tes
 ## Style nonce
 
 Pass `csp={{ nonce }}` to ConfigProvider to apply the document policy nonce to
-library-generated styles for themes, prefixes, and scroll locking inside ShadowRoot.
+library-generated styles for themes, prefixes, dialog scroll locking inside
+ShadowRoot, and [Tour body scroll locking](components/tour.md).
 A nested provider with `csp={undefined}` inherits the setting. An explicit object
 replaces it in full. `csp={{}}` clears the inherited nonce. The `CSPConfig` type is
 available from the package.

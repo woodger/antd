@@ -98,6 +98,13 @@ popup passes the placeholder. In a native Modal or Drawer, the default portal
 stays in the dialog top layer so it remains interactive. CSS variables update
 when the inherited theme changes.
 
+Default portals and explicit `document.body` containers use the nearest
+`ConfigProvider` CSP nonce for the body scroll lock. Changing the nonce replaces
+the lock styles and preserves the active panel and focus. Ant Design React 6.6.8
+omits the nonce on these styles, so a nonce-based `style-src-elem` policy blocks
+the scroll lock. [React measurements](../../../tests/reference/ant-design-tour-csp-scroll-reference.json) ·
+[Chromium checks](../../../tests/browser/tour/tour-csp.spec.ts)
+
 Tour leaves autofocus, focus trapping, and focus restoration to its owner.
 Physical Left and Right move between steps, excluding events from editable
 controls. Escape accounts for keyboard, closable, and 200ms after IME

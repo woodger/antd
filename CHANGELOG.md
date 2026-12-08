@@ -68,6 +68,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Align the datetime RangePicker’s Now action with the active endpoint’s `disabledTime` and time steps.
 - Evaluate lazy picker presets without a receiver and preserve the current range preview when preview updates are disabled.
 - Keep a range preview visible when the owner keeps a controlled picker open after a close request.
+- Apply the ConfigProvider CSP nonce to Tour scroll locks and update it during an open tour.
 
 ## [0.1.6]
 
