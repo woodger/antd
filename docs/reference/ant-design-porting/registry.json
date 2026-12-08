@@ -925,7 +925,7 @@
             "tests/browser/popup/overlay-producer.spec.ts",
             "tests/package/popup/overlay-producer.ssr.test.ts"
           ],
-          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Ellipsis tooltip producers run while closed, including SSR. Полный delegated API и геометрия CSS-transform/scroll-container остаются в области аудита."
+          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Ellipsis tooltip producers run while closed, including SSR. Полный delegated API остаётся в области аудита."
         },
         {
           "id": "component-theme",
@@ -962,9 +962,12 @@
             "tests/browser/fixtures/OverlayContainerFixtures.svelte",
             "tests/browser/popup/overlay-container.spec.ts",
             "tests/package/popup/overlay-container.ssr.test.ts",
-            "tests/browser/fixtures/ant-design-tooltip-container-reference.json"
+            "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
+            "tests/browser/fixtures/ant-design-typography-portal-geometry-capture.mjs",
+            "tests/reference/ant-design-typography-portal-geometry-reference.json",
+            "tests/browser/popup/overlay-portal-geometry.spec.ts"
           ],
-          "note": "Ellipsis tooltip options передают getPopupContainer и getTooltipContainer общему Tooltip с его приоритетом. Edit/copy tooltips наследуют ConfigProvider автоматически. Getter получает native typography element, не исполняется при SSR и до показа подсказки. Открытый ShadowRoot, замена container callback и cleanup следуют общему portal; прежние нативные ellipsis измерения/hover, callback contracts и SSR сохраняются. Сценарии ellipsis local/global, child provider и shadow входят в 39 эталонов UMD. Остальные расширенные Tooltip props остаются gaps; локальный prefix popup перенесён отдельной feature. Два новых UMD-профиля проверяют getTooltipContainer и приоритет явного getPopupContainer."
+          "note": "Ellipsis tooltip options передают getPopupContainer и getTooltipContainer общему Tooltip с его приоритетом. Edit/copy tooltips наследуют ConfigProvider автоматически. Getter получает native typography element, не исполняется при SSR и до показа подсказки. Открытый ShadowRoot, замена container callback и cleanup следуют общему portal; прежние нативные ellipsis измерения/hover, callback contracts и SSR сохраняются. Сценарии ellipsis local/global, child provider и shadow входят в 39 эталонов UMD. Остальные расширенные Tooltip props остаются gaps; локальный prefix popup перенесён отдельной feature. Два новых UMD-профиля проверяют getTooltipContainer и приоритет явного getPopupContainer. Three repeated React 6.6.8 CPU Chromium profiles compare placement and painted boxes without onPopupAlign for local and inherited containers with clipping, scrolling, rotation, scaling and zoom. The open popup retains its draft, selection and focus through changes."
         },
         {
           "id": "overlay-prefix",

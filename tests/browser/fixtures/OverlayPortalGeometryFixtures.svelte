@@ -1,13 +1,16 @@
 <script lang="ts">
-  import { ConfigProvider, Popconfirm, Popover, Tooltip, enUS } from '@woodger/antd';
+  import { ConfigProvider, Popconfirm, Popover, Tooltip, TypographyText, enUS } from '@woodger/antd';
   import type { TooltipAlignConfig } from '@woodger/antd';
   import {
-    overlayPortalCases, overlayPortalFrame, overlayPortalPopup, overlayPortalSpace, overlayPortalTrigger
+    overlayPortalCases, overlayPortalFrame, overlayPortalPopup, overlayPortalSpace,
+    overlayPortalTrigger, typographyPortalCases, typographyPortalText, typographyPortalTrigger
   } from './overlay-portal-geometry-cases';
 
   const params = new URLSearchParams(typeof window === 'undefined' ? '' : location.search);
-  const sample = overlayPortalCases.find(entry => entry.name === params.get('sample'));
   const owner = params.get('owner');
+  const typography = owner === 'typography';
+  const cases = typography ? typographyPortalCases : overlayPortalCases;
+  const sample = cases.find(entry => entry.name === params.get('sample'));
   const native = params.has('native');
   const theme = native ? undefined : { token: { motion: params.has('motion') } };
   let target = $state<HTMLDivElement>();
@@ -42,7 +45,7 @@
     getPopupContainer: sample?.provider ? undefined : getContainer,
     styles: { root: overlayPortalPopup + (sample?.popupStyle ?? '') },
     classNames: { root: 'geometry-overlay motion-audit-popup' },
-    onPopupAlign: native ? undefined : onPopupAlign,
+    onPopupAlign: native || typography ? undefined : onPopupAlign,
     onOpenChange: (next: boolean) => { open = next; }
   });
 </script>
@@ -61,6 +64,9 @@
       <Tooltip {...options} title={draft}>{@render trigger()}</Tooltip>
     {:else if owner === 'popover'}
       <Popover {...options} title="Overlay panel" content={draft}>{@render trigger()}</Popover>
+    {:else if typography}
+      <TypographyText id="geometry-anchor" style={typographyPortalTrigger}
+        ellipsis={{ tooltip: { ...options, title: draft } }} children={typographyPortalText} />
     {:else}
       <Popconfirm {...options} title="Overlay panel" description={draft}>{@render trigger()}</Popconfirm>
     {/if}

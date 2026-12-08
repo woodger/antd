@@ -154,6 +154,13 @@ panel. Tooltip also defines the animation and lifecycle, the limits of
 `fresh` for opaque Snippets, and the behavior with CSS transforms and
 scroll containers. [Tooltip contract](tooltip.md#shared-tooltip-for-multiple-triggers)
 
+A separate Typography tooltip with a configured container uses upstream
+placement within that container's scroll and clip bounds, including CSS
+transforms and `zoom`. The placement applies without `onPopupAlign`.
+Position updates preserve the open popup, draft, selection, and focus.
+[React measurements](../../../tests/reference/ant-design-typography-portal-geometry-reference.json)
+· [Browser comparison](../../../tests/browser/popup/overlay-portal-geometry.spec.ts)
+
 Upstream Ellipsis memoization overlooks prefix and semantic style changes.
 Inside a nested provider, copy and edit buttons can retain old classes and lose their
 styles. The prefix reference records raw live measurements and a fresh

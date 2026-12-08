@@ -304,7 +304,7 @@
 {#if panel.mounted}
   <NoCompactStyle>
     <TooltipPopup title={panel.title} contentAvailable={available} {runtimeStyles}
-      open={visible} anchor={target} describe={target} trigger={target}
+      sourcePortalGeometry open={visible} anchor={target} describe={target} trigger={target}
       {anchorPoint} onViewportChange={clickToHide ? () => dismiss() : undefined}
       color={options.color} prefixCls={options.prefixCls} openClassName={options.openClassName}
       semanticProps={{

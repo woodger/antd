@@ -23,6 +23,16 @@ export const overlayPortalFrame = 'position:absolute;left:170px;top:110px;'
 export const overlayPortalSpace = 'position:relative;width:580px;height:650px;';
 export const overlayPortalTrigger = 'width:94px;height:32px;box-sizing:border-box;';
 export const overlayPortalPopup = 'width:185px;height:116px;';
+export const typographyPortalText = 'A long Typography line which is clipped at the portal anchor.';
+export const typographyPortalTrigger = overlayPortalTrigger + 'display:block;line-height:32px;';
+
+export const typographyPortalCases: readonly OverlayPortalCase[] = [
+  { name: 'typography-clip', frame: 'overflow:auto;', anchor: 'left:2px;top:153px;', scroll: 92 },
+  { name: 'typography-rotate', frame: 'overflow:auto;transform:rotate(14deg);',
+    anchor: 'left:160px;top:157px;', provider: true, scroll: 54, transform: 'none' },
+  { name: 'typography-scale-zoom', frame: 'overflow:auto;transform:scale(.72,1.16);zoom:1.25;',
+    anchor: 'left:160px;top:157px;' }
+];
 
 export const overlayPortalCases: readonly OverlayPortalCase[] = [
   { name: 'clip-scroll', frame: 'overflow:auto;', anchor: 'left:85px;top:259px;', scroll: 185 },

@@ -37,6 +37,8 @@ export interface TooltipPopupProps {
   semanticProps?: Omit<TooltipProps, 'children'>;
   ownerClassName?: string;
   sourceAnchor?: boolean;
+  /** Use upstream placement when a separate tooltip has a configured popup container. */
+  sourcePortalGeometry?: boolean;
   unique?: boolean;
   outsideEvents?: 'pointer' | 'mouse';
   onDismiss: (reason: 'escape' | 'outside') => void;

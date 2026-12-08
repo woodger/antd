@@ -73,6 +73,7 @@
     semanticProps,
     ownerClassName,
     sourceAnchor = false,
+    sourcePortalGeometry = false,
     unique,
     outsideEvents,
     onDismiss,
@@ -116,8 +117,11 @@
   let explicitGeometry = $derived(Boolean(resolvedAlign || configuredPlacements));
   let customPosition = $derived(pointAlignment || explicitGeometry || Boolean(alignCallback));
   let arrowConfig = $derived(getTooltipArrow(arrow, config.tooltip?.arrow));
-  let sourceGeometry = $derived(sourceAnchor || Boolean(config.tooltip) || typeof arrow === 'object'
-    || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment);
+  const sourcePortal = $derived(sourcePortalGeometry && !grouped && Boolean(configuredContainer));
+  let sourceGeometry = $derived(
+    sourceAnchor || sourcePortal || Boolean(config.tooltip) || typeof arrow === 'object'
+    || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment
+  );
   let sourcePlacement = $derived(sourceGeometry || Boolean(alignCallback));
   let destroy = $derived(destroyOnHidden ?? semanticProps?.destroyOnHidden ?? false);
   let localClassNames = $derived(ownerClassName
