@@ -1,7 +1,7 @@
 <script lang="ts">
   // Displays hidden tabs in a popup. A change in list state cancels pending focus and hover
   // requests.
-  import { flushSync, onDestroy, untrack } from 'svelte';
+  import { flushSync, onDestroy, untrack, type Snippet } from 'svelte';
   import { on } from 'svelte/events';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
@@ -11,7 +11,9 @@
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupContentCache } from '../popup/popup-content.model.svelte';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
+  import { captureRenderContent } from '../render-content.engine';
   import { getTooltipDelay } from '../tooltip/tooltip.engine';
   import { getPopupPlacement, type PopupFlipCache } from '../popup/popup-position.engine';
   import { getTabsMoreActions, getTabsMorePlacements } from './tabs-more.engine';
@@ -30,8 +32,18 @@
     TabsItem,
     TabsLocale,
     TabsMoreProps,
+    TabsMoreRenderInfo,
     TabsMoreTrigger
   } from './tabs.types';
+
+  type TabsMoreContent = {
+    items: readonly TabsItem[];
+  } & (
+    | { kind: 'menu' }
+    | { kind: 'overlay'; overlay?: Snippet }
+    | { kind: 'snippet'; renderer: Snippet<[Snippet, TabsMoreRenderInfo]> }
+    | { kind: 'value'; value: TabsContent }
+  );
 
   let {
     prefixCls = 'ant-tabs',
@@ -96,6 +108,7 @@
   let triggerOpen = $state(false);
   let shown = $state(false);
   let rendered = $state(false);
+  let mounted = $state(false);
   let runtime = $state<ReturnType<typeof createTabsPaneMotion>>();
   let motionState = $state<TabsPaneMotionState>({ running: false });
   const motionStyle = $derived(inlineStyleText(motionState.style) || undefined);
@@ -136,6 +149,15 @@
   let focusReady = $derived(visible && shown && dropdownVisible !== undefined);
   let actions = $derived(getTabsMoreActions(more ?? {}));
   let autoDestroy = $derived(more?.autoDestroy === true);
+  const forceRender = $derived(more?.forceRender === true);
+  const destroyWhenHidden = $derived(autoDestroy && !forceRender);
+  const contentRendered = $derived(rendered || mounted && forceRender);
+  const readPopupContent = usePopupContentCache(
+    getPopupContent,
+    () => contentRendered,
+    () => visible || more?.fresh === true,
+    capturePopupContent
+  );
   let motionName = $derived(more?.animation ? `${triggerPrefix}-${more.animation}`
     : more?.transitionName);
   let present = $derived(visible || motionState.running);
@@ -144,7 +166,7 @@
     onAppearPrepare: () => {},
     onEnterPrepare: () => {},
     onVisibleChanged: (next: boolean) => {
-      if (!next && !visible && autoDestroy) destroyPopup();
+      if (!next && !visible && destroyWhenHidden) destroyPopup();
     }
   });
   let icon = $derived(more?.icon === undefined ? 'More' : more.icon);
@@ -183,6 +205,7 @@
 
   $effect(() => {
     mobileDevice = isTabsMobileDevice(window.navigator.userAgent);
+    mounted = true;
   });
 
   $effect.pre(() => {
@@ -191,10 +214,15 @@
   });
 
   $effect.pre(() => {
+    // Return a prepared portal before removal of the shell's Svelte range.
+    if (!contentRendered && detachPortal) untrack(detachPortal);
+  });
+
+  $effect.pre(() => {
     const getter = containerGetter;
     const source = button;
     // The callback identity can change with align. The same DOM container keeps the portal in place.
-    portalTarget = rendered && source ? getter?.(source) : undefined;
+    portalTarget = contentRendered && source ? getter?.(source) : undefined;
   });
 
   $effect.pre(() => {
@@ -251,11 +279,11 @@
       motionStarted = true;
       untrack(() => controller.sync(next, options, enabled));
     }
-    else if (!next && autoDestroy) rendered = false;
+    else if (!next && destroyWhenHidden) rendered = false;
   });
 
   $effect(() => {
-    if (autoDestroy && rendered && !visible && motionStarted && !motionState.running)
+    if (destroyWhenHidden && rendered && !visible && motionStarted && !motionState.running)
       untrack(destroyPopup);
   });
 
@@ -296,7 +324,7 @@
     const custom = customContainer;
     const cssText = overlayStyle;
     const inherited = themeStyle;
-    if (!surface || !source || !origin || !rendered) {
+    if (!surface || !source || !origin || !contentRendered) {
       return;
     }
 
@@ -523,6 +551,46 @@
     cancelFocus();
     detachPortal?.();
   });
+
+  /** Resolves the authored body separately from portal placement and motion. */
+  function getPopupContent(): TabsMoreContent {
+    const options = more;
+    const restTabs = items;
+    if (options && Object.hasOwn(options, 'overlay')) {
+      return { items: restTabs, kind: 'overlay', overlay: options.overlay };
+    }
+
+    const renderer = options?.popupRender;
+    if (!renderer) {
+      return { items: restTabs, kind: 'menu' };
+    }
+    if (typeof renderer === 'function') {
+      return { items: restTabs, kind: 'snippet', renderer };
+    }
+
+    const value = renderer.render(menu, { restTabs, onClose: closePopupContent });
+    return { items: restTabs, kind: 'value', value };
+  }
+
+  /** Retains the list and any produced output without replacing mounted Snippets. */
+  function capturePopupContent(content: TabsMoreContent): TabsMoreContent {
+    const items = content.items.map(item => ({
+      ...item,
+      label: captureRenderContent(item.label),
+      closeIcon: captureRenderContent(item.closeIcon),
+      children: captureRenderContent(item.children),
+      icon: captureRenderContent(item.icon)
+    }));
+    if (content.kind === 'value') {
+      return { ...content, items, value: captureRenderContent(content.value) };
+    }
+    return { ...content, items };
+  }
+
+  /** Requests closing through the Tabs More state, including for custom content. */
+  function closePopupContent() {
+    open = false;
+  }
 
   function destroyPopup() {
     // Svelte removes the conditional range once the portal returns to its original position.
@@ -799,7 +867,7 @@
     aria-activedescendant={selectedId} data-ant-tabs-part="dropdown-menu"
     class={`${dropdownPrefix}-menu ${dropdownPrefix}-menu-root ${dropdownPrefix}-menu-vertical`}
     onkeydown={handleKeydown}>
-    {#each items as item (item.key)}
+    {#each readPopupContent().items as item (item.key)}
       <li role="presentation" data-ant-tabs-part="dropdown-menu-item" class={[
         `${dropdownPrefix}-menu-item`,
         item.disabled && `${dropdownPrefix}-menu-item-disabled`,
@@ -872,7 +940,7 @@
     }} onkeydown={handleKeydown}>
     {@render value(icon)}
   </button>
-  {#if !autoDestroy || rendered}
+  {#if !autoDestroy || contentRendered}
     <div data-ant-tabs-part="dropdown"
       data-ant-tabs-prefix={prefixCls} data-ant-tabs-global={rootPrefixCls}
       bind:this={popup} popover="manual" hidden={!shown || !present} role="presentation"
@@ -882,7 +950,7 @@
         triggerPrefix,
         'ant-tabs-css-var',
         motionState.className,
-        rendered && !present && `${triggerPrefix}-hidden`,
+        contentRendered && !present && `${triggerPrefix}-hidden`,
         themeClassName,
         more?.arrow && `${triggerPrefix}-show-arrow`,
         (aligned ? actualPlacement : initialPlacement)
@@ -893,17 +961,15 @@
       ]} style={initialStyle}
       onpointerenter={enterPopup}
       onclick={notifyPopupClick}>
-      {#if rendered && more?.arrow}
+      {#if contentRendered && more?.arrow}
         <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
       {/if}
-      {#if rendered && more && Object.hasOwn(more, 'overlay')}
-        {@render more.overlay?.()}
-      {:else if rendered}
-        {@const renderer = more?.popupRender}
-        {#if renderer}
-          {@const info = { restTabs: items, onClose: () => open = false }}
-          {#if typeof renderer === 'function'}{@render renderer(menu, info)}
-          {:else}<RenderContent value={renderer.render(menu, info)} />{/if}
+      {#if contentRendered}
+        {@const content = readPopupContent()}
+        {#if content.kind === 'overlay'}{@render content.overlay?.()}
+        {:else if content.kind === 'snippet'}
+          {@render content.renderer(menu, { restTabs: content.items, onClose: closePopupContent })}
+        {:else if content.kind === 'value'}<RenderContent value={content.value} />
         {:else}{@render menu()}{/if}
       {/if}
     </div>

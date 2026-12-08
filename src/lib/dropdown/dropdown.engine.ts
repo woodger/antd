@@ -1,8 +1,9 @@
 // Prepares Dropdown inputs and slots for Menu and performs command text searches.
 import type {
-  DropdownConfig, DropdownMenuClickInfo, DropdownMenuEntry, DropdownPlacement, DropdownProps,
-  DropdownSemantic, DropdownSlots
+  DropdownConfig, DropdownMenuClickInfo, DropdownMenuEntry, DropdownMenuProps, DropdownPlacement,
+  DropdownProps, DropdownSemantic, DropdownSlots
 } from './dropdown.types';
+import { captureRenderContent } from '../render-content.engine';
 import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { MenuClickInfo, MenuItem, MenuItemType } from '../menu/menu.types';
@@ -69,6 +70,27 @@ export function getDropdownSlideDirection(placement: string) {
 /** Prepares Menu parameters, saving the keys and the initial data of the items. */
 export function toDropdownMenuItems(items: readonly DropdownMenuEntry[]): MenuItemType[] {
   return normalizeDropdownItems(items).map(toMenuItem);
+}
+
+/** Retains menu inputs while preserving the identity of authored Snippets and handlers. */
+export function captureDropdownMenu(menu: DropdownMenuProps): DropdownMenuProps {
+  return { ...menu, items: menu.items?.map(captureMenuEntry) };
+}
+
+/** Copies the visible labels and children before a reactive row can change while hidden. */
+function captureMenuEntry(item: DropdownMenuEntry): DropdownMenuEntry {
+  if (!item) return item;
+  if (item.type === 'divider') return { ...item };
+
+  const label = captureRenderContent(item.label);
+  if (item.type === 'group') {
+    return { ...item, label, children: item.children?.map(captureMenuEntry) };
+  }
+  if ('children' in item) {
+    return { ...item, label, children: item.children.map(captureMenuEntry) };
+  }
+
+  return { ...item, label };
 }
 
 /** Narrows the events of the teams and recursively connects them to the common Menu tree. */

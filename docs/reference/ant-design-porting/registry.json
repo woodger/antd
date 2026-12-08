@@ -3865,6 +3865,25 @@
           "note": "Шесть профилей trigger и пять профилей провайдера повторены на официальном UMD 6.6.8. ConfigProvider.dropdown поддерживает наследование/замену record, class/style и object/function semantic slots. Provider styles.root → provider style → local styles.root. Слоты строк дополняются по декларациям и применяются на всех уровнях Menu. Дефолты callbacks провайдера следуют фактическим настройкам Svelte, включая mouseEnterDelay=0.1. Исходный CSS counterpart передаёт 0.1 явно. Локальные callbacks сохраняют входные props. RootClassName относится к панели. Пустой openClassName отключает default class. Bind:ref возвращает актуальный trigger, включая SVG. OpenClassName и ref применяются к trigger после hydration. Базовый trigger class остаётся у существующей обёртки, RTL наследуется из контекста. Строгая гидратация сохраняет исходные trigger/popup, классы владельца и внешний фокус. Управляемый open читает значение владельца также без binding. Прежние class/style wrapper, bind:open и порядок событий сохраняются. Deprecated Dropdown.Button исключён согласно общей политике. Two CSS object captures match the popup and all delegated Menu levels, including clears of earlier Menu properties and zero z-index. The source replaces the popup and loses focus on the second frame. The native popup keeps the existing DOM, selection, and focus."
         },
         {
+          "id": "popup-content-cache",
+          "title": "Dropdown retained content and fresh updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/dropdown/DropdownPopupContent.svelte",
+            "src/lib/dropdown/dropdown.types.ts",
+            "src/lib/popup/popup-content.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-content-cache-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-content-cache-reference.json",
+            "tests/browser/popup/popup-content-cache.spec.ts",
+            "tests/browser/popup/popup-content-cache-hydration.spec.ts",
+            "tests/package/popup/popup-content-cache.ssr.test.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Ant Design React 6.6.8 passes fresh to rc-trigger. Two matching captures across Dropdown and Tabs More record 111 steps in eleven profiles. Retained producer values and menu items refresh when fresh is true, even before first open with forceRender. A batched edit and close keeps the last visible body when fresh is omitted. Toggling destruction or preparation still uses the actual mounting lifecycle. Mounted Svelte Snippets keep reactive captures. The native hidden SSR shell remains available for the built-in menu."
+        },
+        {
           "id": "popup-render-lifecycle",
           "title": "PopupRender, ленивый монтаж, forceRender и destroyOnHidden",
           "state": "supported",
@@ -5548,6 +5567,23 @@
             "docs/reference/components/tabs.md"
           ],
           "note": "Два одинаковых прогона опубликованного UMD Ant Design 6.6.8 и rc-tabs 1.13.0, 16 профилей и 32 действия. onChange принадлежит исходной активации при замене, добавлении или удалении callback и синхронном изменении key. Обычный activeKey управляет панелью и classNames callback при отклонённом запросе. Function bind:activeKey проверяет порядок записи и уведомления, принятие, отказ и удаление компонента внутри setter; в React смена выполняется внутри onChange. More закрывается после выбора, затем исходный onOverlayClick завершает клик, включая синхронную смену props и удаление Tabs. Enter/Space сохраняют Svelte MouseEvent из native button вместо исходного React keydown, сверены выбранная панель, фокус и порядок событий. Повторная проверка доступности вкладки и нативная отмена сохранены. Seven repeated key-release profiles verify initial defaults, rejected clicks, owner updates, and reordering or removal during release. The last selected index carries into the current list, with the existing native fallback for unavailable tabs. Release leaves onChange and the binding untouched. The focused editor, its draft and selection survive an unchanged list, and the next activation writes the requested key. Clearing a binding after an accepted activation retains its agreed reset to the initial default or first enabled tab."
+        },
+        {
+          "id": "more-content-cache",
+          "title": "Tabs More cached content and forceRender",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "src/lib/tabs/tabs.types.ts",
+            "src/lib/popup/popup-content.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-content-cache-reference.json",
+            "tests/browser/popup/popup-content-cache.spec.ts",
+            "tests/browser/popup/popup-content-cache-hydration.spec.ts",
+            "tests/package/popup/popup-content-cache.ssr.test.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Ant Design React 6.6.8 forwards fresh and forceRender through More to rc-dropdown and rc-trigger. The capture checks retained DOM identity, input drafts, producer values, the default menu and the raw overlay. It exercises forceRender before the first open in a custom container, forceRender with autoDestroy and removal before opening. The prepared portal is disposed when autoDestroy is active and forceRender is turned off. The native editor stays mounted for updates from the same producer. Switching to a different native overlay Snippet creates its own editor."
         },
         {
           "id": "owned-popup-click",

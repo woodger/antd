@@ -101,6 +101,8 @@ export interface DropdownProps {
   destroyOnHidden?: boolean;
   /** Mount the hidden panel on the client before the first opening. @defaultValue false */
   forceRender?: boolean;
+  /** Refreshes retained popup content while hidden. @defaultValue false */
+  fresh?: boolean;
   /** CSSMotion class. An empty string disables the transition. */
   transitionName?: string;
   /** Maintenances bind:open. */

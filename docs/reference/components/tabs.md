@@ -541,6 +541,14 @@ retains DOM and state. The exiting surface stays
 `aria-hidden` and `inert`, leaving Escape to the next popup
 or Modal.
 
+`more.forceRender=true` prepares the hidden body on the client and keeps
+it mounted with `autoDestroy`. Removing `forceRender` before the first open
+removes the prepared body. By default, a retained body keeps the last
+renderer, produced values, and menu items while closed. `more.fresh=true`
+refreshes them while hidden. Captures inside mounted Snippets are
+reactive. Switching to a different `overlay` Snippet mounts its own editor.
+[Cache and mounting comparison](../../../tests/browser/fixtures/ant-design-popup-content-cache-reference.json)
+
 By default More uses `ant-slide-up` with placement overrides.
 `transitionName` supplies another CSS motion prefix. An empty
 string disables motion. A nonempty `animation` takes

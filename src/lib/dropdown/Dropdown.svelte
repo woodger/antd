@@ -16,6 +16,7 @@
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupContentCache } from '../popup/popup-content.model.svelte';
   import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
   import { createDropdownPosition, dropdownFitVariables } from './dropdown-position.dom';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
@@ -29,7 +30,7 @@
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getTooltipDelay, type TooltipPosition } from '../tooltip/tooltip.engine';
   import {
-    dropdownSemantics, getDropdownActions, getDropdownMatch, getDropdownMotionName,
+    captureDropdownMenu, dropdownSemantics, getDropdownActions, getDropdownMatch, getDropdownMotionName,
     getDropdownSlideDirection, isDropdownMenuKey
   } from './dropdown.engine';
   import type { DropdownMenuContext, DropdownMenuView } from './dropdown-menu-context';
@@ -50,6 +51,7 @@
     openClassName,
     popupRender,
     forceRender,
+    fresh,
     destroyOnHidden,
     transitionName,
     defaultOpen = false,
@@ -167,10 +169,6 @@
   const matchTriggerWidth = $derived('minOverlayWidthMatchTrigger' in dropdownProps
     ? Boolean(dropdownProps.minOverlayWidthMatchTrigger) : !alignPoint);
   const dismissOnPointScroll = $derived(alignPoint && clickToHide);
-  const requestedContent = $derived({ renderer: popupRender, hasMenu: Boolean(menu?.items) });
-  let acceptedContent = $state.raw<typeof requestedContent>();
-  const content = $derived(visible || !acceptedContent ? requestedContent : acceptedContent);
-  const customContent = $derived(Boolean(content.renderer) || !content.hasMenu);
   const nativeShell = $derived(Boolean(menu?.items) && !popupRender
     && destroyOnHidden === undefined && forceRender === undefined);
   const retain = $derived(Boolean(forceRender || visited && !destroyOnHidden));
@@ -195,6 +193,22 @@
   const notifyingClose = $derived(afterOpenChange !== undefined
     && pendingVisibilityChange?.open === false);
   const rendered = $derived(nativeShell || mounted && (renderRequested || leaving || notifyingClose));
+  const refreshContent = $derived(visible || fresh === true);
+  const readContent = usePopupContentCache(
+    () => ({
+      renderer: popupRender,
+      menu: menu?.items ? menu : undefined,
+      semantics,
+      menuId,
+      label: ariaLabel,
+      labelReference: ariaLabelledby
+    }),
+    () => rendered,
+    () => refreshContent,
+    value => ({ ...value, menu: value.menu && captureDropdownMenu(value.menu) })
+  );
+  const content = $derived(readContent());
+  const customContent = $derived(Boolean(content.renderer) || !content.menu);
   const popupStyleLayers = $derived([
     componentTheme.style,
     popupMotion.state.style,
@@ -285,9 +299,6 @@
     // A forceRender panel prepared before its first open has not yet been retained.
     if (mounted && visible) visited = true;
     else if (!rendered) visited = false;
-
-    if (!rendered) acceptedContent = undefined;
-    else if (visible || !acceptedContent) acceptedContent = requestedContent;
   });
 
   $effect(() => {
@@ -1208,7 +1219,7 @@
     return {
       get prefixCls() { return componentPrefix; },
       get menuPrefix() { return menuPrefix; },
-      get activeKey() { return origin ? menu?.activeKey : undefined; },
+      get activeKey() { return origin ? content.menu?.activeKey : undefined; },
       get visible() { return visible; },
       get sourceTheme() { return Boolean(componentTheme.className); },
       get themeStyle() { return componentTheme.style; },
@@ -1276,8 +1287,9 @@
 </style>
 
 {#snippet originMenu()}
-  {#if menu?.items}<DropdownMenu {menu} {semantics} context={menuContext} id={menuId}
-    label={ariaLabel} labelReference={ariaLabelledby} labelledby={triggerId}
+  {#if content.menu}<DropdownMenu menu={content.menu} semantics={content.semantics}
+    context={menuContext} id={content.menuId} label={content.label}
+    labelReference={content.labelReference} labelledby={triggerId}
     bind:nativeElement={list} />{/if}
 {/snippet}
 
@@ -1324,7 +1336,7 @@
   {#if arrow}<span data-ant-dropdown-arrow class={`${componentPrefix}-arrow`}
     style={arrowStyle} aria-hidden="true"></span>{/if}
   {#if content.renderer}<DropdownPopupContent renderer={content.renderer}
-    origin={content.hasMenu ? originMenu : undefined} context={popupContext} />
-  {:else if content.hasMenu}{@render originMenu()}{/if}
+    origin={content.menu ? originMenu : undefined} refresh={refreshContent} context={popupContext} />
+  {:else if content.menu}{@render originMenu()}{/if}
 </div>
 {/if}</NoCompactStyle>

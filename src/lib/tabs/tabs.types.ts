@@ -59,6 +59,10 @@ export interface TabsMoreProps {
   overlay?: Snippet;
   /** Removes the popup and its state after the end of leave. @defaultValue false */
   autoDestroy?: boolean;
+  /** Mounts the hidden popup on the client before it opens. @defaultValue false */
+  forceRender?: boolean;
+  /** Refreshes retained popup content while hidden. @defaultValue false */
+  fresh?: boolean;
   /** Motion class prefix; default - total ConfigProvider prefix + slide-up; '' disables CSS motion. */
   transitionName?: string;
   /** A nonempty animation uses the popup shell prefix and takes precedence over transitionName. */

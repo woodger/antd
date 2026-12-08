@@ -305,11 +305,16 @@ content after the exit animation. `forceRender` mounts the hidden
 panel ahead of time on the client and keeps it on close, even
 with `destroyOnHidden`. Removing `forceRender` before first opening
 removes the prepared panel. Enabling `destroyOnHidden` on an
-already closed panel also removes its content. Captures from
-a mounted renderer remain reactive while closed. Replacing the
-renderer takes effect on the next open. A built-in menu without
-lifecycle settings keeps its existing hidden SSR shell.
-[Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json)
+already closed panel also removes its content. A built-in menu without
+lifecycle settings keeps its hidden SSR shell.
+
+By default, a retained panel keeps the last renderer, produced values,
+and menu items while closed. Changing `fresh` to `true` refreshes its
+content while it is hidden, including when `forceRender` prepared it.
+Changing `fresh` back to `false` holds the latest content until the next
+open. Captures inside mounted Svelte Snippets are reactive.
+[Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json) ·
+[Cache and mounting comparison](../../../tests/browser/fixtures/ant-design-popup-content-cache-reference.json)
 
 The panel defaults to a slide animation based on the actual
 opening side. `transitionName` sets the base name for custom
