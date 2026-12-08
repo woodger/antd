@@ -29061,6 +29061,20 @@
           "note": "Загрузка при раскрытии/начальном expanded; дедупликация pending, loadedKeys/onLoad, дети принадлежат потребителю. onLoad сохраняет обработчик и узел со старта, дополняет текущие keys без изменения порядка и повтора других ключей. Rejection снимает loading и сворачивает uncontrolled ветку без отдельного onError; удерживаемая раскрытой ветка повторяет загрузку до исходного лимита 10. Два UMD 6.6.8 сценария сверяют параллельные запросы и повтор. После unmount результаты игнорируются."
         },
         {
+          "id": "control-key-release",
+          "title": "Release controlled Tree selection, checks, expansion, and loaded keys",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree/Tree.svelte",
+            "tests/browser/fixtures/ant-design-tree-key-release-capture.mjs",
+            "tests/reference/ant-design-tree-key-release-reference.json",
+            "tests/browser/tree/tree-key-release.spec.ts",
+            "docs/reference/components/tree.md"
+          ],
+          "note": "Two identical React 6.6.8 recordings cover rejected and accepted selection and checks, strict half-checks, ancestor expansion, and settled and pending loads. Releasing selectedKeys or checkedKeys starts empty. Expansion is retained with autoExpandParent=false and cleared with autoExpandParent=true. Releasing loadedKeys discards earlier local history and starts an empty list for pending and newly eligible loads. Svelte treats undefined as prop omission. DirectoryTree keeps its separate selection and expansion contract."
+        },
+        {
           "id": "keyboard",
           "title": "Клавиатура, native focus/ARIA, темы, RTL, Form disabled и SSR",
           "state": "supported",

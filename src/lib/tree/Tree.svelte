@@ -194,6 +194,13 @@
   let loaded = $state.raw<TreeKey[]>([]);
   let loading = $state.raw<TreeKey[]>([]);
   let actualLoaded = $derived(loadedKeys ?? loaded);
+  // A controlled list replaces local load history.
+  // Pending requests settle against the current owner.
+  $effect.pre(() => {
+    if (loadedKeys !== undefined) {
+      loaded = [];
+    }
+  });
   let checks = $derived(
     checkable
       ? checkStrictly ? checked : conductTreeCheck(checked.checked, index)
@@ -289,22 +296,30 @@
   $effect(() => {
     const next = { expandedKeys, autoExpandParent, selectedKeys, checkedKeys, treeData, fieldNames };
     untrack(() => {
-      if (next.expandedKeys !== previous.expandedKeys
-        || next.autoExpandParent !== previous.autoExpandParent
-        || autoExpandParent && next.fieldNames !== previous.fieldNames) {
-        expanded = autoExpandParent
-          ? expandTreeParents(expandedKeys ?? expanded, index)
-          : [...expandedKeys ?? expanded];
+      const expansionChanged = next.expandedKeys !== previous.expandedKeys
+        || next.autoExpandParent !== previous.autoExpandParent;
+      if (autoExpandParent && (expansionChanged || next.fieldNames !== previous.fieldNames)) {
+        const keys = expandedKeys ?? (expansionChanged ? [] : expanded);
+        expanded = expandTreeParents(keys, index);
       }
-      if (next.selectedKeys !== previous.selectedKeys && selectedKeys !== undefined)
-        selected = [...(multiple ? selectedKeys : selectedKeys.slice(0, 1))];
-      if (checkable
-        && (next.checkedKeys !== previous.checkedKeys
-          || next.treeData !== previous.treeData
-          || next.fieldNames !== previous.fieldNames)) {
-        const parsed = parseTreeChecked(checkedKeys ?? checked);
+      else if (expansionChanged && expandedKeys !== undefined) {
+        expanded = [...expandedKeys];
+      }
+
+      if (next.selectedKeys !== previous.selectedKeys) {
+        const keys = selectedKeys ?? [];
+        selected = multiple ? [...keys] : keys.slice(0, 1);
+      }
+
+      const checkedKeysChanged = next.checkedKeys !== previous.checkedKeys;
+      const dataChanged = next.treeData !== previous.treeData
+        || next.fieldNames !== previous.fieldNames;
+      if (checkable && (checkedKeysChanged || dataChanged)) {
+        const keys = checkedKeys ?? (checkedKeysChanged ? [] : checked);
+        const parsed = parseTreeChecked(keys);
         checked = checkStrictly ? parsed : conductTreeCheck(parsed.checked, index);
       }
+
       previous = next;
     });
   });
