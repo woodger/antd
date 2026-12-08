@@ -10,6 +10,7 @@ export interface PickerOpenOwnershipProfile {
   transition?: 'takeover' | 'callback';
   standalone?: boolean;
   confirm?: false;
+  closeRequest?: { action: 'escape' | 'outside' | 'preset'; preview: 'cell' | 'preset'; };
 }
 
 export const pickerOpenOwnershipProfiles: readonly PickerOpenOwnershipProfile[] = [
@@ -28,10 +29,28 @@ export const pickerOpenOwnershipProfiles: readonly PickerOpenOwnershipProfile[] 
   { id: 'datetime-release-on-close', selection: 'single', mode: 'datetime', transition: 'callback' },
   { id: 'time-release-on-close', selection: 'single', mode: 'time', transition: 'callback',
     standalone: true, confirm: false },
-  { id: 'time-submit-on-release', selection: 'single', mode: 'time', standalone: true, confirm: false }
+  { id: 'time-submit-on-release', selection: 'single', mode: 'time', standalone: true,
+    confirm: false },
+  { id: 'date-range-holds-cell-preview', selection: 'range', mode: 'date',
+    closeRequest: { action: 'escape', preview: 'cell' } },
+  { id: 'date-range-holds-preset-preview', selection: 'range', mode: 'date',
+    closeRequest: { action: 'escape', preview: 'preset' } },
+  { id: 'datetime-range-holds-preview-on-blur', selection: 'range', mode: 'datetime',
+    closeRequest: { action: 'outside', preview: 'preset' } },
+  { id: 'time-range-holds-preset-preview', selection: 'range', mode: 'time', standalone: true,
+    closeRequest: { action: 'escape', preview: 'preset' } },
+  { id: 'date-time-range-holds-preset-preview', selection: 'range', mode: 'time',
+    closeRequest: { action: 'escape', preview: 'preset' } },
+  { id: 'date-range-submits-with-preview', selection: 'range', mode: 'date',
+    closeRequest: { action: 'preset', preview: 'preset' } },
+  { id: 'time-holds-preset-preview', selection: 'single', mode: 'time', standalone: true,
+    closeRequest: { action: 'escape', preview: 'preset' } }
 ];
 
 export const pickerOpenOwnershipNow = pickerValueOwnershipNow;
+export const pickerOpenOwnershipPresets = [
+  pickerValueOwnershipDates.first, pickerValueOwnershipDates.second
+] as const;
 
 /** Supplies identical public inputs to the two owners. */
 export function pickerOpenOwnershipOptions(profile: PickerOpenOwnershipProfile) {
@@ -113,9 +132,43 @@ export async function observePickerOpenOwnership(page: Page, profile: PickerOpen
     }
   }
 
+  /** Keeps the owner open for the request, then closes it by changing the prop. */
+  async function observeRejectedClose(
+    request: NonNullable<PickerOpenOwnershipProfile['closeRequest']>
+  ) {
+    const preset = panel.getByText('Ownership preset', { exact: true });
+    await editor.locator('input').first().click();
+    if (request.preview === 'cell') {
+      await panel.locator('td[title="2024-06-11"]').first().hover();
+    }
+    else {
+      await preset.hover();
+    }
+
+    const previewed = await readFrame('previewed');
+    if (request.action === 'outside') {
+      await fixture.locator('[data-open-owner="freeze-preview"]')
+        .evaluate((button: HTMLButtonElement) => button.click());
+      await outside.click();
+    }
+    else if (request.action === 'preset') {
+      await preset.evaluate((control: HTMLElement) => control.click());
+    }
+    else {
+      await page.keyboard.press('Escape');
+    }
+
+    const rejected = await readFrame('rejected close');
+    await setOwner('close');
+    return [previewed, rejected, await readFrame('owner closed')];
+  }
+
   try {
     const frames = [await readFrame('initial')];
-    if (profile.transition === 'takeover') {
+    if (profile.closeRequest) {
+      frames.push(...await observeRejectedClose(profile.closeRequest));
+    }
+    else if (profile.transition === 'takeover') {
       await editor.click();
       frames.push(await readFrame('local open'));
       await setOwner('close');

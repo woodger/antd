@@ -44,6 +44,11 @@ for datetime. Unconfirmed changes are discarded. Controlled value and open
 can decline proposed changes. Releasing `open` closes the panel and settles the
 active endpoint by the normal close rules.
 
+Keeping `open={true}` after `onOpenChange(false)` preserves the current preview.
+A valid preset selection can update the range while the owner keeps the panel
+open. The preview clears on actual close, revealing the selected values.
+[Controlled close measurements](../../../tests/reference/ant-design-picker-open-ownership-reference.json)
+
 Outside dismissal waits for the popup to close before settling the active
 endpoint. Returning focus to the same editor within the frame keeps the
 pending text, including incomplete or erased input. Submission requires

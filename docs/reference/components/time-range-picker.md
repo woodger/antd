@@ -63,6 +63,10 @@ Outside dismissal settles a typed endpoint after the clock panel closes.
 All enabled endpoints must finish before the picker submits their values.
 [Outside close behavior](date-picker.md#focus-callbacks)
 
+An active preview stays visible when the owner keeps `open={true}` after a
+close request. Closing the panel restores the selected time in each field.
+[Controlled close measurements](../../../tests/reference/ant-design-picker-open-ownership-reference.json)
+
 After Escape, unparsed text with unchanged calendar value persists until blur.
 `preserveInvalidOnBlur` can keep that text and its parse error afterward.
 When the owner changes the accepted range, each editor synchronizes when its

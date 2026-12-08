@@ -678,7 +678,7 @@
     }
     const next = visible;
     if (previousVisible && !next) {
-      presetHover = null;
+      discardPreview();
       untrack(() => send(interaction.currentIndex ?? active, 'popupClose'));
       if (!destroyed && !time && !preserveInvalidOnBlur) {
         untrack(restoreDateEditorsAfterClose);
@@ -1057,6 +1057,13 @@
     }
     return passed;
   }
+
+  /** Discards both kinds of preview when the range panel closes. */
+  function discardPreview() {
+    hover = null;
+    presetHover = null;
+  }
+
   function requestOpen(next: boolean, opened?: boolean) {
     container.cancelClose();
     if (next && blocked.every(Boolean) || next === (opened ?? visible)) {
@@ -1065,11 +1072,10 @@
     if (next) {
       now = adapter.getNow();
     }
-    else {
-      hover = null;
-      presetHover = null;
-    }
     if (open === undefined) {
+      if (!next) {
+        discardPreview();
+      }
       openState.setLocal(next);
     }
     if (!next) closeRevision++;

@@ -9435,7 +9435,7 @@
             "tests/browser/picker/picker-open-ownership.spec.ts",
             "docs/reference/components/date-picker.md"
           ],
-          "note": "Fifteen repeated React 6.6.8 profiles cover defaultOpen, controlled closure of a previously local popup, rejected reopening, and release from inside onOpenChange. Date, datetime, clock, range, and multiple styles settle their drafts through the ordinary close path, retain visited panels, and reopen on the next local request. The raw trace records React focus outside the multiple editor, DatePicker calendar info, and the trailing close requests emitted by the source while submitting a clock draft. Svelte retains its focusable multiple editor and source field and reports the initiating close request when present."
+          "note": "Fifteen repeated React 6.6.8 profiles cover defaultOpen, controlled closure of a previously local popup, rejected reopening, and release from inside onOpenChange. Date, datetime, clock, range, and multiple styles settle their drafts through the ordinary close path, retain visited panels, and reopen on the next local request. The raw trace records React focus outside the multiple editor, DatePicker calendar info, and the trailing close requests emitted by the source while submitting a clock draft. Svelte retains its focusable multiple editor and source field and reports the initiating close request when present. Seven further profiles verify that a rejected close leaves the visible cell or preset preview intact and that the owner's actual close restores the selected values. A valid preset publishes its fresh range while the popup remains open. The tests retain panel and editor identity and compare Escape, outside dismissal, and preset selection."
         },
         {
           "id": "selection-value-ownership",
@@ -17450,7 +17450,7 @@
             "tests/browser/picker/picker-open-ownership.spec.ts",
             "docs/reference/components/time-picker.md"
           ],
-          "note": "Standalone and DatePicker clock modes share the visibility handoff. Releasing open discards an unconfirmed draft with needConfirm and submits an eligible draft without it. Two source captures record another onOpenChange(false) when submitting after release, including the sequence close, change, close when the owner releases from the first close callback. Svelte submits once and emits the original close request when present. Tests verify the panel and editor identity and the next local opening and closing."
+          "note": "Standalone and DatePicker clock modes share the visibility handoff. Releasing open discards an unconfirmed draft with needConfirm and submits an eligible draft without it. Two source captures record another onOpenChange(false) when submitting after release, including the sequence close, change, close when the owner releases from the first close callback. Svelte submits once and emits the original close request when present. Tests verify the panel and editor identity and the next local opening and closing. Standalone and DatePicker time ranges retain the preset preview when open stays true after Escape and clear it on actual close. The matching standalone TimePicker behavior is verified as a control."
         },
         {
           "id": "selection-value-ownership",

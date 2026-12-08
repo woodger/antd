@@ -3,7 +3,7 @@
   import { flushSync } from 'svelte';
   import { ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS } from '@woodger/antd';
   import {
-    pickerOpenOwnershipOptions, pickerOpenOwnershipProfiles
+    pickerOpenOwnershipOptions, pickerOpenOwnershipPresets, pickerOpenOwnershipProfiles
   } from '../picker/picker-open-ownership-driver';
 
   const query = new URLSearchParams(location.search);
@@ -17,8 +17,13 @@
   const picker = profile.mode === 'time' ? 'time' : 'date';
   const showTime = profile.mode === 'datetime' || undefined;
   const releaseOnClose = profile.transition === 'callback';
+  const usesPreset = profile.closeRequest?.preview === 'preset';
+  const presetDates = pickerOpenOwnershipPresets.map(([start, end]): [Dayjs, Dayjs] =>
+    [dayjs(start), dayjs(end)]);
   let open = $state<boolean | undefined>(initialOpen);
+  let previewValue = $state<false | 'hover'>('hover');
   let events = $state<unknown[][]>([]);
+  let presetReads = 0;
 
   type Value = Dayjs | readonly (Dayjs | null)[] | null;
 
@@ -40,14 +45,37 @@
     events.push(['change', value, text]);
   }
 
-  const shared = $derived({ ...options, open, onOpenChange, onCalendarChange, onChange });
-  const scalar = $derived({ ...shared, defaultValue: dates[0] });
-  const range = $derived({ ...shared, defaultValue: dates });
+  /** Supplies a fresh submission value while preserving the already displayed hover pair. */
+  function readPreset() {
+    const pair = presetDates[presetReads % presetDates.length];
+    presetReads++;
+    events.push(['preset', pair]);
+    return pair;
+  }
+
+  const scalarPreset = { label: 'Ownership preset', value: () => readPreset()[0] };
+  const rangePreset = { label: 'Ownership preset', value: readPreset };
+  const shared = $derived({
+    ...options, open, onOpenChange, onCalendarChange, onChange,
+    ...(profile.closeRequest ? { previewValue } : {})
+  });
+  const scalar = $derived({
+    ...shared, defaultValue: dates[0], ...(usesPreset ? { presets: [scalarPreset] } : {})
+  });
+  const pairProps = $derived({ ...shared, defaultValue: dates });
+  const range = $derived({
+    ...pairProps, ...(usesPreset ? { presets: [rangePreset] } : {})
+  });
 </script>
 
 <section id="picker-open-ownership">
   <button type="button" data-open-owner="release" onclick={() => open = undefined}>Release open</button>
   <button type="button" data-open-owner="close" onclick={() => open = false}>Control as closed</button>
+  {#if profile.closeRequest?.action === 'outside'}
+    <button type="button" data-open-owner="freeze-preview" onclick={() => previewValue = false}>
+      Disable preview updates
+    </button>
+  {/if}
   <button id="picker-open-outside" type="button">Outside picker</button>
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
     {#if profile.selection === 'range'}
@@ -60,9 +88,9 @@
       {/if}
     {:else if profile.selection === 'multiple'}
       {#if profile.standalone}
-        <TimePicker {...range} multiple />
+        <TimePicker {...pairProps} multiple />
       {:else}
-        <DatePicker {...range} {picker} multiple />
+        <DatePicker {...pairProps} {picker} multiple />
       {/if}
     {:else if profile.standalone}
       <TimePicker {...scalar} />

@@ -5,7 +5,7 @@ import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 import {
   observePickerOpenOwnership, pickerOpenOwnershipNow, pickerOpenOwnershipOptions,
-  pickerOpenOwnershipProfiles
+  pickerOpenOwnershipPresets, pickerOpenOwnershipProfiles
 } from '../picker/picker-open-ownership-driver.ts';
 
 const { version, timeZone } = antDesignReactReference;
@@ -19,12 +19,15 @@ async function mount(page, scripts, profile) {
   await page.setContent(`<!doctype html><section id="picker-open-ownership">
     <button type="button" data-open-owner="release">Release open</button>
     <button type="button" data-open-owner="close">Control as closed</button>
+    ${profile.closeRequest?.action === 'outside'
+        ? '<button type="button" data-open-owner="freeze-preview">Disable preview updates</button>'
+        : ''}
     <button id="picker-open-outside" type="button">Outside picker</button>
     <div id="picker-open-editor"></div><output id="picker-open-events">[]</output>
   </section>`);
   for (const content of scripts) await page.addScriptTag({ content });
 
-  const actual = await page.evaluate(({ profile, options }) => {
+  const actual = await page.evaluate(({ profile, options, presetValues }) => {
     const { React, ReactDOM, antd, dayjs } = window;
     const range = profile.selection === 'range';
     const multiple = profile.selection === 'multiple';
@@ -35,6 +38,9 @@ async function mount(page, scripts, profile) {
     const events = [];
     const { initial, open: initialOpen, ...shared } = options;
     const dates = initial.map(text => dayjs(text));
+    const presetDates = presetValues.map(pair => pair.map(text => dayjs(text)));
+    let previewValue = 'hover';
+    let presetReads = 0;
     const calendar = profile.standalone ? {} : {
       picker: profile.mode === 'time' ? 'time' : 'date',
       showTime: profile.mode === 'datetime' || undefined
@@ -46,12 +52,24 @@ async function mount(page, scripts, profile) {
       ledger.textContent = JSON.stringify(events);
     }
 
+    /** Returns a fresh value when a hovered preset is selected. */
+    function readPreset() {
+      const pair = presetDates[presetReads % presetDates.length];
+      presetReads++;
+      record('preset', [pair]);
+      return range ? pair : pair[0];
+    }
+
+    const presets = [{ label: 'Ownership preset', value: readPreset }];
+
     /** Updates the visibility prop on the mounted picker. */
     function render(open) {
       ReactDOM.flushSync(() => root.render(React.createElement(antd.ConfigProvider, {
         theme: { token: { motion: false } }
       }, React.createElement(Picker, {
         ...shared, ...calendar, open,
+        ...(profile.closeRequest ? { previewValue } : {}),
+        ...(profile.closeRequest?.preview === 'preset' ? { presets } : {}),
         multiple: multiple || undefined,
         defaultValue: range || multiple ? dates : dates[0],
         onOpenChange: next => {
@@ -65,9 +83,13 @@ async function mount(page, scripts, profile) {
 
     document.querySelector('[data-open-owner="release"]').addEventListener('click', () => render(undefined));
     document.querySelector('[data-open-owner="close"]').addEventListener('click', () => render(false));
+    document.querySelector('[data-open-owner="freeze-preview"]')?.addEventListener('click', () => {
+      previewValue = false;
+      render(true);
+    });
     render(initialOpen);
     return antd.version;
-  }, { profile, options: pickerOpenOwnershipOptions(profile) });
+  }, { profile, options: pickerOpenOwnershipOptions(profile), presetValues: pickerOpenOwnershipPresets });
   assert.equal(actual, version);
 }
 

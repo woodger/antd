@@ -32,7 +32,9 @@ function expectedFrame(profile: PickerOpenOwnershipProfile, frame: Frame): Frame
 }
 
 for (const profile of pickerOpenOwnershipProfiles) {
-  test(`${profile.id} hands the popup back to local control`, async ({ page }) => {
+  const behavior = profile.closeRequest ? 'keeps preview until the owner closes'
+    : 'hands the popup back to local control';
+  test(`${profile.id} ${behavior}`, async ({ page }) => {
     const time = new Date(pickerOpenOwnershipNow);
     await page.clock.setFixedTime(time);
     await page.goto(`/?fixture=picker-open-ownership&profile=${profile.id}`);
