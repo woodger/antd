@@ -265,6 +265,13 @@ slot's inherited object. Omitted slots still inherit their styles.
 CSS text retains its declaration order.
 [Measured CSS objects](../../../tests/browser/cascader/cascader-style.spec.ts)
 
+An open searchable field takes `showSearch.searchIcon` before the provider's
+search icon. `undefined` inherits the icon, `null` and `false` leave an empty
+suffix, and `0` renders as text. A local `suffixIcon: null` removes the suffix
+when Form feedback is absent. `suffixIcon: false` reserves the suffix space.
+For the loading icon, `null` inherits the provider or default spinner, and
+`false` keeps an empty loading suffix. [React browser and server measurements](../../../tests/reference/ant-design-cascader-suffix-icons-reference.json)
+
 `suffix` accepts content or a pure function receiving `searchValue`,
 `open`, `focused`, `showSearch`, and `loading`. The function can return
 a Svelte Snippet. A nullish prop restores the existing icon and Form

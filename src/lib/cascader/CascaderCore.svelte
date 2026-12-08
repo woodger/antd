@@ -67,7 +67,7 @@
   import { getVisibleTags } from '../select/select-tag-overflow.engine';
   import { isSelectCountReached } from '../select/select.engine';
   import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
-  import { resolveSelectSuffixOverride } from '../select/select-icons.engine';
+  import { resolveSelectSuffix, resolveSelectSuffixOverride } from '../select/select-icons.engine';
   import SelectComponent from '../select/SelectComponent.svelte';
   import type { SelectInputRegistration } from '../select/select-components.types';
   import {
@@ -472,13 +472,18 @@
     (typeof allowClear === 'object' ? allowClear?.label : undefined) ?? config.locale.clearText
   );
   let remove = $derived(removeIcon === undefined ? context?.removeIcon : removeIcon);
-  let fallbackSuffix = $derived(suffixIcon === undefined
-    ? loading ? loadingNode
-      : visible && canSearch ? searchConfig.searchIcon ?? context?.searchIcon : context?.suffixIcon
-    : suffixIcon);
-  let fallbackHasSuffix = $derived(
-    fallbackSuffix !== null && fallbackSuffix !== false || feedback.hasFeedback
-  );
+  // Cascader resolves the loading glyph using nullish fallback before delegating to Select.
+  let fallbackSuffix = $derived(resolveSelectSuffix({
+    suffixIcon,
+    loadingIcon: loadingNode ?? undefined,
+    showSearch: searchConfig,
+    context: {
+      suffixIcon: context?.suffixIcon,
+      showSearch: { searchIcon: context?.searchIcon }
+    },
+    info: { searchValue: search, open: visible, focused, showSearch: canSearch, loading },
+    hasFeedback: feedback.hasFeedback
+  }, { down: suffixDown, search: suffixSearch, loading: suffixLoading }));
   let authoredSuffix = $derived(suffix != null ? resolveSelectSuffixOverride(suffix, {
     searchValue: search,
     open: suffixMounted && visible,
@@ -1762,6 +1767,9 @@
   }
 </style>
 
+{#snippet suffixDown()}<Icon name="down" iconName="down" />{/snippet}
+{#snippet suffixSearch()}<Icon name="search" iconName="search" />{/snippet}
+{#snippet suffixLoading()}<Icon name="loading" iconName="loading" />{/snippet}
 {#snippet displayLabel(item: typeof display[number], truncate = false)}
   {#if typeof displayRender === 'function'}{@render displayRender(item.labels, item.options)}
   {:else if item.text !== undefined}{truncate ? tagText(item) : item.text}
@@ -1839,7 +1847,7 @@
       cascaderTheme.className,
       cascaderTheme.className && `${cascaderPrefix}-source-theme`,
       !children && `${selectPrefix} ant-select-css-var`,
-      (authoredSuffix?.hasSuffix ?? fallbackHasSuffix) && !children && `${selectPrefix}-show-arrow`,
+      (authoredSuffix?.hasSuffix ?? fallbackSuffix.hasSuffix) && !children && `${selectPrefix}-show-arrow`,
       !children && feedback.hasFeedback && `${selectPrefix}-has-feedback`,
       !children && feedback.isFormItemInput && `${selectPrefix}-in-form-item`,
       !children && canSearch && `${selectPrefix}-show-search`,
@@ -1997,15 +2005,10 @@
         {#if clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
         {:else}<RenderContent value={clearIcon} />{/if}
       </button>{/if}
-      {#if !authoredSuffix && fallbackHasSuffix}
+      {#if !authoredSuffix && fallbackSuffix.visible}
         <span class={[`suffix ${selectPrefix}-suffix`, loading && `${selectPrefix}-suffix-loading`, classes.suffix]}
-          style={css.suffix} aria-hidden="true">
-          {#if fallbackSuffix !== undefined}<RenderContent value={fallbackSuffix} />
-          {:else}
-            {@const glyph = loading ? 'loading' : visible && canSearch ? 'search' : 'down'}
-            <Icon name={glyph} iconName={glyph} />
-          {/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
-        </span>
+          style={css.suffix} aria-hidden="true"><RenderContent value={fallbackSuffix.content} />{#if
+          fallbackSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>
       {/if}
     {/if}
   </div>
