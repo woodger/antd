@@ -6187,6 +6187,22 @@
             "docs/reference/components/tabs.md"
           ],
           "note": "Tabs More forwards getPopupClassNameFromAlign and reports the More placement table, including targetOffset and the final points after a flip. The comparison includes the retained panel and callback replacement."
+        },
+        {
+          "id": "more-trigger-completion",
+          "title": "Tabs More completion, focus delays, and initial Trigger visibility",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "src/lib/tabs/tabs.types.ts",
+            "tests/browser/fixtures/ant-design-tabs-more-completion-capture.mjs",
+            "tests/browser/fixtures/ant-design-tabs-more-completion-reference.json",
+            "tests/browser/tabs/tabs-more-completion.spec.ts",
+            "tests/package/tabs/tabs-more-completion.ssr.test.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Ant Design 6.6.8 delegates afterOpenChange, defaultPopupVisible, focusDelay and blurDelay through rc-tabs 1.13.0 OperationNode and rc-dropdown 1.0.3 to rc-trigger 3.10.1. Completion follows the accepted visibility and CSS phase, reads the latest listener, and precedes autoDestroy. The Trigger default is used with own visible=undefined. Releasing a closed controlled surface with a stored open state can complete a leave without reporting the transient opening. Native blur cleanup and hydration preserve the existing control and focus."
         }
       ]
     },

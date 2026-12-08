@@ -107,7 +107,7 @@
   let popup = $state<HTMLDivElement>();
   let list = $state<HTMLUListElement>();
   let open = $state(false);
-  let triggerOpen = $state(false);
+  let triggerOpen = $state(untrack(() => more?.defaultPopupVisible ?? false));
   let shown = $state(false);
   let rendered = $state(false);
   let mounted = $state(false);
@@ -115,6 +115,7 @@
   let motionState = $state<TabsPaneMotionState>({ running: false });
   const motionStyle = $derived(inlineStyleText(motionState.style) || undefined);
   let motionStarted = $state(false);
+  let controlledRelease = $state<'prepare' | 'leave'>();
   let mobileDevice = $state(false);
   let mobile = $derived(mobileOverride ?? mobileDevice);
   let selectedKey = $state<string | null>(null);
@@ -147,6 +148,7 @@
   let available = $derived(items.length > 0 && !mobile);
   let dropdownVisible = $derived(more && Object.hasOwn(more, 'visible')
     ? more.visible : Boolean(items.length && open));
+  let previousDropdownVisible = untrack(() => dropdownVisible);
   let visible = $derived(!mobile && (dropdownVisible ?? triggerOpen));
   let focusReady = $derived(visible && shown && dropdownVisible !== undefined);
   let actions = $derived(getTabsMoreActions(more ?? {}));
@@ -167,9 +169,7 @@
     motionName,
     onAppearPrepare: () => {},
     onEnterPrepare: () => {},
-    onVisibleChanged: (next: boolean) => {
-      if (!next && !visible && destroyWhenHidden) destroyPopup();
-    }
+    onVisibleChanged: completeVisibility
   });
   let icon = $derived(more?.icon === undefined ? 'More' : more.icon);
   let placement = $derived(more?.placement ?? 'bottomLeft');
@@ -231,8 +231,18 @@
   });
 
   $effect.pre(() => {
-    // Trigger useControlledState resets internal state when the controlled prop changes.
-    triggerOpen = dropdownVisible ?? false;
+    const next = dropdownVisible;
+    const previous = previousDropdownVisible;
+    if (next === previous) return;
+
+    // Trigger briefly renders its stored open state before resetting it on control release.
+    const release = previous === false && next === undefined
+      && untrack(() => triggerOpen && !mobile);
+    controlledRelease = release ? 'prepare' : undefined;
+    if (release) rendered = true;
+
+    triggerOpen = next ?? false;
+    previousDropdownVisible = next;
   });
 
   $effect.pre(() => {
@@ -279,17 +289,29 @@
     const next = visible;
     const options = motionConfig;
     const ready = shown;
-    const enabled = tokens.token.motion && ready;
-    if (controller && (motionStarted || ready)) {
+    const release = controlledRelease;
+    const enabled = tokens.token.motion && (ready || release !== undefined);
+    if (controller && release === 'prepare') {
+      controlledRelease = 'leave';
+      motionStarted = true;
+      untrack(() => {
+        // Feed both states before the prepared opening can complete.
+        controller.sync(true, options, enabled);
+        controller.sync(false, options, enabled);
+      });
+    }
+    else if (controller && (motionStarted || ready)) {
       motionStarted = true;
       untrack(() => controller.sync(next, options, enabled));
     }
-    else if (!next && destroyWhenHidden) rendered = false;
+    else if (!next && destroyWhenHidden && !release) rendered = false;
   });
 
   $effect(() => {
-    if (destroyWhenHidden && rendered && !visible && motionStarted && !motionState.running)
+    if (destroyWhenHidden && rendered && !visible && motionStarted && !motionState.running
+      && !controlledRelease && !more?.afterOpenChange) {
       untrack(destroyPopup);
+    }
   });
 
   $effect.pre(() => {
@@ -606,6 +628,20 @@
     rendered = false;
   }
 
+  /** Lets the current listener inspect the settled panel before autoDestroy removes it. */
+  function completeVisibility(next: boolean) {
+    if (!active || visible !== next) return;
+
+    if (!next && controlledRelease === 'leave') controlledRelease = undefined;
+    const notify = more?.afterOpenChange;
+    try {
+      notify?.(next);
+    }
+    finally {
+      if (active && !next && !visible && destroyWhenHidden) destroyPopup();
+    }
+  }
+
   function cancelPending() {
     if (pending !== undefined) clearTimeout(pending);
     pending = undefined;
@@ -661,7 +697,7 @@
     function closeOnBlur() {
       if (!active || withoutTarget && getPopupActiveElement(source) === source) return;
 
-      if (supports('focus', false)) requestVisible(false);
+      if (supports('focus', false)) requestVisible(false, getTooltipDelay(more?.blurDelay, 0));
     }
   }
 
@@ -925,7 +961,7 @@
     onmouseover={event => hoverFromMouse(true, event)}
     onmouseout={event => hoverFromMouse(false, event)}
     onfocus={() => {
-      if (supports('focus', true)) requestVisible(true);
+      if (supports('focus', true)) requestVisible(true, getTooltipDelay(more?.focusDelay, 0));
     }} onblur={handleMoreBlur} onclick={event => {
       if (!visible && supports('click', true))
         mousePoint = { left: event.clientX, top: event.clientY };

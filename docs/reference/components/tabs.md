@@ -418,6 +418,9 @@ Leaving both surfaces requests closure once at the configured
 A close action of `focus` fires on button blur even when focus enters the
 popup, as in upstream Trigger. When blur has no next focus target,
 More waits for focus and removal to settle before requesting closure.
+`more.focusDelay` and `more.blurDelay` delay their respective requests in
+seconds and default to zero. Each enabled action replaces an older pending
+request. A delayed request reads the current `visible` and `onVisibleChange`.
 
 ArrowDown, Enter, and Space on the button open the list
 without selecting. Up and Down then change the active item,
@@ -528,6 +531,18 @@ flag. In this branch, Dropdown omits the open class and
 does not move focus via autofocus or Tab. Changing
 `visible` resets Trigger's internal value as in upstream
 `useControlledState`.
+
+`more.defaultPopupVisible` initializes this separate Trigger. An omitted
+`visible` retains the normal Tabs More state. A controlled `visible` takes
+precedence. Releasing a closed controlled popup with a stored open state
+prepares the body and completes the close phase.
+
+`more.afterOpenChange(open)` reports completed visibility changes after
+CSS motion and before `autoDestroy` removes a closed body. It covers
+the initial opening and owner updates as well as accepted requests.
+An interrupted transition produces only the completion that settles.
+Replacing the listener during a transition delivers to the current listener.
+[React comparison](../../../tests/browser/fixtures/ant-design-tabs-more-completion-reference.json)
 
 `popupRender` accepts a Snippet or an object with a `render(origin, info)`
 method. Both receive the original menu Snippet and `{ restTabs, onClose }`.

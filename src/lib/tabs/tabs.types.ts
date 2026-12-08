@@ -87,13 +87,21 @@ export interface TabsMoreProps extends PopupMaskOptions {
   /** Delays in seconds, as in the original Dropdown. @defaultValue 0.1 */
   mouseEnterDelay?: number;
   mouseLeaveDelay?: number;
+  /** Delays the opening request after focus, in seconds. @defaultValue 0 */
+  focusDelay?: number;
+  /** Delays the closing request after blur, in seconds. @defaultValue 0 */
+  blurDelay?: number;
   /**
    * Boolean overlaps the internal state, including onClose. The explicit undefined includes a
    * separate Trigger state: keyboard/onClose only changes open Tabs.
    */
   visible?: boolean;
+  /** Initial Trigger visibility when visible is explicitly undefined. Ignored after mount. */
+  defaultPopupVisible?: boolean;
   /** Like more in rc-tabs, replaces the internal pointer or dismiss callback. Supply visible for controlled operation. */
   onVisibleChange?: (visible: boolean) => void;
+  /** Reports completed visibility changes, before removing content on close. */
+  afterOpenChange?: (open: boolean) => void;
   overlayClassName?: string;
   overlayStyle?: CSSStyle;
   /** Inline layer for the popup and its mask. overlayStyle has priority on the popup. */
