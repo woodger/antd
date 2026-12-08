@@ -6,6 +6,7 @@
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getQRCodePrefixCss } from './qrcode-prefix.engine';
+  import RenderContent from '../RenderContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import {
     encodeQRCode,
@@ -18,7 +19,7 @@
   } from './qrcode.engine';
   import { drawQRCode } from './qrcode.draw';
   import { qrCodeRuRU } from './qrcode.locale';
-  import type { QRCodeProps, QRCodeSemantic, StatusRenderInfo } from './qrcode.types';
+  import type { QRCodeProps, QRCodeSemantic } from './qrcode.types';
   import Button from '../button/Button.svelte';
   import Spin from '../spin/Spin.svelte';
 
@@ -90,7 +91,6 @@
     dimensions.height && `height:${dimensions.height}`
   ].filter(Boolean).join(';') || undefined);
   let locale = $derived({ ...qrCodeRuRU, ...config.locale.qrcode });
-  let statusInfo = $derived({ status, locale, onRefresh } as StatusRenderInfo);
   let info = $derived({
     props: {
       ...attributes,
@@ -206,7 +206,10 @@
       class={[`${componentPrefix}-cover`, contextClasses?.cover, localClasses?.cover]}
       style={inlineStyleText(contextStyles?.cover, localStyles?.cover) || undefined}
     >
-      {#if statusRender}{@render statusRender(statusInfo)}
+      {#if statusRender}
+        {@const statusInfo = { status, locale, onRefresh }}
+        {#if typeof statusRender === 'function'}{@render statusRender(statusInfo)}
+        {:else}<RenderContent value={statusRender.render(statusInfo)} />{/if}
       {:else if status === 'expired'}
         <p class={`${componentPrefix}-expired`}>{locale.expired}</p>
         {#if onRefresh}<Button type="link" icon={reloadIcon} onclick={onRefresh}>{locale.refresh}</Button>{/if}

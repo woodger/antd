@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLCanvasAttributes, SVGAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type QRCodeErrorLevel = 'L' | 'M' | 'Q' | 'H';
 export type QRStatus = 'active' | 'expired' | 'loading' | 'scanned';
@@ -42,11 +43,16 @@ export interface QRProps {
 export type QRPropsCanvas = QRProps & Omit<HTMLCanvasAttributes, keyof QRProps>;
 export type QRPropsSvg = QRProps & Omit<SVGAttributes<SVGSVGElement>, keyof QRProps>;
 
-/** Status snippet is called only for inactive status and receives a callback. */
+/** Status renderers receive the inactive status, resolved labels, and current refresh callback. */
 export interface StatusRenderInfo {
   status: Exclude<QRStatus, 'active'>;
   locale: QRCodeLocale;
   onRefresh?: () => void;
+}
+
+/** Computes the contents of the status cover. An empty result leaves the cover empty. */
+export interface QRCodeStatusRenderer {
+  render: (info: StatusRenderInfo) => RenderEmptyContent;
 }
 
 export interface QRCodeSlots<SlotValue = string> {
@@ -94,8 +100,8 @@ export interface QRCodeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style
   bordered?: boolean;
   status?: QRStatus;
   onRefresh?: () => void;
-  /** Replaces the default cover content; the empty snippet does not include fallback. */
-  statusRender?: Snippet<[StatusRenderInfo]>;
+  /** Replaces the default content of the inactive status cover. */
+  statusRender?: Snippet<[StatusRenderInfo]> | QRCodeStatusRenderer;
   class?: string;
   rootClassName?: string;
   /** After semantic root; only width/height plain style are also transmitted canvas/SVG. */

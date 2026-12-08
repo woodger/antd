@@ -1,7 +1,13 @@
+import { createRawSnippet, type Snippet } from 'svelte';
 import { render } from 'svelte/server';
-import { describe, expect, it } from 'vitest';
-import { QRCode, type QRCodeProps } from '@woodger/antd';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import {
+  QRCode, type QRCodeProps, type QRCodeStatusRenderer, type RenderEmptyContent, type StatusRenderInfo
+} from '@woodger/antd';
+import registry from '../../porting-registry';
+import computedStatus from '../../reference/ant-design-qrcode-computed-status-reference.json';
 import QRCodeFixtures from '../../browser/fixtures/QRCodeFixtures.svelte';
+import { qrStatuses } from '../../browser/qr-code/qrcode-computed-status-driver';
 
 describe('QRCode package SSR', () => {
   it('renders an SVG symbol with quiet zone and a centered icon through the public export', () => {
@@ -36,5 +42,47 @@ describe('QRCode package SSR', () => {
     expect(body).toContain('aria-label="Reference QR code"');
     expect(body).toMatch(/<canvas[^>]*width="160"[^>]*height="160"/);
     expect(body).toContain('viewBox="0 0 21 21"');
+  });
+
+  it('exports a typed computed renderer alongside the status snippet', () => {
+    expectTypeOf<NonNullable<QRCodeProps['statusRender']>>()
+      .toEqualTypeOf<Snippet<[StatusRenderInfo]> | QRCodeStatusRenderer>();
+    expectTypeOf<QRCodeStatusRenderer['render']>()
+      .toEqualTypeOf<(info: StatusRenderInfo) => RenderEmptyContent>();
+    expect(computedStatus.reference).toMatchObject({
+      version: registry.upstream.version,
+      revision: registry.upstream.revision,
+      archiveSha256: registry.upstream.archiveSha256,
+      repeat: 2
+    });
+  });
+
+  const samples = [
+    ...qrStatuses.map(status => ({ value: 'source-code', status })),
+    { value: '', status: 'expired' as const }
+  ];
+  it.each(samples)('renders computed status $status for value "$value" on the server', ({ value, status }) => {
+    const label = createRawSnippet(() => ({ render: () => '<strong>Refresh marker</strong>' }));
+    const calls: unknown[] = [];
+    const onRefresh = () => { throw new Error('Unexpected refresh during SSR'); };
+    const statusRender: QRCodeStatusRenderer = {
+      /** Records the source arguments and exercises nested and empty content. */
+      render(info) {
+        calls.push({ status: info.status, locale: info.locale, sameRefresh: info.onRefresh === onRefresh });
+        if (info.status === 'loading') return 0;
+        if (info.status === 'expired') return [label, [0, null, false]];
+        return undefined;
+      }
+    };
+
+    const { body } = render(QRCode, { props: { type: 'svg', value, status, statusRender, onRefresh } });
+    const cover = body.match(/<div class="ant-qrcode-cover[^"]*">(.*?)<\/div>/s)?.[1];
+    const actual = {
+      value, status, calls,
+      cover: cover?.replace(/<!--[\s\S]*?-->/g, '').trim() ?? null,
+      drawing: body.includes('<svg')
+    };
+
+    expect(actual).toEqual(computedStatus.server.find(sample => sample.value === value && sample.status === status));
   });
 });

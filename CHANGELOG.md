@@ -45,6 +45,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support computed Rate characters, star copies, and wrapper content.
 - Support computed Tree and TreeSelect titles, selected labels, and tag content.
 - Support computed Mentions suggestion popups with optional use of the original list.
+- Support computed QRCode status covers with localized labels and the current refresh callback.
 
 ## [0.1.6]
 

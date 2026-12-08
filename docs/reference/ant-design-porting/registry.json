@@ -24967,6 +24967,22 @@
           "note": "Default status nodes через Button/Spin, native refresh с inherited disabled и bubbling root click; callback не меняет status. StatusRender snippet получает status/locale/onRefresh и заменяет cover целиком. Locale.qrcode объединяется по полям, RU/EN подписи закреплённого source."
         },
         {
+          "id": "computed-status-content",
+          "title": "Computed QRCode status covers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/qr-code/qrcode.types.ts",
+            "src/lib/qr-code/QRCode.svelte",
+            "docs/reference/components/qr-code.md",
+            "tests/browser/fixtures/ant-design-qrcode-computed-status-capture.mjs",
+            "tests/reference/ant-design-qrcode-computed-status-reference.json",
+            "tests/browser/qr-code/qrcode-computed-status.spec.ts",
+            "tests/package/qr-code/qrcode.ssr.test.ts"
+          ],
+          "note": "Two identical captures of the published 6.6.8 bundle cover nested output, zero and empty output, resolved labels, and the current callback. DOM-free SSR exercises all four statuses and an empty value. The source SSR supplies Russian labels to match the native defaults. Canvas and SVG both retain the drawing and focused custom button through strict hydration and updates to locale and refresh. Enter invokes the updated refresh before the root click. The renderer descriptor and existing Snippet share the same status information and inactive cover."
+        },
+        {
           "id": "ssr-lifecycle",
           "title": "SSR, native attributes/ref и очистка image lifecycle",
           "state": "supported",

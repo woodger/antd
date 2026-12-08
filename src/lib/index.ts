@@ -1482,6 +1482,7 @@ export type {
   QRCodeErrorLevel,
   QRStatus,
   StatusRenderInfo,
+  QRCodeStatusRenderer,
   ImageSettings,
   QRProps,
   QRPropsCanvas,
