@@ -100,8 +100,16 @@ inside the range can still be spanned. `minDate` and `maxDate` constrain selecti
 and navigation. With two calendars, each visible arrow checks the
 destination of the calendar it belongs to. [Calendar navigation](date-picker.md#formatting-and-calendar-modes)
 
-Presets accept a pair or factory. PreviewValue defaults to
-'hover', and false disables preview. ShowNow defaults to off for ranges.
+Presets accept a date pair or a zero-argument factory that returns the whole
+pair. The factory runs without a receiver on pointer entry and again on
+selection, including with `previewValue={false}`. The default
+`previewValue='hover'` displays the preview in both fields. Switching to
+`false` keeps the displayed pair and its calendar highlight until the popup
+closes or an enabled preview event replaces or clears it. Selecting a valid
+preset submits the fresh pair without `onOk`.
+[Preset evaluation measurements](../../../tests/reference/ant-design-picker-preset-value-reference.json)
+
+ShowNow defaults to off for ranges.
 Enabling it confirms the current endpoint. With `showTime`, Now aligns the
 current time to the configured steps and the endpoint's `disabledTime` rules,
 including hidden time units. When confirming the end after the start, the

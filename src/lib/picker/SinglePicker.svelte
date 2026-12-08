@@ -1948,7 +1948,8 @@
     hoverValue = next;
     if (!next) setFormattedText(formatPicker(draft, actualLocale.locale, formats));
   }
-  function datePresetValue(preset: DatePickerPreset<DateType>) {
+  /** Evaluates the preset without binding its factory to the containing entry. */
+  function readPresetDate(preset: DatePickerPreset<DateType>) {
     const candidate = preset.value;
     return typeof candidate === 'function' ? candidate() : candidate;
   }
@@ -1987,7 +1988,7 @@
     }
     datePanelContainer?.focus();
     focused = true;
-    const next = datePresetValue(preset);
+    const next = readPresetDate(preset);
     if (multipleOptions) {
       multiplePicker.preset(next);
       return;
@@ -2165,7 +2166,7 @@
   }
 
   function selectPreset(preset: TimePickerPreset<DateType>) {
-    const next = typeof preset.value === 'function' ? preset.value() : preset.value;
+    const next = readPresetDate(preset);
     if (multipleOptions) {
       multiplePicker.preset(next);
       return;
@@ -2266,7 +2267,7 @@
   {@const { mode: panelMode, withTime, dateTime, confirm: panelConfirm, showDateNow: showCurrent } = renderedPanel}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
         {#if renderedPanel.datePresets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
-          {#each renderedPanel.datePresets as preset, index (index)}<li onmouseenter={() => handleDateHover(datePresetValue(preset))} onmouseleave={() => handleDateHover(null)}>
+          {#each renderedPanel.datePresets as preset, index (index)}<li onmouseenter={() => handleDateHover(readPresetDate(preset))} onmouseleave={() => handleDateHover(null)}>
             <button type="button" onclick={() => selectDatePreset(preset)}>{#if typeof preset.label === 'function'}{@render preset.label()}
             {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
             {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button>
@@ -2345,8 +2346,7 @@
           <li>
             <button
               type="button"
-              onmouseenter={() => handleTimeHover(typeof preset.value === 'function'
-                ? preset.value() : preset.value)}
+              onmouseenter={() => handleTimeHover(readPresetDate(preset))}
               onmouseleave={() => handleTimeHover(null)}
               onclick={() => selectPreset(preset)}
             >{#if typeof preset.label === 'function'}{@render preset.label()}

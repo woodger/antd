@@ -86,6 +86,10 @@ an empty info object. Complete clear gives `onChange(null, null)` and
 that initiated clearing, including when `onChange` removes the editor.
 [Clear callback measurements](../../../tests/reference/ant-design-picker-clear-owner-observation.json) · [Double-click measurements](../../../tests/browser/fixtures/ant-design-time-column-double-click-observation.json)
 
+A lazy preset runs without a receiver on hover and again on selection.
+It is evaluated even when `previewValue={false}`.
+[Preset evaluation measurements](../../../tests/reference/ant-design-picker-preset-value-reference.json)
+
 On outside dismissal, `onBlur` precedes the close request. With
 `needConfirm={false}`, closing submits the last parsed draft. Returning
 focus before the next frame or holding `open={true}` keeps the draft open.

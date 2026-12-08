@@ -76,7 +76,11 @@ AllowEmpty permits a null endpoint and Tab confirmation while keeping OK
 disabled for an empty panel. Clearing both calls onChange(null, null).
 A disabled endpoint is preserved.
 Now with explicit showNow confirms only the active field without onOk.
-Presets apply the whole pair immediately.
+Presets apply the whole pair immediately. A lazy factory runs without a
+receiver on hover and selection, including while preview updates are
+disabled. Switching off preview keeps the displayed pair until an enabled
+preview event changes it or the popup closes.
+[Preset evaluation measurements](../../../tests/reference/ant-design-picker-preset-value-reference.json)
 
 If `onOk` removes the picker after the last enabled endpoint is confirmed,
 the action still reports both values and the close request. Removing the

@@ -66,6 +66,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Start DatePicker and TimePicker selections empty when the owner releases `value` in single, range, or multiple mode.
 - Close Picker panels and settle the draft when the owner releases `open`.
 - Align the datetime RangePicker’s Now action with the active endpoint’s `disabledTime` and time steps.
+- Evaluate lazy picker presets without a receiver and preserve the current range preview when preview updates are disabled.
 
 ## [0.1.6]
 

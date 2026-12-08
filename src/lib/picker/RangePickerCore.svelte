@@ -4,7 +4,7 @@
   import { onDestroy, onMount, tick, untrack } from 'svelte';
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import type {
-    RangePickerInfo, RangePickerMode, RangePickerProps, RangePickerValue
+    RangePickerInfo, RangePickerMode, RangePickerPreset, RangePickerProps, RangePickerValue
   } from './range-picker.types';
   import type {
     DatePickerCalendarMode, DatePickerFocusEvent, DatePickerMode, DatePickerTimeConfig
@@ -376,8 +376,8 @@
   let hover = $state.raw<DateType | null>(null);
   let presetHover = $state.raw<RangePickerValue<DateType> | null>(null);
   let displayRange = $derived.by((): RangePickerValue<DateType> => {
-    const pair: RangePickerValue<DateType> = presetHover && previewValue ? [...presetHover] : [...calendar];
-    if (hover && previewValue)
+    const pair: RangePickerValue<DateType> = [...(presetHover ?? calendar)];
+    if (!presetHover && hover && previewValue)
       pair[active] = hover;
     return pair[0] && pair[1] && dates.isAfter(pair[0], pair[1]) ? [pair[1], pair[0]] : pair;
   });
@@ -461,14 +461,18 @@
       return escapeEditors.texts;
     }
 
-    const pair: [string, string] = presetHover && previewValue ? dateTexts(presetHover) : [...texts];
+    if (presetHover) {
+      return dateTexts(presetHover);
+    }
+
+    const pair: [string, string] = [...texts];
     if (hover && previewValue)
       pair[active] = formatPicker(hover, lang.locale, formats);
     return pair;
   });
   const maskInputs = [0, 1].map(index => createPickerMaskInput(() => ({
     text: displayedTexts[index], mask: maskFormat, active: active === index,
-    helped: !!previewValue && !!(presetHover || hover && active === index),
+    helped: Boolean(presetHover || previewValue && hover && active === index),
     readOnly, preserveInvalidOnBlur,
     validateText: next => !!parseFieldInput(next, calendar[index]),
     acceptInput: next => inputChange(index, next, true),
@@ -674,6 +678,7 @@
     }
     const next = visible;
     if (previousVisible && !next) {
+      presetHover = null;
       untrack(() => send(interaction.currentIndex ?? active, 'popupClose'));
       if (!destroyed && !time && !preserveInvalidOnBlur) {
         untrack(restoreDateEditorsAfterClose);
@@ -1512,9 +1517,17 @@
     selectPanelValue(next, event, source, { offset: panelOffset });
   }
   function handleDateHover(date: DateType | null) {
+    // A retained preset keeps its range markers while preview updates are disabled.
+    if (presetHover && previewValue !== 'hover') {
+      return;
+    }
+
     if (date && showTime) {
       const base = calendar[active] ?? datePanelValue;
       date = pickerDateWithCalendar(base, date);
+    }
+    if (date) {
+      presetHover = null;
     }
     hover = date;
   }
@@ -1643,11 +1656,11 @@
   }
 
   function replacementHover() {
-    const pair: RangePickerValue<DateType> = presetHover && previewValue ? [...presetHover] : [...calendar];
-    if (hover && previewValue === 'hover') {
+    const pair: RangePickerValue<DateType> = [...(presetHover ?? calendar)];
+    if (!presetHover && hover && previewValue === 'hover') {
       const weak = !calendar[active ^ 1]
         && !dates.sameValue(calendar[active], committed[active]);
-      if (weak && !presetHover) {
+      if (weak) {
         return { hoverValue: [hover], hoverRangeValue: null };
       }
       pair[active] = hover;
@@ -2233,11 +2246,42 @@
     completeClose(close);
     publishRangeAction(() => notifyClear?.());
   }
-  function presetValue(next: RangePickerValue<DateType>) {
+
+  /** Resolves a supplied pair or calls its factory without binding a receiver. */
+  function readRangePreset(preset: RangePickerPreset<DateType>) {
+    const value = preset.value;
+    return typeof value === 'function' ? value() : value;
+  }
+
+  /** Evaluates each visit and retains an accepted preview while updates are disabled. */
+  function previewPreset(preset: RangePickerPreset<DateType>) {
+    const allowsPreview = previewValue === 'hover';
+    const value = readRangePreset(preset);
+    if (!allowsPreview || destroyed) {
+      return;
+    }
+
+    const next = rangePair(value);
+    hover = null;
+    presetHover = next;
+  }
+
+  /** Leaves any cell preview intact if the pointer reached that cell before this leave. */
+  function clearPresetPreview() {
+    if (previewValue === 'hover') {
+      presetHover = null;
+    }
+  }
+
+  /** Reads the preset again for submission because the hover result is temporary. */
+  function selectPreset(preset: RangePickerPreset<DateType>) {
+    const value = readRangePreset(preset);
+    const next = rangePair(value);
     interaction.reset();
     revision++;
-    if (commit(next))
+    if (commit(next)) {
       requestOpen(false);
+    }
   }
   function setTimePanel(
     index: number,
@@ -2502,6 +2546,10 @@
     if (previewValue !== 'hover') {
       return;
     }
+    // A cell can report mouseleave after the pointer has already reached a preset.
+    if (next) {
+      presetHover = null;
+    }
     hover = next;
     if (!next) restoreEditorText(active);
   }
@@ -2620,16 +2668,12 @@
   {@const { mode: panelMode, withTime, dateTime, multiplePanels: paired, confirm: panelConfirm } = renderedPanel}
   {@const showCurrentDate = panelMode === 'date' && renderedPanel.showCurrent}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
-        {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>{#each renderedPanel.presets as preset, index (index)}<li><button type="button" onpointerenter={() => {
-            if (previewValue)
-              presetHover = rangePair(
-                typeof preset.value === 'function' ? preset.value() : preset.value
-              );
-          }} onpointerleave={() => {
-              presetHover = null;
-            }} onclick={() => presetValue(
-              rangePair(typeof preset.value === 'function' ? preset.value() : preset.value)
-            )}>{#if typeof preset.label === 'function'}{@render preset.label()}
+        {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>{#each renderedPanel.presets as preset, index (index)}<li><button
+            type="button"
+            onpointerenter={() => previewPreset(preset)}
+            onpointerleave={clearPresetPreview}
+            onclick={() => selectPreset(preset)}
+          >{#if typeof preset.label === 'function'}{@render preset.label()}
             {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
             {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button></li>{/each}</ul></div>{/if}
         <div><div class={paired ? `${prefix}-panels` : undefined}>
@@ -2704,15 +2748,9 @@
     {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
       {#each renderedPanel.presets as preset, index (index)}<li><button
         type="button"
-        onmouseenter={() => {
-          if (previewValue) presetHover = rangePair(
-            typeof preset.value === 'function' ? preset.value() : preset.value
-          );
-        }}
-        onmouseleave={() => { presetHover = null; }}
-        onclick={() => presetValue(rangePair(
-          typeof preset.value === 'function' ? preset.value() : preset.value
-        ))}
+        onmouseenter={() => previewPreset(preset)}
+        onmouseleave={clearPresetPreview}
+        onclick={() => selectPreset(preset)}
       >{#if typeof preset.label === 'function'}{@render preset.label()}
       {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
       {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button></li>{/each}
@@ -2824,7 +2862,7 @@
   <div bind:this={startField} class={[
       `${prefix}-input ${prefix}-input-start`,
       focused && active === 0 && `${prefix}-input-active`,
-      time && previewValue && (presetHover || hover && active === 0)
+      time && (presetHover || previewValue && hover && active === 0)
         && `${prefix}-input-placeholder`
     ]}>
     {#if components?.input}
@@ -2842,7 +2880,7 @@
   <div bind:this={endField} class={[
       `${prefix}-input ${prefix}-input-end`,
       focused && active === 1 && `${prefix}-input-active`,
-      time && previewValue && (presetHover || hover && active === 1)
+      time && (presetHover || previewValue && hover && active === 1)
         && `${prefix}-input-placeholder`
     ]}>
     {#if components?.input}
@@ -2865,8 +2903,8 @@
     {:else}<RenderContent value={suffixContent} />{/if}</span>
   {/if}
   {#if clearEnabled && (time ? calendar : committed)
-      .some((date, index) => (date || time && previewValue
-        && (presetHover?.[index] || index === active && hover)) && !blocked[index])}
+      .some((date, index) => (date || time
+        && (presetHover?.[index] || previewValue && index === active && hover)) && !blocked[index])}
     <button
       type="button"
       data-picker-clear class={`${prefix}-clear`}

@@ -2373,6 +2373,11 @@
     "root": "picker-current-time"
   },
   {
+    "id": "picker-preset-value",
+    "module": "./PickerPresetValueFixtures.svelte",
+    "root": "picker-preset-value"
+  },
+  {
     "id": "picker-confirmation",
     "module": "./PickerConfirmationFixtures.svelte",
     "root": "picker-confirmation-fixture"

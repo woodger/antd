@@ -8980,6 +8980,20 @@
           "note": "Пара Dayjs|null; calendar/submit/committed состояния, исходная useRangeValueChange, order/allowEmpty/disabled, endpoint-only validation и from, confirm/Tab/Escape, контролируемые value/open, native FormData и Form tuples. При полной очистке onChange получает (null,null), как runtime rc-picker. Нет полной поддержки extended API семейства."
         },
         {
+          "id": "range-preset-evaluation",
+          "title": "Lazy range presets and live preview updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-preset-value-reference.json",
+            "tests/browser/fixtures/ant-design-picker-preset-value-capture.mjs",
+            "tests/browser/picker/picker-preset-value.spec.ts",
+            "docs/reference/components/range-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures compare date, datetime, month, and picker=time ranges, including a controlled popup. Factories run unbound on pointer entry and again on selection. The datetime preview follows the pointer from a clock cell to a preset. With previewValue=false, the existing preview keeps its text and month range markers through further hover and clears on controlled close. The fresh selection publishes the complete pair and display strings without onOk. The native month cell retains first-editor focus during pointer selection, where the React editor loses focus. Both raw behaviors are tested with the native focus expectation scoped to that profile."
+        },
+        {
           "id": "render-hooks",
           "title": "Cell renderer, полная panel layout и режим extra footer",
           "state": "supported",
@@ -17356,6 +17370,22 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "TimePicker и TimeRangePicker используют общий рендерер подписей. Эталон UMD сверяет число 0, вложенный Snippet, реактивную замену текста, ленивость и onChange с полным временем либо парой. SSR проверяет открытые панели обоих типов."
+        },
+        {
+          "id": "preset-evaluation",
+          "title": "Lazy clock presets and live preview updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/reference/ant-design-picker-preset-value-reference.json",
+            "tests/browser/picker/picker-preset-value.spec.ts",
+            "tests/package/picker/picker-preset-label.ssr.test.ts",
+            "docs/reference/components/time-picker.md",
+            "docs/reference/components/time-range-picker.md"
+          ],
+          "note": "Standalone TimePicker and TimeRangePicker match the Ant Design 6.6.8 receiver, factory call count, and field text when the owner disables and re-enables hover preview. Selection uses a fresh value with full timestamp precision and bypasses onOk. Open SSR renders preset labels without evaluating factories."
         },
         {
           "id": "editor-options",
