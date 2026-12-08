@@ -7,6 +7,8 @@
     enabled: () => boolean;
     connectClick: (handler: (event: MouseEvent) => void) => () => void;
     connectDescription?: (id: string) => () => void;
+    /** Retains standalone focus, hover, and eager content when a wrapper is replaced. */
+    useWrapperDefaults?: boolean;
     /** Mounts retained content while an owner releases to closed local state. */
     prepareHiddenPopup?: boolean;
     /** Supplies authored values when the anchor owner passes effective visibility or content. */
@@ -75,17 +77,19 @@
     // A Tooltip inside custom content gets its own trigger.
     setContext(anchorKey, undefined);
   }
+  const wrapperDefaults = !external || external.useWrapperDefaults === true;
+  const sourceEvents = $derived(!wrapperDefaults || Boolean(config.tooltip));
   // Upstream configuration uses hover. Without it, the existing native hover and focus behavior stays in use.
   let resolvedTrigger = $derived<TooltipTrigger | readonly TooltipTrigger[]>(
-    trigger || config.tooltip?.trigger || (external || config.tooltip ? 'hover' : ['hover', 'focus'])
+    trigger || config.tooltip?.trigger || (sourceEvents ? 'hover' : ['hover', 'focus'])
   );
   let enterDelay = $derived(mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1);
   let leaveDelay = $derived(mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1);
   let actionOverrides = $derived(props.showAction !== undefined || props.hideAction !== undefined);
   let actions = $derived(getTooltipActions(resolvedTrigger, props.showAction, props.hideAction));
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
-  let sourceTouch = $derived(actionOverrides || Boolean(external || config.tooltip));
-  let sourceTrigger = $derived(Boolean(external || config.tooltip) || resolvedTrigger.length === 0
+  let sourceTouch = $derived(actionOverrides || sourceEvents);
+  let sourceTrigger = $derived(sourceEvents || resolvedTrigger.length === 0
     || supports('click') || supports('contextMenu') || actionOverrides);
   const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
   const rawOpen = $derived(openState.value);
@@ -128,7 +132,7 @@
     // Prepare external content and slots even when the owner keeps its popup unmounted.
     const title = content;
     const semantics = preparedSemantics;
-    const shouldMount = !external || props.forceRender || visible || popupVisited;
+    const shouldMount = wrapperDefaults || props.forceRender || visible || popupVisited;
     return shouldMount ? { title, semantics } : undefined;
   });
 

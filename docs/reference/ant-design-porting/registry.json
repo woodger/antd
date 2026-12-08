@@ -14525,6 +14525,22 @@
           "note": "CSS-объекты для style и ConfigProvider.rate.style сверяются с двумя совпадающими захватами UMD. Три фазы проверяют приоритет, нули, очистку свойств и восстановление наследуемых значений. Hydration сохраняет корень и звёзды, обновления сохраняют выбранный с клавиатуры рейтинг и последовательность onChange."
         },
         {
+          "id": "tooltip-star-anchor",
+          "title": "Direct Rate star tooltip anchors and radio descriptions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/rate/Rate.svelte",
+            "src/lib/rate/RateStarTooltip.svelte",
+            "src/lib/tooltip/Tooltip.svelte",
+            "tests/browser/fixtures/ant-design-rate-tooltip-anchor-capture.mjs",
+            "tests/browser/fixtures/ant-design-rate-tooltip-anchor-reference.json",
+            "tests/browser/rate/rate-tooltip-anchor.spec.ts",
+            "tests/package/rate/rate-tooltip-anchor.ssr.test.ts"
+          ],
+          "note": "Two pinned Ant Design 6.6.8 UMD runs match across 16 frames. The original list item supplies geometry, open classes and the container getter. String hints and configured focus, click and context-menu triggers preserve source spacing and callback order, including an owner rejecting an open request. Svelte keeps stars and their focus across tooltip array changes and retains its focus when noninteractive popup content is clicked. The radio receives the accessible description while open. SSR and strict hydration keep direct list items and eager hidden tooltip content outside the list. Authored trigger class and style retain their native wrapper."
+        },
+        {
           "id": "extended-api",
           "title": "Full upstream Tooltip API",
           "state": "partial",

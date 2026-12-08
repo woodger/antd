@@ -17,6 +17,7 @@
   import RenderContent from '../RenderContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import Tooltip from '../tooltip/Tooltip.svelte';
+  import RateStarTooltip from './RateStarTooltip.svelte';
 
   type ListEvent<E extends Event> = E & { currentTarget: HTMLUListElement; };
 
@@ -66,6 +67,7 @@
   });
   const form = useForm();
   let root = $state<HTMLUListElement>();
+  let starElements = $state<Array<HTMLLIElement | undefined>>([]);
   const controlRef = {
     get nativeElement() {
       return root;
@@ -263,17 +265,21 @@
       prefixCls: `${componentPrefix}-star`, onHover: handleStarHover, onClick: handleStarClick
     };
     const symbol = characterRenderer?.render(info);
+    const tooltip = characterRender ? undefined : (tooltips?.[index] ?? undefined);
+    // Keep the native wrapper where the owner has supplied its CSS class or style.
+    const wrapperTooltip = typeof tooltip === 'object'
+      && (tooltip.class !== undefined || tooltip.style !== undefined) ? tooltip : undefined;
     const original: RateStarNode = {
       star: {
         class: getRateStarClass(index, shownValue, allowHalf, focused, componentPrefix),
-        style: tooltips && !characterRender && index < count - 1
+        style: wrapperTooltip && index < count - 1
           ? 'margin-inline-end:var(--ant-margin-xs);' : undefined
       }
     };
     const result = typeof characterRender === 'object' && characterRender
       ? characterRender.render(original, info) : original;
 
-    return { info, symbol, original, result };
+    return { info, symbol, original, result, tooltip, wrapperTooltip };
   }
 </script>
 
@@ -331,7 +337,7 @@
   onkeydown={handleKeydown} onmouseleave={handleMouseLeave}>
   {#each stars as prepared, index (index)}
     {#snippet starNode({ style, ...nodeProps }: RateStarNodeProps)}
-      <li {...nodeProps} data-ant-rate-star
+      <li {...nodeProps} data-ant-rate-star bind:this={starElements[index]}
         style={typeof style === 'string' ? style : inlineStyleText(style) || undefined}>
         <button
           type="button"
@@ -378,11 +384,9 @@
     {/snippet}
     {#if typeof characterRender === 'function'}
       {@render characterRender(star, prepared.info)}
-    {:else if tooltips && !characterRender}
-      {@const tooltip = tooltips[index]}
-      <Tooltip {...typeof tooltip === 'object' ? tooltip : { title: tooltip }} style={`display:contents;${typeof tooltip === 'object'
-          ? tooltip.style ?? ''
-          : ''}`}>
+    {:else if prepared.wrapperTooltip}
+      <Tooltip {...prepared.wrapperTooltip}
+        style={`display:contents;${prepared.wrapperTooltip.style ?? ''}`}>
         {@render star()}
       </Tooltip>
     {:else}
@@ -390,3 +394,8 @@
     {/if}
   {/each}
 </ul>
+{#each stars as prepared, index (index)}
+  {#if prepared.tooltip !== undefined && !prepared.wrapperTooltip}
+    <RateStarTooltip anchor={starElements[index]} options={prepared.tooltip} />
+  {/if}
+{/each}

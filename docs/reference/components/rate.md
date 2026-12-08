@@ -49,10 +49,16 @@ Undefined uses the default star. The indexed snippet
 receives index and count, temporary displayed value, allowHalf, disabled, focused,
 prefixCls, and onHover(event, index) and onClick(event, index) from upstream.
 It renders in both star layers. The Snippet form of `characterRender`
-receives the original star and `RateCharacterInfo`. Tooltips accepts
-strings or supported local TooltipProps without children. Tooltip uses
-the existing display:contents wrapper and preserves star spacing.
+receives the original star and `RateCharacterInfo`. `tooltips` accepts
+strings or `TooltipProps` without `children`. Each tooltip uses the original
+`li` for positioning and passes it to the popup container getter. The
+focusable radio receives the open tooltip's accessible description. Adding
+or removing ordinary tooltips keeps the list items, spacing, and focus.
+Tooltip entries with their own `class` or `style` retain the `display:contents`
+trigger wrapper for that styling.
 [Structured character tests](../../../tests/browser/rate/rate-character.spec.ts)
+[Tooltip anchor comparison](../../../tests/browser/rate/rate-tooltip-anchor.spec.ts) ·
+[Ant Design React measurements](../../../tests/browser/fixtures/ant-design-rate-tooltip-anchor-reference.json)
 
 Pass a `RateCharacterRenderer` to compute a symbol as a value. For
 example, `character={{ render: ({ index }) => index + 1 }}` numbers the

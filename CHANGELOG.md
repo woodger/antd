@@ -54,6 +54,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Anchor Rate tooltips to the original stars and describe the focusable rating controls.
 - Keep the formatted value current in closed single Slider tooltips with `fresh` enabled.
 - Clear Input, TextArea, Input.Password, and Input.Search when the owner releases `value`.
 - Clear Upload and Dragger when the owner releases `fileList` and retain their DOM refs through prop updates.
