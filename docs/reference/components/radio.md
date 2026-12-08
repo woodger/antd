@@ -9,6 +9,17 @@ event and callback go only to the selected radio. External `checked`
 updates synchronize neighbors without callbacks. Native `onchange` is
 also available. Without `name`, standalone Radios are independent.
 
+An explicit `checked` controls a standalone Radio or RadioButton. When
+the owner declines the request, the native input and any previously checked
+library peer keep their selection. `onChange` still reports the requested
+state. Removing `checked` resumes local control with the input unchecked.
+Local selection survives updates to other props. After release, Svelte
+follows native peer selection. In the paired React 6.6.8 measurement, the
+first click on the primary radio after checking its neighbor leaves that
+neighbor selected.
+[React measurements](../../../tests/reference/ant-design-standalone-checkable-owner.json) ·
+[Browser tests](../../../tests/browser/checkable-owner.spec.ts)
+
 Use RadioGroup for a shared typed value. `RadioGroupProps<Value>` and
 `RadioOption<Value>` accept strings, numbers, and booleans. `options`
 contains primitives or
@@ -61,7 +72,7 @@ overrides inheritance. Disabling the group disables all options.
 are captured at creation. With bindings, set initial values in the
 owner and omit defaults. Native reset restores initial values in local
 controls and updates bindings in the next task without callbacks. A supplied
-group value continues to control the selection.
+group value or standalone `checked` continues to control the selection.
 A canceled reset keeps the current selection. The `form` attribute
 associates controls with an external form. Form resets model values
 through `resetFields`.

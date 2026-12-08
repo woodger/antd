@@ -8054,7 +8054,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/checkable-group-value.model.svelte.ts",
+            "src/lib/checkable-value.model.svelte.ts",
             "src/lib/checkbox/CheckboxGroup.svelte",
             "tests/browser/fixtures/ant-design-checkable-group-value-capture.mjs",
             "tests/reference/ant-design-checkable-group-value.json",
@@ -8062,6 +8062,21 @@
             "docs/reference/components/checkbox-group.md"
           ],
           "note": "Repeated Ant Design 6.6.8 profiles compare options and authored checkboxes, including a controlled initial value. Prop updates preserve local choice. Declining a request keeps the supplied value in FormData, and release clears the group before the next toggle. Native form reset restores the initial default for a local group, and a function binding can reject a defined request while its getter is undefined."
+        },
+        {
+          "id": "checked-ownership",
+          "title": "Standalone checked ownership and release",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/checkbox/Checkbox.svelte",
+            "src/lib/checkable-value.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-checkable-owner-capture.mjs",
+            "tests/reference/ant-design-standalone-checkable-owner.json",
+            "tests/browser/checkable-owner.spec.ts",
+            "docs/reference/components/checkbox.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 measurements capture requested checked state, FormData, and input identity across unrelated prop changes, rejection and control release. Svelte also covers rejected function bindings, native reset, and a click before strict hydration."
         },
         {
           "id": "native-boundary",
@@ -13873,7 +13888,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/checkable-group-value.model.svelte.ts",
+            "src/lib/checkable-value.model.svelte.ts",
             "src/lib/radio/RadioGroup.svelte",
             "tests/browser/fixtures/ant-design-checkable-group-value-capture.mjs",
             "tests/reference/ant-design-checkable-group-value.json",
@@ -13881,6 +13896,23 @@
             "docs/reference/components/radio.md"
           ],
           "note": "Repeated Ant Design 6.6.8 profiles compare options and authored radios through prop changes, declined requests and control release. Numeric 0 and boolean false remain typed. The visible checked input and FormData follow the accepted value. Release clears the group, and native reset can restore the initial local default. A function binding whose getter remains undefined keeps the original default on rejection."
+        },
+        {
+          "id": "checked-ownership",
+          "title": "Standalone checked ownership and native peers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/radio/Radio.svelte",
+            "src/lib/radio/RadioButton.svelte",
+            "src/lib/radio/radio.dom.ts",
+            "src/lib/checkable-value.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-checkable-owner-capture.mjs",
+            "tests/reference/ant-design-standalone-checkable-owner.json",
+            "tests/browser/checkable-owner.spec.ts",
+            "docs/reference/components/radio.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 profiles cover Radio and Radio.Button standalone ownership, declined native selection, checked peers, FormData and release. When a same-name pair becomes local, Svelte follows the browser's mutual exclusion. In the React trace the prior peer stays selected after the next click on the primary radio. Svelte also measures native reset and function binding rejection."
         },
         {
           "id": "orientation",

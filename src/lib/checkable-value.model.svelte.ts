@@ -1,7 +1,7 @@
-// Keeps a checkable group's local selection independent of changes to its spread props.
+// Keeps local checkable state independent of changes to the incoming props.
 import { untrack } from 'svelte';
 
-interface CheckableGroupValueOptions<Value> {
+interface CheckableValueOptions<Value> {
   initialValue: Value | undefined;
   readProvided: () => Value | undefined;
   readBinding: () => Value | undefined;
@@ -9,8 +9,8 @@ interface CheckableGroupValueOptions<Value> {
   isActive: () => boolean;
 }
 
-/** Drops the local fallback while the owner supplies a value, so release clears the group. */
-export function createCheckableGroupValue<Value>(options: CheckableGroupValueOptions<Value>) {
+/** Drops the local fallback while the owner supplies a value, so release clears the selection. */
+export function createCheckableValue<Value>(options: CheckableValueOptions<Value>) {
   let local = $state.raw(untrack(() => options.readProvided() === undefined
     ? options.initialValue : undefined));
   const value = $derived(options.readProvided() ?? local);
@@ -24,9 +24,14 @@ export function createCheckableGroupValue<Value>(options: CheckableGroupValueOpt
   return {
     /** Reads the current owner's value or the last accepted local selection. */
     get value() { return value; },
-    /** Sends the binding write before persisting selection in an uncontrolled group. */
+    /** Sends the binding write before persisting an accepted local change. */
     set(next: Value) {
       const wasLocal = options.readProvided() === undefined;
+      if (wasLocal) {
+        // Settle a pending prop update before overriding Svelte's local bindable value.
+        untrack(options.readBinding);
+      }
+
       options.writeBinding(next);
       if (!options.isActive() || !wasLocal || options.readProvided() !== undefined) {
         return;

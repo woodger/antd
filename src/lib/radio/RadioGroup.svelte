@@ -6,7 +6,7 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useForm, useFormField } from '../form/form-context';
-  import { createCheckableGroupValue } from '../checkable-group-value.model.svelte';
+  import { createCheckableValue } from '../checkable-value.model.svelte';
   import { provideRadioGroup } from './radio-context';
   import { getRadioOptions } from './radio.engine';
   import { spaceOrientation } from '../space/space.engine';
@@ -63,7 +63,7 @@
   const members = new Map<HTMLInputElement, Value>();
   let container = $derived(nativeElement);
   let alive = true;
-  const selection = createCheckableGroupValue<Value | undefined>({
+  const selection = createCheckableValue<Value | undefined>({
     initialValue: initialDefault,
     readProvided: () => providedValue ?? undefined,
     readBinding: () => value,
