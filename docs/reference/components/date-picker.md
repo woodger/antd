@@ -293,6 +293,13 @@ Only an allowed value can reach `onChange`. When Enter rejects a parsed edit,
 the single picker requests closure and restores the accepted date on close.
 [Typed draft measurements](../../../tests/reference/ant-design-picker-typed-draft-reference.json)
 
+The editor tries each string format in order and takes the first date the
+adapter validates. The first format renders the calendar draft. The editor
+keeps its typed spelling when that rendered text stays the same, including
+edits to hidden time units. Updating the format refreshes any endpoint whose
+draft renders differently, even when the accepted value displays as before.
+[Multiple-format measurements](../../../tests/reference/ant-design-picker-format-draft-reference.json)
+
 The input's intrinsic size reserves room for the first format, with a
 minimum of 10 characters for calendar fields or 8 for time fields. Both
 add two characters of room. A display callback is measured with the

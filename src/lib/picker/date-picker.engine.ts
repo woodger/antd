@@ -157,17 +157,24 @@ export function createDatePickerEngine<DateType extends object>(
       ? formats[0](value)
       : adapter.locale.format(locale, value, formats[0] ?? 'YYYY-MM-DD');
   }
-  // Passes only string formats to the parser. A custom formatter supplies no inverse conversion.
+  // The editor tries string formats in order and skips invalid adapter results.
   function parsePicker(
     text: string,
     locale: string,
     formats: readonly DatePickerFormat<DateType>[]
   ): DateType | null {
-    return adapter.locale.parse(
-      locale,
-      text,
-      formats.filter((format): format is string => typeof format === 'string')
-    );
+    for (const format of formats) {
+      if (typeof format !== 'string') {
+        continue;
+      }
+
+      const parsed = adapter.locale.parse(locale, text, [format]);
+      if (parsed && fields.isValidate(parsed)) {
+        return parsed;
+      }
+    }
+
+    return null;
   }
   // Copies the time onto the panel date, matching fillTime in rc-picker.
   function pickerCalendarValue(value: DateType, template?: DateType): DateType {

@@ -2438,6 +2438,11 @@
     "root": "picker-typed-draft-fixture"
   },
   {
+    "id": "picker-format-draft",
+    "module": "./PickerFormatDraftFixture.svelte",
+    "root": "picker-format-draft-fixture"
+  },
+  {
     "id": "color-picker-theme",
     "module": "./ColorPickerThemeFixtures.svelte",
     "root": "color-picker-theme-fixture"

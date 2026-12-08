@@ -350,6 +350,7 @@
   let formattedDateValue = $derived(time ? undefined
     : formatPicker(mergedValue, actualLocale.locale, formats));
   let previousDateText = untrack(() => formattedDateValue);
+  let previousDateSettings = untrack(() => time ? undefined : { locale: actualLocale.locale, formats });
   let previousTimeMode = untrack(() => Boolean(time));
   let wasVisible = untrack(() => visible);
   let datePanelWasOpen = false;
@@ -526,13 +527,16 @@
     needConfirm: () => confirm,
     allowEmpty: () => [false],
     getCalendarValue: () => [replacementSelection.length ? replacementSelection : null],
-    triggerCalendarChange: (_index, next) => {
+    triggerCalendarChange: (_index, next, source) => {
       if (multipleOptions) {
         multiplePicker.update(next ?? emptyPickerDates);
         return;
       }
       setDraft(next?.[0] ?? null, 'time');
-      if (!destroyed) setFormattedText(formatPicker(draft, actualLocale.locale, formats));
+      // The formatted draft effect replaces typed text only if the display changes.
+      if (!destroyed && source !== 'input') {
+        setFormattedText(formatPicker(draft, actualLocale.locale, formats));
+      }
     },
     flushSubmit: (_index, all) => submitTimeSelection(all),
     resetValue: () => {
@@ -630,16 +634,28 @@
   $effect(() => {
     const formatted = formattedDateValue;
     const timeMode = Boolean(time);
+    const settings = timeMode ? undefined : { locale: actualLocale.locale, formats };
+    const previousSettings = previousDateSettings;
+    previousDateSettings = settings;
     const switchedEditorMode = timeMode !== previousTimeMode;
     previousTimeMode = timeMode;
-    // A context repaint retains the draft while value and its display stay the same.
-    if (!switchedEditorMode && mergedValue === previousMergedValue
-      && (time || formatted === previousDateText)) {
-      return;
-    }
-
-    if (!switchedEditorMode && !time && mergedValue === previousMergedValue) {
-      setFormattedText(formatPicker(draft, actualLocale.locale, formats));
+    if (!switchedEditorMode && mergedValue === previousMergedValue) {
+      if (settings && previousSettings) {
+        const formatChanged = settings.locale !== previousSettings.locale
+          || settings.formats[0] !== previousSettings.formats[0];
+        if (formatChanged) {
+          // A format change can affect a draft even when the accepted value displays the same.
+          const selected = untrack(() => draft);
+          const previous = untrack(() => formatPicker(
+            selected, previousSettings.locale, previousSettings.formats
+          ));
+          const current = formatPicker(selected, settings.locale, settings.formats);
+          if (current !== previous) setFormattedText(current);
+        }
+        else if (formatted !== previousDateText) {
+          setFormattedText(formatPicker(untrack(() => draft), settings.locale, settings.formats));
+        }
+      }
       previousDateText = formatted;
       return;
     }
@@ -1548,7 +1564,7 @@
   /** Completes the parsed draft without writing back to a removed field or panel. */
   function completeRemovedInputDraft(next: DateType | null) {
     const state = committedInputDraft;
-    if (!next || !fields.isValidate(next) || state.compare(state.previous, next)) {
+    if (!next || state.compare(state.previous, next)) {
       return;
     }
     state.notify?.(next, formatPicker(next, state.locale, state.formats), { source: state.source });
@@ -1561,8 +1577,9 @@
 
     const inputLocale = actualLocale.locale;
     const inputFormats = formats;
+    const originalDraft = draft;
     if (!masked && !visible && next !== ''
-      && pickerInputNeedsHelp(next, formatPicker(hoverValue ?? draft, inputLocale, inputFormats))) {
+      && pickerInputNeedsHelp(next, formatPicker(hoverValue ?? originalDraft, inputLocale, inputFormats))) {
       completeEditorOpen(true);
     }
     if (!destroyed) recordInputText(next);
@@ -1574,11 +1591,11 @@
     }
 
     if (time) {
-      invalidTimeInput = next !== '' && !(parsed && fields.isValidate(parsed));
-      timeInteraction.trigger(0, 'input', parsed && fields.isValidate(parsed) ? [parsed] : undefined);
+      invalidTimeInput = next !== '' && parsed === null;
+      timeInteraction.trigger(0, 'input', parsed ? [parsed] : undefined);
       return;
     }
-    if (!parsed || !fields.isValidate(parsed)) {
+    if (!parsed) {
       parsedDateInput = null;
       return;
     }
@@ -1593,8 +1610,10 @@
       return;
     }
 
-    if (firstFormat !== inputFormats[0] || actualLocale.locale !== inputLocale) {
-      setFormattedText(formatPicker(draft, actualLocale.locale, formats));
+    const previousText = formatPicker(originalDraft, inputLocale, inputFormats);
+    const formatted = formatPicker(draft, actualLocale.locale, formats);
+    if (formatted !== previousText) {
+      setFormattedText(formatted);
     }
     if (picker === 'date' && !defaultPickerValue) internalPanel = parsed;
   }

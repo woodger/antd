@@ -9646,6 +9646,22 @@
           "note": "Two matching Ant Design 6.6.8 captures compare 27 profiles across date, week, quarter, month, and year. Constraints reject submission while the parsed date still reaches onCalendarChange and disables confirmation. Escape restores the original date and clears the old error even when the field displays the same text. An unparsed edit persists under the original formatting and focus rules. A failed Enter submission in a single editor closes before the rollback, while outside dismissal preserves the rejected draft. Captures include hidden time, endpoint identity, focus, and order of calendar and open events. Scalar Svelte callbacks retain their public source argument."
         },
         {
+          "id": "typed-draft-format",
+          "title": "Ordered input formats and formatted draft synchronization",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/date-picker.engine.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-format-draft-capture.mjs",
+            "tests/reference/ant-design-picker-format-draft-reference.json",
+            "tests/browser/picker/picker-format-draft.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures compare 35 single and range date and time profiles. The editor passes each string format individually to the adapter and continues after an invalid result. Each field retains the typed spelling while its formatted draft is unchanged. The comparison covers hidden time and submission, synchronous owner format and value changes, live format replacement, focus, and editor identity. Scalar Svelte DatePicker events include their public source."
+        },
+        {
           "id": "range-editor-validation",
           "title": "Validation of preserved date range text",
           "state": "supported",
@@ -17577,6 +17593,19 @@
             "tests/package/picker/picker-field-format.ssr.test.ts"
           ],
           "note": "The shared capture covers TimePicker, TimeRangePicker, and both DatePicker time modes. Time inputs reserve at least eight characters plus two. The first formatter controls read-only state and its sample output determines size. A following callback leaves an initial string format editable. The live range transition retains the current DOM editors and focus. Multiple mode retains its read-only field."
+        },
+        {
+          "id": "typed-draft-format",
+          "title": "Ordered clock input formats and formatted draft synchronization",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/time-range-picker.engine.ts",
+            "tests/reference/ant-design-picker-format-draft-reference.json",
+            "tests/browser/picker/picker-format-draft.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "The shared format capture compares alternate time formats, changes to hidden seconds, and manual input for each range endpoint. Clock-only input in the Svelte range still inherits the date of the edited endpoint."
         },
         {
           "id": "standalone-multiple-selection",

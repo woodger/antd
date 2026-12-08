@@ -637,17 +637,24 @@
     const start = dateStartText;
     const end = dateEndText;
     const previousSettings = previousDateSettings;
-    previousDateSettings = time ? undefined : { locale: lang.locale, formats };
-    // A prefix or theme change retains both draft endpoints when the value and display are unchanged.
+    const settings = time ? undefined : { locale: lang.locale, formats };
+    previousDateSettings = settings;
     const modelChanged = !time && value !== undefined
       ? value !== previousDateValue : committed !== previousCommitted;
-    if (!modelChanged
-      && (time || start === previousDateStartText && end === previousDateEndText)) {
-      return;
-    }
-
-    if (!time && !modelChanged) {
-      setFormattedTexts(dateTexts(calendar));
+    if (!modelChanged) {
+      if (settings && previousSettings) {
+        const formatChanged = settings.locale !== previousSettings.locale
+          || settings.formats[0] !== previousSettings.formats[0];
+        if (formatChanged) {
+          // Each endpoint retains raw text while the display of its own draft stays the same.
+          untrack(() => syncFormattedEditors(
+            dateTexts(calendar, previousSettings), dateTexts(calendar, settings)
+          ));
+        }
+        else if (start !== previousDateStartText || end !== previousDateEndText) {
+          setFormattedTexts(dateTexts(untrack(() => calendar), settings));
+        }
+      }
       previousDateStartText = start;
       previousDateEndText = end;
       return;
@@ -1006,8 +1013,9 @@
         }
 
         const formatted = formatPicker(next[index], lang.locale, formats);
-        // Escape retains an unfinished edit when the calendar's display stays the same.
-        if (source === 'esc' && !time && !readOnly && parsedInputs[index] === null
+        // Preserve the edit across changes to fields that the display format hides.
+        const keepInvalid = source === 'esc' && !time && !readOnly && parsedInputs[index] === null;
+        if ((source === 'input' || keepInvalid)
           && formatted === formatPicker(previous, lang.locale, formats)) {
           continue;
         }
@@ -1759,7 +1767,6 @@
     return {
       values: calendar,
       endpoint: interaction.currentIndex,
-      clock,
       compare: clock ? timePickerSameValue : dates.sameValue,
       locale: lang.locale,
       formats,
@@ -1770,7 +1777,7 @@
   /** An input that started opening can still report its draft after the owner removes it. */
   function completeRemovedInputDraft(index: number, next: DateType | null) {
     const state = committedInputDraft;
-    if (!next || !state.clock && !fields.isValidate(next)
+    if (!next
       || state.endpoint !== null && state.endpoint !== index
       || state.compare(state.values[index], next)) {
       return;
@@ -1804,9 +1811,8 @@
       return;
     }
 
-    const candidate = !time && parsed && !fields.isValidate(parsed) ? null : parsed;
-    const next = !time && picker === 'date' && candidate && current
-      && timePickerSameValue(candidate, current) ? current : candidate;
+    const next = !time && picker === 'date' && parsed && current
+      && timePickerSameValue(parsed, current) ? current : parsed;
     setParsedInput(index, time && text === '' ? undefined : next);
     // Endpoint restrictions decide submission, while the draft follows the parsed text.
     send(index, 'input', next ?? undefined);
@@ -1833,8 +1839,13 @@
       return;
     }
 
-    for (const [index, text] of editorTexts.entries()) {
-      if (text !== previousTexts[index]) {
+    syncFormattedEditors(previousTexts, editorTexts);
+  }
+
+  /** Replaces only the editors whose formatted calendar text changed. */
+  function syncFormattedEditors(previous: [string, string], current: [string, string]) {
+    for (const [index, text] of current.entries()) {
+      if (text !== previous[index]) {
         setFormattedEditorText(index, text);
       }
     }
