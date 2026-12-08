@@ -12,6 +12,7 @@
     connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { getPopupPlacement } from '../popup/popup-position.engine';
   import { defaultTooltipContainer } from './tooltip.dom';
   import type { TooltipPosition } from './tooltip.engine';
@@ -28,6 +29,7 @@
 
   const owner = $derived(group.owner);
   const view = $derived(owner?.view);
+  usePopupClick(() => popup, () => view?.onPopupClick);
   const tooltip = $derived(view?.kind === 'tooltip');
   const visible = $derived(Boolean(group.open && view?.available));
   const rootLayers = $derived(view?.rootLayers ?? []);
@@ -280,7 +282,7 @@
   }}
   onfocusin={event => view?.onFocusIn?.(event)}
   onfocusout={event => view?.onFocusOut?.(event)}
-  onclick={event => notifyPopupClick(event, view?.onPopupClick)}
+  onclick={notifyPopupClick}
   onanimationend={motion.end} ontransitionend={motion.end}>
   <span data-ant-tooltip-unique-background="" aria-hidden="true"
     class={[

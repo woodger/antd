@@ -2,7 +2,7 @@
 import { on } from 'svelte/events';
 
 type PopupClickHandler = (event: MouseEvent) => void;
-type PopupClickObserver = () => PopupClickHandler | undefined;
+export type PopupClickObserver = () => PopupClickHandler | undefined;
 
 export const popupConnections = new WeakMap<Element, { anchor: Element }>();
 const observers = new WeakMap<Element, PopupClickObserver>();
@@ -127,10 +127,9 @@ function getLogicalParent(element: Element): Element | undefined {
   return root instanceof ShadowRoot ? root.host : undefined;
 }
 
-/** Delivers the surface's own click before notifying any Dropdown that owns the portal. */
-export function notifyPopupClick(event: MouseEvent, local?: PopupClickHandler) {
+/** Delivers captured listeners in bubble order at the native surface they share. */
+export function notifyPopupClick(event: MouseEvent) {
   const surface = event.currentTarget;
-  local?.call(surface, event);
   if (!(surface instanceof HTMLElement) || event.cancelBubble) {
     return;
   }
@@ -145,7 +144,7 @@ export function notifyPopupClick(event: MouseEvent, local?: PopupClickHandler) {
   if (!deliveries.size) pendingClicks.delete(event);
 
   for (const notify of listeners) {
-    notify(event);
+    notify.call(surface, event);
     if (event.cancelBubble) break;
   }
 }

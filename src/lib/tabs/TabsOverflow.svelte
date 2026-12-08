@@ -10,6 +10,7 @@
     connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { getTooltipDelay } from '../tooltip/tooltip.engine';
   import { getPopupPlacement, type PopupFlipCache } from '../popup/popup-position.engine';
@@ -114,10 +115,11 @@
   let focusFrame = 0;
   let focusView: Window | undefined;
   let active = true;
-  const overlayClicks = new WeakMap<MouseEvent, {
-    options: TabsMoreProps | undefined;
-    notify: TabsMoreProps['onOverlayClick'];
-  }>();
+  usePopupClick(() => popup, () => {
+    const options = more;
+    const notify = options?.onOverlayClick;
+    return active && notify ? event => notify.call(options, event) : undefined;
+  });
   let touched = false;
   let detachPortal: (() => void) | undefined;
   let motionProperties: string[] = [];
@@ -742,20 +744,6 @@
     onSelect(item.key, event);
     if (active && !keyboardClick) open = false;
   }
-
-  function captureOverlayClick(event: MouseEvent) {
-    if (!active) return;
-
-    // An option handler can replace or remove the popup before this click bubbles back.
-    const options = more;
-    overlayClicks.set(event, { options, notify: options?.onOverlayClick });
-  }
-
-  function notifyOverlayClick(event: MouseEvent) {
-    const captured = overlayClicks.get(event);
-    overlayClicks.delete(event);
-    captured?.notify?.call(captured.options, event);
-  }
 </script>
 
 <style>
@@ -904,8 +892,7 @@
         more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
       ]} style={initialStyle}
       onpointerenter={enterPopup}
-      onclickcapture={captureOverlayClick}
-      onclick={event => notifyPopupClick(event, notifyOverlayClick)}>
+      onclick={notifyPopupClick}>
       {#if rendered && more?.arrow}
         <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
       {/if}

@@ -14,7 +14,8 @@
     connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave,
     type PopupConnection
   } from '../popup/popup.dom';
-  import { notifyPopupClick, observePopupClick } from '../popup/popup-ownership.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
   import { createDropdownPosition, dropdownFitVariables } from './dropdown-position.dom';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
@@ -194,7 +195,6 @@
   const notifyingClose = $derived(afterOpenChange !== undefined
     && pendingVisibilityChange?.open === false);
   const rendered = $derived(nativeShell || mounted && (renderRequested || leaving || notifyingClose));
-  const observesOverlayClicks = $derived(Boolean(onOverlayClick));
   const popupStyleLayers = $derived([
     componentTheme.style,
     popupMotion.state.style,
@@ -435,11 +435,10 @@
     return untrack(() => connectPosition(surface, source));
   });
 
-  $effect(() => {
-    const surface = popup;
-    if (surface && observesOverlayClicks) {
-      return observePopupClick(surface, () => onOverlayClick);
-    }
+  usePopupClick(() => popup, () => {
+    const notify = onOverlayClick;
+    // Dropdown invokes the forwarded callback without a DOM receiver.
+    return notify && (event => notify(event));
   });
 
   // Owns the ordinary fit-content insets and the portal projection for this surface.

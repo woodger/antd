@@ -5550,6 +5550,20 @@
           "note": "Два одинаковых прогона опубликованного UMD Ant Design 6.6.8 и rc-tabs 1.13.0, 16 профилей и 32 действия. onChange принадлежит исходной активации при замене, добавлении или удалении callback и синхронном изменении key. Обычный activeKey управляет панелью и classNames callback при отклонённом запросе. Function bind:activeKey проверяет порядок записи и уведомления, принятие, отказ и удаление компонента внутри setter; в React смена выполняется внутри onChange. More закрывается после выбора, затем исходный onOverlayClick завершает клик, включая синхронную смену props и удаление Tabs. Enter/Space сохраняют Svelte MouseEvent из native button вместо исходного React keydown, сверены выбранная панель, фокус и порядок событий. Повторная проверка доступности вкладки и нативная отмена сохранены. Seven repeated key-release profiles verify initial defaults, rejected clicks, owner updates, and reordering or removal during release. The last selected index carries into the current list, with the existing native fallback for unavailable tabs. Release leaves onChange and the binding untouched. The focused editor, its draft and selection survive an unchanged list, and the next activation writes the requested key. Clearing a binding after an accepted activation retains its agreed reset to the initial default or first enabled tab."
         },
         {
+          "id": "owned-popup-click",
+          "title": "Tabs More overlay clicks from owned popup portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "src/lib/popup/popup-ownership.dom.ts",
+            "tests/browser/popup/owned-popup-click.spec.ts",
+            "tests/browser/fixtures/ant-design-owned-popup-click-reference.json",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Ant Design React 6.6.8 captures direct clicks and clicks through a Select portal in Tabs More, including a separately portaled Popover between them. Content, the inner popup and More run in that order. A listener change or owner removal preserves the active event's listener. The native MouseEvent uses the physical popup as currentTarget. Tabs keeps its effective More options as the callback receiver."
+        },
+        {
           "id": "overflow",
           "title": "More menu for hidden tabs",
           "state": "partial",
@@ -25493,9 +25507,11 @@
             "tests/browser/fixtures/ant-design-overlay-owned-popup-capture.mjs",
             "tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json",
             "tests/reference/ant-design-overlay-touch-portal-observation.json",
+            "tests/browser/popup/owned-popup-click.spec.ts",
+            "tests/browser/fixtures/ant-design-owned-popup-click-reference.json",
             "docs/reference/components/popover.md"
           ],
-          "note": "Two Ant Design 6.6.8 captures compare pointer movement and selection in a Select mounted in a separate portal. Two real-touch captures per profile at 984592267de88fbf9cdaecc96a56629e721c709d show React keeping the panel visible through an inside tap. With a zero leave delay and a rejecting owner, React requests closure on the compatibility mouseout when a tap on a list option is followed by a tap on the trigger or outside. Svelte sends one request for each enabled touch dismissal and applies the hover delay on actual hover exits, including in a shared shadow root. The native unique opt-in uses the same popup boundary. React Popover uses a separate panel."
+          "note": "Two Ant Design 6.6.8 captures compare pointer movement and selection in a Select mounted in a separate portal. Two real-touch captures per profile at 984592267de88fbf9cdaecc96a56629e721c709d show React keeping the panel visible through an inside tap. With a zero leave delay and a rejecting owner, React requests closure on the compatibility mouseout when a tap on a list option is followed by a tap on the trigger or outside. Svelte sends one request for each enabled touch dismissal and applies the hover delay on actual hover exits, including in a shared shadow root. The native unique opt-in uses the same popup boundary. React Popover uses a separate panel. The click comparison also verifies propagation through nested Select and Popover portals, including a Popover between Select and Tabs More."
         },
         {
           "id": "visibility-callback-owner",
@@ -28871,20 +28887,25 @@
         },
         {
           "id": "popup-click",
-          "title": "Delegated clicks on standalone popup surfaces",
+          "title": "Delegated clicks on standalone popup surfaces and owned portals",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/tooltip/tooltip.types.ts",
             "src/lib/tooltip/TooltipPopup.svelte",
             "src/lib/popover/Popover.svelte",
+            "src/lib/popup/popup-click.model.svelte.ts",
+            "src/lib/popup/popup-ownership.dom.ts",
             "tests/browser/fixtures/ant-design-tooltip-popup-click-capture.mjs",
             "tests/reference/ant-design-tooltip-popup-click.json",
             "tests/browser/tooltip/tooltip-popup-click.spec.ts",
+            "tests/browser/fixtures/ant-design-owned-popup-click-capture.mjs",
+            "tests/browser/fixtures/ant-design-owned-popup-click-reference.json",
+            "tests/browser/popup/owned-popup-click.spec.ts",
             "tests/package/tooltip/tooltip-popup-click.ssr.test.ts",
             "docs/reference/components/tooltip.md"
           ],
-          "note": "Tooltip forwards onPopupClick to the standalone popup, as @rc-component/tooltip 1.5.2 forwards it to the rc-trigger popup. Popover, Typography ellipsis, and all three Slider tooltip modes use the same delegated contract. Ten twice-repeated React 6.6.8 profiles measure child-first event order, preventDefault, stopPropagation, popup currentTarget, keyboard activation, a custom portal, and live callback replacement. Shared panels deliver clicks to their authored content. The React shared panel retains the original content listener in these profiles. Svelte Snippet listeners remain reactive. Popconfirm can route onPopupClick through its shared panel under its documented contract. SSR types expose MouseEvent and rendering leaves the callback idle."
+          "note": "Tooltip forwards onPopupClick to the standalone popup, as @rc-component/tooltip 1.5.2 forwards it to the rc-trigger popup. Popover, Typography ellipsis, and all three Slider tooltip modes use the same delegated contract. Ten twice-repeated React 6.6.8 profiles measure child-first event order, preventDefault, stopPropagation, popup currentTarget, keyboard activation, a custom portal, and live callback replacement. Another two matching captures record 54 steps in six profiles with owned portals, including direct and portaled replacement and removal on a click. In Svelte, currentTarget remains the physical popup where the click bubbles. Shared panels deliver clicks to their authored content. The React shared panel retains the original content listener in the original profiles. Svelte Snippet listeners remain reactive. Popconfirm can route onPopupClick through its shared panel under its documented contract. SSR types expose MouseEvent and rendering leaves the callback idle."
         },
         {
           "id": "unique-provider",
@@ -32670,9 +32691,11 @@
             "tests/browser/fixtures/ant-design-popconfirm-popup-click-reference.json",
             "tests/browser/fixtures/PopconfirmPopupClickFixture.svelte",
             "tests/browser/popconfirm/popconfirm-popup-click.spec.ts",
+            "tests/browser/popup/owned-popup-click.spec.ts",
+            "tests/browser/fixtures/ant-design-owned-popup-click-reference.json",
             "tests/package/popconfirm/popconfirm-popup-click.ssr.test.ts"
           ],
-          "note": "Порядок click, currentTarget корня, preventDefault и stopPropagation совпадают с UMD 6.6.8 при стандартном и явном контейнере. В Source UniqueProvider теряет onPopupClick, хотя title и кнопки карточки остаются интерактивными. Svelte сохраняет тот же контракт всплытия для текущего владельца общего корня."
+          "note": "Порядок click, currentTarget корня, preventDefault и stopPropagation совпадают с UMD 6.6.8 при стандартном и явном контейнере. Вложенный Select передаёт click из отдельного портала. Нативный currentTarget указывает на панель Select. В Source UniqueProvider теряет onPopupClick, хотя title и кнопки карточки остаются интерактивными. Svelte сохраняет контракт всплытия для текущего владельца общего корня и его дочерних порталов."
         },
         {
           "id": "action-content",

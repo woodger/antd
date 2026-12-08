@@ -38,6 +38,7 @@
     connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
@@ -104,6 +105,7 @@
   const layer = $derived(zIndexLayer ?? localLayer);
   provideZIndex(() => layer.contextZIndex);
   let popup = $state<HTMLSpanElement>();
+  usePopupClick(() => popup, () => semanticProps?.onPopupClick);
   let connection: PopupConnection | undefined;
   let actualPlacement = $state(untrack(() => placement));
   let actualPosition = $state.raw<TooltipPosition>();
@@ -468,7 +470,7 @@
         && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
         onHoverChange?.(false);
       }
-    }} onclick={event => notifyPopupClick(event, semanticProps?.onPopupClick)}
+    }} onclick={notifyPopupClick}
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={arrowStyle} aria-hidden="true"></span>{/if}

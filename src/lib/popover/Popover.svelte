@@ -29,6 +29,7 @@
     type PopupConnection
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { usePopupClick } from '../popup/popup-click.model.svelte';
   import {
     getPopupEventPoint, watchPopupViewport, type PopupPoint
   } from '../popup/popup-geometry.dom';
@@ -165,6 +166,7 @@
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
+  usePopupClick(() => popup, () => popconfirm?.onPopupClick ?? props.onPopupClick);
   const grouped = $derived(Boolean(
     group && props.unique === true && !hasTooltipPopupAncestor(anchor)
   ));
@@ -949,8 +951,7 @@
         handlePopupHover(false);
       }
     }} onfocusin={handlePopupFocus}
-    onfocusout={handlePopupBlur}
-    onclick={event => notifyPopupClick(event, popconfirm?.onPopupClick ?? props.onPopupClick)}
+    onfocusout={handlePopupBlur} onclick={notifyPopupClick}
     onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined}

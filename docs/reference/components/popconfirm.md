@@ -195,12 +195,15 @@ the Tab order, and moves focus into the card. React 6.6.8 keeps
 [React measurements](../../../tests/browser/fixtures/ant-design-popconfirm-action-links-reference.json) · [Svelte tests](../../../tests/browser/popconfirm/popconfirm-action-links.spec.ts)
 
 `onPopupClick(event)` receives a native `MouseEvent` when it bubbles
-to the panel root. Content handlers, including confirm and cancel,
-run earlier. `preventDefault()` lets it bubble and
+to the panel root or a separately portaled child popup. Content handlers,
+including confirm and cancel, run earlier. `event.currentTarget` is
+the physical popup surface. `preventDefault()` lets it bubble and
 `stopPropagation()` stops it. In a shared `Tooltip.UniqueProvider`
 panel, the current owner receives the event. Ant Design React 6.6.8
 loses the shared panel callback.
-[React measurements](../../../tests/browser/fixtures/ant-design-popconfirm-popup-click-reference.json) · [Svelte tests](../../../tests/browser/popconfirm/popconfirm-popup-click.spec.ts)
+[React measurements](../../../tests/browser/fixtures/ant-design-popconfirm-popup-click-reference.json) ·
+[Svelte tests](../../../tests/browser/popconfirm/popconfirm-popup-click.spec.ts) ·
+[Owned portal tests](../../../tests/browser/popup/owned-popup-click.spec.ts)
 
 The card has `role=dialog`, a name from `title`, and a description
 from `description`. The trigger retains any `aria-describedby` and

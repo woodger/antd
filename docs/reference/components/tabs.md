@@ -427,8 +427,10 @@ into the list, where arrows, Home, and End move among native
 options. Selection from the More button with hover keeps
 the list open. Clicking an option closes it. `onOverlayClick` follows
 the selection callbacks and uses the listener from the start of the
-click, including when the selection removes Tabs. Keyboard
-selection uses a native click, so public `onTabClick`
+click, including when the selection removes Tabs. It also receives clicks
+from nested popup portals. The event's `currentTarget` is the DOM surface
+where the click bubbles. Keyboard selection uses a native click, so
+public `onTabClick`
 continues to receive a MouseEvent, including its PointerEvent
 subtype. Close calls only `onEdit` and keeps the list open.
 The owner updates items. Escape closes a nested surface
