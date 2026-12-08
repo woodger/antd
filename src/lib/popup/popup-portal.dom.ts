@@ -60,7 +60,10 @@ export function connectPopupPortal(element: HTMLElement, options: {
   restoreOnDestroy?: boolean;
 }) {
   const origin = options.origin;
-  const document = element.ownerDocument;
+  // A recreated Svelte surface can still belong to its inert template before the portal adopts it.
+  const sourceDocument = element.ownerDocument;
+  const document = sourceDocument.defaultView ? sourceDocument
+    : (options.reference ?? origin).ownerDocument;
   const view = document.defaultView!;
   const getter = options.getPopupContainer;
   const inline = getter === false;

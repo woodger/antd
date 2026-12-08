@@ -10,7 +10,9 @@
 
   let { initial, startOpen = false }: { initial?: string; startOpen?: boolean; } = $props();
   const sample = untrack(() => initial ?? new URLSearchParams(location.search).get('sample'));
-  const content = dropdownContentCases.find(entry => entry.profile.id === sample)?.profile;
+  const portalOnReopen = sample === 'portal-destroy';
+  const contentId = portalOnReopen ? 'wrap-destroy' : sample;
+  const content = dropdownContentCases.find(entry => entry.profile.id === contentId)?.profile;
   const motion = dropdownMotionCases.find(entry => `motion-${entry.profile.id}` === sample)?.profile;
   const replacement = dropdownReplacementCases.find(entry => entry.profile.id === sample)?.profile;
   const toggle = dropdownToggleCases.find(entry => entry.profile.sample === sample)?.profile;
@@ -142,7 +144,7 @@
     autoFocus={content?.autoFocus || Boolean(replacement)}
     placement={motion?.placement} transitionName={motion?.transitionName}
     prefixCls={replacement ? 'owner-dropdown' : undefined}
-    getPopupContainer={content?.portal ? getContainer : undefined}
+    getPopupContainer={portalOnReopen || content?.portal ? getContainer : undefined}
     classNames={{ root: 'subject-popup', item: replacement ? 'dropdown-item' : undefined }}
     onOpenChange={(open, info) => recordEvent('open', open, info.source)}>
     <button id="trigger" type="button" class:near-bottom={motion?.nearBottom}>Commands</button>
