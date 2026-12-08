@@ -2383,6 +2383,11 @@
     "root": "picker-value-ownership"
   },
   {
+    "id": "picker-open-ownership",
+    "module": "./PickerOpenOwnershipFixtures.svelte",
+    "root": "picker-open-ownership"
+  },
+  {
     "id": "color-picker-theme",
     "module": "./ColorPickerThemeFixtures.svelte",
     "root": "color-picker-theme-fixture"

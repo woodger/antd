@@ -64,6 +64,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Honor supplied Slider values during rejected key and drag requests, native input, and form reset.
 - Keep Picker placement in transformed portals during custom opacity animations and transitions.
 - Start DatePicker and TimePicker selections empty when the owner releases `value` in single, range, or multiple mode.
+- Close Picker panels and settle the draft when the owner releases `open`.
 
 ## [0.1.6]
 

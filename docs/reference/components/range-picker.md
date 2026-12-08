@@ -41,7 +41,8 @@ Date uses two adjacent calendars. ShowTime shows the calendar and time for the
 active endpoint. Moving to the next field, Tab, Enter, OK, Escape, and outside
 dismissal follow separate upstream transitions. NeedConfirm defaults to enabled
 for datetime. Unconfirmed changes are discarded. Controlled value and open
-can decline proposed changes.
+can decline proposed changes. Releasing `open` closes the panel and settles the
+active endpoint by the normal close rules.
 
 Outside dismissal waits for the popup to close before settling the active
 endpoint. Returning focus to the same editor within the frame keeps the

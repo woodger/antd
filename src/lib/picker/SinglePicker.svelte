@@ -34,6 +34,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import {
     createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
     pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
@@ -212,7 +213,7 @@
 
     return value === undefined ? dateValues[0] ?? null : value;
   });
-  let internalOpen = $state(untrack(() => defaultOpen));
+  const openState = createPopupOpenState(() => open ?? undefined, untrack(() => defaultOpen));
   let destroyed = false;
   let publishingOwnerAction = false;
   let closeRevision = 0;
@@ -228,7 +229,7 @@
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
-  let visible = $derived((open ?? internalOpen) && !blocked);
+  let visible = $derived(openState.value && !blocked);
   let committedOpenRequest = untrack(captureOpenRequest);
   $effect(() => { committedOpenRequest = captureOpenRequest(); });
 
@@ -751,7 +752,7 @@
   });
   $effect(() => {
     if (blocked) {
-      internalOpen = false;
+      openState.setLocal(false);
       if (!time) resetDateEditor();
     }
   });
@@ -798,8 +799,9 @@
       authoredMode = false;
       if (time) timeInteraction.trigger(0, 'field-switch');
     }
-    if (open === undefined)
-      internalOpen = next;
+    if (open === undefined) {
+      openState.setLocal(next);
+    }
     if (!next) closeRevision++;
     onOpenChange?.(next);
   }

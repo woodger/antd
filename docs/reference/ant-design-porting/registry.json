@@ -9408,6 +9408,22 @@
           "note": "Ant Design 6.6.8 and rc-picker 1.12.2. Independent repeat captures agree across 31 browser profiles and 136 frames, three observations, and seven DOM-free SSR cases. DatePicker and RangePicker deliver the native editor event as one argument, covering confirmation before Enter/Tab notification with and without a visible popup, Escape rollback before notification and close after it, masks and pointer locks, textarea, range endpoint switching, and current callbacks after owner updates. Ten additional calendar range profiles with 59 frames verify the initiating handler across synchronous replacement or removal, including datetime, masked, and authored textarea editors. Escape still exposes the draft text during the key callback. The scalar Escape capture covers 13 calendar and clock profiles with 74 frames. It records the original text and validation during Escape after a synchronous owner update. When the formatted calendar value stays the same, raw text remains until blur and a cancelled empty or invalid edit cannot submit on a subsequent Enter. The Svelte editor clears the old parse error when it restores formatted text. Native onkeydown retains early cancellation. Enter consumes the browser's form submit or textarea newline. Native multiple editor and ArrowDown keyboard navigation are accessible, and composing keys skip picker actions. When a controlled range stays closed, cancelling Enter suppresses its opening request and preserves the request from the confirmed focus transfer. Native Tab from an untouched editor keeps the popup available in the tab order while focus moves within the picker. The raw reference preserves that difference, the retired second argument count, and the React browser defaults."
         },
         {
+          "id": "popup-open-ownership",
+          "title": "Controlled date panel visibility and release to local state",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popup/popup-open.model.svelte.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-open-ownership-capture.mjs",
+            "tests/reference/ant-design-picker-open-ownership-reference.json",
+            "tests/browser/picker/picker-open-ownership.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Fifteen repeated React 6.6.8 profiles cover defaultOpen, controlled closure of a previously local popup, rejected reopening, and release from inside onOpenChange. Date, datetime, clock, range, and multiple styles settle their drafts through the ordinary close path, retain visited panels, and reopen on the next local request. The raw trace records React focus outside the multiple editor, DatePicker calendar info, and the trailing close requests emitted by the source while submitting a clock draft. Svelte retains its focusable multiple editor and source field and reports the initiating close request when present."
+        },
+        {
           "id": "selection-value-ownership",
           "title": "Controlled date selection and release to local state",
           "state": "supported",
@@ -17386,6 +17402,22 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "Официальный UMD 6.6.8 передаёт multiple в общий пикер, хотя props самостоятельной React-обёртки описывают одиночное значение. Svelte поддерживает TimePickerMultipleProps и специализацию TimePicker<true> с прежним scalar ComponentProps по умолчанию. Два прогона сверяют uncontrolled и controlled RTL, order, точность даты, черновые теги, onOk/onChange/onOpenChange, удаление, очистку и оба слоя CSS с size/variant. Native сохраняет именованное поле FormData и пустой массив onCalendarChange при очистке; raw UMD в uncontrolled case отдаёт [null,null] и не присваивает multiple input имя. Package SSR проверяет теги, форму, открытую панель и обе группы стилей."
+        },
+        {
+          "id": "popup-open-ownership",
+          "title": "Controlled clock panel visibility and release to local state",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popup/popup-open.model.svelte.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-open-ownership-capture.mjs",
+            "tests/reference/ant-design-picker-open-ownership-reference.json",
+            "tests/browser/picker/picker-open-ownership.spec.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Standalone and DatePicker clock modes share the visibility handoff. Releasing open discards an unconfirmed draft with needConfirm and submits an eligible draft without it. Two source captures record another onOpenChange(false) when submitting after release, including the sequence close, change, close when the owner releases from the first close callback. Svelte submits once and emits the original close request when present. Tests verify the panel and editor identity and the next local opening and closing."
         },
         {
           "id": "selection-value-ownership",

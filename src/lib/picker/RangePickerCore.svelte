@@ -42,6 +42,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import {
     createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
     pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
@@ -232,13 +233,13 @@
   let empty = $derived(rangeFlags(allowEmpty));
   let showTime = $derived(time || picker === 'date' ? providedShowTime : false);
   let confirm = $derived(needConfirm ?? Boolean(showTime));
-  let internalOpen = $state(untrack(() => defaultOpen));
+  const openState = createPopupOpenState(() => open ?? undefined, untrack(() => defaultOpen));
   let destroyed = false;
   let publishingOwnerAction = false;
   let closeRevision = 0;
   onDestroy(() => { destroyed = true; });
   const panelUpdates = createPickerPanelUpdates(() => !destroyed);
-  let visible = $derived((open ?? internalOpen) && !blocked.every(Boolean));
+  let visible = $derived(openState.value && !blocked.every(Boolean));
   let committedOpenRequest = untrack(captureOpenRequest);
   $effect(() => { committedOpenRequest = captureOpenRequest(); });
 
@@ -746,7 +747,7 @@
   });
   $effect(() => {
     if (blocked.every(Boolean)) {
-      internalOpen = false;
+      openState.setLocal(false);
       if (time) {
         return;
       }
@@ -1063,8 +1064,9 @@
       hover = null;
       presetHover = null;
     }
-    if (open === undefined)
-      internalOpen = next;
+    if (open === undefined) {
+      openState.setLocal(next);
+    }
     if (!next) closeRevision++;
     publishRangeAction(() => onOpenChange?.(next));
   }
