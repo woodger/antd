@@ -12,7 +12,7 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useWave } from '../wave/wave.svelte';
-  import { createCheckableValue } from '../checkable-value.model.svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { getSwitchPrefixCss } from './switch-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -39,7 +39,7 @@
   const initialDefault = untrack(() => props.defaultChecked ?? props.defaultValue ?? false);
   const resets = new Set<ReturnType<typeof setTimeout>>();
   let alive = true;
-  const checkedState = createCheckableValue({
+  const checkedState = createBoundValue({
     initialValue: initialDefault,
     readProvided: () => providedChecked ?? providedValue ?? undefined,
     readBinding: () => checked,

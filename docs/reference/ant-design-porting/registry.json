@@ -8054,7 +8054,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/checkable-value.model.svelte.ts",
+            "src/lib/bound-value.model.svelte.ts",
             "src/lib/checkbox/CheckboxGroup.svelte",
             "tests/browser/fixtures/ant-design-checkable-group-value-capture.mjs",
             "tests/reference/ant-design-checkable-group-value.json",
@@ -8070,7 +8070,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/checkbox/Checkbox.svelte",
-            "src/lib/checkable-value.model.svelte.ts",
+            "src/lib/bound-value.model.svelte.ts",
             "tests/browser/fixtures/ant-design-checkable-owner-capture.mjs",
             "tests/reference/ant-design-standalone-checkable-owner.json",
             "tests/browser/checkable-owner.spec.ts",
@@ -13888,7 +13888,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/checkable-value.model.svelte.ts",
+            "src/lib/bound-value.model.svelte.ts",
             "src/lib/radio/RadioGroup.svelte",
             "tests/browser/fixtures/ant-design-checkable-group-value-capture.mjs",
             "tests/reference/ant-design-checkable-group-value.json",
@@ -13906,7 +13906,7 @@
             "src/lib/radio/Radio.svelte",
             "src/lib/radio/RadioButton.svelte",
             "src/lib/radio/radio.dom.ts",
-            "src/lib/checkable-value.model.svelte.ts",
+            "src/lib/bound-value.model.svelte.ts",
             "tests/browser/fixtures/ant-design-checkable-owner-capture.mjs",
             "tests/reference/ant-design-standalone-checkable-owner.json",
             "tests/browser/checkable-owner.spec.ts",
@@ -16189,6 +16189,20 @@
           "note": "Two matching Ant Design 6.6.8 UMD captures cover mark, arrow, and rail actions in both modes. A mark keeps the original completion and requested value through synchronous owner replacement and unmount. Repeating a mark completes without an extra change. In range mode completion retains the requested handle values when onChange edits its separate sorted argument. The Svelte onValueChange belongs to the same request and follows binding updates. Single mode retains cancellation on synchronous value replacement during a keyboard gesture. Both modes detach safely during a rail press. The React capture records a failed focus call on the removed handle."
         },
         {
+          "id": "value-ownership",
+          "title": "Controlled Slider values across key, drag and reset actions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/bound-value.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-slider-value-capture.mjs",
+            "tests/reference/ant-design-slider-value-reference.json",
+            "tests/browser/slider/slider-value.spec.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures cover scalar and range defaults, declined key and drag requests, accepting a request, control release, and a controlled empty range. Range completion reports the accepted value. The pinned scalar also completes unchanged gestures, while Svelte's native scalar contract requires an accepted change. The native input and FormData follow the accepted value after input and reset."
+        },
+        {
           "id": "owner-root-lifetime",
           "title": "Slider root refs and range drags through owner prop updates",
           "state": "supported",
@@ -16430,7 +16444,7 @@
             "tests/package/slider/SliderScalarTypes.svelte",
             "docs/reference/components/slider.md"
           ],
-          "note": "Marks/dots/null-step alignment, semantic config/styles, ARIA/disabled arrays, orientation и onChange alias перенесены в scalar. Source completion lifecycle и React diagnostics ещё требуют переноса. Hover бегунка проверяется в scalar-handle-hover. Прежние native точный grid без marks, bind/form/input events и cancellation/completion policy сохранены; v1-ready не означает полный React API. Локальный prefixCls в обоих режимах и Tooltip owner classes описаны отдельным feature."
+          "note": "Marks, dots, null-step alignment, semantics, ARIA and disabled arrays, orientation, and onChange are covered. Scalar hover and supplied value ownership have independent browser references. Svelte retains its native value grid, form and binding events, and completion policy. A canceled gesture or one without an accepted change skips completion, including the declined key and drag actions in the pinned source reference. Prefixes and Tooltip owner classes are tracked separately."
         },
         {
           "id": "popup-container",

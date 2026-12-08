@@ -11,7 +11,7 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useForm, useFormField } from '../form/form-context';
-  import { createCheckableValue } from '../checkable-value.model.svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { provideCheckboxGroup } from './checkbox-context';
   import {
     getCheckboxGroupOptions,
@@ -61,7 +61,7 @@
   let registeredValues: Value[] = [];
   let container = $derived(nativeElement);
   let alive = true;
-  const selection = createCheckableValue<Value[]>({
+  const selection = createBoundValue<Value[]>({
     initialValue: initialDefault,
     readProvided: () => providedValue ?? undefined,
     readBinding: () => value,

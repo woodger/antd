@@ -11,7 +11,7 @@
   import { useRadioGroup, useRadioOptionType } from './radio-context';
   import { connectRadio, restoreRadioPeers, syncRadioPeers } from './radio.dom';
   import { createCheckableClickLock } from '../checkable.dom';
-  import { createCheckableValue } from '../checkable-value.model.svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { getRadioPrefixCss } from './radio-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -43,7 +43,7 @@
   const resets = new Set<ReturnType<typeof setTimeout>>();
   const clickLock = createCheckableClickLock();
   let alive = true;
-  const checkedState = createCheckableValue({
+  const checkedState = createBoundValue({
     initialValue: initialDefault,
     readProvided: () => providedChecked ?? undefined,
     readBinding: () => checked,

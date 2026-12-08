@@ -1,7 +1,7 @@
-// Keeps local checkable state independent of changes to the incoming props.
+// Keeps the supplied value authoritative and records accepted changes to local state.
 import { untrack } from 'svelte';
 
-interface CheckableValueOptions<Value> {
+interface BoundValueOptions<Value> {
   initialValue: Value | undefined;
   readProvided: () => Value | undefined;
   readBinding: () => Value | undefined;
@@ -9,11 +9,14 @@ interface CheckableValueOptions<Value> {
   isActive: () => boolean;
 }
 
-/** Drops the local fallback while the owner supplies a value, so release clears the selection. */
-export function createCheckableValue<Value>(options: CheckableValueOptions<Value>) {
+/** Drops the local fallback while the owner supplies a value. Undefined releases control. */
+export function createBoundValue<Value>(options: BoundValueOptions<Value>) {
   let local = $state.raw(untrack(() => options.readProvided() === undefined
     ? options.initialValue : undefined));
-  const value = $derived(options.readProvided() ?? local);
+  const value = $derived.by(() => {
+    const provided = options.readProvided();
+    return provided === undefined ? local : provided;
+  });
 
   $effect.pre(() => {
     if (options.readProvided() !== undefined) {
@@ -22,7 +25,7 @@ export function createCheckableValue<Value>(options: CheckableValueOptions<Value
   });
 
   return {
-    /** Reads the current owner's value or the last accepted local selection. */
+    /** Reads the current owner's value or the last accepted local value. */
     get value() { return value; },
     /** Sends the binding write before persisting an accepted local change. */
     set(next: Value) {

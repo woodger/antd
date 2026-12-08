@@ -14,7 +14,7 @@
   import { useFormFeedback } from '../form/form-feedback-context';
   import { useCheckboxGroup } from './checkbox-context';
   import { createCheckableClickLock } from '../checkable.dom';
-  import { createCheckableValue } from '../checkable-value.model.svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { getCheckboxPrefixCss } from './checkbox-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -47,7 +47,7 @@
   const clickLock = createCheckableClickLock();
   let checkedRestore: ReturnType<typeof setTimeout> | undefined;
   let alive = true;
-  const checkedState = createCheckableValue({
+  const checkedState = createBoundValue({
     initialValue: initialDefault,
     readProvided: () => providedChecked ?? undefined,
     readBinding: () => checked,

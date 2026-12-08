@@ -31,10 +31,20 @@ Use `onValueChange` for the numeric model. Native events remain
 available through HTML props.
 
 `onChange(next)` receives the number before `bind:value` updates.
-`onValueChange` runs afterward. This alias preserves the native
-completion and cancellation rules. Deprecated `onBeforeChange`
-is excluded. Full lifecycle alignment with range remains
-pending.
+`onValueChange` runs afterward. A supplied `value` controls the
+slider. Both callbacks report the requested change, and gestures
+can make further requests while the owner keeps its value.
+An accepted scalar gesture completes with the value actually
+applied. Ant Design 6.6.8 also reports completion for an entirely
+declined scalar gesture. Svelte's scalar completion requires a
+change to the accepted value.
+[React measurements](../../../tests/reference/ant-design-slider-value-reference.json) ·
+[Browser tests](../../../tests/browser/slider/slider-value.spec.ts)
+
+An uncontrolled choice survives updates to unrelated props. Removing
+a supplied `value` resumes local control at `min`. The original
+`defaultValue` remains the native reset target. Deprecated `onBeforeChange`
+is excluded.
 
 Defaults are `min=0`, `max=100`, and `step=1`. The number is
 clamped to the bounds and rounded to the nearest step from
@@ -159,7 +169,8 @@ Native FormData contains a single string number, including
 external form. Any reset of that form cancels the active
 interaction. Unless canceled via `preventDefault`, the binding
 receives the original `defaultValue` normalized to the current
-bounds and step in the next task without callbacks. A canceled
+bounds and step in the next task without callbacks. A supplied
+`value` continues to control the input and its FormData. A canceled
 reset retains the current number.
 
 Tooltip follows the visible thumb and opens on thumb hover,
@@ -275,7 +286,9 @@ are preserved. [Single-value types](../../../src/lib/slider/slider.types.ts) ·
 Values are sorted into a new copy. The external array is
 left intact. Without `value` and `defaultValue`, two handles
 start at `min`. `null` and `[]` leave the range empty. Clicking
-the track restores two coincident handles. `SliderProps`
+the track restores two coincident handles in local mode. A
+supplied empty value continues to control the range, and removing
+the value resumes local control with two handles at `min`. `SliderProps`
 describes single callbacks by default. `SliderProps<true>` and
 `SliderRangeProps` describe the array. In a direct SSR call,
 TypeScript can specify the component as `Slider<true>`.
@@ -308,7 +321,8 @@ the new index.
 `onChange` receives the sorted array before `bind:value` updates,
 and `onValueChange` runs after it. Range calls
 `onChangeComplete` on navigation key release and pointer
-release even without a value change. Delete emits change
+release with the accepted values, including when the owner
+declines the change. Delete emits change
 without a separate completion. Clicking a mark completes
 immediately. `keyboard=false` blocks movement while retaining
 the upstream keyup callback. Native input and change events
@@ -321,8 +335,10 @@ Each enabled native input submits its own value under the
 shared `name`. `FormData.getAll(name)` returns the range.
 ID and label association apply to the first input. `form`
 supports an external form owner. Native reset restores initial
-`defaultValue` with current bounds and removes added handles.
-Without `defaultValue`, reset returns to two handles at `min`.
+`defaultValue` with current bounds and removes added handles
+in a local range. Without `defaultValue`, local reset returns
+to two handles at `min`. A supplied value continues to control
+the inputs and their FormData.
 A canceled reset retains values. Form and FormItem supply
 name, ID, disabled state, description, error, and blur and
 touched handling.

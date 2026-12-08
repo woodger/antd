@@ -2,6 +2,7 @@
   // Distributes values between range handles. The native input, track, and tooltip use the state of
   // the relevant handle.
   import { onMount, onDestroy, tick, untrack } from 'svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useForm, useFormField } from '../form/form-context';
@@ -33,8 +34,8 @@
   import SliderTooltip from './SliderTooltip.svelte';
   import { createSliderFocusRelease } from './slider-handle.dom';
 
-  let { value = $bindable(), ref = $bindable(), nativeElement = $bindable(), ...props }:
-    SliderRangeProps = $props();
+  let { suppliedValue, value = $bindable(), ref = $bindable(), nativeElement = $bindable(), ...props }:
+    SliderRangeProps & { suppliedValue: SliderRangeProps['value']; } = $props();
   const config = useConfig();
   const componentTheme = useComponentTheme('Slider');
   const internal = useSliderInternal();
@@ -58,6 +59,13 @@
   const generated = new WeakSet<Event>();
   const resetTimers = new Set<ReturnType<typeof setTimeout>>();
   let mounted = false;
+  const valueState = createBoundValue({
+    initialValue: untrack(() => value === undefined ? initialDefault : value),
+    readProvided: () => suppliedValue,
+    readBinding: () => value,
+    writeBinding: next => { value = next; },
+    isActive: () => mounted
+  });
   let gesture: (() => void) | undefined;
   let active = $state(false);
   let draggingIndex = $state(-1);
@@ -96,15 +104,16 @@
   });
   let offset = $derived(createSliderRangeOffset(options));
   let settings = $derived(sliderRangeSettings(props.range));
-  let raw = $derived(sliderRangeValues(value === undefined ? initialDefault : value,
-    options));
+  let raw = $derived(sliderRangeValues(valueState.value, options));
   let disabledState = $derived(sliderDisabledState(disabled, raw));
   let editable = $derived(settings.editable && !disabledState[1]);
   let draggableTrack = $derived(settings.draggableTrack && !disabledState[1] && step !== null);
   let displayed = $derived(active ? sliderRangeCache(raw, cache, editable) : raw);
   let sorted = $derived([...displayed].sort((a, b) => a - b));
   let included = $derived(props.included ?? true);
-  let mergedProps = $derived({ ...props, value, disabled, vertical: orientation === 'vertical' });
+  let mergedProps = $derived({
+    ...props, value: suppliedValue, disabled, vertical: orientation === 'vertical'
+  });
   let semantics = $derived(sliderSemantics(mergedProps, config.slider,
     props.classNames, props.styles));
   let classNames = $derived(semantics.classNames);
@@ -208,11 +217,13 @@
     const result = [...next].sort((a, b) => a - b);
     const changed = result.length !== raw.length
       || result.some((entry, item) => entry !== raw[item]);
-    const ownerValue = value;
+    const ownerValue = valueState.value;
     const notify = props.onValueChange;
 
     if (changed) props.onChange?.(result);
-    if (mounted && !internal?.controlled && value === ownerValue) value = result;
+    if (mounted && !internal?.controlled && valueState.value === ownerValue) {
+      valueState.set(result);
+    }
     if (changed) {
       notify?.call(props, result);
       if (mounted && index >= 0) dispatchNative('input', index);
@@ -439,13 +450,25 @@
       return;
     }
     const native = props.oninput;
-    if (!generated.has(event) && !sliderHandleDisabled(disabled, index)) {
-      const next = offset.offset(
-        raw, event.currentTarget.valueAsNumber - raw[index], index, 'dist'
-      );
-      publish(next.values);
+    if (generated.has(event) || sliderHandleDisabled(disabled, index)) {
+      native?.call(props, event);
+      return;
     }
-    native?.call(props, event);
+
+    const input = event.currentTarget;
+    const next = offset.offset(raw, input.valueAsNumber - raw[index], index, 'dist');
+    try {
+      publish(next.values);
+      native?.call(props, event);
+    }
+    finally {
+      if (mounted && inputs[index] === input) {
+        const accepted = displayed[index];
+        if (accepted !== undefined) {
+          input.value = String(accepted);
+        }
+      }
+    }
   }
 
   function handleChange(event: Event & { currentTarget: HTMLInputElement; }) {
@@ -514,7 +537,10 @@
       if (!mounted || event.defaultPrevented) {
         return;
       }
-      value = sliderRangeValues(initialDefault, options);
+      valueState.set(sliderRangeValues(initialDefault, options));
+      if (mounted) {
+        syncInputs();
+      }
     }, 0);
     resetTimers.add(timer);
   }
@@ -554,7 +580,7 @@
     blurCallbacks = { onBlur: props.onBlur, onblur: props.onblur };
   });
 
-  $effect(() => {
+  function syncInputs() {
     const defaults = sliderRangeValues(initialDefault, options);
     const current = displayed;
     for (let index = 0; index < inputs.length; index++) {
@@ -563,7 +589,9 @@
       input.defaultValue = String(defaults[index] ?? minimum);
       input.value = String(current[index]);
     }
-  });
+  }
+
+  $effect(() => syncInputs());
 </script>
 
 <style>

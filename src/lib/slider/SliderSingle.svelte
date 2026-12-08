@@ -2,6 +2,7 @@
   // Manages one Slider handle and tracks the active interaction. The completion event belongs to
   // the current gesture.
   import { onDestroy, onMount, untrack } from 'svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import type { SliderSingleProps } from './slider.types';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -37,6 +38,7 @@
     pointerId?: number;
     keys: Set<string>;
     expectedValue: number | undefined;
+    pendingValue?: number;
     options: SliderOptions;
     direction: SliderDirection;
     alignment: string | undefined;
@@ -46,11 +48,12 @@
   }
 
   let {
+    suppliedValue,
     value = $bindable<number | undefined>(),
     ref = $bindable(),
     nativeElement = $bindable(),
     ...props
-  }: SliderSingleProps = $props();
+  }: SliderSingleProps & { suppliedValue: SliderSingleProps['value']; } = $props();
   let {
     defaultValue = 0,
     range,
@@ -134,6 +137,13 @@
   let popupHovered = $state(false);
   let interaction: Interaction | null = null;
   let destroyed = false;
+  const valueState = createBoundValue({
+    initialValue: untrack(() => value === undefined ? initialDefault : value),
+    readProvided: () => suppliedValue,
+    readBinding: () => value,
+    writeBinding: next => { value = next; },
+    isActive: () => !destroyed
+  });
   let blurCallbacks: Pick<SliderSingleProps, 'onblur' | 'onBlur'> = {};
   let orientation = $derived(spaceOrientation(orientationProp, vertical));
   let prefix = $derived(config.getPrefixCls('slider', prefixCls));
@@ -155,16 +165,14 @@
     pushable: false,
     disabled: false
   }));
-  let resolvedValue = $derived(
-    formatValue(value === undefined ? initialDefault : value)
-  );
+  let resolvedValue = $derived(formatValue(valueState.value));
   let mergedDisabled = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
   let resolvedDisabled = $derived(typeof mergedDisabled === 'boolean'
     ? mergedDisabled : mergedDisabled[0] ?? false);
   let semantics = $derived(sliderSemantics<SliderSingleProps>({
-    ...props, value, disabled: mergedDisabled, vertical: orientation === 'vertical'
+    ...props, value: suppliedValue, disabled: mergedDisabled, vertical: orientation === 'vertical'
   }, config.slider, classNames, semanticStyles));
   let classes = $derived(semantics.classNames);
   let styles = $derived(semantics.styles);
@@ -233,7 +241,7 @@
 
   function runtime() {
     return {
-      value,
+      value: valueState.value,
       options,
       direction,
       alignment,
@@ -244,8 +252,10 @@
   }
 
   function isCurrent(active: Interaction, current = runtime()): boolean {
+    const matchesOwner = Object.is(active.expectedValue, current.value)
+      || (active.pendingValue !== undefined && Object.is(active.pendingValue, current.value));
     return !active.canceled && !current.disabled && !!control?.isConnected
-      && Object.is(active.expectedValue, current.value)
+      && matchesOwner
       && active.options.min === current.options.min
       && active.options.max === current.options.max
       && active.options.step === current.options.step
@@ -290,7 +300,7 @@
       kind,
       pointerId,
       keys: new Set(),
-      expectedValue: value,
+      expectedValue: valueState.value,
       options,
       direction,
       alignment,
@@ -336,15 +346,30 @@
       return;
     }
 
-    const ownerValue = value;
+    const ownerValue = valueState.value;
     const notify = onValueChange;
-    if (interaction) {
-      interaction.changed = true;
-      interaction.expectedValue = next;
+    const active = interaction;
+    // An owner may synchronously accept the request in either value callback.
+    if (active) {
+      active.pendingValue = next;
     }
-    onChange?.(next);
-    if (!destroyed && Object.is(value, ownerValue)) value = next;
-    notify?.(next);
+
+    try {
+      onChange?.(next);
+      if (!destroyed && Object.is(valueState.value, ownerValue)) {
+        valueState.set(next);
+      }
+      notify?.(next);
+    }
+    finally {
+      if (active && interaction === active && !destroyed) {
+        if (Object.is(valueState.value, next)) {
+          active.expectedValue = next;
+          active.changed = true;
+        }
+        active.pendingValue = undefined;
+      }
+    }
   }
 
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -489,7 +514,10 @@
         return;
       }
 
-      value = formatValue(input.valueAsNumber);
+      valueState.set(formatValue(input.valueAsNumber));
+      if (!destroyed && input === control) {
+        input.value = String(resolvedValue);
+      }
     }, 0);
     resets.add(reset);
   }
