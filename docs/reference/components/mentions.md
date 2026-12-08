@@ -154,6 +154,15 @@ options with their original keys. During loading it contains one
 disabled spinner option. The existing one-argument Snippet calling
 `menu()` remains supported.
 
+Use `{ render(menu, info) { ... } }` to compute the popup contents.
+Return the original `menu` to retain its behavior, or include it among
+strings, numbers, Snippets, and nested arrays. `0` renders as text.
+Returning `null`, `undefined`, a boolean, or an empty string or array
+leaves the popup empty. The textarea still uses the original filtered
+options for keyboard selection. The renderer runs while the popup is
+open, including when the options update, and is deferred during SSR.
+[React measurements](../../../tests/reference/ant-design-mentions-computed-popup-reference.json)
+
 Calling `menu({ options, prefixCls, opened })` overrides the built-in
 list's parameters. `prefixCls` sets the list and item class prefixes.
 `opened` becomes `true` after positioning and completion of appear.

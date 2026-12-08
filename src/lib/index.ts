@@ -105,6 +105,7 @@ export type {
   MentionsEntity,
   MentionsPopupMenu,
   MentionsPopupRender,
+  MentionsPopupRenderer,
   MentionsPopupRenderInfo
 } from './mentions/mentions.types';
 export { default as AutoComplete } from './auto-complete/AutoComplete.svelte';

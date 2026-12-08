@@ -7,6 +7,9 @@ import type { ElementHandle, Page } from '@playwright/test';
 import { createServer, type ViteDevServer } from 'vite';
 import { expect, test } from '../test';
 import reference from '../fixtures/ant-design-mentions-hydration-reference.json' with { type: 'json' };
+import computedPopup from '../../reference/ant-design-mentions-computed-popup-reference.json'
+  with { type: 'json' };
+import { observeComputedMentionsPopup, setMentionPopupResult } from './mentions-computed-popup-driver';
 
 interface Snapshot {
   value: string;
@@ -195,6 +198,46 @@ for (const sample of profiles) {
     await verifyEditor(page, sample);
   });
 }
+
+test('Mentions hydrates and updates the computed popup without replacing the editor', async ({ page }) => {
+  const fixture = await prepareFixture(page, 'computed-popup');
+  const initialEditor = await findEditor(fixture.target);
+  const editor = page.getByRole('combobox', { name: 'Computed mention', exact: true });
+  await editor.focus();
+
+  try {
+    await activateFixture(page, fixture);
+    await expect(editor).toBeFocused();
+    await expect.poll(() => editor.evaluate((node, original) => node === original, initialEditor))
+      .toBe(true);
+    expect(await observeComputedMentionsPopup(page)).toEqual(computedPopup.view);
+
+    await editor.fill('');
+    await editor.pressSequentially('@b');
+    const listbox = page.getByRole('listbox', { name: 'Computed mention', exact: true });
+    await expect(listbox).toBeVisible();
+    await expect(editor).toHaveAttribute('aria-controls', await listbox.getAttribute('id') ?? '');
+    const option = listbox.getByRole('option', { name: 'Beta', selected: true, exact: true });
+    await expect(option).toBeVisible();
+    const activeId = await option.getAttribute('id');
+    await expect(editor).toHaveAttribute('aria-activedescendant', activeId ?? '');
+
+    await setMentionPopupResult(page, 'summary');
+    await expect(listbox).toHaveCount(0);
+    await expect(editor).not.toHaveAttribute('aria-controls');
+    await expect(editor).not.toHaveAttribute('aria-activedescendant');
+    await expect(editor).toHaveAttribute('aria-expanded', 'true');
+    await expect(editor).toBeFocused();
+
+    await editor.press('Enter');
+    await expect(editor).toHaveValue('@beta ');
+    await expect(editor).toHaveAttribute('aria-expanded', 'false');
+    expect(await editor.evaluate((node, original) => node === original, initialEditor)).toBe(true);
+  }
+  finally {
+    await initialEditor.dispose();
+  }
+});
 
 for (const profile of ['default-native-reset', 'count-empty-detached-native-reset']) {
   test(`Mentions preserves the explicit native reset for ${profile}`, async ({ page }) => {

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Mentions } from '@woodger/antd';
+  import MentionsComputedPopupFixture from './MentionsComputedPopupFixture.svelte';
 
   let { profile }: { profile: string; } = $props();
   const initial = $derived(profile.includes('-empty-') ? ''
@@ -17,23 +18,27 @@
   }
 </script>
 
-<form>
-  <Mentions
-    id={profile === 'default-generated' ? undefined : 'hydrating-mentions'}
-    name="mention"
-    aria-label="Hydration editor"
-    value={controlled ? initial : undefined}
-    defaultValue={initial}
-    defaultvalue={reset}
-    {count}
-    {placeholder}
-    onChange={text => events.push(text)}
-    onFocus={recordFocus}
-  />
-</form>
-<output id="hydration-events">{JSON.stringify(events)}</output>
-<output id="hydration-focus-events">{JSON.stringify(focusEvents)}</output>
-{#if profile.includes('-props-')}
-  <button type="button" id="update-hydration-placeholder"
-    onclick={() => placeholder = 'Updated placeholder'}>Update placeholder</button>
+{#if profile === 'computed-popup'}
+  <MentionsComputedPopupFixture />
+{:else}
+  <form>
+    <Mentions
+      id={profile === 'default-generated' ? undefined : 'hydrating-mentions'}
+      name="mention"
+      aria-label="Hydration editor"
+      value={controlled ? initial : undefined}
+      defaultValue={initial}
+      defaultvalue={reset}
+      {count}
+      {placeholder}
+      onChange={text => events.push(text)}
+      onFocus={recordFocus}
+    />
+  </form>
+  <output id="hydration-events">{JSON.stringify(events)}</output>
+  <output id="hydration-focus-events">{JSON.stringify(focusEvents)}</output>
+  {#if profile.includes('-props-')}
+    <button type="button" id="update-hydration-placeholder"
+      onclick={() => placeholder = 'Updated placeholder'}>Update placeholder</button>
+  {/if}
 {/if}

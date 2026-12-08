@@ -13259,6 +13259,22 @@
           "note": "24 эталона официального UMD закрепляют local-only getter без ConfigProvider fallback, HTMLElement/ShadowRoot и span префикса. Getter нулевой арности сначала получает undefined; getter с параметром ждёт DOM ref. PopupRender изолирует FormItem/SpaceCompact и сохраняет theme/locale. Закрытие и смена DOM-контейнера пересоздают custom content; новый callback с прежним контейнером сохраняет popup/editor DOM, state, focus/selection. Menu focus отменяет blur, footer вне menu закрывает подсказки. Обработчики работают внутри ShadowRoot. 13 профилей 6.6.8 в двух прогонах сверяют menu Snippet и context prefixCls/options/opened, CSS-префикс, filtered/empty/loading, выбор указателем из меню и клавиатурой из textarea, active index, автопрокрутку и завершение именованного появления. Сохранены вызов menu() и одноаргументный popupRender. SSR не вызывает getter или рендер меню. Native default inline shell и listbox/option сохранены, ARIA ссылается на отрисованные элементы."
         },
         {
+          "id": "computed-popup-content",
+          "title": "Computed Mentions popup content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/mentions.types.ts",
+            "src/lib/mentions/MentionsPopupContent.svelte",
+            "docs/reference/components/mentions.md",
+            "tests/browser/fixtures/ant-design-mentions-computed-popup-capture.mjs",
+            "tests/reference/ant-design-mentions-computed-popup-reference.json",
+            "tests/browser/mentions/mentions-hydration.spec.ts",
+            "tests/package/mentions/mentions-popup.ssr.test.ts"
+          ],
+          "note": "Two identical captures of the published 6.6.8 bundle cover the original menu, nested results, zero, empty results, filtering, and callback order on keyboard and pointer selection. The Svelte renderer descriptor receives the existing menu Snippet and prefixCls/options/opened; the callable Snippet type remains available. DOM-free SSR defers the renderer. Strict hydration preserves the editor, focus, selection and menu identity on filtering. When the result removes the listbox, ARIA references are removed and Enter still selects from the original options."
+        },
+        {
           "id": "popup-portal-geometry",
           "title": "Mention suggestions in custom portals",
           "state": "supported",
