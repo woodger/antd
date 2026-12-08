@@ -6,6 +6,10 @@ number. `defaultValue` is captured when a standalone control is
 created. With a binding, set an initial number or `null` in the
 owner and omit `defaultValue`.
 
+Removing a previously supplied `value` clears the committed number
+and formats the editor from the empty value.
+[React measurements](../../../tests/reference/ant-design-input-number-release-reference.json)
+
 ```svelte
 <script lang="ts">
   import { InputNumber } from '@woodger/antd';

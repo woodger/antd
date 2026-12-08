@@ -76,10 +76,12 @@
   let cursor: ReturnType<typeof recordInputNumberCursor>;
   let frame: { view: Window; id: number; } | undefined;
   let previousValue = untrack(() => value);
+  // Use the mount default only until value is defined. Native reset reads initialDefault.
+  let defaultValueFallback = $state(previousValue === undefined ? initialDefault : undefined);
   let previousPrecision = untrack(() => props.precision);
   let previousFormatter = untrack(() => props.formatter);
   let previousReset = untrack(() => form?.resetKey);
-  let decimal = $derived(inputNumberDecimal(value === undefined ? initialDefault : value,
+  let decimal = $derived(inputNumberDecimal(value === undefined ? defaultValueFallback : value,
     props.stringMode ?? false));
   let options = $derived(resolveInputNumberValueOptions(props));
   let precision = $derived(options.precision);
@@ -195,6 +197,10 @@
     const resetKey = form?.resetKey;
     const changed = !Object.is(current, previousValue);
     const formatted = nextPrecision !== previousPrecision || formatter !== previousFormatter;
+
+    if (current !== undefined) {
+      defaultValueFallback = undefined;
+    }
 
     if (changed || formatted || resetKey !== previousReset) {
       untrack(() => {
@@ -339,7 +345,13 @@
       try {
         if (alive) {
           value = result;
-          if (alive) previousValue = fromBlur ? result : value;
+          if (alive) {
+            const reflectedValue = fromBlur ? result : value;
+            // Let the value effect update the editor when a binding setter removes value.
+            if (reflectedValue !== undefined) {
+              previousValue = reflectedValue;
+            }
+          }
         }
 
         onChange?.call(receiver, result);

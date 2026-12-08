@@ -1788,6 +1788,11 @@
     "root": "input-number-owner-fixture"
   },
   {
+    "id": "input-number-release",
+    "module": "./InputNumberReleaseFixture.svelte",
+    "root": "input-number-release-fixture"
+  },
+  {
     "id": "radio-features",
     "module": "./RadioFeaturesFixtures.svelte",
     "root": "radio-features-fixture"

@@ -1,0 +1,86 @@
+import { expect, test } from '../test';
+import reference from '../../reference/ant-design-input-number-release-reference.json'
+  with { type: 'json' };
+import {
+  actOnInputNumberRelease,
+  readInputNumberRelease,
+  releaseInput
+} from './input-number-release-driver';
+
+test.use({ viewport: reference.reference.viewport, reducedMotion: 'reduce' });
+
+const fixture = '/?fixture=input-number-release&profile=';
+
+for (const { scenario, frames } of reference.profiles) {
+  test('InputNumber matches React at ' + scenario.id, async ({ page }) => {
+    await page.goto(fixture + scenario.id);
+    const events: unknown[][] = [];
+
+    for (const frame of frames) {
+      await test.step(frame.action, async () => {
+        await actOnInputNumberRelease(page, frame.action);
+        for (const event of frame.events) {
+          if (scenario.releaseInChange && event[0] === 'change') {
+            events.push(['binding', event[1]]);
+          }
+          events.push(event);
+          if (event[0] === 'change') {
+            events.push(['value', event[1]]);
+          }
+        }
+
+        await expect.poll(() => readInputNumberRelease(page)).toEqual({
+          text: frame.text,
+          value: frame.value,
+          focused: frame.focused,
+          // Native forms submit the accepted number while the editor may contain a draft.
+          formValue: frame.value ?? '',
+          events
+        });
+      });
+    }
+  });
+}
+
+test('InputNumber lets a function binding reject or accept a step after release', async ({ page }) => {
+  await page.goto(fixture + 'release-with-draft&binding');
+  const input = releaseInput(page);
+  await expect(input).toHaveValue('4');
+  await actOnInputNumberRelease(page, 'release');
+  await input.press('ArrowUp');
+
+  const request = [
+    ['binding', 1],
+    ['change', 1],
+    ['value', 1],
+    ['step', 1, 1, 'up', 'keyboard']
+  ];
+  await expect.poll(() => readInputNumberRelease(page)).toEqual({
+    text: '', value: null, focused: true, formValue: '', events: request
+  });
+
+  await page.getByRole('button', { name: 'Accept number changes' }).dispatchEvent('click');
+  await input.press('ArrowUp');
+  await expect.poll(() => readInputNumberRelease(page)).toEqual({
+    text: '1', value: '1', focused: true, formValue: '1', events: [...request, ...request]
+  });
+});
+
+test('InputNumber restores its original native reset default after release', async ({ page }) => {
+  await page.goto(fixture + 'release-with-draft');
+  const input = releaseInput(page);
+  await expect(input).toHaveValue('4');
+  await actOnInputNumberRelease(page, 'release');
+  await input.press('ArrowUp');
+  await expect(input).toHaveValue('1');
+
+  await page.getByRole('button', { name: 'Reset number', exact: true }).click();
+
+  await expect.poll(() => readInputNumberRelease(page)).toEqual({
+    text: '2',
+    value: '2',
+    focused: false,
+    formValue: '2',
+    events: [['change', 1], ['value', 1], ['step', 1, 1, 'up', 'keyboard']]
+  });
+});

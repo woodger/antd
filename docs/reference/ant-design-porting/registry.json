@@ -13106,9 +13106,11 @@
             "src/lib/input-number/input-number.ssr.test.ts",
             "tests/package/input-number/input-number-features.ssr.test.ts",
             "tests/browser/input-number/input-number.spec.ts",
-            "tests/browser/input-number/input-number-features.spec.ts"
+            "tests/browser/input-number/input-number-features.spec.ts",
+            "tests/browser/input-number/input-number-release.spec.ts",
+            "tests/reference/ant-design-input-number-release-reference.json"
           ],
-          "note": "Прежние bind:value, single canonical native field, required/readonly/disabled, external form/reset и FormItem. Отклонение владельцем через function binding. Native input/root refs, proxy focus/blur/nativeElement и bind:this methods; blur на keyed removal использует последний действующий render."
+          "note": "Прежние bind:value, single canonical native field, required/readonly/disabled, external form/reset и FormItem. Отклонение владельцем через function binding. Native input/root refs, proxy focus/blur/nativeElement и bind:this methods; blur на keyed removal использует последний действующий render. Два совпавших прогона UMD Ant Design 6.6.8 и rc-input-number 1.6.2 сверяют снятие value при вводе, после установки 0, в stringMode и внутри onChange. Черновик и ARIA очищаются, фокус сохраняется. Следующий ввод и шаг используют пустое значение. Браузерные тесты дополнительно проверяют снятие value из setter, canonical FormData, отклонение и принятие шага через function binding и восстановление defaultValue штатным сбросом формы."
         },
         {
           "id": "semantic-config",
