@@ -73,6 +73,18 @@ when its timer runs. Owner-driven `open` and closing due to `disabled`
 do not call the callback. One Escape press sends one close request,
 even when the owner rejects it.
 
+`afterOpenChange(open)` runs when the popup has settled after its
+opening or closing motion, including owner-driven changes to `open`.
+The callback uses the current listener. A rejected request, an
+initially closed popup, and an interrupted motion that never settles
+produce no completion for that state.
+
+When the closing callback runs, the native popup is already hidden
+and its content is still mounted. `destroyOnHidden` removes it after
+the callback returns unless `forceRender` keeps it mounted.
+[React lifecycle measurements](../../../tests/browser/fixtures/ant-design-dropdown-open-completion-reference.json) ·
+[Browser comparison](../../../tests/browser/dropdown/dropdown-open-completion.spec.ts)
+
 On command selection, Dropdown reads `menu.selectable` and
 `menu.multiple` after `menu.onClick`. When both are true, it keeps
 the panel open. Otherwise, it reports `false` and `source: 'menu'`

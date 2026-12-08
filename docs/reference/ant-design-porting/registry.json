@@ -3684,6 +3684,22 @@
           "note": "Ant Design 6.6.8 forwards showAction, hideAction, focusDelay and blurDelay through rc-dropdown 1.0.3 to rc-trigger 3.10.1. Two matching UMD runs cover 13 profiles and 74 frames, including independent fallbacks, empty action lists, context-menu toggle, touch, delayed focus and blur, current listeners, unmount, and controlled duplicate hover requests. Dropdown and Tabs More share action resolution. Svelte preserves native keyboard navigation and returns focus to the trigger when a focused popup closes. SSR starts no trigger timers."
         },
         {
+          "id": "delegated-visibility-completion",
+          "title": "Dropdown visibility completion after popup motion",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/dropdown/dropdown.types.ts",
+            "tests/browser/fixtures/ant-design-dropdown-open-completion-capture.mjs",
+            "tests/browser/fixtures/ant-design-dropdown-open-completion-reference.json",
+            "tests/browser/dropdown/dropdown-open-completion.spec.ts",
+            "tests/package/dropdown/dropdown-open-completion.ssr.test.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Ant Design 6.6.8 forwards afterOpenChange through rc-dropdown to rc-trigger. Two matching UMD runs capture 28 frames across seven profiles with built-in, custom and disabled motion. They cover initial open, declined controlled requests, forceRender, destroyOnHidden, reversal, listener replacement and owner removal. The Svelte callback sees the native popup hidden and the content still connected on close. The paused custom leave probe in React sees the portal still painted at that instant. SSR emits no notification."
+        },
+        {
           "id": "hover-touch-fallback",
           "title": "Touch fallback for a hover-only trigger",
           "state": "supported",

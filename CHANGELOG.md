@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Report completed Dropdown visibility changes through `afterOpenChange`.
 - Support independent Dropdown opening and closing actions and focus delays.
 - Support Dropdown point alignment, trigger-width matching, and alignment callbacks.
 - Expose `Slider.tooltip.styles` for the tooltip root, container, and arrow.

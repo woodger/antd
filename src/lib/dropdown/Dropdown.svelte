@@ -52,6 +52,7 @@
     transitionName,
     defaultOpen = false,
     onOpenChange,
+    afterOpenChange,
     trigger = ['hover'],
     showAction,
     hideAction,
@@ -146,6 +147,8 @@
   let mounted = $state(false);
   let visited = $state(false);
   let reducedMotion = $state(false);
+  let previousVisibility = false;
+  let pendingVisibilityChange = $state.raw<{ open: boolean }>();
   let popupConnection: PopupConnection | undefined;
   let resolvedDisabled = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
   let visible = $derived(!resolvedDisabled && isOpen);
@@ -186,7 +189,9 @@
   }));
   const leaving = $derived(popupMotion.state.phase === 'leave');
   const presented = $derived(visible || leaving);
-  const rendered = $derived(nativeShell || mounted && (renderRequested || leaving));
+  const notifyingClose = $derived(afterOpenChange !== undefined
+    && pendingVisibilityChange?.open === false);
+  const rendered = $derived(nativeShell || mounted && (renderRequested || leaving || notifyingClose));
   const popupStyleLayers = $derived([
     componentTheme.style,
     popupMotion.state.style,
@@ -264,12 +269,47 @@
   $effect.pre(() => { committedMenuCommand = menuCommand; });
 
   $effect.pre(() => {
+    const open = mounted && visible;
+    if (open === previousVisibility) {
+      return;
+    }
+
+    previousVisibility = open;
+    pendingVisibilityChange = { open };
+  });
+
+  $effect.pre(() => {
     // A forceRender panel prepared before its first open has not yet been retained.
     if (mounted && visible) visited = true;
     else if (!rendered) visited = false;
 
     if (!rendered) acceptedContent = undefined;
     else if (visible || !acceptedContent) acceptedContent = requestedContent;
+  });
+
+  $effect(() => {
+    const change = pendingVisibilityChange;
+    if (!change || popupMotion.state.phase || shown !== change.open) {
+      return;
+    }
+
+    let current = true;
+    // Let the browser close the top-layer panel before the callback inspects the retained DOM.
+    void tick().then(() => {
+      if (!current || change !== pendingVisibilityChange || change.open !== (mounted && visible)) {
+        return;
+      }
+
+      const notify = afterOpenChange;
+      try {
+        notify?.(change.open);
+      }
+      finally {
+        if (change === pendingVisibilityChange) pendingVisibilityChange = undefined;
+      }
+    });
+
+    return () => { current = false; };
   });
 
   $effect(() => {

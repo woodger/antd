@@ -108,6 +108,8 @@ export interface DropdownProps {
   /** @defaultValue false */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean, info: DropdownOpenChangeInfo) => void;
+  /** Reports the committed visibility after popup motion and before hidden content is removed. */
+  afterOpenChange?: (open: boolean) => void;
   trigger?: DropdownTrigger | readonly DropdownTrigger[];
   /** Replaces the opening actions. An empty list leaves opening to the owner. */
   showAction?: TooltipProps['showAction'];
