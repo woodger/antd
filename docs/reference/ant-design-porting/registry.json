@@ -16791,9 +16791,12 @@
           "requiredForV1": true,
           "evidence": [
             "tests/package/switch/switch-features.ssr.test.ts",
-            "tests/browser/switch/switch-features.spec.ts"
+            "tests/browser/switch/switch-features.spec.ts",
+            "tests/browser/fixtures/ant-design-switch-value-capture.mjs",
+            "tests/reference/ant-design-switch-value-reference.json",
+            "tests/browser/switch/switch-value.spec.ts"
           ],
-          "note": "Определённый checked имеет приоритет над value, defaultChecked — над defaultValue, включая false. Defaults фиксируются при создании; value поддерживает binding с начальным boolean у владельца. На протяжении жизни используется один способ привязки. Function binding может отклонить изменение, callbacks всё равно сообщают requested value."
+          "note": "A defined checked takes precedence over value, and defaultChecked takes precedence over defaultValue, including false. Repeated Ant Design 6.6.8 measurements cover local prop changes, declined pointer and keyboard requests, switching between controlled aliases, release, and raw semantic props. Both aliases retain their Svelte binding API. Native reset restores the captured local default, and a supplied value still controls FormData."
         },
         {
           "id": "source-events",
@@ -16868,7 +16871,7 @@
             "src/lib/switch/switch.types.ts",
             "docs/reference/components/switch.md"
           ],
-          "note": "Сохраняются native формы/hidden field/reset, отменяемый native onclick перед source callbacks, Svelte bindable state/function binding вместо React controlled props, CSS strings/snippets и native events/refs. Подписи остаются aria-hidden, handle — span вместо source div. Semantic props.checked/value отражают Svelte prop state; defaultChecked/value не подменяют исходные aliases внутри info."
+          "note": "Svelte retains native FormData, cancelable reset and onclick, function bindings, CSS text, snippets, and native events and refs. Labels remain aria-hidden and the handle is a span. On control release the React 6.6.8 trace is unchecked and omits aria-checked. Svelte keeps aria-checked=false. Semantic callbacks receive the incoming checked and value props."
         },
         {
           "id": "source-theme-tokens",

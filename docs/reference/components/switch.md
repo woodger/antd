@@ -46,9 +46,10 @@ With name or FormItem.name, an enabled, checked Switch submits `name=on` in nati
 FormData, like Checkbox. `new FormData(form).get('notifications')` returns 'on'
 or null. False, disabled, and loading exclude the field. The form model still
 stores a boolean, including false. The form attribute associates it with an
-external form. Native reset restores defaultChecked and updates the binding
-in the next task after the event, without callbacks. A canceled reset preserves
-the current state. Unmount cancels a pending reset.
+external form. Native reset restores the captured default in a local Switch
+and writes it to the binding in the next task, without callbacks. An explicit
+checked or value prop continues to control the button. A canceled reset
+preserves the current state. Unmount cancels a pending reset.
 
 For Form, pass `checked={form.values.notifications}` and
 `onCheckedChange={(value) => form.setFieldValue('notifications', value)}`.
@@ -62,12 +63,19 @@ Form rules own validation.
 The owner handles saving and errors. Switch reports the new state, and the
 owner sets checked and loading.
 
-Value and defaultValue alias checked and defaultChecked. Defined checked
-takes priority over value. DefaultChecked, including false, overrides
-defaultValue. Defaults are captured at creation. Value supports bind:value.
-Initialize a boolean in the owner and choose one binding for the lifetime
-of the control. To decline a user change under Svelte's checked and value
-state conventions, use a getter and setter function binding.
+`value` and `defaultValue` alias `checked` and `defaultChecked`. A defined
+`checked` takes priority over `value`, and `defaultChecked` overrides
+`defaultValue`, including when false. Defaults are captured at creation.
+The supplied value controls the button, and callbacks report the requested
+change. Removing both supplied values resumes local control with the switch
+off. Local choices survive changes to unrelated props. React 6.6.8 omits
+`aria-checked` after release. Svelte keeps the unchecked state explicit.
+[React measurements](../../../tests/reference/ant-design-switch-value-reference.json) ·
+[Browser tests](../../../tests/browser/switch/switch-value.spec.ts)
+
+Both aliases support bindings. Initialize a boolean in the owner and choose
+one binding for the lifetime of the control. A getter and setter binding can
+accept or decline a requested value.
 
 OnChange(checked, event) and onClick(checked, event) receive a native MouseEvent
 or KeyboardEvent with the button as currentTarget. A click runs the native
@@ -89,7 +97,8 @@ rc-switch. Supply the code alongside the key.
 CheckedChildren and unCheckedChildren accept strings, numbers, snippets, and
 nested arrays. Zero is preserved. ConfigProvider.switch sets class, style, and
 semantic root, content, and indicator slots. Nested providers inherit them. ClassNames and
-styles accept objects or functions of props with resolved size and disabled.
+styles accept objects or functions of props with resolved size and disabled
+and the supplied checked and value aliases.
 Content applies to both internal labels, and indicator applies to the handle.
 Direct and semantic styles accept CSS objects and CSS text. An empty or null
 property clears the inherited declaration.
@@ -103,7 +112,7 @@ when the owner updates props. AutoFocus calls focus on
 mount. TabIndex aliases tabindex. Lowercase autofocus follows HTML behavior.
 Native form and reset behavior, the hidden field, cancelable onclick, labels
 hidden from the accessibility tree, and span handle keep the Svelte contract.
-React uses a div handle and its own controlled state, event, and ref conventions.
+React uses a div handle and its own event and ref conventions.
 Upstream Switch tokens and separate theme algorithms apply to both sizes.
 Native-only themes keep their appearance. Local and shared prefix CSS and
 Wave are connected. React diagnostics and statics remain outside the port.
