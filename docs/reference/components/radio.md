@@ -32,13 +32,16 @@ once with the first option's label and disabled state.
 <RadioGroup {options} bind:value={plan} name="plan" aria-label="Plan" orientation="vertical" />
 ```
 
-User selection updates `bind:value` and calls `onValueChange(value)`
-once, when the value changes. Numeric 0 and boolean `false` are valid
-selected values and distinct from the strings `"0"` and `"false"`. To
-clear externally, assign `undefined`. Prop changes leave the owner
-value and callbacks untouched. If the selected option disappears,
-the group has no checked input. Returning that option restores
-selection.
+A user selection writes to `bind:value` and calls `onValueChange(value)`
+with the requested value. A supplied `value` controls which option is checked.
+Removing it clears the selection and resumes local control. An uncontrolled
+selection survives updates to other props. Numeric 0 and boolean `false` are
+valid selected values and distinct from the strings `"0"` and `"false"`.
+Prop changes leave the owner value and callbacks untouched. If the selected
+option disappears, the group has no checked input. Returning that option
+restores selection.
+[React measurements](../../../tests/reference/ant-design-checkable-group-value.json) ·
+[Browser tests](../../../tests/browser/checkable-group-value.spec.ts)
 
 Without `name` or `FormItem.name`, RadioGroup assigns a unique native
 name so neighboring groups remain independent. The name is also
@@ -56,8 +59,9 @@ overrides inheritance. Disabling the group disables all options.
 
 `defaultChecked` for a standalone Radio and `defaultValue` for RadioGroup
 are captured at creation. With bindings, set initial values in the
-owner and omit defaults. Native reset restores initial values and
-updates bindings in the next task after the event without callbacks.
+owner and omit defaults. Native reset restores initial values in local
+controls and updates bindings in the next task without callbacks. A supplied
+group value continues to control the selection.
 A canceled reset keeps the current selection. The `form` attribute
 associates controls with an external form. Form resets model values
 through `resetFields`.

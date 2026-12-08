@@ -8049,6 +8049,21 @@
           "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d capture option and authored child changes. The original Group.onChange receives the initiating selection after the child changes options, skipGroup, disabled or value, or unmounts the group. The native binding and onValueChange run only while the group is mounted. Mounted children keep their input refs and registration through spread props updates. The typed-keys observation records the upstream duplicate key for values 0 and '0'. Removing Beta and reordering Gamma before Alpha leaves a second Alpha in the DOM. Svelte keeps one option per typed key."
         },
         {
+          "id": "group-value-ownership",
+          "title": "Controlled and local group value transitions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/checkable-group-value.model.svelte.ts",
+            "src/lib/checkbox/CheckboxGroup.svelte",
+            "tests/browser/fixtures/ant-design-checkable-group-value-capture.mjs",
+            "tests/reference/ant-design-checkable-group-value.json",
+            "tests/browser/checkable-group-value.spec.ts",
+            "docs/reference/components/checkbox-group.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 profiles compare options and authored checkboxes, including a controlled initial value. Prop updates preserve local choice. Declining a request keeps the supplied value in FormData, and release clears the group before the next toggle. Native form reset restores the initial default for a local group, and a function binding can reject a defined request while its getter is undefined."
+        },
+        {
           "id": "native-boundary",
           "title": "Preserved Svelte and native contracts with React conventions tracked separately",
           "state": "partial",
@@ -13851,6 +13866,21 @@
             "docs/reference/components/radio.md"
           ],
           "note": "Two identical Ant Design 6.6.8 UMD runs at 984592267de88fbf9cdaecc96a56629e721c709d cover pointer and native Radio.Button arrow selection. The original Group.onChange receives the member's event through synchronous option, controlled value, and lifecycle changes. Native binding and onValueChange require a mounted group. The mounted Radio and RadioButton keep their input refs through spread props updates. The typed-keys observation records how stringifying numeric 0 and string '0' leaves a duplicate Alpha after reordering and can check Alpha when another option owns the selection. Svelte uses typed keys and restores the checked input from the accepted value."
+        },
+        {
+          "id": "group-value-ownership",
+          "title": "Controlled and local group value transitions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/checkable-group-value.model.svelte.ts",
+            "src/lib/radio/RadioGroup.svelte",
+            "tests/browser/fixtures/ant-design-checkable-group-value-capture.mjs",
+            "tests/reference/ant-design-checkable-group-value.json",
+            "tests/browser/checkable-group-value.spec.ts",
+            "docs/reference/components/radio.md"
+          ],
+          "note": "Repeated Ant Design 6.6.8 profiles compare options and authored radios through prop changes, declined requests and control release. Numeric 0 and boolean false remain typed. The visible checked input and FormData follow the accepted value. Release clears the group, and native reset can restore the initial local default. A function binding whose getter remains undefined keeps the original default on rejection."
         },
         {
           "id": "orientation",
