@@ -2428,6 +2428,11 @@
     "root": "picker-preset-owner-fixture"
   },
   {
+    "id": "picker-invalid-value",
+    "module": "./PickerInvalidValueFixture.svelte",
+    "root": "picker-invalid-value-fixture"
+  },
+  {
     "id": "color-picker-theme",
     "module": "./ColorPickerThemeFixtures.svelte",
     "root": "color-picker-theme-fixture"

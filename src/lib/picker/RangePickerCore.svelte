@@ -192,8 +192,9 @@
     pickerDateDisabled, pickerTimeDisabled, validPickerTime
   } = dateEngine;
   const { sameRange, orderedRange, validRange } = createRangePickerEngine(dates, dateEngine);
-  const { pickerPanelHoverRange, pickerPanelOutsideBounds, samePickerPanelPeriod } =
-    createPickerPanelEngine(dates, dateEngine);
+  const {
+    pickerPanelHoverRange, pickerPanelOutsideBounds, pickerPanelSelectionDate, samePickerPanelPeriod
+  } = createPickerPanelEngine(dates, dateEngine);
   const timeEngine = createTimePickerEngine(dates, dateEngine);
   const { timePickerSameValue, timePickerDateDisabled } = timeEngine;
   const { parseAdapterTimeRangeInput, sameTimeRange, timeRangeInvalid, validTimeRange } =
@@ -389,7 +390,7 @@
     const clockEditor = Boolean(time);
     const withTime = Boolean(showTime);
     const dateTime = !clockEditor && (mode === 'time' || withTime && mode === 'date');
-    const selected = calendar[active];
+    const selected = pickerPanelSelectionDate(calendar[active]) ?? null;
 
     return {
       picker,
@@ -845,13 +846,14 @@
   }
 
   function initialPanel(index: number): DateType {
-    return endpointPanelDate(defaultPickerValue, index)
-      ?? (value === undefined
-        ? initial
-        : value)?.[index]
-      ?? (!time ? (value === undefined
-        ? initial
-        : value)?.[index ^ 1] : undefined)
+    const defaultView = endpointPanelDate(defaultPickerValue, index);
+    if (defaultView) {
+      return defaultView;
+    }
+
+    const selection = value === undefined ? initial : value;
+    return pickerPanelSelectionDate(selection?.[index])
+      ?? (!time ? pickerPanelSelectionDate(selection?.[index ^ 1]) : undefined)
       ?? (time ? dates.startOf(adapter.getNow(), 'day') : adapter.getNow());
   }
   function panelValues(): [DateType, DateType] {
@@ -925,7 +927,7 @@
       return timeRangeInvalid(date, time, clock, index,
         reference === undefined ? undefined : { from: reference });
     }
-    if (crossesLockedBoundary(date, index, type)) {
+    if (!fields.isValidate(date) || crossesLockedBoundary(date, index, type)) {
       return true;
     }
 
@@ -1151,17 +1153,28 @@
       setDatePanel(index, selectedPanel, source);
       return;
     }
+
+    const draft = !selectedPanel && !preserve ? calendar[index] : null;
+    const selected = pickerPanelSelectionDate(draft);
+    // Keep the current calendar available when the editor displays an invalid draft.
+    if (draft && !selected) {
+      return;
+    }
+
     let next = selectedPanel
       ?? (preserve
         ? panelValues()[index ^ 1]
-        : calendar[index] ?? calendar[index ^ 1] ?? now);
+        : selected ?? pickerPanelSelectionDate(calendar[index ^ 1]) ?? now);
     const dual = multiplePanels;
     const deriveEndView = source === 'reset' && index === 1 && !preserve && !defaultPanel;
-    const [start, end] = calendar;
-    if (dual && deriveEndView && start && end) {
-      const secondView = offsetPickerPanel(start, picker, 1);
-      const fits = samePickerPanel(start, end, picker) || samePickerPanel(secondView, end, picker);
-      next = fits ? start : offsetPickerPanel(end, picker, -1);
+    if (dual && deriveEndView) {
+      const start = pickerPanelSelectionDate(calendar[0]);
+      const end = pickerPanelSelectionDate(calendar[1]);
+      if (start && end) {
+        const secondView = offsetPickerPanel(start, picker, 1);
+        const fits = samePickerPanel(start, end, picker) || samePickerPanel(secondView, end, picker);
+        next = fits ? start : offsetPickerPanel(end, picker, -1);
+      }
     }
     if (minDate && dates.isBefore(next, minDate))
       next = minDate;
@@ -1526,7 +1539,7 @@
       selectIntermediateDate(date, event);
       return;
     }
-    const base = calendar[event.index] ?? datePanelValue;
+    const base = pickerPanelSelectionDate(calendar[event.index]) ?? datePanelValue;
     const next = showTime
       ? validPickerTime(
         pickerDateWithCalendar(base, date),
@@ -1544,7 +1557,7 @@
     }
 
     if (date && showTime) {
-      const base = calendar[active] ?? datePanelValue;
+      const base = pickerPanelSelectionDate(calendar[active]) ?? datePanelValue;
       date = pickerDateWithCalendar(base, date);
     }
     if (date) {
@@ -2359,7 +2372,7 @@
       next = panelValues()[index ^ 1];
     }
     else {
-      next = calendar[index] || calendar[index ^ 1];
+      next = pickerPanelSelectionDate(calendar[index] ?? calendar[index ^ 1]);
     }
     if (!next) {
       return;
@@ -2477,9 +2490,11 @@
     const { calendar: rules } = settings;
     return validRange(pair, allowsEmpty, ordering, disabledFields, (date, index, reference) => {
       const other = index ^ 1;
-      return crossesLockedBoundary(date, index, selectionPicker, pair[other], disabledFields[other],
-        rules.locale) || invalidCalendarDate(date, index, reference, selectionPicker,
-        selectionPicker === 'date' && index === 0, rules);
+      return !fields.isValidate(date)
+        || crossesLockedBoundary(date, index, selectionPicker, pair[other], disabledFields[other],
+          rules.locale)
+        || invalidCalendarDate(date, index, reference, selectionPicker,
+          selectionPicker === 'date' && index === 0, rules);
     }, selectionPicker, rules.locale);
   }
   /** OK needs the active field's date. Range submission accounts for allowEmpty. */

@@ -144,13 +144,13 @@ export function createDatePickerEngine<DateType extends object>(
 ) {
   const { generateConfig: adapter, fields } = dates;
 
-  // Formats a valid date with the first configured format, including a custom function.
+  // Lets the first format describe any supplied date. Validation belongs to selection.
   function formatPicker(
     value: DateType | null | undefined,
     locale: string,
     formats: readonly DatePickerFormat<DateType>[]
   ): string {
-    if (!value || !fields.isValidate(value)) {
+    if (value == null) {
       return '';
     }
     return typeof formats[0] === 'function'

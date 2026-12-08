@@ -30,6 +30,11 @@ export function createPickerPanelEngine<DateType extends object>(
   const { fields } = dates;
   const { samePickerPanelValue } = calendar;
 
+  /** Only valid selection dates can drive calendar navigation or clock columns. */
+  function pickerPanelSelectionDate(value: DateType | null | undefined) {
+    return value != null && fields.isValidate(value) ? value : undefined;
+  }
+
   /** Compares the limitation period or time units in panel mode. */
   function samePickerPanelPeriod(a: DateType, b: DateType, mode: DatePickerMode, locale?: string) {
     if (mode === 'decade') {
@@ -66,5 +71,7 @@ export function createPickerPanelEngine<DateType extends object>(
     return pair;
   }
 
-  return { samePickerPanelPeriod, pickerPanelOutsideBounds, pickerPanelHoverRange };
+  return {
+    pickerPanelSelectionDate, samePickerPanelPeriod, pickerPanelOutsideBounds, pickerPanelHoverRange
+  };
 }

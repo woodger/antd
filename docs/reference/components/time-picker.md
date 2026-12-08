@@ -95,6 +95,10 @@ use the original `onChange` and format and check the current time restrictions.
 [Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json) ·
 [Now callback measurements](../../../tests/reference/ant-design-picker-current-time-owner-reference.json)
 
+Invalid adapter values are passed to the formatter for the draft and its
+calendar callback. They do not become a confirmed time.
+[Invalid value measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
+
 On outside dismissal, `onBlur` precedes the close request. With
 `needConfirm={false}`, closing submits the last parsed draft. Returning
 focus before the next frame or holding `open={true}` keeps the draft open.

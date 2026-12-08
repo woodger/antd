@@ -168,7 +168,8 @@
     pickerCalendarValue, pickerDateWithCalendar, samePickerPanelValue, formatPicker, parsePicker,
     pickerDateDisabled, pickerTimeDisabled, validPickerTime
   } = calendar;
-  const { pickerPanelOutsideBounds } = createPickerPanelEngine(dates, calendar);
+  const { pickerPanelOutsideBounds, pickerPanelSelectionDate } =
+    createPickerPanelEngine(dates, calendar);
   const { timePickerSameValue, timePickerDateDisabled, timePickerValidTime } =
     createTimePickerEngine(dates, calendar);
 
@@ -252,8 +253,8 @@
   let draft = $state.raw<DateType | null>(untrack(() => mergedValue));
   let internalPanel = $state.raw(
     untrack(
-      () => pickerValue ?? defaultPickerValue ?? mergedValue
-        ?? initialSelection?.[0]
+      () => pickerValue ?? defaultPickerValue
+        ?? pickerPanelSelectionDate(mergedValue ?? initialSelection?.[0])
         ?? (time ? dates.startOf(now, 'day') : now)
     )
   );
@@ -463,6 +464,7 @@
     const clockEditor = Boolean(time);
     const withTime = Boolean(showTime);
     const dateTime = !clockEditor && (mode === 'time' || withTime && mode === 'date');
+    const selected = pickerPanelSelectionDate(draft) ?? null;
 
     return {
       picker,
@@ -471,13 +473,13 @@
       direction: config.direction,
       now,
       date: panel,
-      selected: draft,
+      selected,
       values: multipleOptions ? multiplePicker.values : undefined,
       hovered: hoverValue ?? (multipleOptions ? null : draft),
       clockEditor,
-      clockValue: clockEditor ? clockValue : null,
+      clockValue: clockEditor ? pickerPanelSelectionDate(clockValue) ?? null : null,
       timeTemplate: clock.defaultOpenValue,
-      dateTimeValue: dateTime ? draft ?? datePanelValue : panel,
+      dateTimeValue: dateTime ? selected ?? datePanelValue : panel,
       dateTime,
       withTime,
       calendarRestrictions,
@@ -1117,7 +1119,11 @@
     panelUpdates.reset(() => untrack(() => {
       if (destroyed || time || !visible || (defaultPickerValue && !opening)) return;
       const selectedDate = multipleOptions ? multiplePicker.values[0] : draft;
-      let next = defaultPickerValue ?? selectedDate ?? now;
+      const requested = defaultPickerValue ?? pickerPanelSelectionDate(selectedDate);
+      // An invalid draft can stay visible in the editor without moving the calendar view.
+      if (selectedDate && !requested) return;
+
+      let next = requested ?? now;
       if (!defaultPickerValue) {
         if (minDate && dates.isAfter(minDate, next)) next = minDate;
         if (maxDate && dates.isAfter(next, maxDate)) next = maxDate;
@@ -1131,7 +1137,8 @@
     panelUpdates.reset(() => untrack(() => {
       if (destroyed || !time || !visible) return;
       const template = defaultPickerValue;
-      const next = template ? (opening ? template : null) : replacementSelection[0];
+      const next = template ? (opening ? template : null)
+        : pickerPanelSelectionDate(replacementSelection[0]);
       if (next) syncTimePickerValue(next, 'reset');
     }));
   }
@@ -1266,7 +1273,7 @@
       selectIntermediateDate(next, event);
       return;
     }
-    const base = draft ?? datePanelValue;
+    const base = pickerPanelSelectionDate(draft) ?? datePanelValue;
     const candidate = showTime
       ? validPickerTime(
         pickerDateWithCalendar(base, next),
@@ -1970,7 +1977,7 @@
   }
   function handleDateCellHover(next: DateType | null) {
     if (next && showTime) {
-      const base = draft ?? datePanelValue;
+      const base = pickerPanelSelectionDate(draft) ?? datePanelValue;
       next = pickerDateWithCalendar(base, next);
     }
     else if (next) {

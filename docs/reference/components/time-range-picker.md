@@ -95,6 +95,10 @@ callback format through synchronous `onCalendarChange` updates. The current
 time restrictions determine whether submission and close proceed.
 [Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json)
 
+An enabled endpoint with an invalid time can appear in the formatted
+draft and `onCalendarChange`, but prevents submission of the pair.
+[Invalid value measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
+
 If `onOk` removes the picker after the last enabled endpoint is confirmed,
 the action still reports both values and the close request. Removing the
 picker during the first confirmation of two enabled fields leaves the range

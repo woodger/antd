@@ -119,6 +119,13 @@ of submission. If `onCalendarChange` updates these options, the selection still
 uses that pair and checks the new date and time restrictions.
 [Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json)
 
+An adapter-invalid preset endpoint is formatted and reported in
+`onCalendarChange`. An invalid value in an enabled field prevents
+submission and keeps the popup open. Validation skips disabled fields,
+and `allowEmpty` continues to govern missing values. Without an explicit
+view date, the calendar stays usable after an invalid selection.
+[Invalid value measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
+
 ShowNow defaults to off for ranges.
 Enabling it confirms the current endpoint. With `showTime`, Now aligns the
 current time to the configured steps and the endpoint's `disabledTime` rules,

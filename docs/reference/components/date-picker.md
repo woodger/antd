@@ -466,6 +466,12 @@ If the controlled owner rejects a valid preset, `value`
 stays the same while calendar and text retain the submitted
 date until reset.
 
+An adapter-invalid value still goes through the configured formatter for
+the field and `onCalendarChange`. With no explicit panel date, the visible
+calendar keeps a valid view so the next selection can replace the draft.
+In Ant Design 6.6.8, the invalid draft can make every cell invalid.
+[Invalid value measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
+
 If `onCalendarChange` synchronously replaces the owner's props, the preset
 keeps its selection, `onChange` handler, and callback format. Validation
 uses the latest date and time restrictions. If the owner removes the picker,
