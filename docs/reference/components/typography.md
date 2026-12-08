@@ -95,6 +95,14 @@ Native CSS ellipsis first needs a hover measurement. JavaScript ellipsis
 is measured independently of the Tooltip trigger.
 [Lifecycle comparison](../../../tests/reference/ant-design-typography-tooltip-lifecycle-observation.json)
 
+Removing `ellipsis.tooltip.open` resets visibility to closed and retains
+prepared content according to `destroyOnHidden`. A pending focus request
+still waits for `focusDelay`. `afterOpenChange` follows actual visibility
+changes. React 6.6.8 also reports `afterOpenChange(false)` when an already
+hidden tooltip returns to uncontrolled mode after a rejected open request
+or before a pending focus request.
+[Visibility and callback traces](../../../tests/reference/ant-design-typography-tooltip-lifecycle-observation.json)
+
 `ellipsis.tooltip.onPopupClick` receives clicks that bubble to the separate
 ellipsis tooltip. [Popup click rules](./tooltip.md#popup-clicks)
 

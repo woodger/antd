@@ -2,21 +2,22 @@
   import { ConfigProvider, TypographyParagraph, TypographyText } from '@woodger/antd';
   import type { TypographyEllipsisConfig } from '@woodger/antd';
   import {
-    lifecycleExpansion, lifecycleText, type LifecycleProfile
+    lifecycleExpansion, lifecycleText, lifecycleTooltipVisibility, type LifecycleEvent,
+    type LifecycleProfile
   } from '../typography/typography-tooltip-lifecycle-driver';
 
   let { profile }: { profile: LifecycleProfile } = $props();
   let changed = $state(false);
-  let events = $state<[boolean][]>([]);
+  let events = $state<LifecycleEvent[]>([]);
+  const recordCompletion = $derived(profile.startsWith('release-'));
   const expandable = $derived(lifecycleExpansion(profile));
   const ellipsis = $derived<TypographyEllipsisConfig | false>(profile === 'ellipsis-off' && changed ? false : {
     ...(expandable ? { expandable, expanded: changed, symbol: 'More' } : {}),
     tooltip: {
       title: profile === 'title-off' && changed ? null : popupTitle,
-      trigger: profile === 'pending-focus' ? 'focus' : 'click',
-      focusDelay: 0.18,
-      open: profile === 'controlled-open' ? true : undefined,
-      onOpenChange: next => events.push([next])
+      ...lifecycleTooltipVisibility(profile, changed),
+      onOpenChange: next => events.push([next]),
+      afterOpenChange: recordCompletion ? next => events.push(['settled', next]) : undefined
     }
   });
 </script>

@@ -921,11 +921,12 @@
             "tests/reference/ant-design-overlay-delay-owner-observation.json",
             "tests/browser/popup/overlay-delay-owner.spec.ts",
             "tests/reference/ant-design-typography-tooltip-lifecycle-observation.json",
+            "tests/browser/fixtures/ant-design-typography-tooltip-lifecycle-capture.mjs",
             "tests/browser/typography/typography-tooltip-lifecycle.spec.ts",
             "tests/browser/popup/overlay-producer.spec.ts",
             "tests/package/popup/overlay-producer.ssr.test.ts"
           ],
-          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Ellipsis tooltip producers run while closed, including SSR. Полный delegated API остаётся в области аудита."
+          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Three additional profiles verify removal of controlled open with a default, a rejected request, or a pending focus delay. The panel resets to closed, retains prepared content, and accepts the next trigger request. The React trace includes afterOpenChange(false) on release from an already hidden state in the rejected-request and pending-focus profiles. Svelte reports completion for actual visibility changes. Ellipsis tooltip producers run while closed, including SSR. Полный delegated API остаётся в области аудита."
         },
         {
           "id": "component-theme",

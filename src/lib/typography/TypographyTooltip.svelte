@@ -34,14 +34,31 @@
   let sourceTouch = $derived(actionOverrides || Boolean(config.tooltip));
   let sourceTrigger = $derived(Boolean(config.tooltip) || resolvedTrigger.length === 0
     || supports('click') || supports('contextMenu') || actionOverrides);
-  let open = $state(untrack(() => options.defaultOpen ?? false));
+  const controlledOpen = $derived(options.open);
+  let lastControlledOpen = untrack(() => controlledOpen);
+  let innerOpen = $state(untrack(() => options.defaultOpen ?? false));
+  const rawOpen = $derived(controlledOpen ?? innerOpen);
   let anchorPoint = $state.raw<PopupPoint>();
   let available = $derived(isContentRenderer(contentSource)
     || Boolean(resolvedTitle) || resolvedTitle === 0);
-  let visible = $derived(enabled && available && (options.open ?? open));
+  let visible = $derived(enabled && available && rawOpen);
   let mounted = $state(false);
   // Read the producer before mounting the tooltip, including while the text fits and in SSR.
   let panel = $derived({ mounted, title: resolvedTitle });
+
+  $effect.pre(() => {
+    const next = controlledOpen;
+    if (next === lastControlledOpen) {
+      return;
+    }
+
+    // Retain content prepared from the open fallback without showing it during release.
+    if (next === undefined && untrack(() => visible)) {
+      mounted = true;
+    }
+    innerOpen = next ?? false;
+    lastControlledOpen = next;
+  });
 
   $effect(() => {
     if (visible || options.forceRender && available) mounted = true;
@@ -114,11 +131,11 @@
         // As in rc-trigger, when text does not truncate, the popup stays hidden and raw onOpenChange still applies.
         if (!available
           || !independentActions && !actionOverrides && next && !wanted()
-          || next === (options.open ?? open)) {
+          || next === rawOpen) {
           return;
         }
 
-        open = next;
+        innerOpen = next;
         options.onOpenChange?.(next);
       };
       if (delay !== 0) {

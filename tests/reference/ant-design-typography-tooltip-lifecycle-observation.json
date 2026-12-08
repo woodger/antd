@@ -32,7 +32,7 @@
       "width": 1120,
       "height": 640
     },
-    "browser": "158.0.8127.88",
+    "browser": "158.0.8127.107",
     "repeat": 2
   },
   "cases": {
@@ -300,6 +300,145 @@
         "retained": true,
         "draft": "Initial popup draft",
         "events": []
+      }
+    },
+    "release-default": {
+      "initial": {
+        "visible": true,
+        "retained": true,
+        "draft": "Initial popup draft",
+        "events": [
+          [
+            "settled",
+            true
+          ]
+        ]
+      },
+      "released": {
+        "visible": false,
+        "retained": true,
+        "draft": "Edited popup draft",
+        "events": [
+          [
+            "settled",
+            false
+          ]
+        ]
+      },
+      "reopened": {
+        "visible": true,
+        "retained": true,
+        "draft": "Edited popup draft",
+        "events": [
+          [
+            true
+          ],
+          [
+            "settled",
+            true
+          ]
+        ]
+      }
+    },
+    "release-rejected-request": {
+      "initial": {
+        "visible": false,
+        "retained": false,
+        "draft": null,
+        "events": []
+      },
+      "open": {
+        "visible": true,
+        "retained": true,
+        "draft": "Initial popup draft",
+        "events": [
+          [
+            true
+          ],
+          [
+            "settled",
+            true
+          ]
+        ]
+      },
+      "controlled-closed": {
+        "visible": false,
+        "retained": true,
+        "draft": "Edited popup draft",
+        "events": [
+          [
+            "settled",
+            false
+          ]
+        ]
+      },
+      "rejected-open-request": {
+        "visible": false,
+        "retained": true,
+        "draft": "Edited popup draft",
+        "events": [
+          [
+            true
+          ]
+        ]
+      },
+      "released": {
+        "visible": false,
+        "retained": true,
+        "draft": "Edited popup draft",
+        "events": [
+          [
+            "settled",
+            false
+          ]
+        ]
+      },
+      "reopened": {
+        "visible": true,
+        "retained": true,
+        "draft": "Edited popup draft",
+        "events": [
+          [
+            true
+          ],
+          [
+            "settled",
+            true
+          ]
+        ]
+      }
+    },
+    "release-pending-focus": {
+      "initial": {
+        "visible": false,
+        "retained": false,
+        "draft": null,
+        "events": []
+      },
+      "released-before-focus-delay": {
+        "visible": false,
+        "retained": true,
+        "draft": "Initial popup draft",
+        "events": [
+          [
+            "settled",
+            false
+          ]
+        ]
+      },
+      "after-focus-delay": {
+        "visible": true,
+        "retained": true,
+        "draft": "Initial popup draft",
+        "events": [
+          [
+            true
+          ],
+          [
+            "settled",
+            true
+          ]
+        ]
       }
     }
   }

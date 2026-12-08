@@ -1,7 +1,25 @@
 import observation from '../../reference/ant-design-typography-tooltip-lifecycle-observation.json'
   with { type: 'json' };
 import { expect, test } from '../test';
-import { lifecycleProfiles, observeTypographyTooltipLifecycle } from './typography-tooltip-lifecycle-driver';
+import {
+  lifecycleProfiles, observeTypographyTooltipLifecycle, type LifecycleProfile
+} from './typography-tooltip-lifecycle-driver';
+
+/** The native completion callback tracks actual visibility changes. */
+function expectedLifecycle(profile: LifecycleProfile) {
+  if (profile === 'release-rejected-request') {
+    const source = observation.cases[profile];
+    expect(source.released.events).toEqual([['settled', false]]);
+    return { ...source, released: { ...source.released, events: [] } };
+  }
+  if (profile === 'release-pending-focus') {
+    const source = observation.cases[profile];
+    const released = source['released-before-focus-delay'];
+    expect(released.events).toEqual([['settled', false]]);
+    return { ...source, 'released-before-focus-delay': { ...released, events: [] } };
+  }
+  return observation.cases[profile];
+}
 
 test.use({
   viewport: observation.reference.viewport,
@@ -18,7 +36,7 @@ for (const profile of lifecycleProfiles) {
 
     const actual = await observeTypographyTooltipLifecycle(page, profile);
 
-    expect(actual).toEqual(observation.cases[profile]);
+    expect(actual).toEqual(expectedLifecycle(profile));
     expect(await field.evaluate((node, first) => node === first, original)).toBe(true);
   });
 }

@@ -4,7 +4,8 @@ import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 import {
-  lifecycleExpansion, lifecycleProfiles, lifecycleText, observeTypographyTooltipLifecycle
+  lifecycleExpansion, lifecycleProfiles, lifecycleText, lifecycleTooltipVisibility,
+  observeTypographyTooltipLifecycle
 } from '../typography/typography-tooltip-lifecycle-driver.ts';
 
 const { version, locale, timeZone } = antDesignReactReference;
@@ -15,16 +16,18 @@ async function mount(page, scripts, profile) {
   await page.setContent('<main id="mount"></main><output id="tooltip-lifecycle-events" hidden>[]</output>');
   for (const content of scripts) await page.addScriptTag({ content });
 
-  const actualVersion = await page.evaluate(({ profile, expandable, text }) => {
+  const initialVisibility = lifecycleTooltipVisibility(profile, false);
+  const changedVisibility = lifecycleTooltipVisibility(profile, true);
+  const actualVersion = await page.evaluate(({ profile, expandable, text, initial, updated }) => {
     const { React, ReactDOM, antd } = window;
     const { createElement: h, useState } = React;
     const { ConfigProvider, Typography } = antd;
     const events = [];
     const output = document.getElementById('tooltip-lifecycle-events');
 
-    /** Records the callback at the point that the trigger asks to update its raw open state. */
-    function notify(next) {
-      events.push([next]);
+    /** Records visibility requests and completed states in callback order. */
+    function notify(event) {
+      events.push(event);
       output.textContent = JSON.stringify(events);
     }
 
@@ -38,10 +41,9 @@ async function mount(page, scripts, profile) {
         ...(expandable ? { expandable, expanded: changed, symbol: 'More' } : {}),
         tooltip: {
           title,
-          trigger: profile === 'pending-focus' ? 'focus' : 'click',
-          focusDelay: 0.18,
-          open: profile === 'controlled-open' ? true : undefined,
-          onOpenChange: notify
+          ...(changed ? updated : initial),
+          onOpenChange: next => notify([next]),
+          afterOpenChange: profile.startsWith('release-') ? next => notify(['settled', next]) : undefined
         }
       };
       const isText = profile === 'ellipsis-off';
@@ -59,7 +61,10 @@ async function mount(page, scripts, profile) {
     const root = ReactDOM.createRoot(document.getElementById('mount'));
     ReactDOM.flushSync(() => root.render(h(Fixture)));
     return antd.version;
-  }, { profile, expandable: lifecycleExpansion(profile), text: lifecycleText });
+  }, {
+    profile, expandable: lifecycleExpansion(profile), text: lifecycleText,
+    initial: initialVisibility, updated: changedVisibility
+  });
   assert.equal(actualVersion, version);
 }
 
@@ -92,10 +97,7 @@ async function capture(browser, scripts) {
 const output = process.argv[2];
 assert.ok(output, 'Pass the reference output path');
 const scripts = loadAntDesignReactScripts();
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
-  args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']
-});
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 try {
   const cases = await capture(browser, scripts);
   assert.deepEqual(await capture(browser, scripts), cases);

@@ -52,6 +52,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Treat AutoComplete `value={null}` as controlled empty text, including with an initial default.
 - Report TextArea resize callbacks for observed layout changes and use the bounding dimensions at observation time.
 - Match Typography tooltip placement in clipped and transformed popup containers.
+- Close Typography ellipsis tooltips when the owner releases the controlled `open` value.
 
 ## [0.1.6]
 
