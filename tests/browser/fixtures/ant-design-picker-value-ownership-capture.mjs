@@ -39,6 +39,10 @@ async function mount(page, scripts, profile) {
     const defaults = parse(dates.default);
     const first = parse(dates.first);
     const second = parse(dates.second);
+    const calendar = profile.standalone ? {} : {
+      picker: profile.mode === 'time' ? 'time' : 'date',
+      showTime: profile.mode === 'datetime' || undefined
+    };
 
     /** Stores the public callback arguments in the order in which they occur. */
     function record(kind, args) {
@@ -51,10 +55,9 @@ async function mount(page, scripts, profile) {
       ReactDOM.flushSync(() => root.render(React.createElement(antd.ConfigProvider, {
         theme: { token: { motion: false } }
       }, React.createElement(Picker, {
+        ...calendar,
         value, format, showNow: false,
         multiple: multiple || undefined,
-        picker: !profile.standalone && profile.mode === 'time' ? 'time' : undefined,
-        showTime: profile.mode === 'datetime' || undefined,
         defaultValue: range || multiple ? defaults : defaults[0],
         presets: [
           { label: 'First choice', value: range ? first : first[0] },
