@@ -3353,6 +3353,11 @@
     "root": "tree-select-nodes-fixture"
   },
   {
+    "id": "tree-select-graphics",
+    "module": "./TreeSelectGraphicsFixture.svelte",
+    "root": "tree-select-graphics-fixture"
+  },
+  {
     "id": "tree-select-trigger",
     "module": "./TreeSelectTriggerFixtures.svelte",
     "root": "tree-select-trigger-fixture"

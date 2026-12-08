@@ -16,7 +16,10 @@
     TreeSelectNodeIcon,
     TreeSelectRef
   } from './tree-select.types';
-  import type { TreeDataNode, TreeEventNode, TreeKey, TreeScrollConfig } from '../tree/tree.types';
+  import type {
+    TreeBasicDataNode, TreeDataNode, TreeEventNode, TreeIconContent, TreeKey, TreeScrollConfig,
+    TreeTitleContent
+  } from '../tree/tree.types';
   import {
     treeSelectIndex,
     treeSelectLabeled,
@@ -332,10 +335,7 @@
   let canSearch = $derived(suffixSearch ?? isMultiple);
   let autoClear = $derived(searchConfig.autoClearSearchValue ?? true);
   let filtered = $derived(filterTreeSelect(data, search, searchConfig, fieldNames));
-  let filteredIndex = $derived(treeSelectIndex(filtered, fieldNames, {
-    icon: panelNodeIcon,
-    switcherIcon: panelNodeSwitcher
-  }));
+  let filteredIndex = $derived(treeSelectIndex(filtered, fieldNames, panelNodeGraphics));
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
@@ -352,14 +352,9 @@
   let semantics = $derived(treeSelectSemantics(context, semanticInfo, style));
   let classes = $derived(semantics.classes);
   let css = $derived(semantics.styles);
-  let resolvedSwitcher = $derived(switcherIcon ?? context?.switcherIcon);
-  let switcher = $derived(typeof resolvedSwitcher === 'function' ? resolvedSwitcher
-    : resolvedSwitcher === undefined ? undefined : panelSwitcher);
-  let leafIcon = $derived(typeof treeLine === 'object' ? treeLine?.showLeafIcon : undefined);
+  let switcher = $derived(switcherIcon ?? context?.switcherIcon);
   let showLine = $derived(treeLine && typeof treeLine === 'object'
-    ? { showLeafIcon: typeof leafIcon === 'boolean' || typeof leafIcon === 'function'
-      ? leafIcon : leafIcon ? panelLeafIcon : false }
-    : Boolean(treeLine));
+    ? { showLeafIcon: treeLine.showLeafIcon } : Boolean(treeLine));
   let canClear = $derived(Boolean(allowClear && !blocked && (display.length || search)));
   let clearConfig = $derived(typeof allowClear === 'object' ? allowClear : undefined);
   let showArrow = $derived(suffix != null || suffixIcon !== null || feedback.hasFeedback);
@@ -1441,6 +1436,38 @@
       dragOver, dragOverGapTop, dragOverGapBottom
     } as TreeEventNode<Data>;
   }
+
+  /** Maps truthy authored graphics onto Tree while retaining its fallback for other values. */
+  function panelNodeGraphics(data: Data): Pick<TreeBasicDataNode, 'icon' | 'switcherIcon'> {
+    const icon = Reflect.get(data, 'icon') as TreeSelectNodeIcon<Data>;
+    const switcher = Reflect.get(data, 'switcherIcon') as TreeSelectNodeIcon<Data>;
+    const graphics: Pick<TreeBasicDataNode, 'icon' | 'switcherIcon'> = {};
+    if (icon) {
+      graphics.icon = adaptPanelGraphic(icon, panelNodeIcon, panelNode);
+    }
+    if (switcher) {
+      graphics.switcherIcon = adaptPanelGraphic(switcher, panelNodeSwitcher, panelSwitcherNode);
+    }
+    return graphics;
+  }
+
+  /** Calls the producer from Tree's render so a false node switcher result hides the whole control. */
+  function adaptPanelGraphic(
+    graphic: TreeSelectNodeIcon<Data>,
+    authored: Snippet<[TreeEventNode]>,
+    original: (node: TreeEventNode) => TreeEventNode<Data>
+  ): TreeIconContent {
+    if (typeof graphic === 'object' && graphic !== null && 'render' in graphic) {
+      return { render: node => graphic.render(original(node)) };
+    }
+    return authored;
+  }
+
+  /** Keeps the computed leaf flag when reattaching the original TreeSelect row data. */
+  function panelSwitcherNode(node: TreeEventNode): TreeEventNode<Data> {
+    return { ...panelNode(node), isLeaf: node.isLeaf };
+  }
+
   function loadPanel(node: TreeEventNode) {
     if (componentDestroyed) {
       return Promise.resolve();
@@ -1918,19 +1945,15 @@
     {/if}
   {/if}
 {/snippet}
-{#snippet panelSwitcher(node: TreeEventNode)}
-  <TreeTitle value={resolvedSwitcher} {node} />
-{/snippet}
 {#snippet panelNodeIcon(node: TreeEventNode)}
   {@const original = panelNode(node)}
-  <TreeTitle value={Reflect.get(original, 'icon') as TreeSelectNodeIcon<Data>} node={original} />
+  <TreeTitle value={Reflect.get(original, 'icon') as TreeTitleContent<TreeEventNode<Data>>}
+    node={original} />
 {/snippet}
 {#snippet panelNodeSwitcher(node: TreeEventNode)}
-  {@const original = { ...panelNode(node), isLeaf: node.isLeaf }}
-  <TreeTitle value={Reflect.get(original, 'switcherIcon') as TreeSelectNodeIcon<Data>} node={original} />
-{/snippet}
-{#snippet panelLeafIcon(node: TreeEventNode)}
-  <TreeTitle value={leafIcon} {node} />
+  {@const original = panelSwitcherNode(node)}
+  <TreeTitle value={Reflect.get(original, 'switcherIcon') as TreeTitleContent<TreeEventNode<Data>>}
+    node={original} />
 {/snippet}
 {#snippet menu()}
   <div class="popup-body" role="presentation" bind:this={menuElement}

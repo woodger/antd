@@ -1,11 +1,11 @@
 import type { Snippet } from 'svelte';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { DOMAttributes, HTMLInputAttributes, HTMLAttributes } from 'svelte/elements';
-import type { ComponentSize, Variant } from '../types';
+import type { ComponentSize, RenderEmptyContent, Variant } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { SelectTagRemoveIcon } from '../select/select-icons.types';
 import type {
-  TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent, TreeTitleRender
+  TreeDataNode, TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent, TreeTitleRender
 } from '../tree/tree.types';
 import type {
   SelectPopupOverride, SelectTagInfo, SelectTagPlaceholderProducer, SelectTagRender
@@ -67,7 +67,11 @@ export type TreeSelectValue =
   | readonly (TreeSelectRawValue | TreeSelectLabeledValue)[]
   | null
   | undefined;
-export type TreeSelectNodeIcon<Data extends object = TreeSelectNode> = TreeTitleContent<TreeEventNode<Data>>;
+/** Authored node artwork or a descriptor that computes it from the current row state. */
+export type TreeSelectNodeIcon<Data extends object = TreeSelectNode> =
+  TreeTitleContent<TreeEventNode<Data>> | {
+    render: (node: TreeEventNode<Data>) => RenderEmptyContent;
+  };
 interface TreeSelectBasicNode<Data extends object = TreeSelectNode> {
   value: TreeSelectRawValue;
   key?: TreeKey;
@@ -139,7 +143,7 @@ export type TreeSelectSemanticValue<
   RootElement extends HTMLElement = HTMLDivElement,
   EditorElement extends TreeSelectEditorElement = HTMLInputElement
 > = Slots | ((info: TreeSelectSemanticInfo<ValueType, Data, RootElement, EditorElement>) => Slots | undefined);
-export type TreeSelectSwitcherIcon = TreeTitleContent<TreeEventNode>;
+export type TreeSelectSwitcherIcon = TreeSelectNodeIcon<TreeDataNode>;
 /** Settings ConfigProvider.treeSelect. classNames and styles are used for registration. */
 export interface TreeSelectConfig {
   class?: string;
@@ -268,7 +272,7 @@ export interface TreeSelectProps<
   /** @defaultValue false */
   treeLine?: boolean | { showLeafIcon: TreeSelectSwitcherIcon; };
   /** @defaultValue false */
-  treeIcon?: TreeSelectNodeIcon;
+  treeIcon?: TreeTitleContent<TreeEventNode<TreeSelectNode>>;
   switcherIcon?: TreeSelectSwitcherIcon;
   /** For a known node, onChange and omitted records use a snippet with that node as the label. */
   treeTitleRender?: TreeTitleRender<Data>;

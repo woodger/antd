@@ -11,6 +11,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 - Support computed `maxTagPlaceholder` content in Select, Cascader, and TreeSelect with full omitted tag labels and metadata.
 - Support computed `removeIcon` content in Cascader and TreeSelect.
+- Support computed TreeSelect node, branch, and leaf icons.
 - Support value-producing panel and footer renderers in DatePicker, TimePicker, and both range pickers.
 - Support value-producing calendar and time cells in DatePicker, TimePicker, and both range pickers.
 - Support value-producing renderers for Calendar headers and cells.

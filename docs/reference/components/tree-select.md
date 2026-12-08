@@ -56,10 +56,12 @@ and removals. Declaration updates preserve field DOM, focus, and
 refs. For custom payload in declarative nodes, use
 `TreeSelectProps<ValueType, Data>` and `TreeSelectTreeNodeProps<Data>`.
 
-A node's `icon` and `switcherIcon` accept content or a
-`Snippet<[TreeEventNode<Data>]>`. They receive state and custom
-fields as in Tree. The switcher also receives calculated `isLeaf`.
-A local switcher overrides the shared renderer and loading icon.
+A node's `icon` and `switcherIcon` accept content, a
+`Snippet<[TreeEventNode<Data>]>`, or a descriptor with `render(node)`.
+Snippets and producers receive state and custom fields. The
+switcher also receives calculated `isLeaf`. A truthy node
+`switcherIcon` takes precedence over the shared renderer and loading icon.
+A node switcher producer can return `false` to remove that control.
 `treeIcon` enables icon cells, with content from the node's `icon`.
 As in the React 6.6.8 wrapper, a function in `treeIcon` acts as a flag.
 
@@ -431,11 +433,14 @@ Ant Design 6.6.8 type compatibility.
 `placeholder` accepts text, a number, array, or Snippet. A text
 placeholder is also available via the native field attribute.
 Local `switcherIcon` takes precedence over the provider.
-`null` and `undefined` use the provider. `false` leaves an empty
-switcher, and 0 renders. `treeLine.showLeafIcon` accepts a
-boolean, content, or node-state Snippet. A branch shows the
-loading indicator while loading. The owner sets classes inside
-its Snippet.
+`null` and `undefined` use the provider. Both accept `{ render }`
+with the current branch state. An `undefined` result uses the
+default glyph, `null` and `false` leave the control empty, and
+`0` renders as text. `treeLine.showLeafIcon` accepts a boolean,
+content, a node-state Snippet, or a descriptor with `render(node)`.
+Loading uses the spinner ahead of the shared branch renderer.
+Each producer can return text, numbers, Snippets, or nested arrays.
+[React measurements](../../../tests/reference/ant-design-tree-select-graphics-reference.json)
 
 The built-in switchers, line glyphs, and loading indicator use
 `ConfigProvider.iconPrefixCls`, including in an external popup container.

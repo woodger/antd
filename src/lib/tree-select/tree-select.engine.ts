@@ -23,7 +23,7 @@ export const TREE_SELECT_SHOW_CHILD = 'SHOW_CHILD';
 export function treeSelectIndex<Data extends object>(
   nodes: readonly Data[],
   fieldNames?: TreeSelectFieldNames,
-  renderers?: Required<Pick<TreeBasicDataNode, 'icon' | 'switcherIcon'>>
+  nodeGraphics?: (node: Data) => Pick<TreeBasicDataNode, 'icon' | 'switcherIcon'>
 ) {
   const fields = treeSelectFields(fieldNames);
   const values = new Map<TreeSelectRawValue, Data>();
@@ -41,8 +41,7 @@ export function treeSelectIndex<Data extends object>(
     return {
       ...node,
       ...(className !== undefined ? { class: className } : {}),
-      ...(renderers && Reflect.get(node, 'icon') ? { icon: renderers.icon } : {}),
-      ...(renderers && Reflect.get(node, 'switcherIcon') ? { switcherIcon: renderers.switcherIcon } : {}),
+      ...nodeGraphics?.(node),
       key: value,
       title: treeSelectNodeLabel(node, fields),
       children: Reflect.get(node, fields.children) ? children.map(indexNode) : undefined

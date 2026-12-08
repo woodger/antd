@@ -19392,6 +19392,24 @@
           "note": "TreeSelect.TreeNode и TreeSelectTreeNode собирают объявления до рендера поля, включая SSR. Скрытый контейнер и template markers учитывают порядок keyed each, добавление, удаление и обновление props. TreeData, включая [], имеет приоритет, simple mode применяется только к данным. Namespace сохраняет SHOW_ALL/SHOW_PARENT/SHOW_CHILD. Literal/array/Snippet icon/switcherIcon, className и Native class/style, data/aria props работают в данных и объявлениях. Renderers получают Native TreeEventNode<Data>, исходный payload и вычисленный isLeaf у switcher. Внутренний TreeSelect очищает active при mousemove над строкой, как rc-tree. Tree применяет исходный icon__customize. 23 неизменённых UMD6.6.8 сценария, 39 действий, 9 DOM-free SSR случаев, строгая гидратация и typed generic declarations проверяют API. Два raw наблюдения сохраняют отличия представления title и повторную загрузку. В Source6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d раскрытие пустого узла вызывает loadData дважды и публикует два onTreeLoad после одного Promise. Native сохраняет один pending Promise и callback. React literal title сохраняет текст на момент callback, реактивный Svelte snippet читает текущий контекст. Source counterpart использует React Context consumer. TreeIcon, включая truthy function, служит флагом отображения, global renderer из него не вызывается в Ant wrapper. Deprecated Tree.TreeNode composition к этому актуальному API не относится."
         },
         {
+          "id": "computed-node-graphics",
+          "title": "Computed node icons and branch and leaf switchers",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/tree-select/tree-select.types.ts",
+            "src/lib/tree-select/tree-select.engine.ts",
+            "src/lib/tree/Tree.svelte",
+            "tests/browser/fixtures/ant-design-tree-select-graphics-capture.mjs",
+            "tests/reference/ant-design-tree-select-graphics-reference.json",
+            "tests/browser/tree-select/tree-select-graphics.spec.ts",
+            "tests/package/tree-select/tree-select-graphics.ssr.test.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 browser captures cover eight configurations. Local and inherited branch renderers receive current state, and leaf line renderers receive calculated isLeaf. The shared branch renderer uses the default glyph for undefined and retains an empty control for null or false. A per-node false result removes the switcher. Per-node producers retain custom data for treeData and declarative TreeNode. Shared renderers yield to the loading spinner; a node's renderer takes precedence and receives its loading state. Both lazy source captures repeat loadData and onTreeLoad for one Promise, as recorded in source-title-load-repeat. Svelte keeps its single pending request and completion. Live replacement preserves the editor and branch control identity, focus and draft. Svelte SSR renders the same initial graphics in its hidden panel."
+        },
+        {
           "id": "trigger-events",
           "title": "Focus actions, autofocus и input/root event hooks",
           "state": "supported",
