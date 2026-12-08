@@ -50,10 +50,7 @@ const profiles = [
   { id: 'range-custom', kind: 'range', textarea: true }
 ];
 
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
-  args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']
-});
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 
 try {
   const page = await browser.newPage({
@@ -95,7 +92,7 @@ try {
         return create(sources[profile.kind], {
           ...options,
           id: range ? { start: 'start', end: 'end' } : 'start',
-          picker: profile.kind === 'date-time' ? 'time' : undefined,
+          ...(profile.kind === 'date-time' ? { picker: 'time' } : {}),
           disabled: profile.disabled,
           multiple: profile.multiple,
           showTime: profile.showTime,

@@ -279,7 +279,7 @@ async function mount(page, scripts, profile) {
           mounted && h(Picker, {
             id, value, defaultValue: value === undefined ? defaultValue : undefined,
             format: editorFormat, multiple: profile.multiple, preserveInvalidOnBlur: profile.preserve,
-            picker: profile.dateMode ? 'time' : undefined,
+            ...(profile.dateMode ? { picker: 'time' } : {}),
             showTime: profile.showTime, disabled: profile.disabledStart ? [true, false] : undefined,
             open: profile.open, needConfirm: profile.needConfirm,
             previewValue: profile.multiple ? false : undefined,
@@ -372,10 +372,7 @@ assert.ok(output && Object.hasOwn(groups, group), 'Pass the output path and a va
 const [react, reactDOM, antd] = pinned.archives.map(readBundle);
 const dayjs = readFileSync('node_modules/dayjs/dayjs.min.js', 'utf8');
 assert.equal(hash(dayjs), dayjsPin.sha256);
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
-  args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']
-});
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 
 try {
   const { viewport, locale, timeZone: timezoneId } = pinned;
