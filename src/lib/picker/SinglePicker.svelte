@@ -309,7 +309,7 @@
   }));
   retainPickerReplacementFocus(() => ({ popup, panel: panelReplacement, count: 1, prefix }));
   let datePanelContainer = $state<HTMLDivElement>();
-  let retainedDateSelection = $state<'preset' | 'panel'>();
+  let retainedDateSelection = $state<'preset' | 'panel' | 'editor'>();
   let shown = $state(false);
   let actualPlacement = $derived(
     placement ?? (config.direction === 'rtl' ? 'bottomRight' : 'bottomLeft')
@@ -424,7 +424,12 @@
   });
   let displayText = $derived(hoverValue
     ? formatPicker(hoverValue, actualLocale.locale, formats) : text);
-  let escapeEditor = $state.raw<{ text: string; invalid: boolean; calendarText?: string; }>();
+  let editorKeySnapshot = $state.raw<{
+    text: string;
+    invalid: boolean;
+    calendarText?: string;
+    submitting?: boolean;
+  }>();
   let formattedTimeDraft = $derived(time
     ? formatPicker(draft, actualLocale.locale, formats) : undefined);
   let committedInputDraft = untrack(captureInputDraft);
@@ -432,7 +437,8 @@
 
   let editorSize = $derived(pickerEditorSize(firstFormat, Boolean(time), () => adapter.getNow()));
   const maskInput = createPickerMaskInput(() => ({
-    text: escapeEditor?.text ?? displayText, mask: maskFormat, active: focused, helped: !!hoverValue,
+    text: editorKeySnapshot?.text ?? displayText, mask: maskFormat, active: focused,
+    helped: !!hoverValue,
     readOnly, preserveInvalidOnBlur,
     validateText: next => !!parsePicker(next, actualLocale.locale, formats),
     acceptInput: next => inputChange(next, true),
@@ -568,16 +574,7 @@
     },
     isMounted: () => !destroyed,
     flushSubmit: (_index, all) => submitDraftSelection(all),
-    resetValue: () => {
-      if (!timePickerSameValue(mergedValue, draft)) {
-        setDraft(mergedValue, 'date');
-        syncDatePanel(false);
-      }
-      const previousText = escapeEditor?.calendarText;
-      const keepText = !destroyed && previousText !== undefined
-        && previousText === formattedDateValue;
-      resetDateEditor(keepText);
-    }
+    resetValue: restoreDateSelection
   });
 
   const popupThemeStyle = $derived([
@@ -701,7 +698,7 @@
     }
   });
   $effect(() => {
-    if (container.processingOutsideClose) {
+    if (container.processingOutsideClose || editorKeySnapshot?.submitting) {
       return;
     }
     const next = visible;
@@ -876,6 +873,24 @@
     invalidTimeInput = false;
   }
 
+  /** Rolls back the calendar and retains the edit when its formatted value stays the same. */
+  function restoreDateSelection() {
+    const submitted = !editorKeySnapshot && retainedDateSelection === 'editor';
+    const previousText = submitted
+      ? formatPicker(draft, actualLocale.locale, formats) : editorKeySnapshot?.calendarText;
+    if (!timePickerSameValue(mergedValue, draft)) {
+      setDraft(mergedValue, 'date');
+      syncDatePanel(false);
+    }
+    if (destroyed) {
+      return;
+    }
+
+    const keepText = previousText !== undefined && previousText === formattedDateValue;
+    if (submitted) parsedDateInput = undefined;
+    resetDateEditor(keepText);
+  }
+
   function resetDateEditor(keepEditorText = false) {
     if (destroyed) {
       return;
@@ -899,11 +914,11 @@
   }
 
   /** Removing a focused panel control can fire blur before onDestroy runs. */
-  function publishScalarAction(publish: () => void) {
+  function publishScalarAction<Result>(publish: () => Result): Result {
     const previous = publishingOwnerAction;
     publishingOwnerAction = true;
     try {
-      publish();
+      return publish();
     }
     finally {
       publishingOwnerAction = previous;
@@ -1661,20 +1676,14 @@
     notify: typeof onKeyDown,
     maskKey?: PickerMaskSharedKey
   ) {
-    if (event.key === 'Enter') {
-      confirmEditorOnEnter(event, notify, maskKey);
+    if (event.key === 'Enter' || event.key === 'Tab') {
+      confirmEditorKey(event, notify, maskKey);
       return;
     }
     if (event.key === 'Escape') {
       cancelEditorOnEscape(event, notify);
       return;
     }
-    if (event.key === 'Tab') {
-      confirmEditorOnTab();
-      notify?.(event);
-      return;
-    }
-
     notify?.(event);
     if (destroyed || event.defaultPrevented || event.key !== 'ArrowDown' || maskKey) {
       return;
@@ -1694,6 +1703,33 @@
     }
   }
 
+  /** The key reports its draft before a synchronous owner update can settle the editor. */
+  function confirmEditorKey(
+    event: PickerEditorEvent<KeyboardEvent>,
+    notify: typeof onKeyDown,
+    maskKey?: PickerMaskSharedKey
+  ) {
+    const previous = editorKeySnapshot;
+    if (!time && draftSource === 'input' && (dirty || retainedDateSelection === 'editor')) {
+      editorKeySnapshot = previous ?? {
+        text: displayText, invalid: reportedInvalid, submitting: true
+      };
+    }
+
+    try {
+      if (event.key === 'Enter') {
+        confirmEditorOnEnter(event, notify, maskKey);
+      }
+      else {
+        confirmEditorOnTab();
+        notify?.(event);
+      }
+    }
+    finally {
+      editorKeySnapshot = previous;
+    }
+  }
+
   /** Confirms usable text before the callback. Only the fallback open is cancellable here. */
   function confirmEditorOnEnter(
     event: PickerEditorEvent<KeyboardEvent>,
@@ -1707,13 +1743,13 @@
         timeInteraction.trigger(0, 'keyboard-submit');
       }
     }
-    else if (retainedDateSelection) {
+    else if (retainedDateSelection && retainedDateSelection !== 'editor') {
       const parsed = parsePicker(event.currentTarget.value, actualLocale.locale, formats);
       if (maskKey ? maskKey.enterValid : parsed) {
         dateSelectionInteraction.trigger(0, 'keyboard-submit');
       }
     }
-    else if (opened || dirty && text !== '') {
+    else if (opened || dirty && text !== '' || retainedDateSelection === 'editor') {
       submitCalendarEditor(maskKey);
     }
     else if (parsePicker(text, actualLocale.locale, formats)) {
@@ -1739,10 +1775,10 @@
     }
 
     // A synchronous owner update during rollback can render before the key is reported.
-    const previousEscape = escapeEditor;
+    const previousKey = editorKeySnapshot;
     const calendarText = !time && draftSource === 'input' && !readOnly && parsedDateInput === null
       ? formatPicker(draft, actualLocale.locale, formats) : undefined;
-    escapeEditor = previousEscape ?? { text: displayText, invalid: reportedInvalid, calendarText };
+    editorKeySnapshot = previousKey ?? { text: displayText, invalid: reportedInvalid, calendarText };
     try {
       if (time) {
         timeInteraction.trigger(0, 'esc');
@@ -1753,7 +1789,7 @@
       notify?.(event);
     }
     finally {
-      escapeEditor = previousEscape;
+      editorKeySnapshot = previousKey;
     }
 
     event.preventDefault();
@@ -1765,6 +1801,9 @@
   function confirmEditorOnTab() {
     if (time) {
       timeInteraction.trigger(0, 'keyboard-submit-weak');
+    }
+    else if (retainedDateSelection === 'editor') {
+      submitCalendarEditor();
     }
     else if (retainedDateSelection) {
       dateSelectionInteraction.trigger(0, 'keyboard-submit-weak');
@@ -1802,8 +1841,14 @@
 
     const next = text ? draft : null;
     if (!text || valid(next)) {
-      commit(next);
-      requestOpen(false);
+      const previous = retainedDateSelection;
+      const retainDraft = typed || previous === 'editor';
+      const close = captureClose();
+      if (retainDraft) retainedDateSelection = 'editor';
+
+      const committed = publishScalarAction(() => commit(next, undefined, retainDraft));
+      if (!committed && retainDraft) retainedDateSelection = previous;
+      completeClose(close);
     }
     else if (typed && parsedDateInput) {
       dateSelectionInteraction.reset();
@@ -1886,7 +1931,7 @@
   function editorAttributes(): DatePickerEditorAttributes {
     const nativeAttributes: object = attributes;
     const describedBy = [attributes['aria-describedby'], field?.describedBy].filter(Boolean);
-    const editorInvalid = escapeEditor?.invalid ?? reportedInvalid;
+    const editorInvalid = editorKeySnapshot?.invalid ?? reportedInvalid;
     return {
       ...nativeAttributes,
       ...pickerEditorServerAutofocus(autofocusRequest),

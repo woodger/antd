@@ -136,17 +136,26 @@ test(
   }
 );
 
-test(
-  'DatePicker validates preserved input separately from a submitted date',
-  async ({ page }) => {
+for (const submitFirst of [true, false]) {
+  const scenario = submitFirst
+    ? 'DatePicker validates preserved input separately from a submitted date'
+    : 'DatePicker keeps the accepted date when the final unsubmitted edit is invalid';
+  test(scenario, async ({ page }) => {
     const input = page.getByRole('combobox', { name: 'Calendar date', exact: true });
     const popup = page.getByRole('dialog');
     const value = page.getByLabel('Picker value', { exact: true });
+    const changes = page.getByLabel('Picker changes', { exact: true });
     const bounds = page.getByLabel('Restrict picker dates and times');
+    const accepted = submitFirst ? '2026-10-16' : '2026-10-15';
     await page.getByLabel('Preserve invalid picker text').check();
     await bounds.check();
 
     await input.fill('2026-10-16');
+    if (submitFirst) {
+      await input.press('Enter');
+      await expect(popup).toHaveCount(0);
+      await expect(value).toHaveText(accepted);
+    }
     await input.fill('2026-10-13');
 
     await expect(popup).toBeVisible();
@@ -155,8 +164,8 @@ test(
     await page.getByRole('heading', { name: 'Component browser fixtures', exact: true }).click();
 
     await expect(popup).toHaveCount(0);
-    await expect(value).toHaveText('2026-10-16');
-    await expect(page.getByLabel('Picker changes', { exact: true })).toHaveText('["2026-10-16"]');
+    await expect(value).toHaveText(accepted);
+    await expect(changes).toHaveText(JSON.stringify(submitFirst ? [accepted] : []));
     await expect(input).toHaveValue('2026-10-13');
     await expect(input).toHaveAttribute('aria-invalid', 'true');
 
@@ -164,9 +173,9 @@ test(
 
     await expect(input).toHaveValue('2026-10-13');
     await expect(input).not.toHaveAttribute('aria-invalid');
-    await expect(value).toHaveText('2026-10-16');
-  }
-);
+    await expect(value).toHaveText(accepted);
+  });
+}
 
 test(
   'DatePicker controlled owner may reject changes without changing the displayed value',

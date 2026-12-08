@@ -9662,6 +9662,20 @@
           "note": "Two matching Ant Design 6.6.8 captures compare 35 single and range date and time profiles. The editor passes each string format individually to the adapter and continues after an invalid result. Each field retains the typed spelling while its formatted draft is unchanged. The comparison covers hidden time and submission, synchronous owner format and value changes, live format replacement, focus, and editor identity. Scalar Svelte DatePicker events include their public source."
         },
         {
+          "id": "typed-editor-confirmation",
+          "title": "Keyboard submission and controlled draft restoration",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "tests/browser/fixtures/ant-design-picker-editor-submission-capture.mjs",
+            "tests/reference/ant-design-picker-editor-submission-reference.json",
+            "tests/browser/picker/picker-editor-submission.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching React captures record 29 keyboard submission profiles, including Enter, Tab, accepted and rejected values, controlled visibility, replacement and removal, masks, generated adapters and hidden time. The current draft stays visible through the key callback. An actual close restores a rejected date and delivers its calendar event. The Svelte replay preserves a single submission if an owner closes inside the change or close request callback. React reenters submission and fires twice in three captured sequences. Scalar Svelte events retain their source and use an empty formatted string for an empty date."
+        },
+        {
           "id": "range-editor-validation",
           "title": "Validation of preserved date range text",
           "state": "supported",

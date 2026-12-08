@@ -103,6 +103,15 @@ empty or invalid edit stays ineligible for Enter confirmation. On blur,
 `preserveInvalidOnBlur` controls whether to keep the raw text. The editor can
 confirm typed text while `open={false}` holds the panel closed.
 
+After Enter or Tab submits an edit, the key callback still sees the typed
+draft when a handler changes `value` synchronously. A rejected submission
+stays in the editor while the owner holds the panel open. When the panel
+closes, `onCalendarChange` reports a return to the accepted date if it differs
+from the draft. The field keeps its spelling if the formatted date is the
+same. A synchronous close during the submission delivers one `onChange`.
+React 6.6.8 can reenter the submission and deliver it twice in this case.
+[Keyboard submission measurements](../../../tests/reference/ant-design-picker-editor-submission-reference.json)
+
 `event.preventDefault()` in `onKeyDown` can cancel opening with Enter from a
 closed single picker and moving to the native panel with ArrowDown. The
 mask applies its edits after the callback. To cancel picker handling from

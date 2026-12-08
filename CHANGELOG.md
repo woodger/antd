@@ -79,6 +79,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Report invalid dates in read-only picker fields, including when custom formatting displays an empty string.
 - Report typed calendar drafts before selection validation and restore the accepted date when Escape cancels a parsed edit.
 - Try picker input formats in order and update each editor when its formatted draft changes.
+- Restore the accepted date after a rejected keyboard submission when the picker actually closes.
 - Keep a range preview visible when the owner keeps a controlled picker open after a close request.
 - Apply the ConfigProvider CSP nonce to Tour scroll locks and update it during an open tour.
 - Keep Upload error tooltips next to their file rows, including custom `itemRender` wrappers.
