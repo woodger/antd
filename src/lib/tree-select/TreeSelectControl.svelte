@@ -30,7 +30,7 @@
     filterTreeSelect,
     toggleTreeSelect
   } from './tree-select.engine';
-  import { expandTreeParents, treeCheckDisabled } from '../tree/tree.engine';
+  import { treeCheckDisabled, treeLeaf } from '../tree/tree.engine';
   import { appendLoadedTreeKey } from '../tree/tree-load.engine';
   import { treeSelectChildren, treeSelectData, treeSelectNodeValue } from './tree-select-data.engine';
   import { treeSelectLimit } from './tree-select-limit.engine';
@@ -154,7 +154,7 @@
     notFoundContent,
     loading,
     treeExpandedKeys,
-    treeDefaultExpandedKeys = [],
+    treeDefaultExpandedKeys,
     treeDefaultExpandAll = false,
     treeExpandAction = false,
     onTreeExpand,
@@ -546,27 +546,47 @@
   let treeElement = $state<HTMLDivElement>();
   let active = $state<TreeKey | null>(null);
   let activeDescendant = $state<string>();
-  let expanded = $state.raw<TreeKey[]>(
-    untrack(
-      () => treeDefaultExpandAll
-        ? index.ordered.filter(entry => entry.children.length).map(entry => entry.key)
-        : expandTreeParents(treeDefaultExpandedKeys, index)
-    )
-  );
+  // An undefined local list lets Tree retain its current expansion when control is released.
+  let localExpandedKeys = $state.raw(untrack(() => treeDefaultExpandedKeys?.slice()));
   let searchExpanded = $state.raw<TreeKey[]>([]);
-  let expandedByUser = false;
   let loaded = $state.raw<TreeKey[]>([]);
+  // A controlled list replaces the local load history. Pending loads keep their callbacks.
+  $effect.pre(() => {
+    if (treeLoadedKeys !== undefined) {
+      loaded = [];
+    }
+  });
   const pendingLoads = new Map<TreeKey, Promise<void>>();
-  let panelExpanded = $derived(treeExpandedKeys ?? (search ? searchExpanded : expanded));
+  let panelExpanded = $derived(treeExpandedKeys ?? (search ? searchExpanded : localExpandedKeys));
   let initialized = untrack(() => defaultOpen || open === true);
   function initializePanel() {
     if (!initialized) {
-      expanded = treeDefaultExpandAll
-        ? index.ordered.filter(entry => entry.children.length).map(entry => entry.key)
-        : expandTreeParents(treeDefaultExpandedKeys, index);
+      localExpandedKeys = treeDefaultExpandedKeys?.slice();
       initialized = true;
     }
   }
+
+  // Search can give lazy nodes empty children. Keep them closed in the unseeded
+  // panel so clearing the query still requires an explicit expansion to load them.
+  function readSearchExpandedKeys() {
+    const searchBranches = filteredIndex.ordered.filter(entry => entry.node.children !== undefined);
+    if (!loadData || localExpandedKeys !== undefined) {
+      return searchBranches.map(entry => entry.key);
+    }
+
+    const completed = new Set(treeLoadedKeys ?? loaded);
+    const keys: TreeKey[] = [];
+    for (const { key } of searchBranches) {
+      const original = index.entities.get(String(key));
+      const unloaded = original?.children.length === 0 && !completed.has(key);
+      if (unloaded && !treeLeaf(original.node, true, false)) {
+        continue;
+      }
+      keys.push(key);
+    }
+    return keys;
+  }
+
   let previousSearch = '';
   let panelOpened = false;
   let panelSearch = '';
@@ -709,9 +729,7 @@
   $effect(() => {
     const nextSearch = search;
     if (nextSearch !== previousSearch && nextSearch) {
-      searchExpanded = filteredIndex.ordered.filter(entry => entry.node.children !== undefined).map(
-        entry => entry.key
-      );
+      searchExpanded = untrack(readSearchExpandedKeys);
     }
     if (visible) {
       mounted = true;
@@ -1447,8 +1465,7 @@
     choose(node.key as TreeSelectRawValue);
   }
   function expandPanel(keys: TreeKey[]) {
-    expandedByUser = true;
-    expanded = keys;
+    localExpandedKeys = keys;
     searchExpanded = keys;
     onTreeExpand?.(keys);
   }
@@ -1777,12 +1794,16 @@
     if (!tree) {
       return;
     }
-    if (settings && typeof settings === 'object' && 'key' in settings && settings.autoExpand
-      && treeExpandedKeys === undefined && componentProps.treeDefaultExpandedKeys === undefined
-      && !expandedByUser && !search && !expanded.includes(settings.key)) {
-      expanded = [...expanded, settings.key];
+    if (visible && shown && listHeight) {
+      tree.scrollTo(settings);
+      return;
     }
-    if (visible && shown && listHeight) tree.scrollTo(settings);
+
+    // A hidden panel can accept an expansion key while retaining its scroll position.
+    if (panelExpanded === undefined && settings && typeof settings === 'object'
+      && 'key' in settings && settings.autoExpand) {
+      tree.scrollTo({ key: settings.key, autoExpand: true });
+    }
   }
 </script>
 <style>
@@ -1989,7 +2010,11 @@
       height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
       classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}
       styles={{ item: css.popup.item, itemTitle: css.popup.itemTitle, itemSwitcher: css.popup.itemSwitcher }}
-      aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
+      aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText}
+      focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly
+      checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked}
+      expandedKeys={panelExpanded} defaultExpandAll={treeDefaultExpandAll} expandAction={treeExpandAction}
+      activeKey={active} onActiveChange={key => {
         active = key;
       }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
       loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={highlightSearchMatch} />

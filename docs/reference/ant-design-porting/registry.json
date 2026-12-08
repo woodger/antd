@@ -18772,6 +18772,33 @@
           "note": "Панель — существующий Tree с native popover, input сохраняет focus и aria-activedescendant. Во время поиска loadData отключён; закрытый popup не начинает новые загрузки. TreeExpanded/Loaded keys и callbacks, onPopupScroll/listHeight. onTreeLoad сохраняет обработчик со старта и получает текущие keys при завершении; удерживаемая раскрытой ветка повторяет загрузку после отказа. Три UMD 6.6.8 сценария сверяют параллельные запросы, повтор и завершение при пустой выдаче поиска. Native сохраняет один запрос при восстановлении ветки до его завершения; размонтирование всего TreeSelect отменяет публикацию результата. Raw trace хранит дополнительный аргумент rc-tree; контракт TreeSelect объявляет keys. Form raw values/required/reset, locale, themes/RTL и Compact. 92 CSS-правила; prefix внутренних узлов нормализован к общему Tree."
         },
         {
+          "id": "expanded-and-loaded-release",
+          "title": "Release of controlled TreeSelect expanded and loaded keys",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/browser/fixtures/ant-design-tree-key-release-capture.mjs",
+            "tests/reference/ant-design-tree-key-release-reference.json",
+            "tests/browser/tree/tree-key-release.spec.ts",
+            "tests/package/tree-select/tree-select.ssr.test.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Seven repeated React 6.6.8 cases distinguish an absent expansion list from explicit defaults, including an empty default with expand-all and a leaf default. Active search uses search keys. The last user request supplies local keys after release even when a controlled owner rejected the request. The default and unseeded paths retain the editor and focus. The unseeded panel still accepts an autoExpand key while closed. The loaded list starts empty on release and lets eligible branches load again while in-flight requests settle in order. The existing Svelte SSR shell honors explicit defaults."
+        },
+        {
+          "id": "native-lazy-search-expansion",
+          "title": "Explicit expansion of unloaded branches after clearing search",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/browser/tree-select/tree-select.spec.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two React 6.6.8 probes use an isLeaf=false record without children, search by its title, clear the query, and reopen the branch. With no supplied expansion keys, React shows the lazy branch expanded after clearing and starts loading after collapse and reopen. An explicit empty default keeps it collapsed. Svelte preserves its existing collapsed lazy branch and one explicit expansion before loading. The check also covers retry and retained loaded keys."
+        },
+        {
           "id": "data-schema",
           "title": "FieldNames, flat simple mode и generic raw data callbacks",
           "state": "supported",

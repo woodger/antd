@@ -29,6 +29,7 @@
     "locale": "en-US",
     "timeZone": "UTC",
     "rcTree": "1.4.0",
+    "rcTreeSelect": "1.16.1",
     "viewport": {
       "width": 900,
       "height": 620
@@ -76,6 +77,74 @@
         {"step":"released","events":[["start",0],["finish",0,[0]],["start","second"],["start",0]]},
         {"step":"second-finished","events":[["start",0],["finish",0,[0]],["start","second"],["start",0],["finish","second",["second"]]]},
         {"step":"first-reloaded","events":[["start",0],["finish",0,[0]],["start","second"],["start",0],["finish","second",["second"]],["finish",0,["second",0]]]}
+      ]
+    },
+    {
+      "scenario": "select-unseeded",
+      "steps": [
+        {"step":"initial","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[]},
+        {"step":"released","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[]},
+        {"step":"expanded-while-closed","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[]},
+        {"step":"rejected-expansion","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[["expand",["parent","spare"]]]},
+        {"step":"released-after-request","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[["expand",["parent","spare"]]]}
+      ]
+    },
+    {
+      "scenario": "select-default-all",
+      "steps": [
+        {"step":"initial","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[]},
+        {"step":"released","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[]},
+        {"step":"rejected-expansion","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[["expand",["parent","spare"]]]},
+        {"step":"released-after-request","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[["expand",["parent","spare"]]]}
+      ]
+    },
+    {
+      "scenario": "select-default-keys",
+      "steps": [
+        {"step":"initial","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[]},
+        {"step":"released","nodes":[["parent","false","false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[]},
+        {"step":"rejected-expansion","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[["expand",["parent","spare"]]]},
+        {"step":"released-after-request","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[["expand",["parent","spare"]]]}
+      ]
+    },
+    {
+      "scenario": "select-leaf-default",
+      "steps": [
+        {"step":"initial","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[]},
+        {"step":"released","nodes":[["parent","false","false",null],["spare","false","false",null]],"events":[]},
+        {"step":"rejected-expansion","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[["expand",["parent","spare"]]]},
+        {"step":"released-after-request","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[["expand",["parent","spare"]]]}
+      ]
+    },
+    {
+      "scenario": "select-empty-default",
+      "steps": [
+        {"step":"initial","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[]},
+        {"step":"released","nodes":[["parent","false","false",null],["spare","false","false",null]],"events":[]},
+        {"step":"rejected-expansion","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[["expand",["parent","spare"]]]},
+        {"step":"released-after-request","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[["expand",["parent","spare"]]]}
+      ]
+    },
+    {
+      "scenario": "select-search",
+      "steps": [
+        {"step":"initial","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[]},
+        {"step":"managed-search","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[]},
+        {"step":"released","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[]},
+        {"step":"cleared-search","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[]},
+        {"step":"rejected-expansion","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","false","false",null]],"events":[["expand",["parent","spare"]]]},
+        {"step":"released-after-request","nodes":[["parent","true","false",null],["zero",null,"false",null],["beta",null,"false",null],["spare","true","false",null],["spare-leaf",null,"false",null]],"events":[["expand",["parent","spare"]]]}
+      ]
+    },
+    {
+      "scenario": "select-loading",
+      "steps": [
+        {"step":"started","events":[["start",0]]},
+        {"step":"settled","events":[["start",0],["finish",[0]]]},
+        {"step":"managed","events":[["start",0],["finish",[0]],["start","second"]]},
+        {"step":"released","events":[["start",0],["finish",[0]],["start","second"],["start",0]]},
+        {"step":"second-finished","events":[["start",0],["finish",[0]],["start","second"],["start",0],["finish",["second"]]]},
+        {"step":"first-reloaded","events":[["start",0],["finish",[0]],["start","second"],["start",0],["finish",["second"]],["finish",["second",0]]]}
       ]
     }
   ]

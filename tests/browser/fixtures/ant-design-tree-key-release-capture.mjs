@@ -7,23 +7,28 @@ import {
   loadingBranches,
   observeTreeKeyRelease,
   observeTreeLoadedKeyRelease,
+  observeTreeSelectKeyRelease,
   suppliedTreeKeys,
   treeKeyReleaseCases,
-  treeKeyReleaseDefaults
+  treeKeyReleaseDefaults,
+  treeSelectKeyReleaseCases,
+  treeSelectLoadingBranches,
+  treeSelectReleaseData
 } from '../tree/tree-key-release-driver.ts';
 
 const { version, locale, timeZone } = antDesignReactReference;
 const viewport = { width: 900, height: 620 };
 
-/** Mounts a fresh React Tree and an owner that can omit the controlled props. */
-async function mount(page, scripts, scenario) {
+/** Mounts a React Tree or TreeSelect and an owner that can omit the controlled props. */
+async function mount(page, scripts, scenario, sample) {
   await page.setContent('<div id="app"></div>');
   for (const content of scripts) {
     await page.addScriptTag({ content });
   }
-  const actualVersion = await page.evaluate(({ scenario, initial, accepted, defaults, branches }) => {
+  const actualVersion = await page.evaluate(options => {
+    const { scenario, sample, initial, accepted, defaults, branches, selectNodes } = options;
     const { React, ReactDOM, antd } = window;
-    const { createElement: h, useState } = React;
+    const { createElement: h, useRef, useState } = React;
     const events = [];
     const requests = new Map();
 
@@ -52,9 +57,8 @@ async function mount(page, scripts, scenario) {
       request.resolve();
     }
 
-    // Uses prop omission so rc-tree's own-property check permits local changes.
-    function Owner() {
-      const [owner, setOwner] = useState('initial');
+    // Omits controlled props at release so rc-tree permits local changes.
+    function renderTree(owner) {
       const supplied = owner === 'released' ? {} : owner === 'accepted' ? accepted : initial;
       const loaded = owner === 'accepted' ? { loadedKeys: [0, 'known'] } : {};
       const loading = scenario === 'loading';
@@ -73,9 +77,53 @@ async function mount(page, scripts, scenario) {
           onExpand: (keys, info) => record(['expand', keys, info.node.key, info.expanded])
         };
 
+      return h(antd.Tree, { ...treeProps, motion: false, virtual: false });
+    }
+
+    // Keeps the branches open through a loaded-key handoff and filters no search rows.
+    function renderTreeSelect(owner, open, ref) {
+      const { loading, treeDefaultExpandedKeys, treeDefaultExpandAll } = sample;
+      const expansion = loading
+        ? { treeExpandedKeys: owner === 'initial' ? [0] : [0, 'second'] }
+        : owner === 'released' ? {} : { treeExpandedKeys: ['parent'] };
+      const loaded = loading && owner === 'accepted' ? { treeLoadedKeys: [0, 'known'] } : {};
+
+      return h(antd.TreeSelect, {
+        open,
+        ref,
+        multiple: true,
+        virtual: false,
+        showSearch: { filterTreeNode: false },
+        treeData: selectNodes,
+        treeDefaultExpandedKeys,
+        treeDefaultExpandAll,
+        ...expansion,
+        ...loaded,
+        loadData: loading ? loadData : undefined,
+        onTreeExpand: keys => record(['expand', keys]),
+        onTreeLoad: keys => record(['finish', keys])
+      });
+    }
+
+    // Renders the same owner controls for both widgets.
+    function Owner() {
+      const [owner, setOwner] = useState('initial');
+      const [open, setOpen] = useState(true);
+      const control = useRef(null);
+      const loading = sample?.loading || scenario === 'loading';
+      const widget = sample ? renderTreeSelect(owner, open, control) : renderTree(owner);
+
       return h('main', null,
-        h(antd.ConfigProvider, { theme: { token: { motion: false } } },
-          h(antd.Tree, { ...treeProps, motion: false, virtual: false })),
+        h(antd.ConfigProvider, { theme: { token: { motion: false } } }, widget),
+        sample?.id === 'select-unseeded' && h('button', {
+          id: 'close-select', onClick: () => setOpen(false)
+        }, 'Close panel'),
+        sample?.id === 'select-unseeded' && h('button', {
+          id: 'expand-spare', onClick: () => control.current.scrollTo({ key: 'spare', autoExpand: true })
+        }, 'Expand spare branch while closed'),
+        sample?.id === 'select-unseeded' && h('button', {
+          id: 'open-select', onClick: () => setOpen(true)
+        }, 'Open panel'),
         loading && h('button', { id: 'finish-first', onClick: () => finish(0) },
           'Complete first branch'),
         loading && h('button', { id: 'finish-second', onClick: () => finish('second') },
@@ -90,16 +138,18 @@ async function mount(page, scripts, scenario) {
     return antd.version;
   }, {
     scenario,
+    sample,
     initial: suppliedTreeKeys(scenario, false),
     accepted: suppliedTreeKeys(scenario, true),
     defaults: treeKeyReleaseDefaults,
-    branches: loadingBranches
+    branches: loadingBranches,
+    selectNodes: sample?.loading ? treeSelectLoadingBranches : treeSelectReleaseData
   });
   assert.equal(actualVersion, version);
 }
 
 /** Captures one scenario and fails on unexpected source diagnostics. */
-async function capture(browser, scripts, scenario) {
+async function capture(browser, scripts, scenario, sample) {
   const page = await browser.newPage({ viewport, locale, timezoneId: timeZone });
   page.setDefaultTimeout(8_000);
   const diagnostics = [];
@@ -111,10 +161,18 @@ async function capture(browser, scripts, scenario) {
   });
 
   try {
-    await mount(page, scripts, scenario);
-    const steps = scenario === 'loading'
-      ? await observeTreeLoadedKeyRelease(page)
-      : await observeTreeKeyRelease(page);
+    await mount(page, scripts, scenario, sample);
+    let steps;
+    if (sample) {
+      steps = sample.loading
+        ? await observeTreeLoadedKeyRelease(page, 'tree-select')
+        : await observeTreeSelectKeyRelease(page, sample);
+    }
+    else {
+      steps = scenario === 'loading'
+        ? await observeTreeLoadedKeyRelease(page)
+        : await observeTreeKeyRelease(page);
+    }
     assert.deepEqual(diagnostics, [], scenario);
     return { scenario, steps };
   }
@@ -135,11 +193,14 @@ try {
     for (const scenario of treeKeyReleaseCases) {
       samples.push(await capture(browser, scripts, scenario));
     }
+    for (const sample of treeSelectKeyReleaseCases) {
+      samples.push(await capture(browser, scripts, sample.id, sample));
+    }
     runs.push(samples);
   }
   assert.deepEqual(runs[0], runs[1]);
 
-  const reference = { ...antDesignReactReference, rcTree: '1.4.0', viewport,
+  const reference = { ...antDesignReactReference, rcTree: '1.4.0', rcTreeSelect: '1.16.1', viewport,
     browser: browser.version(), repeat: runs.length };
   const header = JSON.stringify(reference, null, 2).replaceAll('\n', '\n  ');
   const samples = runs[0].map(({ scenario, steps }) => {

@@ -511,8 +511,19 @@ Removing the field cancels a pending token close.
 `loadData(node)`, `treeLoadedKeys` and `onTreeLoad`, and
 `treeExpandedKeys` and `onTreeExpand` use Tree's logic. The
 consumer adds children. `treeDefaultExpandAll` and
-`treeDefaultExpandedKeys` set initial expansion. TreeSelect
-stores panel expansion outside Tree. After load rejection,
+`treeDefaultExpandedKeys` set initial expansion. An explicit list of
+default keys, including an empty list, takes priority over expand-all.
+When the owner releases `treeExpandedKeys`, the panel uses the active
+search expansion or its local keys. Local keys come from the explicit
+defaults or the last user request. With neither, Tree retains its
+current expansion. Search expansion of real branches can carry over
+when clearing the query. In a panel without local expansion keys,
+an unloaded branch with no children still needs a user expansion
+before it loads.
+
+Releasing `treeLoadedKeys` starts an empty loaded list. Eligible
+expanded branches can load again, and pending requests settle into
+the current list. After load rejection,
 loading retries while the branch stays expanded, up to Tree's
 upstream limit. `onTreeLoad(keys)` uses the handler from the
 start of the request and the loaded keys current at completion.
@@ -522,6 +533,7 @@ starts no new loads. An existing Promise can finish and call
 search result. Restoring a filtered branch uses the settled
 keys or the same in-flight request. Results after TreeSelect
 unmount are ignored.
+[Key release comparison](../../../tests/browser/tree/tree-key-release.spec.ts) ·
 [Callback and retry comparison](../../../tests/browser/tree/tree-load-owner.spec.ts)
 
 In a separate React 6.6.8 probe, one click on a lazy branch invokes a
@@ -574,8 +586,8 @@ pixels, coordinates, or a key or index with `align` and
 `offset`. It is safe to call with an open empty panel or a
 missing key. Calling with a closed panel leaves the position
 unchanged. `autoExpand` adds the target key to the inner
-tree's local expansion until the first user change to
-`expandedKeys`, if expansion keys are omitted in props. The
+tree's local expansion when the panel has no supplied expansion keys,
+including while the popup is closed. The
 comparison covers window bounds, width, row measurement,
 scroll, search, and reopening. [React 6.6.8 comparison](../../../tests/browser/tree-select/tree-select-virtual.spec.ts)
 

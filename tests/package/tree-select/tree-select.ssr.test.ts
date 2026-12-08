@@ -75,4 +75,20 @@ describe('TreeSelect SSR', () => {
       } finally { vi.useRealTimers(); }
     }
   );
+  it('uses explicit default expansion keys before expand-all in the initial popup', () => {
+    const props = {
+      treeData: [{
+        value: 'parent', title: 'Parent', children: [{ value: 'leaf', title: 'Child row' }]
+      }],
+      open: true,
+      treeDefaultExpandAll: true
+    };
+
+    const implicit = render(TreeSelect, { props }).body;
+    const explicit = render(TreeSelect, { props: { ...props, treeDefaultExpandedKeys: [] } }).body;
+
+    expect(implicit).toContain('Child row');
+    expect(explicit).toContain('aria-expanded="false"');
+    expect(explicit).not.toContain('Child row');
+  });
 });
