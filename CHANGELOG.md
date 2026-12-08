@@ -82,6 +82,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Include synchronous filter writes in the values returned by `Form.getFieldsValue`.
 - Preserve the selected tab when the owner releases the controlled `Tabs.activeKey` prop.
 - Apply repeated Segmented selections and Sider collapse requests after the owner releases control.
+- Apply repeated Card tab selections after the owner releases control or the tab list remounts.
 
 ## [0.1.6]
 

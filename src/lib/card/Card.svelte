@@ -150,6 +150,11 @@
   /** Publishes the binding request and keeps accepted uncontrolled selections for these Tabs. */
   function writeTabKey(key: string | undefined) {
     const controlled = controlledTabKey !== undefined;
+    if (!controlled) {
+      // Resolve any owner update before assigning a key the bindable value still has cached.
+      untrack(() => activeTabKey);
+    }
+
     activeTabKey = key;
     if (active && !controlled && tabList && providedActiveTabKey === undefined && activeTabKey === key) {
       retainedTabKey = key;

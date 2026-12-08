@@ -22668,11 +22668,14 @@
             "src/lib/card/Card.svelte",
             "tests/reference/ant-design-card-tab-owner-reference.json",
             "tests/reference/ant-design-card-top-tab-owner-reference.json",
+            "tests/reference/ant-design-card-tab-reselect-reference.json",
+            "tests/browser/fixtures/ant-design-card-tab-reselect-capture.mjs",
+            "tests/browser/card/card-tab-owner-driver.ts",
             "tests/browser/card/card-tab-owner.spec.ts",
             "tests/package/card/card-tab-owner.ssr.test.ts",
             "docs/reference/components/card.md"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-tabs 1.13.0. The nested capture records seven states with controlled tabProps.activeKey. Two matching top-level captures add 10 profiles and 32 actions. activeTabKey takes precedence, including the empty key, and a rejected request publishes onTabClick followed by onTabChange while preserving selection and semantic callback props. Releasing the final controlled key keeps the last accepted selection. Removing tabList resets the local selection so remount reads current props and defaults. Native function bindings verify acceptance, rejection and removal during the setter, before the initiating onTabChange. Package SSR covers initial precedence."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-tabs 1.13.0. The nested capture records seven states with controlled tabProps.activeKey. Two matching top-level captures add 10 profiles and 32 actions. activeTabKey takes precedence, including the empty key, and a rejected request publishes onTabClick followed by onTabChange while preserving selection and semantic callback props. Releasing the final controlled key keeps the last accepted selection. Removing tabList resets the local selection so remount reads current props and defaults. Three repeated profiles verify that the first local activation succeeds when it repeats a rejected request after release or remount, or reselects the former empty key. Native function bindings verify acceptance, rejection and removal during the setter, before the initiating onTabChange. Package SSR covers initial precedence."
         },
         {
           "id": "component-theme-tokens",
