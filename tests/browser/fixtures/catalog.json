@@ -3358,6 +3358,11 @@
     "root": "tree-select-graphics-fixture"
   },
   {
+    "id": "tree-select-suffix-producer",
+    "module": "./TreeSelectSuffixProducerFixture.svelte",
+    "root": "tree-select-suffix-producer-fixture"
+  },
+  {
     "id": "tree-select-trigger",
     "module": "./TreeSelectTriggerFixtures.svelte",
     "root": "tree-select-trigger-fixture"

@@ -31,7 +31,9 @@ export interface TreeSelectSuffixInfo {
   showSearch: boolean | undefined;
   loading: boolean | undefined;
 }
-export type TreeSelectSuffix = Exclude<TreeSelectLabel, Snippet> | Snippet<[TreeSelectSuffixInfo]>;
+export type TreeSelectSuffix = Exclude<TreeSelectLabel, Snippet> | Snippet<[TreeSelectSuffixInfo]> | {
+  render: (info: TreeSelectSuffixInfo) => RenderEmptyContent;
+};
 export interface TreeSelectAllowClear {
   clearIcon?: TreeSelectLabel;
   label?: string;
@@ -244,7 +246,7 @@ export interface TreeSelectProps<
   onClick?: DOMAttributes<RootElement | HTMLDivElement>['onclick'];
   placeholder?: TreeSelectLabel;
   prefix?: TreeSelectLabel;
-  /** Content or snippet with field state. null/undefined use suffixIcon. */
+  /** Content, snippet, or a descriptor receiving field state. null/undefined use suffixIcon. */
   suffix?: TreeSelectSuffix;
   /** null hides the standard arrow. */
   suffixIcon?: TreeSelectLabel;

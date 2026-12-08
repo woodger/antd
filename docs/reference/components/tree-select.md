@@ -343,11 +343,20 @@ renderer and record. [28 browser scenarios and two observations](../../../tests/
 default icon, and `suffixIcon={null}` hides it. The default follows
 loading and an open panel with search explicitly enabled. `suffix`
 takes precedence over `suffixIcon`. `null` and `undefined` fall back
-to `suffixIcon`. `suffix` accepts content or
-`Snippet<[TreeSelectSuffixInfo]>` with `searchValue`, `open`, `focused`,
-`showSearch`, and `loading`. The last two may be `undefined`, and
-a `showSearch` object gives `true`. A supplied Snippet keeps its
-wrapper even when empty.
+to `suffixIcon` and restore the Form feedback icon.
+
+`suffix` accepts content, `Snippet<[TreeSelectSuffixInfo]>`, or a
+descriptor with `render(info)`. Both render forms receive `searchValue`,
+`open`, `focused`, `showSearch`, and `loading`. The last two may be
+`undefined`, and a `showSearch` object gives `true`. A Snippet keeps
+its wrapper when empty and reports editor focus. A producer reports field
+focus and receives `open: false` before client mount, including during SSR.
+
+A producer result of `null` or `undefined` removes the suffix and the
+`show-arrow` class. `false`, `0`, and `''` keep the class with no wrapper.
+`true` and an empty array create an empty wrapper. The producer also
+runs when `components.root` replaces the stock selector.
+[React browser and server measurements](../../../tests/reference/ant-design-tree-select-suffix-producer-reference.json)
 
 `allowClear` accepts a boolean or an object with `clearIcon` and
 `label`. `true` uses the default icon, while an object without an

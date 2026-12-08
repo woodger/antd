@@ -19292,6 +19292,24 @@
           "note": "Ant Design 6.6.8 повторно объявляет публичный suffixIcon, унаследованный suffix имеет собственный приоритет и renderer metadata. Проверены literal falsy/null/arrays/snippets, show-arrow, down/search/loading, RTL/local prefix, clear label/icon/controlled state, explicit search reset, pointer/keyboard close order и remove icon. Пустой suffix snippet сохраняет wrapper. Native сохраняет локализованные имена, кнопки удаления и автоматический поиск в multiple. Form feedback перенесён отдельной feature."
         },
         {
+          "id": "suffix-producer",
+          "title": "Computed suffix with current selector state",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/tree-select/tree-select.types.ts",
+            "src/lib/select/select-icons.engine.ts",
+            "tests/browser/fixtures/ant-design-tree-select-suffix-producer-capture.mjs",
+            "tests/reference/ant-design-tree-select-suffix-producer-reference.json",
+            "tests/browser/tree-select/tree-select-suffix-producer.spec.ts",
+            "tests/browser/tree-select/tree-select-surface-hydration.spec.ts",
+            "tests/package/tree-select/tree-select-suffix-producer.ssr.test.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two matching React 6.6.8 browser and DOM-free server captures cover 14 profiles. The descriptor receives five own properties, including undefined showSearch and loading. Its open state is false before mount, and focus tracks the field including authored controls inside the affix. Nullish results remove the arrow class; other falsy results keep the class. The wrapper follows truthiness. A nullish prop restores suffixIcon and Form feedback. The calculation runs when a custom root replaces the selector. The live trace checks pointer opening, query, nested focus, visibility updates, Escape, blur, event order, and editor identity. Strict hydration adds the open-only suffix with the original editor and external focus. The existing parameterized Snippet keeps its editor focus and wrapper contract."
+        },
+        {
           "id": "popup-render",
           "title": "PopupRender с исходным меню, порталом и изоляцией поля",
           "state": "supported",

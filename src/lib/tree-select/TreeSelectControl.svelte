@@ -14,7 +14,8 @@
     TreeSelectSemanticInfo,
     TreeSelectNode,
     TreeSelectNodeIcon,
-    TreeSelectRef
+    TreeSelectRef,
+    TreeSelectSuffixInfo
   } from './tree-select.types';
   import type {
     TreeBasicDataNode, TreeDataNode, TreeEventNode, TreeIconContent, TreeKey, TreeScrollConfig,
@@ -43,7 +44,9 @@
   import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
-  import { resolveSelectTagRemoveIcon, selectRemoveFallbackClass } from '../select/select-icons.engine';
+  import {
+    resolveSelectSuffixContent, resolveSelectTagRemoveIcon, selectRemoveFallbackClass
+  } from '../select/select-icons.engine';
   import {
     getSelectTagPlaceholderTitle, isSelectTagPlaceholderProducer, resolveSelectTagView
   } from '../select/select-tag-render.engine';
@@ -270,8 +273,8 @@
   ));
   let responsiveCount = $state(Number.POSITIVE_INFINITY);
   let componentOverflow = $state.raw<TreeSelectComponentOverflowLayout>();
-  let tagsReady = $state(false);
-  onMount(() => { tagsReady = true; });
+  let clientMounted = $state(false);
+  onMount(() => { clientMounted = true; });
   let responsiveTags = $derived(isMultiple && maxTagCount === 'responsive');
   let componentResponsive = $derived(Boolean(responsiveTags && components?.input && !components.root));
   let tagOverflow = $derived(componentResponsive && componentOverflow
@@ -357,7 +360,22 @@
     ? { showLeafIcon: treeLine.showLeafIcon } : Boolean(treeLine));
   let canClear = $derived(Boolean(allowClear && !blocked && (display.length || search)));
   let clearConfig = $derived(typeof allowClear === 'object' ? allowClear : undefined);
-  let showArrow = $derived(suffix != null || suffixIcon !== null || feedback.hasFeedback);
+  const authoredSuffix = $derived.by(() => {
+    if (suffix == null) {
+      return undefined;
+    }
+    if (typeof suffix === 'function') {
+      // A Snippet keeps its existing wrapper even when it renders empty content.
+      return { snippet: suffix, content: undefined, hasSuffix: true, visible: true };
+    }
+
+    // BaseSelect reports a closed popup until its client mount, even for defaultOpen.
+    const content = typeof suffix === 'object' && 'render' in suffix
+      ? suffix.render(readSuffixInfo(clientMounted && visible, focused && !blocked)) : suffix;
+    return { snippet: undefined, ...resolveSelectSuffixContent(content) };
+  });
+  let showArrow = $derived(authoredSuffix?.hasSuffix ?? (suffixIcon !== null || feedback.hasFeedback));
+  let showSuffix = $derived(authoredSuffix?.visible ?? showArrow);
   let defaultSuffix = $derived(suffix == null && suffixIcon === undefined);
   let customPopup = $derived(Boolean(popupRender));
   let placeholderText = $derived(typeof placeholder === 'string' || typeof placeholder === 'number'
@@ -379,6 +397,12 @@
   let shown = $state(false);
   let focused = $state(false);
   let editorFocused = $state(false);
+
+  /** Supplies the five BaseSelect fields for the selected suffix rendering contract. */
+  function readSuffixInfo(opened: boolean, hasFocus: boolean): TreeSelectSuffixInfo {
+    return { searchValue: search, open: opened, focused: hasFocus, showSearch: suffixSearch, loading };
+  }
+
   const cancelledKeys = new WeakSet<Event>();
   type EditorKeydown = {
     visible: boolean;
@@ -437,7 +461,7 @@
   let inputContext = $derived.by(componentInputContext);
   let componentInputValue = $derived(canSearch && !(isMultiple && !rawOpen && autoClear) ? search : '');
   let placeholderQuery = $derived(componentResponsive ? componentInputValue : inputValue);
-  let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !tagsReady
+  let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !clientMounted
     || componentResponsive && !componentOverflow?.restReady);
   let popup = $state<HTMLDivElement>();
   const ownedPopups = new WeakSet<EventTarget>();
@@ -1013,8 +1037,9 @@
     onKeyDown?.(event);
   }
   function componentRootContext(): TreeSelectRootContext<RootElement> {
-    // The Ant wrapper evaluates semantic callbacks even when the selector is completely replaced.
+    // Selector metadata and the suffix are resolved before the custom root replaces the field.
     void semantics;
+    void authoredSuffix;
     const own = typeof rootSlot === 'object' ? rootSlot.props : undefined;
     const attrs = Object.assign({}, own);
     const generated = {
@@ -2040,7 +2065,7 @@
     {/if}
     {#if isMultiple}{#if placeholderProducer}{#each omittedTags.pending as binding (binding)}
       <SelectLabelBinding {...binding} />{/each}{/if}{#each tagView.tags as item, index(item.value)}
-      {@const hidden = responsiveTags && (!tagsReady || !visibleTagKeys.has(item.value))}
+      {@const hidden = responsiveTags && (!clientMounted || !visibleTagKeys.has(item.value))}
       {#snippet tagLabel()}{@render labelNode(item, true)}{/snippet}
       {#snippet choiceItem()}
       <span data-ant-tree-choice-selection-item={!renderTag || undefined}
@@ -2137,12 +2162,11 @@
           }} onkeydown={inputKeyboard} onfocus={editorFocus} onblur={editorBlur} />
     {/if}
   </div>
-  {#if suffix != null ? suffix : showArrow}
+  {#if showSuffix}
     <div class={['suffix', defaultSuffix && 'default-suffix', (selectTheme.className || !defaultSuffix) && `${prefix}-suffix`,
         loading && `${prefix}-suffix-loading`, classes.suffix]} style={css.suffix} aria-hidden={defaultSuffix && !feedback.hasFeedback || undefined}>
-      {#if typeof suffix === 'function'}{@render suffix({ searchValue: search, open: visible,
-          focused: editorFocused, showSearch: suffixSearch, loading })}
-      {:else if suffix != null}<RenderContent value={suffix} />
+      {#if authoredSuffix?.snippet}{@render authoredSuffix.snippet(readSuffixInfo(visible, editorFocused))}
+      {:else if authoredSuffix}<RenderContent value={authoredSuffix.content} />
       {:else if defaultSuffix}
         {@const glyph = loading ? 'loading' : visible && suffixSearch ? 'search' : 'down'}
         <Icon name={glyph} iconName={glyph} />

@@ -96,6 +96,11 @@ export function resolveSelectSuffixOverride(
     showSearch: info.showSearch,
     loading: info.loading
   }) : suffix;
+  return resolveSelectSuffixContent(content);
+}
+
+/** BaseSelect adds show-arrow for any nonnullish result, while Affix needs truthy content. */
+export function resolveSelectSuffixContent(content: RenderEmptyContent): SelectSuffixResolution {
   return {
     content,
     appendFeedback: false,
