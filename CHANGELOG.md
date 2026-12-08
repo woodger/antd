@@ -80,6 +80,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Preserve the initiating Cascader row action through synchronous `loadData` updates.
 - Preserve Form errors and warnings on unchanged fields during partial value merges.
 - Include synchronous filter writes in the values returned by `Form.getFieldsValue`.
+- Preserve the selected tab when the owner releases the controlled `Tabs.activeKey` prop.
 
 ## [0.1.6]
 

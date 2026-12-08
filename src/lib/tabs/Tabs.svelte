@@ -93,6 +93,7 @@
   const designTokens = useToken();
   const generatedId = $props.id();
   const initialDefault = untrack(() => defaultActiveKey);
+  let fallbackKey = $state(initialDefault);
   let root = $derived(nativeElement);
   let body = $state<HTMLDivElement>();
   let mobileDevice = $state(false);
@@ -104,9 +105,11 @@
   let rootId = $derived(id ?? `ant-tabs-${generatedId}`);
   let items = $derived(normalizeTabsItems(sourceItems));
   let uncontrolledKey = $state<string>();
+  let controlledIndex: number | undefined;
+  let acceptedBindingWrite = false;
   // Writing a bindable prop requests a key. Its owner still controls the displayed selection.
   const currentKey = $derived(providedActiveKey ?? uncontrolledKey);
-  let selectedKey = $derived(getTabsActiveKey(items, currentKey ?? initialDefault));
+  let selectedKey = $derived(getTabsActiveKey(items, currentKey ?? fallbackKey));
   let resolvedSize = $derived(size ?? config.componentSize);
   let rootDestroy = $derived(destroyOnHidden ?? false);
   // Ant Design maps logical placement before applying the local rc-tabs direction.
@@ -233,7 +236,27 @@
   let bar = $derived(tabsBarStyleText(authoredBar));
 
   $effect.pre(() => {
-    if (providedActiveKey !== undefined) uncontrolledKey = undefined;
+    if (providedActiveKey !== undefined) {
+      const selected = selectedKey;
+      controlledIndex = items.findIndex(item => item.key === selected);
+      uncontrolledKey = undefined;
+    }
+    else if (controlledIndex !== undefined) {
+      // Refresh the bindable value before another activation can assign a previously cached key.
+      untrack(() => activeKey);
+
+      if (acceptedBindingWrite) {
+        fallbackKey = initialDefault;
+      }
+      else {
+        // rc-tabs recovers the last selected position in the current list on release.
+        const current = items;
+        const index = Math.max(0, Math.min(controlledIndex, current.length - 1));
+        const key = current[index]?.key;
+        fallbackKey = getTabsActiveKey(current, key);
+      }
+      controlledIndex = undefined;
+    }
   });
 
   $effect.pre(() => {
@@ -344,10 +367,17 @@
     }
 
     if (key !== selectedKey) {
+      const previousOwnerKey = providedActiveKey;
       activeKey = key;
-      // The unbound choice survives prop spreads. A binding can reject the assignment or unmount.
-      if (active && providedActiveKey === undefined && activeKey === key) {
-        uncontrolledKey = key;
+
+      if (active) {
+        const ownerKey = providedActiveKey;
+        // A binding can update the owner during assignment. A plain prop updates via callbacks.
+        acceptedBindingWrite ||= ownerKey !== previousOwnerKey;
+
+        if (ownerKey === undefined && activeKey === key) {
+          uncontrolledKey = key;
+        }
       }
     }
     notify?.(key);

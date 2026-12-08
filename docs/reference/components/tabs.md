@@ -47,6 +47,15 @@ request, its current key still determines the panel. `bind:activeKey`
 passes requests through the binding. `defaultActiveKey` is read at
 creation. Without a key, the first available tab is selected. With a
 binding, set the initial value in the owner and omit `defaultActiveKey`.
+
+Releasing `activeKey` keeps the last selected tab in an unchanged list.
+If the list changes during release, Tabs selects the tab at the previous
+position, clamped to the new list. An unavailable tab falls back to the first
+enabled tab. The release leaves the binding and `onChange` untouched.
+After a binding has accepted a tab activation, clearing that binding
+restores the initial default or the first enabled tab.
+[Ant Design 6.6.8 release traces](../../../tests/reference/ant-design-tabs-key-release-reference.json)
+
 An unknown, removed, or disabled key displays
 the first available panel. The external value is retained, so
 restoring that key's tab selects it again. With no available tabs,

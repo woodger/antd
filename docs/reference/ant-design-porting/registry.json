@@ -5457,10 +5457,15 @@
             "tests/reference/ant-design-tabs-owner-reference.json",
             "tests/browser/fixtures/TabsOwnerFixture.svelte",
             "tests/browser/tabs/tabs-owner.spec.ts",
+            "tests/reference/ant-design-tabs-key-release-reference.json",
+            "tests/browser/fixtures/ant-design-tabs-key-release-capture.mjs",
+            "tests/browser/fixtures/TabsKeyReleaseFixture.svelte",
+            "tests/browser/tabs/tabs-key-release-driver.ts",
+            "tests/browser/tabs/tabs-key-release.spec.ts",
             "tests/browser/tabs/tabs-overflow.spec.ts",
             "docs/reference/components/tabs.md"
           ],
-          "note": "Два одинаковых прогона опубликованного UMD Ant Design 6.6.8 и rc-tabs 1.13.0, 16 профилей и 32 действия. onChange принадлежит исходной активации при замене, добавлении или удалении callback и синхронном изменении key. Обычный activeKey управляет панелью и classNames callback при отклонённом запросе. Function bind:activeKey проверяет порядок записи и уведомления, принятие, отказ и удаление компонента внутри setter; в React смена выполняется внутри onChange. More закрывается после выбора, затем исходный onOverlayClick завершает клик, включая синхронную смену props и удаление Tabs. Enter/Space сохраняют Svelte MouseEvent из native button вместо исходного React keydown, сверены выбранная панель, фокус и порядок событий. Повторная проверка доступности вкладки и нативная отмена сохранены."
+          "note": "Два одинаковых прогона опубликованного UMD Ant Design 6.6.8 и rc-tabs 1.13.0, 16 профилей и 32 действия. onChange принадлежит исходной активации при замене, добавлении или удалении callback и синхронном изменении key. Обычный activeKey управляет панелью и classNames callback при отклонённом запросе. Function bind:activeKey проверяет порядок записи и уведомления, принятие, отказ и удаление компонента внутри setter; в React смена выполняется внутри onChange. More закрывается после выбора, затем исходный onOverlayClick завершает клик, включая синхронную смену props и удаление Tabs. Enter/Space сохраняют Svelte MouseEvent из native button вместо исходного React keydown, сверены выбранная панель, фокус и порядок событий. Повторная проверка доступности вкладки и нативная отмена сохранены. Seven repeated key-release profiles verify initial defaults, rejected clicks, owner updates, and reordering or removal during release. The last selected index carries into the current list, with the existing native fallback for unavailable tabs. Release leaves onChange and the binding untouched. The focused editor, its draft and selection survive an unchanged list, and the next activation writes the requested key. Clearing a binding after an accepted activation retains its agreed reset to the initial default or first enabled tab."
         },
         {
           "id": "overflow",

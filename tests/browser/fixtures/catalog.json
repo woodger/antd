@@ -720,6 +720,11 @@
     "root": "tabs-owner-fixture"
   },
   {
+    "id": "tabs-key-release",
+    "module": "./TabsKeyReleaseFixture.svelte",
+    "root": "tabs-key-release-fixture"
+  },
+  {
     "id": "collapse",
     "module": "./CollapseFixtures.svelte",
     "root": "collapse-fixture"
