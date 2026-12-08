@@ -5,8 +5,8 @@ export const rangeEditorNow = '2024-06-19T12:34:56Z';
 
 type Endpoint = 'start' | 'end';
 type Edit = 'valid' | 'unfinished' | 'erased' | 'restricted' | 'reversed';
-type Key = 'Enter' | 'Tab' | 'Escape' | 'Backspace';
-type Action = ['focus', Endpoint] | ['edit', Endpoint, Edit] | ['key', Key]
+type Key = 'Enter' | 'Tab' | 'Shift+Tab' | 'Escape' | 'Backspace';
+type Action = ['focus', Endpoint | 'panel'] | ['edit', Endpoint, Edit] | ['key', Key]
   | ['close'] | ['outside'];
 
 export interface PickerRangeEditorProfile {
@@ -24,6 +24,8 @@ export interface PickerRangeEditorProfile {
   order?: boolean;
   mask?: boolean;
   textarea?: boolean;
+  panelFocus?: boolean;
+  focusEvents?: boolean;
 }
 
 const enter: Action = ['key', 'Enter'];
@@ -147,6 +149,35 @@ export const pickerRangeEditorProfiles: readonly PickerRangeEditorProfile[] = [
   {
     id: 'clock-dependent-restriction', mode: 'clock', needConfirm: true, restricted: 'end',
     actions: [start, startDate, enter, ['edit', 'end', 'restricted'], enter]
+  },
+  {
+    id: 'required-empty-start-focus', needConfirm: true, empty: 'start', focusEvents: true,
+    actions: [start, ['edit', 'start', 'unfinished'], end, startDate, enter, endDate, enter]
+  },
+  {
+    id: 'unconfirmed-start-focus', needConfirm: true, focusEvents: true,
+    actions: [start, startDate, ['edit', 'start', 'unfinished'], end, tab, endDate, enter]
+  },
+  {
+    id: 'required-empty-start-tab-without-confirmation', empty: 'start',
+    actions: [start, ['edit', 'start', 'unfinished'], tab, ['outside']]
+  },
+  {
+    id: 'required-empty-end-backward-tab', mode: 'datetime', needConfirm: true, empty: 'end',
+    actions: [end, ['edit', 'end', 'unfinished'], ['key', 'Shift+Tab'], ['outside']]
+  },
+  {
+    id: 'required-clock-end-backward-tab', mode: 'clock', needConfirm: true, empty: 'end',
+    actions: [end, ['edit', 'end', 'unfinished'], ['key', 'Shift+Tab'], ['outside']]
+  },
+  {
+    id: 'required-empty-start-panel-focus', needConfirm: true, empty: 'start', panelFocus: true,
+    actions: [start, ['edit', 'start', 'unfinished'], ['focus', 'panel'], start,
+      startDate, enter, endDate, enter]
+  },
+  {
+    id: 'clock-confirm-while-closed', mode: 'clock', needConfirm: true, visibility: 'closed',
+    actions: confirmBoth
   }
 ];
 

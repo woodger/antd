@@ -116,6 +116,14 @@ async function mount(page, scripts, profile) {
         if (profile.textarea && event.key === 'Enter') event.preventDefault();
       }
 
+      /** Records the native focus movement as delivered by the source endpoint callback. */
+      function recordFocus(kind, event, { range }) {
+        const { currentTarget: editor, relatedTarget: related } = event;
+        if (!(editor instanceof HTMLInputElement || editor instanceof HTMLTextAreaElement)) return;
+
+        record(kind, range, editor.id, editor.value, related instanceof Element ? related.id : null);
+      }
+
       const clock = profile.mode === 'clock' || profile.mode === 'clock-alias';
       const restrictions = profile.restricted
         ? clock ? { disabledTime } : { disabledDate }
@@ -129,6 +137,10 @@ async function mount(page, scripts, profile) {
           needConfirm: profile.needConfirm, disabled: profile.disabled, order: profile.order,
           allowEmpty: profile.allowEmpty, preserveInvalidOnBlur: profile.preserve,
           components: profile.textarea ? { input: Textarea } : undefined,
+          renderExtraFooter: profile.panelFocus ? () =>
+            h('button', { id: 'range-edit-panel', type: 'button' }, 'Panel control') : undefined,
+          onFocus: profile.focusEvents ? (event, info) => recordFocus('focus', event, info) : undefined,
+          onBlur: profile.focusEvents ? (event, info) => recordFocus('blur', event, info) : undefined,
           onCalendarChange: (next, text, info) => record('calendar', encode(next), text, info),
           onChange: change, onOpenChange: openChange, onKeyDown: keyDown,
           onOk: () => record('ok')

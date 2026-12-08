@@ -29,34 +29,6 @@ function restoredEditorValidation(profile: PickerRangeEditorProfile, frames: Ran
   });
 }
 
-/** Accounts for a rejected focus move and the separate native request to open a held-closed range. */
-function expectedFrames(profile: PickerRangeEditorProfile, frames: RangeEditorFrame[]) {
-  const validation = restoredEditorValidation(profile, frames);
-  if (profile.id === 'required-empty-start-tab') {
-    const tab = profile.actions.findIndex(action => action[0] === 'key' && action[1] === 'Tab') + 1;
-    const frame = frames[tab];
-    expect(frame.focused).toBe('range-edit-start');
-    expect(frame.fields[0]).toBe(frames[tab - 1].fields[0]);
-    expect(frame.invalid[0]).toBe(true);
-
-    // Native blur restores the empty endpoint before focus returns to the same editor.
-    const fields = ['', frame.fields[1]];
-    validation[tab] = { ...frame, fields, invalid: [false, frame.invalid[1]] };
-  }
-  if (profile.id === 'confirm-while-closed') {
-    const edit = profile.actions.findIndex(action => action[0] === 'edit' && action[1] === 'end') + 1;
-    const afterDraft = frames[edit].events.length;
-    return validation.map((frame, step) => {
-      if (step < edit) return frame;
-
-      const events = [...frame.events];
-      events.splice(afterDraft, 0, ['open', true]);
-      return { ...frame, events };
-    });
-  }
-  return validation;
-}
-
 for (const profile of pickerRangeEditorProfiles) {
   test(`Picker confirms range editor drafts for ${profile.id}`, async ({ page }) => {
     const captured = observation.cases.find(item => item.id === profile.id);
@@ -69,7 +41,7 @@ for (const profile of pickerRangeEditorProfiles) {
     const actual = await observePickerRangeEditor(page, profile);
 
     expect(actual).toEqual({
-      frames: expectedFrames(profile, captured.frames), connected: captured.connected
+      frames: restoredEditorValidation(profile, captured.frames), connected: captured.connected
     });
   });
 }

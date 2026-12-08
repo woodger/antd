@@ -1338,11 +1338,11 @@
   }
   /** A confirmed endpoint can request focus even after the key's default action is cancelled. */
   function focusNextRangeField(focusWhileClosed = false) {
-    if (destroyed) {
+    if (destroyed || time) {
       return;
     }
-    const target = interaction.currentIndex;
-    if (time || target === null || !interaction.forceFocus) {
+    const target = interaction.takeFocusRequest();
+    if (target === null) {
       return;
     }
 
@@ -1389,7 +1389,7 @@
     index: number,
     event: PickerEditorEvent<FocusEvent>
   ) {
-    if (isPickerFocus(event.relatedTarget)) restoreInvalidEditorText(index);
+    if (editorBecameInactive(index, event.relatedTarget)) restoreInvalidEditorText(index);
 
     if (time) {
       (time.onblur ?? time.onBlur)?.(event, { range: index === 1 ? 'end' : 'start' });
@@ -1401,6 +1401,11 @@
       onBlur?.(event, { range: index === 1 ? 'end' : 'start' });
     }
     blurWithin(event);
+  }
+
+  /** Internal blur can leave the same endpoint active when moving to the panel or a locked peer. */
+  function editorBecameInactive(index: number, target: EventTarget | null) {
+    return interaction.activeIndex !== index && isPickerFocus(target);
   }
 
   /** Restores a pending edit once that field has lost its focus. */
@@ -1917,9 +1922,13 @@
   function editorFocus(index: number, event: PickerEditorEvent<FocusEvent>) {
     container.cancelClose();
     maskInputs[index].focus();
+    const previous = interaction.activeIndex;
     focusField(index);
     if (destroyed) {
       return;
+    }
+    if (previous !== index && interaction.currentIndex === index) {
+      restoreInvalidEditorText(previous);
     }
 
     const info: RangePickerInfo = { range: index === 0 ? 'start' : 'end' };
@@ -1985,7 +1994,7 @@
     const context = committedBlur;
     const invalid = context.clockMode ? parsedInputs[index] === null : renderedInvalid;
     const erased = texts[index] === '' && calendar[index] !== null;
-    if (!destroyed && isPickerFocus(event.relatedTarget) && !context.preserveText
+    if (!destroyed && editorBecameInactive(index, event.relatedTarget) && !context.preserveText
       && (invalid || erased)) {
       restoreEditorText(index, context.textSettings);
     }

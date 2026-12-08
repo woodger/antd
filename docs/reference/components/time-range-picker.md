@@ -78,6 +78,8 @@ formatted time changes. Supplying a new array with the same values can still
 restore a different calendar draft. Reformatting a field, selecting another
 time, or restoring formatted text after a clock unit preview clears the old
 parse error for the field whose text was replaced.
+A rejected move to the other endpoint keeps the active field's raw text
+and validation, including on Shift+Tab from a required empty end.
 [React validation measurements](../../../tests/reference/ant-design-clock-editor-validation-reference.json)
 
 AllowEmpty permits a null endpoint and Tab confirmation while keeping OK

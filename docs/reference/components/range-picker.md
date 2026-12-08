@@ -52,10 +52,12 @@ empty value. A synchronous owner update can replace the range or close the
 panel during submission. The initiating `onKeyDown` still reads the text
 that was in the editor when the key was pressed.
 
-With `needConfirm` and a required empty start, a rejected Tab move restores
-the empty field in Svelte. React 6.6.8 keeps the unfinished text until focus
-leaves the picker. With controlled `open={false}`, the Svelte focus handoff
-can issue a separate open request.
+A rejected endpoint switch keeps the active field's unfinished text and
+validation. Moving focus to a control in the open panel keeps that draft
+as well. A completed switch restores the formatted value of an unfinished
+field unless `preserveInvalidOnBlur` is enabled. Each forced focus move is requested once.
+With controlled `open={false}`, Enter can request opening for both the key
+and the focus move. Subsequent typing can make its own open request.
 [Range keyboard measurements](../../../tests/reference/ant-design-picker-range-editor-actions-reference.json)
 
 Keeping `open={true}` after `onOpenChange(false)` preserves the current preview.

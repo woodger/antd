@@ -8554,6 +8554,1979 @@
         true,
         true
       ]
+    },
+    {
+      "id": "required-empty-start-focus",
+      "frames": [
+        {
+          "fields": [
+            "",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "",
+              null
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-2",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "",
+              null
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-2",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "",
+              null
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "blur",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "",
+              null
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "blur",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "",
+              null
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "blur",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-start",
+              "2024-06-21",
+              false
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-21",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-25"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "",
+              null
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "blur",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-start",
+              "2024-06-21",
+              false
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-21",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-25T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-25"
+              ],
+              {
+                "range": "end"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-25"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": false,
+          "model": [
+            "2024-06-21T00:00:00.000Z",
+            "2024-06-25T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "",
+              null
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "blur",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-start",
+              "2024-06-21",
+              false
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-21",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-25T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-25"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "change",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-25T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-25"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-end",
+              "2024-06-25",
+              false
+            ]
+          ]
+        }
+      ],
+      "connected": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "unconfirmed-start-focus",
+      "frames": [
+        {
+          "fields": [
+            "2024-06-19",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "",
+          "open": true,
+          "model": [
+            "2024-06-19T00:00:00.000Z",
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-19",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            "2024-06-19T00:00:00.000Z",
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-19",
+              null
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            "2024-06-19T00:00:00.000Z",
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-19",
+              null
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-2",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            "2024-06-19T00:00:00.000Z",
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-19",
+              null
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-2",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            "2024-06-19T00:00:00.000Z",
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-19",
+              null
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "blur",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            "2024-06-19T00:00:00.000Z",
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-19",
+              null
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "blur",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "key",
+              "Tab",
+              "range-edit-start",
+              "2024-06-2",
+              false
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-25"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            "2024-06-19T00:00:00.000Z",
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-19",
+              null
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "blur",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "key",
+              "Tab",
+              "range-edit-start",
+              "2024-06-2",
+              false
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-25T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-25"
+              ],
+              {
+                "range": "end"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-25"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": false,
+          "model": [
+            "2024-06-21T00:00:00.000Z",
+            "2024-06-25T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-19",
+              null
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "blur",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "focus",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "key",
+              "Tab",
+              "range-edit-start",
+              "2024-06-2",
+              false
+            ],
+            [
+              "blur",
+              "start",
+              "range-edit-start",
+              "2024-06-2",
+              "range-edit-end"
+            ],
+            [
+              "focus",
+              "end",
+              "range-edit-end",
+              "2024-06-28",
+              "range-edit-start"
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-25T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-25"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "change",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-25T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-25"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-end",
+              "2024-06-25",
+              false
+            ]
+          ]
+        }
+      ],
+      "connected": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "required-empty-start-tab-without-confirmation",
+      "frames": [
+        {
+          "fields": [
+            "",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-2",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-2",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "key",
+              "Tab",
+              "range-edit-start",
+              "2024-06-2",
+              false
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-next",
+          "open": false,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "key",
+              "Tab",
+              "range-edit-start",
+              "2024-06-2",
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "connected": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "required-empty-end-backward-tab",
+      "frames": [
+        {
+          "fields": [
+            "2024-06-19 12:30",
+            ""
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "",
+          "open": true,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-19 12:30",
+            ""
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-19 12:30",
+            "2024-06-2"
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-19 12:30",
+            "2024-06-2"
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": [
+            [
+              "key",
+              "Shift",
+              "range-edit-end",
+              "2024-06-2",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "range-edit-end",
+              "2024-06-2",
+              false
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-19 12:30",
+            ""
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "focused": "range-edit-next",
+          "open": false,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": [
+            [
+              "key",
+              "Shift",
+              "range-edit-end",
+              "2024-06-2",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "range-edit-end",
+              "2024-06-2",
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "connected": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "required-clock-end-backward-tab",
+      "frames": [
+        {
+          "fields": [
+            "12:30",
+            ""
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "",
+          "open": true,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "12:30",
+            ""
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "12:30",
+            "14:4"
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "12:30",
+            "14:4"
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": [
+            [
+              "key",
+              "Shift",
+              "range-edit-end",
+              "14:4",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "range-edit-end",
+              "14:4",
+              false
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "12:30",
+            ""
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "focused": "range-edit-next",
+          "open": false,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            null
+          ],
+          "events": [
+            [
+              "key",
+              "Shift",
+              "range-edit-end",
+              "14:4",
+              false
+            ],
+            [
+              "key",
+              "Tab",
+              "range-edit-end",
+              "14:4",
+              false
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "connected": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "required-empty-start-panel-focus",
+      "frames": [
+        {
+          "fields": [
+            "",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-2",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-2",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-panel",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-2",
+            "2024-06-28"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-28"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-start",
+              "2024-06-21",
+              false
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-25"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": true,
+          "model": [
+            null,
+            "2024-06-28T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-start",
+              "2024-06-21",
+              false
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-25T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-25"
+              ],
+              {
+                "range": "end"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-06-21",
+            "2024-06-25"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": false,
+          "model": [
+            "2024-06-21T00:00:00.000Z",
+            "2024-06-25T00:00:00.000Z"
+          ],
+          "events": [
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-28T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-28"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-start",
+              "2024-06-21",
+              false
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-25T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-25"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "change",
+              [
+                "2024-06-21T00:00:00.000Z",
+                "2024-06-25T00:00:00.000Z"
+              ],
+              [
+                "2024-06-21",
+                "2024-06-25"
+              ]
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-end",
+              "2024-06-25",
+              false
+            ]
+          ]
+        }
+      ],
+      "connected": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "clock-confirm-while-closed",
+      "frames": [
+        {
+          "fields": [
+            "12:30",
+            "18:30"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "",
+          "open": false,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            "2024-06-19T18:30:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "12:30",
+            "18:30"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": false,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            "2024-06-19T18:30:00.000Z"
+          ],
+          "events": []
+        },
+        {
+          "fields": [
+            "14:45",
+            "18:30"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-start",
+          "open": false,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            "2024-06-19T18:30:00.000Z"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19T14:45:00.000Z",
+                "2024-06-19T18:30:00.000Z"
+              ],
+              [
+                "14:45",
+                "18:30"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "14:45",
+            "18:30"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": false,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            "2024-06-19T18:30:00.000Z"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19T14:45:00.000Z",
+                "2024-06-19T18:30:00.000Z"
+              ],
+              [
+                "14:45",
+                "18:30"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-start",
+              "14:45",
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "14:45",
+            "19:40"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": false,
+          "model": [
+            "2024-06-19T12:30:00.000Z",
+            "2024-06-19T18:30:00.000Z"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19T14:45:00.000Z",
+                "2024-06-19T18:30:00.000Z"
+              ],
+              [
+                "14:45",
+                "18:30"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-start",
+              "14:45",
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19T14:45:00.000Z",
+                "2024-06-19T19:40:00.000Z"
+              ],
+              [
+                "14:45",
+                "19:40"
+              ],
+              {
+                "range": "end"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "14:45",
+            "19:40"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "range-edit-end",
+          "open": false,
+          "model": [
+            "2024-06-19T14:45:00.000Z",
+            "2024-06-19T19:40:00.000Z"
+          ],
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19T14:45:00.000Z",
+                "2024-06-19T18:30:00.000Z"
+              ],
+              [
+                "14:45",
+                "18:30"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-start",
+              "14:45",
+              false
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                "2024-06-19T14:45:00.000Z",
+                "2024-06-19T19:40:00.000Z"
+              ],
+              [
+                "14:45",
+                "19:40"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "change",
+              [
+                "2024-06-19T14:45:00.000Z",
+                "2024-06-19T19:40:00.000Z"
+              ],
+              [
+                "14:45",
+                "19:40"
+              ]
+            ],
+            [
+              "key",
+              "Enter",
+              "range-edit-end",
+              "19:40",
+              false
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ],
+      "connected": [
+        true,
+        true
+      ]
     }
   ]
 }

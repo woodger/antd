@@ -93,15 +93,33 @@
     if (profile.textarea && event.key === 'Enter') event.preventDefault();
   }
 
+  /** Records the actual editor reached by focus, including a rejected transient move. */
+  function recordFocus(kind: 'focus' | 'blur', event: FocusEvent, { range }: { range: string }) {
+    const editor = event.currentTarget;
+    if (!(editor instanceof HTMLInputElement || editor instanceof HTMLTextAreaElement)) return;
+
+    const related = event.relatedTarget;
+    events.push([kind, range, editor.id, editor.value, related instanceof Element ? related.id : null]);
+  }
+
   const shared = $derived({
     id, open, format, defaultOpen: true, allowClear: false, allowEmpty: profile.allowEmpty,
     disabled: profile.disabled, order: profile.order, needConfirm: profile.needConfirm,
     preserveInvalidOnBlur: profile.preserve,
     components: profile.textarea ? { input: 'textarea' as const } : undefined,
+    renderExtraFooter: profile.panelFocus ? rangeEditorPanelControl : undefined,
+    onFocus: profile.focusEvents ? (event: FocusEvent, info: { range: string }) =>
+      recordFocus('focus', event, info) : undefined,
+    onBlur: profile.focusEvents ? (event: FocusEvent, info: { range: string }) =>
+      recordFocus('blur', event, info) : undefined,
     onChange: change, onCalendarChange: calendarChange, onOpenChange: openChange,
     onKeyDown: keyDown, onOk: () => events.push(['ok'])
   });
 </script>
+
+{#snippet rangeEditorPanelControl()}
+  <button id="range-edit-panel" type="button">Panel control</button>
+{/snippet}
 
 <section id="picker-range-editor-actions">
   <ConfigProvider locale={enUS} {theme}>

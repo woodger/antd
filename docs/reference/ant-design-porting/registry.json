@@ -9691,17 +9691,18 @@
         {
           "id": "range-editor-keyboard-confirmation",
           "title": "Range draft confirmation and the initiating keyboard event",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/RangePickerCore.svelte",
+            "src/lib/picker/range-picker-interaction.engine.ts",
             "tests/browser/fixtures/ant-design-picker-range-editor-actions-capture.mjs",
             "tests/reference/ant-design-picker-range-editor-actions-reference.json",
             "tests/browser/picker/picker-range-editor-actions.spec.ts",
             "docs/reference/components/range-picker.md",
             "docs/reference/components/time-range-picker.md"
           ],
-          "note": "Two matching React 6.6.8 captures cover 32 date, datetime, generated, and clock range profiles. Tab confirms the last parsed draft or an allowed empty endpoint. Enter requires parseable text, and submission checks the full selection. The key reports the initiating text through synchronous replacement, closure, and removal. The Svelte replay clears stale validation when text is replaced. A rejected Tab move from a required empty start restores the empty field in Svelte before focus returns. A controlled closed range can issue a separate open request from the Svelte focus handoff."
+          "note": "Two matching React 6.6.8 captures cover 39 date, datetime, generated, and clock range profiles. Tab confirms the last parsed draft or an allowed empty endpoint. Enter requires parseable text, and submission checks the full selection. The key reports the initiating text through synchronous replacement, closure, and removal. Moves rejected by the active endpoint preserve its draft and validation, including a backward Tab. Focusing a control in the popup keeps the same active draft. An accepted switch restores the formatted date of an unfinished field unless preserveInvalidOnBlur applies. In controlled closed ranges each forced focus transition makes one open request, alongside the fallback open on Enter or a later edit's own request. The Svelte replay clears stale validation when text is replaced."
         },
         {
           "id": "range-editor-validation",
