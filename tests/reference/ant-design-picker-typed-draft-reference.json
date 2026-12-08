@@ -1,0 +1,2471 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "rcPicker": "1.12.2",
+    "viewport": {
+      "width": 1000,
+      "height": 700
+    },
+    "time": "2024-06-19T12:34:56.000Z",
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "id": "date-single-matching",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "2024-01-31"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-01-31"
+          ],
+          "invalid": [
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-single-malformed",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-single-matching-then-malformed",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "2024-01-31"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-start-matching",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "2024-01-31",
+            "2024-11-20"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-01-31",
+            "2024-11-20"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-start-malformed",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "not-a-date",
+            "2024-11-20"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date",
+            "2024-11-20"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-start-matching-then-malformed",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "2024-01-31",
+            "2024-11-20"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date",
+            "2024-11-20"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date",
+            "2024-11-20"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "week-single-matching",
+      "initial": "2024-5th",
+      "frames": [
+        {
+          "fields": [
+            "2024-5th"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-29 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-5th"
+          ],
+          "invalid": [
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-29 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "week-single-malformed",
+      "initial": "2024-5th",
+      "frames": [
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "week-single-matching-then-malformed",
+      "initial": "2024-5th",
+      "frames": [
+        {
+          "fields": [
+            "2024-5th"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-29 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-29 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-29 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "week-start-matching",
+      "initial": "2024-5th",
+      "frames": [
+        {
+          "fields": [
+            "2024-5th",
+            "2024-47th"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-29 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-5th",
+                "2024-47th"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-5th",
+            "2024-47th"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-29 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-5th",
+                "2024-47th"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-5th",
+                "2024-47th"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "week-start-malformed",
+      "initial": "2024-5th",
+      "frames": [
+        {
+          "fields": [
+            "not-a-date",
+            "2024-47th"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date",
+            "2024-47th"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "week-start-matching-then-malformed",
+      "initial": "2024-5th",
+      "frames": [
+        {
+          "fields": [
+            "2024-5th",
+            "2024-47th"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-29 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-5th",
+                "2024-47th"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date",
+            "2024-47th"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-29 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-5th",
+                "2024-47th"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date",
+            "2024-47th"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-29 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-5th",
+                "2024-47th"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-5th",
+                "2024-47th"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "quarter-single-matching",
+      "initial": "2024-Q1",
+      "frames": [
+        {
+          "fields": [
+            "2024-Q1"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-01 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-Q1",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-Q1"
+          ],
+          "invalid": [
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-01 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-Q1",
+              {}
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-Q1",
+              {}
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "quarter-single-malformed",
+      "initial": "2024-Q1",
+      "frames": [
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "quarter-single-matching-then-malformed",
+      "initial": "2024-Q1",
+      "frames": [
+        {
+          "fields": [
+            "2024-Q1"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-01 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-Q1",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-01 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-Q1",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-01 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-Q1",
+              {}
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-Q1",
+              {}
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "quarter-start-matching",
+      "initial": "2024-Q1",
+      "frames": [
+        {
+          "fields": [
+            "2024-Q1",
+            "2024-Q4"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-01 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-Q1",
+            "2024-Q4"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-01 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "quarter-start-malformed",
+      "initial": "2024-Q1",
+      "frames": [
+        {
+          "fields": [
+            "not-a-date",
+            "2024-Q4"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date",
+            "2024-Q4"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "quarter-start-matching-then-malformed",
+      "initial": "2024-Q1",
+      "frames": [
+        {
+          "fields": [
+            "2024-Q1",
+            "2024-Q4"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-01 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date",
+            "2024-Q4"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-01 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "not-a-date",
+            "2024-Q4"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-01 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-end-matching",
+      "initial": "2024-11-20",
+      "frames": [
+        {
+          "fields": [
+            "2024-01-31",
+            "2024-11-20"
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "focused": "typed-draft-end",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "end"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-01-31",
+            "2024-11-20"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "typed-draft-end",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "month-single-matching",
+      "initial": "2024-01",
+      "frames": [
+        {
+          "fields": [
+            "2024-01"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-01 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-01"
+          ],
+          "invalid": [
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-01 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01",
+              {}
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-01",
+              {}
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "year-end-matching",
+      "initial": "2024",
+      "frames": [
+        {
+          "fields": [
+            "2024",
+            "2024"
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "focused": "typed-draft-end",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-01-01 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                }
+              ],
+              [
+                "2024",
+                "2024"
+              ],
+              {
+                "range": "end"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024",
+            "2024"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "typed-draft-end",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-01-01 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                }
+              ],
+              [
+                "2024",
+                "2024"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024",
+                "2024"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-single-confirm",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "2024-01-31"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-01-31"
+          ],
+          "invalid": [
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "quarter-end-confirm",
+      "initial": "2024-Q4",
+      "frames": [
+        {
+          "fields": [
+            "2024-Q1",
+            "2024-Q4"
+          ],
+          "invalid": [
+            false,
+            true
+          ],
+          "focused": "typed-draft-end",
+          "open": true,
+          "confirmDisabled": true,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-10-01 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "end"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-Q1",
+            "2024-Q4"
+          ],
+          "invalid": [
+            false,
+            false
+          ],
+          "focused": "typed-draft-end",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-10-01 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 16:37:59.456",
+                  "originalStart": true,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-Q1",
+                "2024-Q4"
+              ],
+              {
+                "range": "end"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-single-outside",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "2024-01-31"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-01-31"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-outside",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-start-outside",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "2024-01-31",
+            "2024-11-20"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "start"
+              }
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-01-31",
+            "2024-11-20"
+          ],
+          "invalid": [
+            true,
+            false
+          ],
+          "focused": "typed-draft-outside",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              [
+                {
+                  "text": "2024-01-31 00:00:00.000",
+                  "originalStart": false,
+                  "originalEnd": false
+                },
+                {
+                  "text": "2024-11-20 09:12:34.567",
+                  "originalStart": false,
+                  "originalEnd": true
+                }
+              ],
+              [
+                "2024-01-31",
+                "2024-11-20"
+              ],
+              {
+                "range": "start"
+              }
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "date-single-enter",
+      "initial": "2024-01-31",
+      "frames": [
+        {
+          "fields": [
+            "2024-01-31"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-01-31"
+          ],
+          "invalid": [
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-01-31",
+              {}
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    {
+      "id": "week-single-enter",
+      "initial": "2024-5th",
+      "frames": [
+        {
+          "fields": [
+            "2024-5th"
+          ],
+          "invalid": [
+            true
+          ],
+          "focused": "typed-draft-start",
+          "open": true,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-29 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ]
+          ]
+        },
+        {
+          "fields": [
+            "2024-5th"
+          ],
+          "invalid": [
+            false
+          ],
+          "focused": "typed-draft-start",
+          "open": false,
+          "confirmDisabled": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-29 00:00:00.000",
+                "originalStart": false,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "calendar",
+              {
+                "text": "2024-01-31 16:37:59.456",
+                "originalStart": true,
+                "originalEnd": false
+              },
+              "2024-5th",
+              {}
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    }
+  ]
+}

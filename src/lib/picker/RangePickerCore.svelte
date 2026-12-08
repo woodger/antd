@@ -285,7 +285,7 @@
     flushSubmit: submitField,
     resetValue: index => {
       if (index === undefined) {
-        changeCalendar(committed);
+        changeCalendar(committed, escapeEditors ? 'esc' : undefined);
         submit = [...committed];
       }
       else {
@@ -1000,10 +1000,19 @@
       const nextTexts: [string, string] = [...texts];
       const nextParsedInputs: typeof parsedInputs = [...parsedInputs];
       for (const index of [0, 1]) {
-        if (!sameDate(calendar[index], next[index])) {
-          nextTexts[index] = formatPicker(next[index], lang.locale, formats);
-          nextParsedInputs[index] = undefined;
+        const previous = calendar[index];
+        if (sameDate(previous, next[index])) {
+          continue;
         }
+
+        const formatted = formatPicker(next[index], lang.locale, formats);
+        // Escape retains an unfinished edit when the calendar's display stays the same.
+        if (source === 'esc' && !time && !readOnly && parsedInputs[index] === null
+          && formatted === formatPicker(previous, lang.locale, formats)) {
+          continue;
+        }
+        nextTexts[index] = formatted;
+        nextParsedInputs[index] = undefined;
       }
       calendar = [...next];
       texts = nextTexts;
@@ -1418,14 +1427,7 @@
 
   /** Separates unfinished typing from a parsed date rejected by the selection rules. */
   function hasUnparsedEditorText(index: number) {
-    const text = texts[index];
-    if (text === '') {
-      return true;
-    }
-    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      return parsedInputs[index] === null;
-    }
-    return parseFieldInput(text, calendar[index]) === null;
+    return texts[index] === '' || parsedInputs[index] === null;
   }
 
   /** A portaled panel and the two editors share the focus boundary. */
@@ -1750,24 +1752,17 @@
     return parse(text, locale, formats, boundary);
   }
 
-  function inputReference() {
-    return picker === 'date' || picker === 'quarter' || picker === 'week' ? undefined : from();
-  }
-
-  /** Retains the active endpoint, date rules, and publication from the last rendered range. */
+  /** Retains the active endpoint and publication from the last rendered range. */
   function captureInputDraft() {
     void revision;
     const clock = Boolean(time);
     return {
       values: calendar,
       endpoint: interaction.currentIndex,
-      blocked,
-      picker,
+      clock,
       compare: clock ? timePickerSameValue : dates.sameValue,
       locale: lang.locale,
       formats,
-      rules: clock ? undefined : retainRangeRestrictions().calendar,
-      reference: clock ? undefined : inputReference(),
       notify: onCalendarChange?.bind(callbackOwner)
     };
   }
@@ -1775,19 +1770,11 @@
   /** An input that started opening can still report its draft after the owner removes it. */
   function completeRemovedInputDraft(index: number, next: DateType | null) {
     const state = committedInputDraft;
-    if (!next || state.endpoint !== null && state.endpoint !== index
+    if (!next || !state.clock && !fields.isValidate(next)
+      || state.endpoint !== null && state.endpoint !== index
       || state.compare(state.values[index], next)) {
       return;
     }
-    if (state.rules && (
-      crossesLockedBoundary(next, index, state.picker,
-        state.values[index ^ 1], state.blocked[index ^ 1], state.locale)
-      || invalidCalendarDate(next, index, state.reference, state.picker,
-        state.picker === 'date', state.rules)
-    )) {
-      return;
-    }
-
     const pair: RangePickerValue<DateType> = [...state.values];
     pair[index] = next;
     state.notify?.(pair, dateTexts(pair, state), { range: index === 0 ? 'start' : 'end' });
@@ -1817,26 +1804,15 @@
       return;
     }
 
-    const next = !time && picker === 'date' && parsed && current
-      && timePickerSameValue(parsed, current) ? current : parsed;
-    if (time) {
-      setParsedInput(index, text === '' ? undefined : next);
-      send(index, 'input', next ?? undefined);
-      return;
-    }
-    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      setParsedInput(index, next);
-    }
-    const reference = inputReference();
-    if (next && !invalid(next, index, reference, picker, picker === 'date')) {
-      send(index, 'input', next);
-      if (!destroyed && picker === 'date') {
-        const defaultPanel = endpointPanelDate(defaultPickerValue, index);
-        if (!defaultPanel) syncPanel(index, 'reset', false, next);
-      }
-    }
-    else {
-      send(index, 'input');
+    const candidate = !time && parsed && !fields.isValidate(parsed) ? null : parsed;
+    const next = !time && picker === 'date' && candidate && current
+      && timePickerSameValue(candidate, current) ? current : candidate;
+    setParsedInput(index, time && text === '' ? undefined : next);
+    // Endpoint restrictions decide submission, while the draft follows the parsed text.
+    send(index, 'input', next ?? undefined);
+    if (!destroyed && !time && next && picker === 'date') {
+      const defaultPanel = endpointPanelDate(defaultPickerValue, index);
+      if (!defaultPanel) syncPanel(index, 'reset', false, next);
     }
   }
   /** An owner can replace one date while the adjacent editor still has a draft. */
@@ -1890,22 +1866,18 @@
       const value = calendar[index];
       return parsedInputs[index] === null || !!value && timeRangeInvalid(value, time, clock, index);
     }
-    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      const typed = parsedInputs[index];
-      const candidate = typed === undefined ? calendar[index] : typed;
-      return !readOnly && !!texts[index]
-        && (!candidate || invalid(candidate, index, undefined, picker, true));
+    if (readOnly || !texts[index]) {
+      return false;
     }
-    return !readOnly
-      && Boolean(
-        texts[index]
-        && (!parsePicker(texts[index], lang.locale, formats)
-          || invalid(
-            parsePicker(texts[index], lang.locale, formats)!,
-            index,
-            from()
-          ))
-      );
+    const typed = parsedInputs[index];
+    const candidate = typed === undefined ? calendar[index] : typed;
+    if (!candidate) {
+      return true;
+    }
+
+    const typeOnly = picker === 'date' || picker === 'quarter' || picker === 'week';
+    const reference = typeOnly ? undefined : from();
+    return invalid(candidate, index, reference, picker, typeOnly);
   }
 
   /** Reports restrictions on the selected endpoint without parsing a read-only label. */

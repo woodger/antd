@@ -77,6 +77,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Complete Today and Now submissions across synchronous picker owner updates.
 - Format invalid picker drafts through the adapter and keep calendars usable while rejecting invalid enabled range endpoints.
 - Report invalid dates in read-only picker fields, including when custom formatting displays an empty string.
+- Report typed calendar drafts before selection validation and restore the accepted date when Escape cancels a parsed edit.
 - Keep a range preview visible when the owner keeps a controlled picker open after a close request.
 - Apply the ConfigProvider CSP nonce to Tour scroll locks and update it during an open tour.
 - Keep Upload error tooltips next to their file rows, including custom `itemRender` wrappers.

@@ -291,9 +291,8 @@
   );
   let dirty = $state(false);
   let invalidTimeInput = $state(false);
-  // Closing can settle the draft while the editor still holds the typed date text.
-  let hasTypedDateText = $state(false);
-  let parsedDateInput = $state.raw<DateType | null>(null);
+  // Undefined means formatted calendar text, and null means an unsuccessful parse.
+  let parsedDateInput = $state.raw<DateType | null | undefined>(undefined);
   let draftSource = $state<'input' | 'panel'>('input');
   let focused = $state(false);
   let nativeInput = $state<HTMLInputElement>();
@@ -318,10 +317,11 @@
   let alignedPlacement = $state<string>();
   let popupPlacement = $derived(shown ? alignedPlacement
     : `bottom${actualPlacement.endsWith('Right') ? 'Right' : 'Left'}`);
+  let dateEditorValue = $derived(parsedDateInput === undefined ? draft : parsedDateInput);
   let invalid = $derived(
     time
       ? !!draft && !valid(draft) || invalidTimeInput
-      : !readOnly && text !== '' && !valid(dateEditorValidationValue())
+      : !readOnly && text !== '' && !valid(dateEditorValue)
   );
   // A read-only formatter can hide the text of an invalid date.
   let reportedInvalid = $derived(!time && readOnly ? draft !== null && !valid(draft) : invalid);
@@ -762,14 +762,6 @@
       if (!time) resetDateEditor();
     }
   });
-  /** Keeps the original adapter value when the editor shows a formatted calendar date. */
-  function dateEditorValidationValue() {
-    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      return hasTypedDateText ? parsedDateInput : draft;
-    }
-    return parsePicker(text, actualLocale.locale, formats);
-  }
-
   function valid(next: DateType | null) {
     return Boolean(next && fields.isValidate(next) && selectionIsAllowed(next, validationRules()));
   }
@@ -864,7 +856,7 @@
   /** Formatted text returns validation to the calendar value. */
   function setFormattedText(next: string) {
     text = next;
-    hasTypedDateText = false;
+    parsedDateInput = undefined;
     invalidTimeInput = false;
   }
 
@@ -957,20 +949,26 @@
       dateSelectionInteraction.trigger(0, 'popupClose');
       return;
     }
-    // Tab can finish the interaction while moving focus to the internal clear button.
-    if (!dirty || dateSelectionInteraction.currentIndex === null) {
+    const fieldCompleted = dateSelectionInteraction.currentIndex === null;
+    // Tab can move to the internal clear button while retaining unparsed text.
+    if (!dirty || fieldCompleted && parsedDateInput == null) {
       dateSelectionInteraction.reset();
+      return;
+    }
+    if (fieldCompleted) {
+      // An explicit submission can close the panel even when the typed date was rejected.
+      dateSelectionInteraction.trigger(0, 'popupClose');
       return;
     }
 
     const retainText = preserveInvalidOnBlur && draftSource === 'input'
       && formatPicker(draft, actualLocale.locale, formats) === formattedDateValue;
     const rawText = text;
-    const retainedTypedDateText = hasTypedDateText;
+    const retainedParse = parsedDateInput;
     dateSelectionInteraction.trigger(0, 'popupClose', undefined, submitClosedDraft);
     if (!destroyed && retainText) {
       text = rawText;
-      hasTypedDateText = retainedTypedDateText;
+      parsedDateInput = retainedParse;
     }
   }
   /** Single-value confirmation replaces the accepted list with one date. */
@@ -1543,7 +1541,6 @@
       compare,
       locale: actualLocale.locale,
       formats,
-      restrictions: time ? undefined : validationRules(),
       notify: onCalendarChange?.bind(callbackOwner)
     };
   }
@@ -1554,10 +1551,6 @@
     if (!next || !fields.isValidate(next) || state.compare(state.previous, next)) {
       return;
     }
-    if (state.restrictions && !selectionIsAllowed(next, state.restrictions)) {
-      return;
-    }
-
     state.notify?.(next, formatPicker(next, state.locale, state.formats), { source: state.source });
   }
 
@@ -1585,21 +1578,25 @@
       timeInteraction.trigger(0, 'input', parsed && fields.isValidate(parsed) ? [parsed] : undefined);
       return;
     }
-    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      parsedDateInput = parsed;
-      hasTypedDateText = true;
+    if (!parsed || !fields.isValidate(parsed)) {
+      parsedDateInput = null;
+      return;
     }
-    if (parsed && valid(parsed)) {
-      setDraft(parsed, 'date');
-      if (destroyed) {
-        return;
-      }
 
-      if (firstFormat !== inputFormats[0] || actualLocale.locale !== inputLocale) {
-        setFormattedText(formatPicker(draft, actualLocale.locale, formats));
-      }
-      if (picker === 'date' && !defaultPickerValue) internalPanel = parsed;
+    const sameDate = dates.sameValue(parsed, draft);
+    parsedDateInput = sameDate ? draft : parsed;
+    // The calendar keeps a parsed draft until selection rules are checked at submission.
+    if (!sameDate) {
+      setDraft(parsed, 'date');
     }
+    if (destroyed) {
+      return;
+    }
+
+    if (firstFormat !== inputFormats[0] || actualLocale.locale !== inputLocale) {
+      setFormattedText(formatPicker(draft, actualLocale.locale, formats));
+    }
+    if (picker === 'date' && !defaultPickerValue) internalPanel = parsed;
   }
   function recordInputText(next: string) {
     if (!time) {
@@ -1607,7 +1604,7 @@
       dateSelectionInteraction.trigger(0, 'input');
     }
     text = next;
-    hasTypedDateText = false;
+    parsedDateInput = undefined;
     dirty = true;
     draftSource = 'input';
   }
@@ -1724,7 +1721,7 @@
 
     // A synchronous owner update during rollback can render before the key is reported.
     const previousEscape = escapeEditor;
-    const calendarText = !time && draftSource === 'input' && !readOnly
+    const calendarText = !time && draftSource === 'input' && !readOnly && parsedDateInput === null
       ? formatPicker(draft, actualLocale.locale, formats) : undefined;
     escapeEditor = previousEscape ?? { text: displayText, invalid: reportedInvalid, calendarText };
     try {
@@ -1780,15 +1777,17 @@
     }
 
     const typed = dirty && draftSource === 'input' && text !== '';
-    if (typed && (picker === 'date' || picker === 'quarter' || picker === 'week')) {
-      if (!parsedDateInput || picker === 'date' && invalid) {
-        return;
-      }
+    if (typed && parsedDateInput === null) {
+      return;
     }
 
     const next = text ? draft : null;
     if (!text || valid(next)) {
       commit(next);
+      requestOpen(false);
+    }
+    else if (typed && parsedDateInput) {
+      dateSelectionInteraction.reset();
       requestOpen(false);
     }
   }

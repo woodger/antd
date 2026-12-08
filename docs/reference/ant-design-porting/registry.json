@@ -9630,6 +9630,22 @@
           "note": "Two matching React captures cover 171 profiles with native focus, outside pointer dismissal, and a return of focus within the same frame. Outside dismissal requests closure after blur, and an actual close settles the current draft. The replay records controlled visibility, callback revision, owner removal, invalid text, masks, and editor identity. Scalar DatePicker events retain their public source field."
         },
         {
+          "id": "typed-calendar-draft",
+          "title": "Parsed calendar drafts and validation on dismissal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/fixtures/ant-design-picker-typed-draft-capture.mjs",
+            "tests/reference/ant-design-picker-typed-draft-reference.json",
+            "tests/browser/picker/picker-typed-draft.spec.ts",
+            "tests/browser/picker/date-picker-quarter-validation.spec.ts",
+            "tests/browser/picker/date-picker-week-validation.spec.ts"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures compare 27 profiles across date, week, quarter, month, and year. Constraints reject submission while the parsed date still reaches onCalendarChange and disables confirmation. Escape restores the original date and clears the old error even when the field displays the same text. An unparsed edit persists under the original formatting and focus rules. A failed Enter submission in a single editor closes before the rollback, while outside dismissal preserves the rejected draft. Captures include hidden time, endpoint identity, focus, and order of calendar and open events. Scalar Svelte callbacks retain their public source argument."
+        },
+        {
           "id": "range-editor-validation",
           "title": "Validation of preserved date range text",
           "state": "supported",
@@ -9644,7 +9660,7 @@
             "tests/browser/picker/picker-keyboard.spec.ts",
             "docs/reference/components/range-picker.md"
           ],
-          "note": "Two identical Ant Design 6.6.8 captures cover 4 profiles and 14 frames. Both endpoints keep their invalid text and aria-invalid across Escape, reopen, and outside blur with preserveInvalidOnBlur enabled. Neither editor submits the invalid input. In React, the old error also remains after switching endpoints restores valid text or the controlled range supplies a new value. Svelte validates the restored or replaced date and clears the old editor error. Two identical captures of range Escape cover 13 calendar and clock profiles with 89 frames. They verify both editor states during synchronous owner updates, incomplete text staying in the focused date editor after Escape even after the range was previously confirmed, and independent synchronization of replaced controlled endpoints. Enter leaves a retained blank editor open after reopening. With an allowed empty start, React 6.6.8 confirms on Tab or on Enter while a date preview is visible. Both requests publish a null start with an empty formatted string. The browser tests control the pointer and assert both confirmation paths. In the default blur mode, Escape still restores parsed dates rejected by the selection rules, including week bounds."
+          "note": "Two identical Ant Design 6.6.8 captures cover 4 profiles and 14 frames. Both endpoints keep their invalid text and aria-invalid across Escape, reopen, and outside blur with preserveInvalidOnBlur enabled. Neither editor submits the invalid input. In React, the old error also remains after switching endpoints restores valid text or the controlled range supplies a new value. Svelte validates the restored or replaced date and clears the old editor error. Two identical captures of range Escape cover 13 calendar and clock profiles with 89 frames. They verify both editor states during synchronous owner updates, incomplete text staying in the focused date editor after Escape even after the range was previously confirmed, and independent synchronization of replaced controlled endpoints. Enter leaves a retained blank editor open after reopening. With an allowed empty start, React 6.6.8 confirms on Tab or on Enter while a date preview is visible. Both requests publish a null start with an empty formatted string. The browser tests control the pointer and assert both confirmation paths. Escape restores accepted dates after parsed edits, including week bounds."
         },
         {
           "id": "authored-panel-pointer-focus",

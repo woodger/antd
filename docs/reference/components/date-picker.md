@@ -97,9 +97,11 @@ before `onKeyDown`. Tab from an untouched editor keeps the panel available in
 the tab order as focus moves inside the picker. Escape rolls back the calendar,
 reports the key with the draft text and its validation still in the editor, and
 requests closure. If rollback leaves the same formatted value, the focused field
-keeps its raw text. A retained empty or invalid draft is ineligible for Enter
-confirmation. On blur, `preserveInvalidOnBlur` controls whether to keep the raw
-text. The editor can confirm typed text while `open={false}` holds the panel closed.
+keeps empty or unparsed text. After a parsed edit, Escape restores the accepted
+date and its validation even when both dates format to the same text. A retained
+empty or invalid edit stays ineligible for Enter confirmation. On blur,
+`preserveInvalidOnBlur` controls whether to keep the raw text. The editor can
+confirm typed text while `open={false}` holds the panel closed.
 
 `event.preventDefault()` in `onKeyDown` can cancel opening with Enter from a
 closed single picker and moving to the native panel with ArrowDown. The
@@ -285,6 +287,11 @@ use the current format. An editor removed during opening can still report
 the draft through its last committed handler. When a mask produces a
 valid draft, the calendar callback precedes the open request.
 [Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
+
+A parsed date reaches `onCalendarChange` even when selection rules reject it.
+Only an allowed value can reach `onChange`. When Enter rejects a parsed edit,
+the single picker requests closure and restores the accepted date on close.
+[Typed draft measurements](../../../tests/reference/ant-design-picker-typed-draft-reference.json)
 
 The input's intrinsic size reserves room for the first format, with a
 minimum of 10 characters for calendar fields or 8 for time fields. Both

@@ -146,10 +146,12 @@ editor restores the selected date unless `preserveInvalidOnBlur` is
 enabled. The clear button still clears the selected range.
 [Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
 
-When Escape closes the calendar, a focused empty or unparsed field keeps its
-text and validation if the formatted date stays the same. With the default
-blur behavior, a parsed date rejected by the selection rules restores the
-accepted date on close. `preserveInvalidOnBlur` keeps the raw text after blur.
+Parsed endpoints reach `onCalendarChange`. The range checks selection rules
+before sending `onChange`. Escape restores the accepted date of a parsed edit.
+A focused empty or unparsed field keeps its text and validation if the calendar
+date still formats to the same text. `preserveInvalidOnBlur` keeps the raw text
+after blur. [Typed draft measurements](../../../tests/reference/ant-design-picker-typed-draft-reference.json)
+
 Each endpoint is validated independently. When the owner supplies a new pair,
 an endpoint whose formatted date stays the same keeps its draft. Restoring or
 replacing invalid text with a valid date clears its editor error. React 6.6.8

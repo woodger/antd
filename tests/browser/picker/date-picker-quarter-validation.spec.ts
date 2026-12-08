@@ -68,6 +68,11 @@ for (const kind of ['single', 'range'] as const) {
     }
     await input.press('Escape');
 
+    await expect(popup).toHaveCount(0);
+    await expect(input).toHaveValue('not-a-quarter');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+
+    await page.locator('[data-quarter-validation-read]').focus();
     await expect(input).toHaveValue('2024-Q1');
     await expect(input).not.toHaveAttribute('aria-invalid', 'true');
     const after = await read();
