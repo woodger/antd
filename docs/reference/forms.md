@@ -78,7 +78,10 @@ form.getFieldValue('profile'); // { name: 'Irina', city: 'Omsk' }
 `setFieldsValue` recursively merges plain objects, so updating the city preserves
 the name. It replaces arrays in full. Read values through `values` and `errors`.
 When a value changes, `setFieldValue` clears errors and warnings for that field
-and its descendants. `setFieldsValue` clears messages for affected fields.
+and its descendants. `setFieldsValue` clears messages for paths whose values
+change or are explicitly supplied, including `undefined`. Unchanged object and
+array fields keep their messages when omitted from the update.
+[React observations](../../tests/reference/ant-design-form-merge-metadata-reference.json)
 
 `FormItem.name` accepts a string, number, or array of path segments, such as
 `['users', 0, 'name']`. The string `"user.name"` represents one key. When an

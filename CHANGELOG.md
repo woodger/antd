@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Restore TreeSelect expansion and reload eligible branches when controlled keys are released.
 - Clear Cascader loading when a lazy option becomes an inferred leaf.
 - Preserve the initiating Cascader row action through synchronous `loadData` updates.
+- Preserve Form errors and warnings on unchanged fields during partial value merges.
 
 ## [0.1.6]
 

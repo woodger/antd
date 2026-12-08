@@ -1511,15 +1511,17 @@ export function createForm<Values extends FormValues>({
 
       for (const field of fields) {
         const path = fieldPath(field);
-        if (!sameFormValue(getFormValue(values, path), getFormValue(merged, path))) {
+        const previousValue = getFormValue(values, path);
+        const mergedValue = getFormValue(merged, path);
+        const changed = !sameFormValue(previousValue, mergedValue);
+
+        if (changed) {
           field.dirty = true;
           field.validated = true;
         }
 
         const provided = hasFormValue(next, path);
-
-        if (!Object.is(getFormValue(values, path), getFormValue(merged, path))
-          || provided) {
+        if (changed || provided) {
           clearField(field);
         }
       }

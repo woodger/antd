@@ -11180,6 +11180,22 @@
           "note": "Записи применяются по порядку, без автоматической validation; value отличается от отсутствующего свойства, включая явный undefined. Сохраняются непереданные errors/warnings/touched, повторные записи заменяют только заданные свойства. Metadata работает для UI bindings и прежних модельных rules; неизвестный путь обновляет store, но не создаёт metadata. Пустые/undefined errors и warnings очищают сообщения; явный validating заменяет управление metadata ожидающего validator, validated остаётся вычисляемым. Validation без rules сохраняет ручные сообщения/validating и не блокируется ими; обычная проверка с rules заменяет временные сообщения. Legacy errors-проекция с пустыми root keys, touched/triggers остальных setters и копирование caller values сохранены. Защита snapshot строже source: изменение value отменяет старую UI validation, поздний ответ не заменяет свежие сообщения. Подтверждённые дефекты неизменённого UMD с поздней ошибкой прежнего value и undefined touched metadata записаны в observations; optional undefined flags нормализуются в false. Native values/FormData, доступное описание ошибок, фокус/выделение, numeric/string paths, reset/remount и source lifecycle покрыты 22 UMD-состояниями и отдельными наблюдениями."
         },
         {
+          "id": "bulk-value-metadata",
+          "title": "SetFieldsValue preserves messages for unchanged fields",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/form.model.svelte.ts",
+            "src/lib/form/form.model.test.ts",
+            "tests/reference/ant-design-form-merge-metadata-reference.json",
+            "tests/browser/fixtures/ant-design-form-merge-metadata-capture.mjs",
+            "tests/browser/fixtures/FormMergeMetadataFixtures.svelte",
+            "tests/browser/form/form-merge-metadata-driver.ts",
+            "tests/browser/form/form-merge-metadata.spec.ts"
+          ],
+          "note": "Two matching captures of Ant Design 6.6.8 confirm that an unrelated write, nested update, array replacement, and empty merge clear messages only on changed registered paths. Svelte retains its reset for explicitly supplied paths, including own undefined. Programmatic writes remain silent to onValuesChange and onFieldsChange."
+        },
+        {
           "id": "selective-reset",
           "title": "ResetFields: точные пути, начальные значения и lifecycle controls",
           "state": "supported",

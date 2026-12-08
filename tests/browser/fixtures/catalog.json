@@ -209,6 +209,11 @@
     "root": "form-get-fields-value-fixture"
   },
   {
+    "id": "form-merge-metadata",
+    "module": "./FormMergeMetadataFixtures.svelte",
+    "root": "form-merge-metadata-fixture"
+  },
+  {
     "id": "form-events",
     "module": "./FormEventsFixtures.svelte",
     "root": "form-events-fixture"
