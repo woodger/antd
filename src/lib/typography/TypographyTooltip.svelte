@@ -3,18 +3,13 @@
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
-  import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { isContentRenderer } from '../render-content.engine';
-  import {
-    getTooltipActions, getTooltipArrow, getTooltipDefaultPlacements, getTooltipDelay,
-    getTooltipPlacementConfig
-  } from '../tooltip/tooltip.engine';
+  import { getTooltipActions, getTooltipDelay } from '../tooltip/tooltip.engine';
+  import { hasTooltipSemanticCallbacks, prepareTooltipSemantics } from '../tooltip/tooltip-semantic.engine';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
   import type { TypographyContent as Content } from './typography.types';
-  import type {
-    TooltipContent, TooltipProps, TooltipSemanticProps, TooltipTrigger
-  } from '../tooltip/tooltip.types';
+  import type { TooltipContent, TooltipProps, TooltipTrigger } from '../tooltip/tooltip.types';
   import type { ContentRenderer } from '../types';
 
   let { target, title, enabled, options = {} }: {
@@ -60,31 +55,8 @@
     mouseEnterDelay: enterDelay,
     mouseLeaveDelay: leaveDelay
   });
-  const builtinPlacements = $derived.by(() => {
-    if (options.builtinPlacements) {
-      return options.builtinPlacements;
-    }
-    const arrow = getTooltipArrow(options.arrow, config.tooltip?.arrow);
-    const source = getTooltipPlacementConfig(arrow, designTokens.state.token);
-    return getTooltipDefaultPlacements(source, options.autoAdjustOverflow);
-  });
-  const preparedSemantics = $derived.by(() => {
-    const inherited = config.tooltip;
-    if (typeof options.classNames !== 'function' && typeof options.styles !== 'function'
-      && typeof inherited?.classNames !== 'function' && typeof inherited?.styles !== 'function') {
-      return undefined;
-    }
-
-    const resolved: TooltipSemanticProps = {
-      ...semanticProps,
-      getPopupContainer: options.getPopupContainer || options.getTooltipContainer
-        || config.getPopupContainer,
-      destroyOnHidden: options.destroyOnHidden ?? false,
-      builtinPlacements
-    };
-    const slots = getOverlaySemantics(inherited, resolved.classNames, resolved.styles, resolved);
-    return { ...slots, builtinPlacements };
-  });
+  const preparedSemantics = $derived(hasTooltipSemanticCallbacks(options, config.tooltip)
+    ? prepareTooltipSemantics(semanticProps, config, designTokens.state.token) : undefined);
   // Prepare the producer and semantic slots before any popup DOM, including during SSR.
   let panel = $derived({ mounted, title: resolvedTitle, semantics: preparedSemantics });
 

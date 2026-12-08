@@ -54,6 +54,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Match Typography tooltip placement in clipped and transformed popup containers.
 - Close Typography ellipsis tooltips when the owner releases the controlled `open` value.
 - Prepare Typography tooltip semantics before opening and pass the authored `title` and `overlay` to callbacks.
+- Prepare Table and Menu tooltip semantics before opening and support `overlay` on sort hints.
 
 ## [0.1.6]
 

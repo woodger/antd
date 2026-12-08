@@ -16,16 +16,14 @@
 
   let localOpen = $state(untrack(() => options?.defaultOpen ?? false));
   const open = $derived(!disabled && (options?.open ?? localOpen));
-  const popupProps = $derived.by(() => {
-    const { target, ...props } = options ?? {};
-    return { title: description, ...props };
-  });
+  const popupProps = $derived({ title: description, ...options });
 
   provideTooltipAnchor({
     element: () => anchor,
     enabled: () => !disabled,
     connectClick: handler => connectClick(handler),
-    get connectDescription() { return connectDescription; }
+    get connectDescription() { return connectDescription; },
+    getSemanticProps: () => ({ open: options?.open })
   });
 
   $effect.pre(() => {

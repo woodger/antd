@@ -1,9 +1,8 @@
 import type { ZIndexLayer } from '../popup/z-index-context.svelte';
 import type { PopupPoint } from '../popup/popup-geometry.dom';
-import type { CSSStyle } from '../style/inline-style.types';
+import type { PreparedTooltipSemantics } from './tooltip-semantic.engine';
 import type {
-  AdjustOverflow, TooltipArrow, TooltipColor, TooltipContent, TooltipPlacement, TooltipProps,
-  TooltipSemanticProps, TooltipSlots
+  AdjustOverflow, TooltipArrow, TooltipColor, TooltipContent, TooltipPlacement, TooltipProps
 } from './tooltip.types';
 
 /** Entrances Tooltip and its built-in options. */
@@ -38,11 +37,7 @@ export interface TooltipPopupProps {
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
   semanticProps?: Omit<TooltipProps, 'children'>;
   /** A lazy owner can resolve the callback results before the surface exists. */
-  preparedSemantics?: {
-    classNames: TooltipSlots;
-    styles: TooltipSlots<CSSStyle>;
-    builtinPlacements: TooltipSemanticProps['builtinPlacements'];
-  };
+  preparedSemantics?: PreparedTooltipSemantics;
   ownerClassName?: string;
   sourceAnchor?: boolean;
   /** Use upstream placement when a separate tooltip has a configured popup container. */

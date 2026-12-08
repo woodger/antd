@@ -1,11 +1,14 @@
 <script module lang="ts">
   import { getContext, setContext } from 'svelte';
+  import type { TooltipProps } from './tooltip.types';
 
   interface TooltipAnchor {
     element: () => HTMLElement | undefined;
     enabled: () => boolean;
     connectClick: (handler: (event: MouseEvent) => void) => () => void;
     connectDescription?: (id: string) => () => void;
+    /** Supplies authored values when the anchor owner passes effective visibility or content. */
+    getSemanticProps?: () => Pick<TooltipProps, 'open' | 'overlay'>;
   }
 
   const anchorKey = Symbol('tooltip-anchor');
@@ -22,7 +25,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { isContentRenderer } from '../render-content.engine';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
@@ -32,7 +35,8 @@
     getTooltipDelay,
     hasTooltipContent
   } from './tooltip.engine';
-  import type { TooltipProps, TooltipRef, TooltipTrigger } from './tooltip.types';
+  import { hasTooltipSemanticCallbacks, prepareTooltipSemantics } from './tooltip-semantic.engine';
+  import type { TooltipRef, TooltipTrigger } from './tooltip.types';
   import TooltipPopup from './TooltipPopup.svelte';
 
   let {
@@ -59,6 +63,7 @@
   } = $derived(props);
 
   const config = useConfig();
+  const designTokens = useDesignTokenContext();
   const runtimeStyles = useRuntimeStyles();
   const layer = useZIndex('container', () => props.zIndex);
   provideZIndex(() => layer.contextZIndex);
@@ -110,11 +115,22 @@
   const describe = $derived(anchor && (!external || visible)
     ? external?.connectDescription ?? anchor : undefined);
   let popupVisited = $state(false);
+  const semanticProps = $derived({
+    ...props,
+    open: providedOpen,
+    ...external?.getSemanticProps?.(),
+    trigger: resolvedTrigger,
+    mouseEnterDelay: enterDelay,
+    mouseLeaveDelay: leaveDelay
+  });
+  const preparedSemantics = $derived(external && hasTooltipSemanticCallbacks(props, config.tooltip)
+    ? prepareTooltipSemantics(semanticProps, config, designTokens.state.token) : undefined);
   const popupContent = $derived.by(() => {
-    // React prepares the data while closed. The popup controls when to display the result.
+    // Prepare external content and slots even when the owner keeps its popup unmounted.
     const title = content;
+    const semantics = preparedSemantics;
     const shouldMount = !external || props.forceRender || visible || popupVisited;
-    return shouldMount ? { title } : undefined;
+    return shouldMount ? { title, semantics } : undefined;
   });
 
   $effect.pre(() => {
@@ -399,6 +415,5 @@
   outsideEvents={actionOverrides ? 'mouse' : undefined}
   zIndexLayer={layer}
   {runtimeStyles}
-  semanticProps={{ ...props, open: providedOpen, trigger: resolvedTrigger,
-    mouseEnterDelay: enterDelay, mouseLeaveDelay: leaveDelay }}
+  {semanticProps} preparedSemantics={popupContent.semantics}
   onDismiss={dismiss} onHoverChange={handlePopupHover} />{/if}

@@ -102,7 +102,7 @@ export type TableSorterTooltipTarget = 'full-header' | 'sorter-icon';
 
 /** Built-in Tooltip uses a sorting button or its decorative icon. */
 export interface TableSorterTooltipProps
-  extends Omit<TooltipProps, 'children' | 'overlay' | 'class' | 'style'> {
+  extends Omit<TooltipProps, 'children' | 'class' | 'style'> {
   /** @defaultValue 'full-header' */
   target?: TableSorterTooltipTarget;
 }

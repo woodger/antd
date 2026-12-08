@@ -1,10 +1,12 @@
 <script lang="ts">
   // Owns the row node, its focus, and the lifetime of its tooltip.
   import { on } from 'svelte/events';
+  import { useConfig } from '../config-provider/config-context';
   import { hasMenuExtra, isMenuIconRenderer, menuItem, type MenuEntry } from './menu.engine';
   import { useMenu } from './menu-context';
   import { getDropdownCommandAttributes, isDropdownMenuKey } from '../dropdown/dropdown.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { hasTooltipSemanticCallbacks } from '../tooltip/tooltip-semantic.engine';
   import MenuItemTooltip from './MenuItemTooltip.svelte';
   import RenderContent from '../RenderContent.svelte';
 
@@ -15,6 +17,7 @@
     inactive: boolean;
   } = $props();
   const context = useMenu();
+  const config = useConfig();
   const dropdown = context.dropdown;
   let element = $state<HTMLElement>();
   const item = $derived(menuItem(entry));
@@ -78,6 +81,7 @@
   });
 
   const tooltip = $derived(context.tooltip || undefined);
+  const needsTooltipSemantics = $derived(hasTooltipSemanticCallbacks(tooltip, config.tooltip));
   const showTooltip = $derived(!locked && context.tooltip !== false
     && (context.tooltipCollapsed || Boolean(tooltip?.forceRender)));
   let tooltipMounted = $state(false);
@@ -236,7 +240,8 @@
     {#if typeof trailingIcon === 'function'}{@render trailingIcon(info)}
     {:else}<RenderContent value={trailingIcon.render(info)} />{/if}
   {:else if Array.isArray(trailingIcon)}<RenderContent value={trailingIcon} />
-  {:else if trailingIcon && typeof trailingIcon !== 'boolean'}{trailingIcon}{/if}{#if !locked && context.tooltip !== false && (showTooltip || tooltipMounted)}
+  {:else if trailingIcon && typeof trailingIcon !== 'boolean'}{trailingIcon}{/if}{#if !locked
+    && context.tooltip !== false && (showTooltip || tooltipMounted || needsTooltipSemantics)}
   <MenuItemTooltip {element} {item} firstLevel={!entry.parent} {connectClick} />
 {/if}
 {/snippet}

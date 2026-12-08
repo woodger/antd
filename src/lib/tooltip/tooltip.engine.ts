@@ -94,10 +94,12 @@ export function getTooltipArrow(arrow?: TooltipArrow, contextArrow?: TooltipArro
   return { ...context, ...config, show: config.show ?? context.show ?? true };
 }
 
+export type TooltipPlacementTokens = Pick<AliasToken, 'sizePopupArrow' | 'marginXXS' | 'borderRadius'>;
+
 /** Placements use global tokens; component aliases refers to CSS arrows. */
 export function getTooltipPlacementConfig(
   arrow: TooltipArrow,
-  token: Pick<AliasToken, 'sizePopupArrow' | 'marginXXS' | 'borderRadius'>
+  token: TooltipPlacementTokens
 ): TooltipSourcePlacement {
   const config = getTooltipArrow(arrow);
   return {

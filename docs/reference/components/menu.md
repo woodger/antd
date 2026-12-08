@@ -297,7 +297,12 @@ A `tooltip` object takes Tooltip settings including trigger events,
 `placement`, `open`, slots, `getPopupContainer`, and
 `getTooltipContainer`. The selected getter receives the `li` itself.
 The Menu class is added to the tooltip's semantic
-root. Inside a collapsed LayoutSider, tooltips also work with
+root. Semantic callbacks run during SSR and before the popup
+opens. For an expanded row, they receive `title: null`,
+`open: false`, and the authored `overlay`. Collapsing supplies
+the row's tooltip title. [Semantic callback comparison](../../../tests/reference/ant-design-native-tooltip-semantics.json)
+
+Inside a collapsed LayoutSider, tooltips also work with
 `inlineCollapsed={false}`. [Tooltip](tooltip.md)
 
 Expanding hides the open tooltip and cancels pending hover.

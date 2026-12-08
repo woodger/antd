@@ -4345,12 +4345,16 @@
             "tests/browser/menu/menu-tooltip.spec.ts",
             "tests/browser/menu/menu-tooltip-hydration.spec.ts",
             "tests/package/menu/menu-tooltip.ssr.test.ts",
+            "tests/reference/ant-design-native-tooltip-semantics.json",
+            "tests/browser/fixtures/ant-design-native-tooltip-semantics-capture.mjs",
+            "tests/browser/tooltip/native-tooltip-semantics.spec.ts",
+            "tests/package/tooltip/native-tooltip-semantics.ssr.test.ts",
             "docs/reference/components/menu.md",
             "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
             "tests/browser/popup/overlay-container.spec.ts",
             "tests/package/popup/overlay-container.ssr.test.ts"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-trigger 3.10.1. Два одинаковых UMD-прогона для 13 основных и шести дополнительных сценариев. Владелец Menu определяет title, collapse, настраиваемые события и open, общий Tooltip подключается к нативному li без обёртки. Проверены hover, focus и порядок Tooltip, click, select, пустые title, RTL, nested, Sider, forceRender, semantic slots и оба portal getter. Семантические callbacks получают исходный getTooltipContainer и выбранный getPopupContainer; при стандартном портале оба undefined. Изменение collapse сохраняет строку и фокус, временный aria-describedby удаляется при закрытии. Native сохраняет однократный запрос закрытия там, где исходник на controlled open вызывает pointerleave и mouseleave. Нулевой extra входит в подсказку при сохранении нативного короткого оформления строки. Default portal учитывает нативное модальное окно. Строгая гидратация сохраняет серверные узлы строки и подсказки, фокус и освобождает portal при unmount. Оставшиеся возможности общего Tooltip указаны в его карточке. Новая матрица подтверждает getTooltipContainer и получение нативного li."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-trigger 3.10.1. Два одинаковых UMD-прогона для 13 основных и шести дополнительных сценариев. Владелец Menu определяет title, collapse, настраиваемые события и open, общий Tooltip подключается к нативному li без обёртки. Проверены hover, focus и порядок Tooltip, click, select, пустые title, RTL, nested, Sider, forceRender, semantic slots и оба portal getter. Семантические callbacks получают исходный getTooltipContainer и выбранный getPopupContainer; при стандартном портале оба undefined. Изменение collapse сохраняет строку и фокус, временный aria-describedby удаляется при закрытии. Native сохраняет однократный запрос закрытия там, где исходник на controlled open вызывает pointerleave и mouseleave. Нулевой extra входит в подсказку при сохранении нативного короткого оформления строки. Default portal учитывает нативное модальное окно. Строгая гидратация сохраняет серверные узлы строки и подсказки, фокус и освобождает portal при unmount. Оставшиеся возможности общего Tooltip указаны в его карточке. Новая матрица подтверждает getTooltipContainer и получение нативного li. Repeated React browser and server observations verify semantic callback inputs on the expanded row, after collapse, and through the first open and style update. The expanded row supplies title=null, open=false, and the authored overlay to callbacks. The popup mounts lazily, and the same row stays in place across updates."
         },
         {
           "id": "row-events",
@@ -26682,11 +26686,15 @@
             "tests/browser/table/table-sorter-hydration.spec.ts",
             "tests/package/table/table-sorter-tooltip.ssr.test.ts",
             "tests/package/table/table-sorter-tooltip.types.ts",
+            "tests/reference/ant-design-native-tooltip-semantics.json",
+            "tests/browser/fixtures/ant-design-native-tooltip-semantics-capture.mjs",
+            "tests/browser/tooltip/native-tooltip-semantics.spec.ts",
+            "tests/package/tooltip/native-tooltip-semantics.ssr.test.ts",
             "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
             "tests/browser/popup/overlay-container.spec.ts",
             "tests/package/popup/overlay-container.ssr.test.ts"
           ],
-          "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона 14 профилей дают 50 состояний. showSorterTooltip колонки перекрывает Table. Проверены штатный текст и цикл направления, full-header и sorter-icon, отступ ячейки и отдельная зона фильтра, title со строкой и 0, placement и оба container getter, semantic CSS, управляемый open и порядок Tooltip → sort для click. В Svelte триггер focus использует кнопку сортировки. В React фокус получает th вне области Tooltip. SSR и строгая гидратация сохраняют нативную кнопку. При закрытой подсказке её доступное описание сообщает следующее направление. Открытая подсказка заголовка описывает кнопку своим содержимым. Смена цели и loading закрывают подсказку и отменяют ожидающее открытие. Новые UMD-профили проверяют приоритет getTooltipContainer для full-header и sorter-icon. Svelte передаёт нативную кнопку или span значка."
+          "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона 14 профилей дают 50 состояний. showSorterTooltip колонки перекрывает Table. Проверены штатный текст и цикл направления, full-header и sorter-icon, отступ ячейки и отдельная зона фильтра, title со строкой и 0, placement и оба container getter, semantic CSS, управляемый open и порядок Tooltip → sort для click. В Svelte триггер focus использует кнопку сортировки. В React фокус получает th вне области Tooltip. SSR и строгая гидратация сохраняют нативную кнопку. При закрытой подсказке её доступное описание сообщает следующее направление. Открытая подсказка заголовка описывает кнопку своим содержимым. Смена цели и loading закрывают подсказку и отменяют ожидающее открытие. Новые UMD-профили проверяют приоритет getTooltipContainer для full-header и sorter-icon. Svelte передаёт нативную кнопку или span значка. Two further profiles verify both targets during SSR, before first open, and through title and style updates. Callback inputs retain target, the declared open value, and authored title and overlay. The visible popup uses overlay precedence and keeps the native anchor."
         },
         {
           "id": "cell-spans",

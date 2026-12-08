@@ -9,5 +9,6 @@ export type TableSorterTooltipContracts = [
   Assert<Equal<TableProps<Row>['showSorterTooltip'], boolean | TableSorterTooltipProps | undefined>>,
   Assert<Equal<TableColumn<Row>['showSorterTooltip'], TableProps<Row>['showSorterTooltip']>>,
   Assert<Equal<TableSorterTooltipProps['title'], TooltipProps['title']>>,
+  Assert<Equal<TableSorterTooltipProps['overlay'], TooltipProps['overlay']>>,
   Assert<Equal<TableSorterTooltipProps['getPopupContainer'], TooltipProps['getPopupContainer']>>
 ];

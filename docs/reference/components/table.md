@@ -1682,12 +1682,17 @@ stays decorative. Header `trigger: 'focus'` attaches Tooltip
 to button focus.
 
 A `showSorterTooltip` object uses Tooltip options including
-`title`, `placement`, `trigger`, `open`, `onOpenChange`,
+`title`, `overlay`, `placement`, `trigger`, `open`, `onOpenChange`,
 `getPopupContainer`, `prefixCls`, `classNames`, and `styles`.
 Explicit `title` replaces the localized direction, including
-an empty string or numeric 0. Changing the target area or
-disabling Tooltip cancels pending opening. The button keeps
-its DOM, focus, and direction. Its accessible description
+an empty string or numeric 0. `overlay` follows Tooltip content
+precedence. Semantic callbacks run before opening, including
+during SSR, and receive the authored `open` value and sorter
+target. The popup mounts lazily.
+[Semantic callback comparison](../../../tests/reference/ant-design-native-tooltip-semantics.json)
+
+Changing the target area or disabling Tooltip cancels pending opening.
+The button keeps its DOM, focus, and direction. Its accessible description
 reports the next direction when closed. An open header
 tooltip describes it with the tooltip content.
 [Tooltip](./tooltip.md) · [Reference](../../../tests/browser/fixtures/ant-design-table-sorter-tooltip-reference.json) ·
