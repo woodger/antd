@@ -17,6 +17,7 @@
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { usePopupContentCache } from '../popup/popup-content.model.svelte';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements }
@@ -124,6 +125,11 @@
   let isOpen = $derived(providedOpen === undefined ? internalOpen : providedOpen ?? initialDefault);
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
+  const triggerEvents = usePopupTriggerEvents(() => host, () => dropdownProps, true, true);
+  const triggerClick = triggerEvents.forward(handleClick);
+  const triggerTouch = triggerEvents.forward(handleTouchStart);
+  const triggerFocus = triggerEvents.forward(handleTriggerFocus);
+  const triggerBlur = triggerEvents.forward(handleTriggerBlur);
   let positionAnchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
   let list = $state<HTMLUListElement>();
@@ -974,7 +980,11 @@
   }
 
   function handleContextMenu(event: MouseEvent) {
-    if (!actions.show.has('contextMenu') || event.defaultPrevented || isTriggerDisabled()) return;
+    triggerEvents.capture(event);
+    if (!triggerEvents.isTriggerEvent(event) || !actions.show.has('contextMenu')
+      || event.defaultPrevented || isTriggerDisabled()) {
+      return;
+    }
 
     event.preventDefault();
     if (visible && actions.hide.has('contextMenu')) {
@@ -1323,8 +1333,11 @@
   data-ant-dropdown-icon-prefix={iconPrefix} bind:this={host} id={triggerId} role="presentation"
   class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter}
   onmouseenter={handleMouseReturn} onpointerleave={handleLeave} onmouseleave={handleMouseLeave}
-  ontouchstart={handleTouchStart} onclick={handleClick} oncontextmenucapture={handleContextMenu}
-  onfocusin={handleTriggerFocus} onfocusout={handleTriggerBlur}
+  onmouseover={triggerEvents.deliver} onmouseout={triggerEvents.deliver}
+  onmousedown={triggerEvents.deliver}
+  ontouchstart={triggerTouch} onclick={triggerClick}
+  oncontextmenucapture={handleContextMenu} oncontextmenu={triggerEvents.deliver}
+  onfocusin={triggerFocus} onfocusout={triggerBlur}
   onkeydown={handleTriggerKeydown}>{@render children()}</span>
 <NoCompactStyle>{#if rendered}
 {#if mask}<PopupMask open={visible} prefix={componentPrefix} {popup} container={portal.getTarget()}

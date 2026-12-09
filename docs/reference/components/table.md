@@ -1691,6 +1691,11 @@ during SSR, and receive the authored `open` value and sorter
 target. The popup mounts lazily.
 [Semantic callback comparison](../../../tests/reference/ant-design-native-tooltip-semantics.json)
 
+The native trigger callbacks use the selected sorter target as
+`currentTarget`. For a rich title, the full-header target is the heading
+wrapper around the sort button. With `target: 'sorter-icon'`, it is the icon.
+The click callback runs before the sort change. [Trigger event rules](tooltip.md#trigger-events)
+
 Releasing a supplied `open` closes the tooltip and resumes local visibility
 control. A pending trigger keeps its delay and the sort order stays in place.
 [Visibility comparison](../../../tests/browser/popup/overlay-open-release.spec.ts)

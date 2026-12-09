@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { PresetColorKey } from '../theme/theme-token.types';
@@ -79,7 +80,7 @@ export interface TooltipConfig {
 }
 
 /** Hint with configurable events, bind:open and an accessible description trigger. */
-export interface TooltipProps extends PopupMaskOptions {
+export interface TooltipProps extends PopupMaskOptions, PopupTriggerEvents {
   /** A producer is evaluated with the owner. Its output follows the normal popup cache. */
   title?: TooltipContent | ContentRenderer;
   /** A truthy overlay takes precedence unless the title is the direct value zero. */

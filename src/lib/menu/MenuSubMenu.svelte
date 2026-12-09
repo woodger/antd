@@ -13,7 +13,8 @@
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { getPopupPlacement, type PopupSourceAlign } from '../popup/popup-position.engine';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
-  import { getMenuHoverRelatedTarget, withMenuCurrentTarget } from './menu-event.dom';
+  import { getMenuHoverRelatedTarget } from './menu-event.dom';
+  import { withEventCurrentTarget } from '../event-target.dom';
   import { connectInlineStyle } from '../style/inline-style.dom';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import {
@@ -356,7 +357,7 @@
 
     const handler = entering ? item.onMouseEnter : item.onMouseLeave;
     if (handler) {
-      withMenuCurrentTarget(event, row, domEvent => handler({ key: entry.key, domEvent }));
+      withEventCurrentTarget(event, row, domEvent => handler({ key: entry.key, domEvent }));
     }
   }
 
@@ -396,7 +397,7 @@
 
       // The portal preserves the root callback's currentTarget and the original event target. Enter
       // can close the popup before that event bubbles to this surface.
-      withMenuCurrentTarget(event, root, context.keydown);
+      withEventCurrentTarget(event, root, context.keydown);
     });
     // Svelte calls delegated child handlers inside the ShadowRoot first and preserves domEvent.target.
     const click = on(element, 'click', () => {});

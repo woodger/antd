@@ -266,6 +266,24 @@ independently of the panel's motion settings. Callback return styles from
 the phases are unused by the mask. Theme motion and reduced motion settings
 apply. [React comparison](../../../tests/browser/fixtures/ant-design-popup-mask-reference.json)
 
+## Trigger events
+
+`onClick`, `onContextMenu`, `onMouseDown`, `onTouchStart`, `onFocus`,
+`onBlur`, `onMouseEnter`, and `onMouseLeave` receive the native event
+with the authored trigger as `currentTarget`. Mouse entry and exit use
+`mouseover` and `mouseout` at its outer boundary. Focus uses
+`focusin` and `focusout`.
+
+The child handles bubbled events before the wrapper processes visibility.
+Immediate visibility requests run before the trigger callbacks. A canceled
+child click reaches the observers with `defaultPrevented` set. When nested
+popups share the same trigger, their callbacks run from innermost to
+outermost. Nested panels and their masks retain their own event boundaries.
+
+An in-flight callback retains its listener and trigger if the owner changes
+them during a visibility request. Removing a focused trigger can deliver
+native `focusout` during removal. [React comparison](../../../tests/browser/fixtures/ant-design-popup-trigger-events-reference.json)
+
 ## Popup clicks
 
 `onPopupClick` receives the native `MouseEvent` when a click bubbles to

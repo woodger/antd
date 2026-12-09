@@ -203,6 +203,9 @@ the Tab order, and moves focus into the card. React 6.6.8 keeps
 `href` and `tabindex` on both links while pending.
 [React measurements](../../../tests/browser/fixtures/ant-design-popconfirm-action-links-reference.json) · [Svelte tests](../../../tests/browser/popconfirm/popconfirm-action-links.spec.ts)
 
+Popconfirm passes native trigger callbacks to Popover. The authored
+trigger is their `currentTarget`. [Trigger event rules](tooltip.md#trigger-events)
+
 `onPopupClick(event)` receives a native `MouseEvent` when it bubbles
 to the panel root or a separately portaled child popup. Content handlers,
 including confirm and cancel, run earlier. `event.currentTarget` is

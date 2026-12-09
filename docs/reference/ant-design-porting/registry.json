@@ -1213,6 +1213,23 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "A truncated paragraph passes stretch to its standalone Tooltip and measures the text element."
+        },
+        {
+          "id": "trigger-events",
+          "title": "Native event callbacks on the popup trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "src/lib/popup/popup-trigger-events.model.svelte.ts",
+            "src/lib/popup/popup-trigger.types.ts",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-reference.json",
+            "tests/browser/popup/popup-trigger-events.spec.ts",
+            "tests/package/tooltip/popup-trigger-events.ssr.test.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "Typography ellipsis passes the eight native Tooltip trigger callbacks with the live text element as currentTarget. UMD and Svelte traces cover an ellipsized Text element with actual pointer boundaries and focus, mouse, context-menu, and touch events."
         }
       ]
     },
@@ -4078,6 +4095,23 @@
             "docs/reference/components/dropdown.md"
           ],
           "note": "Dropdown forwards the Trigger class resolver. The prepared and retained panel uses the preset or most recent result. The source comparison exercises a viewport flip and replacement of the resolver during open and closed states."
+        },
+        {
+          "id": "trigger-events",
+          "title": "Native event callbacks on the popup trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/popup/popup-trigger-events.model.svelte.ts",
+            "src/lib/popup/popup-trigger.types.ts",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-reference.json",
+            "tests/browser/popup/popup-trigger-events.spec.ts",
+            "tests/package/tooltip/popup-trigger-events.ssr.test.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "The eight Trigger delegates use the authored element. Context-menu opening still runs in capture. The listener is fixed before capture can replace the owner and is invoked in bubble after the child. Nested Dropdown and Tooltip share the DOM trigger and deliver observers from inner to outer after the visibility requests. A nested panel or mask click stays within its own popup boundary."
         }
       ]
     },
@@ -25894,6 +25928,23 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "A standalone Popover sets its exact or minimum dimensions from the real trigger and retains the last sample while closed."
+        },
+        {
+          "id": "trigger-events",
+          "title": "Native event callbacks on the popup trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popup/popup-trigger-events.model.svelte.ts",
+            "src/lib/popup/popup-trigger.types.ts",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-reference.json",
+            "tests/browser/popup/popup-trigger-events.spec.ts",
+            "tests/package/tooltip/popup-trigger-events.ssr.test.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "The eight delegates use the authored trigger as currentTarget. Immediate visibility requests precede the observers, and the native child retains cancellation of click opening. Focus and portal content have separate boundaries."
         }
       ]
     },
@@ -27825,6 +27876,20 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "A sorter icon tooltip takes its stretch dimensions from the icon anchor."
+        },
+        {
+          "id": "sorter-tooltip-trigger-events",
+          "title": "Native callbacks on the selected sorting Tooltip trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/TableSortButton.svelte",
+            "src/lib/table/TableSorterTooltip.svelte",
+            "src/lib/tooltip/Tooltip.svelte",
+            "tests/browser/popup/popup-trigger-events.spec.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "The Ant Design sorter spreads Tooltip options into its full-header or sorter-icon Tooltip. The existing Svelte sort button can dispatch the click for an enclosing heading or for its icon. The event callback receives the selected authored target before the sort change. The package browser checks cover both targets."
         }
       ]
     },
@@ -29337,6 +29402,23 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Standalone Trigger sizing, author styles, portal scale and sizing, pointer alignment, delayed measurement, motion, and hidden retention. Shared Tooltip takes dimensions from its own styles and content. Dropdown and Tabs More keep their own width matching."
+        },
+        {
+          "id": "trigger-events",
+          "title": "Native event callbacks on the popup trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/Tooltip.svelte",
+            "src/lib/popup/popup-trigger-events.model.svelte.ts",
+            "src/lib/popup/popup-trigger.types.ts",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-reference.json",
+            "tests/browser/popup/popup-trigger-events.spec.ts",
+            "tests/package/tooltip/popup-trigger-events.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Ant Design 6.6.8 delegates eight native trigger callbacks through rc-tooltip and rc-trigger. Two UMD runs confirm target identity, trigger boundaries, listener and DOM trigger replacement, and nested order. Svelte preserves authored DOM bubble order and cancelable activation. The observer receives the original native event with its authored trigger as currentTarget. Focusout during native removal remains observable. Nested panels and their masks keep their own event boundaries."
         }
       ]
     },
@@ -33203,6 +33285,23 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Popconfirm forwards stretch to its outer Popover. The comparison exercises exact sizes on a narrow panel and minimum sizes that exceed both intrinsic content boxes."
+        },
+        {
+          "id": "trigger-events",
+          "title": "Native event callbacks on the popup trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popup/popup-trigger-events.model.svelte.ts",
+            "src/lib/popup/popup-trigger.types.ts",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-trigger-events-reference.json",
+            "tests/browser/popup/popup-trigger-events.spec.ts",
+            "tests/package/tooltip/popup-trigger-events.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Popconfirm passes the eight native trigger options through its Popover. The currentTarget, propagation and listener lifetime on the trigger follow the same rules as Popover. The capture leaves confirmation actions with the popup content."
         }
       ]
     },

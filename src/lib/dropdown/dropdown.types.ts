@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type {
   MenuClickInfo, MenuDivider, MenuGroup, MenuItem, MenuProps, MenuSubMenu
@@ -83,7 +84,7 @@ export interface DropdownConfig extends Pick<DropdownProps, 'classNames' | 'styl
 }
 
 /** The command menu at trigger snippet with mouse, keyboard and focus return. */
-export interface DropdownProps extends PopupMaskOptions {
+export interface DropdownProps extends PopupMaskOptions, PopupTriggerEvents {
   /** The non-empty local prefix overrides ConfigProvider; the internal menu receives a suffix -menu. */
   prefixCls?: string;
   children: Snippet;

@@ -3,6 +3,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
+  import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { isContentRenderer } from '../render-content.engine';
   import { getTooltipActions, getTooltipDelay } from '../tooltip/tooltip.engine';
   import { hasTooltipSemanticCallbacks, prepareTooltipSemantics } from '../tooltip/tooltip-semantic.engine';
@@ -20,6 +21,7 @@
   } = $props();
 
   const config = useConfig();
+  const triggerEvents = usePopupTriggerEvents(() => target, () => options, false);
   const designTokens = useDesignTokenContext();
   const runtimeStyles = useRuntimeStyles();
   let contentSource = $derived(title === 0 ? title : options.overlay || title);
@@ -315,23 +317,36 @@
       else if (sourceTrigger ? supports('hover') : !wanted())
         request(false, getTooltipDelay(leaveDelay));
     };
+    const focus = triggerEvents.forward(handleFocus);
+    const blur = triggerEvents.forward(handleBlur);
+    const click = triggerEvents.forward(handleClick);
+    const contextMenu = triggerEvents.forward(handleContextMenu);
+    const touchStart = triggerEvents.forward(handleTouchStart);
+    const { deliver } = triggerEvents;
+
     element.addEventListener('pointerenter', handleEnter);
     element.addEventListener('pointerleave', handleLeave);
-    element.addEventListener('focusin', handleFocus);
-    element.addEventListener('focusout', handleBlur);
-    element.addEventListener('click', handleClick);
-    element.addEventListener('contextmenu', handleContextMenu);
-    element.addEventListener('touchstart', handleTouchStart);
+    element.addEventListener('focusin', focus);
+    element.addEventListener('focusout', blur);
+    element.addEventListener('click', click);
+    element.addEventListener('contextmenu', contextMenu);
+    element.addEventListener('touchstart', touchStart);
+    element.addEventListener('mouseover', deliver);
+    element.addEventListener('mouseout', deliver);
+    element.addEventListener('mousedown', deliver);
     return () => {
       active = false;
       cancelPending();
       element.removeEventListener('pointerenter', handleEnter);
       element.removeEventListener('pointerleave', handleLeave);
-      element.removeEventListener('focusin', handleFocus);
-      element.removeEventListener('focusout', handleBlur);
-      element.removeEventListener('click', handleClick);
-      element.removeEventListener('contextmenu', handleContextMenu);
-      element.removeEventListener('touchstart', handleTouchStart);
+      element.removeEventListener('focusin', focus);
+      element.removeEventListener('focusout', blur);
+      element.removeEventListener('click', click);
+      element.removeEventListener('contextmenu', contextMenu);
+      element.removeEventListener('touchstart', touchStart);
+      element.removeEventListener('mouseover', deliver);
+      element.removeEventListener('mouseout', deliver);
+      element.removeEventListener('mousedown', deliver);
     };
   }
   let hoverPopup: (value: boolean) => void = () => {};

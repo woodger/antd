@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import { on } from 'svelte/events';
   import { useCssMotion } from '../motion/css-motion.svelte';
+  import { registerPopupMask } from './popup-ownership.dom';
   import type { PopupMaskOptions } from './popup-mask.types';
 
   let {
@@ -62,10 +63,11 @@
 
   /** Places the mask before the popup without calling the consumer's container getter twice. */
   function attachMask(node: HTMLDivElement) {
+    const release = registerPopupMask(node);
     const target = container;
     const next = popup?.parentNode === target ? popup : null;
     if (!target || node.parentNode === target && next === node.nextElementSibling) {
-      return;
+      return release;
     }
 
     const marker = node.ownerDocument.createComment('popup-mask');
@@ -74,6 +76,7 @@
 
     /** Restores the logical position during retargeting and drops unused nodes on teardown. */
     return () => {
+      release();
       if (marker.isConnected && node.isConnected) marker.after(node);
       else node.remove();
       marker.remove();

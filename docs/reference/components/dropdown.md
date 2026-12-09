@@ -85,6 +85,11 @@ the callback returns unless `forceRender` keeps it mounted.
 [React lifecycle measurements](../../../tests/browser/fixtures/ant-design-dropdown-open-completion-reference.json) ·
 [Browser comparison](../../../tests/browser/dropdown/dropdown-open-completion.spec.ts)
 
+`onClick` and the other native trigger callbacks use the authored trigger
+as `currentTarget`. Dropdown handles context-menu opening during capture.
+Its `onContextMenu` listener runs in the bubble phase after the child.
+[Trigger event rules](tooltip.md#trigger-events)
+
 `onOverlayClick(event)` receives the native `MouseEvent` after the
 content handles the click. `preventDefault()` remains visible to the
 listener. `stopPropagation()` prevents delivery to enclosing overlays.

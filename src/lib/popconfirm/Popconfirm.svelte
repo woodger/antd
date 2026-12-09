@@ -398,6 +398,9 @@
   motion={props.motion} afterOpenChange={props.afterOpenChange}
   mask={props.mask} maskClosable={props.maskClosable} maskMotion={props.maskMotion}
   focusDelay={props.focusDelay} blurDelay={props.blurDelay}
+  onClick={props.onClick} onContextMenu={props.onContextMenu} onMouseDown={props.onMouseDown}
+  onMouseEnter={props.onMouseEnter} onMouseLeave={props.onMouseLeave}
+  onTouchStart={props.onTouchStart} onFocus={props.onFocus} onBlur={props.onBlur}
   alignPoint={props.alignPoint}
   align={props.align} builtinPlacements={props.builtinPlacements} onPopupAlign={props.onPopupAlign}
   getPopupClassNameFromAlign={props.getPopupClassNameFromAlign}

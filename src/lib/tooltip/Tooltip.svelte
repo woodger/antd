@@ -33,6 +33,7 @@
   import { isContentRenderer } from '../render-content.engine';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
+  import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import {
     getTooltipActions,
@@ -97,6 +98,14 @@
   let childAnchor = $state<Element>();
   let host = $derived(external ? external.element() : wrapper);
   let anchor = $derived(external ? host : childAnchor);
+  const triggerEvents = usePopupTriggerEvents(
+    () => external && !external.enabled() ? undefined : host, () => props, !external
+  );
+  const triggerClick = triggerEvents.forward(handleClick);
+  const triggerContextMenu = triggerEvents.forward(handleContextMenu);
+  const triggerTouch = triggerEvents.forward(handleTouchStart);
+  const triggerFocus = triggerEvents.forward(handleFocus);
+  const triggerBlur = triggerEvents.forward(handleBlur);
   let popupController = $state<{
     getPopupElement: () => HTMLSpanElement | undefined;
     forceAlign: () => void;
@@ -179,11 +188,14 @@
     const disconnect = [
       on(element, 'pointerenter', handleEnter),
       on(element, 'pointerleave', handleLeave),
-      on(element, 'focusin', handleFocus),
-      on(element, 'focusout', event => handleBlur(event, element)),
-      external.connectClick(handleClick),
-      on(element, 'contextmenu', handleContextMenu),
-      on(element, 'touchstart', handleTouchStart)
+      on(element, 'focusin', triggerFocus),
+      on(element, 'focusout', triggerEvents.forward(event => handleBlur(event, element))),
+      external.connectClick(triggerEvents.forward(handleClick, element)),
+      on(element, 'contextmenu', triggerContextMenu),
+      on(element, 'touchstart', triggerTouch),
+      on(element, 'mouseover', triggerEvents.deliver),
+      on(element, 'mouseout', triggerEvents.deliver),
+      on(element, 'mousedown', triggerEvents.deliver)
     ];
 
     return () => {
@@ -411,7 +423,13 @@
   }
 </style>
 
-{#if !external}<span bind:this={wrapper} role="presentation" class={['ant-tooltip-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>{/if}{#if popupContent}<TooltipPopup bind:this={popupController}
+{#if !external}<span bind:this={wrapper} role="presentation"
+  class={['ant-tooltip-trigger', className]} {style}
+  onpointerenter={handleEnter} onpointerleave={handleLeave}
+  onmouseover={triggerEvents.deliver} onmouseout={triggerEvents.deliver}
+  onmousedown={triggerEvents.deliver} onfocusin={triggerFocus} onfocusout={triggerBlur}
+  onclick={triggerClick} oncontextmenu={triggerContextMenu} ontouchstart={triggerTouch}
+>{@render children()}</span>{/if}{#if popupContent}<TooltipPopup bind:this={popupController}
   title={popupContent.title} contentAvailable={available} color={props.color}
   prefixCls={props.prefixCls} open={visible} {anchor} {describe} trigger={host}
   {placement} {arrow} {autoAdjustOverflow} {getPopupContainer}

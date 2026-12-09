@@ -280,6 +280,9 @@ Hidden content is available in `afterOpenChange(false)`. With
 `destroyOnHidden` and no `forceRender`, it is removed after
 the callback. [Tooltip motion rules](tooltip.md#opening-and-closing-completion)
 
+`onClick` and the other native trigger callbacks use the authored trigger
+as `currentTarget`. [Trigger event rules](tooltip.md#trigger-events)
+
 `onPopupClick` receives clicks from the content and its owned popup portals.
 [Popup click rules](tooltip.md#popup-clicks)
 

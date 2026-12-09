@@ -103,6 +103,9 @@ hidden tooltip returns to uncontrolled mode after a rejected open request
 or before a pending focus request.
 [Visibility and callback traces](../../../tests/reference/ant-design-typography-tooltip-lifecycle-observation.json)
 
+The native trigger callbacks in `ellipsis.tooltip` receive the text
+element as `currentTarget`. [Trigger event rules](./tooltip.md#trigger-events)
+
 `ellipsis.tooltip.onPopupClick` receives clicks that bubble to the separate
 ellipsis tooltip. [Popup click rules](./tooltip.md#popup-clicks)
 

@@ -31,6 +31,7 @@
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
@@ -173,6 +174,12 @@
   const rawOpen = $derived(openState.value);
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
+  const triggerEvents = usePopupTriggerEvents(() => host, () => props);
+  const triggerClick = triggerEvents.forward(handleClick);
+  const triggerContextMenu = triggerEvents.forward(handleContextMenu);
+  const triggerTouch = triggerEvents.forward(handleTouchStart);
+  const triggerFocus = triggerEvents.forward(handleFocus);
+  const triggerBlur = triggerEvents.forward(handleBlur);
   let popup = $state<HTMLDivElement>();
   usePopupClick(() => popup, () => popconfirm?.onPopupClick ?? props.onPopupClick);
   const grouped = $derived(Boolean(
@@ -961,7 +968,13 @@
 
 {#snippet sharedBody()}{@render popupSections(payload)}{/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`popover-prefix:${prefix}`} />{/if}<span bind:this={host} role="presentation" class={['ant-popover-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`popover-prefix:${prefix}`} />{/if}<span
+  bind:this={host} role="presentation" class={['ant-popover-trigger', className]} {style}
+  onpointerenter={handleEnter} onpointerleave={handleLeave}
+  onmouseover={triggerEvents.deliver} onmouseout={triggerEvents.deliver}
+  onmousedown={triggerEvents.deliver} onfocusin={triggerFocus} onfocusout={triggerBlur}
+  onclick={triggerClick} oncontextmenu={triggerContextMenu} ontouchstart={triggerTouch}
+>{@render children()}</span>
 {#if !grouped}
 {#if props.mask && renderContent}
   <PopupMask open={visible} {prefix} {popup} container={portal.getTarget()} zIndex={layer.zIndex}
