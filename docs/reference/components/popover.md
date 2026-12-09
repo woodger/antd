@@ -301,6 +301,9 @@ placement. `AvatarGroup.max.popover` forwards it. [Alignment classes](tooltip.md
 `popup` replaces the card's container, title, and content. The native dialog
 keeps its provided `aria-label` or `aria-labelledby`. [Direct popup body](tooltip.md#direct-popup-body)
 
+`popupMotion` sets the Popover phase callbacks, styles, and completion.
+`AvatarGroup.max.popover` forwards the same option. [Direct popup motion](tooltip.md#direct-popup-motion)
+
 `arrow` and `autoAdjustOverflow` accept the same object settings
 as Tooltip and pass through Popconfirm and
 `AvatarGroup.max.popover`. Context menu and color follow the

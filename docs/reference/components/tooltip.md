@@ -606,6 +606,34 @@ In React 6.6.8, replacing the body can leave the trigger's
 [React comparison](../../../tests/browser/fixtures/ant-design-popup-body-reference.json) ·
 [Browser and hydration checks](../../../tests/browser/popup/popup-body.spec.ts)
 
+### Direct popup motion
+
+`popupMotion` replaces the derived `motion` configuration. An explicit
+`popupMotion={undefined}` clears the derived animation. The configuration
+accepts a string or a map of phase class names, appear, enter, and leave
+flags, a deadline, and phase callbacks. Start and active callbacks can
+return styles. Measured stretch comes before those styles. The popup layer
+and authored root styles apply afterward. The popup aligns in its appear
+and enter preparation. `onLeavePrepare` receives the popup node. Returning
+`false` from an end callback keeps the phase active for another event on
+that node.
+
+The direct `onVisibleChanged` callback runs before `afterOpenChange`. Under
+`Tooltip.UniqueProvider`, the background runs its own phases and preparation
+hooks, and the foreground calls `onVisibleChanged` once. The group's background
+is inside the native popover, so a transform or opacity on the foreground
+root affects the background as well. Theme motion and reduced motion still
+control whether phases animate.
+
+`popupMotion.forceRender` controls hidden content within a surface mounted
+by the outer trigger. `removeOnLeave` releases content after leave.
+`leavedClassName` replaces the class on a retained closed surface. With
+`motionLeaveImmediately`, a force-rendered closed popup can run leave hooks
+without entering the native top layer. The popup retains its ID and ref
+while hidden, including when motion releases its content.
+[React comparison](../../../tests/browser/fixtures/ant-design-popup-motion-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/popup-motion.spec.ts)
+
 ## ConfigProvider and semantic slots
 
 `ConfigProvider.tooltip`, `popover`, and `popconfirm` supply

@@ -1263,6 +1263,23 @@
             "docs/reference/components/typography.md"
           ],
           "note": "The ellipsis Tooltip delegates popup replacement to the surface after truncation is measured. The browser comparison keeps the same owner and popup through literal, producer, clear, zero, and omission states."
+        },
+        {
+          "id": "direct-popup-motion",
+          "title": "Direct popup motion phases and visibility callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-motion-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-motion-reference.json",
+            "tests/browser/popup/popup-motion.spec.ts",
+            "tests/package/popup/popup-motion.ssr.test.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "Ellipsis delegates direct motion after the original truncation check. The pinned browser trace measures appear, leave and enter phases while retaining the trigger."
         }
       ]
     },
@@ -17451,6 +17468,23 @@
             "docs/reference/components/slider.md"
           ],
           "note": "Single, pinned range, and active range forward the direct popup. The source comparison covers replacement, omitted and own empty values, and a numeric zero when the formatter result is empty. Slider retains its existing explicit formatter disable and handle ownership policies."
+        },
+        {
+          "id": "direct-popup-motion",
+          "title": "Direct popup motion phases and visibility callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-motion-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-motion-reference.json",
+            "tests/browser/popup/popup-motion.spec.ts",
+            "tests/package/popup/popup-motion.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "The thumb tooltip delegates the phase options through Tooltip. The pinned single-thumb trace verifies styles and completion order, including close and reopen."
         }
       ]
     },
@@ -26078,6 +26112,23 @@
             "docs/reference/components/popover.md"
           ],
           "note": "The direct popup body replaces the default title, body, and container. Controlled empty headings can display authored content. The trigger still respects the default content eligibility. The UMD comparison covers live replacement, draft retention and forced remount. Strict hydration preserves the original trigger. Native dialog labels supplied by the author are retained."
+        },
+        {
+          "id": "direct-popup-motion",
+          "title": "Direct popup motion phases and visibility callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-motion-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-motion-reference.json",
+            "tests/browser/popup/popup-motion.spec.ts",
+            "tests/package/popup/popup-motion.ssr.test.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "The dialog delegates to the shared motion controller. The pinned trace verifies alignment preparation, phase styles and the order of direct and owner callbacks."
         }
       ]
     },
@@ -29586,6 +29637,24 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "The direct popup value replaces the standard content container. Own undefined and false clear the body, and zero renders as text. Two UMD runs cover live replacements, retained input, fresh, destruction, first forced rendering, and shared owner reacquisition. Ant Design 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d leaves an unresolved aria-describedby ID when Tooltip with an authored title opens a direct popup body. The native Tooltip surface keeps that ID and role. The DOM-free comparison verifies producer calls for initially open and force-rendered standalone owners without mounting their bodies on the server. Shared and unvisited closed bodies do not call the producer during SSR. Opaque mounted Snippets retain their own reactivity."
+        },
+        {
+          "id": "direct-popup-motion",
+          "title": "Direct popup motion phases and visibility callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "src/lib/tooltip/TooltipUniquePopup.svelte",
+            "tests/browser/fixtures/ant-design-popup-motion-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-motion-reference.json",
+            "tests/browser/popup/popup-motion.spec.ts",
+            "tests/package/popup/popup-motion.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Direct options replace derived motion. The pinned trace covers phase classes, phase styles, callbacks, closed content, forced and destroyed portals. The shared foreground and background have separate phase controllers. The native background is nested in the popup and inherits the visual effects of root transforms and opacity."
         }
       ]
     },
@@ -33503,6 +33572,23 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "The direct popup body replaces the confirmation sections and default actions. The trigger can request opening with an empty title and an authored body. An authored action runs before onPopupClick. The native dialog drops generated ID references to the removed confirmation sections."
+        },
+        {
+          "id": "direct-popup-motion",
+          "title": "Direct popup motion phases and visibility callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "tests/browser/fixtures/ant-design-popup-motion-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-motion-reference.json",
+            "tests/browser/popup/popup-motion.spec.ts",
+            "tests/package/popup/popup-motion.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "The direct motion object reaches Popover through the trigger override layer. The pinned trace preserves author styles and orders phase and visibility callbacks."
         }
       ]
     },

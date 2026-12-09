@@ -11,7 +11,7 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
-  import { useOverlayMotion } from '../popup/overlay-motion.svelte';
+  import { getPopupMotionStyle, useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getPopupArrowStyle, getPopupPlacement } from '../popup/popup-position.engine';
   import type { TooltipPosition } from './tooltip.engine';
   import { getTooltipColor } from './tooltip-color.engine';
@@ -217,12 +217,12 @@
     config.tooltip?.class,
     semantics.classNames.root
   ]);
-  let rootLayers = $derived([
+  let rootBaseLayers = $derived([
     componentTheme.style,
     layer.style,
-    hasStyleOverride ? undefined : colorInfo.arrowStyle,
-    stretch.style
+    hasStyleOverride ? undefined : colorInfo.arrowStyle
   ]);
+  let rootLayers = $derived([...rootBaseLayers, stretch.style]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
     inlineStyleText(semantics.styles.container) || undefined,
@@ -232,10 +232,22 @@
   let refresh = $derived(fresh ?? semanticProps?.fresh ?? false);
   let available = $derived(contentAvailable ?? hasTooltipContent(title));
   const visible = $derived(open && available);
+  const motion = useOverlayMotion(() => popup, () => ({
+    visible,
+    forceRender: force,
+    enabled: designTokens.state.token.motion,
+    defaultName: semanticProps ? `${config.getPrefixCls()}-zoom-big-fast` : undefined,
+    customName: semanticProps?.motion?.motionName,
+    surface: semanticProps,
+    hiddenClassName: `${prefix}-hidden`,
+    destroyOnHidden: destroy,
+    preparePosition: () => connection?.align(),
+    afterOpenChange: settleVisibility
+  }));
   const bodyOverride = usePopupBodyOverride(
     () => grouped ? undefined : surfaceOptions,
     () => mounted,
-    () => !grouped && (visible || force)
+    () => !grouped && (visible || force && motion.renderContent)
   );
   let payload = $derived({
     id: resolvedId,
@@ -250,7 +262,10 @@
   let id = $derived(rendered.id);
   const initialContainerStyle = untrack(() => serializeInlineStyleLayers(rendered.layers));
   const initialStyle = untrack(() => rootStyle);
-  const popupStyle = createOverlayStyle(() => rootLayers);
+  const popupStyle = createOverlayStyle(() => [
+    ...rootBaseLayers,
+    stretch.withPhase(getPopupMotionStyle(motion.style, layer.zIndex))
+  ]);
   const owner: TooltipUniqueOwner | undefined = context && {
     view: {
       kind: 'tooltip',
@@ -297,16 +312,10 @@
     context,
     isOpen: () => Boolean(grouped && visible && anchor?.isConnected)
   };
-  const motion = useOverlayMotion(() => popup, () => ({
-    visible,
-    forceRender: force,
-    enabled: designTokens.state.token.motion,
-    defaultName: semanticProps ? `${config.getPrefixCls()}-zoom-big-fast` : undefined,
-    customName: semanticProps?.motion?.motionName,
-    afterOpenChange: settleVisibility
-  }));
   const presented = $derived(visible || motion.leaving);
-  let renderContent = $derived(!destroy || mounted && (force || visible || motion.retained));
+  let renderContent = $derived(
+    motion.renderContent && (!destroy || mounted && (force || visible || motion.retained))
+  );
   let initialized = false;
   const portal = createPopupContainer(() => ({
     open: !grouped && (force || presented),

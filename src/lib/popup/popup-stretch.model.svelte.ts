@@ -34,16 +34,25 @@ export function usePopupStretch(
   let scale = $state.raw({ x: 1, y: 1 });
   const authored = $derived(inlineStyleText(getAuthorStyle()));
   const authorSizing = $derived(getAuthorSizing(authored));
-  const style = $derived.by(() => {
-    if (!enabled) return authored || undefined;
+  const generated = $derived.by<CSSProperties | undefined>(() => {
+    if (!enabled) {
+      return undefined;
+    }
 
     const size: Partial<Record<'width' | 'height' | 'minWidth' | 'minHeight', number>> = {};
     if (width && anchor?.width) size[width] = anchor.width / scale.x;
     if (height && anchor?.height) size[height] = anchor.height / scale.y;
 
-    const generated: CSSProperties = { boxSizing: 'border-box', ...size };
-    return inlineStyleText(generated, getAuthorStyle()) || undefined;
+    return { boxSizing: 'border-box', ...size };
   });
+  const style = $derived(generated
+    ? inlineStyleText(generated, getAuthorStyle()) || undefined
+    : authored || undefined);
+
+  /** Applies phase styles after the measured stretch and before author declarations and clears. */
+  function withPhase(phaseStyle?: string) {
+    return phaseStyle ? inlineStyleText(generated, phaseStyle, getAuthorStyle()) || undefined : style;
+  }
 
   /** Samples the real trigger before alignment substitutes a coordinate for the anchor. */
   function measure(rect: BoxSize) {
@@ -70,6 +79,7 @@ export function usePopupStretch(
     get fitsPortal() { return enabled && authorSizing.fitsPortal; },
     get hasAuthorMaxWidth() { return enabled && authorSizing.hasMaxWidth; },
     get style() { return style; },
+    withPhase,
     measure,
     rescale
   };

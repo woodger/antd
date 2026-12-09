@@ -191,6 +191,9 @@ Tooltip alignment result. [Alignment classes](tooltip.md#classes-from-alignment)
 `ellipsis.tooltip.popup` supplies a direct replacement for the tooltip body.
 The ellipsis Tooltip still opens according to text truncation. [Direct popup body](tooltip.md#direct-popup-body)
 
+`ellipsis.tooltip.popupMotion` configures the phases of the ellipsis tooltip.
+[Direct popup motion](tooltip.md#direct-popup-motion)
+
 Upstream Ellipsis memoization overlooks prefix and semantic style changes.
 Inside a nested provider, copy and edit buttons can retain old classes and lose their
 styles. The prefix reference records raw live measurements and a fresh

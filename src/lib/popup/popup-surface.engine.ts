@@ -45,6 +45,7 @@ export function getPopupSurfaceOverrides(props?: PopupSurfaceOverrides): PopupSu
   return {
     ...(Object.hasOwn(props, 'popupClassName') ? { popupClassName: props.popupClassName } : {}),
     ...(Object.hasOwn(props, 'popupStyle') ? { popupStyle: props.popupStyle } : {}),
-    ...(hasPopupBodyOverride(props) ? { popup: props.popup } : {})
+    ...(hasPopupBodyOverride(props) ? { popup: props.popup } : {}),
+    ...(Object.hasOwn(props, 'popupMotion') ? { popupMotion: props.popupMotion } : {})
   };
 }

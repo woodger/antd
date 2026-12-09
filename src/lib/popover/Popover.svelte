@@ -15,7 +15,7 @@
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
-  import { useOverlayMotion } from '../popup/overlay-motion.svelte';
+  import { getPopupMotionStyle, useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements } from '../popup/popup-position.engine';
   import { getTooltipColor } from '../tooltip/tooltip-color.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
@@ -164,18 +164,21 @@
     () => hasStyleOverride ? surfaceOptions?.popupStyle : semantics.styles.root,
     () => popupStyle.refresh()
   );
-  let rootLayers = $derived([
+  let rootBaseLayers = $derived([
     popupThemeStyle,
     layer.style,
-    hasStyleOverride ? undefined : colorInfo.arrowStyle,
-    stretch.style
+    hasStyleOverride ? undefined : colorInfo.arrowStyle
   ]);
+  let rootLayers = $derived([...rootBaseLayers, stretch.style]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
     inlineStyleText(semantics.styles.container) || undefined,
     colorInfo.overlayStyle
   ]);
-  const popupStyle = createOverlayStyle(() => rootLayers);
+  const popupStyle = createOverlayStyle(() => [
+    ...rootBaseLayers,
+    stretch.withPhase(getPopupMotionStyle(motion.style, layer.zIndex))
+  ]);
   const generatedId = $props.id();
   const fallbackId = `ant-popover-${generatedId}`;
   const titleId = `${fallbackId}-title`;
@@ -258,21 +261,25 @@
   const hasBodyOverride = $derived(hasPopupBodyOverride(props));
   let available = $derived(sectionsAvailable || hasBodyOverride);
   let visible = $derived(available && !props.disabled && rawOpen);
-  const bodyOverride = usePopupBodyOverride(
-    () => grouped ? undefined : surfaceOptions,
-    () => mounted,
-    () => !grouped && (visible || forceRender)
-  );
+  let destroy = $derived(destroyOnHidden ?? false);
   const motion = useOverlayMotion(() => popup, () => ({
     visible: !grouped && visible,
     forceRender: !grouped && forceRender,
     enabled: designTokens.state.token.motion,
     defaultName: `${config.getPrefixCls()}-zoom-big`,
     customName: props.motion?.motionName,
+    surface: props,
+    hiddenClassName: `${prefix}-hidden`,
+    destroyOnHidden: destroy,
+    preparePosition: () => connection?.align(),
     afterOpenChange: settleVisibility
   }));
+  const bodyOverride = usePopupBodyOverride(
+    () => grouped ? undefined : surfaceOptions,
+    () => mounted,
+    () => !grouped && (visible || forceRender && motion.renderContent)
+  );
   const presented = $derived(!grouped && (visible || motion.leaving));
-  let destroy = $derived(destroyOnHidden ?? false);
   let payload = $derived({
     id: providedId || fallbackId,
     title: sections.heading.value,
@@ -291,7 +298,9 @@
   let cached = $state.raw(untrack(capturePayload));
   let rendered = $derived(visible || fresh ? payload : cached);
   let id = $derived(rendered.id);
-  let renderContent = $derived(!destroy || mounted && (forceRender || visible || motion.retained));
+  let renderContent = $derived(
+    motion.renderContent && (!destroy || mounted && (forceRender || visible || motion.retained))
+  );
   let rootClasses = $derived(hasClassOverride ? [prefix, surfaceOptions?.popupClassName] : [
     prefix,
     designTokens.enabled && 'ant-popover-css-var',

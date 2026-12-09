@@ -294,6 +294,9 @@ name, disabled theme motion, or reduced motion settles the
 visibility change without animation.
 [Slider tooltip reference and event traces](../../../tests/browser/fixtures/ant-design-slider-tooltip-reference.json)
 
+`tooltip.popupMotion` supplies phase callbacks and styles to the handle
+tooltip. [Direct popup motion](tooltip.md#direct-popup-motion)
+
 `tooltip.destroyOnHidden` works in all three Slider tooltip
 modes. Precedence and lazy SSR follow standalone Tooltip.
 Content is retained by default. Inside Tooltip.UniqueProvider,

@@ -4,8 +4,8 @@
   import { untrack } from 'svelte';
   import TooltipUniqueContent from './TooltipUniqueContent.svelte';
   import { connectInlineStyle } from '../style/inline-style.dom';
-  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
-  import { useOverlayMotion } from '../popup/overlay-motion.svelte';
+  import { serializeInlineStyleLayers, type InlineStyleLayer } from '../style/inline-style.engine';
+  import { getPopupMotionStyle, useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { createPopupContainer } from '../popup/popup-container.model.svelte';
   import {
@@ -24,6 +24,8 @@
 
   let { group }: { group: TooltipUnique; } = $props();
   let popup = $state<HTMLDivElement>();
+  let background = $state<HTMLSpanElement>();
+  let backgroundReady = $state(false);
   let shownOwner = $state.raw<TooltipUniqueOwner>();
   let layout = $state.raw<{ owner: TooltipUniqueOwner; position: TooltipPosition; }>();
   let connection: PopupConnection | undefined;
@@ -40,16 +42,35 @@
   const visible = $derived(Boolean(group.open && view?.available));
   const rootLayers = $derived(view?.rootLayers ?? []);
   const initialStyle = untrack(() => serializeInlineStyleLayers(rootLayers));
-  const popupStyle = createOverlayStyle(() => rootLayers);
+  const popupStyle = createOverlayStyle(() => [
+    getPopupMotionStyle(motion.style, view?.zIndex),
+    ...rootLayers
+  ]);
   const motion = useOverlayMotion(() => popup, () => ({
     visible,
     forceRender: false,
     enabled: view?.motion ?? false,
     defaultName: view?.defaultMotionName,
     customName: view?.motionName,
+    surface: group.surfaceOverrides,
+    hiddenClassName: view && `${view.prefix}-hidden`,
+    preparePosition: () => connection?.align(),
     afterOpenChange: settleVisibility
   }));
-  const presented = $derived(visible || motion.leaving);
+  const backgroundMotion = useOverlayMotion(() => background, () => ({
+    visible,
+    forceRender: false,
+    enabled: view?.motion ?? false,
+    defaultName: motion.direct ? view?.defaultMotionName : undefined,
+    surface: group.surfaceOverrides,
+    hiddenClassName: view && `${view.prefix}-unique-container-hidden`,
+    background: true,
+    afterOpenChange: settleBackground
+  }));
+  const painted = $derived(visible || motion.leaving);
+  const backgroundOnly = $derived(!painted && backgroundMotion.leaving);
+  const presented = $derived(painted || backgroundMotion.leaving);
+  const moveBackground = $derived(motion.direct ? backgroundReady : group.ready);
   const portal = createPopupContainer(() => ({
     open: presented,
     reference: view?.anchor,
@@ -77,10 +98,18 @@
     if (next) {
       connection?.align();
     }
-    else {
+    else if (!backgroundMotion.leaving) {
       backgroundLayout?.stop();
     }
     group.settled(next);
+  }
+
+  // The shared background can finish its leave after the foreground callback.
+  function settleBackground(next: boolean) {
+    backgroundReady = next;
+    if (!next && !motion.leaving) {
+      backgroundLayout?.stop();
+    }
   }
 
   function attachContainer(node: HTMLElement) {
@@ -90,17 +119,28 @@
 
   function attachBackground(node: HTMLElement) {
     const update = connectInlineStyle(node);
-    const background = connectTooltipUniqueBackground(
-      node, () => Boolean(group.ready && view?.motion)
+    let size: InlineStyleLayer;
+    const geometry = connectTooltipUniqueBackground(
+      node,
+      () => Boolean(moveBackground && view?.motion),
+      (width, height) => {
+        size = [['width', `${width}px`], ['height', `${height}px`]];
+        applyStyle();
+      }
     );
-    backgroundLayout = background;
-    $effect(() => update(view?.containerLayers ?? []));
-    $effect(background.syncMotion);
+    backgroundLayout = geometry;
+    $effect(applyStyle);
+    $effect(geometry.syncMotion);
 
     return () => {
-      background.destroy();
+      geometry.destroy();
       backgroundLayout = undefined;
     };
+
+    // Author container styles are applied above motion and the measured dimensions.
+    function applyStyle() {
+      update([size, backgroundMotion.style, ...(view?.containerLayers ?? [])]);
+    }
   }
 
   export function getPopupElement() {
@@ -159,7 +199,7 @@
       get sourceAlign() { return selected.sourceAlign; },
       get builtinPlacements() { return placements; },
       gap: () => selected.gap,
-      pauseAlignment: () => motion.pauseAlignment,
+      pauseAlignment: () => motion.pauseAlignment || backgroundOnly,
       onDismiss: selected.onDismiss,
       isRelatedTarget: target => isPopupFocusWithin(surface, target),
       measurePopup: () => (bounds = surface.getBoundingClientRect()),
@@ -222,6 +262,12 @@
     overflow: visible;
   }
   [data-ant-tooltip-unique][hidden], [data-ant-tooltip-unique]:not(:popover-open) { display: none; }
+  [data-ant-tooltip-unique-background-only] {
+    visibility: hidden !important;
+  }
+  [data-ant-tooltip-unique-background-only] > [data-ant-tooltip-unique-background] {
+    visibility: visible;
+  }
   [data-ant-tooltip-unique-content] {
     display: block;
     box-sizing: border-box;
@@ -273,8 +319,9 @@
   aria-labelledby={view?.ariaLabelledby}
   aria-describedby={view?.ariaDescribedby}
   aria-busy={view?.ariaBusy}
-  popover="manual" hidden inert={motion.leaving || undefined}
+  popover="manual" hidden inert={motion.leaving || backgroundMotion.leaving || undefined}
   data-ant-tooltip-unique=""
+  data-ant-tooltip-unique-background-only={backgroundOnly || undefined}
   data-ant-tooltip={tooltip ? '' : undefined}
   data-ant-popover={tooltip ? undefined : ''}
   data-ant-custom-prefix={view && view.prefix !== (tooltip ? 'ant-tooltip' : 'ant-popover') || undefined}
@@ -285,7 +332,7 @@
     placementClass,
     alignmentClass.className,
     view && `${view.prefix}-unique-controlled`,
-    motion.className
+    !backgroundOnly && motion.className
   ]}
   style={initialStyle} {@attach popupStyle.attach} {@attach portal}
   onpointerenter={event => {
@@ -301,18 +348,22 @@
   onfocusout={event => view?.onFocusOut?.(event)}
   onclick={notifyPopupClick}
   onanimationend={motion.end} ontransitionend={motion.end}>
-  <span data-ant-tooltip-unique-background="" aria-hidden="true"
+  <span bind:this={background} data-ant-tooltip-unique-background="" aria-hidden="true"
+    hidden={motion.direct && !backgroundMotion.renderContent || undefined}
+    data-ant-overlay-motion={backgroundMotion.zoom}
     class={[
       view?.backgroundClasses,
       view && `${view.prefix}-unique-container`,
       placementClass,
       alignmentClass.className,
-      view && group.ready && `${view.prefix}-unique-container-visible`,
-      view && !presented && `${view.prefix}-unique-container-hidden`
+      view && moveBackground && `${view.prefix}-unique-container-visible`,
+      view && !motion.direct && !presented && `${view.prefix}-unique-container-hidden`,
+      backgroundMotion.className
     ]}
     style:--ant-tooltip-unique-color={view?.presetBackground}
-    {@attach attachBackground}></span>
-  {#key owner}{#if view}{#if bodyOverride}<TooltipUniqueContent
+    {@attach attachBackground}
+    onanimationend={backgroundMotion.end} ontransitionend={backgroundMotion.end}></span>
+  {#key owner}{#if view && motion.renderContent}{#if bodyOverride}<TooltipUniqueContent
     context={owner?.context} content={bodyOverride.content} />
   {:else}<svelte:element this={tooltip ? 'span' : 'div'}
     data-ant-tooltip-unique-content=""

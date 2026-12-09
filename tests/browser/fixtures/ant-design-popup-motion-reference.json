@@ -1,0 +1,1840 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 720
+    }
+  },
+  "cases": {
+    "tooltip": {
+      "initial": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "enter-start"
+          },
+          {
+            "part": "panel",
+            "step": "enter-active",
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "enter-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      }
+    },
+    "popover": {
+      "initial": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-popover-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "enter-start"
+          },
+          {
+            "part": "panel",
+            "step": "enter-active",
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "enter-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      }
+    },
+    "popconfirm": {
+      "initial": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-popover-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "enter-start"
+          },
+          {
+            "part": "panel",
+            "step": "enter-active",
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "enter-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      }
+    },
+    "slider": {
+      "initial": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "enter-start"
+          },
+          {
+            "part": "panel",
+            "step": "enter-active",
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "enter-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      }
+    },
+    "typography": {
+      "initial": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "enter-start"
+          },
+          {
+            "part": "panel",
+            "step": "enter-active",
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "enter-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      }
+    },
+    "shared": {
+      "initial": {
+        "shown": false,
+        "payload": false,
+        "leftClass": null,
+        "events": [],
+        "background": []
+      },
+      "changed": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": [
+          {
+            "part": "background",
+            "step": "appear-prepare"
+          },
+          {
+            "part": "background",
+            "step": "appear-start"
+          },
+          {
+            "part": "background",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "11px",
+              "width": "128px",
+              "transition": "none",
+              "zIndex": "900"
+            }
+          },
+          {
+            "part": "background",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "11px",
+              "width": "130px",
+              "transition": "",
+              "zIndex": "901"
+            }
+          }
+        ]
+      },
+      "final": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": [
+          {
+            "part": "background",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "background",
+            "step": "leave-start"
+          },
+          {
+            "part": "background",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "11px",
+              "width": "128px",
+              "transition": "none",
+              "zIndex": "900"
+            }
+          },
+          {
+            "part": "background",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "11px",
+              "width": "130px",
+              "transition": "",
+              "zIndex": "901"
+            }
+          }
+        ]
+      }
+    },
+    "clear": {
+      "initial": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      }
+    },
+    "skip-appear": {
+      "initial": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      }
+    },
+    "remove-on-leave": {
+      "initial": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": false,
+        "payload": false,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "enter-start"
+          },
+          {
+            "part": "panel",
+            "step": "enter-active",
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "enter-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      }
+    },
+    "destroy-on-hidden": {
+      "initial": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": false,
+        "payload": false,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      }
+    },
+    "force-render": {
+      "initial": {
+        "shown": false,
+        "payload": true,
+        "leftClass": null,
+        "events": [],
+        "background": []
+      },
+      "changed": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "enter-start"
+          },
+          {
+            "part": "panel",
+            "step": "enter-active",
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "enter-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "motion-probe-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      }
+    },
+    "override-force-render": {
+      "initial": {
+        "shown": false,
+        "payload": false,
+        "leftClass": null,
+        "events": [],
+        "background": []
+      },
+      "changed": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "enter-start"
+          },
+          {
+            "part": "panel",
+            "step": "enter-active",
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "enter-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      }
+    },
+    "motion-force": {
+      "initial": {
+        "shown": false,
+        "payload": false,
+        "leftClass": null,
+        "events": [],
+        "background": []
+      },
+      "changed": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "appear-start"
+          },
+          {
+            "part": "panel",
+            "step": "appear-active",
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "appear-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-appear direct-motion-appear-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      }
+    },
+    "immediate-leave": {
+      "initial": {
+        "shown": false,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          }
+        ],
+        "background": []
+      },
+      "changed": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "panel",
+            "step": "enter-start"
+          },
+          {
+            "part": "panel",
+            "step": "enter-active",
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "enter-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-enter direct-motion-enter-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": []
+      },
+      "final": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "panel",
+            "step": "leave-start"
+          },
+          {
+            "part": "panel",
+            "step": "leave-active",
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-start",
+              "opacity": "0.2",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "none",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "panel",
+            "step": "leave-end",
+            "deadline": true,
+            "style": {
+              "phase": "direct-motion-leave direct-motion-leave-active",
+              "opacity": "0.75",
+              "paddingLeft": "7px",
+              "width": "141px",
+              "transition": "",
+              "zIndex": "660"
+            }
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          },
+          {
+            "part": "owner",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": []
+      }
+    },
+    "shared-prepare-only": {
+      "initial": {
+        "shown": false,
+        "payload": false,
+        "leftClass": null,
+        "events": [],
+        "background": []
+      },
+      "changed": {
+        "shown": true,
+        "payload": true,
+        "leftClass": null,
+        "events": [
+          {
+            "part": "override",
+            "step": "settled",
+            "open": true
+          }
+        ],
+        "background": [
+          {
+            "part": "background",
+            "step": "appear-prepare"
+          }
+        ]
+      },
+      "final": {
+        "shown": false,
+        "payload": true,
+        "leftClass": "ant-tooltip-hidden",
+        "events": [
+          {
+            "part": "panel",
+            "step": "leave-prepare"
+          },
+          {
+            "part": "override",
+            "step": "settled",
+            "open": false
+          }
+        ],
+        "background": [
+          {
+            "part": "background",
+            "step": "leave-prepare"
+          }
+        ]
+      }
+    }
+  }
+}

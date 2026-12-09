@@ -3,7 +3,11 @@
 import type { TooltipPosition } from './tooltip.engine';
 
 /** Moves the background with Source easing and theme duration, saving the native top layer Tooltip. */
-export function connectTooltipUniqueBackground(node: HTMLElement, getMoving: () => boolean) {
+export function connectTooltipUniqueBackground(
+  node: HTMLElement,
+  getMoving: () => boolean,
+  setSize: (width: number, height: number) => void
+) {
   const view = node.ownerDocument.defaultView;
   const preference = view?.matchMedia('(prefers-reduced-motion: reduce)');
   let layout: { left: number; top: number; width: number; height: number; } | undefined;
@@ -61,8 +65,7 @@ export function connectTooltipUniqueBackground(node: HTMLElement, getMoving: () 
       cancelAnimation();
 
       apply(next);
-      node.style.width = `${width}px`;
-      node.style.height = `${height}px`;
+      setSize(width, height);
       layout = { left, top, width, height };
       if (!from) return;
 

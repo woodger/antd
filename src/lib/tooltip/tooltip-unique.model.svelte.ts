@@ -90,7 +90,7 @@ export function hasTooltipPopupAncestor(anchor: Element | undefined) {
   return false;
 }
 
-/** Snapshots direct style and array data when the shared panel acquires its owner. */
+/** Snapshots direct style, array and motion options when the shared panel acquires its owner. */
 function captureSurfaceOverrides(props?: PopupSurfaceOverrides) {
   const overrides = getPopupSurfaceOverrides(props);
   if (Object.hasOwn(overrides, 'popupStyle')) {
@@ -98,6 +98,14 @@ function captureSurfaceOverrides(props?: PopupSurfaceOverrides) {
   }
   if (Array.isArray(overrides.popup)) {
     overrides.popup = captureRenderContent(overrides.popup);
+  }
+  const motion = overrides.popupMotion;
+  if (motion) {
+    const { motionName } = motion;
+    overrides.popupMotion = {
+      ...motion,
+      motionName: motionName && typeof motionName === 'object' ? { ...motionName } : motionName
+    };
   }
 
   return overrides;

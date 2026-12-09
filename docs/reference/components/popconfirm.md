@@ -213,6 +213,8 @@ trigger is their `currentTarget`. [Trigger event rules](tooltip.md#trigger-event
 actions. It replaces the standard heading, description, and buttons.
 [Direct popup body](tooltip.md#direct-popup-body)
 
+`popupMotion` goes to the Popover surface. [Direct popup motion](tooltip.md#direct-popup-motion)
+
 `onPopupClick(event)` receives a native `MouseEvent` when it bubbles
 to the panel root or a separately portaled child popup. Content handlers,
 including confirm and cancel, run earlier. `event.currentTarget` is
