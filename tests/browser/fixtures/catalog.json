@@ -2118,6 +2118,11 @@
     "root": "choice-container-fixture"
   },
   {
+    "id": "choice-container-update",
+    "module": "./ChoiceContainerUpdateFixture.svelte",
+    "root": "choice-container-update-fixture"
+  },
+  {
     "id": "mentions-popup",
     "module": "./MentionsPopupFixtures.svelte",
     "root": "mentions-popup-fixture"

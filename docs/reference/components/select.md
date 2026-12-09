@@ -257,12 +257,15 @@ getter it keeps the existing DOM parent. `placement` accepts
 default is `bottomLeft` or `bottomRight` in RTL. A local
 `direction` overrides the provider for the field and list. The getter
 is skipped during SSR and before first opening. ShadowRoot
-requires its own styles. Replacing the getter with the same
+requires its own styles. Updating options while the list is open
+resolves the getter again. The live list moves to the resolved
+container while the editor keeps focus. Replacing the getter with the same
 container preserves list DOM, search, and selection. The default
 Select list unmounts after its leave phase. AutoComplete retains a
 visited list. `?fixture=select-container` compares 32
 official Ant Design 6.6.8 UMD scenarios for both components.
-[Container tests](../../../tests/browser/select/select-container.spec.ts)
+[Container tests](../../../tests/browser/select/select-container.spec.ts) ·
+[Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts)
 
 ### Popup styles
 

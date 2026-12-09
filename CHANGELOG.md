@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh Select and Cascader containers when their options change while open.
 - Refresh Tooltip, Popover, Popconfirm, and Dropdown containers when their popup props change.
 - Resolve Image and ImagePreviewGroup container selectors and getters again when the displayed image changes.
 - Resolve Modal and Drawer container selectors and getters again when their props change.

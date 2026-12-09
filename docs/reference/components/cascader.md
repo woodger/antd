@@ -427,10 +427,13 @@ Cascader.
 to refer to the wrapper `div`. The local getter overrides
 `ConfigProvider.getPopupContainer`, and `undefined` inherits the
 provider. The getter runs in the browser after the first open.
-ShadowRoot requires its own styles. Replacing the getter with one
+Updating options while the popup is open resolves the getter again.
+The live panel moves to the resolved container and the editor keeps
+focus. ShadowRoot requires its own styles. Replacing the getter with one
 returning the same container preserves panel state, search, focus, and
 selection. The default gap to the trigger is 4px. CascaderPanel stays
 inline and bypasses the shared getter.
+[Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts)
 
 `builtinPlacements` replaces the default placement map, including when
 supplied as `{}`. `popupAlign` shallowly overrides the selected entry.

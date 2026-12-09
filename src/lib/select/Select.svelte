@@ -804,7 +804,10 @@
     getPopupContainer: popupContainerGetter,
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: [anchorWidthVariable]
-  }));
+  }), () => {
+    void providedValue;
+    Object.values(componentProps);
+  });
 
   $effect(() => {
     if (!popupVisible || !list || !reference) {
