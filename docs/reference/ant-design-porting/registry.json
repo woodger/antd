@@ -31675,9 +31675,12 @@
             "tests/browser/drawer/drawer-css-object.spec.ts",
             "tests/browser/drawer/drawer-panel.spec.ts",
             "tests/browser/drawer/drawer-panel-hydration.spec.ts",
+            "tests/browser/dialog/dialog-close-owner.spec.ts",
+            "tests/browser/fixtures/ant-design-dialog-close-owner-capture.mjs",
+            "tests/reference/ant-design-dialog-close-owner-reference.json",
             "tests/package/drawer/drawer-panel.ssr.test.ts"
           ],
-          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 покрывают 24 профиля и 48 кадров. Отдельные два прогона подтверждают приоритет transform и opacity в четырёх состояниях перехода и порядок afterOpenChange. Кнопка учитывает logical placement, disabled, locale/ARIA и приоритет иконок. Loading заменяет тело активным Skeleton из пяти строк. drawerRender переиспользует или заменяет секцию, bind:panelRef следует её lifecycle. Semantic callbacks получают props оболочки и содержимого раздельно. CSS declarations, snippets и bindable ref следуют публичным контрактам Svelte. Прежние class/style остаются на нативном dialog; ConfigProvider.drawer.class/style оформляют секцию. С CSS-объектами проверены все слоты и восстановление значений провайдера при обновлении. После строгой гидратации обновления сохраняют редактор, текст, выделение и фокус. Проверены RTL, custom prefix, forceRender, destroyOnHidden и строгая гидратация."
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 покрывают 24 профиля и 48 кадров. Отдельные два прогона подтверждают приоритет transform и opacity в четырёх состояниях перехода и порядок afterOpenChange. Кнопка учитывает logical placement, disabled, locale/ARIA и приоритет иконок. Loading заменяет тело активным Skeleton из пяти строк. drawerRender переиспользует или заменяет секцию, bind:panelRef следует её lifecycle. Semantic callbacks получают props оболочки и содержимого раздельно. CSS declarations, snippets и bindable ref следуют публичным контрактам Svelte. Прежние class/style остаются на нативном dialog; ConfigProvider.drawer.class/style оформляют секцию. С CSS-объектами проверены все слоты и восстановление значений провайдера при обновлении. После строгой гидратации обновления сохраняют редактор, текст, выделение и фокус. Проверены RTL, custom prefix, forceRender, destroyOnHidden и строгая гидратация. Repeated UMD captures identify the initiating close listener through synchronous replacement and removal. Svelte calls that listener with the original DOM event after writing the open binding, including when the setter replaces props or removes the Drawer."
         },
         {
           "id": "computed-drawer-render",
@@ -32684,9 +32687,12 @@
             "tests/browser/fixtures/ant-design-modal-actions-reference.json",
             "tests/browser/modal/modal-actions.spec.ts",
             "tests/browser/modal/modal-actions-hydration.spec.ts",
+            "tests/browser/dialog/dialog-close-owner.spec.ts",
+            "tests/browser/fixtures/ant-design-dialog-close-owner-capture.mjs",
+            "tests/reference/ant-design-dialog-close-owner-reference.json",
             "tests/package/modal/modal-actions.ssr.test.ts"
           ],
-          "note": "Два независимых прогона 41 профиля UMD 6.6.8 проверяют okType, подписи, button props, порядок действий, футер, aria и disabled закрытия, настройки иконок и локальные close callbacks. Svelte использует snippets для штатной группы и отдельных кнопок, сохраняет вызовы onOk/onCancel без аргумента у обычного Modal и разрешает handle при запросе закрытия. Сохранён нативный disabled при loading. Наследуемый componentDisabled в футере обычного Modal сбрасывается. Проверены update действий и фокуса, ссылка с нативным событием, повторное нажатие при Promise, SSR и гидратация."
+          "note": "Два независимых прогона 41 профиля UMD 6.6.8 проверяют okType, подписи, button props, порядок действий, футер, aria и disabled закрытия, настройки иконок и локальные close callbacks. Svelte использует snippets для штатной группы и отдельных кнопок, сохраняет вызовы onOk/onCancel без аргумента у обычного Modal и разрешает handle при запросе закрытия. Сохранён нативный disabled при loading. Наследуемый componentDisabled в футере обычного Modal сбрасывается. Проверены update действий и фокуса, ссылка с нативным событием, повторное нажатие при Promise, SSR и гидратация. Two repeated UMD captures verify that the initiating onCancel and closable.onClose finish in order through synchronous owner replacement or removal. The native profiles apply the owner change in the open binding setter and verify both handlers after its write."
         },
         {
           "id": "computed-modal-render",

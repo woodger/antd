@@ -356,9 +356,11 @@
       return;
     }
 
+    // The binding setter may replace or remove the Drawer before the close is reported.
+    const notifyClose = onClose;
     backdropPointer = undefined;
     open = false;
-    onClose?.(event);
+    notifyClose?.(event);
   }
 
   function handleCancel(event: Event) {

@@ -314,7 +314,12 @@ and focus when the icon namespace changes.
 [React icon measurements](../../../tests/reference/ant-design-dialog-icon-prefix.json)
 
 An ordinary Modal calls local `closable.onClose` after
-`onOk` or `onCancel`. A confirmation calls it when a button
+`onOk` or `onCancel`. On dismissal, Modal writes `open=false` before
+calling `onCancel` and `closable.onClose` from the initiating render.
+This includes synchronous prop replacement or removal in the binding setter.
+[React comparison](../../../tests/reference/ant-design-dialog-close-owner-reference.json)
+
+A confirmation calls `closable.onClose` when a button
 action finishes, or immediately after `onCancel` for Escape,
 the backdrop, or the close button. `closable.afterClose` runs
 before `afterClose` when closing, including on an external

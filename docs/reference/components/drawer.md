@@ -105,7 +105,11 @@ and popups. Drawer accepts explicit zero. [Nested popup layers](../theme-context
 A user close first writes `open=false` to the binding, then calls
 `onClose(Event)` once with `click` for the button, `cancel` for
 Escape, or `pointerup` for the backdrop. The callback reports the
-request and cannot cancel it. Owner-driven `open`, native
+request and cannot cancel it. The initiating `onClose` runs even if
+the binding setter replaces the props or removes the Drawer.
+[React comparison](../../../tests/reference/ant-design-dialog-close-owner-reference.json)
+
+Owner-driven `open`, native
 `dialog.close()`, and unmount leave `onClose` uncalled. A native
 close synchronizes the binding. A delayed event from an old close
 leaves a reopened dialog visible.

@@ -630,10 +630,12 @@
       return;
     }
 
-    const onClose = closeCallbacks?.onClose;
+    // Both callbacks belong to the render that started the dismissal.
+    const notifyCancel = onCancel;
+    const notifyClose = closeCallbacks?.onClose;
     open = false;
-    onCancel?.();
-    onClose?.();
+    notifyCancel?.();
+    notifyClose?.();
   }
 
   function handleCancel(event: Event) {

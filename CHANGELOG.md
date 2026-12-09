@@ -75,6 +75,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the initiating Drawer and Modal close listeners when the open binding updates their owner.
 - Preserve the local Pagination page and page size when the owner replaces unrelated props.
 - Keep popup mask markup from adding whitespace to trigger text and form labels.
 - Reopen Dropdown content in a custom portal after `destroyOnHidden` removes it.
