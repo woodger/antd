@@ -3297,9 +3297,12 @@
           "evidence": [
             "src/lib/anchor/anchor.engine.test.ts",
             "src/lib/anchor/anchor.dom.test.ts",
-            "tests/browser/anchor/anchor.spec.ts"
+            "tests/browser/anchor/anchor.spec.ts",
+            "tests/browser/anchor/anchor-navigation-owner.spec.ts",
+            "tests/browser/fixtures/ant-design-anchor-navigation-owner-capture.mjs",
+            "tests/reference/ant-design-anchor-navigation-owner-reference.json"
           ],
-          "note": "Нативные ссылки, raw fragment regexp, 450ms cubic scroll, offset приоритеты, mapped highlight с raw callbacks и отмена анимации. Horizontal скрывает вложенность."
+          "note": "Нативные ссылки, raw fragment regexp, 450ms cubic scroll, offset приоритеты, mapped highlight с raw callbacks и отмена анимации. Horizontal скрывает вложенность. Two captures of four React 6.6.8 profiles verify history, scroll target, current callbacks, and next activation across synchronous owner updates. At 984592267de88fbf9cdaecc96a56629e721c709d, deleting Anchor in onClick still runs onChange and starts scrolling after removal. Svelte keeps the initiating history write and releases scroll work on disposal."
         },
         {
           "id": "structured-titles",

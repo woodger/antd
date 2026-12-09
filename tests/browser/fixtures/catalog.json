@@ -1110,6 +1110,11 @@
     "root": "anchor-fixture"
   },
   {
+    "id": "anchor-navigation-owner",
+    "module": "./AnchorNavigationOwnerFixture.svelte",
+    "root": "anchor-navigation-owner-fixture"
+  },
+  {
     "id": "anchor-config",
     "module": "./AnchorConfigFixtures.svelte",
     "root": "anchor-config-fixture"

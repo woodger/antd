@@ -75,6 +75,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the activated Anchor link's destination and history method through synchronous callbacks.
 - Preserve the highlighted Mentions option when a key handler replaces the suggestions during Enter.
 - Avoid Svelte warnings when a Typography tooltip's open request removes it during a pointer event.
 - Preserve the clicked image in a synchronously opened PreviewGroup and call the thumbnail's initiating `onClick` listener.
