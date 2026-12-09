@@ -27930,9 +27930,14 @@
             "tests/browser/table/table-theme.spec.ts",
             "tests/browser/fixtures/ant-design-table-theme-reference.json",
             "tests/browser/fixtures/ant-design-table-root-style-observation.json",
+            "tests/browser/fixtures/TableScrollThemeFixture.svelte",
+            "tests/browser/fixtures/ant-design-table-scroll-theme-capture.mjs",
+            "tests/browser/table/table-scroll-theme-driver.ts",
+            "tests/browser/table/table-scroll-theme.spec.ts",
+            "tests/reference/ant-design-table-scroll-theme-reference.json",
             "docs/reference/theme-context.md"
           ],
-          "note": "37 defaults, aliases/algorithms, custom cssVar prefix, nested/reset contexts; cells, sort/hover, selection, expanded content и filter colors. Updates сохраняют draft/focus/scroll и controls; local style priority и legacy widths сохранены. Source duplicate registration сбрасывает root variable 11px в 7px; raw observation сохранено, native style остаётся 11px. Итоги, sticky scrollbar, дерево и виртуализация имеют собственные замеры. Native наследует текущий medium; Source benchmark сохраняет локальный middle как метку исходного замера. Новые замеры подтверждают совпадение локальной геометрии."
+          "note": "37 defaults, aliases/algorithms, custom cssVar prefix, nested/reset contexts; cells, sort/hover, selection, expanded content и filter colors. Updates сохраняют draft/focus/scroll и controls; local style priority и legacy widths сохранены. Source duplicate registration сбрасывает root variable 11px в 7px; raw observation сохранено, native style остаётся 11px. Итоги, sticky scrollbar, дерево и виртуализация имеют собственные замеры. Native наследует текущий medium; Source benchmark сохраняет локальный middle как метку исходного замера. Новые замеры подтверждают совпадение локальной геометрии. Two Ant Design 6.6.8 captures verify ordinary scrollbar colors and both virtual tracks from global and Table token overrides. A live prefix and direction change preserves the focused native scrollport and its vertical offset."
         },
         {
           "id": "title-footer",

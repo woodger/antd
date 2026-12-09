@@ -1135,10 +1135,14 @@ upstream theme, both columns default to 48px. Fixed cells
 retain an opaque background.
 
 `stickyScrollBarBg` and `stickyScrollBarBorderRadius` style the
-additional scrollbar thumb. Summary cells inherit Table
-colors and padding. The theme reference covers comparisons,
-coverage limits, and the root style observation.
-[Theme reference](../theme-context.md#table-theme)
+additional sticky scrollbar thumb. The browser's ordinary scrollbar uses
+`stickyScrollBarBg` for its thumb and `colorSplit` for its track. Both virtual
+scrollbars use `colorSplit` for the thumb and `colorFillQuaternary` for the
+track on hover. Colors follow the current Table theme, including overrides in
+`components.Table`. Summary cells inherit Table colors and padding.
+[Theme reference](../theme-context.md#table-theme) ·
+[React measurements](../../../tests/reference/ant-design-table-scroll-theme-reference.json) ·
+[Chromium](../../../tests/browser/table/table-scroll-theme.spec.ts)
 
 ## Semantic styling
 

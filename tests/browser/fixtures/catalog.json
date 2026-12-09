@@ -2683,6 +2683,11 @@
     "root": "table-tree-fixture"
   },
   {
+    "id": "table-scroll-theme",
+    "module": "./TableScrollThemeFixture.svelte",
+    "root": "table-scroll-theme-fixture"
+  },
+  {
     "id": "table-virtual",
     "module": "./TableVirtualFixture.svelte",
     "root": "table-virtual-fixture"

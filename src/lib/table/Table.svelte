@@ -1426,7 +1426,14 @@
     pointer-events: none;
     z-index: 5;
   }
-  .table-virtual-bars > :global(div) { pointer-events: auto; }
+  /* The scrollbars overlay the native table and resolve their track color in the Table scope. */
+  .table-virtual-bars > :global(div) {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .table-virtual-bars > :global(div:hover) {
+    background-color: var(--ant-color-fill-quaternary);
+  }
   :global([data-ant-table-part="body"].table-span-body) { position: relative; }
   :global([data-ant-table-part="span-row"].table-span-row) {
     position: absolute;
