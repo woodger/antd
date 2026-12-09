@@ -2103,6 +2103,11 @@
     "root": "tabs-more-portal-fixture"
   },
   {
+    "id": "tabs-more-container-update",
+    "module": "./TabsMoreContainerUpdateFixture.svelte",
+    "root": "tabs-more-container-update-fixture"
+  },
+  {
     "id": "popup-container",
     "module": "./PopupContainerFixtures.svelte",
     "root": "popup-container-fixture"

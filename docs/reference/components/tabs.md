@@ -460,6 +460,14 @@ precedence, including its own `undefined`. These rules
 also apply to default tab bar props in `renderTabBar`.
 Semantic callbacks receive raw props.
 
+More resolves the container again after updates to its inputs, including
+when a new host mounts in the same update. Moving to a different host
+on such an update mounts a new menu and mask. A host change while closed
+discards the retained body. With `forceRender`, More prepares the current
+body in the new host.
+If the getter alone tracks a Svelte state change, the panel moves with its
+existing content and focus. [React container measurements](../../../tests/reference/ant-design-tabs-more-container-update-observation.json)
+
 More alignment follows rc-dropdown and rc-trigger 3.10.1.
 `placements` replaces the entire map. `builtinPlacements`
 takes precedence, and explicit `undefined` gives Trigger an

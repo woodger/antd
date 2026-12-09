@@ -6327,9 +6327,13 @@
             "tests/browser/popup/popup-container.spec.ts",
             "tests/package/popup/popup-container.ssr.test.ts",
             "src/lib/tabs/Tabs.svelte",
-            "src/lib/tabs/TabsOverflow.svelte"
+            "src/lib/tabs/TabsOverflow.svelte",
+            "docs/reference/components/tabs.md",
+            "tests/browser/tabs/tabs-more-container-update.spec.ts",
+            "tests/browser/fixtures/ant-design-tabs-more-container-update-capture.mjs",
+            "tests/reference/ant-design-tabs-more-container-update-observation.json"
           ],
-          "note": "Перенесён порядок ConfigProvider → Tabs → OperationNode/Dropdown: отсутствие корневого getPopupContainer наследует provider, собственный undefined выключает его; more.getPopupContainer имеет следующий приоритет, включая undefined. Вложенный provider с undefined сохраняет родителя; theme.inherit=false не меняет container context. Стандартный bar/renderTabBar получает разрешённую функцию, semantic callbacks сохраняют raw props. Portal принимает HTMLElement или ShadowRoot; стили shadow subtree предоставляет потребитель. Native top layer и modal fallback без getter сохранены. Смена функции с тем же контейнером не перемещает popup и сохраняет DOM/state/draft/focus/selection; composedPath защищает внутри-popup pointer/keyboard, lookup и focus используют фактический root. 30 общих эталонов UMD включают локальные/глобальные приоритеты, ShadowRoot и отсутствие наследования Tour. Общий перенос provider container на остальные families продолжается; React-specific event wrappers не добавляются."
+          "note": "Перенесён порядок ConfigProvider → Tabs → OperationNode/Dropdown: отсутствие корневого getPopupContainer наследует provider, собственный undefined выключает его; more.getPopupContainer имеет следующий приоритет, включая undefined. Вложенный provider с undefined сохраняет родителя; theme.inherit=false не меняет container context. Стандартный bar/renderTabBar получает разрешённую функцию, semantic callbacks сохраняют raw props. Portal принимает HTMLElement или ShadowRoot; стили shadow subtree предоставляет потребитель. Native top layer и modal fallback без getter сохранены. Смена функции с тем же контейнером не перемещает popup и сохраняет DOM/state/draft/focus/selection; composedPath защищает внутри-popup pointer/keyboard, lookup и focus используют фактический root. 30 общих эталонов UMD включают локальные/глобальные приоритеты, ShadowRoot и отсутствие наследования Tour. Два совпавших захвата React 6.6.8 проверяют повторный вызов стабильного getter после обновления скрытых вкладок, поздний и заменённый host, фокус и выделение черновика, маску, закрытый кэш, forceRender и выбор клавиатурой. Смена контейнера при обновлении входных данных пересоздаёт меню, а изменение только реактивной зависимости в getter переносит текущие DOM и фокус. Общий перенос provider container на остальные families продолжается; React-specific event wrappers не добавляются."
         },
         {
           "id": "prefix-cls",

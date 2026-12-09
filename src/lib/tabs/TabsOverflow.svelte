@@ -168,11 +168,13 @@
   const forceRender = $derived(more?.forceRender === true);
   const destroyWhenHidden = $derived(autoDestroy && !forceRender);
   const contentRendered = $derived(rendered || mounted && forceRender);
+  let portalRevision = $state(0);
   const readPopupContent = usePopupContentCache(
     getPopupContent,
     () => contentRendered,
     () => visible || more?.fresh === true,
-    capturePopupContent
+    capturePopupContent,
+    () => portalRevision
   );
   let motionName = $derived(resolveDropdownMotionName(triggerPrefix, more));
   let present = $derived(visible || motionState.running);
@@ -212,6 +214,22 @@
   let ownOverlayClass = $derived(Boolean(more && Object.hasOwn(more, 'overlayClassName')));
   let popupDirection = $derived(ownOverlayClass || rtl === undefined
     ? config.direction : rtl ? 'rtl' : 'ltr');
+  const portalOwner = $derived.by(() => {
+    // Reactive item fields can change while the owner keeps the same list.
+    for (const item of items) {
+      void item.label;
+      void item.disabled;
+      void item.closable;
+      void item.closeIcon;
+    }
+
+    return {
+      more, visible, containerGetter, triggerPrefix, popupClassName, overlayStyle,
+      popupDirection, editable, locale, removeIcon, removeClassName, removeStyle
+    };
+  });
+  let previousPortalOwner: typeof portalOwner | undefined;
+  let previousPortalTarget: HTMLElement | ShadowRoot | undefined;
   const initialStyle = untrack(() => [themeStyle, overlayStyle].filter(Boolean).join(';') || undefined);
   let initialStyleElement: HTMLDivElement | undefined;
   let matchWidth = $derived(more && Object.hasOwn(more, 'minOverlayWidthMatchTrigger')
@@ -234,11 +252,29 @@
     if (!contentRendered && detachPortal) untrack(detachPortal);
   });
 
-  $effect.pre(() => {
-    const getter = containerGetter;
+  $effect(() => {
     const source = button;
-    // The callback identity can change with align. The same DOM container keeps the portal in place.
-    portalTarget = contentRendered && source ? getter?.(source) : undefined;
+    if (!source || !contentRendered) {
+      previousPortalOwner = undefined;
+      previousPortalTarget = undefined;
+      portalTarget = undefined;
+      return;
+    }
+
+    // Resolve after the owner commits DOM that may include a new host.
+    const owner = portalOwner;
+    const getter = owner.containerGetter;
+    const requested = getter?.(source);
+    const modal = getter ? null : source.closest<HTMLDialogElement>('dialog:modal');
+    const destination = requested ?? modal ?? source.ownerDocument.body;
+    const remount = previousPortalTarget && destination !== previousPortalTarget
+      && owner !== previousPortalOwner;
+    previousPortalOwner = owner;
+    previousPortalTarget = destination;
+
+    // A getter that reacts on its own moves the existing panel with its live state.
+    if (remount) untrack(remountPopup);
+    portalTarget = requested;
   });
 
   $effect.pre(() => {
@@ -639,6 +675,16 @@
     rendered = false;
   }
 
+  /** Starts a fresh menu and mask when an owner update changes the portal's host. */
+  function remountPopup() {
+    detachPortal?.();
+    portalRevision++;
+    alignmentFlips = {};
+    aligned = false;
+    alignmentClass.update(placements[placement]);
+    if (!visible && !forceRender) rendered = false;
+  }
+
   /** Lets the current listener inspect the settled panel before autoDestroy removes it. */
   function completeVisibility(next: boolean) {
     if (!active || visible !== next) return;
@@ -1036,44 +1082,46 @@
     onkeydown={handleKeydown}>
     {@render value(icon)}
   </button>
-  {#if !autoDestroy || contentRendered}
-    {#if more?.mask}
-      <PopupMask open={visible} prefix={triggerPrefix} {popup}
-        container={customContainer ? portalTarget ?? popup?.ownerDocument.body : undefined}
-        zIndex={more.zIndex} {forceRender} motion={more.maskMotion}
-        motionEnabled={tokens.token.motion} />
-    {/if}<div data-ant-tabs-part="dropdown"
-      data-ant-tabs-prefix={prefixCls} data-ant-tabs-global={rootPrefixCls}
-      bind:this={popup} popover="manual" hidden={!shown || !present} role="presentation"
-      inert={!visible} aria-hidden={!visible}
-      data-tabs-popup-owner={ownerId ?? rootId}
-      dir={popupDirection} class={[
-        triggerPrefix,
-        'ant-tabs-css-var',
-        motionState.className,
-        contentRendered && !present && `${triggerPrefix}-hidden`,
-        themeClassName,
-        more?.arrow && `${triggerPrefix}-show-arrow`,
-        (aligned ? actualPlacement : initialPlacement)
-          && `${triggerPrefix}-placement-${aligned ? actualPlacement : initialPlacement}`,
-        alignmentClass.className,
-        !ownOverlayClass && (rtl ?? config.direction === 'rtl')
-          && `${dropdownPrefix}-rtl`,
-        more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
-      ]} style={initialStyle}
-      onpointerenter={enterPopup}
-      onclick={notifyPopupClick}>
-      {#if contentRendered && more?.arrow}
-        <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
-      {/if}
-      {#if contentRendered}
-        {@const content = readPopupContent()}
-        {#if content.kind === 'overlay'}{@render content.overlay?.()}
-        {:else if content.kind === 'snippet'}
-          {@render content.renderer(menu, { restTabs: content.items, onClose: closePopupContent })}
-        {:else if content.kind === 'value'}<RenderContent value={content.value} />
-        {:else}{@render menu()}{/if}
-      {/if}
-    </div>
-  {/if}
+  {#key portalRevision}
+    {#if !autoDestroy || contentRendered}
+      {#if more?.mask}
+        <PopupMask open={visible} prefix={triggerPrefix} {popup}
+          container={customContainer ? portalTarget ?? popup?.ownerDocument.body : undefined}
+          zIndex={more.zIndex} {forceRender} motion={more.maskMotion}
+          motionEnabled={tokens.token.motion} />
+      {/if}<div data-ant-tabs-part="dropdown"
+        data-ant-tabs-prefix={prefixCls} data-ant-tabs-global={rootPrefixCls}
+        bind:this={popup} popover="manual" hidden={!shown || !present} role="presentation"
+        inert={!visible} aria-hidden={!visible}
+        data-tabs-popup-owner={ownerId ?? rootId}
+        dir={popupDirection} class={[
+          triggerPrefix,
+          'ant-tabs-css-var',
+          motionState.className,
+          contentRendered && !present && `${triggerPrefix}-hidden`,
+          themeClassName,
+          more?.arrow && `${triggerPrefix}-show-arrow`,
+          (aligned ? actualPlacement : initialPlacement)
+            && `${triggerPrefix}-placement-${aligned ? actualPlacement : initialPlacement}`,
+          alignmentClass.className,
+          !ownOverlayClass && (rtl ?? config.direction === 'rtl')
+            && `${dropdownPrefix}-rtl`,
+          more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
+        ]} style={initialStyle}
+        onpointerenter={enterPopup}
+        onclick={notifyPopupClick}>
+        {#if contentRendered && more?.arrow}
+          <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
+        {/if}
+        {#if contentRendered}
+          {@const content = readPopupContent()}
+          {#if content.kind === 'overlay'}{@render content.overlay?.()}
+          {:else if content.kind === 'snippet'}
+            {@render content.renderer(menu, { restTabs: content.items, onClose: closePopupContent })}
+          {:else if content.kind === 'value'}<RenderContent value={content.value} />
+          {:else}{@render menu()}{/if}
+        {/if}
+      </div>
+    {/if}
+  {/key}
 </div>
