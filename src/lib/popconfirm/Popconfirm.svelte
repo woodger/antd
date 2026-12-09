@@ -14,7 +14,7 @@
   import { getPopupActiveElement } from '../popup/popup.dom';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
-  import { getPopupSurfaceOverrides } from '../popup/popup-surface.engine';
+  import { getPopupSurfaceOverrides, hasPopupBodyOverride } from '../popup/popup-surface.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
   import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
@@ -116,7 +116,9 @@
   let active = true;
   let resolvedDisabled = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
   let titleSupplied = $derived(isContentRenderer(title) || hasRenderableSection(title));
-  let visible = $derived(!resolvedDisabled && titleSupplied && rawOpen);
+  const hasBodyOverride = $derived(hasPopupBodyOverride(surfaceOverrides));
+  const hasPanel = $derived(titleSupplied || hasBodyOverride);
+  let visible = $derived(!resolvedDisabled && hasPanel && rawOpen);
   let session = $derived(visible ? { owner: rawOpen } : null);
   const action = createPopconfirmAction(() => session, {
     prepareSuccess() {
@@ -394,7 +396,7 @@
   </div>
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<Popover content={titleSupplied ? content : undefined} bind:ref bind:open={() => visible, request}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<Popover content={hasPanel ? content : undefined} bind:ref bind:open={() => visible, request}
   trigger={resolvedDisabled ? [] : resolvedTrigger} mouseEnterDelay={enterDelay} mouseLeaveDelay={leaveDelay}
   showAction={props.showAction} hideAction={props.hideAction}
   motion={props.motion} afterOpenChange={props.afterOpenChange}

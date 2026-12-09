@@ -298,6 +298,9 @@ placement. `AvatarGroup.max.popover` forwards it. [Alignment classes](tooltip.md
 `popupClassName` and `popupStyle` replace the direct layers of the card root.
 [Root override rules](tooltip.md#direct-popup-root-overrides)
 
+`popup` replaces the card's container, title, and content. The native dialog
+keeps its provided `aria-label` or `aria-labelledby`. [Direct popup body](tooltip.md#direct-popup-body)
+
 `arrow` and `autoAdjustOverflow` accept the same object settings
 as Tooltip and pass through Popconfirm and
 `AvatarGroup.max.popover`. Context menu and color follow the

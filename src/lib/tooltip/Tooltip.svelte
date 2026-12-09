@@ -33,6 +33,7 @@
   import { isContentRenderer } from '../render-content.engine';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
+  import { hasPopupBodyOverride } from '../popup/popup-surface.engine';
   import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import {
@@ -123,7 +124,8 @@
   let content = $derived(isContentRenderer(contentSource)
     ? contentSource.render() : contentSource);
   let available = $derived(hasTooltipContent(contentSource));
-  let visible = $derived(!props.disabled && available && rawOpen);
+  const popupAvailable = $derived(available || providedOpen !== undefined && hasPopupBodyOverride(props));
+  let visible = $derived(!props.disabled && popupAvailable && rawOpen);
   const describe = $derived(anchor && (!external || visible)
     ? external?.connectDescription ?? anchor : undefined);
   let popupVisited = $state(false);
@@ -430,7 +432,7 @@
   onmousedown={triggerEvents.deliver} onfocusin={triggerFocus} onfocusout={triggerBlur}
   onclick={triggerClick} oncontextmenu={triggerContextMenu} ontouchstart={triggerTouch}
 >{@render children()}</span>{/if}{#if popupContent}<TooltipPopup bind:this={popupController}
-  title={popupContent.title} contentAvailable={available} color={props.color}
+  title={popupContent.title} contentAvailable={popupAvailable} color={props.color}
   prefixCls={props.prefixCls} open={visible} {anchor} {describe} trigger={host}
   {placement} {arrow} {autoAdjustOverflow} {getPopupContainer}
   {anchorPoint} onViewportChange={clickToHide ? dismiss : undefined}

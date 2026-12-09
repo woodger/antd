@@ -585,6 +585,27 @@ the CSS scope that hides the closed panel. Svelte keeps the closed panel
 hidden through its native surface. [React comparison](../../../tests/browser/fixtures/ant-design-popup-surface-reference.json) ·
 [Browser and hydration checks](../../../tests/browser/popup/popup-surface.spec.ts)
 
+### Direct popup body
+
+`popup` replaces the built-in container and its contents with text, a Snippet,
+nested content, or a `{ render }` producer. An explicit `undefined`, `null`, or
+boolean gives the popup an empty body. `0` renders as text. Omit `popup` to
+restore the default body. `title` and `overlay` still determine whether trigger
+actions can request a change. Controlled `open` can show a direct body with
+an empty title.
+
+Opening or `forceRender` activates the producer, including on the server.
+The body mounts in the browser. A closed popup that has never been opened
+or force-rendered leaves the producer idle. Use `fresh` to update retained
+content while closed.
+`destroyOnHidden` releases the body after closure unless it is force-rendered.
+The shared panel acquires `popup` when it opens for an owner. The native
+popup retains its role, ID, event handlers, and isolated control context.
+In React 6.6.8, replacing the body can leave the trigger's
+`aria-describedby` pointing to the removed container.
+[React comparison](../../../tests/browser/fixtures/ant-design-popup-body-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/popup-body.spec.ts)
+
 ## ConfigProvider and semantic slots
 
 `ConfigProvider.tooltip`, `popover`, and `popconfirm` supply

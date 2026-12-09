@@ -273,6 +273,10 @@ still make a focus action report an opening request.
 root overrides. [Root override rules](tooltip.md#direct-popup-root-overrides) ·
 [React comparisons](../../../tests/browser/fixtures/ant-design-popup-surface-reference.json)
 
+Use `tooltip.popup` to replace the entire handle tooltip body. Its content
+can appear when the formatter returns an empty value. `formatter: null`
+keeps the panel closed. [Direct popup body](tooltip.md#direct-popup-body)
+
 A blur with a new focus target handles the close request during the event.
 A blur without a target uses the rendered close settings and checks that the
 handle is still mounted in a microtask. A removed handle drops its request.

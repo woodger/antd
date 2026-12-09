@@ -209,6 +209,10 @@ trigger is their `currentTarget`. [Trigger event rules](tooltip.md#trigger-event
 `popupClassName` and `popupStyle` pass through to the Popover root.
 [Root override rules](tooltip.md#direct-popup-root-overrides)
 
+`popup` supplies the entire confirmation body, including any author-defined
+actions. It replaces the standard heading, description, and buttons.
+[Direct popup body](tooltip.md#direct-popup-body)
+
 `onPopupClick(event)` receives a native `MouseEvent` when it bubbles
 to the panel root or a separately portaled child popup. Content handlers,
 including confirm and cancel, run earlier. `event.currentTarget` is

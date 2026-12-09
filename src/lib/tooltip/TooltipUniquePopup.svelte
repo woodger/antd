@@ -14,6 +14,7 @@
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { resolvePopupBodyOverride } from '../popup/popup-surface.engine';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { getPopupPlacement } from '../popup/popup-position.engine';
   import { defaultTooltipContainer } from './tooltip.dom';
@@ -31,6 +32,7 @@
 
   const owner = $derived(group.owner);
   const view = $derived(owner?.view);
+  const bodyOverride = $derived(resolvePopupBodyOverride(group.surfaceOverrides, owner !== undefined));
   const activeMask = $derived(group.activeMask);
   const alignmentClass = usePopupAlignmentClass(() => group.classFromAlignment);
   usePopupClick(() => popup, () => view?.onPopupClick);
@@ -310,7 +312,9 @@
     ]}
     style:--ant-tooltip-unique-color={view?.presetBackground}
     {@attach attachBackground}></span>
-  {#key owner}{#if view}<svelte:element this={tooltip ? 'span' : 'div'}
+  {#key owner}{#if view}{#if bodyOverride}<TooltipUniqueContent
+    context={owner?.context} content={bodyOverride.content} />
+  {:else}<svelte:element this={tooltip ? 'span' : 'div'}
     data-ant-tooltip-unique-content=""
     data-ant-tooltip-container={tooltip ? '' : undefined}
     data-ant-popover-container={tooltip ? undefined : ''}
@@ -320,5 +324,5 @@
     class={view.containerClasses}
     {@attach attachContainer}><TooltipUniqueContent
     context={owner?.context} content={view.content} />
-  </svelte:element>{/if}{/key}
+  </svelte:element>{/if}{/if}{/key}
 </div>

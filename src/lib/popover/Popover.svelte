@@ -34,6 +34,8 @@
   import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
+  import { capturePopupBodyOverride, hasPopupBodyOverride } from '../popup/popup-surface.engine';
+  import { usePopupBodyOverride } from '../popup/popup-surface.model.svelte';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import {
     getPopupEventPoint, watchPopupViewport, type PopupPoint
@@ -252,8 +254,15 @@
     arrowY: actualPosition.arrowY
   }) : '');
   let sections = $derived({ heading: resolveSection(title), body: resolveSection(content) });
-  let available = $derived(sections.heading.present || sections.body.present);
+  const sectionsAvailable = $derived(sections.heading.present || sections.body.present);
+  const hasBodyOverride = $derived(hasPopupBodyOverride(props));
+  let available = $derived(sectionsAvailable || hasBodyOverride);
   let visible = $derived(available && !props.disabled && rawOpen);
+  const bodyOverride = usePopupBodyOverride(
+    () => grouped ? undefined : surfaceOptions,
+    () => mounted,
+    () => !grouped && (visible || forceRender)
+  );
   const motion = useOverlayMotion(() => popup, () => ({
     visible: !grouped && visible,
     forceRender: !grouped && forceRender,
@@ -268,6 +277,7 @@
     id: providedId || fallbackId,
     title: sections.heading.value,
     content: sections.body.value,
+    body: bodyOverride.current,
     hasTitle: sections.heading.present,
     hasBody: sections.body.present,
     layers: containerLayers,
@@ -332,9 +342,11 @@
       get motionName() { return props.motion?.motionName; },
       get ariaLabel() { return ariaLabel; },
       get ariaLabelledby() {
-        return ariaLabel ? undefined : ariaLabelledby ?? (sections.heading.present ? titleId : undefined);
+        return getPanelLabel(hasPopupBodyOverride(surfaceOptions), sections.heading.present);
       },
-      get ariaDescribedby() { return ariaDescribedby; },
+      get ariaDescribedby() {
+        return getPanelDescription(hasPopupBodyOverride(surfaceOptions));
+      },
       get ariaBusy() { return ariaBusy; },
       get outsideEvents() { return actionOverrides ? 'mouse' : undefined; },
       get mask() { return props.mask; },
@@ -370,6 +382,9 @@
 
   $effect.pre(() => {
     // The first forced render receives current props. Later closed updates depend on fresh.
+    if (!mounted && bodyOverride.current) {
+      return;
+    }
     if (visible || fresh || forceRender && !initialized) {
       cached = capturePayload();
     }
@@ -394,8 +409,23 @@
     return {
       ...current,
       title: captureRenderContent(current.title),
-      content: captureRenderContent(current.content)
+      content: captureRenderContent(current.content),
+      body: capturePopupBodyOverride(current.body)
     };
+  }
+
+  /** Keeps explicit Popover labels and drops generated references to replaced sections. */
+  function getPanelLabel(customBody: boolean, hasHeading: boolean) {
+    if (ariaLabel || customBody && isPopconfirm) {
+      return undefined;
+    }
+
+    return ariaLabelledby ?? (hasHeading && !customBody ? titleId : undefined);
+  }
+
+  /** Uses the confirmation description only while its own section is rendered. */
+  function getPanelDescription(customBody: boolean) {
+    return customBody && isPopconfirm ? undefined : ariaDescribedby;
   }
 
   function settleVisibility(next: boolean) {
@@ -650,8 +680,7 @@
     function apply() {
       pending = undefined;
       if (!active
-        || next
-        && !available
+        || !sectionsAvailable && (next || hasBodyOverride)
         || !target?.isConnected
         || target !== anchor
         || !independentActions && !actionOverrides && next
@@ -989,9 +1018,8 @@
   inert={motion.leaving || undefined}
   data-ant-popover="" data-ant-custom-prefix={prefix !== 'ant-popover' || undefined}
   data-ant-placement={classPlacement} data-ant-overlay-motion={motion.zoom}
-  aria-label={ariaLabel} aria-labelledby={!ariaLabel
-    ? ariaLabelledby ?? (rendered.hasTitle ? titleId : undefined)
-    : undefined} aria-describedby={ariaDescribedby} aria-busy={ariaBusy} class={[
+  aria-label={ariaLabel} aria-labelledby={getPanelLabel(Boolean(rendered.body), rendered.hasTitle)}
+  aria-describedby={getPanelDescription(Boolean(rendered.body))} aria-busy={ariaBusy} class={[
         rootClasses,
         classPlacement && `${prefix}-placement-${classPlacement}`,
         alignmentClass.className,
@@ -1012,10 +1040,12 @@
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined}
     aria-hidden="true"></div>{/if}
-  <div data-ant-popover-container="" class={rendered.containerClasses}
+  {#if rendered.body}{#if bodyOverride.ready && renderContent}
+    <RenderContent value={rendered.body.content} />
+  {/if}{:else}<div data-ant-popover-container="" class={rendered.containerClasses}
     data-ant-overlay-color={rendered.customColor || undefined}
     style={initialContainerStyle} {@attach containerStyle}>
     {#if renderContent}{@render popupSections(rendered)}{/if}
-  </div>
+  </div>{/if}
 </div>
 </PopupContentContext>{/if}

@@ -3,6 +3,7 @@
 // immediately.
 import { getContext, onDestroy, setContext } from 'svelte';
 import type { ClassValue } from 'svelte/elements';
+import { captureRenderContent } from '../render-content.engine';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { PopupMaskOptions } from '../popup/popup-mask.types';
@@ -89,6 +90,19 @@ export function hasTooltipPopupAncestor(anchor: Element | undefined) {
   return false;
 }
 
+/** Snapshots direct style and array data when the shared panel acquires its owner. */
+function captureSurfaceOverrides(props?: PopupSurfaceOverrides) {
+  const overrides = getPopupSurfaceOverrides(props);
+  if (Object.hasOwn(overrides, 'popupStyle')) {
+    overrides.popupStyle = inlineStyleText(overrides.popupStyle);
+  }
+  if (Array.isArray(overrides.popup)) {
+    overrides.popup = captureRenderContent(overrides.popup);
+  }
+
+  return overrides;
+}
+
 /** Stores the group’s last request and holds only one owner of the content. */
 export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | undefined) {
   let owner = $state.raw<TooltipUniqueOwner>();
@@ -133,11 +147,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
     // Trigger options are captured when the shared panel is acquired.
     activeMask = next.view.mask ? { motion: next.view.maskMotion } : undefined;
     classFromAlignment = next.view.classFromAlignment;
-    const overrides = getPopupSurfaceOverrides(next.view.surfaceOverrides);
-    if (Object.hasOwn(overrides, 'popupStyle')) {
-      overrides.popupStyle = inlineStyleText(overrides.popupStyle);
-    }
-    surfaceOverrides = overrides;
+    surfaceOverrides = captureSurfaceOverrides(next.view.surfaceOverrides);
     open = true;
   }
 

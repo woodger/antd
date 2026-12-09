@@ -42,6 +42,8 @@
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
+  import { capturePopupBodyOverride } from '../popup/popup-surface.engine';
+  import { usePopupBodyOverride } from '../popup/popup-surface.model.svelte';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
@@ -109,6 +111,7 @@
   const layer = $derived(zIndexLayer ?? localLayer);
   provideZIndex(() => layer.contextZIndex);
   let popup = $state<HTMLSpanElement>();
+  let mounted = $state(false);
   usePopupClick(() => popup, () => semanticProps?.onPopupClick);
   let connection: PopupConnection | undefined;
   let actualPlacement = $state(untrack(() => placement));
@@ -227,21 +230,27 @@
   ]);
   const arrowStyle = $derived(inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined);
   let refresh = $derived(fresh ?? semanticProps?.fresh ?? false);
+  let available = $derived(contentAvailable ?? hasTooltipContent(title));
+  const visible = $derived(open && available);
+  const bodyOverride = usePopupBodyOverride(
+    () => grouped ? undefined : surfaceOptions,
+    () => mounted,
+    () => !grouped && (visible || force)
+  );
   let payload = $derived({
     id: resolvedId,
     title,
+    body: bodyOverride.current,
     layers: containerLayers,
     classes: [`${prefix}-container`, semantics.classNames.container],
     customColor: colorInfo.overlayStyle.length > 0
   });
-  let cached = $state.raw(untrack(() => ({ ...payload, title: captureRenderContent(title) })));
+  let cached = $state.raw(untrack(capturePayload));
   let rendered = $derived(open || refresh ? payload : cached);
   let id = $derived(rendered.id);
   const initialContainerStyle = untrack(() => serializeInlineStyleLayers(rendered.layers));
   const initialStyle = untrack(() => rootStyle);
   const popupStyle = createOverlayStyle(() => rootLayers);
-  let available = $derived(contentAvailable ?? hasTooltipContent(title));
-  const visible = $derived(open && available);
   const owner: TooltipUniqueOwner | undefined = context && {
     view: {
       kind: 'tooltip',
@@ -297,7 +306,6 @@
     afterOpenChange: settleVisibility
   }));
   const presented = $derived(visible || motion.leaving);
-  let mounted = $state(false);
   let renderContent = $derived(!destroy || mounted && (force || visible || motion.retained));
   let initialized = false;
   const portal = createPopupContainer(() => ({
@@ -327,14 +335,26 @@
 
   $effect.pre(() => {
     // The first forced render receives the current payload. Later updates while hidden use fresh.
+    if (!mounted && bodyOverride.current) {
+      return;
+    }
     if (open || refresh || force && !initialized) {
-      cached = { ...payload, title: captureRenderContent(title) };
+      cached = capturePayload();
     }
     if (open || force) {
       initialized = true;
     }
     else if (destroy) initialized = false;
   });
+
+  function capturePayload() {
+    const current = payload;
+    return {
+      ...current,
+      title: captureRenderContent(current.title),
+      body: capturePopupBodyOverride(current.body)
+    };
+  }
 
   function containerStyle(node: HTMLElement) {
     const update = connectInlineStyle(node);
@@ -515,10 +535,12 @@
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={arrowStyle} aria-hidden="true"></span>{/if}
-  <span data-ant-tooltip-container="" class={rendered.classes}
+  {#if rendered.body}{#if bodyOverride.ready && renderContent}<PopupContentContext>
+    <RenderContent value={rendered.body.content} />
+  </PopupContentContext>{/if}{:else}<span data-ant-tooltip-container="" class={rendered.classes}
     data-ant-overlay-color={rendered.customColor || undefined}
     style={initialContainerStyle} {@attach containerStyle}
     tabindex="-1">{#if renderContent}<PopupContentContext>
       <RenderContent value={rendered.title} />
-    </PopupContentContext>{/if}</span>
+    </PopupContentContext>{/if}</span>{/if}
 </span>{/if}

@@ -6,6 +6,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { isContentRenderer } from '../render-content.engine';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
+  import { hasPopupBodyOverride } from '../popup/popup-surface.engine';
   import { usePopupTriggerListeners } from '../popup/popup-trigger-events.model.svelte';
   import {
     getTooltipActions, getTooltipContent, getTooltipDelay, hasTooltipContent
@@ -55,7 +56,8 @@
   const requestSource = $derived(getTooltipContent(requestTitle, overlay));
   const formatterEnabled = $derived(tooltip?.formatter !== null);
   const panelOpen = $derived(open && formatterEnabled);
-  const contentAvailable = $derived(hasTooltipContent(contentSource));
+  const contentAvailable = $derived(hasTooltipContent(contentSource)
+    || panelOpen && hasPopupBodyOverride(tooltip));
   const readTriggerListeners = usePopupTriggerListeners(() =>
     listenToInput ? tooltip : undefined
   );

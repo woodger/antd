@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Support direct `popup` bodies for Tooltip, Popover, Popconfirm, and their delegates.
 - Support `Slider.tooltip.overlay` and direct `popupClassName` and `popupStyle` overrides for Tooltip, Popover, Popconfirm, and their delegates.
 - Forward native Tooltip trigger callbacks for single and pinned range Slider thumbs.
 - Forward native trigger callbacks in Tooltip, Popover, Popconfirm, Dropdown, and Typography ellipsis.
