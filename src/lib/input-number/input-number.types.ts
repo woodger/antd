@@ -63,6 +63,10 @@ export interface InputNumberProps<Value extends InputNumberValue = number> exten
   ) => string;
   parser?: (value: string | undefined) => InputNumberValue;
   controls?: boolean | { upIcon?: InputNumberContent; downIcon?: InputNumberContent; };
+  /** Takes precedence over controls.upIcon. An explicitly supplied falsy value leaves a placeholder. */
+  upHandler?: InputNumberContent;
+  /** Takes precedence over controls.downIcon. An explicitly supplied falsy value leaves a placeholder. */
+  downHandler?: InputNumberContent;
   keyboard?: boolean;
   /** The wheel changes the value only at the field with the focal point; by default false. */
   changeOnWheel?: boolean;

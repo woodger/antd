@@ -101,6 +101,12 @@
   let mode = $derived(props.mode ?? 'input');
   let controls = $derived(props.controls !== false && !disabled && !readonly);
   let icons = $derived(typeof props.controls === 'object' ? props.controls : {});
+  // The upstream wrapper forwards direct handlers after choosing its icons. An own undefined
+  // therefore clears the icon too. Removing the prop restores the wrapper's choice.
+  let hasUpHandler = $derived(Object.hasOwn(props, 'upHandler'));
+  let hasDownHandler = $derived(Object.hasOwn(props, 'downHandler'));
+  let upIcon = $derived(hasUpHandler ? props.upHandler : icons.upIcon);
+  let downIcon = $derived(hasDownHandler ? props.downHandler : icons.downIcon);
   let controlId = $derived(props.id ?? field?.id ?? `ant-input-number-${generatedId}`);
   let fieldName = $derived(props.name ?? field?.name);
   // Serialize ARIA from the decimal string to preserve stringMode precision.
@@ -148,7 +154,8 @@
   ));
   const owned = new Set([
     'value', 'defaultValue', 'stringMode', 'min', 'max', 'step', 'precision', 'decimalSeparator',
-    'formatter', 'parser', 'controls', 'keyboard', 'changeOnWheel', 'changeOnBlur', 'mode', 'size',
+    'formatter', 'parser', 'controls', 'upHandler', 'downHandler', 'keyboard', 'changeOnWheel',
+    'changeOnBlur', 'mode', 'size',
     'status', 'variant', 'readOnly', 'readonly', 'disabled', 'prefix', 'suffix',
     'rootClassName', 'prefixCls', 'class', 'style', 'classNames',
     'styles', 'name',
@@ -613,10 +620,12 @@
 </style>
 
 {#snippet action(direction: 'up' | 'down')}
-  <InputNumberAction {prefixCls} action={direction} disabled={direction === 'up' ? !upValue : !downValue}
-    {controlId} content={direction === 'up' ? icons.upIcon : icons.downIcon} spinner={mode === 'spinner'}
+  {@const isUp = direction === 'up'}
+  <InputNumberAction {prefixCls} action={direction} disabled={isUp ? !upValue : !downValue}
+    {controlId} content={isUp ? upIcon : downIcon} spinner={mode === 'spinner'}
+    fallbackToPlaceholder={isUp ? hasUpHandler : hasDownHandler}
     class={classes.action} style={styles.action}
-    onStep={() => changeStep(direction === 'up' ? 1 : -1, 'handler')} />
+    onStep={() => changeStep(isUp ? 1 : -1, 'handler')} />
 {/snippet}
 
 <svelte:document onreset={handleReset} />

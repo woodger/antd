@@ -13785,6 +13785,23 @@
           "note": "Два совпавших прогона официального UMD 6.6.8 проверяют вложенные массивы в prefix/suffix и controls.upIcon/downIcon, слот 0 и пустой affix, fallback falsy icons и пустой icon array. В обычном LTR и spinner RTL сверены текст и порядок слотов, DOM и focus при изменении имени, readonly, onChange/onStep для мыши и клавиатуры, точный offset stringMode и FormData. Native сохраняет кнопки и собственную сериализацию формы. Package SSR проверяет оба значка и affixes с сериализованным значением."
         },
         {
+          "id": "direct-step-handlers",
+          "title": "Direct increase and decrease handler content",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input-number/input-number.types.ts",
+            "src/lib/input-number/InputNumberControl.svelte",
+            "src/lib/input-number/InputNumberAction.svelte",
+            "tests/browser/fixtures/ant-design-input-number-handlers-capture.mjs",
+            "tests/browser/fixtures/ant-design-input-number-handlers-reference.json",
+            "tests/browser/input-number/input-number-handlers.spec.ts",
+            "tests/package/input-number/input-number-content.ssr.test.ts",
+            "docs/reference/components/input-number.md"
+          ],
+          "note": "The published Ant Design 6.6.8 UMD forwards both current rc-input-number handler props. Two matching captures for input and spinner verify independent overrides, own undefined, falsy values, empty arrays, restoration of nested and default icons, and control visibility. Native buttons retain focus, editor and stepper identity, submitted values, and the onChange/onStep order. The package renders the same slots before strict hydration."
+        },
+        {
           "id": "css-object-styles",
           "title": "CSS-объекты стилей InputNumber",
           "state": "supported",
@@ -13835,7 +13852,7 @@
             "tests/browser/theme/control-theme.spec.ts",
             "docs/reference/theme-context.md"
           ],
-          "note": "Source component tokens, подготовка padding/fonts/shadows/handles и runtime algorithms подключены к CSS при source-настройках. Native-only compact/focus CSS сохраняется. Local/shared prefixCls CSS подключён. Общий Form feedback, React diagnostics и полный renderer остаются в работе; internal PurePanel не входит в публичный перенос."
+          "note": "Source component tokens, подготовка padding/fonts/shadows/handles и runtime algorithms подключены к CSS при source-настройках. Native-only compact/focus CSS сохраняется. Local/shared prefixCls CSS подключён. Form feedback проверен в form-feedback. React diagnostics и полный renderer остаются в работе; internal PurePanel не входит в публичный перенос."
         },
         {
           "id": "control-theme-tokens",
