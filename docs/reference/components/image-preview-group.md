@@ -59,6 +59,11 @@ starts uncontrolled current at 0. Reopening from a thumbnail uses the selected
 thumbnail index. External controlled current changes preserve the transform.
 User navigation resets it without a scale transition.
 
+The viewer keeps the clicked index when the owner accepts `open` synchronously
+inside `onOpenChange`. React 6.6.8 resets the index to 0 when the owner uses
+`ReactDOM.flushSync` there. Svelte keeps the selection observed with an ordinary
+React update. [React measurements](../../../tests/reference/ant-design-image-open-owner-reference.json)
+
 The default `preview.motionName` uses the group base prefix and `-preview-fade`.
 Thumbnail activation sets the transform origin to the center of the event
 target. A close request from the viewer clears that origin, and the leave phase

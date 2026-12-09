@@ -18,8 +18,9 @@ img. RootClassName and styles.root apply to the wrapper. Bind:nativeElement and
 bind:imageElement expose native refs. Preview defaults to true. False gives a
 passive image. The interactive wrapper uses a native non-submit button.
 Enter and Space open preview, and onKeyDown is available. Pointer opening occurs
-before onClick as in upstream. Image is independent of Form and ConfigProvider
-control disabled.
+before onClick as in upstream. The click uses the same listener throughout the
+event, including when the open request replaces that listener or removes the
+thumbnail. Image is independent of Form and ConfigProvider control disabled.
 
 PrefixCls sets the local Image base prefix. An empty string inherits the shared
 ConfigProvider.prefixCls. Thumbnail, placeholder and cover, and preview classes

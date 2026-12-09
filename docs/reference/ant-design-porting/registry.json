@@ -24912,9 +24912,10 @@
           "evidence": [
             "tests/package/image/image.ssr.test.ts",
             "tests/browser/image/image.spec.ts",
+            "tests/browser/image/image-open-owner.spec.ts",
             "tests/reference/ant-design-image-current-styling-observation.json"
           ],
-          "note": "Width/height/src/alt/native image attrs, class/style у img, rootClassName/styles.root у обёртки, classNames.popup.root у viewer. Preview=true по умолчанию, отдельный preview.src, open/onOpenChange/afterOpenChange, cover/closeIcon. Boolean/Snippet placeholder, кешированные complete images и source probe; старые invalid/load callbacks не меняют новый src. Fallback сохраняет исходный error status. Native button вместо div role=button; preview DOM ленивый и сохраняется после закрытия."
+          "note": "Width/height/src/alt/native image attrs, class/style у img, rootClassName/styles.root у обёртки, classNames.popup.root у viewer. Preview=true по умолчанию, отдельный preview.src, open/onOpenChange/afterOpenChange, cover/closeIcon. Boolean/Snippet placeholder, кешированные complete images и source probe; старые invalid/load callbacks не меняют новый src. Fallback сохраняет исходный error status. Native button вместо div role=button; preview DOM ленивый и сохраняется после закрытия. As in React, the initiating onClick runs after the open request even if the owner replaces the callback or removes the thumbnail inside that request."
         },
         {
           "id": "transforms",
@@ -24946,9 +24947,13 @@
           "evidence": [
             "src/lib/image/image-preview-group.engine.test.ts",
             "tests/package/image/image-preview-group.ssr.test.ts",
-            "tests/browser/image/image-preview-group.spec.ts"
+            "tests/browser/image/image-preview-group.spec.ts",
+            "tests/browser/image/image-open-owner.spec.ts",
+            "tests/browser/fixtures/ant-design-image-open-owner-capture.mjs",
+            "tests/reference/ant-design-image-open-owner-reference.json",
+            "docs/reference/components/image-preview-group.md"
           ],
-          "note": "Stable registration order, canPreview filtering и отдельные ids для равных src. Явные items (включая []) имеют приоритет и сопоставляются по src. Current/open controlled/uncontrolled, prev/next/physical arrows, one-based countRender и source callbacks. Thumbnail не вызывает onChange; onOpenChange при thumbnail opening получает snapshot прежнего current. Owner current не clamp при удалении items; group preview=false снимает config, но сохраняет source child-triggered opening. Навигация сбрасывает transform без перехода; внешняя смена current сохраняет его."
+          "note": "Stable registration order, canPreview filtering и отдельные ids для равных src. Явные items (включая []) имеют приоритет и сопоставляются по src. Current/open controlled/uncontrolled, prev/next/physical arrows, one-based countRender и source callbacks. Thumbnail не вызывает onChange; onOpenChange при thumbnail opening получает snapshot прежнего current. Owner current не clamp при удалении items; group preview=false снимает config, но сохраняет source child-triggered opening. Навигация сбрасывает transform без перехода; внешняя смена current сохраняет его. In React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d, ReactDOM.flushSync in onOpenChange accepting a second thumbnail's open requests shows 1 / 2. The ordinary React update shows 2 / 2. Svelte preserves 2 / 2 for both owner updates and reports the actual index on close. A later programmatic open resets the index to 0."
         },
         {
           "id": "source-theme-tokens",

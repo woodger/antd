@@ -195,9 +195,13 @@
     }
   }
   function click(event: MouseEvent) {
-    if (canPreview)
+    // The open request can replace props or unmount the thumbnail before it returns.
+    const notifyClick = onClick;
+
+    if (canPreview) {
       activate(event);
-    onClick?.(event);
+    }
+    notifyClick?.(event);
   }
   function keydown(event: KeyboardEvent) {
     onKeyDown?.(event);

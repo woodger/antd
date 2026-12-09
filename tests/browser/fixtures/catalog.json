@@ -1426,6 +1426,11 @@
     "root": "image-group-fixture"
   },
   {
+    "id": "image-open-owner",
+    "module": "./ImageOpenOwnerFixture.svelte",
+    "root": "image-open-owner-fixture"
+  },
+  {
     "id": "image-viewer-icons",
     "module": "./ImageViewerIconsFixtures.svelte",
     "root": "image-viewer-icons-fixture"

@@ -92,11 +92,13 @@
       config.onOpenChange?.(next, { current: index });
   }
   function fromImage(id: string, source: string | undefined, origin: ImagePoint | undefined) {
-    const before = current;
+    const previousIndex = current;
     innerCurrent = getImagePreviewIndex(entries, id, source, items !== undefined);
-    requestOpen(true, before);
     previewOrigin = origin;
+
+    // A controlled owner can commit the open inside onOpenChange.
     keepOpenIndex = true;
+    requestOpen(true, previousIndex);
   }
   function close() {
     requestOpen(false);
