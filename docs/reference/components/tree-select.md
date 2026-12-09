@@ -633,8 +633,9 @@ FormData, and open panel position. Upstream compact nodes are
 `.ant-select` or a registered `components.root`. The local
 function overrides `ConfigProvider.getPopupContainer`. `undefined` inherits
 the provider. It is skipped on the server and before first open. Updating
-`treeData` or typing can move the popup to a host mounted in the same update.
-Typing also reruns the lookup when the owner holds the search value fixed.
+`treeData`, typing, or toggling a choice can move the popup to a host mounted
+in the same update. The lookup also runs when the owner keeps the search
+or selection value fixed after the corresponding action.
 Moving to an HTMLElement or ShadowRoot retains Select and TreeSelect tokens, search,
 keyboard behavior, lazy loading, and native FormData. The
 upstream gap to the field is 4px. A new function returning
@@ -642,7 +643,8 @@ the same container preserves panel DOM, focus, and selection.
 Consumers supply ShadowRoot styles. TreeSelect and Cascader
 have 40 official UMD scenarios in `?fixture=choice-container`.
 [Container comparison](../../../tests/browser/popup/choice-container.spec.ts) ·
-[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts)
+[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
+[Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts)
 
 `components.input` replaces the editor inside the default
 selector. It preserves selected label, tags, prefix and suffix,

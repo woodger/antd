@@ -806,6 +806,8 @@
     preserveVariables: [anchorWidthVariable]
   }), () => {
     void providedValue;
+    // Снимок запроса выбора меняется и при фиксированном value.
+    void internalLabels;
     void search;
     void internalSearch;
     Object.values(componentProps);

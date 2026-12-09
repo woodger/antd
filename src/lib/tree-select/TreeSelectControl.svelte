@@ -546,6 +546,8 @@
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: [anchorWidthVariable]
   }), () => {
+    // Запрос выбора обновляет локальное значение и при фиксированном value.
+    void internalValue;
     void search;
     void internalSearch;
   });

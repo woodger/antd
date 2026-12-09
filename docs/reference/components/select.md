@@ -257,9 +257,10 @@ getter it keeps the existing DOM parent. `placement` accepts
 default is `bottomLeft` or `bottomRight` in RTL. A local
 `direction` overrides the provider for the field and list. The getter
 is skipped during SSR and before first opening. ShadowRoot
-requires its own styles. Typing and option updates while the list is open
-resolve the getter after any new container has mounted in the same update.
-Typing also resolves the host when a controlled search value stays fixed.
+requires its own styles. Typing, option updates, and selection requests while
+the list is open resolve the getter after any new container has mounted in the
+same update. The lookup also runs when the owner keeps a controlled search
+fixed or rejects a selection through a function binding.
 The live list moves with its DOM and the editor keeps focus and selection.
 Replacing the getter with one that returns the same container preserves
 the list and search. Removing the getter restores the standard mount.
@@ -268,7 +269,8 @@ visited list. `?fixture=select-container` compares 32
 official Ant Design 6.6.8 UMD scenarios for both components.
 [Container tests](../../../tests/browser/select/select-container.spec.ts) ·
 [Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts) ·
-[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts)
+[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
+[Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts)
 
 ### Popup styles
 

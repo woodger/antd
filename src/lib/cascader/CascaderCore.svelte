@@ -467,6 +467,8 @@
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: ['--cascader-anchor-width']
   }), () => {
+    // Запрос выбора обновляет локальное значение и при фиксированном value.
+    void internalValue;
     void search;
     void internalSearch;
     Object.values(semanticProps ?? {});
