@@ -815,6 +815,11 @@
     "root": "notice-arrays-fixture"
   },
   {
+    "id": "notice-container-refresh",
+    "module": "./NoticeContainerRefreshFixture.svelte",
+    "root": "notice-container-refresh-fixture"
+  },
+  {
     "id": "message-prefix",
     "module": "./MessagePrefixFixtures.svelte",
     "root": "message-prefix-fixture"

@@ -64,7 +64,11 @@
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   const container = createNoticeContainer(
     () => anchor,
-    () => ({ getContainer: options.getContainer, getPopupContainer: config.getPopupContainer }),
+    () => ({
+      getContainer: options.getContainer,
+      getPopupContainer: config.getPopupContainer,
+      commandRevision: runtime.commandRevision
+    }),
     () => ({ node: surface, onVisible: runtime.setVisible }),
     () => rootLayers
   );

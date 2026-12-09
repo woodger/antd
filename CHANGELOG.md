@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Resolve contextual Message and Notification containers again when their queue receives a command.
 - Keep Carousel completion callbacks in order when rapid navigation interrupts a slide transition.
 - Resume Carousel autoplay on blur after `pauseOnFocus` is disabled during a focus pause.
 - Preserve uncontrolled Select choices when switching between single, multiple, and tags modes.

@@ -181,6 +181,12 @@ container recreates the lists and preserves the queue and timers.
 `rtl` overrides provider direction. `onAllRemoved` runs once the
 final card finishes exiting and the queue is empty.
 
+Opening, updating, or closing a notification programmatically resolves
+the getter again. A stable getter can return a node that appeared after
+the holder mounted. If a close moves the surface, Svelte still reports
+`onClose` once. React 6.6.8 omits that callback in the measured case.
+[Container measurements](../../../tests/reference/ant-design-notice-container-refresh-observation.json)
+
 ## Semantic styling
 
 `classNames` and `styles` accept a slot object or a function receiving

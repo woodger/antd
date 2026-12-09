@@ -145,6 +145,12 @@ getters are absent, the surface stays in the holder's DOM context.
 Changing the target recreates the surface and preserves the queue,
 handles, deadlines, and focus outside it.
 
+Opening, updating, or closing a message programmatically resolves the
+getter again. A stable getter can return a node that appeared after
+the holder mounted. If a close moves the surface, Svelte still reports
+`onClose` once. React 6.6.8 omits that callback in the measured case.
+[Container measurements](../../../tests/reference/ant-design-notice-container-refresh-observation.json)
+
 `stack: true` collapses the list once there are more than three active
 messages. `stack: { threshold: 2 }` sets a custom threshold. The
 latest card stays visible in the collapsed stack. Hover expands the

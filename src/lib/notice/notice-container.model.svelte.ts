@@ -11,6 +11,7 @@ type GetNoticeContainer = () => NoticeContainer | null | undefined;
 interface NoticeContainerOptions {
   getContainer?: GetNoticeContainer;
   getPopupContainer?: GetNoticeContainer;
+  commandRevision: number;
 }
 
 interface NoticeSurface {
@@ -45,7 +46,9 @@ export function createNoticeContainer(
       return;
     }
 
-    const { getContainer, getPopupContainer } = readOptions();
+    const { commandRevision, getContainer, getPopupContainer } = readOptions();
+    // Commands can discover a new DOM target through an unchanged getter.
+    void commandRevision;
     const destination = getContainer?.() ?? getPopupContainer?.()
       ?? (getContainer || getPopupContainer ? origin.ownerDocument.body : undefined);
     untrack(() => setContainer(destination));
