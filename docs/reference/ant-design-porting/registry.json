@@ -4957,9 +4957,13 @@
             "src/lib/pagination/pagination.ssr.test.ts",
             "tests/package/pagination/pagination.ssr.test.ts",
             "tests/browser/pagination/pagination-features.spec.ts",
+            "tests/browser/pagination/pagination-local-state.spec.ts",
+            "tests/browser/pagination/pagination-owner.spec.ts",
+            "tests/browser/fixtures/ant-design-pagination-local-state-capture.mjs",
+            "tests/reference/ant-design-pagination-local-state-reference.json",
             "tests/browser/checkbox/checkbox-pagination.spec.ts"
           ],
-          "note": "Сохранены current/pageSize bindings, read-once defaults, finite/safe-integer нормализация и отсутствие callbacks при prop changes. Page windows, seven-page threshold, showLessItems и showPrevNextJumpers перенесены из rc-pagination 1.4.0; общий engine с Transfer. Empty normal показывает disabled page1 без active, range0/0."
+          "note": "Сохранены current/pageSize bindings, read-once defaults, finite/safe-integer нормализация и отсутствие callbacks при prop changes. Page windows, seven-page threshold, showLessItems и showPrevNextJumpers перенесены из rc-pagination 1.4.0; общий engine с Transfer. Empty normal показывает disabled page1 без active, range0/0. Two repeated Ant Design 6.6.8 captures verify local state after navigation, quick-jumper blur, and a size change that clamps the page. They cover omitted and explicitly undefined props and synchronous replacement during onShowSizeChange. Svelte retains its focus transfer when Next becomes disabled and preserves function binding rejection and release to the initial defaults. The initiating writes and callbacks complete when the page size binding removes the pager."
         },
         {
           "id": "simple-quick",

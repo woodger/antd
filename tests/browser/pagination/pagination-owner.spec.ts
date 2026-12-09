@@ -77,3 +77,21 @@ test('Pagination keeps both pager callbacks through a page-size binding update',
     ['select', 0, 20, 'twenty']
   ]));
 });
+
+test('Pagination completes both writes when the size binding removes the pager', async ({ page }) => {
+  const fixture = await open(page, 'bind-size-remove');
+  await fixture.getByRole('combobox', { name: 'Page size', exact: true }).click();
+  await page.getByRole('option', { name: 'Twenty', exact: true }).click();
+
+  await expect(fixture.locator('.ant-pagination')).toHaveCount(0);
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await expect(fixture.locator('#pagination-owner-events')).toHaveText(JSON.stringify([
+    ['bind-size', 20],
+    ['bind-current', 10],
+    ['size', 0, 13, 20],
+    ['page', 0, 10, 20],
+    ['value', 0, 20],
+    ['select-change', 0, 20, 'twenty'],
+    ['select', 0, 20, 'twenty']
+  ]));
+});

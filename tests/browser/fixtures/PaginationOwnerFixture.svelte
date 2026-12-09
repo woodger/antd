@@ -72,6 +72,7 @@
   function acceptPage(page: number | undefined) {
     if (page === undefined) return;
     current = page;
+    if (profile === 'bind-size-remove') events.push(['bind-current', page]);
     if (profile === 'bind-page' && revision === 0) {
       flushSync(() => { revision = 1; });
     }
@@ -81,8 +82,12 @@
   function acceptSize(size: number | undefined) {
     if (size === undefined) return;
     pageSize = size;
-    if (profile === 'bind-size' && revision === 0) {
-      flushSync(() => { revision = 1; });
+    if (profile === 'bind-size-remove') events.push(['bind-size', size]);
+    if ((profile === 'bind-size' || profile === 'bind-size-remove') && revision === 0) {
+      flushSync(() => {
+        revision = 1;
+        if (profile === 'bind-size-remove') mounted = false;
+      });
     }
   }
 </script>
@@ -96,12 +101,14 @@
     <option value="custom-remove">Remove the custom changer</option>
     <option value="bind-page">Replace from the page binding</option>
     <option value="bind-size">Replace from the size binding</option>
+    <option value="bind-size-remove">Remove from the size binding</option>
   </select>
   <ConfigProvider {theme} locale={enUS} pagination={provider}>
     {#if mounted}
+      {@const scopedPage = current + revision}
       <Pagination
         total={200}
-        bind:current={() => current, acceptPage}
+        bind:current={() => profile === 'bind-size-remove' ? scopedPage : current, acceptPage}
         bind:pageSize={() => pageSize, acceptSize}
         showSizeChanger={profile === 'inherit' ? undefined : settings}
         components={profile === 'custom-remove' ? { sizeChanger: custom } : undefined}

@@ -18,6 +18,14 @@ Standalone controls can use `defaultCurrent=1` and
 `defaultPageSize=10`. Initial values are read once. With binding, set
 them in the owner.
 
+Replacing unrelated props through a spread preserves the local page and size.
+This also applies when `onChange` or `onShowSizeChange` replaces the spread
+while the pager commits an interaction.
+[React measurements](../../../tests/reference/ant-design-pagination-local-state-reference.json)
+
+Releasing a supplied Svelte page or size with `undefined` restores its initial
+default until the next accepted change.
+
 Navigating calls `onChange(page, pageSize)`. Clicking the current
 page again emits no event. Changing the size calls
 `onShowSizeChange(previousCurrent, pageSize)` first and then

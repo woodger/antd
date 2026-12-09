@@ -29,14 +29,15 @@ export function createBoundValue<Value>(options: BoundValueOptions<Value>) {
     get value() { return value; },
     /** Sends the binding write before persisting an accepted local change. */
     set(next: Value) {
-      const wasLocal = options.readProvided() === undefined;
+      // A pending action can finish writing to its owner after component removal.
+      const wasLocal = options.isActive() && options.readProvided() === undefined;
       if (wasLocal) {
         // Settle a pending prop update before overriding Svelte's local bindable value.
         untrack(options.readBinding);
       }
 
       options.writeBinding(next);
-      if (!options.isActive() || !wasLocal || options.readProvided() !== undefined) {
+      if (!wasLocal || !options.isActive() || options.readProvided() !== undefined) {
         return;
       }
 

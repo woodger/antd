@@ -1681,6 +1681,11 @@
     "root": "pagination-owner-fixture"
   },
   {
+    "id": "pagination-local-state",
+    "module": "./PaginationLocalStateFixture.svelte",
+    "root": "pagination-local-state"
+  },
+  {
     "id": "pagination-select-prefix",
     "module": "./PaginationSelectPrefixFixtures.svelte",
     "root": "pagination-select-prefix-fixture"

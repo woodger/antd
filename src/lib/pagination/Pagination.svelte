@@ -5,8 +5,9 @@
 <script lang="ts">
   // Coordinates the page, page size, and quick jump editors. Draft text may differ from the current
   // page until committed.
-  import { tick, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import type { Snippet } from 'svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -39,7 +40,13 @@
   type SizeChangerSelectProps = SelectProps<number, undefined, PaginationSizeChangerOption, boolean>;
   const SizeChangerSelect = Select<number, undefined, PaginationSizeChangerOption, boolean>;
 
-  let { current = $bindable(), pageSize = $bindable(), ...rawProps }: PaginationProps = $props();
+  let {
+    current: suppliedCurrent,
+    pageSize: suppliedPageSize,
+    current = $bindable(),
+    pageSize = $bindable(),
+    ...rawProps
+  }: PaginationProps = $props();
   let {
     total = 0,
     defaultCurrent = 1,
@@ -106,13 +113,28 @@
   untrack(() => mediaQueries);
   const initialCurrent = untrack(() => defaultCurrent);
   const initialSize = untrack(() => defaultPageSize);
+  let alive = true;
+  const currentState = createBoundValue<number>({
+    initialValue: undefined,
+    readProvided: () => suppliedCurrent === undefined ? undefined : current,
+    readBinding: () => current,
+    writeBinding: next => { current = next; },
+    isActive: () => alive
+  });
+  const pageSizeState = createBoundValue<number>({
+    initialValue: undefined,
+    readProvided: () => suppliedPageSize === undefined ? undefined : pageSize,
+    readBinding: () => pageSize,
+    writeBinding: next => { pageSize = next; },
+    isActive: () => alive
+  });
   let navigation = $state<HTMLElement>();
   let simpleElement = $state<HTMLInputElement>();
   let quickElement = $state<HTMLInputElement>();
   let pagination = $derived(getPaginationState(
     total,
-    current ?? initialCurrent,
-    pageSize ?? initialSize
+    currentState.value ?? initialCurrent,
+    pageSizeState.value ?? initialSize
   ));
   let displayedCurrent = $derived(pagination.current);
   let blocked = $derived(disabled ?? config.componentDisabled);
@@ -211,8 +233,8 @@
   });
   let semanticProps = $derived({
     ...rawProps,
-    current,
-    pageSize,
+    current: currentState.value,
+    pageSize: pageSizeState.value,
     size: size ?? config.explicitComponentSize
   });
   let contextClasses = $derived(resolve(config.pagination?.classNames));
@@ -272,6 +294,8 @@
   let rtl = $derived(config.direction === 'rtl');
   let forwarded = $derived(Object.fromEntries(Object.entries(attributes)
     .filter(([name]) => name.startsWith('aria-') || name.startsWith('data-'))));
+
+  onDestroy(() => { alive = false; });
 
   $effect(() => {
     if (responsive) {
@@ -340,7 +364,7 @@
     const button = view && event?.currentTarget instanceof view.HTMLElement
       ? event.currentTarget : undefined;
     simpleText = next;
-    current = next;
+    currentState.set(next);
     notifyChange?.(next, size);
     await tick();
 
@@ -360,8 +384,8 @@
     const notifySize = onShowSizeChange;
     const notifyChange = onChange;
     simpleText = next.current;
-    pageSize = next.pageSize;
-    current = next.current;
+    pageSizeState.set(next.pageSize);
+    currentState.set(next.current);
     notifySize?.(previous, next.pageSize);
     notifyChange?.(next.current, next.pageSize);
   }

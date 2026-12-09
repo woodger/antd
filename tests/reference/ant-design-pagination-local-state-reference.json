@@ -1,0 +1,56 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "repeat": 2
+  },
+  "cases": {
+    "page-and-size": [
+      {"action":"mount","page":"1","size":"Ten","draft":null,"focus":null,"revision":0,"events":[]},
+      {"action":"next","page":"2","size":"Ten","draft":null,"focus":"next","revision":1,"events":[["change",2,10]]},
+      {"action":"twenty","page":"2","size":"Twenty","draft":null,"focus":"size","revision":2,"events":[["change",2,10],["size",2,20],["change",2,20]]},
+      {"action":"next","page":"3","size":"Twenty","draft":null,"focus":null,"revision":3,"events":[["change",2,10],["size",2,20],["change",2,20],["change",3,20]]}
+    ],
+    "clamped-size": [
+      {"action":"mount","page":"13","size":"Ten","draft":null,"focus":null,"revision":0,"events":[]},
+      {"action":"twenty","page":"10","size":"Twenty","draft":null,"focus":"size","revision":1,"events":[["size",13,20],["change",10,20]]},
+      {"action":"previous","page":"9","size":"Twenty","draft":null,"focus":"previous","revision":1,"events":[["size",13,20],["change",10,20],["change",9,20]]},
+      {"action":"fifty","page":"4","size":"Fifty","draft":null,"focus":"size","revision":2,"events":[["size",13,20],["change",10,20],["change",9,20],["size",9,50],["change",4,50]]}
+    ],
+    "quick-blur": [
+      {"action":"mount","page":"1","size":"Ten","draft":"","focus":null,"revision":0,"events":[]},
+      {"action":"quick-blur","page":"4","size":"Ten","draft":"","focus":"outside","revision":1,"events":[["change",4,10]]},
+      {"action":"next","page":"5","size":"Ten","draft":"","focus":"next","revision":2,"events":[["change",4,10],["change",5,10]]}
+    ]
+  }
+}
