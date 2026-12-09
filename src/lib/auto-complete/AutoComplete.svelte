@@ -29,6 +29,7 @@
     selectFields
   } from '../select/select-data.engine';
   import type { SelectDataRow } from '../select/select-data.types';
+  import { restoreSelectPastedText } from '../select/select-token.engine';
   import { selectValueTitle } from '../select/select-value.engine';
   import {
     hasSelectDisplayContent, mergeSelectSemanticMaps, mergeSelectStyle, resolveSelectSemanticValue, serializeSelectStyle
@@ -113,6 +114,7 @@
     builtinPlacements,
     direction: localDirection,
     showSearch,
+    tokenSeparators,
     onChange,
     onSelect,
     onDeselect: _onDeselect,
@@ -340,6 +342,8 @@
   let showClear = $derived(clearIcon.visible);
   let defaultRoot = $state<HTMLDivElement>();
   let defaultEditor = $state<HTMLInputElement | HTMLTextAreaElement>();
+  const editorPastes = new WeakMap<EventTarget, { text: string; event: ClipboardEvent }>();
+  const composingEditors = new WeakSet<EventTarget>();
   let customRoot = $state.raw<{ registration: SelectRootRegistration<RootElement> }>();
   let customInput = $state.raw<{ registration: SelectInputRegistration<EditorElement> }>();
   let rootSlot = $derived(components?.root);
@@ -678,10 +682,16 @@
   function register(element: HTMLInputElement | HTMLTextAreaElement) {
     if (untrack(() => defaultEditor) !== element) initialInputStyle = untrack(inputStyle.initialStyle);
     defaultEditor = element;
+    const stopCompositionStart = on(element, 'compositionstart', () => composingEditors.add(element));
+    const stopCompositionEnd = on(element, 'compositionend', () => composingEditors.delete(element));
+
     return {
       destroy() {
-        if (untrack(() => defaultEditor) === element)
-          defaultEditor = undefined;
+        stopCompositionStart();
+        stopCompositionEnd();
+        editorPastes.delete(element);
+        composingEditors.delete(element);
+        if (untrack(() => defaultEditor) === element) defaultEditor = undefined;
       }
     };
   }
@@ -786,21 +796,40 @@
     pendingClearClose = undefined;
     searchBeforeClose = false;
   }
-  function change(next: string) {
-    const before = actualValue;
-    innerValue = next;
-    if (next !== before) {
-      const option = selectionOption(next);
-      onChange?.(next, copySelectData(option));
-    }
+  function prepareValueChange(next: string) {
+    const notify = next === actualValue ? undefined : onChange;
+    const option = notify ? selectionOption(next) : undefined;
+
+    return () => {
+      if (!componentDestroyed) innerValue = next;
+      notify?.(next, copySelectData(option));
+    };
   }
 
-  function editQuery(next: string, componentInput = false) {
+  function editQuery(
+    input: HTMLInputElement | HTMLTextAreaElement,
+    event: Event,
+    componentInput = false
+  ) {
+    const separators = tokenSeparators;
+    const paste = editorPastes.get(input);
+    editorPastes.delete(input);
+    const pastedText = paste && !paste.event.defaultPrevented ? paste.text : undefined;
+    const next = restoreSelectPastedText(input.value, pastedText, separators);
+
     keyboardPreview = undefined;
-    if (next !== text) {
-      const search = searchConfig;
-      const notifySearch = search.onSearch;
-      change(next);
+    const search = searchConfig;
+    const changed = next !== text;
+    const publishChange = changed ? prepareValueChange(next) : undefined;
+    const notifySearch = changed ? search.onSearch : undefined;
+
+    // The tokenizer may synchronously update its owner. Combobox uses only the original query.
+    const composing = composingEditors.has(input)
+      || event instanceof InputEvent && event.isComposing;
+    if (typeof separators === 'function' && !composing) separators(next);
+
+    if (publishChange) {
+      publishChange();
       notifySearch?.call(componentInput ? undefined : search, next);
     }
 
@@ -825,10 +854,11 @@
   function handleInput(event: Event) {
     const control = event.currentTarget as HTMLInputElement | HTMLTextAreaElement;
     if (blocked || readonly) {
+      editorPastes.delete(control);
       return;
     }
 
-    editQuery(control.value);
+    editQuery(control, event);
     if (componentDestroyed) {
       return;
     }
@@ -852,8 +882,9 @@
     // An owner can synchronously replace options, handlers, or the field in onChange.
     const notifySelection = onSelect;
     const selectedOption = notifySelection ? selectionOption(value) : undefined;
+    const publishChange = prepareValueChange(value);
 
-    change(value);
+    publishChange();
     notifySelection?.(value, copySelectData(selectedOption) as OptionType);
 
     if (componentDestroyed) {
@@ -875,6 +906,7 @@
     const notifyChange = onChange;
     const search = searchConfig;
     const notifySearch = search.onSearch;
+    const separators = tokenSeparators;
     const emptyOption = beforeText && notifyChange ? selectionOption('') : undefined;
 
     onClear?.();
@@ -891,6 +923,7 @@
     if (before !== undefined) notifyChange?.(undefined, undefined);
 
     // Rc-select uses a separate search path after clearing the display values.
+    if (typeof separators === 'function') separators('');
     if (beforeText) {
       if (!componentDestroyed) innerValue = '';
       if (before !== '') notifyChange?.('', copySelectData(emptyOption));
@@ -1106,6 +1139,8 @@
     }
     queueMicrotask(() => {
       if (!event.defaultPrevented && editor?.isConnected) {
+        editorPastes.delete(editor);
+        composingEditors.delete(editor);
         innerValue = defaultValue ?? undefined;
         keyboardPreview = undefined;
         innerOpen = false;
@@ -1143,6 +1178,7 @@
       class: [`${prefix}-input`, semantics.classes.input].filter(Boolean).join(' '),
       style: initialInputStyle,
       oninput: handleInput,
+      ...(tokenSeparators !== undefined ? { onpaste: handleEditorPaste } : {}),
       onkeydown: handleKeydown,
       onkeyup: event => {
         if (event.key === 'Enter')
@@ -1188,14 +1224,17 @@
     }
     untrack(() => componentInputStyle.prepare(control,
       resolveSelectStyleFrame(componentInputRawStyle()), hydrating));
-    componentComposing = false;
+    if (control) composingEditors.delete(control);
     customInput = current;
     componentInputRegistrationToken = current;
     return () => {
       if (componentInputRegistrationToken === current) componentInputRegistrationToken = undefined;
       if (customInput === current) {
         customInput = undefined;
-        componentComposing = false;
+        if (control) {
+          editorPastes.delete(control);
+          composingEditors.delete(control);
+        }
       }
     };
   }
@@ -1298,7 +1337,6 @@
     if (event.key === 'Enter') enterLock = false;
     committedComponentState.onKeyUp?.(event);
   }
-  let componentComposing = false;
   const cancelledComponentInputKeys = new WeakSet<KeyboardEvent>();
   function componentInputKeydown(event: KeyboardEvent) {
     if (componentDestroyed) {
@@ -1313,7 +1351,9 @@
     }
     onInputKeyDown?.(event);
     const current = committedComponentState;
-    if (componentDestroyed || event.isComposing || componentComposing || current.blocked || current.readonly) {
+    const target = event.currentTarget;
+    const composing = event.isComposing || Boolean(target && composingEditors.has(target));
+    if (componentDestroyed || composing || current.blocked || current.readonly) {
       cancelledComponentInputKeys.add(event);
       return;
     }
@@ -1324,25 +1364,42 @@
       requestComponentOpen(true);
     }
   }
-  function componentInputPaste(event: ClipboardEvent) {
-    attributes.onpaste?.call(event.currentTarget as HTMLInputElement,
-      event as ClipboardEvent & { currentTarget: EventTarget & HTMLInputElement });
+  function handleEditorPaste(event: ClipboardEvent) {
+    const target = event.currentTarget;
+    attributes.onpaste?.call(
+      target as HTMLInputElement,
+      event as ClipboardEvent & { currentTarget: EventTarget & HTMLInputElement }
+    );
+    if (!target || componentDestroyed) {
+      return;
+    }
+
+    const text = event.defaultPrevented ? undefined : event.clipboardData?.getData('text');
+    // An ancestor can still prevent the event after this editor handler returns.
+    if (text) editorPastes.set(target, { text, event });
+    else editorPastes.delete(target);
   }
-  function componentInputCompositionStart(event: CompositionEvent) {
-    componentComposing = true;
-    attributes.oncompositionstart?.call(event.currentTarget as HTMLInputElement,
-      event as CompositionEvent & { currentTarget: EventTarget & HTMLInputElement });
+  function startEditorComposition(event: CompositionEvent) {
+    const target = event.currentTarget;
+    if (target) composingEditors.add(target);
+    attributes.oncompositionstart?.call(
+      target as HTMLInputElement,
+      event as CompositionEvent & { currentTarget: EventTarget & HTMLInputElement }
+    );
   }
-  function componentInputCompositionEnd(event: CompositionEvent) {
-    componentComposing = false;
-    attributes.oncompositionend?.call(event.currentTarget as HTMLInputElement,
-      event as CompositionEvent & { currentTarget: EventTarget & HTMLInputElement });
+  function endEditorComposition(event: CompositionEvent) {
+    const target = event.currentTarget;
+    if (target) composingEditors.delete(target);
+    attributes.oncompositionend?.call(
+      target as HTMLInputElement,
+      event as CompositionEvent & { currentTarget: EventTarget & HTMLInputElement }
+    );
   }
   let componentInputChangeToken = 0;
   function componentInputChange(event: Event) {
     const node = event.currentTarget as HTMLInputElement | HTMLTextAreaElement;
 
-    editQuery(node.value, true);
+    editQuery(node, event, true);
     if (componentDestroyed) {
       return;
     }
@@ -1394,9 +1451,9 @@
       disabled: blocked, value: searchText,
       oninput: componentInputChange, onkeydown: componentInputKeydown,
       onblur: () => { enterLock = false; },
-      onpaste: componentInputPaste,
-      oncompositionstart: componentInputCompositionStart,
-      oncompositionend: componentInputCompositionEnd,
+      onpaste: handleEditorPaste,
+      oncompositionstart: startEditorComposition,
+      oncompositionend: endEditorComposition,
       role: 'combobox', 'aria-expanded': visible, 'aria-haspopup': 'listbox',
       'aria-owns': visible ? `${controlId}_list` : undefined, 'aria-autocomplete': 'list',
       'aria-controls': visible ? `${controlId}_list` : undefined,

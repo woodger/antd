@@ -78,6 +78,8 @@ export interface AutoCompleteInput {
     class?: string;
     style?: string;
     oninput: (event: Event) => void;
+    /** Forwards clipboard text when tokenSeparators is set. */
+    onpaste?: (event: ClipboardEvent) => void;
     onkeydown: (event: KeyboardEvent) => void;
     onkeyup: (event: KeyboardEvent) => void;
     onclick: (event: MouseEvent) => void;
@@ -160,6 +162,10 @@ export interface AutoCompleteProps<
   direction?: SelectProps['direction'];
   /** Inherits ConfigProvider.select. The combobox stays editable when false. */
   showSearch?: boolean | AutoCompleteSearchConfig<OptionType>;
+  /** Restores pasted line breaks and passes the query to a function separator.
+   * The value stays a string.
+   */
+  tokenSeparators?: SelectProps['tokenSeparators'];
   /** Free typing and selection. Clearing can emit undefined followed by an empty string. */
   onChange?: (value: string | undefined, option: Partial<OptionType> | undefined) => void;
   /** Reselecting also notifies the owner. The option retains its raw fields. */

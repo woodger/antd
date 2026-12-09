@@ -100,6 +100,15 @@ the field, native blur can run during removal and the open request can still
 reach the last committed listener.
 [Query callback measurements](../../../tests/reference/ant-design-auto-complete-query-owner-observation.json)
 
+`tokenSeparators` restores clipboard line breaks in the query when the array
+includes `'\n'` or `'\r\n'`, or when given a function. The function receives
+the full query before the change and search callbacks and an empty query on
+clear. AutoComplete skips the function during IME composition and keeps a single
+string. When a custom editor supplies its own paste handler, call
+`control.attributes.onpaste?.(event)` after that handler. Canceling the event
+discards the clipboard text for subsequent edits.
+[Clipboard measurements](../../../tests/reference/ant-design-auto-complete-multiline-paste-reference.json)
+
 `popupMatchSelectWidth` accepts a boolean or number. Omitted and undefined
 values inherit `ConfigProvider.popupMatchSelectWidth`. ListHeight limits the viewport and
 defaults to 256. Popup padding and border are added outside it. OnPopupScroll

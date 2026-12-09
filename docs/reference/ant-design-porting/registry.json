@@ -6629,7 +6629,23 @@
           "state": "partial",
           "requiredForV1": false,
           "evidence": [],
-          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
+          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement, tokenSeparators в multiline-paste. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
+        },
+        {
+          "id": "multiline-paste",
+          "title": "Clipboard queries and inherited tokenSeparators",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "tests/browser/fixtures/AutoCompleteMultilinePasteFixture.svelte",
+            "tests/browser/fixtures/ant-design-auto-complete-multiline-paste-capture.mjs",
+            "tests/reference/ant-design-auto-complete-multiline-paste-reference.json",
+            "tests/browser/auto-complete/auto-complete-multiline-paste.spec.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Two identical runs of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover the default editor, children, and components.input. Clipboard line breaks reach the query callbacks while the value remains one string. The tokenizer runs before query publication, skips composing input, and receives an empty query when clearing. A synchronous owner update inside the tokenizer leaves the in-flight change and search listeners in place. The subsequent open request observes the new listener. In the pinned build, canceling paste in either the authored editor or its ancestor can restore canceled clipboard text on the next ordinary edit. Svelte honors cancellation in both cases."
         },
         {
           "id": "keyboard-dispatch",

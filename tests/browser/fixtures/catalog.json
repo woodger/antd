@@ -1366,6 +1366,11 @@
     "root": "auto-complete-fixture"
   },
   {
+    "id": "auto-complete-multiline-paste",
+    "module": "./AutoCompleteMultilinePasteFixture.svelte",
+    "root": "auto-complete-multiline-paste-fixture"
+  },
+  {
     "id": "mentions",
     "module": "./MentionsFixtures.svelte",
     "root": "mentions-fixture"
