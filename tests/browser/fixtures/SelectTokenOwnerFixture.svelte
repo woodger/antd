@@ -6,6 +6,7 @@
   const id = new URLSearchParams(location.search).get('profile');
   const profile = selectTokenOwnerProfiles.find(sample => sample.id === id);
   if (!profile) throw new Error(`Unknown Select token owner profile ${id}`);
+  const clear = 'clear' in profile ? profile.clear : undefined;
 
   interface Option { value: string; label: string; revision: number; }
   const Field = Select<string, 'tags' | 'multiple', Option>;
@@ -27,10 +28,15 @@
     return {
       tokenSeparators(text: string) {
         events.push(['tokenize', ownerRevision, text]);
+        if (clear === 'restore' && text === '') return ['Beta'];
         if (!ownerRevision && reaction !== 'keep' && ['query', 'Beta,Gamma'].includes(text)) {
           flushSync(() => { revision = 1; });
         }
         return split ? text.split(',') : [text];
+      },
+      onClear() {
+        events.push(['clear', ownerRevision]);
+        if (!ownerRevision && reaction !== 'keep') flushSync(() => { revision = 1; });
       },
       onChange(next: string[], options: Partial<Option>[]) {
         events.push(['change', ownerRevision, next, options.map(option => option.revision ?? null)]);
@@ -51,7 +57,10 @@
     <Field aria-label="Token owner" mode={profile.mode} {options} {value}
       style={{ width: 300 }} transitionName="" virtual={false}
       components={'intrinsic' in profile ? { input: 'input' } : undefined}
+      allowClear={clear ? { label: 'Clear token owner' } : undefined}
+      maxCount={clear === 'limit' ? 1 : undefined}
       tokenSeparators={handlers.tokenSeparators} onChange={handlers.onChange}
+      onClear={handlers.onClear}
       onSelect={handlers.onSelect} onBlur={handlers.onBlur} onOpenChange={handlers.onOpenChange}
       showSearch={{ onSearch: handlers.onSearch, filterOption: false }} />
   {/if}

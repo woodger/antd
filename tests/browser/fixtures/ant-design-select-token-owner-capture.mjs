@@ -30,12 +30,19 @@ function mount(profile) {
       'aria-label': 'Token owner', mode: profile.mode, options, value,
       components: profile.intrinsic ? { input: 'input' } : undefined,
       style: { width: 300 }, transitionName: '', virtual: false,
+      allowClear: profile.clear ? { label: 'Clear token owner' } : undefined,
+      maxCount: profile.clear === 'limit' ? 1 : undefined,
       tokenSeparators(text) {
         record('tokenize', revision, text);
+        if (profile.clear === 'restore' && text === '') return ['Beta'];
         if (!revision && profile.reaction !== 'keep' && ['query', 'Beta,Gamma'].includes(text)) {
           ReactDOM.flushSync(() => setRevision(1));
         }
         return profile.split ? text.split(',') : [text];
+      },
+      onClear() {
+        record('clear', revision);
+        if (!revision && profile.reaction !== 'keep') ReactDOM.flushSync(() => setRevision(1));
       },
       onChange(next, records) {
         record('change', revision, next, records.map(option => option.revision ?? null));

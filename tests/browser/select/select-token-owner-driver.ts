@@ -9,7 +9,13 @@ export const selectTokenOwnerProfiles = [
   { id: 'remove-options', mode: 'multiple', split: true, reaction: 'remove' },
   { id: 'remove-tags', mode: 'tags', split: true, reaction: 'remove' },
   { id: 'intrinsic-tags', mode: 'tags', split: true, reaction: 'replace', intrinsic: true },
-  { id: 'intrinsic-query', mode: 'multiple', split: false, reaction: 'replace', intrinsic: true }
+  { id: 'intrinsic-query', mode: 'multiple', split: false, reaction: 'replace', intrinsic: true },
+  { id: 'clear-query', mode: 'multiple', split: false, reaction: 'keep', clear: 'draft' },
+  { id: 'clear-selected', mode: 'tags', split: false, reaction: 'keep', clear: 'selection' },
+  { id: 'clear-replace', mode: 'multiple', split: false, reaction: 'replace', clear: 'draft' },
+  { id: 'clear-remove', mode: 'tags', split: false, reaction: 'remove', clear: 'draft' },
+  { id: 'clear-resplit', mode: 'tags', split: false, reaction: 'keep', clear: 'restore' },
+  { id: 'clear-limit', mode: 'multiple', split: false, reaction: 'keep', clear: 'limit' }
 ] as const;
 
 export type SelectTokenOwnerProfile = (typeof selectTokenOwnerProfiles)[number];
@@ -18,13 +24,19 @@ export type SelectTokenOwnerProfile = (typeof selectTokenOwnerProfiles)[number];
 export async function observeSelectTokenOwner(page: Page, profile: SelectTokenOwnerProfile) {
   const field = page.getByRole('combobox', { name: 'Token owner', exact: true });
   await field.focus();
-  if (profile.split) {
+  const clearing = 'clear' in profile;
+  if (profile.split || clearing && profile.clear === 'draft') {
     await page.keyboard.insertText('draft');
     await field.and(page.locator('[aria-expanded="true"]')).waitFor();
   }
 
-  await field.selectText();
-  await page.keyboard.insertText(profile.split ? 'Beta,Gamma' : 'query');
+  if (clearing) {
+    await page.getByRole('button', { name: 'Clear token owner', exact: true }).click();
+  }
+  else {
+    await field.selectText();
+    await page.keyboard.insertText(profile.split ? 'Beta,Gamma' : 'query');
+  }
   const edit = await readState(page);
   if (profile.reaction === 'remove') {
     return { edit, next: null };

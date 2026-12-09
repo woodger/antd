@@ -77,6 +77,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Notify the Select separator function when clearing multiple values or tags.
 - Keep the current Select edit's options and listeners when `tokenSeparators` updates its owner.
 - Discard canceled clipboard text before the next Select, Cascader, or TreeSelect edit.
 - Keep the countdown tick's original `onFinish` when its `onChange` replaces callbacks.

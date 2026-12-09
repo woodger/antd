@@ -725,6 +725,383 @@
           ]
         ]
       }
+    },
+    {
+      "profile": {
+        "id": "clear-query",
+        "mode": "multiple",
+        "split": false,
+        "reaction": "keep",
+        "clear": "draft"
+      },
+      "edit": {
+        "revision": 0,
+        "query": "",
+        "focused": true,
+        "expanded": "true",
+        "events": [
+          [
+            "tokenize",
+            0,
+            "draft"
+          ],
+          [
+            "search",
+            0,
+            "draft"
+          ],
+          [
+            "open",
+            0,
+            true
+          ],
+          [
+            "clear",
+            0
+          ],
+          [
+            "change",
+            0,
+            [],
+            []
+          ],
+          [
+            "tokenize",
+            0,
+            ""
+          ],
+          [
+            "search",
+            0,
+            ""
+          ]
+        ]
+      },
+      "next": {
+        "revision": 0,
+        "query": "follow-up",
+        "focused": true,
+        "expanded": "true",
+        "events": [
+          [
+            "tokenize",
+            0,
+            "follow-up"
+          ],
+          [
+            "search",
+            0,
+            "follow-up"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "clear-selected",
+        "mode": "tags",
+        "split": false,
+        "reaction": "keep",
+        "clear": "selection"
+      },
+      "edit": {
+        "revision": 0,
+        "query": "",
+        "focused": true,
+        "expanded": "false",
+        "events": [
+          [
+            "clear",
+            0
+          ],
+          [
+            "change",
+            0,
+            [],
+            []
+          ],
+          [
+            "tokenize",
+            0,
+            ""
+          ]
+        ]
+      },
+      "next": {
+        "revision": 0,
+        "query": "follow-up",
+        "focused": true,
+        "expanded": "true",
+        "events": [
+          [
+            "tokenize",
+            0,
+            "follow-up"
+          ],
+          [
+            "search",
+            0,
+            "follow-up"
+          ],
+          [
+            "open",
+            0,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "clear-replace",
+        "mode": "multiple",
+        "split": false,
+        "reaction": "replace",
+        "clear": "draft"
+      },
+      "edit": {
+        "revision": 1,
+        "query": "",
+        "focused": true,
+        "expanded": "true",
+        "events": [
+          [
+            "tokenize",
+            0,
+            "draft"
+          ],
+          [
+            "search",
+            0,
+            "draft"
+          ],
+          [
+            "open",
+            0,
+            true
+          ],
+          [
+            "clear",
+            0
+          ],
+          [
+            "change",
+            0,
+            [],
+            []
+          ],
+          [
+            "tokenize",
+            0,
+            ""
+          ],
+          [
+            "search",
+            0,
+            ""
+          ]
+        ]
+      },
+      "next": {
+        "revision": 1,
+        "query": "follow-up",
+        "focused": true,
+        "expanded": "true",
+        "events": [
+          [
+            "tokenize",
+            1,
+            "follow-up"
+          ],
+          [
+            "search",
+            1,
+            "follow-up"
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "clear-remove",
+        "mode": "tags",
+        "split": false,
+        "reaction": "remove",
+        "clear": "draft"
+      },
+      "edit": {
+        "revision": 1,
+        "query": null,
+        "focused": false,
+        "expanded": null,
+        "events": [
+          [
+            "tokenize",
+            0,
+            "draft"
+          ],
+          [
+            "search",
+            0,
+            "draft"
+          ],
+          [
+            "open",
+            0,
+            true
+          ],
+          [
+            "clear",
+            0
+          ],
+          [
+            "change",
+            0,
+            [],
+            []
+          ],
+          [
+            "tokenize",
+            0,
+            ""
+          ],
+          [
+            "search",
+            0,
+            ""
+          ]
+        ]
+      },
+      "next": null
+    },
+    {
+      "profile": {
+        "id": "clear-resplit",
+        "mode": "tags",
+        "split": false,
+        "reaction": "keep",
+        "clear": "restore"
+      },
+      "edit": {
+        "revision": 0,
+        "query": "",
+        "focused": true,
+        "expanded": "false",
+        "events": [
+          [
+            "clear",
+            0
+          ],
+          [
+            "change",
+            0,
+            [],
+            []
+          ],
+          [
+            "tokenize",
+            0,
+            ""
+          ],
+          [
+            "change",
+            0,
+            [
+              "a",
+              "Beta"
+            ],
+            [
+              0,
+              null
+            ]
+          ],
+          [
+            "select",
+            0,
+            "a",
+            0
+          ],
+          [
+            "select",
+            0,
+            "Beta",
+            null
+          ]
+        ]
+      },
+      "next": {
+        "revision": 0,
+        "query": "follow-up",
+        "focused": true,
+        "expanded": "true",
+        "events": [
+          [
+            "tokenize",
+            0,
+            "follow-up"
+          ],
+          [
+            "search",
+            0,
+            "follow-up"
+          ],
+          [
+            "open",
+            0,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "profile": {
+        "id": "clear-limit",
+        "mode": "multiple",
+        "split": false,
+        "reaction": "keep",
+        "clear": "limit"
+      },
+      "edit": {
+        "revision": 0,
+        "query": "",
+        "focused": true,
+        "expanded": "false",
+        "events": [
+          [
+            "clear",
+            0
+          ],
+          [
+            "change",
+            0,
+            [],
+            []
+          ]
+        ]
+      },
+      "next": {
+        "revision": 0,
+        "query": "follow-up",
+        "focused": true,
+        "expanded": "true",
+        "events": [
+          [
+            "tokenize",
+            0,
+            "follow-up"
+          ],
+          [
+            "search",
+            0,
+            "follow-up"
+          ],
+          [
+            "open",
+            0,
+            true
+          ]
+        ]
+      }
     }
   ]
 }

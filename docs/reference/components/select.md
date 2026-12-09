@@ -752,6 +752,13 @@ for that selection. `bind:value` receives the cleared value even when
 If the owner removes the focused editor, native blur can close the list
 during removal. The clear action discards the draft in tags mode.
 
+In multiple and tags modes below `maxCount`, clearing calls the original
+`tokenSeparators` function with `''` after the value change and before any
+search notification. This also runs when the query is already empty.
+Clear discards the returned tokens so the selection stays empty. The
+React 6.6.8 reference can select values again when the splitter returns tokens.
+[React clear measurements](../../../tests/reference/ant-design-select-token-owner-reference.json)
+
 `onInputKeyDown` receives the input event after upstream
 default prevention for arrow keys. Its `preventDefault`
 leaves navigation intact, and `stopPropagation` stops it

@@ -1585,6 +1585,9 @@
     const notifyChange = onChange as
       ((value: typeof cleared, options: typeof cleared) => void) | undefined;
     const notifySearch = clearQuery && search ? searchCallback : undefined;
+    const separators = tokenSeparators;
+    const notifyTokenizer = wasMultiple && clearQuery && typeof separators === 'function'
+      ? separators : undefined;
     const previousCloseRevision = closeRequestRevision;
 
     // An owner can remove the focused editor. Blur can close it without submitting its draft.
@@ -1608,6 +1611,8 @@
       }
 
       if (clearQuery) {
+        // The separator can observe the empty query. Clear discards its returned tokens.
+        notifyTokenizer?.('');
         if (!componentDestroyed) internalSearch = '';
         notifySearch?.('');
       }
