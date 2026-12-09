@@ -15551,9 +15551,14 @@
             "tests/browser/select/multiple-select.spec.ts",
             "tests/browser/select/select-mode.spec.ts",
             "tests/browser/fixtures/ant-design-select-mode-capture.mjs",
-            "tests/reference/ant-design-select-mode-observation.json"
+            "tests/reference/ant-design-select-mode-observation.json",
+            "tests/browser/select-controlled-value.ts",
+            "tests/browser/select/select-controlled-value.spec.ts",
+            "tests/browser/fixtures/SelectControlledValueFixture.svelte",
+            "tests/browser/fixtures/ant-design-select-controlled-value-capture.mjs",
+            "tests/reference/ant-design-select-controlled-value-observation.json"
           ],
-          "note": "An uncontrolled Select keeps its choices when mode changes. Single mode displays and marks the first choice selected. React marks all saved choices selected in the single-mode list. Returning to multiple or tags restores the full selection until an action replaces it. Callbacks keep the active mode's value shape."
+          "note": "An uncontrolled Select keeps its choices when mode changes. Single mode displays and marks the first choice selected. React marks all saved choices selected in the single-mode list. Returning to multiple or tags restores the full selection until an action replaces it. Callbacks keep the active mode's value shape. Two matching React 6.6.8 captures verify that an explicit value governs the selection in single, multiple, and tags modes, including repeated rejected requests, clear, removal, and later acceptance. The browser comparison also checks FormData, reset and releasing control in Svelte. The React diagnostic for an authored mismatched label is retained."
         },
         {
           "id": "keyboard",
@@ -16739,7 +16744,7 @@
             "tests/browser/select/select-value-hydration.spec.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Согласованные Native границы сохранены: one-way local shadow и bind:value, текущие primitive labels из options без новых label API, scalar closed input/caret и closed controlled query. Parsed SSR input начинает с caret0, CSR setter — с конца scalar label; Snippet/array остаются DOM. Removed-disabled cache меняет только UI guard; настоящий labelRender получает текущие Source metadata. Его whole public Source owner сохраняет все callbacks и реальные tag/key calls. Source при string0 model после reopen показывает physical selected у numeric0; независимо запущенный старый HEAD656f8b7 с1295 pinned files подтверждает прежний корректный Native distinct-value contract. Сравнение меняет только два guarded physical selected flags, полный Source model/events/query/raw остаётся неизменным. Framework scope class и authored rich React/Svelte representation проверяются отдельно с raw receipts; deprecated props getter исключается только после descriptor guard."
+          "note": "Переданный value определяет выбор, локальный выбор и bind:value сохраняют свои контракты. Текущие primitive labels из options без новых label API, scalar closed input/caret и closed controlled query сохранены. Parsed SSR input начинает с caret0, CSR setter — с конца scalar label; Snippet/array остаются DOM. Removed-disabled cache меняет только UI guard; настоящий labelRender получает текущие Source metadata. Его whole public Source owner сохраняет все callbacks и реальные tag/key calls. Source при string0 model после reopen показывает physical selected у numeric0; независимо запущенный старый HEAD656f8b7 с1295 pinned files подтверждает прежний корректный Native distinct-value contract. Сравнение меняет только два guarded physical selected flags, полный Source model/events/query/raw остаётся неизменным. Framework scope class и authored rich React/Svelte representation проверяются отдельно с raw receipts; deprecated props getter исключается только после descriptor guard."
         },
         {
           "id": "semantic-popup-surface",

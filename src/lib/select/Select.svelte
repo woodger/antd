@@ -378,18 +378,21 @@
   // Readonly excludes the input from native validation. required in multiple mode blocks input through beforeinput.
   let isReadOnly = $derived(!canSearch && (!multiple || !attributes.required));
   let intrinsicWidth = $derived(_autoWidth && !multiple && isReadOnly);
+  // Переданный value определяет выбор. Запись в bindable передаёт запрос владельцу.
+  let effectiveValue = $derived(providedValue === undefined ? value : providedValue);
   let localDrafts = $derived.by(() => {
     // Owner values follow the current mode. Local values keep the shape from the last selection.
-    if (value !== undefined) {
-      const arrayValue = providedValue === undefined ? Array.isArray(value) : multiple;
-      return selectValueDrafts(value, arrayValue);
+    const current = effectiveValue;
+    if (current !== undefined) {
+      const arrayValue = providedValue === undefined ? Array.isArray(current) : multiple;
+      return selectValueDrafts(current, arrayValue);
     }
     if (useDefault) {
       return selectValueDrafts(initialDefault, initialMultiple);
     }
 
     // A repeated parent spread can reset the bindable shadow. Keep raw keys so labels stay live.
-    const saved = providedValue === undefined ? uncontrolledLabels?.map(item => item.value) : undefined;
+    const saved = uncontrolledLabels?.map(item => item.value);
     return selectValueDrafts(saved, true);
   });
   let labelFeatures = $derived(hasSelectLabelFeatures(
@@ -399,7 +402,7 @@
     localDrafts,
     internalLabels
   ));
-  let valueDrafts = $derived(value === undefined && providedValue === undefined && uncontrolledLabels
+  let valueDrafts = $derived(effectiveValue === undefined && uncontrolledLabels
     && (labelFeatures || labelFeaturesUsed) ? uncontrolledLabels : localDrafts);
   let selectedRaw = $derived(multiple ? undefined : selectValueRaw<RawValue>(valueDrafts[0]));
   let selectedValues = $derived(multiple ? valueDrafts.map(item => selectValueRaw<RawValue>(item)!) : []);
@@ -1828,12 +1831,13 @@
       optionLabelProp
     );
     const output = selectValueOutput(labeled, false, Boolean(labelInValue));
-    const keepSupplied = !changed && keepSelectSuppliedValue(value, providedValue, chosenValue);
+    const currentValue = effectiveValue;
+    const keepSupplied = !changed && keepSelectSuppliedValue(currentValue, providedValue, chosenValue);
     if (!keepSupplied) {
       rememberSelection(labeled);
       value = output as typeof value;
     }
-    (onValueChange as ((value: unknown) => void) | undefined)?.(keepSupplied ? value : output);
+    (onValueChange as ((value: unknown) => void) | undefined)?.(keepSupplied ? currentValue : output);
     if (changed) {
       callback?.(output, rawOption);
     }

@@ -52,12 +52,23 @@ async function switchTarget(page: Page, index: number) {
   }, index);
 }
 
-for (const sample of observation.cases) {
+const profiles = observation.cases.flatMap(sample => {
+  const original = { sample, fixedValue: false };
+  if (sample.family === 'Select' && sample.flow !== 'round-trip') {
+    return [original, { sample, fixedValue: true }];
+  }
+
+  return [original];
+});
+
+for (const { sample, fixedValue } of profiles) {
   const { family, variant, mode, host, flow } = sample;
-  const name = `${family} ${variant ?? 'default'} ${flow} with its ${mode} container and ${host} host`;
+  const ownership = fixedValue ? ' and fixed value prop' : '';
+  const name = `${family} ${variant ?? 'default'} ${flow} with its ${mode} container and ${host} host${ownership}`;
   test(name, async ({ page }) => {
     const query = new URLSearchParams({ fixture: 'choice-selection-container', family, mode, host, flow });
     if (variant) query.set('variant', variant);
+    if (fixedValue) query.set('fixedValue', '');
     await page.goto('/?' + query);
 
     const editor = page.getByRole('combobox');

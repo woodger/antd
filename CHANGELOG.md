@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep Select's displayed and submitted selection in sync with its controlled value.
 - Refresh choice popup containers after selecting or deselecting options.
 - Refresh choice popup containers after search and restore their default mount after host replacement.
 - Resolve picker popup containers again after calendar navigation and time edits.

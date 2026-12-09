@@ -70,7 +70,7 @@ objects. An option's own CSS properties take precedence over
 inline declaration. Use `class` as a native alias for `className`.
 [Option style measurements](../../../tests/browser/fixtures/ant-design-select-option-css-object-reference.json)
 
-`onChange` runs when the sequence of values changes. `onSelect`
+`onChange` runs when an action requests a different selection. `onSelect`
 runs on every selection, including repeated single selection.
 `onDeselect` runs on removal in multiple and tags modes.
 `onClear` precedes `onChange` and fires no `onDeselect`. The
@@ -85,6 +85,13 @@ lets TypeScript narrow to the full option type. `bind:value`
 and `onValueChange` are preserved. A removed selected option
 stays cached until deselection. Without `labelInValue`, the selected
 value is a string or number, or an array of those values.
+
+An explicit `value` controls the selection and the keys submitted with the
+form. If the owner keeps `value` fixed, later requests start from that
+selection. Pass `null` for a controlled empty selection. Setting `value` to
+`undefined` releases control. Use `defaultValue` for local selection and
+`bind:value` to synchronize a Svelte model.
+[Controlled value comparison](../../../tests/browser/select/select-controlled-value.spec.ts)
 
 Each selection or removal uses the option record, label mapping,
 and callback from the start of the action. Synchronous owner
@@ -260,7 +267,7 @@ is skipped during SSR and before first opening. ShadowRoot
 requires its own styles. Typing, option updates, and selection requests while
 the list is open resolve the getter after any new container has mounted in the
 same update. The lookup also runs when the owner keeps a controlled search
-fixed or rejects a selection through a function binding.
+or selection fixed after the corresponding request.
 The live list moves with its DOM and the editor keeps focus and selection.
 Replacing the getter with one that returns the same container preserves
 the list and search. Removing the getter restores the standard mount.
@@ -410,10 +417,10 @@ only current selections and clears entries on deselection.
 For a standalone control, `defaultValue` accepts a readonly
 array copied once. With binding, set the initial value in
 the owner and omit `defaultValue`. Pass `[]` to clear.
-In multiple and tags modes, native form reset restores the initial
-`defaultValue` as an array or uses an empty array. It updates the
-binding and closes without callbacks. The `form` attribute associates
-an external form.
+In multiple and tags modes, native form reset closes the list and restores the
+initial `defaultValue` or an empty array for a local selection. It writes that
+array to a binding without callbacks. With an explicit `value`, the owner's
+selection governs the reset. The `form` attribute associates an external form.
 A canceled reset leaves Select intact. Form's model resets
 via `resetFields`. Single mode retains its owner-managed reset.
 

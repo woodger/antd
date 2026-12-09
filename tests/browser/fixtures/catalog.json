@@ -3698,6 +3698,11 @@
     "root": "select-value-ownership-fixture"
   },
   {
+    "id": "select-controlled-value",
+    "module": "./SelectControlledValueFixture.svelte",
+    "root": "select-controlled-value-fixture"
+  },
+  {
     "id": "select-immediate-cache",
     "module": "./SelectImmediateCacheFixtures.svelte",
     "root": "select-immediate-cache-fixture"

@@ -14,6 +14,7 @@
   const showSearch = { autoClearSearchValue: false };
   const selectMode = variant === 'tags' ? 'tags' : 'multiple';
   const controlled = flow !== 'round-trip';
+  const fixedValue = params.has('fixedValue');
   const selected = flow === 'reject-deselect' ? ['Alpha'] : [];
   const value = controlled ? selected : undefined;
   const paths = controlled ? selected.map(label => [label]) : undefined;
@@ -60,6 +61,8 @@
         <TreeSelect {...props} treeData={options} multiple treeCheckable={variant !== 'multiple'} {value} />
       {:else if family === 'Cascader'}
         <Cascader {...props} {options} multiple value={paths} />
+      {:else if controlled && fixedValue}
+        <Select {...props} {options} mode={selectMode} {value} />
       {:else if controlled}
         <Select {...props} {options} mode={selectMode} bind:value={() => selected, rejectSelectValue} />
       {:else}
