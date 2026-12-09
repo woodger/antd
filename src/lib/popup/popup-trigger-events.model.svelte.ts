@@ -18,10 +18,14 @@ const eventProps = {
 
 type TriggerEventType = keyof typeof eventProps;
 type Delivery = () => void;
-type RenderedCallbacks = { receiver: PopupTriggerEvents; callbacks: PopupTriggerEvents; };
+export interface PopupTriggerListeners {
+  receiver: PopupTriggerEvents;
+  callbacks: PopupTriggerEvents;
+}
+
 type TriggerScope = {
   wrapped: boolean;
-  read: () => RenderedCallbacks | undefined;
+  read: () => PopupTriggerListeners | undefined;
 };
 
 const eventTypes = Object.keys(eventProps) as TriggerEventType[];
@@ -128,23 +132,14 @@ function forward<T extends Event>(action?: (event: T) => void, owner?: Element) 
   };
 }
 
-/** Registers the scope independently of callback replacement or template re-rendering. */
-export function usePopupTriggerEvents(
-  getBoundary: () => Element | undefined,
-  getOptions: () => PopupTriggerEvents,
-  wrapped = true,
-  capturesContextMenu = false
-) {
-  let rendered: RenderedCallbacks | undefined;
-  const observes = $derived.by(() => {
-    const options = getOptions();
-    return eventTypes.some(kind => Boolean(options[eventProps[kind]]));
-  });
+/** Retains the current callbacks while a DOM event tears down its owning Svelte scope. */
+export function usePopupTriggerListeners(getOptions: () => PopupTriggerEvents | undefined) {
+  let rendered: PopupTriggerListeners | undefined;
 
   $effect.pre(() => {
     // Removing a focused trigger can dispatch focusout while its Svelte scope is being destroyed.
     const receiver = getOptions();
-    rendered = {
+    rendered = receiver && {
       receiver,
       callbacks: {
         onMouseEnter: receiver.onMouseEnter,
@@ -159,10 +154,26 @@ export function usePopupTriggerEvents(
     };
   });
 
+  return () => rendered;
+}
+
+/** Registers the scope independently of callback replacement or template re-rendering. */
+export function usePopupTriggerEvents(
+  getBoundary: () => Element | undefined,
+  getOptions: () => PopupTriggerEvents,
+  wrapped = true,
+  capturesContextMenu = false
+) {
+  const read = usePopupTriggerListeners(getOptions);
+  const observes = $derived.by(() => {
+    const options = getOptions();
+    return eventTypes.some(kind => Boolean(options[eventProps[kind]]));
+  });
+
   $effect(() => {
     const boundary = getBoundary();
     if (!boundary) return;
-    const owner: TriggerScope = { wrapped, read: () => rendered };
+    const owner: TriggerScope = { wrapped, read };
     owners.set(boundary, owner);
     return () => {
       if (owners.get(boundary) === owner) owners.delete(boundary);

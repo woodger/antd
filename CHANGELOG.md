@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Forward native Tooltip trigger callbacks for single and pinned range Slider thumbs.
 - Forward native trigger callbacks in Tooltip, Popover, Popconfirm, Dropdown, and Typography ellipsis.
 - Forward native mouse, focus, and touch callbacks from the Tabs More button.
 - Support Tabs More completion callbacks, focus delays, and initial trigger visibility.

@@ -175,7 +175,7 @@ export interface TooltipProps extends PopupMaskOptions, PopupTriggerEvents {
 }
 
 /** Tooltip options for Slider handles. A null formatter disables the tooltip. */
-export interface SliderTooltipConfig extends PopupMaskOptions {
+export interface SliderTooltipConfig extends PopupMaskOptions, PopupTriggerEvents {
   open?: boolean;
   /** Requests a change to the Tooltip. Slider or its owner supplies the displayed state. */
   onOpenChange?: TooltipProps['onOpenChange'];

@@ -240,6 +240,20 @@ timer fires. The owner can install the listener during the delay.
 `tooltip.onPopupClick` receives clicks that reach a separate tooltip panel
 in single, active range, and pinned range modes. [Popup click rules](./tooltip.md#popup-clicks)
 
+`tooltip.onMouseEnter`, `onMouseLeave`, `onMouseDown`, `onClick`,
+`onContextMenu`, `onTouchStart`, `onFocus`, and `onBlur` observe the
+single thumb and each pinned range thumb. Their `currentTarget` is the
+native range input. The active range tooltip follows the same ownership as
+React, where a hidden alignment handle owns its trigger.
+
+Hover callbacks for a single thumb use the native mouse events that cross
+its rendered hit area. For pointer-generated presses, the starting point
+determines whether a compatibility click belongs to the thumb. The
+range drag uses the original `PointerEvent` for `onMouseDown` because
+the native gesture cancels the compatibility `mousedown`. The listener
+for an in-flight event survives synchronous replacement or removal of the
+handle. [React event comparison](../../../tests/browser/fixtures/ant-design-slider-trigger-events-reference.json)
+
 `tooltip.getPopupClassNameFromAlign` adds classes using the handle
 tooltip's resolved placement. [Alignment classes](tooltip.md#classes-from-alignment)
 

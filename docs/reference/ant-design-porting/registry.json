@@ -17351,6 +17351,24 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Single-handle and pinned range tooltips forward stretch. The comparison verifies dimensions and the native inactive range shell separately."
+        },
+        {
+          "id": "tooltip-trigger-events",
+          "title": "Native Tooltip callbacks on single and pinned range Slider thumbs",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/slider/SliderRange.svelte",
+            "src/lib/slider/slider-tooltip-events.dom.ts",
+            "src/lib/tooltip/tooltip.types.ts",
+            "tests/browser/fixtures/ant-design-slider-trigger-events-capture.mjs",
+            "tests/browser/fixtures/ant-design-slider-trigger-events-reference.json",
+            "tests/browser/slider/slider-trigger-events.spec.ts",
+            "tests/package/slider/slider-trigger-events.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Two Ant Design 6.6.8 UMD runs verify the eight Trigger callbacks, mouse and touch origin, value changes, listener replacement and removal, and pinned-to-active release. Native range inputs are the Svelte currentTarget. The active range tooltip uses an alignment handle in React, so visible unpinned handles keep their existing Slider event ownership. Svelte tracks single-thumb hover on a full-width input and reports the original PointerEvent when the range drag suppresses mousedown. Disabled native inputs keep their activation rules. Browser tests cover native drag, keyboard, track press and strict hydration."
         }
       ]
     },

@@ -4,6 +4,7 @@
   import { onMount, onDestroy, tick, untrack } from 'svelte';
   import { createBoundValue } from '../bound-value.model.svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { withEventCurrentTarget } from '../event-target.dom';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { spaceOrientation } from '../space/space.engine';
@@ -253,6 +254,18 @@
     locked = false;
   }
 
+  /** The canceled range pointerdown replaces the browser's compatibility mousedown. */
+  function notifyTooltipMouseDown(event: PointerEvent, target: HTMLInputElement) {
+    const tooltip = props.tooltip;
+    if (!event.isTrusted || event.pointerType !== 'mouse' || !tooltip || !tooltip.open
+      || !tooltip.onMouseDown) {
+      return;
+    }
+
+    const notify = tooltip.onMouseDown;
+    withEventCurrentTarget(event, target, native => notify.call(tooltip, native));
+  }
+
   function start(
     event: PointerEvent,
     index: number,
@@ -266,11 +279,16 @@
     }
     event.preventDefault();
     cancel();
+    const target = event.currentTarget as HTMLElement;
+    if (handle && target instanceof HTMLInputElement) {
+      notifyTooltipMouseDown(event, target);
+      if (!mounted || !target.isConnected) return;
+    }
+
     const origin = [...values];
     const startX = event.pageX;
     const startY = event.pageY;
     const startDirection = direction;
-    const target = event.currentTarget as HTMLElement;
     cache = origin;
     active = true;
     draggingIndex = index;
@@ -391,8 +409,8 @@
     closest(offset.format(minimum + ratio * (maximum - minimum)), event);
   }
 
-  function handleStart(event: PointerEvent, index: number) {
-    props.onpointerdown?.(event as PointerEvent & { currentTarget: HTMLInputElement; });
+  function handleStart(event: PointerEvent & { currentTarget: HTMLInputElement; }, index: number) {
+    props.onpointerdown?.(event);
     if (event.defaultPrevented) {
       return;
     }
@@ -733,7 +751,7 @@
       <SliderTooltip title={formatTooltip(point)} options={props.tooltip} listenToInput
         ownerClassName={`${prefixCls}-tooltip`}
         open={!disabledState[0] && props.tooltip.formatter !== null && !draggingDelete}
-        anchor={handles[index]} trigger={inputs[index]}
+        anchor={handles[index]} trigger={inputs[index]} sliderRoot={root}
         placement={props.tooltip.placement ?? (orientation === 'vertical'
           ? config.direction === 'rtl' ? 'left' : 'right' : 'top')}
         onDismiss={() => { tooltipDismissed = true; }} />
