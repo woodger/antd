@@ -1289,6 +1289,12 @@ support `start`, `end`, and `nearest`. Ordinary Table supports
 `center`. In virtual mode, `offset` normally leaves a gap above
 the target row. With `align="end"`, the gap is below the row.
 
+In a mounted virtual table with rows, `scrollTo({ key })` can target a row
+just before the owner inserts it or expands its parent in the same event.
+The viewport finds the key after the rows update. If the handler makes two
+pending key requests, the second takes precedence.
+[Same-event scrolling measurements](../../../tests/reference/ant-design-table-virtual-pending-scroll-reference.json)
+
 `onScroll` reports container scrolling, on the vertical axis
 in virtual mode. User sorting, filtering, or pagination scrolls
 virtual Table to the top. Use `scrollToFirstRowOnChange: false`

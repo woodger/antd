@@ -27673,9 +27673,12 @@
             "tests/browser/fixtures/ant-design-table-virtual-reference.json",
             "tests/browser/table/table-virtual.spec.ts",
             "tests/browser/table/table-virtual-hydration.spec.ts",
+            "tests/browser/table/table-virtual-pending-scroll.spec.ts",
+            "tests/browser/fixtures/ant-design-table-virtual-pending-scroll-capture.mjs",
+            "tests/reference/ant-design-table-virtual-pending-scroll-reference.json",
             "tests/package/table/table-virtual.ssr.test.ts"
           ],
-          "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона десяти профилей, 44 состояния. Нативный virtual включает окно тела с scroll.y, измеряет строку вместе с подробностями и использует ширины видимых колонок. Проверяются scrollTo по top, key и index, offsets, RTL, скрытый заголовок, короткие и пустые таблицы, вертикальный onScroll, сброс по sort/paginate и сохранение позиции. Выбор и события работают на всей обработанной странице. Native сохраняет семантическую таблицу с закреплённым caption и браузерной прокруткой. SSR выводит первое окно, строгая гидратация сохраняет редактор и фокус. Объединённые ячейки покрыты feature cell-spans. Функция components.body покрыта custom-scroll-body, замена wrapper, row и cell виртуального тела покрыта element-components."
+          "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона десяти профилей, 44 состояния. Нативный virtual включает окно тела с scroll.y, измеряет строку вместе с подробностями и использует ширины видимых колонок. Проверяются scrollTo по top, key и index, offsets, RTL, скрытый заголовок, короткие и пустые таблицы, вертикальный onScroll, сброс по sort/paginate и сохранение позиции. Выбор и события работают на всей обработанной странице. Native сохраняет семантическую таблицу с закреплённым caption и браузерной прокруткой. SSR выводит первое окно, строгая гидратация сохраняет редактор и фокус. Объединённые ячейки покрыты feature cell-spans. Функция components.body покрыта custom-scroll-body, замена wrapper, row и cell виртуального тела покрыта element-components. Three repeated React profiles verify a key request issued before inserting the target or expanding its parent in the same event. The target is visible 8 px below the body edge, and the latest of two requests takes precedence."
         },
         {
           "id": "custom-scroll-body",

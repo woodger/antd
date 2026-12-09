@@ -2698,6 +2698,11 @@
     "root": "table-virtual-fixture"
   },
   {
+    "id": "table-virtual-pending-scroll",
+    "module": "./TableVirtualPendingScrollFixture.svelte",
+    "root": "table-virtual-pending-scroll-fixture"
+  },
+  {
     "id": "table-custom-body",
     "module": "./TableCustomBodyFixture.svelte",
     "root": "table-custom-body-fixture"

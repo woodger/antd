@@ -228,6 +228,14 @@ export function createTableViewport<Entry extends { row: { key: TableKey; }; }>(
       return;
     }
 
+    const inset = Number.isFinite(offset) ? offset : 0;
+    if (active && key !== undefined) {
+      // Keep the key pending until the owner commits inserted or expanded rows.
+      cancelReset();
+      list.scrollTo({ key, align: tableVirtualAlign(align, inset), offset: inset });
+      return;
+    }
+
     const rows = options.rows();
     const position = key === undefined ? index : rows.findIndex(entry => entry.row.key === key);
     if (position === undefined || position < 0 || !Number.isInteger(position) || !rows.length) {
@@ -235,7 +243,6 @@ export function createTableViewport<Entry extends { row: { key: TableKey; }; }>(
     }
 
     cancelReset();
-    const inset = Number.isFinite(offset) ? offset : 0;
     if (active) {
       list.scrollTo({ index: position, align: tableVirtualAlign(align, inset), offset: inset });
       return;
