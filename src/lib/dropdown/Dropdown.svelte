@@ -142,8 +142,6 @@
   let alignedPlacement = $state<string>();
   let arrowStyle = $state<string>();
   let pointer = $state.raw<{ x: number; y: number; }>();
-  let contextMenuRevision = $state(0);
-  let cancelContainerRefresh: (() => void) | undefined;
   let pending: ReturnType<typeof setTimeout> | undefined;
   let focusPending: 'first' | 'last' | null = null;
   let hovered = false;
@@ -238,10 +236,7 @@
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: popupStyle,
     preserveVariables: ['--ant-dropdown-anchor-width', ...dropdownFitVariables]
-  }), () => {
-    void contextMenuRevision;
-    Object.values(dropdownProps);
-  });
+  }), () => Object.values(dropdownProps), () => pointer);
   const legacySide = $derived(requestedPlacement.startsWith('top') ? 'top' : 'bottom');
   const legacyAlignment = $derived(
     requestedPlacement.endsWith('Left')
@@ -598,7 +593,6 @@
   onDestroy(() => {
     active = false;
     cancelPending();
-    cancelContainerRefresh?.();
   });
 
   function cancelPending() {
@@ -668,22 +662,6 @@
 
   function rememberPointer(event: MouseEvent) {
     pointer = { x: event.clientX, y: event.clientY };
-  }
-
-  function refreshContextMenuContainer() {
-    const source = anchor;
-    const view = source?.ownerDocument.defaultView;
-    if (!visible || !view || !(getPopupContainer || config.getPopupContainer)) {
-      return;
-    }
-
-    // Opening runs in capture. The next frame sees hosts mounted by the child's bubble handlers.
-    cancelContainerRefresh?.();
-    const frame = view.requestAnimationFrame(() => {
-      cancelContainerRefresh = undefined;
-      if (visible && anchor === source) contextMenuRevision += 1;
-    });
-    cancelContainerRefresh = () => view.cancelAnimationFrame(frame);
   }
 
   function wanted() {
@@ -1016,7 +994,6 @@
     }
 
     rememberPointer(event);
-    refreshContextMenuContainer();
     clicked = true;
     dismissed = false;
     focusPending = null;

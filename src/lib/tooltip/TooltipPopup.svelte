@@ -332,7 +332,11 @@
     reference: anchor,
     getPopupContainer: grouped ? undefined : container,
     themeStyle: rootStyle
-  }), () => Object.values(props));
+  }), () => {
+    for (const key of Object.keys(props) as (keyof TooltipPopupProps)[]) {
+      if (key !== 'anchorPoint') void props[key];
+    }
+  }, () => anchorPoint);
 
   onMount(() => { mounted = true; });
   onDestroy(() => { if (owner) group?.release(owner); });

@@ -1213,6 +1213,1303 @@
           "Warning: trigger element and popup element should in same shadow root."
         ]
       }
+    },
+    {
+      "id": "dropdown-hover-point",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "dropdown-hover-element",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "tooltip-hover-point",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "popover-hover-element",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "popconfirm-hover-point",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "dropdown-hover-mount",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "tooltip-hover-mount",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "popover-hover-mount",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": {
+            "same": true,
+            "value": "Edited context draft",
+            "selection": [
+              2,
+              7
+            ],
+            "focused": true
+          }
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": {
+            "same": true,
+            "value": "Edited context draft",
+            "selection": [
+              2,
+              7
+            ],
+            "focused": true
+          }
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": {
+            "same": true,
+            "value": "Edited context draft",
+            "selection": [
+              2,
+              7
+            ],
+            "focused": true
+          }
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": {
+            "same": false,
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ],
+            "focused": false
+          }
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "popconfirm-hover-mount",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "dropdown-hover-replace",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": {
+            "same": true,
+            "value": "Edited context draft",
+            "selection": [
+              2,
+              7
+            ],
+            "focused": true
+          }
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": {
+            "same": true,
+            "value": "Edited context draft",
+            "selection": [
+              2,
+              7
+            ],
+            "focused": true
+          }
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": {
+            "same": true,
+            "value": "Edited context draft",
+            "selection": [
+              2,
+              7
+            ],
+            "focused": true
+          }
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": {
+            "same": false,
+            "value": "Initial draft",
+            "selection": [
+              13,
+              13
+            ],
+            "focused": false
+          }
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "tooltip-hover-replace",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "popover-hover-replace",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "popconfirm-hover-replace",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "dropdown-first-hover",
+      "stationary": {
+        "before": null,
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": null,
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "tooltip-first-hover",
+      "stationary": {
+        "before": null,
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": null,
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "popover-first-hover",
+      "stationary": {
+        "before": null,
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": null,
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "popconfirm-first-hover",
+      "stationary": {
+        "before": null,
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": null,
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            0,
+            52
+          ],
+          "events": [
+            [
+              true
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "dropdown-first-context",
+      "stationary": {
+        "before": null,
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": null,
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "dropdown-hover-delay",
+      "stationary": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      },
+      "retargeted": {
+        "before": {
+          "host": "point-host-one",
+          "shadow": false,
+          "samePanel": true,
+          "position": [
+            26,
+            37
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "after": {
+          "host": "point-host-two",
+          "shadow": false,
+          "samePanel": false,
+          "position": [
+            193,
+            17
+          ],
+          "events": [
+            [
+              true,
+              "trigger"
+            ]
+          ],
+          "draft": null
+        },
+        "scroll": null,
+        "diagnostics": []
+      }
     }
   ]
 }

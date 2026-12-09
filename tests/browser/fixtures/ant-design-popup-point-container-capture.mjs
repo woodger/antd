@@ -1,10 +1,11 @@
-// Снимает повторное контекстное меню с прежней целью и с другим хостом.
+// Снимает открытие и повторные жесты с прежней целью и с другим хостом.
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 import {
-  openPointContainer, pointContainerProfiles, preparePointDestination, preparePointNodes,
+  changePointDestination, leavePointTrigger, moveWithinPointTrigger,
+  openPointContainer, pointContainerProfiles, preparePointNodes,
   readPointContainer, readPointEvents, scrollPointDestination
 } from '../popup-point-container.ts';
 
@@ -18,7 +19,7 @@ async function mount(page, scripts, profile) {
   const version = await page.evaluate(profile => {
     const { React, ReactDOM, antd } = window;
     const { createElement: h, useState } = React;
-    const { family, destination, provider, point, draft: editable } = profile;
+    const { family, destination, provider, point, draft: editable, trigger = 'contextMenu' } = profile;
     const theme = { token: { motion: false } };
     const menu = { items: [{ key: 'open', label: 'Open file' }] };
     const events = [];
@@ -52,23 +53,26 @@ async function mount(page, scripts, profile) {
     function Fixture() {
       const [mounted, setMounted] = useState(false);
 
-      /** Реагирует на подготовленный контекстный жест. */
+      /** Реагирует на подготовленный жест открытия. */
       function mountTarget() {
         const root = document.getElementById('popup-point-container-fixture');
-        if (!root.hasAttribute('data-mount-on-context')) return;
-        root.removeAttribute('data-mount-on-context');
+        if (!root.hasAttribute('data-mount-on-trigger')) return;
+        root.removeAttribute('data-mount-on-trigger');
         setMounted(true);
       }
 
       const anchor = h('button', {
         type: 'button', id: 'point-container-trigger', style: { display: 'block', width: 240, height: 48 },
-        onContextMenu: mountTarget,
+        onContextMenu: trigger === 'contextMenu' ? mountTarget : undefined,
+        onPointerEnter: profile.mountOn === 'pointerenter' ? mountTarget : undefined,
+        onMouseEnter: profile.mountOn === 'mouseenter' ? mountTarget : undefined,
         onMouseDown: event => { if (editable && event.button === 2) event.preventDefault(); }
       }, 'File actions');
       const props = {
-        trigger: ['contextMenu'], placement: 'bottomLeft', arrow: false,
+        trigger: [trigger], placement: 'bottomLeft', arrow: false,
         classNames: { root: 'point-container-panel' },
         ...(point === undefined ? {} : { alignPoint: point }),
+        ...(trigger === 'hover' ? { hideAction: [], mouseEnterDelay: profile.enterDelay ?? 0 } : {}),
         getPopupContainer: provider ? undefined : lookup,
         onOpenChange: family === 'Dropdown' ? record : open => record(open)
       };
@@ -100,19 +104,28 @@ async function mount(page, scripts, profile) {
   assert.equal(version, antDesignReactReference.version);
 }
 
-/** Измеряет повторный жест, удержание панели и подписку на фактическую цель прокрутки. */
+/** Измеряет жест открытия, удержание панели и подписку на фактическую цель прокрутки. */
 async function measure(page, profile, move) {
   const panel = page.locator('.point-container-panel').filter({ visible: true });
+  if (profile.firstOpen && move) await changePointDestination(page, profile);
   await openPointContainer(page, true, profile);
   await panel.waitFor();
   const nodes = await preparePointNodes(panel, profile);
 
   try {
-    const before = await readPointContainer(panel, nodes);
-    await preparePointDestination(page, profile, move);
-    assert.deepEqual(await readPointContainer(panel, nodes), before);
+    let before = null;
+    if (!profile.firstOpen) {
+      before = await readPointContainer(panel, nodes);
+      if (move) await changePointDestination(page, profile);
+      await moveWithinPointTrigger(page);
+      assert.deepEqual(await readPointContainer(panel, nodes), before);
 
-    await openPointContainer(page, false, profile);
+      if (profile.trigger === 'hover') {
+        await leavePointTrigger(page);
+        assert.deepEqual(await readPointContainer(panel, nodes), before);
+      }
+      await openPointContainer(page, false, profile);
+    }
     const after = await readPointContainer(panel, nodes);
     let scroll = null;
     if (move && profile.destination === 'shadow') {
@@ -155,7 +168,7 @@ async function record(browser, scripts, profile, move) {
   }
 }
 
-/** Повторяет контрольный жест и перенос, сохраняя оба исходных наблюдения. */
+/** Повторяет контрольный жест и смену цели, сохраняя оба исходных наблюдения. */
 async function capture(browser, scripts, profile) {
   try {
     const stationary = await record(browser, scripts, profile, false);

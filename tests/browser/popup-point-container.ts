@@ -1,4 +1,4 @@
-// Подготавливает повторный вызов контекстного меню и читает его размещение и состояние.
+// Подготавливает жесты открытия и читает размещение и состояние всплывающей панели.
 import type { ElementHandle, Locator, Page } from '@playwright/test';
 
 export interface PointContainerProfile {
@@ -9,6 +9,10 @@ export interface PointContainerProfile {
   provider?: boolean;
   destination?: 'added' | 'replaced' | 'shadow';
   draft?: boolean;
+  trigger?: 'hover';
+  mountOn?: 'pointerenter' | 'mouseenter';
+  firstOpen?: boolean;
+  enterDelay?: number;
 }
 
 export const pointContainerProfiles: readonly PointContainerProfile[] = [
@@ -26,7 +30,40 @@ export const pointContainerProfiles: readonly PointContainerProfile[] = [
   { id: 'popconfirm-anchor', family: 'Popconfirm', provider: true, point: false },
   { id: 'dropdown-owner-replacement', family: 'Dropdown', provider: true, destination: 'replaced', draft: true },
   { id: 'popover-owner-mount', family: 'Popover', point: true, destination: 'added', draft: true },
-  { id: 'dropdown-shadow-scroll', family: 'Dropdown', provider: true, destination: 'shadow' }
+  { id: 'dropdown-shadow-scroll', family: 'Dropdown', provider: true, destination: 'shadow' },
+  { id: 'dropdown-hover-point', family: 'Dropdown', trigger: 'hover', point: true },
+  { id: 'dropdown-hover-element', family: 'Dropdown', trigger: 'hover', point: false,
+    provider: true, samePoint: true },
+  { id: 'tooltip-hover-point', family: 'Tooltip', trigger: 'hover', point: true },
+  { id: 'popover-hover-element', family: 'Popover', trigger: 'hover', point: false, provider: true },
+  { id: 'popconfirm-hover-point', family: 'Popconfirm', trigger: 'hover', point: true },
+  { id: 'dropdown-hover-mount', family: 'Dropdown', trigger: 'hover', point: true,
+    destination: 'added', mountOn: 'pointerenter' },
+  { id: 'tooltip-hover-mount', family: 'Tooltip', trigger: 'hover', point: true,
+    destination: 'added', mountOn: 'pointerenter' },
+  { id: 'popover-hover-mount', family: 'Popover', trigger: 'hover', point: true,
+    destination: 'added', mountOn: 'pointerenter', draft: true },
+  { id: 'popconfirm-hover-mount', family: 'Popconfirm', trigger: 'hover', point: true,
+    destination: 'added', mountOn: 'pointerenter' },
+  { id: 'dropdown-hover-replace', family: 'Dropdown', trigger: 'hover', point: false,
+    destination: 'replaced', mountOn: 'mouseenter', provider: true, draft: true },
+  { id: 'tooltip-hover-replace', family: 'Tooltip', trigger: 'hover', point: false,
+    destination: 'replaced', mountOn: 'mouseenter', provider: true },
+  { id: 'popover-hover-replace', family: 'Popover', trigger: 'hover', point: false,
+    destination: 'replaced', mountOn: 'mouseenter', provider: true },
+  { id: 'popconfirm-hover-replace', family: 'Popconfirm', trigger: 'hover', point: false,
+    destination: 'replaced', mountOn: 'mouseenter', provider: true },
+  { id: 'dropdown-first-hover', family: 'Dropdown', trigger: 'hover', point: false,
+    destination: 'replaced', mountOn: 'pointerenter', firstOpen: true },
+  { id: 'tooltip-first-hover', family: 'Tooltip', trigger: 'hover', point: false,
+    destination: 'replaced', mountOn: 'pointerenter', firstOpen: true },
+  { id: 'popover-first-hover', family: 'Popover', trigger: 'hover', point: false,
+    destination: 'replaced', mountOn: 'pointerenter', firstOpen: true },
+  { id: 'popconfirm-first-hover', family: 'Popconfirm', trigger: 'hover', point: false,
+    destination: 'replaced', mountOn: 'pointerenter', firstOpen: true },
+  { id: 'dropdown-first-context', family: 'Dropdown', point: true, provider: true,
+    destination: 'replaced', firstOpen: true },
+  { id: 'dropdown-hover-delay', family: 'Dropdown', trigger: 'hover', point: true, enterDelay: 0.15 }
 ];
 
 interface PointNodes {
@@ -44,10 +81,16 @@ export function settlePointContainer(page: Page) {
   });
 }
 
-/** Вызывает contextmenu на триггере подлинным нажатием в указанной точке. */
+/** Открывает панель браузерным наведением или правым кликом в указанной точке. */
 export async function openPointContainer(page: Page, first: boolean, profile: PointContainerProfile) {
   const position = first || profile.samePoint ? firstPoint : nextPoint;
-  await page.locator('#point-container-trigger').click({ button: 'right', position });
+  const trigger = page.locator('#point-container-trigger');
+  if (profile.trigger === 'hover') {
+    await trigger.hover({ position });
+  }
+  else {
+    await trigger.click({ button: 'right', position });
+  }
   await settlePointContainer(page);
 }
 
@@ -63,40 +106,47 @@ export async function preparePointNodes(panel: Locator, profile: PointContainerP
   return { panel: original, draft };
 }
 
-/** Подготавливает цель через DOM или поручает её монтаж следующему contextmenu. */
-export async function preparePointDestination(page: Page, profile: PointContainerProfile, move: boolean) {
-  if (move) {
-    await page.evaluate(destination => {
-      const root = document.getElementById('popup-point-container-fixture');
-      if (!root) throw new Error('Missing point container fixture');
-      if (destination === 'replaced' || destination === 'added') {
-        root.setAttribute('data-mount-on-context', '');
-        return;
-      }
+/** Выбирает другой хост через DOM или поручает его монтаж следующему жесту. */
+export async function changePointDestination(page: Page, profile: PointContainerProfile) {
+  await page.evaluate(destination => {
+    const root = document.getElementById('popup-point-container-fixture');
+    if (!root) throw new Error('Missing point container fixture');
+    if (destination === 'replaced' || destination === 'added') {
+      root.setAttribute('data-mount-on-trigger', '');
+      return;
+    }
 
-      const first = document.getElementById('point-host-one');
-      const second = document.getElementById('point-host-two');
-      if (!first || !second) throw new Error('Missing point container hosts');
-      let target = second;
-      if (destination === 'shadow') {
-        const owner = document.getElementById('point-shadow-owner');
-        if (!owner) throw new Error('Missing shadow host for the point popup');
-        const shadow = owner.attachShadow({ mode: 'open' });
-        for (const style of document.querySelectorAll('head style')) shadow.append(style.cloneNode(true));
-        const clone = second.cloneNode(true);
-        if (!(clone instanceof HTMLElement)) throw new Error('Missing shadow scroll container');
-        clone.id = 'point-host-shadow';
-        shadow.append(clone);
-        target = clone;
-      }
-      first.removeAttribute('data-point-target');
-      target.setAttribute('data-point-target', '');
-    }, profile.destination);
-  }
+    const first = document.getElementById('point-host-one');
+    const second = document.getElementById('point-host-two');
+    if (!first || !second) throw new Error('Missing point container hosts');
+    let target = second;
+    if (destination === 'shadow') {
+      const owner = document.getElementById('point-shadow-owner');
+      if (!owner) throw new Error('Missing shadow host for the point popup');
+      const shadow = owner.attachShadow({ mode: 'open' });
+      for (const style of document.querySelectorAll('head style')) shadow.append(style.cloneNode(true));
+      const clone = second.cloneNode(true);
+      if (!(clone instanceof HTMLElement)) throw new Error('Missing shadow scroll container');
+      clone.id = 'point-host-shadow';
+      shadow.append(clone);
+      target = clone;
+    }
+    first.removeAttribute('data-point-target');
+    target.setAttribute('data-point-target', '');
+  }, profile.destination);
+}
 
+/** Проверяет, что перемещение указателя внутри триггера не начинает новый жест. */
+export async function moveWithinPointTrigger(page: Page) {
   const box = await page.locator('#point-container-trigger').boundingBox();
   if (!box) throw new Error('Missing point container trigger');
   await page.mouse.move(box.x + 80, box.y + 12);
+  await settlePointContainer(page);
+}
+
+/** Покидает область триггера и панели перед повторным наведением. */
+export async function leavePointTrigger(page: Page) {
+  await page.mouse.move(0, 0);
   await settlePointContainer(page);
 }
 

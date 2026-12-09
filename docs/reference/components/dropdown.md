@@ -159,6 +159,11 @@ If the owner closes the popup, trigger entry can reopen it after
 a pending delayed close.
 [Portal interaction reference](../../../tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json)
 
+When hover is an opening action, returning to an open menu's trigger resolves
+the container again. The first opening also sees a host mounted or replaced by
+the trigger's hover or context-menu handler.
+[Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts)
+
 `contextMenu` opens the menu on right-click or a keyboard context
 menu event. Repeating an opening gesture resolves the container again,
 including at the same coordinates and with `alignPoint={false}`.
@@ -375,7 +380,6 @@ are preserved.
 The context menu and placement measurements cover panel and
 arrow geometry, event order, RTL, delays, and dismissal.
 [Context menu measurements](../../../tests/browser/fixtures/ant-design-dropdown-context-reference.json) ·
-[Repeated context gestures](../../../tests/browser/popup/popup-point-container.spec.ts) ·
 [Placement measurements](../../../tests/browser/fixtures/ant-design-dropdown-placement-reference.json)
 
 Interaction comparisons also cover touch, delayed hover, menu

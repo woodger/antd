@@ -1,7 +1,8 @@
 import observation from '../../reference/ant-design-popup-point-container-observation.json'
   with { type: 'json' };
 import {
-  openPointContainer, pointContainerProfiles, preparePointDestination, preparePointNodes,
+  changePointDestination, leavePointTrigger, moveWithinPointTrigger,
+  openPointContainer, pointContainerProfiles, preparePointNodes,
   readPointContainer, readPointEvents, scrollPointDestination
 } from '../popup-point-container';
 import { expect, test } from '../test';
@@ -14,25 +15,38 @@ test.use({
 });
 
 for (const { id, stationary, retargeted } of observation.cases) {
+  const profile = pointContainerProfiles.find(item => item.id === id);
+  if (!profile) throw new Error(`Unknown point container profile ${id}`);
+  const gesture = profile.trigger === 'hover' ? 'hover' : 'context menu';
+  const action = profile.firstOpen ? `opens on its first ${gesture}` : `repeats ${gesture}`;
+
   for (const move of [false, true]) {
-    test(`${id} repeats context menu ${move ? 'after a destination change' : 'at its current host'}`, async ({ page }) => {
-      const profile = pointContainerProfiles.find(item => item.id === id);
-      if (!profile) throw new Error(`Unknown point container profile ${id}`);
+    const destination = move ? 'after a destination change' : 'at its current host';
+    test(`${id} ${action} ${destination}`, async ({ page }) => {
       const query = new URLSearchParams({ fixture: 'popup-point-container', sample: id });
       await page.goto('/?' + query);
 
       const panel = page.locator('.point-container-panel:popover-open');
+      if (profile.firstOpen && move) await changePointDestination(page, profile);
       await openPointContainer(page, true, profile);
+      await expect(panel).toHaveCount(1);
       const nodes = await preparePointNodes(panel, profile);
 
       try {
         const source = move ? retargeted : stationary;
-        await expect.poll(() => readPointContainer(panel, nodes)).toEqual(source.before);
+        if (!profile.firstOpen) {
+          await expect.poll(() => readPointContainer(panel, nodes)).toEqual(source.before);
 
-        await preparePointDestination(page, profile, move);
-        await expect.poll(() => readPointContainer(panel, nodes)).toEqual(source.before);
+          if (move) await changePointDestination(page, profile);
+          await moveWithinPointTrigger(page);
+          await expect.poll(() => readPointContainer(panel, nodes)).toEqual(source.before);
 
-        await openPointContainer(page, false, profile);
+          if (profile.trigger === 'hover') {
+            await leavePointTrigger(page);
+            await expect.poll(() => readPointContainer(panel, nodes)).toEqual(source.before);
+          }
+          await openPointContainer(page, false, profile);
+        }
 
         // Нативная панель переносит черновик. При удалении прежнего хоста фокус уходит, как в эталоне.
         const draft = stationary.after.draft;

@@ -173,8 +173,10 @@ and `align`. [Direct placement and alignment](tooltip.md#direct-placement-and-al
 with `hideAction={[]}` can move to a new context-menu position while keeping
 its content and focus. Repeating the opening gesture resolves the container
 again with either point or element alignment, even at the same coordinates.
+Hover entry also resolves the container after the trigger's handlers, including
+when a handler mounts or replaces the host on first opening.
 [Pointer alignment](tooltip.md#position-at-the-pointer) ·
-[Repeated context gestures](../../../tests/browser/popup/popup-point-container.spec.ts)
+[Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts)
 
 In 6.6.8 with rc-trigger 3.10.1, changing `align` or an
 existing placement entry leaves old geometry until

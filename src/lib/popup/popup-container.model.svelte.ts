@@ -1,4 +1,5 @@
 import { tick, untrack } from 'svelte';
+import type { PopupPoint } from './popup-geometry.dom';
 import { connectPopupPortal } from './popup-portal.dom';
 
 interface PopupContainerOptions {
@@ -18,7 +19,8 @@ function resolveTarget(options: PopupContainerOptions, reference: Element) {
 /** Resolves a popup destination while keeping its existing surface and local state. */
 export function createPopupContainer(
   getOptions: () => PopupContainerOptions,
-  observePopupInputs?: () => void
+  observePopupInputs?: () => void,
+  getTriggerPoint?: () => PopupPoint | undefined
 ) {
   let visited = false;
   let rendered = true;
@@ -26,6 +28,7 @@ export function createPopupContainer(
   let resolvedTarget: HTMLElement | ShadowRoot | undefined;
   let container = $state<HTMLElement | ShadowRoot>();
   let connection = $state.raw<ReturnType<typeof connectPopupPortal>>();
+  let triggerRevision = $state(0);
 
   /** Записывает цель до снятия предыдущего подключения, чтобы оно могло вернуть узел. */
   function setTarget(target: typeof resolvedTarget) {
@@ -48,11 +51,30 @@ export function createPopupContainer(
     if (visited && reference && options.getPopupContainer) {
       // Результат стабильного getter может измениться при обновлении данных меню.
       observePopupInputs?.();
+      void triggerRevision;
       nextTarget = resolveTarget(options, reference);
     }
 
     setTarget(nextTarget);
   });
+
+  if (getTriggerPoint) {
+    $effect(() => {
+      if (!getTriggerPoint()) return;
+
+      const { reference, getPopupContainer } = untrack(getOptions);
+      const view = reference?.ownerDocument.defaultView;
+      if (!reference || !view || !getPopupContainer) return;
+
+      // Pointer entry or context-menu capture can run before the child's host-changing handler.
+      const frame = view.requestAnimationFrame(() => {
+        const current = getOptions();
+        if (reference.isConnected && current.open && current.reference === reference
+          && current.getPopupContainer === getPopupContainer) triggerRevision += 1;
+      });
+      return () => view.cancelAnimationFrame(frame);
+    });
+  }
 
   /** Перепроверяет назначение после того, как callback владельца обновит DOM. */
   function notifyOwner(callback: () => void) {

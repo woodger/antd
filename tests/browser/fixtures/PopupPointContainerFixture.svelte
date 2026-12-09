@@ -7,17 +7,19 @@
   const profile = pointContainerProfiles.find(item => item.id === params.get('sample'));
   if (!profile) throw new Error('Missing point container profile');
 
-  const { family, destination, provider, point, draft: editable } = profile;
+  const { family, destination, provider, point, draft: editable, mountOn, enterDelay } = profile;
+  const trigger: 'contextMenu' | 'hover' = profile.trigger ?? 'contextMenu';
   const theme = { token: { motion: false } };
   const events = $state<unknown[][]>([]);
   let targetMounted = $state(false);
   const menu = { items: [{ key: 'open', label: 'Open file' }] };
   const props = {
-    trigger: 'contextMenu' as const,
+    trigger,
     placement: 'bottomLeft' as const,
     arrow: false,
     classNames: { root: 'point-container-panel' },
     ...(point === undefined ? {} : { alignPoint: point }),
+    ...(trigger === 'hover' ? { hideAction: [], mouseEnterDelay: enterDelay ?? 0 } : {}),
     getPopupContainer: provider ? undefined : lookup
   };
   const overlayActions = { hideAction: [] };
@@ -39,8 +41,8 @@
   /** Монтирует новый контейнер из нативного обработчика уже открытого триггера. */
   function mountTarget() {
     const root = document.getElementById('popup-point-container-fixture');
-    if (!root?.hasAttribute('data-mount-on-context')) return;
-    root.removeAttribute('data-mount-on-context');
+    if (!root?.hasAttribute('data-mount-on-trigger')) return;
+    root.removeAttribute('data-mount-on-trigger');
     targetMounted = true;
   }
 
@@ -55,7 +57,10 @@
     style:display="block"
     style:width="240px"
     style:height="48px"
-    oncontextmenu={mountTarget} onmousedown={keepDraftFocus}>File actions</button>
+    oncontextmenu={trigger === 'contextMenu' ? mountTarget : undefined}
+    onpointerenter={mountOn === 'pointerenter' ? mountTarget : undefined}
+    onmouseenter={mountOn === 'mouseenter' ? mountTarget : undefined}
+    onmousedown={keepDraftFocus}>File actions</button>
 {/snippet}
 
 {#snippet draft()}

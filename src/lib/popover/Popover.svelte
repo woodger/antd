@@ -391,11 +391,7 @@
     reference: anchor,
     getPopupContainer: getPopupContainer || props.getTooltipContainer || config.getPopupContainer,
     themeStyle: rootStyle
-  }), () => {
-    // Standalone popovers refresh the host on the opening gesture, including element alignment.
-    if (!grouped) void anchorPoint;
-    Object.values(props);
-  });
+  }), () => Object.values(props), () => grouped ? undefined : anchorPoint);
 
   function containerStyle(node: HTMLElement) {
     const update = connectInlineStyle(node);
