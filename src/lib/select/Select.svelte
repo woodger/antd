@@ -813,6 +813,7 @@
     void internalLabels;
     void search;
     void internalSearch;
+    if (expanded) void activeIndex;
     Object.values(componentProps);
   });
 
@@ -934,7 +935,7 @@
     () => {
       const callback = onActive as ((value: RawValue | null) => void) | undefined;
       return callback ? value => {
-        if (!customPopup || menuElement?.isConnected) callback(value);
+        if (!customPopup || menuElement?.isConnected) portal.notifyOwner(() => callback(value));
       } : undefined;
     }
   );

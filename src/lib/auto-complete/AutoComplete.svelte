@@ -474,6 +474,7 @@
   }), () => {
     void filterSearch;
     void innerValue;
+    if (visible) void active;
   });
   let enterLock = false;
   let mouseActivated = false;
@@ -618,7 +619,10 @@
     disabled: Boolean(entry.data.disabled),
     ariaAttributes: selectDataAttributes(entry, fields).aria as SelectOptionListItem<Entry>['ariaAttributes']
   })));
-  const notifyActive = createSelectActive<string>(() => onActive);
+  const notifyActive = createSelectActive<string>(() => {
+    const callback = onActive;
+    return callback ? value => portal.notifyOwner(() => callback(value)) : undefined;
+  });
   let listVisited = false;
   let lastListLength = -1;
   let lastListSearch: string | undefined;

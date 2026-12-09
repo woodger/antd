@@ -268,7 +268,10 @@ requires its own styles. Typing, option updates, and selection requests while
 the list is open resolve the getter after any new container has mounted in the
 same update. The lookup also runs when the owner keeps a controlled search
 or selection fixed after the corresponding request.
-The live list moves with its DOM and the editor keeps focus and selection.
+Moving the active option with the keyboard or pointer resolves the getter.
+A host mounted or replaced by `onActive` in the same update becomes available
+even when the option stays active. The live list keeps its DOM, active option
+and scroll position. The editor keeps focus and text selection.
 Replacing the getter with one that returns the same container preserves
 the list and search. Removing the getter restores the standard mount.
 The default Select list unmounts after its leave phase. AutoComplete retains a
@@ -277,7 +280,8 @@ official Ant Design 6.6.8 UMD scenarios for both components.
 [Container tests](../../../tests/browser/select/select-container.spec.ts) ·
 [Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts) ·
 [Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
-[Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts)
+[Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts) ·
+[Active option comparison](../../../tests/browser/popup/select-activation-container.spec.ts)
 
 ### Popup styles
 

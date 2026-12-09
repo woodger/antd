@@ -1,4 +1,4 @@
-import { untrack } from 'svelte';
+import { tick, untrack } from 'svelte';
 import { connectPopupPortal } from './popup-portal.dom';
 
 interface PopupContainerOptions {
@@ -8,6 +8,11 @@ interface PopupContainerOptions {
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
   themeStyle?: string;
   preserveVariables?: readonly string[];
+}
+
+/** Передаёт getter фактический триггер, который может быть SVG. */
+function resolveTarget(options: PopupContainerOptions, reference: Element) {
+  return options.getPopupContainer?.(reference as HTMLElement) ?? reference.ownerDocument.body;
 }
 
 /** Resolves a popup destination while keeping its existing surface and local state. */
@@ -21,6 +26,12 @@ export function createPopupContainer(
   let resolvedTarget: HTMLElement | ShadowRoot | undefined;
   let container = $state<HTMLElement | ShadowRoot>();
   let connection = $state.raw<ReturnType<typeof connectPopupPortal>>();
+
+  /** Записывает цель до снятия предыдущего подключения, чтобы оно могло вернуть узел. */
+  function setTarget(target: typeof resolvedTarget) {
+    resolvedTarget = target;
+    container = target;
+  }
 
   $effect.pre(() => {
     // Cleanup needs the new presence flag before Svelte removes the previous branch.
@@ -37,13 +48,40 @@ export function createPopupContainer(
     if (visited && reference && options.getPopupContainer) {
       // Результат стабильного getter может измениться при обновлении данных меню.
       observePopupInputs?.();
-      // rc-trigger passes the actual DOM trigger, including SVG, despite the upstream HTMLElement type.
-      nextTarget = options.getPopupContainer(reference as HTMLElement) ?? reference.ownerDocument.body;
+      nextTarget = resolveTarget(options, reference);
     }
 
-    resolvedTarget = nextTarget;
-    container = nextTarget;
+    setTarget(nextTarget);
   });
+
+  /** Перепроверяет назначение после того, как callback владельца обновит DOM. */
+  function notifyOwner(callback: () => void) {
+    const options = getOptions();
+    const { open, reference, getPopupContainer } = options;
+    if (!open || !reference || !getPopupContainer) {
+      callback();
+      return;
+    }
+
+    // Сравниваем результат getter до и после callback: прежний активный пункт может остаться тем же.
+    let previous: HTMLElement | ShadowRoot | undefined;
+    try {
+      previous = resolveTarget(options, reference);
+    }
+    finally {
+      callback();
+    }
+
+    void tick().then(() => {
+      if (!connection) return;
+      const current = getOptions();
+      if (!current.open || current.reference !== reference
+        || current.getPopupContainer !== getPopupContainer) return;
+
+      const next = resolveTarget(current, reference);
+      if (next !== previous) setTarget(next);
+    });
+  }
 
   $effect(() => {
     void getOptions().themeStyle;
@@ -101,6 +139,7 @@ export function createPopupContainer(
 
   return Object.assign(attach, {
     /** Reads the resolved target without invoking the caller's container getter again. */
-    getTarget: () => container
+    getTarget: () => container,
+    notifyOwner
   });
 }

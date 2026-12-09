@@ -127,6 +127,11 @@
     "root": "select-active-keys-fixture"
   },
   {
+    "id": "select-activation-container",
+    "module": "./SelectActivationContainerFixture.svelte",
+    "root": "select-activation-container-fixture"
+  },
+  {
     "id": "selection-icon-prefix",
     "module": "./SelectionIconPrefixFixtures.svelte",
     "root": "selection-icon-prefix-fixture"

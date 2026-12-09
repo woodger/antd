@@ -148,11 +148,14 @@ pinned React development build, `maxCount` produces a warning in this mode.
 or textarea. A local function overrides `ConfigProvider.getPopupContainer`.
 `undefined` inherits it. After opening, typing runs the getter again even
 with a fixed `showSearch.searchValue`. A host added or replaced by `onSearch`
-is available to that lookup. Moving the popup preserves its live DOM,
-Select tokens, text, focus, and FormData. ShadowRoot needs its own styles.
+is available to that lookup. Changing the active option also runs the getter.
+A host mounted by `onActive` in the same update becomes available to the getter.
+Moving the popup preserves its live DOM, active option, Select tokens, text,
+focus, and FormData. ShadowRoot needs its own styles.
 Replacing the getter with one that returns the same container preserves
 the field and list.
-[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts)
+[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
+[Active option comparison](../../../tests/browser/popup/select-activation-container.spec.ts)
 
 `placement`, `direction`, `popupStyle`, `popupAlign`, and `builtinPlacements`
 follow Select. A local direction overrides the provider. An explicit
