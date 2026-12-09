@@ -36364,9 +36364,16 @@
             "tests/browser/wave/wave.spec.ts",
             "tests/browser/fixtures/ant-design-wave-token-keys-reference.json",
             "tests/browser/fixtures/WaveFixtures.svelte",
+            "src/lib/wave/wave-style.dom.ts",
+            "src/lib/vendor/wave-prefix.css.js",
+            "tests/browser/wave/wave-prefix.spec.ts",
+            "tests/browser/wave/wave-prefix-driver.ts",
+            "tests/browser/fixtures/WavePrefixFixtures.svelte",
+            "tests/browser/fixtures/ant-design-wave-prefix-capture.mjs",
+            "tests/reference/ant-design-wave-prefix-reference.json",
             "docs/reference/wave.md"
           ],
-          "note": "Capture listener, пять source triggers и RAF debounce последнего события, disabled/showEffect и полный текущий GlobalToken/native event/hash. Стандартные target/color/geometry/resize, ordinary/quick appear, opacity end и 5000ms deadline; cleanup RAF/timers/observers/DOM при unmount. SSR не создаёт effect DOM, native callbacks/form/focus сохраняются. Config wave records наследуются при отсутствии и заменяются при явном объекте. Восемь CSS rules из закреплённого архива; без React runtime."
+          "note": "Capture listener, пять source triggers и RAF debounce последнего события, disabled/showEffect и полный текущий GlobalToken/native event/hash. Стандартные target/color/geometry/resize, ordinary/quick appear, opacity end и 5000ms deadline; cleanup RAF/timers/observers/DOM при unmount. SSR не создаёт effect DOM, native callbacks/form/focus сохраняются. Config wave records наследуются при отсутствии и заменяются при явном объекте. Восемь CSS rules из закреплённого архива; без React runtime. Two Ant Design 6.6.8 captures cover nested and live prefixCls changes, pending callbacks and retained transitions. Under a custom prefix React writes the sampled border color to --ant-wave-color and displays colorPrimary. Svelte includes the sampled color in the rule's fallback and supports the provider-specific color property. Chromium checks the inherited CSP nonce, literal prefixes, style cleanup and zeroRuntime with application CSS."
         },
         {
           "id": "display-theme-tokens",

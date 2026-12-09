@@ -24,4 +24,13 @@ describe('Wave public package SSR', () => {
     expect(body).toContain('SSR wave button');
     expect(showEffect).not.toHaveBeenCalled();
   });
+
+  it('renders prefixed controls and their private targets before the client Wave attachment', () => {
+    const { body, head } = render(WaveFixture, { props: { prefixCls: 'ssr-wave' } });
+
+    expect(body).toContain('ssr-wave-checkbox ant-wave-target');
+    expect(body).toContain('ssr-wave-radio ant-wave-target');
+    expect(body).not.toContain('wave-motion-appear');
+    expect(head).not.toContain('data-ant-wave-style');
+  });
 });

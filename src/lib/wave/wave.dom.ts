@@ -1,3 +1,4 @@
+import { retainWaveStyle, type WaveStyleScope } from './wave-style.dom';
 import { getWaveColor } from './wave.engine';
 import type { WaveConfig, WaveEffectInfo, WaveTriggerType } from './wave.types';
 
@@ -19,12 +20,18 @@ function isVisible(target: EventTarget | null): target is Element {
   return !!(width || height);
 }
 
-function createWaveEffect(target: HTMLElement, info: WaveEffectInfo, onEnd: () => void) {
+function createWaveEffect(
+  target: HTMLElement,
+  info: WaveEffectInfo,
+  styleScope: WaveStyleScope | undefined,
+  onEnd: () => void
+) {
   // Custom showEffect is also called at uncheck; this filter belongs only to the default effect.
   if (info.component === 'Checkbox' && !target.querySelector('input')?.checked) {
     return;
   }
 
+  const releaseStyle = styleScope && retainWaveStyle(target, styleScope);
   const holder = target.ownerDocument.createElement('div');
   Object.assign(holder.style, { position: 'absolute', left: '0px', top: '0px' });
   target.insertBefore(holder, target.firstChild);
@@ -72,6 +79,7 @@ function createWaveEffect(target: HTMLElement, info: WaveEffectInfo, onEnd: () =
     observer?.disconnect();
     wave?.removeEventListener('transitionend', handleEnd);
     holder.remove();
+    releaseStyle?.();
     onEnd();
   }
 
@@ -111,10 +119,10 @@ function createWaveEffect(target: HTMLElement, info: WaveEffectInfo, onEnd: () =
   return destroy;
 }
 
-/** Capture listener and one delayed effect; destroy cancels RAF, timers and. */
+/** Batches capture events into one trigger per frame and owns running effects until cleanup. */
 export function connectWave(
   node: HTMLElement,
-  getOptions: () => { config?: WaveConfig; info: Omit<WaveEffectInfo, 'event'>; }
+  getOptions: () => { config?: WaveConfig; style?: WaveStyleScope; info: Omit<WaveEffectInfo, 'event'>; }
 ) {
   let frame: number | undefined;
   let destroyed = false;
@@ -135,7 +143,7 @@ export function connectWave(
         return;
       }
 
-      const { config, info } = getOptions();
+      const { config, info, style } = getOptions();
       if (config?.disabled) {
         return;
       }
@@ -147,7 +155,7 @@ export function connectWave(
         showEffect(target, details);
       }
       else {
-        const cleanup = createWaveEffect(target, details, () => {
+        const cleanup = createWaveEffect(target, details, style, () => {
           if (cleanup) effects.delete(cleanup);
         });
         if (cleanup) effects.add(cleanup);
