@@ -184,6 +184,14 @@ local and `defaultValue` is read only at creation. Switching `value`
 to `undefined` resets local state as in upstream `useControlledState`.
 External updates do not call the callback. `bind:value` is unsupported.
 
+An uncontrolled group keeps its selection when `multiple` changes.
+Multiple mode carries a single choice as one value. Single mode shows
+the first selected value. Switching back to multiple before editing
+restores the remaining values. In Ant Design React 6.6.8, switching
+from single to multiple can split a string key, drop a zero or empty
+key, or fail to render a nonzero numeric key.
+[Mode-switch measurements](../../../tests/reference/ant-design-tag-group-mode-observation.json)
+
 `classNames` and `styles` set `root` and `item` with an object or
 callback receiving raw group props. Root style order is context
 `styles.root`, context `style`, local `styles.root`, and local

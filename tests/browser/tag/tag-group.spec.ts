@@ -1,6 +1,6 @@
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tag-group-reference.json' with { type: 'json' };
-import type { TagGroupCase } from '../fixtures/tag-group-presets';
+import { tagGroupModeProfiles, type TagGroupCase } from '../fixtures/tag-group-presets';
 import { snapshotTagGroup } from '../tag-group-metrics';
 
 async function openCase(page: import('@playwright/test').Page, name: string) {
@@ -131,3 +131,45 @@ test('CheckableTagGroup keeps surrounding forms unchanged', async ({ page }) => 
     return { submitted: form.dataset.submitted ?? 'no', values: [...new FormData(form)] };
   })).toEqual({ submitted: 'no', values: [] });
 });
+
+for (const profile of tagGroupModeProfiles) {
+  test(`switching selection modes keeps the ${profile.name} choice`, async ({ page }) => {
+    await page.goto(`/?fixture=tag-group-mode&profile=${profile.name}`);
+    const group = page.getByRole('group', { name: 'Mode-changing tag group' });
+    const initial = group.getByRole('button', { name: profile.initial.label, exact: true });
+    const addition = group.getByRole('button', { name: profile.addition.label, exact: true });
+    const toggle = page.getByRole('button', { name: 'Change selection mode', exact: true });
+    const events = page.getByLabel('Tag group mode events');
+    const selected = () => group.locator('button[aria-pressed="true"]').allTextContents();
+    const both = [profile.initial.label, profile.addition.label];
+    const added = [[profile.initial.value, profile.addition.value]];
+    await initial.focus();
+    await expect.poll(selected).toEqual([profile.initial.label]);
+
+    // Dispatch the owner action without shifting focus out of the group.
+    await toggle.evaluate((node: HTMLButtonElement) => node.click());
+
+    await expect.poll(selected).toEqual([profile.initial.label]);
+    await expect(initial).toBeFocused();
+    await expect(events).toHaveText('[]');
+
+    await addition.click();
+
+    await expect.poll(selected).toEqual(both);
+    await expect(events).toHaveText(JSON.stringify(added));
+
+    await toggle.evaluate((node: HTMLButtonElement) => node.click());
+    await expect.poll(selected).toEqual([profile.initial.label]);
+    await toggle.evaluate((node: HTMLButtonElement) => node.click());
+    await expect.poll(selected).toEqual(both);
+    await expect(addition).toBeFocused();
+    await expect(events).toHaveText(JSON.stringify(added));
+
+    await toggle.evaluate((node: HTMLButtonElement) => node.click());
+    await expect.poll(selected).toEqual([profile.initial.label]);
+    await initial.click();
+
+    await expect.poll(selected).toEqual([]);
+    await expect(events).toHaveText(JSON.stringify([...added, null]));
+  });
+}

@@ -2263,6 +2263,11 @@
     "root": "tag-group-fixture"
   },
   {
+    "id": "tag-group-mode",
+    "module": "./TagGroupModeFixture.svelte",
+    "root": "tag-group-mode-fixture"
+  },
+  {
     "id": "tag-prefix",
     "module": "./TagPrefixFixtures.svelte",
     "root": "tag-prefix-fixture"

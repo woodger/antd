@@ -29003,9 +29003,11 @@
             "tests/browser/fixtures/TagGroupFixtures.svelte",
             "tests/browser/fixtures/tag-group-presets.ts",
             "tests/browser/fixtures/ant-design-tag-group-reference.json",
+            "tests/browser/fixtures/ant-design-tag-group-mode-capture.mjs",
+            "tests/reference/ant-design-tag-group-mode-observation.json",
             "tests/package/tag/tag-group.ssr.test.ts"
           ],
-          "note": "Single/multiple, controlled/defaultValue и переход к undefined по useControlledState 1.14.0, строгие типы значений, off-list values, порядок добавления/удаления и callbacks. Primitive/object options, Snippet labels, option className/style, root/item semantic objects/functions и приоритет context/local/option styles. Общий Tag context и исходный raw disabled, native div ref, ARIA/data filter, RTL и token gap. 34 сценария официальной UMD-сборки описывают начальные состояния и обновления. Существующие native CheckableTag button/aria-pressed, Enter, disabled, focus recovery и отсутствие FormData сохраняются; это не идентичный React DOM. Локальный prefixCls описан отдельно; дочерние CheckableTag сохраняют стандартный prefix, как upstream."
+          "note": "Single/multiple, controlled/defaultValue и переход к undefined по useControlledState 1.14.0, строгие типы значений, off-list values, порядок добавления/удаления и callbacks. Primitive/object options, Snippet labels, option className/style, root/item semantic objects/functions и приоритет context/local/option styles. Общий Tag context и исходный raw disabled, native div ref, ARIA/data filter, RTL и token gap. 34 сценария официальной UMD-сборки описывают начальные состояния и обновления. Существующие native CheckableTag button/aria-pressed, Enter, disabled, focus recovery и отсутствие FormData сохраняются; это не идентичный React DOM. Локальный prefixCls описан отдельно; дочерние CheckableTag сохраняют стандартный prefix, как upstream. Four repeated Ant Design 6.6.8 observations record a split string key, lost zero and empty keys, and an includes TypeError for a nonzero key after a live mode switch. Svelte keeps the stored selection, displays the first value in single mode, and emits the current mode's value shape on selection."
         },
         {
           "id": "structured-content",
