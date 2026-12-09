@@ -1,6 +1,9 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from '../test';
 import source from '../fixtures/ant-design-menu-overflow-reference.json' with { type: 'json' };
+import toggleSource from '../../reference/ant-design-menu-overflow-toggle-reference.json' with {
+  type: 'json'
+};
 
 const menu = (page: Page) => page.getByRole('menu', { name: 'Overflow menu', exact: true });
 const more = (page: Page) => menu(page).getByRole('menuitem', { name: 'ellipsis', exact: true });
@@ -20,6 +23,14 @@ async function resize(page: Page, width: number) {
     input.value = String(value);
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }, width);
+}
+
+/** Updates the overflow prop without moving focus to the fixture's control. */
+async function setOverflowDisabled(page: Page, disabled: boolean) {
+  await page.getByLabel('Disable menu overflow').evaluate((input: HTMLInputElement, value) => {
+    input.checked = value;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }, disabled);
 }
 
 /** Removes the order and availability of rows; popup remains measurable after closing. */
@@ -149,6 +160,77 @@ test('relocates focus at width changes and keeps the mounted root rows', async (
 
   await expect(more(page)).toBeFocused();
   await expect(popup(page)).toBeHidden();
+});
+
+test('keeps the focused command when horizontal overflow is disabled and restored', async ({
+  page
+}) => {
+  const row = menu(page).locator(':scope > .sample-last');
+  const original = await row.elementHandle();
+  await resize(page, toggleSource.reference.width);
+  await more(page).click();
+  const copy = popup(page).getByRole('menuitem', { name: 'Last', exact: true });
+  await copy.focus();
+
+  await setOverflowDisabled(page, true);
+
+  await expect(row).toBeFocused();
+  await expect(popup(page)).toHaveCount(0);
+  expect(await row.evaluate((node, previous) => node === previous, original)).toBe(true);
+
+  await setOverflowDisabled(page, false);
+
+  await expect(copy).toBeFocused();
+  await expect(more(page)).toHaveAttribute('aria-expanded', 'true');
+  const requests = toggleSource.cases.command.restored.openChanges.map(keys => ['open', keys]);
+  await expect(events(page)).toHaveText(JSON.stringify(requests));
+});
+
+test('keeps a nested link focused as its branch moves between row and overflow', async ({
+  page
+}) => {
+  await resize(page, toggleSource.reference.width);
+  await more(page).click();
+  await popup(page).getByRole('menuitem', { name: 'Branch', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Inner', exact: true }).click();
+  const leaf = page.getByRole('link', { name: 'Leaf', exact: true });
+  await leaf.focus();
+
+  await setOverflowDisabled(page, true);
+
+  await expect(popup(page)).toHaveCount(0);
+  await expect(leaf).toBeFocused();
+
+  await setOverflowDisabled(page, false);
+
+  await expect(more(page)).toHaveAttribute('aria-expanded', 'true');
+  await expect(leaf).toBeFocused();
+  await leaf.press('Enter');
+  await expect(page).toHaveURL(/#menu-overflow-destination$/);
+  await expect(events(page)).toContainText(
+    '"click","leaf",["leaf","inner","branch","rc-menu-more"],"leaf"'
+  );
+});
+
+test('recovers focus from the removed overflow button and respects focus outside Menu', async ({
+  page
+}) => {
+  await resize(page, toggleSource.reference.width);
+  await more(page).focus();
+
+  await setOverflowDisabled(page, true);
+
+  await expect(menu(page).getByRole('menuitem', { name: 'First', exact: true })).toBeFocused();
+  await expect(more(page)).toHaveCount(0);
+
+  const outside = page.getByLabel('Menu width', { exact: true });
+  await outside.focus();
+  await setOverflowDisabled(page, false);
+
+  await expect(more(page)).toBeVisible();
+  await expect(outside).toBeFocused();
+  const requests = toggleSource.cases.indicator.restored.openChanges.map(keys => ['open', keys]);
+  await expect(events(page)).toHaveText(JSON.stringify(requests));
 });
 
 test('keeps all commands reachable in a very narrow row and responds to new items', async ({

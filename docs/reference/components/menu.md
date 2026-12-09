@@ -211,7 +211,8 @@ arrow at the root leaves it pending.
 In `horizontal` mode, Menu keeps items that fit in the row. An
 ellipsis button opens the rest in their original order. Changes
 in width, items, or indicator size recalculate the row.
-`disabledOverflow` disables this behavior.
+`disabledOverflow` disables this behavior. Changing it preserves
+`openKeys` without emitting `onOpenChange`.
 
 `overflowedIndicator` accepts text, numbers, Snippets, and nested arrays. An
 omitted prop uses the Ant Design ellipsis in the `ConfigProvider.iconPrefixCls`
@@ -233,6 +234,12 @@ focus to the open submenu or its button. When space increases,
 focus returns to the same item in the row. At very small positive
 widths, the submenu keeps all items.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-overflow-reference.json)
+
+Changing `disabledOverflow` uses the same focus rules. When the
+focused ellipsis button is removed, focus moves to the first enabled
+item. In React 6.6.8, disabling overflow with either a command in the
+popup or the ellipsis button focused moves focus to the document body.
+[Runtime toggle measurements](../../../tests/reference/ant-design-menu-overflow-toggle-reference.json)
 
 `inlineIndent` defaults to 24px. `inlineCollapsed` changes inline
 mode to vertical. If omitted, `LayoutSider.collapsed` is used.

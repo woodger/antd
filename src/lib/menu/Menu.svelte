@@ -186,6 +186,7 @@
   let keyboardFocusRevision = 0;
   let previousKeys = untrack(() => ({ selectedKeys, openKeys }));
   let inlineCache = untrack(() => [...actualOpen]);
+  let previousDisabledOverflow = untrack(() => disabledOverflow);
   let overflowRevision = 0;
 
   onMount(() => { mounted = true; });
@@ -245,6 +246,21 @@
     }
   });
 
+  $effect.pre(() => {
+    const next = disabledOverflow;
+    if (next === previousDisabledOverflow) {
+      return;
+    }
+
+    previousDisabledOverflow = next;
+    untrack(() => {
+      // Read focus while the old row and overflow popup still own their elements.
+      if (actualMode === 'horizontal') {
+        scheduleOverflowFocus(focusedEntry());
+      }
+    });
+  });
+
   function focusedEntry() {
     for (const [key, element] of elements) {
       const target = getPopupActiveElement(element);
@@ -261,15 +277,23 @@
     }
 
     const focused = focusedEntry();
-    const revision = ++overflowRevision;
     overflowLayout = next;
-    if (focused) {
-      void tick().then(() => {
-        if (revision === overflowRevision && responsive) {
-          restoreOverflowFocus(focused);
-        }
-      });
+    scheduleOverflowFocus(focused);
+  }
+
+  function scheduleOverflowFocus(focused: ReturnType<typeof focusedEntry>) {
+    const revision = ++overflowRevision;
+    if (!focused) {
+      return;
     }
+
+    const wasResponsive = responsive;
+    void tick().then(() => {
+      if (revision === overflowRevision && responsive === wasResponsive
+        && actualMode === 'horizontal') {
+        restoreOverflowFocus(focused);
+      }
+    });
   }
 
   function restoreOverflowFocus(focused: NonNullable<ReturnType<typeof focusedEntry>>) {
