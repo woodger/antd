@@ -1826,6 +1826,11 @@
     "root": "color-picker-fixture"
   },
   {
+    "id": "palette-container-update",
+    "module": "./ColorPickerContainerUpdateFixture.svelte",
+    "root": "palette-container-update-fixture"
+  },
+  {
     "id": "color-picker-preset-icons",
     "module": "./ColorPickerPresetIconsFixtures.svelte",
     "root": "preset-icon-fixture"

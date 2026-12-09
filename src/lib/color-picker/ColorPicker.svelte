@@ -84,8 +84,10 @@
   const presented = $derived(open || motion.leaving);
   const rendered = $derived(open || visited && !props.destroyOnHidden || motion.retained);
   let portalTarget = $state<HTMLElement | ShadowRoot>();
-  let containerGetter = $derived(props.getPopupContainer || config.getPopupContainer);
-  let customContainer = $derived(rendered && containerGetter !== undefined);
+  let usesModalPortal = $state(false);
+  let previousPaletteTarget: HTMLElement | ShadowRoot | undefined;
+  let paletteRevision = $state(0);
+  const containerGetter = $derived(props.getPopupContainer || config.getPopupContainer);
   let actualPlacement = $state('bottom');
   let arrowStyle = $state('');
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -215,11 +217,41 @@
       untrack(() => anchor?.focus({ preventScroll: true }));
     }
   });
-  $effect.pre(() => {
-    const getter = containerGetter;
+  $effect(() => {
     const source = anchor;
-    // A new getter for the same DOM container does not require reconnecting the portal.
-    portalTarget = rendered && source ? getter?.(source) : undefined;
+    if (!source) {
+      return;
+    }
+
+    const hasContent = rendered;
+    const getter = hasContent ? containerGetter : undefined;
+    const body = source.ownerDocument.body;
+    const modal = getter ? null : host?.closest<HTMLDialogElement>('dialog:modal');
+    let destination: HTMLElement | ShadowRoot = modal ?? body;
+
+    if (getter) {
+      // Resolve stable getters after the owner's new host and palette state are committed.
+      void mergedProps;
+      void color;
+      void mode;
+      void format;
+      void activeIndex;
+      void dragging;
+      destination = getter(source) ?? body;
+    }
+
+    if (hasContent && previousPaletteTarget && previousPaletteTarget !== destination) {
+      paletteRevision = untrack(() => paletteRevision + 1);
+      // The old palette owns the gesture being disposed with its controls.
+      dragging = false;
+      // A replacement host mounts its palette only when the owner opens it.
+      if (!open) {
+        visited = false;
+      }
+    }
+    previousPaletteTarget = hasContent ? destination : undefined;
+    portalTarget = destination;
+    usesModalPortal = Boolean(modal);
   });
   $effect(() => { innerMode = color.isGradient() ? 'gradient' : 'single'; });
   $effect(() => {
@@ -242,7 +274,7 @@
   $effect(() => {
     const surface = popup;
     const source = anchor;
-    if (!presented || !surface || !source) {
+    if (!presented || !surface || !source || !portalTarget) {
       return;
     }
     const { clearProjection, ...alignment } = createColorPickerAlignment(surface, {
@@ -292,6 +324,35 @@
     cancelHover();
     portalMarker?.remove();
   });
+
+  /** Moves the native shell to the resolved destination and keeps the original theme scope. */
+  function attachPortal(element: HTMLElement) {
+    const destination = portalTarget;
+    if (!destination) {
+      return;
+    }
+
+    return untrack(() => {
+      portalOrigin ??= element.parentElement ?? undefined;
+      if (!portalOrigin) {
+        return;
+      }
+
+      if (!portalMarker) {
+        portalMarker = element.ownerDocument.createComment('color-picker-portal');
+        portalOrigin.insertBefore(portalMarker, element);
+      }
+
+      return connectPopupPortal(element, {
+        getPopupContainer: () => destination,
+        reference: anchor,
+        autoLock: false,
+        origin: portalOrigin,
+        marker: portalMarker,
+        preservePointerEvents: true
+      });
+    });
+  }
 
   // An action can synchronously update the owner before its completion is sent.
   function prepareComplete(opaque = props.disabledAlpha && getColorAlpha(color) < 100) {
@@ -478,30 +539,12 @@
   onpointerleave={() => hover(false)} onclick={event => {
     if (!event.defaultPrevented && (props.trigger ?? 'click') === 'click') requestOpen(!open);
   }}>{@render triggerContent()}</span>
-<div class="ant-svelte-theme" data-ant-theme={config.theme.mode} data-ant-primary={config.theme.primary}
+{#key paletteRevision}<div class="ant-svelte-theme" data-ant-theme={config.theme.mode}
+  data-ant-primary={config.theme.primary}
   data-ant-compact={config.theme.compact || undefined}
   style={`display:contents;${config.themeStyle ?? ''}`}
-  {@attach element => {
-    const source = anchor;
-    const container = portalTarget;
-    const custom = customContainer;
-    if (!source) return;
-    return untrack(() => {
-      portalOrigin ??= element.parentElement ?? undefined;
-      if (!portalOrigin) return;
-      if (!portalMarker) {
-        portalMarker = element.ownerDocument.createComment('color-picker-portal');
-        portalOrigin.insertBefore(portalMarker, element);
-      }
-      return connectPopupPortal(element, {
-        getPopupContainer: custom ? () => container ?? element.ownerDocument.body : undefined,
-        reference: source,
-        autoLock: false,
-        origin: portalOrigin,
-        marker: portalMarker
-      });
-    });
-  }}>
+  style:pointer-events={usesModalPortal ? 'auto' : undefined}
+  {@attach attachPortal}>
   <!-- svelte-ignore a11y_click_events_have_key_events (The panel observes clicks from its controls, which own activation and keyboard handling.) -->
   <div bind:this={popup} id={`ant-color-picker-${id}`} role="dialog" aria-label="Color picker"
     popover="manual" hidden tabindex="-1" dir={config.direction} onclick={notifyPopupClick}
@@ -528,4 +571,4 @@
       {/if}
     </div>
   </div>
-</div>
+</div>{/key}

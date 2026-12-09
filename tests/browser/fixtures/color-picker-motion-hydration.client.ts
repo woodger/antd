@@ -9,7 +9,12 @@ if (!target) {
 
 /** Starts strict hydration after the test records the server elements. */
 const hydrateColorPicker = () => {
-  hydrate(ColorPickerMotionFixtures, { target, recover: false, props: { caseName: 'initially-open' } });
+  const customContainer = new URLSearchParams(location.search).has('custom-container');
+  hydrate(ColorPickerMotionFixtures, {
+    target,
+    recover: false,
+    props: { caseName: 'initially-open', customContainer }
+  });
   target.dataset.hydrated = 'true';
 };
 
