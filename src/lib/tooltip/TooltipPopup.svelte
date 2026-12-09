@@ -332,7 +332,7 @@
     reference: anchor,
     getPopupContainer: grouped ? undefined : container,
     themeStyle: rootStyle
-  }));
+  }), () => Object.values(props));
 
   onMount(() => { mounted = true; });
   onDestroy(() => { if (owner) group?.release(owner); });

@@ -467,12 +467,17 @@ The container resolves from `getPopupContainer`, then
 `undefined` keeps the next fallback. The selected getter receives
 the original DOM trigger, including SVG, after the first opening or
 `forceRender` in the browser.
+A prop update such as a new `title` resolves the container again.
+A change in which DOM node the getter returns takes effect on the
+next resolution. The existing panel moves to the new container,
+retaining its content and focus.
 A new function returning the same container preserves DOM,
 state, focus, and selection. The portal carries inherited
 variables and preserves precedence of its own component
 tokens. Nested popups keep their own coordinates and arrow
 color.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-tooltip-container-reference.json) ·
+[Prop update comparison](../../../tests/browser/popup/overlay-container-update.spec.ts) ·
 [Browser tests](../../../tests/browser/popup/overlay-container.spec.ts) ·
 [Package SSR](../../../tests/package/popup/overlay-container.ssr.test.ts)
 

@@ -236,7 +236,7 @@
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: popupStyle,
     preserveVariables: ['--ant-dropdown-anchor-width', ...dropdownFitVariables]
-  }));
+  }), () => Object.values(dropdownProps));
   const legacySide = $derived(requestedPlacement.startsWith('top') ? 'top' : 'bottom');
   const legacyAlignment = $derived(
     requestedPlacement.endsWith('Left')

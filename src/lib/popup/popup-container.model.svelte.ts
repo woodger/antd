@@ -10,8 +10,11 @@ interface PopupContainerOptions {
   preserveVariables?: readonly string[];
 }
 
-/** Callback identity doesn't change the portal until the function returns the same DOM-container. */
-export function createPopupContainer(getOptions: () => PopupContainerOptions) {
+/** Resolves a popup destination while keeping its existing surface and local state. */
+export function createPopupContainer(
+  getOptions: () => PopupContainerOptions,
+  observeOwnerProps?: () => void
+) {
   let visited = false;
   let rendered = true;
   let container = $state<HTMLElement | ShadowRoot>();
@@ -22,11 +25,17 @@ export function createPopupContainer(getOptions: () => PopupContainerOptions) {
     visited ||= options.open;
     // Cleanup Svelte reads the previous runes; DOM-flag is changed until the conditional branch is removed.
     rendered = options.rendered !== false;
+
+    const reference = options.reference;
+    if (!visited || !reference || !options.getPopupContainer) {
+      container = undefined;
+      return;
+    }
+
+    // A stable getter can return a different node after the owner updates the popup props.
+    observeOwnerProps?.();
     // rc-trigger passes the actual DOM trigger, including SVG, despite the upstream HTMLElement type.
-    container = visited && options.reference && options.getPopupContainer
-      ? options.getPopupContainer(options.reference as HTMLElement)
-        ?? options.reference.ownerDocument.body
-      : undefined;
+    container = options.getPopupContainer(reference as HTMLElement) ?? reference.ownerDocument.body;
   });
 
   $effect(() => {

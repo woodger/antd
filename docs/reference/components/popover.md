@@ -258,9 +258,10 @@ SSR.
 `getPopupContainer` takes precedence, followed by
 `getTooltipContainer` and `ConfigProvider.getPopupContainer`.
 Local `undefined` retains the next fallback. The selected getter
-runs after first opening or `forceRender` in the browser. Container
-and theme changes retain the native popup lifecycle. Returning the
-same container preserves the popup DOM.
+runs after first opening or `forceRender` in the browser and again
+when props such as `title` change. Moving the panel to the resolved
+container preserves its DOM, draft, selection, and focus. Container
+and theme changes retain the native popup lifecycle.
 [Tooltip container rules](tooltip.md#popup-containers)
 
 When both sections are absent, the panel hides and removes its

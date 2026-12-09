@@ -391,7 +391,7 @@
     reference: anchor,
     getPopupContainer: getPopupContainer || props.getTooltipContainer || config.getPopupContainer,
     themeStyle: rootStyle
-  }));
+  }), () => Object.values(props));
 
   function containerStyle(node: HTMLElement) {
     const update = connectInlineStyle(node);

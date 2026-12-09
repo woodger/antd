@@ -1,7 +1,8 @@
 # Popconfirm
 
 `getPopupContainer` and `getTooltipContainer` pass to Popover
-with the same precedence.
+with the same precedence. Changing a prop such as `title` resolves
+the container again, even when the getter stays the same.
 Theme context and the action Promise survive moving the popup into the
 container. Placement accounts for that portal's clipping and transforms.
 Trigger and hover delays inherit from

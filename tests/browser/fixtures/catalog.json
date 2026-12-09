@@ -2103,6 +2103,11 @@
     "root": "overlay-container-fixture"
   },
   {
+    "id": "overlay-container-update",
+    "module": "./OverlayContainerUpdateFixture.svelte",
+    "root": "overlay-container-update-fixture"
+  },
+  {
     "id": "select-container",
     "module": "./SelectContainerFixtures.svelte",
     "root": "select-container-fixture"

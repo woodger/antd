@@ -272,7 +272,9 @@ explicitly. [Nested popup layers](../theme-context.md#layering-nested-panels)
 `getPopupContainer` uses the local function or ConfigProvider
 fallback. `undefined` inherits the provider. It is called after
 the first opening or when preparing the hidden panel via
-`forceRender`.
+`forceRender`. Prop updates such as replacing `menu.items` also
+resolve the container again. The live menu moves with its DOM and
+focus if the getter returns a different node.
 
 Placement uses clipping boundaries along the portal's DOM ancestry.
 The portal's CSS containing block determines the space available
