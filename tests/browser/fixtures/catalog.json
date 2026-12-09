@@ -3593,6 +3593,11 @@
     "root": "select-value-fixture"
   },
   {
+    "id": "select-mode",
+    "module": "./SelectModeFixture.svelte",
+    "root": "select-mode-fixture"
+  },
+  {
     "id": "select-surface",
     "module": "./SelectSurfaceFixtures.svelte",
     "root": "select-surface-fixture"

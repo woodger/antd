@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Preserve uncontrolled Select choices when switching between single, multiple, and tags modes.
 - Preserve CheckableTagGroup selection when switching between single and multiple modes.
 - Bring ordinary Table rows into view through the body and surrounding scroll containers.
 - Resolve virtual Table scroll keys requested before a row is inserted or revealed by expansion.

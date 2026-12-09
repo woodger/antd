@@ -15495,9 +15495,12 @@
           "requiredForV1": true,
           "evidence": [
             "tests/browser/input/input-select.spec.ts",
-            "tests/browser/select/multiple-select.spec.ts"
+            "tests/browser/select/multiple-select.spec.ts",
+            "tests/browser/select/select-mode.spec.ts",
+            "tests/browser/fixtures/ant-design-select-mode-capture.mjs",
+            "tests/reference/ant-design-select-mode-observation.json"
           ],
-          "note": ""
+          "note": "An uncontrolled Select keeps its choices when mode changes. Single mode displays and marks the first choice selected. React marks all saved choices selected in the single-mode list. Returning to multiple or tags restores the full selection until an action replaces it. Callbacks keep the active mode's value shape."
         },
         {
           "id": "keyboard",
@@ -15521,7 +15524,8 @@
           "requiredForV1": true,
           "evidence": [
             "tests/browser/select/multiple-select.spec.ts",
-            "tests/browser/form/form.spec.ts"
+            "tests/browser/form/form.spec.ts",
+            "tests/browser/select/select-mode.spec.ts"
           ],
           "note": ""
         },

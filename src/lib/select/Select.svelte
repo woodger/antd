@@ -243,6 +243,7 @@
   const initialDefault = untrack(
     () => Array.isArray(defaultValue) ? [...defaultValue] : defaultValue
   );
+  const initialMultiple = untrack(() => mode === 'multiple' || mode === 'tags');
   let useDefault = $state(true);
   let internalOpen = $state(untrack(() => defaultOpen ?? false));
   let isOpen = $derived(providedOpen ?? internalOpen);
@@ -279,7 +280,7 @@
     labelInValue, optionLabelProp, labelRender,
     selectValueDrafts(
       value !== undefined ? value : initialDefault,
-      mode === 'multiple' || mode === 'tags'
+      initialMultiple
     )
   )));
   let activeIndex = $state(-1);
@@ -373,17 +374,24 @@
   let controlId = $derived(id ?? field?.id ?? `ant-select-${generatedId}`);
   let tagMode = $derived(mode === 'tags');
   let multiple = $derived(mode === 'multiple' || tagMode);
-  // A repeated parent spread can reset the local bindable shadow without a new owner value.
-  // Preserve only selected raw keys. Ordinary labels stay live.
-  let selectedValue = $derived(value !== undefined ? value : useDefault ? initialDefault
-    : providedValue === undefined && uncontrolledLabels
-      ? multiple ? uncontrolledLabels.map(item => item.value) : uncontrolledLabels[0]?.value
-      : undefined);
   let canSearch = $derived(tagMode || (typeof mergedShowSearch === 'object' ? true : mergedShowSearch ?? multiple));
   // Readonly excludes the input from native validation. required in multiple mode blocks input through beforeinput.
   let isReadOnly = $derived(!canSearch && (!multiple || !attributes.required));
   let intrinsicWidth = $derived(_autoWidth && !multiple && isReadOnly);
-  let localDrafts = $derived(selectValueDrafts(selectedValue, multiple));
+  let localDrafts = $derived.by(() => {
+    // Owner values follow the current mode. Local values keep the shape from the last selection.
+    if (value !== undefined) {
+      const arrayValue = providedValue === undefined ? Array.isArray(value) : multiple;
+      return selectValueDrafts(value, arrayValue);
+    }
+    if (useDefault) {
+      return selectValueDrafts(initialDefault, initialMultiple);
+    }
+
+    // A repeated parent spread can reset the bindable shadow. Keep raw keys so labels stay live.
+    const saved = providedValue === undefined ? uncontrolledLabels?.map(item => item.value) : undefined;
+    return selectValueDrafts(saved, true);
+  });
   let labelFeatures = $derived(hasSelectLabelFeatures(
     labelInValue,
     optionLabelProp,
@@ -1793,7 +1801,7 @@
     usesCustomComponent,
     restoreEditorFocus
   }: SelectionChoice) {
-    const changed = chosenValue !== selectedRaw;
+    const changed = chosenValue !== selectedRaw || valueDrafts.length > 1;
     const callback = onChange as
       ((value: unknown, option: OptionSnapshot | undefined) => void) | undefined;
     const rawOption = chosenValue === undefined ? undefined : copySelectData(data);
@@ -1946,8 +1954,10 @@
         return;
       }
 
+      const initialArray = Array.isArray(initialDefault) ? initialDefault : undefined;
+      const resetValues = initialMultiple ? initialArray ?? [] : selectValueDrafts(initialDefault, false);
       useDefault = false;
-      value = (Array.isArray(initialDefault) ? [...initialDefault] : []) as typeof value;
+      value = [...resetValues] as typeof value;
       internalLabels = undefined;
       uncontrolledLabels = undefined;
       internalSearch = '';

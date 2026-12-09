@@ -10,6 +10,16 @@ component infers value and callback types from `options` and
 `Value | string`. Free text creates strings and original numeric
 keys are preserved.
 
+Changing `mode` on a mounted, uncontrolled Select keeps its choices
+and the current popup state. Single mode displays the first choice
+and marks only that option selected. React 6.6.8 marks all saved
+options selected in the single-mode list. Switching back to
+`multiple` or `tags` restores the full selection. Selecting an option
+in single mode replaces the saved choices and emits a single value,
+including when the first choice stays the same and other choices are removed.
+[Mode change measurements](../../../tests/reference/ant-design-select-mode-observation.json) ·
+[Browser tests](../../../tests/browser/select/select-mode.spec.ts)
+
 ## Option data and fieldNames
 
 `SelectProps<Value, Mode, OptionType>` adds the source record type
@@ -392,9 +402,10 @@ only current selections and clears entries on deselection.
 For a standalone control, `defaultValue` accepts a readonly
 array copied once. With binding, set the initial value in
 the owner and omit `defaultValue`. Pass `[]` to clear.
-In multiple mode, native form reset restores `defaultValue`
-or an empty array, updates the binding, and closes without
-callbacks. The `form` attribute associates an external form.
+In multiple and tags modes, native form reset restores the initial
+`defaultValue` as an array or uses an empty array. It updates the
+binding and closes without callbacks. The `form` attribute associates
+an external form.
 A canceled reset leaves Select intact. Form's model resets
 via `resetFields`. Single mode retains its owner-managed reset.
 
