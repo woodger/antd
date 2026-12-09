@@ -4553,9 +4553,12 @@
             "tests/browser/fixtures/ant-design-menu-container-reference.json",
             "tests/browser/fixtures/MenuContainerFixtures.svelte",
             "tests/package/menu/menu-container.ssr.test.ts",
-            "tests/browser/menu/menu-container.spec.ts"
+            "tests/browser/menu/menu-container.spec.ts",
+            "tests/browser/popup/popup-owner-update.spec.ts",
+            "tests/browser/fixtures/ant-design-popup-owner-update-capture.mjs",
+            "tests/reference/ant-design-popup-owner-update-observation.json"
           ],
-          "note": "Отсутствующий local prop наследует ConfigProvider; собственный undefined отключает global getter. Trigger — согласованный native button заголовка. Обычный inline не вызывает getter; force render с getter создаёт скрытые popup-копии, включая More в horizontal mode. Parameterized getter ждёт trigger; zero-arity при force render может получить undefined. SSR getter не вызывает. Смена функции с тем же target сохраняет DOM/state/draft/selection/focus, смена target пересоздаёт popup contents. Вынесенные уровни сохраняют клавиатуру, нативные ссылки, hover path, тему и cleanup; потребитель подключает стили ShadowRoot. Сравнение включает скрытую поверхность More и её вызовы getter из исходных UMD-снимков."
+          "note": "Отсутствующий local prop наследует ConfigProvider; собственный undefined отключает global getter. Trigger — согласованный native button заголовка. Обычный inline не вызывает getter; force render с getter создаёт скрытые popup-копии, включая More в horizontal mode. Parameterized getter ждёт trigger; zero-arity при force render может получить undefined. SSR getter не вызывает. Смена функции с тем же target сохраняет DOM/state/draft/selection/focus, смена target пересоздаёт popup contents. Вынесенные уровни сохраняют клавиатуру, нативные ссылки, hover path, тему и cleanup; потребитель подключает стили ShadowRoot. Сравнение включает скрытую поверхность More и её вызовы getter из исходных UMD-снимков. Два прогона UMD 6.6.8 подтверждают повторный вызов прежнего локального или унаследованного getter при обновлении пунктов открытого подменю. Прежний target сохраняет DOM панели. Смена target пересоздаёт её."
         },
         {
           "id": "popup-portal-geometry",
@@ -14271,9 +14274,12 @@
             "tests/browser/mentions/mentions-popup.spec.ts",
             "tests/browser/mentions/mentions-menu.spec.ts",
             "tests/browser/fixtures/ant-design-mentions-menu-reference.json",
-            "tests/package/mentions/mentions-popup.ssr.test.ts"
+            "tests/package/mentions/mentions-popup.ssr.test.ts",
+            "tests/browser/popup/popup-owner-update.spec.ts",
+            "tests/browser/fixtures/ant-design-popup-owner-update-capture.mjs",
+            "tests/reference/ant-design-popup-owner-update-observation.json"
           ],
-          "note": "24 эталона официального UMD закрепляют local-only getter без ConfigProvider fallback, HTMLElement/ShadowRoot и span префикса. Getter нулевой арности сначала получает undefined; getter с параметром ждёт DOM ref. PopupRender изолирует FormItem/SpaceCompact и сохраняет theme/locale. Закрытие и смена DOM-контейнера пересоздают custom content; новый callback с прежним контейнером сохраняет popup/editor DOM, state, focus/selection. Menu focus отменяет blur, footer вне menu закрывает подсказки. Обработчики работают внутри ShadowRoot. 13 профилей 6.6.8 в двух прогонах сверяют menu Snippet и context prefixCls/options/opened, CSS-префикс, filtered/empty/loading, выбор указателем из меню и клавиатурой из textarea, active index, автопрокрутку и завершение именованного появления. Сохранены вызов menu() и одноаргументный popupRender. SSR не вызывает getter или рендер меню. Native default inline shell и listbox/option сохранены, ARIA ссылается на отрисованные элементы."
+          "note": "24 эталона официального UMD закрепляют local-only getter без ConfigProvider fallback, HTMLElement/ShadowRoot и span префикса. Getter нулевой арности сначала получает undefined; getter с параметром ждёт DOM ref. PopupRender изолирует FormItem/SpaceCompact и сохраняет theme/locale. Закрытие и смена DOM-контейнера пересоздают custom content; новый callback с прежним контейнером сохраняет popup/editor DOM, state, focus/selection. Menu focus отменяет blur, footer вне menu закрывает подсказки. Обработчики работают внутри ShadowRoot. 13 профилей 6.6.8 в двух прогонах сверяют menu Snippet и context prefixCls/options/opened, CSS-префикс, filtered/empty/loading, выбор указателем из меню и клавиатурой из textarea, active index, автопрокрутку и завершение именованного появления. Сохранены вызов menu() и одноаргументный popupRender. SSR не вызывает getter или рендер меню. Native default inline shell и listbox/option сохранены, ARIA ссылается на отрисованные элементы. Два прогона UMD 6.6.8 подтверждают повторный вызов прежнего getter при обновлении открытых options. Прежний target сохраняет DOM панели. Смена target пересоздаёт панель с сохранением textarea, текста, caret, focus и выбора по Enter."
         },
         {
           "id": "computed-popup-content",

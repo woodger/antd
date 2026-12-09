@@ -355,7 +355,7 @@
     reference: prefixElement,
     getPopupContainer: visible && getPopupContainer ? resolvePopupContainer : undefined,
     get themeStyle() { return serializeInlineStyleLayers(popupLayers); }
-  }));
+  }), () => semanticProps);
   let measure: ReturnType<typeof connectMentionsMeasure> | undefined;
   let blurTimer: ReturnType<typeof setTimeout> | undefined;
   let previousValue = untrack(() => value);

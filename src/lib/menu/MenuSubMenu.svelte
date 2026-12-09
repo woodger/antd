@@ -243,7 +243,7 @@
     reference: title,
     getPopupContainer: context.getPopupContainer ? resolveContainer : undefined,
     themeStyle: popupStyle
-  }));
+  }), () => entry);
 
   let popupPaint: {
     node: HTMLDivElement;

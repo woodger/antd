@@ -447,11 +447,15 @@ created without replacing main list refs. A getter declaring a
 parameter waits for the DOM title. With forced rendering, a
 zero-arity getter can first receive `undefined`. SSR skips the
 getter. A new function returning the same container preserves
-DOM, drafts, selection, and focus. A different container recreates
-popup content as with a React portal. Moved submenus retain
-keyboard behavior, hover delays, callbacks, and theme variables.
+DOM, drafts, selection, and focus. Updating the items of an open
+submenu also resolves its container, even with the same getter.
+A different container recreates popup content as with a React
+portal. Moved submenus retain keyboard behavior, hover delays,
+callbacks, and theme variables.
 The consumer supplies styles in ShadowRoot. Comparisons include
 ordinary and overflow submenus in `?fixture=menu-container`.
+[React 6.6.8 measurements](../../../tests/reference/ant-design-popup-owner-update-observation.json) ·
+[Browser comparison](../../../tests/browser/popup/popup-owner-update.spec.ts)
 
 The structure uses `ul` and `li` with `menu`, `menuitem`, `group`,
 and `separator` roles. Submenu titles use native buttons, and

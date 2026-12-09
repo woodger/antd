@@ -151,6 +151,12 @@ with a parameter waits for that DOM ref, as in rc-trigger. Without a
 getter, native placement applies. SSR does not call it. The consumer
 provides ShadowRoot styles.
 
+Updating options while suggestions are open resolves their container again.
+If the target changes, the popup is recreated and the textarea keeps its
+value, caret and focus.
+[React 6.6.8 measurements](../../../tests/reference/ant-design-popup-owner-update-observation.json) ·
+[Browser comparison](../../../tests/browser/popup/popup-owner-update.spec.ts)
+
 Custom portals align the menu to the full prefix rectangle. A nearby
 container edge can flip the menu to the opposite side or the other
 edge of the prefix. Container clipping, transforms, zoom and relative
