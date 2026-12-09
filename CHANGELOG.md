@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Apply inherited Select search fields, sorting, and list queries in AutoComplete.
 - Accept inherited Select collection limits in AutoComplete semantic props.
 - Support AutoComplete `tokenSeparators` and preserve pasted line breaks in a single query.
 - Support the `animation` suffix for Dropdown and Table filter panels.

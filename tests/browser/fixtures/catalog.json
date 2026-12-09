@@ -1391,6 +1391,11 @@
     "root": "auto-complete-limits-fixture"
   },
   {
+    "id": "auto-complete-provider-search",
+    "module": "./AutoCompleteProviderSearchFixture.svelte",
+    "root": "auto-complete-provider-search-fixture"
+  },
+  {
     "id": "mentions",
     "module": "./MentionsFixtures.svelte",
     "root": "mentions-fixture"

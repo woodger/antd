@@ -6634,6 +6634,23 @@
           "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement, tokenSeparators в multiline-paste, maxCount и tag limits в inherited-limits. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
         },
         {
+          "id": "provider-search",
+          "title": "Inherited Select search configuration in AutoComplete",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/select/select-data.engine.ts",
+            "tests/browser/fixtures/AutoCompleteProviderSearchFixture.svelte",
+            "tests/browser/fixtures/ant-design-auto-complete-provider-search-capture.mjs",
+            "tests/reference/ant-design-auto-complete-provider-search-reference.json",
+            "tests/browser/auto-complete/auto-complete-provider-search.spec.ts",
+            "tests/package/auto-complete/auto-complete.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Five repeated Ant Design 6.6.8 profiles exercise inherited optionFilterProp, group and leaf sorting, a controlled suggestion query, its empty value and release, and local object and boolean overrides. The provider query reaches the comparator and controls suggestions. The editor and its callbacks follow the accepted combobox value, including with components.input textarea. Package SSR keeps the editor value and a closed popup."
+        },
+        {
           "id": "inherited-limits",
           "title": "Inherited Select limits in the AutoComplete combobox",
           "state": "supported",

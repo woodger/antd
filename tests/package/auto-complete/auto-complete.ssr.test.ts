@@ -3,6 +3,7 @@ import { describe, it, expect, expectTypeOf, vi } from 'vitest';
 import { AutoComplete, type AutoCompleteProps } from '@woodger/antd';
 import AutoCompleteFixtures from '../../browser/fixtures/AutoCompleteFixtures.svelte';
 import AutoCompleteNullableValueFixture from '../../browser/fixtures/AutoCompleteNullableValueFixture.svelte';
+import AutoCompleteProviderSearchFixture from '../../browser/fixtures/AutoCompleteProviderSearchFixture.svelte';
 import {
   nullableCompletionEditors, nullableCompletionValues, readNullableCompletionMarkup
 } from '../../browser/auto-complete/auto-complete-null-value-driver';
@@ -47,6 +48,20 @@ describe('AutoComplete SSR', () => {
     expect(body).not.toMatch(/\s(?:maxcount|maxtagcount|maxtagtextlength|maxtagplaceholder)=/i);
     expect(label.render).not.toHaveBeenCalled();
   });
+
+  it.each(['controlled', 'textarea'] as const)(
+    'renders the accepted editor value with a provider search query in %s',
+    initialProfile => {
+      const { body } = render(AutoCompleteProviderSearchFixture, { props: { initialProfile } });
+      const field = initialProfile === 'textarea'
+        ? /<textarea\b[^>]*id="provider-search-editor"[^>]*>\s*seed<\/textarea>/
+        : /<input\b[^>]*id="provider-search-editor"[^>]*value="seed"[^>]*>/;
+
+      expect(body).toMatch(field);
+      expect(body).toContain('aria-expanded="false"');
+      expect(body).not.toContain('role="listbox"');
+    }
+  );
 
   for (const editor of nullableCompletionEditors) {
     it.each(nullableCompletionValues)('renders $id on the server with ' + editor, ({ id, props }) => {

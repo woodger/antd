@@ -6,14 +6,13 @@
   import { on } from 'svelte/events';
   import type {
     AutoCompleteProps,
-    AutoCompleteSearchConfig,
     AutoCompleteInput,
     AutoCompleteItem,
     AutoCompleteSemanticInfo
   } from './auto-complete.types';
   import type {
     SelectScrollConfig, SelectPopupContent as PopupContent, SelectConfigSemanticInfo,
-    SelectClassNames, SelectStyles, SelectFlattenOption, SelectStyle
+    SelectClassNames, SelectStyles, SelectFlattenOption, SelectStyle, SelectSearchConfig
   } from '../select/select.types';
   import type { RenderEmptyContent } from '../types';
   import {
@@ -26,7 +25,8 @@
     selectDataAttributes,
     selectDataContent,
     selectDataTitle,
-    selectFields
+    selectFields,
+    sortSelectData
   } from '../select/select-data.engine';
   import type { SelectDataRow } from '../select/select-data.types';
   import {
@@ -223,16 +223,20 @@
   );
   let effectiveShowSearch = $derived(showSearch ?? config.select?.showSearch);
   let controlId = $derived(id ?? field?.id ?? `ant-auto-complete-${generated}`);
-  let searchConfig = $derived<AutoCompleteSearchConfig<OptionType>>(
+  let searchConfig = $derived<SelectSearchConfig<string, OptionType>>(
     { ...(typeof effectiveShowSearch === 'object' ? effectiveShowSearch : {}) }
   );
+  // The provider can control the candidate query independently of the combobox text.
+  const filterSearch = $derived(searchConfig.searchValue ?? listSearch);
   let fields = $derived(selectFields(fieldNames));
   let maps = $derived(collectSelectData<string, OptionType>(options, fields));
-  let entries = $derived(flattenSelectData<string, OptionType>(
-    filterSelectData(options, listSearch, fields, { filterOption: searchConfig.filterOption ?? false,
-      defaultMatch: autoCompleteMatchesData }),
-    fields
-  ));
+  const filtered = $derived(filterSelectData(options, filterSearch, fields, {
+    filterOption: searchConfig.filterOption ?? false,
+    optionFilterProp: searchConfig.optionFilterProp,
+    defaultMatch: autoCompleteMatchesData
+  }));
+  const ordered = $derived(sortSelectData(filtered, filterSearch, searchConfig.filterSort));
+  let entries = $derived(flattenSelectData<string, OptionType>(ordered, fields));
   let previousCache = $state.raw(emptySelectDataCache<string, OptionType>());
   let cache = $derived(resolveSelectDataCache(
     actualValue === undefined ? [] : [actualValue], maps, fields, previousCache

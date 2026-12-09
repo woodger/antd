@@ -48,6 +48,15 @@ children. Option and group labels accept `RenderEmptyContent`. A group
 label contributes its scalar parts to the search, including those in nested
 arrays. Snippets contribute an empty field. A custom predicate gets a
 shallow copy of the raw option or group. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
+
+When AutoComplete inherits `ConfigProvider.select.showSearch`, it uses the
+provider's `optionFilterProp` and `filterSort`. A provider `searchValue` controls
+the query used to filter and sort suggestions. The editor still displays its
+own value and reports typed text to `onChange` and `onSearch`. An empty provider
+query includes all options before sorting. A local `showSearch` object or boolean
+replaces the provider record as a whole.
+[Provider search measurements](../../../tests/reference/ant-design-auto-complete-provider-search-reference.json)
+
 Use classNames.popup.root for the popup class. PopupClassName has been removed.
 A nested panel inherits the owner layer. PopupRender, prefix, semantic classNames
 and styles, and shared ConfigProvider.select follow Select except for the
