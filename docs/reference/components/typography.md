@@ -194,6 +194,10 @@ The ellipsis Tooltip still opens according to text truncation. [Direct popup bod
 `ellipsis.tooltip.popupMotion` configures the phases of the ellipsis tooltip.
 [Direct popup motion](tooltip.md#direct-popup-motion)
 
+`ellipsis.tooltip.uniqueContainerClassName` and `uniqueContainerStyle`
+configure the background inside `Tooltip.UniqueProvider`.
+[Shared background overrides](tooltip.md#direct-shared-background-overrides)
+
 Upstream Ellipsis memoization overlooks prefix and semantic style changes.
 Inside a nested provider, copy and edit buttons can retain old classes and lose their
 styles. The prefix reference records raw live measurements and a fresh

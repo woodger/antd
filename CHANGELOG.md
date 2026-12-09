@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Support direct class and style overrides on the background of `Tooltip.UniqueProvider`.
 - Support direct `popupMotion` phase callbacks, styles, and visibility completion in Tooltip, Popover, Popconfirm, and their delegates.
 - Support direct `popup` bodies for Tooltip, Popover, Popconfirm, and their delegates.
 - Support `Slider.tooltip.overlay` and direct `popupClassName` and `popupStyle` overrides for Tooltip, Popover, Popconfirm, and their delegates.

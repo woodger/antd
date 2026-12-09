@@ -304,6 +304,10 @@ keeps its provided `aria-label` or `aria-labelledby`. [Direct popup body](toolti
 `popupMotion` sets the Popover phase callbacks, styles, and completion.
 `AvatarGroup.max.popover` forwards the same option. [Direct popup motion](tooltip.md#direct-popup-motion)
 
+With `unique` enabled inside `Tooltip.UniqueProvider`, `uniqueContainerClassName`
+and `uniqueContainerStyle` customize the shared background.
+[Shared background overrides](tooltip.md#direct-shared-background-overrides)
+
 `arrow` and `autoAdjustOverflow` accept the same object settings
 as Tooltip and pass through Popconfirm and
 `AvatarGroup.max.popover`. Context menu and color follow the

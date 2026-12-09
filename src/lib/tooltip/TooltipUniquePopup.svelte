@@ -4,7 +4,8 @@
   import { untrack } from 'svelte';
   import TooltipUniqueContent from './TooltipUniqueContent.svelte';
   import { connectInlineStyle } from '../style/inline-style.dom';
-  import { serializeInlineStyleLayers, type InlineStyleLayer } from '../style/inline-style.engine';
+  import { serializeInlineStyleLayers } from '../style/inline-style.engine';
+  import { resolveInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { getPopupMotionStyle, useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { createPopupContainer } from '../popup/popup-container.model.svelte';
@@ -30,11 +31,20 @@
   let layout = $state.raw<{ owner: TooltipUniqueOwner; position: TooltipPosition; }>();
   let connection: PopupConnection | undefined;
   let connectedOwner: TooltipUniqueOwner | undefined;
-  let backgroundLayout: ReturnType<typeof connectTooltipUniqueBackground> | undefined;
+  let backgroundLayout: ReturnType<typeof connectTooltipUniqueBackground<TooltipUniqueOwner>> | undefined;
 
   const owner = $derived(group.owner);
   const view = $derived(owner?.view);
-  const bodyOverride = $derived(resolvePopupBodyOverride(group.surfaceOverrides, owner !== undefined));
+  const overrides = $derived(group.surfaceOverrides);
+  const bodyOverride = $derived(resolvePopupBodyOverride(overrides, owner !== undefined));
+  const hasBackgroundClass = $derived(
+    overrides && Object.hasOwn(overrides, 'uniqueContainerClassName')
+  );
+  const hasBackgroundStyle = $derived(
+    overrides && Object.hasOwn(overrides, 'uniqueContainerStyle')
+  );
+  const backgroundClasses = $derived(hasBackgroundClass
+    ? overrides?.uniqueContainerClassName : view?.backgroundClasses);
   const activeMask = $derived(group.activeMask);
   const alignmentClass = usePopupAlignmentClass(() => group.classFromAlignment);
   usePopupClick(() => popup, () => view?.onPopupClick);
@@ -119,11 +129,13 @@
 
   function attachBackground(node: HTMLElement) {
     const update = connectInlineStyle(node);
-    let size: InlineStyleLayer;
+    let size: readonly (readonly [string, string])[] | undefined;
+    let measuredOwner = $state.raw<TooltipUniqueOwner>();
     const geometry = connectTooltipUniqueBackground(
       node,
       () => Boolean(moveBackground && view?.motion),
-      (width, height) => {
+      (width, height, selected: TooltipUniqueOwner) => {
+        measuredOwner = selected;
         size = [['width', `${width}px`], ['height', `${height}px`]];
         applyStyle();
       }
@@ -139,6 +151,19 @@
 
     // Author container styles are applied above motion and the measured dimensions.
     function applyStyle() {
+      // Alignment samples the old painted frame before applying an incoming owner's styles.
+      if (measuredOwner && owner && measuredOwner !== owner) {
+        return;
+      }
+
+      if (hasBackgroundStyle) {
+        const layers = resolveInlineStyleLayers([
+          size, backgroundMotion.style, overrides?.uniqueContainerStyle
+        ]);
+        update(layers);
+        return;
+      }
+
       update([size, backgroundMotion.style, ...(view?.containerLayers ?? [])]);
     }
   }
@@ -205,7 +230,7 @@
       measurePopup: () => (bounds = surface.getBoundingClientRect()),
       applyPosition: position => {
         if (bounds && backgroundLayout) {
-          backgroundLayout.position(position, bounds, popupStyle.position);
+          backgroundLayout.position(position, bounds, popupStyle.position, current);
         }
         else {
           popupStyle.position(position);
@@ -288,6 +313,13 @@
     pointer-events: none;
     z-index: -1;
   }
+  [data-ant-tooltip-unique-background][data-ant-tooltip-unique-sizing] {
+    width: auto;
+    height: auto;
+    min-width: calc(var(--ant-border-radius, 6px) * 2 + var(--ant-size-popup-arrow, 16px));
+    min-height: var(--ant-control-height, 32px);
+    padding: calc(var(--ant-padding-sm, 12px) / 2) var(--ant-padding-xs, 8px);
+  }
   [data-ant-popover] > [data-ant-tooltip-unique-background] {
     border-radius: var(--ant-border-radius-lg);
     background: var(--ant-tooltip-unique-color, var(--ant-color-bg-elevated));
@@ -350,9 +382,10 @@
   onanimationend={motion.end} ontransitionend={motion.end}>
   <span bind:this={background} data-ant-tooltip-unique-background="" aria-hidden="true"
     hidden={motion.direct && !backgroundMotion.renderContent || undefined}
+    data-ant-tooltip-unique-sizing={tooltip && hasBackgroundStyle && !hasBackgroundClass || undefined}
     data-ant-overlay-motion={backgroundMotion.zoom}
     class={[
-      view?.backgroundClasses,
+      backgroundClasses,
       view && `${view.prefix}-unique-container`,
       placementClass,
       alignmentClass.className,

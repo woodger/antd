@@ -215,6 +215,9 @@ actions. It replaces the standard heading, description, and buttons.
 
 `popupMotion` goes to the Popover surface. [Direct popup motion](tooltip.md#direct-popup-motion)
 
+`uniqueContainerClassName` and `uniqueContainerStyle` also pass through
+to the shared Popover background. [Shared background overrides](tooltip.md#direct-shared-background-overrides)
+
 `onPopupClick(event)` receives a native `MouseEvent` when it bubbles
 to the panel root or a separately portaled child popup. Content handlers,
 including confirm and cancel, run earlier. `event.currentTarget` is

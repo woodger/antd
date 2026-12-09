@@ -1280,6 +1280,23 @@
             "docs/reference/components/typography.md"
           ],
           "note": "Ellipsis delegates direct motion after the original truncation check. The pinned browser trace measures appear, leave and enter phases while retaining the trigger."
+        },
+        {
+          "id": "direct-shared-background-overrides",
+          "title": "Direct shared background class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip-unique.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-unique-background-capture.mjs",
+            "tests/browser/fixtures/ant-design-unique-background-reference.json",
+            "tests/browser/popup/unique-background.spec.ts",
+            "tests/package/tooltip/unique-background.ssr.test.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "Ellipsis forwards the background class and style after text truncation enables the trigger. The comparison changes and clears both options while preserving body semantics."
         }
       ]
     },
@@ -17485,6 +17502,23 @@
             "docs/reference/components/slider.md"
           ],
           "note": "The thumb tooltip delegates the phase options through Tooltip. The pinned single-thumb trace verifies styles and completion order, including close and reopen."
+        },
+        {
+          "id": "direct-shared-background-overrides",
+          "title": "Direct shared background class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip-unique.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-unique-background-capture.mjs",
+            "tests/browser/fixtures/ant-design-unique-background-reference.json",
+            "tests/browser/popup/unique-background.spec.ts",
+            "tests/package/tooltip/unique-background.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "The handle Tooltip delegates the independent shared background overrides. The pinned trace covers acquisition, omitted and empty options, and the separately styled value body."
         }
       ]
     },
@@ -22455,6 +22489,23 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "The overflow Popover follows the resize of the +N anchor with explicit popup content and title."
+        },
+        {
+          "id": "direct-shared-background-overrides",
+          "title": "Direct shared background class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/AvatarGroupOverflow.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip-unique.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-unique-background-capture.mjs",
+            "tests/browser/fixtures/ant-design-unique-background-reference.json",
+            "tests/browser/popup/unique-background.spec.ts",
+            "tests/package/tooltip/unique-background.ssr.test.ts",
+            "docs/reference/components/avatar-group.md"
+          ],
+          "note": "AvatarGroup forwards the two raw options through max.popover with unique enabled. The overflow trigger retains its existing behavior and the background acquires the new class and style on reopen."
         }
       ]
     },
@@ -26129,6 +26180,23 @@
             "docs/reference/components/popover.md"
           ],
           "note": "The dialog delegates to the shared motion controller. The pinned trace verifies alignment preparation, phase styles and the order of direct and owner callbacks."
+        },
+        {
+          "id": "direct-shared-background-overrides",
+          "title": "Direct shared background class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip-unique.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-unique-background-capture.mjs",
+            "tests/browser/fixtures/ant-design-unique-background-reference.json",
+            "tests/browser/popup/unique-background.spec.ts",
+            "tests/package/tooltip/unique-background.ssr.test.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "The opt-in shared panel applies background overrides above geometry and phase styles. The pinned trace covers retention and restoration with the card body styled separately."
         }
       ]
     },
@@ -29655,6 +29723,24 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Direct options replace derived motion. The pinned trace covers phase classes, phase styles, callbacks, closed content, forced and destroyed portals. The shared foreground and background have separate phase controllers. The native background is nested in the popup and inherits the visual effects of root transforms and opacity."
+        },
+        {
+          "id": "direct-shared-background-overrides",
+          "title": "Direct shared background class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/TooltipUniquePopup.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip-unique.model.svelte.ts",
+            "src/lib/tooltip/tooltip-unique-background.dom.ts",
+            "tests/browser/fixtures/ant-design-unique-background-capture.mjs",
+            "tests/browser/fixtures/ant-design-unique-background-reference.json",
+            "tests/browser/popup/unique-background.spec.ts",
+            "tests/package/tooltip/unique-background.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The shared owner snapshots each supplied override, including explicit empty values. The comparison covers replacement, property clears, phase style precedence, theme sizing, width and height during owner transfer, and standalone opt-out. Native background offsets resolve within the popover."
         }
       ]
     },
@@ -33589,6 +33675,23 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "The direct motion object reaches Popover through the trigger override layer. The pinned trace preserves author styles and orders phase and visibility callbacks."
+        },
+        {
+          "id": "direct-shared-background-overrides",
+          "title": "Direct shared background class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip-unique.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-unique-background-capture.mjs",
+            "tests/browser/fixtures/ant-design-unique-background-reference.json",
+            "tests/browser/popup/unique-background.spec.ts",
+            "tests/package/tooltip/unique-background.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Own class and style overrides pass through Popconfirm to its shared Popover background. The confirmation body and root keep their own styling."
         }
       ]
     },

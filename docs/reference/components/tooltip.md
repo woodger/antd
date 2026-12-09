@@ -606,6 +606,22 @@ In React 6.6.8, replacing the body can leave the trigger's
 [React comparison](../../../tests/browser/fixtures/ant-design-popup-body-reference.json) ·
 [Browser and hydration checks](../../../tests/browser/popup/popup-body.spec.ts)
 
+### Direct shared background overrides
+
+`uniqueContainerClassName` replaces the composed classes on the background
+in `Tooltip.UniqueProvider`. The background keeps its base, placement, and
+motion classes. `uniqueContainerStyle` replaces the authored background
+styles from the container slot. The content keeps its own classes and styles.
+The options take effect when the open panel acquires an owner.
+
+An explicit empty class or style clears that layer. Omission restores the
+corresponding container defaults. Background styles apply above measured
+dimensions and motion styles. An explicit empty value for a CSS property
+clears the earlier inline value for that property. In the default native
+layout, background offsets resolve inside the popup.
+[React comparison](../../../tests/browser/fixtures/ant-design-unique-background-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/unique-background.spec.ts)
+
 ### Direct popup motion
 
 `popupMotion` replaces the derived `motion` configuration. An explicit

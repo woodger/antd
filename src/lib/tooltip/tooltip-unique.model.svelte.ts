@@ -96,6 +96,11 @@ function captureSurfaceOverrides(props?: PopupSurfaceOverrides) {
   if (Object.hasOwn(overrides, 'popupStyle')) {
     overrides.popupStyle = inlineStyleText(overrides.popupStyle);
   }
+  const backgroundStyle = overrides.uniqueContainerStyle;
+  if (backgroundStyle && typeof backgroundStyle === 'object') {
+    // Empty properties still clear dimensions or phase styles when the snapshot is applied.
+    overrides.uniqueContainerStyle = { ...backgroundStyle };
+  }
   if (Array.isArray(overrides.popup)) {
     overrides.popup = captureRenderContent(overrides.popup);
   }

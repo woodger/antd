@@ -12,12 +12,16 @@ export interface PopupMotionConfig extends CssMotionConfig {
   leavedClassName?: string;
 }
 
-/** Direct trigger overrides for the popup root, body and motion. */
+/** Direct trigger overrides for the popup root, body, shared background and motion. */
 export interface PopupSurfaceOverrides {
   /** Replaces the composed root classes when supplied, including an empty value. */
   popupClassName?: string | undefined;
   /** Replaces the composed root styles when supplied, including an empty value. */
   popupStyle?: CSSStyle | undefined;
+  /** Replaces the authored classes on the background in Tooltip.UniqueProvider. */
+  uniqueContainerClassName?: string | undefined;
+  /** Replaces author styles on the shared background above measured size and phase styles. */
+  uniqueContainerStyle?: CSSStyle | undefined;
   /** Replaces the default body and its container. An own empty value clears the body. */
   popup?: RenderEmptyContent | ContentRenderer;
   /** Replaces the derived motion. An own undefined value clears it. */

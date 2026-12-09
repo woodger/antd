@@ -297,6 +297,10 @@ visibility change without animation.
 `tooltip.popupMotion` supplies phase callbacks and styles to the handle
 tooltip. [Direct popup motion](tooltip.md#direct-popup-motion)
 
+Inside `Tooltip.UniqueProvider`, `tooltip.uniqueContainerClassName` and
+`tooltip.uniqueContainerStyle` customize the background for the active handle.
+[Shared background overrides](tooltip.md#direct-shared-background-overrides)
+
 `tooltip.destroyOnHidden` works in all three Slider tooltip
 modes. Precedence and lazy SSR follow standalone Tooltip.
 Content is retained by default. Inside Tooltip.UniqueProvider,

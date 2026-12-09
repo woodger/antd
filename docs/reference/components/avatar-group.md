@@ -99,6 +99,10 @@ the group popover class. The defaults are hover and click at `top`.
 resolved placement. [Alignment classes](tooltip.md#classes-from-alignment)
 `max.popover.stretch` measures the overflow trigger.
 [Sizing rules](tooltip.md#size-from-the-trigger)
+Use `max.popover.unique` to opt in to `Tooltip.UniqueProvider`.
+Its background accepts `uniqueContainerClassName` and `uniqueContainerStyle`.
+[Shared background overrides](tooltip.md#direct-shared-background-overrides)
+
 The native button opens on click, Enter, Space, or hover. Use
 `click` or `focus` in custom triggers for keyboard access. With `items`, Popover
 shows a named list of hidden members with full labels. Its avatars
