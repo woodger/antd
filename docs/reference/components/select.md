@@ -306,9 +306,24 @@ rows, including AutoComplete groups, are measured individually.
 A zero estimate disables the window and retains the original
 accessible listbox.
 
-`showScrollBar` accepts `true`, `false`, or `'optional'`.
-Optional shows the bar during scroll and calls to `scrollTo`
-and hides it after three seconds. `onPopupScroll` receives
+### Scrollbar visibility
+
+`showScrollBar` accepts `true`, `false`, or `'optional'` in Select
+and AutoComplete. The boolean settings control an overflowing virtual
+list's scrollbar while the list stays open. Switching
+from a boolean to `'optional'` or the default shows the bar for
+three seconds. Scrolling and `scrollTo` restart that period.
+Hidden scrollbars still allow list navigation and scrolling.
+
+In Ant Design React 6.6.8, an open list retains its first boolean
+setting when that setting changes. The optional mode's previous
+timer can also hide the scrollbar after changing to `true`.
+Svelte applies the current boolean immediately and clears the
+optional timer when the setting changes to a boolean.
+[React measurements](../../../tests/reference/ant-design-select-scrollbar-visibility-reference.json) ·
+[Browser tests](../../../tests/browser/select/select-scrollbar-visibility.spec.ts)
+
+`onPopupScroll` receives
 the inner holder's native scroll event, with its `div` as
 `currentTarget` and `this`. With `virtual=true`, the accessible
 listbox includes neighbors of the active option and the

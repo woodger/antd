@@ -118,7 +118,8 @@ passes the inner holder's native scroll event. CurrentTarget and this point to
 that div. The surface uses a native popover with input focus preservation,
 outside and Escape dismissal, and cleanup. Virtual, listItemHeight,
 showScrollBar, scrollTo, and onActive follow Select. DefaultActiveFirstOption
-defaults to false. [Select list behavior](select.md#select)
+defaults to false. [Select list behavior](select.md#select) ·
+[Scrollbar visibility](select.md#scrollbar-visibility)
 
 `animation` and `transitionName` follow Select. Closing retains the
 visited panel and the editor keeps its text and caret through the

@@ -3558,6 +3558,11 @@
     "root": "popup-width-nested-fixture"
   },
   {
+    "id": "select-scrollbar-visibility",
+    "module": "./SelectScrollbarVisibilityFixture.svelte",
+    "root": "select-scrollbar-visibility-fixture"
+  },
+  {
     "id": "select-virtual",
     "module": "./SelectVirtualFixtures.svelte",
     "root": "select-virtual-fixture"
