@@ -284,8 +284,16 @@ fallback. `undefined` inherits the provider. It is called after
 the first opening or when preparing the hidden panel via
 `forceRender`. A host can mount with the first opening, before or
 after the trigger in the template. Prop updates such as replacing
-`menu.items` also resolve the container again. The live menu moves
-with its DOM and focus if the getter returns a different node.
+`menu.items` also resolve the container again. A mouse click or `click()`
+on an item rechecks the container after the command while Dropdown stays
+open. Keyboard activation picks up host changes made by the command's
+handlers. A host change from a handler still takes effect when
+`preventDefault` cancels the remaining command.
+
+The live menu keeps its rows and selection when it moves. Focus stays
+in the menu if its previous host remains mounted. React 6.6.8 remounts
+the menu on a host change and restores its initial uncontrolled selection.
+[Command and container comparison](../../../tests/reference/ant-design-dropdown-command-container-observation.json)
 
 Placement uses clipping boundaries along the portal's DOM ancestry.
 The portal's CSS containing block determines the space available

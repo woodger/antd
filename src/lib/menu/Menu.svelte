@@ -429,16 +429,25 @@
       domEvent: event,
       itemData
     };
-    item.onClick?.(info);
-    for (let parent = entry.parent; parent; parent = parent.parent) {
+    if (dropdown) {
+      dropdown.runCommand(event, dispatch);
+    }
+    else {
+      dispatch();
+    }
+
+    function dispatch() {
+      item.onClick?.(info);
+      for (let parent = entry.parent; parent; parent = parent.parent) {
+        if (dropdown && event.defaultPrevented) return;
+
+        const branch = currentCommandBranch(parent);
+        menuSubMenu(branch).onClick?.(info);
+      }
       if (dropdown && event.defaultPrevented) return;
 
-      const branch = currentCommandBranch(parent);
-      menuSubMenu(branch).onClick?.(info);
+      completeCommand(entry.key, info, event);
     }
-    if (dropdown && event.defaultPrevented) return;
-
-    completeCommand(entry.key, info, event);
   }
 
   function currentCommandState() {
@@ -467,7 +476,7 @@
     onClick?.(info);
     if (dropdown && event.defaultPrevented) return;
 
-    dropdown?.command();
+    dropdown?.closeCommand();
     if (previousSelection !== undefined) {
       const next = menuSelection(previousSelection, key, multiple);
       if (!destroyed) selected = next.keys;

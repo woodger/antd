@@ -160,6 +160,7 @@
   let search = { text: '', time: 0 };
   let active = true;
   const menuCommand = $derived({ keepOpen: Boolean(menu?.selectable && menu.multiple), onOpenChange });
+  let menuCommandRevision = $state(0);
   let committedMenuCommand = untrack(() => menuCommand);
   let mounted = $state(false);
   let visited = $state(false);
@@ -236,7 +237,10 @@
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: popupStyle,
     preserveVariables: ['--ant-dropdown-anchor-width', ...dropdownFitVariables]
-  }), () => Object.values(dropdownProps), () => pointer);
+  }), () => {
+    void menuCommandRevision;
+    Object.values(dropdownProps);
+  }, () => pointer);
   const legacySide = $derived(requestedPlacement.startsWith('top') ? 'top' : 'bottom');
   const legacyAlignment = $derived(
     requestedPlacement.endsWith('Left')
@@ -827,6 +831,23 @@
     }
   }
 
+  function runMenuCommand(event: MouseEvent | KeyboardEvent, dispatch: () => void) {
+    const popupClick = event.type === 'click' && (event.detail > 0 || !event.isTrusted);
+    if (!popupClick) {
+      // Нативный click кнопки при Enter соответствует обработке команды через keydown в React.
+      portal.notifyOwner(dispatch);
+      return;
+    }
+
+    try {
+      dispatch();
+    }
+    finally {
+      // Команда может изменить DOM владельца даже при отмене выбора или сохранении открытого меню.
+      if (active && visible) menuCommandRevision += 1;
+    }
+  }
+
   function closeFromCommand() {
     const { keepOpen, onOpenChange: notify } = active ? menuCommand : committedMenuCommand;
     if (keepOpen) return;
@@ -1257,7 +1278,8 @@
       get themeStyle() { return componentTheme.style; },
       isFocused: element => menuFocused && (origin && !customContent || focusedMenu === element),
       canActivate: event => active && expanded && !event.defaultPrevented,
-      command: closeFromCommand,
+      runCommand: runMenuCommand,
+      closeCommand: closeFromCommand,
       keydown: handleMenuKeydown,
       focusRow,
       registerMenu,

@@ -715,6 +715,11 @@
     "root": "dropdown-owner-fixture"
   },
   {
+    "id": "dropdown-command-container",
+    "module": "./DropdownCommandContainerFixture.svelte",
+    "root": "dropdown-command-container-fixture"
+  },
+  {
     "id": "dropdown-placement",
     "module": "./DropdownPlacementFixtures.svelte",
     "root": "dropdown-placement-fixture"

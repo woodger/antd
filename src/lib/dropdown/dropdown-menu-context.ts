@@ -17,7 +17,8 @@ export interface DropdownMenuContext {
   readonly themeStyle: string | undefined;
   canActivate: (event: MouseEvent | KeyboardEvent) => boolean;
   isFocused: (element: HTMLUListElement | undefined) => boolean;
-  command: () => void;
+  runCommand: (event: MouseEvent | KeyboardEvent, dispatch: () => void) => void;
+  closeCommand: () => void;
   keydown: (event: KeyboardEvent, element: HTMLUListElement) => void;
   focusRow: (row: HTMLElement, options?: FocusOptions) => void;
   registerMenu: (view: DropdownMenuView) => () => void;

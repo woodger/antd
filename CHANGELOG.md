@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh open Dropdown containers after menu commands and retain the menu selection.
 - Resolve Dropdown, Tooltip, Popover, and Popconfirm hosts after hover handlers and pointer re-entry.
 - Refresh Dropdown, Popover, and Popconfirm containers after repeated context-menu gestures.
 - Refresh Select and AutoComplete popup containers after keyboard and pointer activation.
