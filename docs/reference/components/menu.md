@@ -453,6 +453,12 @@ container again when its items, active item, or branch hover change,
 and when the branch receives a disclosure request. This includes
 requests to close a submenu the owner keeps open through `openKeys`.
 Title handlers can mount or replace the host in the same update.
+
+Changes to the rendered selection refresh every open branch, including
+updates to controlled `selectedKeys`. A rejected selection keeps the
+existing host when the getter's result has changed independently of
+Menu. Command and `onOpenChange` callbacks can also mount a new host
+through an owner update while both sets of keys stay controlled.
 A different container remounts the popup content as React does.
 Selection stays with Menu, while drafts local to the popup start fresh.
 Moved submenus retain keyboard behavior, hover delays, callbacks,
@@ -461,7 +467,8 @@ The consumer supplies styles in ShadowRoot. Comparisons include
 ordinary and overflow submenus in `?fixture=menu-container`.
 [React 6.6.8 measurements](../../../tests/reference/ant-design-popup-owner-update-observation.json) ·
 [Browser comparison](../../../tests/browser/popup/popup-owner-update.spec.ts) ·
-[Title and focus comparison](../../../tests/browser/menu/submenu-gesture-container.spec.ts)
+[Title and focus comparison](../../../tests/browser/menu/submenu-gesture-container.spec.ts) ·
+[Selection and command comparison](../../../tests/browser/menu/submenu-selection-container.spec.ts)
 
 The structure uses `ul` and `li` with `menu`, `menuitem`, `group`,
 and `separator` roles. Submenu titles use native buttons, and

@@ -250,6 +250,7 @@
     void entry;
     if (popupRequested) {
       void context.active;
+      void context.selected;
       void childrenActive;
       void disclosureRevision;
     }
@@ -446,7 +447,10 @@
       schedule: hover,
       notify: notifyBranchHover,
       // Повторный запрос тоже обновляет хост, даже если контролируемые openKeys те же.
-      refreshContainer: () => { disclosureRevision += 1; }
+      refreshContainer: () => { disclosureRevision += 1; },
+      refreshAfterOwnerUpdate: () => {
+        if (popupRequested) portal.refreshAfterOwnerUpdate();
+      }
     }));
   $effect(() => {
     if (!popupPresented || !popup || !title) {

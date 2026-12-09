@@ -8,6 +8,7 @@ export interface MenuBranchHandlers {
   schedule: (entering: boolean) => void;
   notify: (event: MouseEvent, entering: boolean, surface: HTMLElement) => void;
   refreshContainer: () => void;
+  refreshAfterOwnerUpdate: () => void;
 }
 
 export interface MenuContext {

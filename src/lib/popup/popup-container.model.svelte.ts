@@ -77,6 +77,24 @@ export function createPopupContainer(
     });
   }
 
+  /** Resolves again after the owner's DOM commits, while the original trigger is still in use. */
+  function refreshAfterTick(
+    reference: Element,
+    getter: NonNullable<PopupContainerOptions['getPopupContainer']>,
+    previous: typeof resolvedTarget
+  ) {
+    void tick().then(() => {
+      if (!connection) return;
+      const current = getOptions();
+      if (!current.open || current.reference !== reference || current.getPopupContainer !== getter) {
+        return;
+      }
+
+      const next = resolveTarget(current, reference);
+      if (next !== previous) setTarget(next);
+    });
+  }
+
   /** Перепроверяет назначение после того, как callback владельца обновит DOM. */
   function notifyOwner(callback: () => void) {
     const options = getOptions();
@@ -95,15 +113,21 @@ export function createPopupContainer(
       callback();
     }
 
-    void tick().then(() => {
-      if (!connection) return;
-      const current = getOptions();
-      if (!current.open || current.reference !== reference
-        || current.getPopupContainer !== getPopupContainer) return;
+    refreshAfterTick(reference, getPopupContainer, previous);
+  }
 
-      const next = resolveTarget(current, reference);
-      if (next !== previous) setTarget(next);
-    });
+  /** Follows the owner's pending render after a command, including replacement of a detached host. */
+  function refreshAfterOwnerUpdate() {
+    if (!connection) return;
+
+    const options = getOptions();
+    const { open, reference, getPopupContainer } = options;
+    if (!open || !reference || !getPopupContainer) return;
+
+    // A marker changed before the owner renders does not commit the submenu's next destination.
+    const previous = resolvedTarget && !resolvedTarget.isConnected
+      ? resolvedTarget : resolveTarget(options, reference);
+    refreshAfterTick(reference, getPopupContainer, previous);
   }
 
   $effect(() => {
@@ -165,6 +189,7 @@ export function createPopupContainer(
   return Object.assign(attach, {
     /** Reads the resolved target without invoking the caller's container getter again. */
     getTarget: () => container,
-    notifyOwner
+    notifyOwner,
+    refreshAfterOwnerUpdate
   });
 }

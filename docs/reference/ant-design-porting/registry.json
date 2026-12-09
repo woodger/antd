@@ -4574,6 +4574,19 @@
           "note": "Отсутствующий local prop наследует ConfigProvider; собственный undefined отключает global getter. Trigger — согласованный native button заголовка. Обычный inline не вызывает getter; force render с getter создаёт скрытые popup-копии, включая More в horizontal mode. Parameterized getter ждёт trigger; zero-arity при force render может получить undefined. SSR getter не вызывает. Смена функции с тем же target сохраняет DOM/state/draft/selection/focus, смена target пересоздаёт popup contents. Вынесенные уровни сохраняют клавиатуру, нативные ссылки, hover path, тему и cleanup; потребитель подключает стили ShadowRoot. Сравнение включает скрытую поверхность More и её вызовы getter из исходных UMD-снимков. Два прогона UMD 6.6.8 подтверждают повторный вызов прежнего локального или унаследованного getter при обновлении пунктов открытого подменю. Прежний target сохраняет DOM панели. Смена target пересоздаёт её. Two matching React 6.6.8 runs cover controlled open branches through hover entry, departure, focus changes, title clicks, and keyboard disclosure. An external DOM target change waits for a matching event. Title handlers can also mount or replace the host. The same host retains popup contents. Both implementations remount popup contents and retain the selection owned by Menu when the target changes. Menu disposes the previous surface and any nested portals during a remount. Earlier Svelte builds left hidden copies at the original mount."
         },
         {
+          "id": "submenu-selection-container",
+          "title": "Open submenu hosts after selection and command callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-submenu-selection-container-observation.json",
+            "tests/browser/fixtures/ant-design-submenu-selection-container-capture.mjs",
+            "tests/browser/menu/submenu-selection-container.spec.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures cover 17 profiles at a stable host and with a pending host change. All open branches refresh after selection, deselection, an accepted controlled request, or an external selectedKeys update. A rejected keyboard selection retains both branches when only the getter's marker changes. Select, deselect, branch and root click, and open-change handlers can replace or mount a host while the owner retains its keys. The captures cover a retained original host and synchronous removal. Stable hosts preserve focus, panel identity, and edited drafts. A new host remounts the panels and retains the selection owned by Menu. Enter on a leaf in React also requests opening the leaf key. The Svelte comparison retains disclosure requests for submenu keys."
+        },
+        {
           "id": "popup-portal-geometry",
           "title": "Submenu placement and built-in motion in custom portals",
           "state": "supported",

@@ -407,6 +407,13 @@
     if (branch && branchHandlers.get(entry.key) === branch) branch.refreshContainer();
   }
 
+  /** Refreshes every open branch when a Menu callback changes the surrounding DOM. */
+  function refreshSubmenuContainers() {
+    if (destroyed) return;
+
+    for (const branch of branchHandlers.values()) branch.refreshAfterOwnerUpdate();
+  }
+
   function requestSubmenu(entry: MenuEntry, next: boolean, state: typeof submenuState) {
     const { keys: previous, mode, onOpenChange } = state;
     const keys = menuOpenKeys(previous, entry, next, mode);
@@ -415,7 +422,10 @@
     }
 
     if (!destroyed) opened = keys;
-    onOpenChange?.(keys);
+    if (onOpenChange) {
+      onOpenChange(keys);
+      refreshSubmenuContainers();
+    }
   }
 
   function click(entry: MenuEntry, event: MouseEvent | KeyboardEvent) {
@@ -439,6 +449,11 @@
     }
 
     function dispatch() {
+      dispatchCallbacks();
+      refreshSubmenuContainers();
+    }
+
+    function dispatchCallbacks() {
       item.onClick?.(info);
       for (let parent = entry.parent; parent; parent = parent.parent) {
         if (dropdown && event.defaultPrevented) return;
