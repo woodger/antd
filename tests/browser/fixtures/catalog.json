@@ -1366,6 +1366,11 @@
     "root": "mentions-fixture"
   },
   {
+    "id": "mentions-key-owner",
+    "module": "./MentionsKeyOwnerFixture.svelte",
+    "root": "mentions-key-owner-fixture"
+  },
+  {
     "id": "mentions-loading",
     "module": "./MentionsLoadingFixtures.svelte",
     "root": "mentions-loading-fixture"

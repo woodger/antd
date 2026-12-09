@@ -561,9 +561,9 @@
     }
     return -1;
   }
-  function change(next: string) {
-    internalValue = next;
-    onChange?.(next);
+  function change(next: string, notifyChange: MentionsProps['onChange']) {
+    if (alive) internalValue = next;
+    notifyChange?.(next);
   }
 
   function handleBeforeInput(event: EditorEvent<InputEvent>) {
@@ -595,7 +595,7 @@
       if (trusted) {
         nativeEdit = { element, raw, value: next };
       }
-      change(next);
+      change(next, onChange);
     }
     if (input) {
       oninput?.(event);
@@ -631,46 +631,87 @@
     oncompositionend?.(event);
   }
 
-  async function choose(option: MentionsOption) {
+  function prepareChoice(option: MentionsOption) {
     // Loading replaces the editor's options while leaving selection through the custom menu available.
     if (blocked || readonly || option.disabled || !editor) {
       return;
     }
     const selectedEditor = editor;
-    const selectedPrefix = token;
-    // Publishing the new text can synchronously replace the owner's selection handler.
+    const selectedText = text;
+    const selectedOption = { ...option };
+    const match = { location, prefix: token, target: selectedOption.value ?? '', split };
+    const previousCaret = selectedEditor.selectionStart;
+    // Keyboard and change callbacks can replace props or remove the editor during selection.
+    const notifyChange = onChange;
     const notifySelection = onSelect;
-    const result = replaceMention(
-      text,
-      {
-        location,
-        prefix: selectedPrefix,
-        target: option.value ?? '',
-        selectionStart: selectedEditor.selectionStart,
-        split
+
+    return async () => {
+      const selectionStart = selectedEditor.isConnected
+        ? selectedEditor.selectionStart : previousCaret;
+      const result = replaceMention(selectedText, { ...match, selectionStart });
+
+      change(result.text, notifyChange);
+      if (alive) {
+        measuring = false;
+        query = '';
+        location = 0;
       }
-    );
-    change(result.text);
-    measuring = false;
-    query = '';
-    location = 0;
-    notifySelection?.({ ...option }, selectedPrefix);
-    await tick();
-    if (alive && editor === selectedEditor && selectedEditor.isConnected) {
-      editor.focus({ preventScroll: true });
-      editor.setSelectionRange(result.selection, result.selection);
-    }
+      notifySelection?.(selectedOption, match.prefix);
+
+      await tick();
+      if (alive && editor === selectedEditor && selectedEditor.isConnected) {
+        selectedEditor.focus({ preventScroll: true });
+        selectedEditor.setSelectionRange(result.selection, result.selection);
+      }
+    };
   }
+
+  function choose(option: MentionsOption) {
+    const commit = prepareChoice(option);
+    return commit ? commit() : Promise.resolve();
+  }
+
+  function prepareEnterChoice() {
+    if (silent ?? loading) {
+      return;
+    }
+
+    const highlighted = filtered[active];
+    const index = highlighted && !highlighted.disabled ? active : enabled(0);
+    if (index < 0) {
+      return () => {
+        if (alive) measuring = false;
+      };
+    }
+
+    return prepareChoice(filtered[index]);
+  }
+
   function handleKeydown(event: EditorEvent<KeyboardEvent>) {
     const { key, isComposing } = event;
-    // RcInput calls onPressEnter before onKeyDown when the list is closed.
-    if (key === 'Enter' && !isComposing && !visible && !blocked) {
-      onPressEnter?.(event);
-    }
-    onKeyDown?.(event);
-    onkeydown?.(event);
+    const entering = key === 'Enter' && !isComposing;
+    const selectOnEnter = entering && visible;
+    const select = selectOnEnter && !event.defaultPrevented ? prepareEnterChoice() : undefined;
+    const notifyPressEnter = entering && !selectOnEnter && !blocked ? onPressEnter : undefined;
+    const notifyKeyDown = onKeyDown;
+    const notifyNativeKeyDown = onkeydown;
 
-    if (!visible || event.defaultPrevented || isComposing) {
+    // RcInput calls onPressEnter before onKeyDown when the list is closed.
+    notifyPressEnter?.(event);
+    notifyKeyDown?.(event);
+    notifyNativeKeyDown?.(event);
+
+    if (event.defaultPrevented || isComposing) {
+      return;
+    }
+    if (key === 'Enter') {
+      if (selectOnEnter) {
+        event.preventDefault();
+        void select?.();
+      }
+      return;
+    }
+    if (!alive || !visible) {
       return;
     }
 
@@ -684,19 +725,6 @@
       event.preventDefault();
       event.stopPropagation();
       measuring = false;
-    }
-    else if (key === 'Enter') {
-      event.preventDefault();
-      if (silent ?? loading) {
-        return;
-      }
-      const index = filtered[active] && !filtered[active].disabled ? active : enabled(0);
-      if (index < 0) {
-        measuring = false;
-      }
-      else {
-        void choose(filtered[index]);
-      }
     }
   }
   function handleKeyup(event: EditorEvent<KeyboardEvent>) {
@@ -787,7 +815,7 @@
     if (!clearConfig || blocked || readonly || clearConfig.disabled) {
       return;
     }
-    change('');
+    change('', onChange);
     measuring = false;
     editor?.focus();
     onClear?.();

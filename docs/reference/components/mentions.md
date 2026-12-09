@@ -100,6 +100,13 @@ field and when the key is canceled in capture. Handlers receive the
 same `KeyboardEvent` with current `defaultPrevented`. Search uses the
 text and caret at `keyup` before calling `onKeyUp` and `onkeyup`.
 
+Enter completes the highlighted choice and calls the original listeners
+when `onKeyDown` replaces the suggestions or removes the editor. If the
+editor is removed, Svelte uses the caret position at the start of the key
+event. The React 6.6.8 removal trace repeats the typed `@` at the end of
+the inserted text.
+[React measurements](../../../tests/reference/ant-design-mentions-key-owner-reference.json)
+
 If Enter is canceled by a handler or pressed during IME composition,
 Svelte keeps the list open without selecting. Ant Design 6.6.8 selects
 an option in these cases. With suggestions closed during composition,
