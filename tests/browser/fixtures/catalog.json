@@ -1376,6 +1376,11 @@
     "root": "auto-complete-multiline-paste-fixture"
   },
   {
+    "id": "auto-complete-limits",
+    "module": "./AutoCompleteLimitsFixture.svelte",
+    "root": "auto-complete-limits-fixture"
+  },
+  {
     "id": "mentions",
     "module": "./MentionsFixtures.svelte",
     "root": "mentions-fixture"

@@ -24,6 +24,30 @@ describe('AutoComplete SSR', () => {
         .toContain('value="seed"');
     }
   );
+
+  it('keeps inherited Select limits in semantic props during SSR', () => {
+    const label = { render: vi.fn(() => 'Omitted tags') };
+    const body = render(AutoComplete, {
+      props: {
+        defaultValue: 'free text',
+        maxCount: 0,
+        maxTagCount: 0,
+        maxTagTextLength: 1,
+        maxTagPlaceholder: label,
+        classNames({ props }) {
+          const supplied = props.maxCount === 0 && props.maxTagCount === 0
+            && props.maxTagTextLength === 1 && props.maxTagPlaceholder === label;
+          return { root: supplied ? 'limits-observed' : undefined };
+        }
+      }
+    }).body;
+
+    expect(body).toContain('value="free text"');
+    expect(body).toContain('limits-observed');
+    expect(body).not.toMatch(/\s(?:maxcount|maxtagcount|maxtagtextlength|maxtagplaceholder)=/i);
+    expect(label.render).not.toHaveBeenCalled();
+  });
+
   for (const editor of nullableCompletionEditors) {
     it.each(nullableCompletionValues)('renders $id on the server with ' + editor, ({ id, props }) => {
       expectTypeOf<AutoCompleteProps['value']>().toEqualTypeOf<string | null | undefined>();

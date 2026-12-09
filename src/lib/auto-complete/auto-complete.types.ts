@@ -131,6 +131,14 @@ export interface AutoCompleteProps<
   optionRender?: SelectOptionRender<string, OptionType>;
   /** Pure display producer. The editor retains the original string value. */
   labelRender?: (info: SelectLabelRenderInfo<string>) => RenderEmptyContent;
+  /** Inherited Select limit. AutoComplete keeps one value regardless of this setting. */
+  maxCount?: SelectProps['maxCount'];
+  /** Character limit for Select tags. The complete query stays in the AutoComplete editor. */
+  maxTagTextLength?: SelectProps['maxTagTextLength'];
+  /** Select tag count, available to semantic callbacks. */
+  maxTagCount?: SelectProps['maxTagCount'];
+  /** Select overflow content, available to semantic callbacks. */
+  maxTagPlaceholder?: SelectProps['maxTagPlaceholder'];
   /** Passed to semantic metadata. Combobox mode does not call the tag renderer. */
   tagRender?: SelectTagRender<string>;
   /** Arbitrary text, or null for a controlled empty editor. Undefined uses local state. */

@@ -6629,7 +6629,22 @@
           "state": "partial",
           "requiredForV1": false,
           "evidence": [],
-          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement, tokenSeparators в multiline-paste. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
+          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement, tokenSeparators в multiline-paste, maxCount и tag limits в inherited-limits. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
+        },
+        {
+          "id": "inherited-limits",
+          "title": "Inherited Select limits in the AutoComplete combobox",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/auto-complete.types.ts",
+            "tests/browser/fixtures/ant-design-auto-complete-limits-capture.mjs",
+            "tests/reference/ant-design-auto-complete-limits-reference.json",
+            "tests/browser/auto-complete/auto-complete-limits.spec.ts",
+            "tests/package/auto-complete/auto-complete.ssr.test.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Two identical Ant Design React 6.6.8 captures at 984592267de88fbf9cdaecc96a56629e721c709d cover omitted limits, numeric settings and a responsive summary with components.input. maxCount, maxTagCount, maxTagTextLength and maxTagPlaceholder reach the semantic callback and are consumed before forwarding DOM attributes. Typing and selection keep a single full string, including with maxCount=0 and maxTagTextLength=1. The summary renderer is unused. The published React development build warns about maxCount in combobox mode. The raw warning is recorded in the reference, and Svelte retains its existing diagnostic behavior."
         },
         {
           "id": "multiline-paste",

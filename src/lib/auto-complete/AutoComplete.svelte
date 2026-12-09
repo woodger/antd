@@ -98,6 +98,11 @@
     fieldNames,
     optionRender,
     labelRender,
+    // Combobox keeps Select's collection settings in semantic props.
+    maxCount: _maxCount,
+    maxTagTextLength: _maxTagTextLength,
+    maxTagCount: _maxTagCount,
+    maxTagPlaceholder: _maxTagPlaceholder,
     tagRender: _tagRender,
     value,
     defaultValue,

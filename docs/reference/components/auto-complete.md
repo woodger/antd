@@ -126,6 +126,12 @@ leave phase. [Popup motion](select.md#popup-motion)
 callbacks receive the supplied value. The editor consumes the setting
 before forwarding DOM attributes. [Select motion reference](select.md#popup-motion)
 
+AutoComplete accepts Select's `maxCount`, `maxTagCount`, `maxTagTextLength`,
+and `maxTagPlaceholder` options. Semantic callbacks receive these settings.
+The editor keeps one complete string throughout typing and selection. In the
+pinned React development build, `maxCount` produces a warning in this mode.
+[Inherited limits measurements](../../../tests/reference/ant-design-auto-complete-limits-reference.json)
+
 GetPopupContainer receives the Select root, including with a custom input
 or textarea. A local function overrides ConfigProvider.getPopupContainer.
 Undefined inherits it. The getter runs in the browser after opening.
