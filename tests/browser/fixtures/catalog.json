@@ -430,6 +430,11 @@
     "root": "select-token-fixture"
   },
   {
+    "id": "select-composition",
+    "module": "./SelectCompositionFixture.svelte",
+    "root": "select-composition-fixture"
+  },
+  {
     "id": "select-sort",
     "module": "./SelectSortFixtures.svelte",
     "root": "select-sort-fixture"

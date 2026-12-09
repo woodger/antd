@@ -1305,6 +1305,14 @@ reports the query before requesting opening. Erasing the query reports
 the empty string and respects the resulting popup state.
 [Query and clear measurements](../../../tests/reference/ant-design-select-query-owner-observation.json)
 
+When IME composition ends, Select reads the final text from the editor,
+including a textarea supplied through `components.input`. The final query
+updates the options and is reported once when accepted, even if a following
+`input` event repeats it. Dismissing an unchanged composition keeps the
+selected label in a closed single field. Native `compositionend` handlers
+can cancel the query before Select applies it.
+[React composition traces](../../../tests/reference/ant-design-select-composition-reference.json)
+
 Loading shows a spinner and `aria-busy` while existing options
 remain available. Empty results default to localized loading or
 empty text. `notFoundContent` replaces it with shared

@@ -15478,6 +15478,21 @@
           "note": "ShowSearch object с searchValue/onSearch/filterOption, loading/notFoundContent/onPopupScroll; cache только selected labels/disabled, включая single и numeric zero. Requests/debounce/stale guards/pagination/retry/dispose принадлежат consumer model; ошибка через status/content. Остальной rc-select API не заявлен."
         },
         {
+          "id": "ime-search-commit",
+          "title": "Commit the final IME query on compositionend",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "docs/reference/components/select.md",
+            "tests/browser/fixtures/SelectCompositionFixture.svelte",
+            "tests/browser/fixtures/ant-design-select-composition-capture.mjs",
+            "tests/browser/select/select-composition.spec.ts",
+            "tests/reference/ant-design-select-composition-reference.json"
+          ],
+          "note": "Repeated Ant Design 6.6.8 captures cover an updated final query in single, controlled multiple, and tags modes, a custom textarea, repeated input, and cancellation over a selected value. Compositionend reads the actual editor value, including when input does not fire again. Svelte preserves the closed single editor's native selection display and honors cancellation or removal in its native event handler. Token splitting keeps its established composition deferral and selection behavior. AutoComplete's upstream combobox editor follows its separate input path."
+        },
+        {
           "id": "virtualization",
           "title": "Измеряемый список, размеры, scrollbar, public refs и onActive",
           "state": "supported",

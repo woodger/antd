@@ -2283,12 +2283,22 @@
   function handleCompositionEnd(
     event: CompositionEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
+    const input = event.currentTarget;
+    const wasComposing = composing;
     composing = false;
-    oncompositionend?.call(event.currentTarget, event);
-    if (!event.defaultPrevented && multiple && tokenSeparators !== undefined
-      && canSearch && !resolvedDisabled) {
-      updateSearch(event.currentTarget.value, event.currentTarget, true);
+    oncompositionend?.call(input, event);
+    if (!wasComposing || event.defaultPrevented || componentDestroyed
+      || !input.isConnected || !canSearch || resolvedDisabled) {
+      return;
     }
+
+    const next = input.value;
+    // Canceling a composition can leave the displayed label in the closed single editor.
+    if (!multiple && !expanded && event.data === '' && next !== '' && next === selectedText) {
+      return;
+    }
+
+    updateSearch(next, input, true);
   }
 
   function handleClick(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
