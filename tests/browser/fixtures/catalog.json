@@ -2163,6 +2163,11 @@
     "root": "picker-container-fixture"
   },
   {
+    "id": "picker-panel-container",
+    "module": "./PickerPanelContainerFixture.svelte",
+    "root": "picker-panel-container-fixture"
+  },
+  {
     "id": "picker-portal",
     "module": "./PickerPortalFixtures.svelte",
     "root": "picker-portal-fixture"

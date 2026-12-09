@@ -593,7 +593,7 @@
     get name() { return pickerPopupMotionName(rawAttributes, rootPrefix); },
     get rootPrefix() { return rootPrefix; },
     get enabled() { return tokens.token.motion; }
-  });
+  }, () => renderedPanel);
 
   const timeScroll = createPickerTimeScrollMemory(() => ({
     open: visible, target: container.target, mode, clock: Boolean(time),

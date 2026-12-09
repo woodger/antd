@@ -192,7 +192,9 @@ export function preservePickerPanelFocus(read: () => PickerPanelFocusOptions) {
 
 /** Keeps a visited picker mounted and aligns it through the closing animation. */
 export function createPickerPopup(
-  getOptions: () => PickerPopupContainerOptions, motionOptions: PickerPopupMotionOptions
+  getOptions: () => PickerPopupContainerOptions,
+  motionOptions: PickerPopupMotionOptions,
+  observePanelView: () => void
 ) {
   let target = $state<HTMLElement | ShadowRoot>();
   let alignment: ReturnType<typeof connectPickerPopup> | undefined;
@@ -287,7 +289,7 @@ export function createPickerPopup(
       getPopupContainer: options.getPopupContainer ? resolve : undefined,
       preserveVariables: [pickerPopupAnchorWidth, pickerPopupViewportWidth]
     };
-  });
+  }, observePanelView);
 
   /** Styles only the current keyed panel when a container change replaces its node. */
   function attachStyle(node: HTMLElement) {

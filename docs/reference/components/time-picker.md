@@ -243,8 +243,10 @@ and calls `onChange(null, null)`. [Multiple selection](./date-picker.md#multiple
 Date and time pickers share `popupAlign`, `builtinPlacements`, and
 `transitionName`. TimePicker and TimeRangePicker use the custom container for
 sizing, placement, and built-in slides. A panel taller than the viewport can
-scroll with the page in the default document portal.
-[Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
+scroll with the page in the default document portal. Changing a time draft in
+the open panel runs the configured container getter again.
+[Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion) ·
+[Container lookup](./date-picker.md#popup-container)
 
 Labels and time formats come from the ConfigProvider.locale dictionary.
 [Locale setup](../themes.md#interface-language)

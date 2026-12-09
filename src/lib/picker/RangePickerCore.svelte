@@ -603,7 +603,7 @@
     get name() { return pickerPopupMotionName(rawAttributes, rootPrefix); },
     get rootPrefix() { return rootPrefix; },
     get enabled() { return tokens.token.motion; }
-  });
+  }, () => renderedPanel);
 
   let timePanel = $state<{ captureScroll: () => void }>();
   const timeScroll = createPickerTimeScrollMemory(() => ({

@@ -710,6 +710,8 @@ uses native buttons and arrows between column entries. The
 surface uses the existing native popover lifecycle, including
 Compact isolation, outside closing, and dialog top layer.
 
+### Popup container
+
 DatePicker, RangePicker, TimePicker, and TimeRangePicker
 support local `getPopupContainer` with fallback to
 `ConfigProvider.getPopupContainer`. `undefined` inherits the
@@ -720,6 +722,13 @@ with the root. A function declaring a parameter waits for
 the DOM ref, as in rc-trigger. A host mounted with opening can appear
 before or after the picker in the template. SSR skips the getter. Native
 placement applies when no getter is selected.
+
+While open, a change to the rendered panel runs the getter again. This
+includes calendar navigation, a mode or range endpoint change, and time
+draft edits. A host mounted in a panel callback is available to that lookup.
+A different host mounts a new panel. The selector stays mounted and a
+focused editor retains focus. The same host keeps the panel and its
+authored content. [React measurements](../../../tests/reference/ant-design-picker-panel-container-observation.json)
 
 ### Editor and confirmation button
 
