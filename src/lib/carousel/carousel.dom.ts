@@ -106,11 +106,10 @@ export function connectCarouselDOM(
     }
   }
 
-  // Notifies the model when focus leaves the slide if it handles pauseOnFocus.
+  // Releases a pause acquired on focus even when pauseOnFocus changes before blur.
   function handleBlur(event: FocusEvent) {
     const target = event.target;
-    if (read().props.pauseOnFocus && target instanceof HTMLElement
-      && target.classList.contains('slick-slide')) {
+    if (target instanceof HTMLElement && target.classList.contains('slick-slide')) {
       callbacks.blur();
     }
   }

@@ -60,8 +60,11 @@ in one task can advance only once and report that slide twice.
 
 Autoplay ticks every autoplaySpeed+50ms. The dots duration is autoplaySpeed.
 PauseOnHover, pauseOnDotsHover, and pauseOnFocus preserve playing, paused, hovered,
-and focused states. Focus pause applies to the slick-slide itself. The CSS
-dots progress continues during a JavaScript autoplay pause. LazyLoad supports
+and focused states. Focus pause applies to the slick-slide itself. If
+`pauseOnFocus` is disabled during a focus pause, the slide's blur resumes
+autoplay. [Focus release measurements](../../../tests/reference/ant-design-carousel-focus-release-observation.json)
+
+The CSS dots progress continues during a JavaScript autoplay pause. LazyLoad supports
 ondemand, anticipated, and progressive with upstream onLazyLoad indexes,
 including clones. AdaptiveHeight updates after measurements and image load.
 Responsive registers media listeners on mount and applies a breakpoint on a

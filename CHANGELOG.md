@@ -79,6 +79,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 ### Fixed
 
 - Keep Carousel completion callbacks in order when rapid navigation interrupts a slide transition.
+- Resume Carousel autoplay on blur after `pauseOnFocus` is disabled during a focus pause.
 - Preserve uncontrolled Select choices when switching between single, multiple, and tags modes.
 - Preserve CheckableTagGroup selection when switching between single and multiple modes.
 - Bring ordinary Table rows into view through the body and surrounding scroll containers.

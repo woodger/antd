@@ -24140,9 +24140,11 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/carousel/carousel.engine.test.ts",
-            "tests/browser/carousel/carousel.spec.ts"
+            "tests/browser/carousel/carousel.spec.ts",
+            "tests/browser/fixtures/ant-design-carousel-focus-release-capture.mjs",
+            "tests/reference/ant-design-carousel-focus-release-observation.json"
           ],
-          "note": "Интервал autoplaySpeed+50ms, исходные playing/paused/hovered/focused и imperative play/pause. Progress dots используют autoplaySpeed без добавки и не останавливают CSS animation при паузе. Ondemand/anticipated следуют одному исходному пути; progressive загружает обе стороны и останавливается после покрытия clone window. Image load/error и adaptive height сохраняют пользовательские обработчики."
+          "note": "Интервал autoplaySpeed+50ms, исходные playing/paused/hovered/focused и imperative play/pause. Progress dots используют autoplaySpeed без добавки и не останавливают CSS animation при паузе. Ondemand/anticipated следуют одному исходному пути; progressive загружает обе стороны и останавливается после покрытия clone window. Image load/error и adaptive height сохраняют пользовательские обработчики. A slide blur resumes a focus pause acquired before pauseOnFocus was disabled, matching the source observation."
         },
         {
           "id": "input-responsive",
