@@ -718,7 +718,8 @@
   function getContentStyle() {
     const dimensions = {
       'max-height': cssSize(scrollport.maxHeight ?? scroll?.y),
-      'scroll-padding-top': cssSize(scrollport.topInset),
+      // Without a band inset, the scroll container uses its measured header padding in CSS.
+      'scroll-padding-top': cssSize(scrollport.topInset || undefined),
       'scroll-padding-bottom': cssSize(scrollport.bottomInset),
       '--ant-table-virtual-caption-height': cssSize(scrollport.captionHeight)
     };

@@ -2,7 +2,6 @@
 // the lines, the usual results lengthen the scroll after them.
 import { untrack } from 'svelte';
 import { scrollFrame } from '../scroll.engine';
-import { alignTableRow } from './table-layout.dom';
 import { tableVirtualAlign, tableVirtualColumns, tableVirtualDimension } from './table-virtual.engine';
 import type { TableKey, TableScrollConfig, TableScrollOptions } from './table.types';
 import { measureVirtualListRow } from '../virtual-list/virtual-list.dom';
@@ -248,7 +247,6 @@ export function createTableViewport<Entry extends { row: { key: TableKey; }; }>(
       return;
     }
 
-    const table = options.table();
     const body = options.body();
     const rowsInDom = body?.querySelectorAll<HTMLTableRowElement>(
       ':scope > [data-ant-table-part="row"]'
@@ -258,17 +256,10 @@ export function createTableViewport<Entry extends { row: { key: TableKey; }; }>(
       return;
     }
 
-    const block = align ?? 'nearest';
-    if (element.scrollHeight <= element.clientHeight) {
-      // A body that fits its own height relies on the surrounding scroll containers.
-      item.scrollIntoView({ block, inline: 'nearest' });
-      return;
+    item.scrollIntoView({ block: align ?? 'nearest', inline: 'nearest' });
+    if (inset) {
+      element.scrollTop += inset;
     }
-
-    const head = scroll?.y !== undefined ? table?.tHead?.offsetHeight ?? 0 : 0;
-    const insets = fixedSummary && scroll?.y !== undefined
-      ? { top: topInset, bottom: bottomInset } : { top: head, bottom: 0 };
-    alignTableRow(element, item, insets, block, inset);
   }
 
   /** Retains the position on request and adheres to the duration of _util/scrollTo. */

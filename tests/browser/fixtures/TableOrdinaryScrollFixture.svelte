@@ -12,6 +12,7 @@
     { key: 'name', title: 'Name', dataIndex: 'label' }
   ];
   const outer = settings.clip === 'ancestor';
+  const { before, after } = settings.space ?? {};
   const styles = settings.contentStyle ? { content: settings.contentStyle } : undefined;
   let table = $state<TableRef>();
 
@@ -25,14 +26,14 @@
   <button type="button" onclick={requestScroll}
     style:display="block"
     style:height="32px">Scroll to record</button>
-  {#if settings.short}<div style:height="840px"></div>{/if}
   <div data-outer-scroll={outer || undefined}
     style:height={outer ? '181px' : undefined}
     style:overflow={outer ? 'auto' : undefined}>
+    {#if before}<div style:height={`${before}px`}></div>{/if}
     <ConfigProvider theme={{ token: { motion: false } }}>
       <Table bind:this={table} dataSource={rows} {columns} {styles} rowKey="key"
         pagination={false} scroll={settings.scroll} />
     </ConfigProvider>
+    {#if after}<div style:height={`${after}px`}></div>{/if}
   </div>
-  {#if settings.short}<div style:height="760px"></div>{/if}
 </main>

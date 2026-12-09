@@ -19,10 +19,11 @@ async function mount(page, scripts, settings) {
     const { createElement: h, useRef } = React;
     const columns = [{ key: 'name', title: 'Name', dataIndex: 'label' }];
 
-    /** Keeps the extra height outside the table so the page can expose the short body. */
+    /** Puts spacers in the same scroll area as the table to exercise both viewports. */
     function Fixture() {
       const table = useRef(null);
       const outer = settings.clip === 'ancestor';
+      const { before, after } = settings.space ?? {};
       const styles = settings.contentStyle ? { content: settings.contentStyle } : undefined;
 
       /** Calls the public row address with neither browser scrolling nor focus in the owner. */
@@ -34,15 +35,13 @@ async function mount(page, scripts, settings) {
         h('button', {
           type: 'button', style: { display: 'block', height: 32 }, onClick: requestScroll
         }, 'Scroll to record'),
-        settings.short && h('div', { style: { height: 840 } }),
         h('div', {
           'data-outer-scroll': outer || undefined,
           style: outer ? { height: 181, overflow: 'auto' } : undefined
-        }, h(antd.Table, {
+        }, before && h('div', { style: { height: before } }), h(antd.Table, {
           ref: table, dataSource: rows, columns, styles, rowKey: 'key',
           pagination: false, scroll: settings.scroll
-        })),
-        settings.short && h('div', { style: { height: 760 } }));
+        }), after && h('div', { style: { height: after } })));
     }
 
     ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById(id)).render(h(Fixture)));
@@ -66,8 +65,8 @@ async function capture(browser, scripts) {
     });
     try {
       await mount(page, scripts, settings);
-      const { key, clip, edge } = settings;
-      const observation = { rootId, profile, key, clip, edge };
+      const { key, clip, edge, measureBody } = settings;
+      const observation = { rootId, key, clip, edge, measureBody };
       const before = await page.evaluate(ordinaryScrollObservation, observation);
       await page.getByRole('button', { name: 'Scroll to record', exact: true }).click();
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));

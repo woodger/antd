@@ -1,6 +1,9 @@
 import type { TableScrollConfig } from '@woodger/antd';
 
-export const ordinaryScrollProfiles = ['page', 'ancestor', 'short', 'bounded', 'styled'] as const;
+export const ordinaryScrollProfiles = [
+  'page', 'ancestor', 'short', 'bounded', 'styled',
+  'bounded-page', 'bounded-ancestor', 'bounded-visible', 'bounded-start'
+] as const;
 export type OrdinaryScrollProfile = typeof ordinaryScrollProfiles[number];
 
 interface OrdinaryScrollCase {
@@ -11,6 +14,8 @@ interface OrdinaryScrollCase {
   scroll?: { y: number; };
   contentStyle?: { maxHeight: string; overflowY: 'auto'; };
   short?: boolean;
+  space?: { before?: number; after?: number; };
+  measureBody?: boolean;
 }
 
 export const ordinaryScrollCases: Record<OrdinaryScrollProfile, OrdinaryScrollCase> = {
@@ -21,7 +26,7 @@ export const ordinaryScrollCases: Record<OrdinaryScrollProfile, OrdinaryScrollCa
   },
   short: {
     key: 'row-1', target: { index: 1, align: 'start' }, clip: 'page', edge: 'start',
-    scroll: { y: 180 }, short: true
+    scroll: { y: 180 }, short: true, space: { before: 840, after: 760 }
   },
   bounded: {
     key: 'row-24', target: { key: 'row-24', align: 'start', offset: -9 },
@@ -30,6 +35,25 @@ export const ordinaryScrollCases: Record<OrdinaryScrollProfile, OrdinaryScrollCa
   styled: {
     key: 'row-24', target: { key: 'row-24', align: 'start', offset: -11 },
     clip: 'body', edge: 'start', contentStyle: { maxHeight: '180px', overflowY: 'auto' }
+  },
+  'bounded-page': {
+    key: 'row-24', target: { key: 'row-24', align: 'start', offset: -9 },
+    clip: 'page', edge: 'start', scroll: { y: 180 },
+    space: { before: 840, after: 760 }, measureBody: true
+  },
+  'bounded-ancestor': {
+    key: 'row-24', target: { index: 24, align: 'end', offset: 11 },
+    clip: 'ancestor', edge: 'end', scroll: { y: 180 },
+    space: { before: 480, after: 450 }, measureBody: true
+  },
+  'bounded-visible': {
+    key: 'row-24', target: { key: 'row-24' }, clip: 'body', edge: 'end',
+    scroll: { y: 180 }, space: { after: 760 }
+  },
+  'bounded-start': {
+    key: 'row-24', target: { index: 24, align: 'start' },
+    clip: 'page', edge: 'start', scroll: { y: 180 },
+    space: { after: 760 }, measureBody: true
   }
 };
 
@@ -42,12 +66,12 @@ export function ordinaryScrollRows(short = false) {
 
 /** Measures the row against the page, author scroll area, or table body selected by the case. */
 export function ordinaryScrollObservation(
-  { rootId, profile, key, clip, edge }: {
+  { rootId, key, clip, edge, measureBody }: {
     rootId: string;
-    profile: OrdinaryScrollProfile;
     key: string;
     clip: OrdinaryScrollCase['clip'];
     edge: OrdinaryScrollCase['edge'];
+    measureBody?: boolean;
   }
 ) {
   const root = document.getElementById(rootId);
@@ -59,22 +83,30 @@ export function ordinaryScrollObservation(
     throw new Error('Missing ordinary Table scroll fixture');
   }
 
-  const viewport = clip === 'body' ? body : clip === 'ancestor' ? outer : undefined;
-  const bounds = viewport?.getBoundingClientRect();
-  const headerHeight = profile === 'bounded' ? native?.querySelector('thead')?.offsetHeight ?? 0 : 0;
-  const top = (bounds?.top ?? 0) + headerHeight;
+  const bodyBounds = body.getBoundingClientRect();
+  const headerHeight = native?.classList.contains('table-scroll-y')
+    ? native.querySelector('thead')?.offsetHeight ?? 0 : 0;
+  const bodyTop = bodyBounds.top + headerHeight;
+  const bounds = clip === 'body' ? bodyBounds : clip === 'ancestor' ? outer?.getBoundingClientRect()
+    : undefined;
+  const top = clip === 'body' ? bodyTop : bounds?.top ?? 0;
   const bottom = bounds?.bottom ?? window.innerHeight;
   const rowBounds = row.getBoundingClientRect();
-  const visible = rowBounds.top >= top - 1 && rowBounds.bottom <= bottom + 1;
 
-  const fromTop = rowBounds.top - top;
-  const fromBottom = bottom - rowBounds.bottom;
-  const gap = edge === 'start' ? fromTop : edge === 'end' ? fromBottom : (fromTop - fromBottom) / 2;
-  return {
+  /** Uses the same alignment measurement for the outer region and the unobscured body. */
+  function position(clipTop: number, clipBottom: number) {
+    const fromTop = rowBounds.top - clipTop;
+    const fromBottom = clipBottom - rowBounds.bottom;
+    const visible = fromTop >= -1 && fromBottom >= -1;
+    const gap = edge === 'start' ? fromTop : edge === 'end' ? fromBottom : (fromTop - fromBottom) / 2;
+    return { visible, gap: visible ? Math.round(gap) : null };
+  }
+
+  const observation = {
     pageMoved: window.scrollY > 0,
     ancestorMoved: Boolean(outer && outer.scrollTop > 0),
     tableMoved: body.scrollTop > 0,
-    visible,
-    gap: visible ? Math.round(gap) : null
+    ...position(top, bottom)
   };
+  return measureBody ? { ...observation, body: position(bodyTop, bodyBounds.bottom) } : observation;
 }

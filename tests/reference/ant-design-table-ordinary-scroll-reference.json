@@ -115,6 +115,94 @@
         "visible": true,
         "gap": 11
       }
+    },
+    "bounded-page": {
+      "before": {
+        "pageMoved": false,
+        "ancestorMoved": false,
+        "tableMoved": false,
+        "visible": false,
+        "gap": null,
+        "body": {
+          "visible": false,
+          "gap": null
+        }
+      },
+      "after": {
+        "pageMoved": true,
+        "ancestorMoved": false,
+        "tableMoved": true,
+        "visible": true,
+        "gap": 9,
+        "body": {
+          "visible": true,
+          "gap": 9
+        }
+      }
+    },
+    "bounded-ancestor": {
+      "before": {
+        "pageMoved": false,
+        "ancestorMoved": false,
+        "tableMoved": false,
+        "visible": false,
+        "gap": null,
+        "body": {
+          "visible": false,
+          "gap": null
+        }
+      },
+      "after": {
+        "pageMoved": false,
+        "ancestorMoved": true,
+        "tableMoved": true,
+        "visible": true,
+        "gap": 11,
+        "body": {
+          "visible": true,
+          "gap": 11
+        }
+      }
+    },
+    "bounded-visible": {
+      "before": {
+        "pageMoved": false,
+        "ancestorMoved": false,
+        "tableMoved": false,
+        "visible": false,
+        "gap": null
+      },
+      "after": {
+        "pageMoved": false,
+        "ancestorMoved": false,
+        "tableMoved": true,
+        "visible": true,
+        "gap": 0
+      }
+    },
+    "bounded-start": {
+      "before": {
+        "pageMoved": false,
+        "ancestorMoved": false,
+        "tableMoved": false,
+        "visible": false,
+        "gap": null,
+        "body": {
+          "visible": false,
+          "gap": null
+        }
+      },
+      "after": {
+        "pageMoved": true,
+        "ancestorMoved": false,
+        "tableMoved": true,
+        "visible": true,
+        "gap": 0,
+        "body": {
+          "visible": true,
+          "gap": 0
+        }
+      }
     }
   }
 }
