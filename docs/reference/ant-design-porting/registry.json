@@ -6657,10 +6657,12 @@
             "tests/browser/fixtures/AutoCompleteMultilinePasteFixture.svelte",
             "tests/browser/fixtures/ant-design-auto-complete-multiline-paste-capture.mjs",
             "tests/reference/ant-design-auto-complete-multiline-paste-reference.json",
+            "tests/reference/ant-design-select-paste-cancellation-reference.json",
             "tests/browser/auto-complete/auto-complete-multiline-paste.spec.ts",
+            "tests/browser/select/select-paste-cancellation.spec.ts",
             "docs/reference/components/auto-complete.md"
           ],
-          "note": "Two identical runs of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover the default editor, children, and components.input. Clipboard line breaks reach the query callbacks while the value remains one string. The tokenizer runs before query publication, skips composing input, and receives an empty query when clearing. A synchronous owner update inside the tokenizer leaves the in-flight change and search listeners in place. The subsequent open request observes the new listener. In the pinned build, canceling paste in either the authored editor or its ancestor can restore canceled clipboard text on the next ordinary edit. Svelte honors cancellation in both cases."
+          "note": "Two identical runs of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover the default editor, children, and components.input. Clipboard line breaks reach the query callbacks while the value remains one string. The tokenizer runs before query publication, skips composing input, and receives an empty query when clearing. A synchronous owner update inside the tokenizer leaves the in-flight change and search listeners in place. The subsequent open request observes the new listener. In the pinned build, canceling paste in either the authored editor or its ancestor can restore canceled clipboard text on the next ordinary edit. Svelte honors cancellation in both cases. The shared clipboard measurements cover input replacement among repeated text, literal dollar sequences, and browser-normalized textarea values."
         },
         {
           "id": "keyboard-dispatch",
@@ -7987,11 +7989,12 @@
             "tests/reference/ant-design-cascader-token-search-observation.json",
             "tests/reference/ant-design-select-paste-cancellation-reference.json",
             "tests/browser/cascader/cascader-token-search.spec.ts",
+            "tests/browser/select/select-paste-cancellation.spec.ts",
             "tests/package/cascader/cascader-token-search.ssr.test.ts",
             "tests/package/cascader/cascader-settings.types.ts",
             "docs/reference/components/cascader.md"
           ],
-          "note": "Two repeatable captures per implementation cover single and multiple selectors, function splitting and its empty client pass, IME, newline paste into the default input and a textarea, maxCount, and owner-controlled search. At a split the query clears without changing the selected paths, search reports the empty query before dismissal, and the editor retains focus. A newer opening request or the field unmount supersedes a pending close. The package consumes the prop without writing it into SSR attributes or running the splitter on the server. Ancestor paste cancellation is verified in Select's paste-cancellation feature."
+          "note": "Two repeatable captures per implementation cover single and multiple selectors, function splitting and its empty client pass, IME, newline paste into the default input and a textarea, maxCount, and owner-controlled search. At a split the query clears without changing the selected paths, search reports the empty query before dismissal, and the editor retains focus. A newer opening request or the field unmount supersedes a pending close. The package consumes the prop without writing it into SSR attributes or running the splitter on the server. Clipboard cancellation, repeated text, and literal dollar sequences are verified in Select's paste-cancellation feature."
         },
         {
           "id": "query-callback-owner",
@@ -15745,7 +15748,7 @@
         },
         {
           "id": "paste-cancellation",
-          "title": "Clipboard cancellation before subsequent search input",
+          "title": "Clipboard insertion ranges and cancellation",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -15753,10 +15756,11 @@
             "tests/browser/fixtures/SelectPasteCancellationFixture.svelte",
             "tests/browser/fixtures/ant-design-select-paste-cancellation-capture.mjs",
             "tests/reference/ant-design-select-paste-cancellation-reference.json",
+            "tests/browser/select/select-paste-cancellation-driver.ts",
             "tests/browser/select/select-paste-cancellation.spec.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Two identical captures of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover accepted paste and cancellation by an ancestor in Select, Cascader and TreeSelect. With clipboard alpha CRLF beta LF, cancel paste and enter alpha beta. The pinned build restores canceled clipboard line breaks in the next tokenizer and search callbacks, and the input displays alphabeta. Svelte keeps the ordinary alpha beta edit. Accepted pastes preserve raw line breaks in callbacks. The shared cancellation check also serves AutoComplete's previously verified clipboard path."
+          "note": "Two identical captures of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover accepted and canceled paste in Select, Cascader, TreeSelect, and AutoComplete. The published selectors can reuse bytes from a canceled paste or beforeinput, restore line breaks at an earlier identical substring, and expand the dollar-ampersand replacement pattern in clipboard text. The raw reference includes the existing six cases and thirteen insertion profiles. Svelte restores literal bytes at the accepted input range and uses the accepted editor text for a truncated paste. Browser-normalized textarea line endings pass through unchanged. A programmatic input can confirm its insertion against the preceding selection and surrounding text. Svelte processes an accepted newline-only input at its caret. React emits the clipboard event alone in that profile."
         },
         {
           "id": "max-count",
@@ -20726,6 +20730,7 @@
             "tests/browser/fixtures/TreeSelectTokenFixtures.svelte",
             "tests/browser/fixtures/ant-design-tree-select-token-reference.json",
             "tests/reference/ant-design-select-paste-cancellation-reference.json",
+            "tests/browser/select/select-paste-cancellation.spec.ts",
             "tests/browser/tree-select-token-metrics.ts",
             "tests/browser/tree-select/tree-select-token.spec.ts",
             "tests/package/tree-select/tree-select-token.ssr.test.ts",

@@ -67,7 +67,7 @@
   import { getVisibleTags } from '../select/select-tag-overflow.engine';
   import { isSelectCountReached } from '../select/select.engine';
   import {
-    captureSelectEditorPaste, restoreSelectPastedText, selectEditorPasteText,
+    captureSelectEditorPaste, readSelectEditorText,
     splitSelectTokens, type SelectEditorPaste
   } from '../select/select-token.engine';
   import {
@@ -965,8 +965,8 @@
 
   function rememberEditorPaste(event: ClipboardEvent) {
     const input = editor;
-    if (input && acceptsInputEvent(event)) {
-      const paste = captureSelectEditorPaste(event);
+    if (input && isEditable(input) && acceptsInputEvent(event)) {
+      const paste = captureSelectEditorPaste(event, input);
       if (paste) editorPastes.set(input, paste);
       else editorPastes.delete(input);
     }
@@ -980,8 +980,7 @@
 
     const paste = editorPastes.get(input);
     editorPastes.delete(input);
-    const pastedText = selectEditorPasteText(paste);
-    return restoreSelectPastedText(input.value, pastedText, tokenSeparators);
+    return readSelectEditorText(input, event, paste, tokenSeparators);
   }
 
   function searchFromEditor(input: HTMLInputElement | HTMLTextAreaElement, event: Event) {

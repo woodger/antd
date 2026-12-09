@@ -106,8 +106,10 @@ the full query before the change and search callbacks and an empty query on
 clear. AutoComplete skips the function during IME composition and keeps a single
 string. When a custom editor supplies its own paste handler, call
 `control.attributes.onpaste?.(event)` after that handler. Canceling the event
-discards the clipboard text for subsequent edits.
-[Clipboard measurements](../../../tests/reference/ant-design-auto-complete-multiline-paste-reference.json)
+or its `beforeinput` discards the clipboard text for subsequent edits. A
+single-line editor restores literal text at the insertion range, and a
+textarea uses its LF-normalized value.
+[Clipboard measurements](../../../tests/reference/ant-design-auto-complete-multiline-paste-reference.json) · [Insertion measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
 
 `popupMatchSelectWidth` accepts a boolean or number. Omitted and undefined
 values inherit `ConfigProvider.popupMatchSelectWidth`. ListHeight limits the viewport and

@@ -85,7 +85,7 @@
   import { connectTreeSelectComponentOverflow } from '../tree-select/tree-select-component-overflow.dom';
   import type { TreeSelectComponentOverflowLayout } from '../tree-select/tree-select-component-overflow.engine';
   import {
-    captureSelectEditorPaste, resolveSelectTokenOptions, selectEditorPasteText,
+    captureSelectEditorPaste, readSelectEditorText, resolveSelectTokenOptions,
     selectUsesNewlineTokens, splitSelectTokens, type SelectEditorPaste
   } from './select-token.engine';
   import SelectComponent from './SelectComponent.svelte';
@@ -2299,13 +2299,7 @@
       return;
     }
 
-    let next = input.value;
-    const pastedText = selectEditorPasteText(editorPaste);
-    if (pastedText && /[\r\n]/.test(pastedText)) {
-      const normalized = pastedText.replace(/[\r\n]+$/, '')
-        .replace(/\r\n/g, ' ').replace(/[\r\n]/g, ' ');
-      next = next.replace(normalized, pastedText);
-    }
+    const next = readSelectEditorText(input, event, editorPaste, tokenSeparators);
     editorPaste = undefined;
     updateSearch(next, input);
   }
@@ -2314,7 +2308,7 @@
     onpaste?.call(event.currentTarget, event);
     const tokenWithEnter = selectUsesNewlineTokens(tokenSeparators);
     const acceptsPaste = !event.defaultPrevented && multiple && tokenWithEnter;
-    editorPaste = acceptsPaste ? captureSelectEditorPaste(event) : undefined;
+    editorPaste = acceptsPaste ? captureSelectEditorPaste(event, event.currentTarget) : undefined;
   }
 
   function handleCompositionStart(

@@ -1,21 +1,28 @@
-// Disassembles text dividers Select and compares the received words with the permissible values.
+// Restores accepted clipboard text and matches query tokens to Select options.
 import type { SelectTokenSeparators } from './select.types';
 import type { SelectDataFields, SelectDataMaps, SelectDataValue } from './select-data.types';
 
 export interface SelectEditorPaste {
   event: ClipboardEvent;
+  editor: HTMLInputElement | HTMLTextAreaElement;
   text: string;
+  selection?: { before: string; after: string; };
 }
 
-/** Copies clipboard text during dispatch for the input event that follows. */
-export function captureSelectEditorPaste(event: ClipboardEvent): SelectEditorPaste | undefined {
+/** Captures multiline clipboard text and the range available to authored input events. */
+export function captureSelectEditorPaste(
+  event: ClipboardEvent,
+  editor: HTMLInputElement | HTMLTextAreaElement
+): SelectEditorPaste | undefined {
   const text = event.defaultPrevented ? undefined : event.clipboardData?.getData('text');
-  return text ? { event, text } : undefined;
-}
+  if (!text || !/[\r\n]/.test(text)) {
+    return;
+  }
 
-/** Checks for cancellation by an ancestor after the editor's paste handler returned. */
-export function selectEditorPasteText(paste?: SelectEditorPaste) {
-  return paste && !paste.event.defaultPrevented ? paste.text : undefined;
+  const { selectionStart, selectionEnd, value } = editor;
+  const selection = typeof selectionStart === 'number' && typeof selectionEnd === 'number'
+    ? { before: value.slice(0, selectionStart), after: value.slice(selectionEnd) } : undefined;
+  return { event, editor, text, selection };
 }
 
 /** A function may split a newline even when the separator list is unknown. */
@@ -24,17 +31,47 @@ export function selectUsesNewlineTokens(separators?: SelectTokenSeparators) {
     || Boolean(separators?.some(token => token === '\n' || token === '\r\n'));
 }
 
-/** Restore the pasted substring before splitting browser-normalized input. */
-export function restoreSelectPastedText(
-  text: string,
-  pasted: string | undefined,
+/** Restores the clipboard bytes at the actual single-line insertion boundary. */
+export function readSelectEditorText(
+  editor: HTMLInputElement | HTMLTextAreaElement,
+  event: Event,
+  paste: SelectEditorPaste | undefined,
   separators?: SelectTokenSeparators
 ) {
-  if (!pasted || !selectUsesNewlineTokens(separators) || !/[\r\n]/.test(pasted)) {
+  const text = editor.value;
+  if (!paste || paste.editor !== editor || paste.event.defaultPrevented
+    || editor.localName === 'textarea' || !selectUsesNewlineTokens(separators)) {
     return text;
   }
-  const normalized = pasted.replace(/[\r\n]+$/, '').replace(/\r\n/g, ' ').replace(/[\r\n]/g, ' ');
-  return text.replace(normalized, pasted);
+
+  const inputType = 'inputType' in event ? event.inputType : undefined;
+  const pasteInput = inputType === 'insertFromPaste';
+  const clipboard = paste.text;
+  const normalized = clipboard.replace(/[\r\n]+$/, '').replace(/\r\n/g, ' ').replace(/[\r\n]/g, ' ');
+  if (!event.isTrusted && (pasteInput || !paste.event.isTrusted && !inputType)) {
+    // A programmatic edit can confirm the replacement with the original surrounding text.
+    const range = paste.selection;
+    return range && text === range.before + normalized + range.after
+      ? range.before + clipboard + range.after : text;
+  }
+
+  // An authored clipboard event can be followed by a normal browser text insertion.
+  const authoredPasteInput = !paste.event.isTrusted && inputType === 'insertText';
+  // A canceled native paste can leave its clipboard record without an insertion.
+  if (!(pasteInput || authoredPasteInput) || !('data' in event) || (event.data ?? '') !== normalized) {
+    return text;
+  }
+
+  const end = editor.selectionEnd;
+  if (typeof end !== 'number') {
+    return text;
+  }
+  const start = end - normalized.length;
+  if (start < 0 || text.slice(start, end) !== normalized) {
+    return text;
+  }
+
+  return text.slice(0, start) + clipboard + text.slice(end);
 }
 
 /** @rc-component/select 1.10.1; MIT, see vendor/LICENSE.rc-select. */

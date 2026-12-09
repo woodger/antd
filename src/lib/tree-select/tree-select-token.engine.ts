@@ -6,11 +6,6 @@ import type { SelectTokenSeparators } from '../select/select.types';
 /** TreeSelect tokenization affects search and visibility; it does not select nodes. */
 export type TreeSelectTokenSeparators = SelectTokenSeparators;
 
-export {
-  restoreSelectPastedText as treeSelectPastedSearch,
-  selectUsesNewlineTokens as treeSelectTokenWithEnter
-} from '../select/select-token.engine';
-
 // Cleans the result when partitioned and informs whether a onSearch notification is required.
 export function treeSelectTokenSearch(text: string, options: {
   previousSearch: string;

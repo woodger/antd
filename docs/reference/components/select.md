@@ -1143,8 +1143,11 @@ preceding draft.
 [React callback measurements](../../../tests/reference/ant-design-select-token-owner-reference.json)
 
 Native paste and composition handlers retain the input receiver and
-`preventDefault`. A paste canceled by an ancestor discards the clipboard text
-before the next edit. [Clipboard cancellation measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
+`preventDefault`. A multiline paste restores literal text and line breaks at
+the browser's insertion range. Textareas use the browser's LF-normalized value.
+When `maxlength` truncates a paste, the query uses the text accepted by the
+browser. Canceling paste or its `beforeinput` leaves the next edit independent.
+[React clipboard measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
 
 Svelte corrects two recorded upstream cases:
 multiple skips disabled options and tags skips implicit

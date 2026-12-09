@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { treeSelectPastedSearch, treeSelectTokenSearch,
-  treeSelectTokenWithEnter } from './tree-select-token.engine';
+import { selectUsesNewlineTokens } from '../select/select-token.engine';
+import { treeSelectTokenSearch } from './tree-select-token.engine';
 
 describe('TreeSelect search tokenization', () => {
   it('clears search and closes after matching delimiters without selecting values', () => {
@@ -46,12 +46,11 @@ describe('TreeSelect search tokenization', () => {
     expect(separators).toHaveBeenCalledWith('');
   });
 
-  it('restores raw newlines only for tokenWithEnter and consumes the complete pasted substring', () => {
-    expect(treeSelectTokenWithEnter(['\r'])).toBe(false);
-    expect(treeSelectTokenWithEnter(['\n'])).toBe(true);
-    expect(treeSelectTokenWithEnter(value => [value])).toBe(true);
-    expect(treeSelectPastedSearch('left a b right', 'a\r\nb', ['\r\n'])).toBe('left a\r\nb right');
-    expect(treeSelectPastedSearch('a b', 'a\nb', [','])).toBe('a b');
-    expect(treeSelectPastedSearch('a', 'a\n', ['\n'])).toBe('a\n');
+  it('enables restoration for newline delimiters and separator functions', () => {
+    expect(selectUsesNewlineTokens(['\r'])).toBe(false);
+    expect(selectUsesNewlineTokens([','])).toBe(false);
+    expect(selectUsesNewlineTokens(['\n'])).toBe(true);
+    expect(selectUsesNewlineTokens(['\r\n'])).toBe(true);
+    expect(selectUsesNewlineTokens(value => [value])).toBe(true);
   });
 });

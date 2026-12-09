@@ -128,8 +128,9 @@ normalized by the editor. In single mode, a splitter also receives
 the empty query during the initial client search pass and when the
 popup closes. [React and Svelte measurements](../../../tests/reference/ant-design-cascader-token-search-observation.json)
 
-Canceling paste on the editor or an ancestor discards the clipboard text
-before the next edit. [Clipboard cancellation measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
+Clipboard text is restored at the insertion range. Canceling paste or
+its `beforeinput` leaves the next edit independent.
+[Select clipboard handling](select.md#input-separators) · [React measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
 
 In `multiple` mode, `maxCount` blocks new editor input at the count of
 selected paths after `showCheckedStrategy`, including missing paths.

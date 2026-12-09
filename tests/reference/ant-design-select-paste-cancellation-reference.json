@@ -197,5 +197,258 @@
       },
       "after": null
     }
+  ],
+  "insertions": [
+    {
+      "id": "select-repeated",
+      "value": "alphabeta | alpha beta tail",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "alpha\r\nbeta\n"
+        ],
+        [
+          "tokenize",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ],
+        [
+          "search",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ]
+      ]
+    },
+    {
+      "id": "select-literal",
+      "value": "pre $& betabeta post",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "$&\nbeta"
+        ],
+        [
+          "tokenize",
+          "pre $& beta\nbeta post"
+        ],
+        [
+          "search",
+          "pre $& beta\nbeta post"
+        ]
+      ]
+    },
+    {
+      "id": "cascader-repeated",
+      "value": "alphabeta | alpha beta tail",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "alpha\r\nbeta\n"
+        ],
+        [
+          "tokenize",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ],
+        [
+          "search",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ]
+      ]
+    },
+    {
+      "id": "cascader-literal",
+      "value": "pre $& betabeta post",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "$&\nbeta"
+        ],
+        [
+          "tokenize",
+          "pre $& beta\nbeta post"
+        ],
+        [
+          "search",
+          "pre $& beta\nbeta post"
+        ]
+      ]
+    },
+    {
+      "id": "tree-select-repeated",
+      "value": "alphabeta | alpha beta tail",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "alpha\r\nbeta\n"
+        ],
+        [
+          "tokenize",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ],
+        [
+          "search",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ]
+      ]
+    },
+    {
+      "id": "tree-select-literal",
+      "value": "pre $& betabeta post",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "$&\nbeta"
+        ],
+        [
+          "tokenize",
+          "pre $& beta\nbeta post"
+        ],
+        [
+          "search",
+          "pre $& beta\nbeta post"
+        ]
+      ]
+    },
+    {
+      "id": "auto-complete-repeated",
+      "value": "alphabeta | alpha beta tail",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "alpha\r\nbeta\n"
+        ],
+        [
+          "tokenize",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ],
+        [
+          "change",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ],
+        [
+          "search",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ]
+      ]
+    },
+    {
+      "id": "auto-complete-literal",
+      "value": "pre $& betabeta post",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "$&\nbeta"
+        ],
+        [
+          "tokenize",
+          "pre $& beta\nbeta post"
+        ],
+        [
+          "change",
+          "pre $& beta\nbeta post"
+        ],
+        [
+          "search",
+          "pre $& beta\nbeta post"
+        ]
+      ]
+    },
+    {
+      "id": "textarea-repeated",
+      "value": "alpha\nbeta\n | alpha\nbeta\ntail",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "alpha\r\nbeta\n"
+        ],
+        [
+          "tokenize",
+          "alpha\r\nbeta\n | alpha\nbeta\ntail"
+        ],
+        [
+          "change",
+          "alpha\r\nbeta\n | alpha\nbeta\ntail"
+        ],
+        [
+          "search",
+          "alpha\r\nbeta\n | alpha\nbeta\ntail"
+        ]
+      ]
+    },
+    {
+      "id": "truncated-input",
+      "value": "a b",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "a\nbcd"
+        ],
+        [
+          "tokenize",
+          "a b"
+        ],
+        [
+          "search",
+          "a b"
+        ]
+      ]
+    },
+    {
+      "id": "beforeinput-canceled",
+      "value": "alphabeta | alpha beta",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "alpha\nbeta"
+        ],
+        [
+          "tokenize",
+          "alpha\nbeta | alpha beta"
+        ],
+        [
+          "search",
+          "alpha\nbeta | alpha beta"
+        ]
+      ]
+    },
+    {
+      "id": "newline-only",
+      "value": "left | right",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "\n\n"
+        ]
+      ]
+    },
+    {
+      "id": "authored-input-event",
+      "value": "alphabeta | alpha beta tail",
+      "focused": true,
+      "events": [
+        [
+          "paste",
+          "alpha\r\nbeta\n"
+        ],
+        [
+          "tokenize",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ],
+        [
+          "search",
+          "alpha\r\nbeta\n | alpha beta tail"
+        ]
+      ]
+    }
   ]
 }

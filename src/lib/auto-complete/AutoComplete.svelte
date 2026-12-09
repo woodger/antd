@@ -30,7 +30,7 @@
   } from '../select/select-data.engine';
   import type { SelectDataRow } from '../select/select-data.types';
   import {
-    captureSelectEditorPaste, restoreSelectPastedText, selectEditorPasteText, type SelectEditorPaste
+    captureSelectEditorPaste, readSelectEditorText, type SelectEditorPaste
   } from '../select/select-token.engine';
   import { selectValueTitle } from '../select/select-value.engine';
   import {
@@ -821,8 +821,7 @@
     const separators = tokenSeparators;
     const paste = editorPastes.get(input);
     editorPastes.delete(input);
-    const pastedText = selectEditorPasteText(paste);
-    const next = restoreSelectPastedText(input.value, pastedText, separators);
+    const next = readSelectEditorText(input, event, paste, separators);
 
     keyboardPreview = undefined;
     const search = searchConfig;
@@ -1377,11 +1376,11 @@
       target as HTMLInputElement,
       event as ClipboardEvent & { currentTarget: EventTarget & HTMLInputElement }
     );
-    if (!target || componentDestroyed) {
+    if (componentDestroyed || !(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) {
       return;
     }
 
-    const paste = captureSelectEditorPaste(event);
+    const paste = captureSelectEditorPaste(event, target);
     if (paste) editorPastes.set(target, paste);
     else editorPastes.delete(target);
   }
