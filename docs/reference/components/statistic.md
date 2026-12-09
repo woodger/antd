@@ -117,6 +117,11 @@ exceed 24.
 Display clamps the difference to zero, and onChange(number) gets the original
 signed difference on each tick. Countdown calls onFinish once on the first
 tick strictly after the target and stops. Exact equality leaves it running.
+Each tick uses the `onChange` and `onFinish` listeners in effect when it starts.
+Changing listeners inside `onChange` takes effect on the next tick. Replacing
+the deadline or removing the timer cancels completion for the retired run.
+[Countdown callback measurements](../../../tests/reference/ant-design-statistic-timer-owner-reference.json)
+
 Countup skips onFinish. Value or type changes restart the interval. Format and
 callback changes do not require a restart. Loading hides the value and keeps
 the timer running. Unmount clears the interval. Late callbacks from canceled

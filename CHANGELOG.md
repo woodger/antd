@@ -76,6 +76,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the countdown tick's original `onFinish` when its `onChange` replaces callbacks.
 - Keep the initiating Mentions validation and search callbacks through synchronous owner updates.
 - Keep the activated Anchor link's destination and history method through synchronous callbacks.
 - Preserve the highlighted Mentions option when a key handler replaces the suggestions during Enter.

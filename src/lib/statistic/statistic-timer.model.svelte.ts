@@ -48,14 +48,17 @@ export function createStatisticTimerModel(
         const target = targetDate.getTime();
         const down = request.type === 'countdown';
         now = time;
-        callbacks().onChange?.(down ? target - time : time - target);
-        // Callback can change the target or remove the component to onFinish.
+
+        const listeners = callbacks();
+        listeners.onChange?.(down ? target - time : time - target);
+
+        // A synchronous deadline change or unmount retires this run before it can finish.
         if (!run.active || read() !== request) {
           return;
         }
         if (down && target < time) {
           stop(run);
-          callbacks().onFinish?.();
+          listeners.onFinish?.();
         }
       }, 1000 / 60);
       return () => stop(run);

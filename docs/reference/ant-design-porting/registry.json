@@ -27317,6 +27317,21 @@
           "note": "Актуальный StatisticTimer с обязательным type=countup/countdown; deprecated StatisticCountdown удалён. SSR выводит -, время форматируется фиксированными единицами; onChange получает знаковый остаток, onFinish только после deadline. При отсутствующем value отображение использует default=0 из Statistic, callbacks — исходную цель и NaN."
         },
         {
+          "id": "timer-callback-owner",
+          "title": "Statistic.Timer callback ownership at the countdown deadline",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/statistic/statistic-timer.model.svelte.ts",
+            "tests/browser/fixtures/StatisticTimerOwnerFixture.svelte",
+            "tests/browser/fixtures/ant-design-statistic-timer-owner-capture.mjs",
+            "tests/reference/ant-design-statistic-timer-owner-reference.json",
+            "tests/browser/statistic/statistic-timer-owner.spec.ts",
+            "docs/reference/components/statistic.md"
+          ],
+          "note": "Two identical Ant Design React 6.6.8 captures at 984592267de88fbf9cdaecc96a56629e721c709d use a deterministic clock. Replacing, removing or adding onFinish during the final onChange keeps the listener from the start of the tick. An earlier listener update applies to subsequent ticks. The pinned React build reports the original onFinish even when onChange moves the deadline or unmounts the timer. Svelte retains cancellation for those retired runs and finishes a replacement deadline once."
+        },
+        {
           "id": "component-theme-tokens",
           "title": "TitleFontSize/contentFontSize для Statistic и обоих режимов Timer",
           "state": "supported",

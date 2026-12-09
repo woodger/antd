@@ -935,6 +935,11 @@
     "root": "statistic-timer-fixture"
   },
   {
+    "id": "statistic-timer-owner",
+    "module": "./StatisticTimerOwnerFixture.svelte",
+    "root": "timer-owner-fixture"
+  },
+  {
     "id": "segmented",
     "module": "./SegmentedFixtures.svelte",
     "root": "segmented-fixture"
