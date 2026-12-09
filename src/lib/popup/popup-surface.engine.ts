@@ -1,6 +1,7 @@
 import { captureRenderContent, isContentRenderer } from '../render-content.engine';
 import type { PopupSurfaceOverrides } from './popup-surface.types';
 import type { RenderEmptyContent } from '../types';
+import type { PopupSourceAlign } from './popup-position.engine';
 
 /** An authored body can be present even when it renders no content. */
 export interface PopupBodyOverride {
@@ -36,6 +37,20 @@ export function capturePopupBodyOverride(body: PopupBodyOverride | undefined) {
   return body && { content: captureRenderContent(body.content) };
 }
 
+/** Selects the trigger's placement and alignment independently of the component defaults. */
+export function resolvePopupAlignmentOverrides(
+  props: PopupSurfaceOverrides | undefined,
+  align: PopupSourceAlign | undefined
+) {
+  const placementOverride = props !== undefined && Object.hasOwn(props, 'popupPlacement');
+  const alignOverride = props !== undefined && Object.hasOwn(props, 'popupAlign');
+  return {
+    placementName: placementOverride ? props.popupPlacement ?? null : undefined,
+    align: alignOverride ? props.popupAlign : align,
+    direct: placementOverride || alignOverride
+  };
+}
+
 /** Copies authored overrides so a delegate preserves the difference between a clear and omission. */
 export function getPopupSurfaceOverrides(props?: PopupSurfaceOverrides): PopupSurfaceOverrides {
   if (!props) {
@@ -50,6 +65,8 @@ export function getPopupSurfaceOverrides(props?: PopupSurfaceOverrides): PopupSu
     ...(Object.hasOwn(props, 'uniqueContainerStyle')
       ? { uniqueContainerStyle: props.uniqueContainerStyle } : {}),
     ...(hasPopupBodyOverride(props) ? { popup: props.popup } : {}),
-    ...(Object.hasOwn(props, 'popupMotion') ? { popupMotion: props.popupMotion } : {})
+    ...(Object.hasOwn(props, 'popupMotion') ? { popupMotion: props.popupMotion } : {}),
+    ...(Object.hasOwn(props, 'popupPlacement') ? { popupPlacement: props.popupPlacement } : {}),
+    ...(Object.hasOwn(props, 'popupAlign') ? { popupAlign: props.popupAlign } : {})
   };
 }

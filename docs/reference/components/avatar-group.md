@@ -99,6 +99,9 @@ the group popover class. The defaults are hover and click at `top`.
 resolved placement. [Alignment classes](tooltip.md#classes-from-alignment)
 `max.popover.stretch` measures the overflow trigger.
 [Sizing rules](tooltip.md#size-from-the-trigger)
+`max.popover.popupPlacement` and `popupAlign` override the overflow panel's
+placement and alignment. [Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
+
 Use `max.popover.unique` to opt in to `Tooltip.UniqueProvider`.
 Its background accepts `uniqueContainerClassName` and `uniqueContainerStyle`.
 [Shared background overrides](tooltip.md#direct-shared-background-overrides)

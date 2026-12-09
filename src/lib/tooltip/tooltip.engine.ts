@@ -66,6 +66,8 @@ export interface TooltipPositionContext {
   flips?: Readonly<PopupFlipCache>;
   scrollRegion?: TooltipRect;
   source?: TooltipSourcePlacement;
+  /** A direct placement key. Null skips the placement entry and uses the alignment alone. */
+  placementName?: string | null;
   align?: PopupSourceAlign;
   builtinPlacements?: Readonly<Record<string, PopupSourceAlign>>;
   alignPoint?: boolean;
@@ -140,7 +142,8 @@ export function usesConfiguredTooltipGeometry(
   autoAdjustOverflow: TooltipPositionOptions['autoAdjustOverflow'],
   context?: TooltipPositionContext
 ) {
-  return Boolean(context?.source || context?.align || context?.builtinPlacements)
+  return context?.placementName !== undefined
+    || Boolean(context?.source || context?.align || context?.builtinPlacements)
     || typeof autoAdjustOverflow === 'object';
 }
 
@@ -154,12 +157,14 @@ export function getTooltipSourceAlignment(
   const { placement, autoAdjustOverflow, gap = 8 } = options;
   const placements = context.builtinPlacements
     || getTooltipDefaultPlacements(context.source, autoAdjustOverflow, gap);
+  const placementName = context.placementName === undefined ? placement : context.placementName;
+  const preset = placementName === null ? undefined : placements[placementName];
 
   return getPopupPosition({
     ...geometry,
     target: { left: anchor.x, top: anchor.y, width: anchor.width, height: anchor.height },
     placements,
-    align: { ...placements[placement], ...context.align },
+    align: { ...preset, ...context.align },
     alignPoint: context.alignPoint,
     flips: context.flips
   });
@@ -189,14 +194,15 @@ export function getTooltipAlignedPosition(
   placement: TooltipPlacement,
   context: TooltipPositionContext
 ): TooltipPosition {
+  const exposeAlignment = context.placementName !== undefined
+    || Boolean(context.align || context.builtinPlacements);
   return {
     ...insets,
-    placement: (context.align || context.builtinPlacements
-      ? result.placement || placement : result.placement) as TooltipPlacement,
+    placement: (exposeAlignment ? result.placement || placement : result.placement) as TooltipPlacement,
     arrowX: result.arrowX,
     arrowY: result.arrowY,
     flips: result.flips,
-    ...(context.align || context.builtinPlacements ? {
+    ...(exposeAlignment ? {
       sourceAlign: result.align,
       alignedPlacement: result.placement
     } : {})

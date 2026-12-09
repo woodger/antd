@@ -185,6 +185,9 @@ Tooltip alignment result. [Alignment classes](tooltip.md#classes-from-alignment)
 `ellipsis.tooltip.stretch` measures the truncated element.
 [Sizing rules](tooltip.md#size-from-the-trigger)
 
+`ellipsis.tooltip.popupPlacement` and `popupAlign` override the ellipsis
+tooltip's placement and alignment. [Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
+
 `ellipsis.tooltip.popupClassName` and `popupStyle` replace the popup root layers.
 [Root override rules](tooltip.md#direct-popup-root-overrides)
 

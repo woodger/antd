@@ -1297,6 +1297,23 @@
             "docs/reference/components/typography.md"
           ],
           "note": "Ellipsis forwards the background class and style after text truncation enables the trigger. The comparison changes and clears both options while preserving body semantics."
+        },
+        {
+          "id": "direct-popup-placement",
+          "title": "Direct Trigger placement and alignment overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-placement-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-placement-reference.json",
+            "tests/browser/popup/direct-placement.spec.ts",
+            "tests/package/popup/direct-placement.ssr.test.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "The ellipsis Tooltip forwards the direct placement and alignment after text truncation is measured. Standalone updates and shared reacquisition are verified with the same text anchor."
         }
       ]
     },
@@ -17519,6 +17536,23 @@
             "docs/reference/components/slider.md"
           ],
           "note": "The handle Tooltip delegates the independent shared background overrides. The pinned trace covers acquisition, omitted and empty options, and the separately styled value body."
+        },
+        {
+          "id": "direct-popup-placement",
+          "title": "Direct Trigger placement and alignment overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-placement-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-placement-reference.json",
+            "tests/browser/popup/direct-placement.spec.ts",
+            "tests/package/popup/direct-placement.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "The Slider tooltip passes each override to the Trigger and measures offsets from the actual handle. Both standalone and shared source traces cover named presets, explicit clears, and reopened alignment."
         }
       ]
     },
@@ -26197,6 +26231,23 @@
             "docs/reference/components/popover.md"
           ],
           "note": "The opt-in shared panel applies background overrides above geometry and phase styles. The pinned trace covers retention and restoration with the card body styled separately."
+        },
+        {
+          "id": "direct-popup-placement",
+          "title": "Direct Trigger placement and alignment overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-placement-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-placement-reference.json",
+            "tests/browser/popup/direct-placement.spec.ts",
+            "tests/package/popup/direct-placement.ssr.test.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "Direct placement and alignment set the geometry of the dialog. The pinned browser comparison covers standalone and shared updates, closer viewport overflow, and independent clearing of each raw option."
         }
       ]
     },
@@ -29741,6 +29792,25 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "The shared owner snapshots each supplied override, including explicit empty values. The comparison covers replacement, property clears, phase style precedence, theme sizing, width and height during owner transfer, and standalone opt-out. Native background offsets resolve within the popover."
+        },
+        {
+          "id": "direct-popup-placement",
+          "title": "Direct Trigger placement and alignment overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "src/lib/tooltip/TooltipUniquePopup.svelte",
+            "src/lib/tooltip/tooltip-unique.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-direct-placement-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-placement-reference.json",
+            "tests/browser/popup/direct-placement.spec.ts",
+            "tests/package/popup/direct-placement.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Direct options independently replace the placement and align inputs. The pinned trace covers unknown or cleared presets, named placements, the measured callback classes, live standalone updates, and shared acquisition and handoff. The default native geometry remains available when direct options are omitted."
         }
       ]
     },
@@ -33692,6 +33762,23 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "Own class and style overrides pass through Popconfirm to its shared Popover background. The confirmation body and root keep their own styling."
+        },
+        {
+          "id": "direct-popup-placement",
+          "title": "Direct Trigger placement and alignment overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-placement-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-placement-reference.json",
+            "tests/browser/popup/direct-placement.spec.ts",
+            "tests/package/popup/direct-placement.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Popconfirm forwards the direct options through Popover. The source comparison covers selected and cleared presets, precedence over align, and reacquisition of shared geometry."
         }
       ]
     },

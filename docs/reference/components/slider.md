@@ -260,6 +260,9 @@ tooltip's resolved placement. [Alignment classes](tooltip.md#classes-from-alignm
 `tooltip.stretch` uses the current handle's dimensions for a standalone
 tooltip, including a pinned range tooltip. [Sizing rules](tooltip.md#size-from-the-trigger)
 
+`tooltip.popupPlacement` and `tooltip.popupAlign` override the handle
+tooltip's placement and alignment. [Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
+
 `tooltip.overlay` accepts content or a `{ render }` producer for single,
 pinned range, and active range tooltips. A truthy overlay replaces the
 formatted value. A formatter that returns the number `0` displays `0`.

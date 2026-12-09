@@ -535,6 +535,23 @@ replacement callback can use that alignment immediately. A shared panel
 acquires the callback when it opens for an owner and applies the result to
 the popup and its shared background. [React comparison](../../../tests/browser/fixtures/ant-design-popup-alignment-class-reference.json)
 
+### Direct placement and alignment
+
+`popupPlacement` selects the placement preset by name. Use a built-in
+name or a key in `builtinPlacements`. This option takes precedence over
+`placement`. An explicit `undefined` or an unknown name skips the preset.
+The remaining alignment defaults to the trigger and popup centers.
+
+`popupAlign` replaces `align` and applies over the selected preset.
+An explicit `undefined` uses the preset's alignment. Omit the direct
+options to use `placement` and `align` again. The placement class
+follows the final alignment, including overflow flips.
+
+A standalone popup responds to changes while open. `Tooltip.UniqueProvider`
+captures the direct options and placement table when the shared panel
+acquires its owner. [React comparison](../../../tests/browser/fixtures/ant-design-direct-placement-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/direct-placement.spec.ts)
+
 ### Size from the trigger
 
 Use `stretch` to set the popup's `width`, `minWidth`, `height`, or `minHeight`

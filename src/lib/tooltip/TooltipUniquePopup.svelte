@@ -35,6 +35,7 @@
 
   const owner = $derived(group.owner);
   const view = $derived(owner?.view);
+  const alignment = $derived(group.alignment ?? view);
   const overrides = $derived(group.surfaceOverrides);
   const bodyOverride = $derived(resolvePopupBodyOverride(overrides, owner !== undefined));
   const hasBackgroundClass = $derived(
@@ -88,16 +89,16 @@
     themeStyle: serializeInlineStyleLayers(rootLayers)
   }));
   const placement = $derived.by(() => {
-    if (view && group.classFromAlignment) {
-      return getPopupPlacement(view.placements, alignmentClass.alignment);
+    if (alignment && group.classFromAlignment) {
+      return getPopupPlacement(alignment.placements, alignmentClass.alignment);
     }
     const position = layout?.owner === owner ? layout?.position : undefined;
-    if (view?.sourceAlign) {
+    if (alignment?.sourceAlign) {
       const align = position?.sourceAlign;
-      return align ? getPopupPlacement(view.placements, align) : undefined;
+      return align ? getPopupPlacement(alignment.placements, align) : undefined;
     }
 
-    return group.open && position ? position.placement : view?.placement;
+    return group.open && position ? position.placement : alignment?.placement;
   });
   const placementClass = $derived(
     view && placement ? `${view.prefix}-placement-${placement}` : undefined
@@ -200,12 +201,13 @@
       return;
     }
 
+    const geometry = group.alignment ?? selected;
     shownOwner = undefined;
     let bounds: DOMRect | undefined;
     // Upstream computes right and bottom coordinates for a separate panel. The shared background
     // moves from its top-left corner and preserves the caller's placements.
     const placements = $derived(Object.fromEntries(
-      Object.entries(selected.placements).map(([key, align]) => [
+      Object.entries(geometry.placements).map(([key, align]) => [
         key, { ...align, dynamicInset: false }
       ])
     ));
@@ -218,10 +220,11 @@
       get mask() { return Boolean(activeMask); },
       // The shared Trigger has no outside-press handler for its mask.
       maskClosable: false,
-      get placement() { return selected.placement; },
+      get placement() { return geometry.placement; },
+      get placementName() { return geometry.placementName; },
       get autoAdjustOverflow() { return selected.autoAdjustOverflow; },
       get sourcePlacement() { return selected.sourcePlacement; },
-      get sourceAlign() { return selected.sourceAlign; },
+      get sourceAlign() { return geometry.sourceAlign; },
       get builtinPlacements() { return placements; },
       gap: () => selected.gap,
       pauseAlignment: () => motion.pauseAlignment || backgroundOnly,

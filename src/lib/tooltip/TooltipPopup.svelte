@@ -42,7 +42,7 @@
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
-  import { capturePopupBodyOverride } from '../popup/popup-surface.engine';
+  import { capturePopupBodyOverride, resolvePopupAlignmentOverrides } from '../popup/popup-surface.engine';
   import { usePopupBodyOverride } from '../popup/popup-surface.model.svelte';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
@@ -116,7 +116,10 @@
   let connection: PopupConnection | undefined;
   let actualPlacement = $state(untrack(() => placement));
   let actualPosition = $state.raw<TooltipPosition>();
-  let resolvedAlign = $derived(align ?? semanticProps?.align);
+  const surfaceOptions = $derived(grouped ? group?.surfaceOverrides : semanticProps);
+  const popupAlignment = $derived(resolvePopupAlignmentOverrides(
+    surfaceOptions, align ?? semanticProps?.align
+  ));
   let configuredPlacements = $derived(builtinPlacements ?? semanticProps?.builtinPlacements);
   let configuredContainer = $derived(
     getPopupContainer || semanticProps?.getTooltipContainer || config.getPopupContainer
@@ -127,7 +130,9 @@
   let alignCallback = $derived(onPopupAlign ?? semanticProps?.onPopupAlign);
   const classResolver = $derived(semanticProps?.getPopupClassNameFromAlign);
   const pointAlignment = $derived(Boolean((alignPoint ?? semanticProps?.alignPoint) && !grouped));
-  let explicitGeometry = $derived(Boolean(resolvedAlign || configuredPlacements));
+  let explicitGeometry = $derived(Boolean(
+    popupAlignment.direct || popupAlignment.align || configuredPlacements
+  ));
   const hasAlignmentCallback = $derived(Boolean(alignCallback || classResolver));
   let customPosition = $derived(pointAlignment || explicitGeometry || hasAlignmentCallback);
   let arrowConfig = $derived(getTooltipArrow(arrow, config.tooltip?.arrow));
@@ -171,9 +176,10 @@
     destroyOnHidden: destroy,
     builtinPlacements: resolvedPlacements
   });
-  const alignmentClass = usePopupAlignmentClass(
-    () => classResolver, () => resolvedPlacements[placement]
-  );
+  const alignmentClass = usePopupAlignmentClass(() => classResolver, () => {
+    const name = popupAlignment.placementName;
+    return name === null ? undefined : resolvedPlacements[name ?? placement];
+  });
   let classPlacement = $derived.by(() => {
     if (classResolver) {
       return getPopupPlacement(resolvedPlacements, alignmentClass.alignment, pointAlignment);
@@ -198,7 +204,6 @@
   ));
   let colorInfo = $derived(getTooltipColor(color, prefix));
   // Trigger overrides replace the authored root even when the supplied value is empty.
-  const surfaceOptions = $derived(grouped ? group?.surfaceOverrides : semanticProps);
   const hasClassOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupClassName'));
   const hasStyleOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupStyle'));
   const stretch = usePopupStretch(
@@ -291,7 +296,8 @@
         return sourceGeometry
           ? getTooltipPlacementConfig(arrowConfig, designTokens.state.token) : undefined;
       },
-      get sourceAlign() { return explicitGeometry ? resolvedAlign ?? {} : undefined; },
+      get placementName() { return popupAlignment.placementName; },
+      get sourceAlign() { return explicitGeometry ? popupAlignment.align ?? {} : undefined; },
       get placements() { return resolvedPlacements; },
       get classFromAlignment() { return classResolver; },
       get surfaceOverrides() { return semanticProps; },
@@ -430,7 +436,8 @@
         return sourcePlacement
           ? getTooltipPlacementConfig(arrowConfig, designTokens.state.token) : undefined;
       },
-      get sourceAlign() { return customPosition ? resolvedAlign ?? {} : undefined; },
+      get placementName() { return popupAlignment.placementName; },
+      get sourceAlign() { return customPosition ? popupAlignment.align ?? {} : undefined; },
       get builtinPlacements() { return configuredPlacements; },
       get onAlign() {
         return customPosition ? (position: TooltipPosition) => {

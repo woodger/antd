@@ -137,6 +137,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   placement: TooltipPlacement;
   autoAdjustOverflow: boolean | AdjustOverflow;
   sourcePlacement?: TooltipSourcePlacement;
+  placementName?: string | null;
   sourceAlign?: PopupSourceAlign;
   builtinPlacements?: Readonly<Record<string, PopupSourceAlign>>;
   /** For a virtual anchor, the placement name is determined by the point of the panel itself. */
@@ -401,6 +402,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     const context: TooltipPositionContext = {
       flips,
       source: options.sourcePlacement,
+      placementName: options.placementName,
       align: options.sourceAlign,
       builtinPlacements: options.builtinPlacements,
       alignPoint: options.alignPoint,

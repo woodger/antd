@@ -166,6 +166,9 @@ component config. They pass through Popconfirm and
 `AvatarGroup.max.popover`. Omitting the new props retains
 existing defaults. [Tooltip alignment](tooltip.md#tooltip)
 
+`popupPlacement` and `popupAlign` take precedence over `placement`
+and `align`. [Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
+
 `alignPoint` uses the coordinates of the triggering event. An open popover
 with `hideAction={[]}` can move to a new context-menu position while keeping
 its content and focus. [Pointer alignment](tooltip.md#position-at-the-pointer)

@@ -30,6 +30,7 @@ export interface TooltipUniqueView extends Pick<PopupMaskOptions, 'mask' | 'mask
   readonly anchor?: Element;
   readonly trigger?: Element;
   readonly placement: TooltipPlacement;
+  readonly placementName?: string | null;
   readonly autoAdjustOverflow: boolean | AdjustOverflow;
   readonly sourcePlacement?: TooltipSourcePlacement;
   readonly sourceAlign?: PopupSourceAlign;
@@ -54,6 +55,10 @@ export interface TooltipUniqueView extends Pick<PopupMaskOptions, 'mask' | 'mask
   onHidden?: () => void;
   onTransfer?: (element: HTMLDivElement) => void;
 }
+
+type TooltipUniqueAlignment = Pick<
+  TooltipUniqueView, 'placement' | 'placementName' | 'sourceAlign' | 'placements'
+>;
 
 export interface TooltipUniqueOwner {
   readonly view: TooltipUniqueView;
@@ -116,12 +121,38 @@ function captureSurfaceOverrides(props?: PopupSurfaceOverrides) {
   return overrides;
 }
 
+/** Copies an alignment without filling absent fields that would erase preset values. */
+function captureAlign(align: PopupSourceAlign): PopupSourceAlign {
+  return {
+    ...align,
+    ...(align.points && { points: [...align.points] }),
+    ...(align.offset && { offset: [...align.offset] }),
+    ...(align.targetOffset && { targetOffset: [...align.targetOffset] }),
+    ...(align.overflow && { overflow: { ...align.overflow } }),
+    ...(align._experimental && { _experimental: { ...align._experimental } })
+  };
+}
+
+/** Captures the geometry used by the direct props when the shared panel acquires its owner. */
+function captureDirectAlignment(view: TooltipUniqueView, overrides: PopupSurfaceOverrides) {
+  if (!Object.hasOwn(overrides, 'popupPlacement') && !Object.hasOwn(overrides, 'popupAlign')) {
+    return undefined;
+  }
+
+  const placements = Object.fromEntries(
+    Object.entries(view.placements).map(([name, align]) => [name, captureAlign(align)])
+  );
+  const { placement, placementName, sourceAlign } = view;
+  return { placement, placementName, placements, sourceAlign: sourceAlign && captureAlign(sourceAlign) };
+}
+
 /** Stores the group’s last request and holds only one owner of the content. */
 export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | undefined) {
   let owner = $state.raw<TooltipUniqueOwner>();
   let activeMask = $state.raw<{ motion: PopupMaskOptions['maskMotion'] }>();
   let classFromAlignment = $state.raw<TooltipProps['getPopupClassNameFromAlign']>();
   let surfaceOverrides = $state.raw<PopupSurfaceOverrides>();
+  let alignment = $state.raw<TooltipUniqueAlignment>();
   let open = $state(false);
   let ready = $state(false);
   let active = true;
@@ -160,7 +191,9 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
     // Trigger options are captured when the shared panel is acquired.
     activeMask = next.view.mask ? { motion: next.view.maskMotion } : undefined;
     classFromAlignment = next.view.classFromAlignment;
-    surfaceOverrides = captureSurfaceOverrides(next.view.surfaceOverrides);
+    const overrides = captureSurfaceOverrides(next.view.surfaceOverrides);
+    surfaceOverrides = overrides;
+    alignment = captureDirectAlignment(next.view, overrides);
     open = true;
   }
 
@@ -224,6 +257,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
     get activeMask() { return activeMask; },
     get classFromAlignment() { return classFromAlignment; },
     get surfaceOverrides() { return surfaceOverrides; },
+    get alignment() { return alignment; },
     // Switching between open participants retains the appearance of a common surface.
     get open() { return open; },
     // The background moves after the zoom entrance is completed, and when you leave, it retains the calculated position.
@@ -252,6 +286,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
         activeMask = undefined;
         classFromAlignment = undefined;
         surfaceOverrides = undefined;
+        alignment = undefined;
       }
     },
     // Applies the last request received during the entry animation.

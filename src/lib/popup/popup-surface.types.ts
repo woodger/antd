@@ -1,6 +1,7 @@
 import type { CssMotionConfig } from '../motion/css-motion.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { ContentRenderer, RenderEmptyContent } from '../types';
+import type { PopupSourceAlign } from './popup-position.engine';
 
 /** Phase hooks and retention settings for the popup's CSS motion. */
 export interface PopupMotionConfig extends CssMotionConfig {
@@ -12,7 +13,7 @@ export interface PopupMotionConfig extends CssMotionConfig {
   leavedClassName?: string;
 }
 
-/** Direct trigger overrides for the popup root, body, shared background and motion. */
+/** Direct trigger overrides for the popup surface and its placement. */
 export interface PopupSurfaceOverrides {
   /** Replaces the composed root classes when supplied, including an empty value. */
   popupClassName?: string | undefined;
@@ -26,4 +27,8 @@ export interface PopupSurfaceOverrides {
   popup?: RenderEmptyContent | ContentRenderer;
   /** Replaces the derived motion. An own undefined value clears it. */
   popupMotion?: PopupMotionConfig | undefined;
+  /** Selects a built-in or authored placement. An own undefined uses alignment without a preset. */
+  popupPlacement?: string | undefined;
+  /** Replaces the owner's align options before applying them over the selected placement. */
+  popupAlign?: PopupSourceAlign | undefined;
 }

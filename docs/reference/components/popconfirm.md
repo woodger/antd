@@ -215,6 +215,9 @@ actions. It replaces the standard heading, description, and buttons.
 
 `popupMotion` goes to the Popover surface. [Direct popup motion](tooltip.md#direct-popup-motion)
 
+`popupPlacement` and `popupAlign` pass through to Popover.
+[Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
+
 `uniqueContainerClassName` and `uniqueContainerStyle` also pass through
 to the shared Popover background. [Shared background overrides](tooltip.md#direct-shared-background-overrides)
 
