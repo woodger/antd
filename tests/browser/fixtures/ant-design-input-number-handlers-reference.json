@@ -32,7 +32,8 @@
       "width": 800,
       "height": 540
     },
-    "repeat": 2
+    "repeat": 2,
+    "uncontrolledRepeat": 2
   },
   "cases": {
     "input": [

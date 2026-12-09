@@ -13758,6 +13758,21 @@
           "note": "Прежние bind:value, single canonical native field, required/readonly/disabled, external form/reset и FormItem. Отклонение владельцем через function binding. Native input/root refs, proxy focus/blur/nativeElement и bind:this methods; blur на keyed removal использует последний действующий render. Два совпавших прогона UMD Ant Design 6.6.8 и rc-input-number 1.6.2 сверяют снятие value при вводе, после установки 0, в stringMode и внутри onChange. Черновик и ARIA очищаются, фокус сохраняется. Следующий ввод и шаг используют пустое значение. Браузерные тесты дополнительно проверяют снятие value из setter, canonical FormData, отклонение и принятие шага через function binding и восстановление defaultValue штатным сбросом формы."
         },
         {
+          "id": "uncontrolled-spread-updates",
+          "title": "Committed local value when props change between steps",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input-number/InputNumber.svelte",
+            "tests/browser/fixtures/ant-design-input-number-handlers-reference.json",
+            "tests/browser/input-number/input-number-handlers.spec.ts",
+            "tests/browser/input-number/input-number-features.spec.ts",
+            "tests/browser/input-number/input-number-release.spec.ts",
+            "docs/reference/components/input-number.md"
+          ],
+          "note": "When value is omitted, replacing props between steps preserves the accepted number. Two repeated controlled and uncontrolled runs of Ant Design 6.6.8 agree in both modes. The browser comparison verifies values, FormData, focus, and callbacks. Keyed blur, binding rejection, and release of a supplied value are covered by separate regressions."
+        },
+        {
           "id": "semantic-config",
           "title": "Variants, prefix/suffix, semantic config, sizes/themes/RTL",
           "state": "supported",
@@ -13834,7 +13849,7 @@
             "src/lib/input-number/input-number.types.ts",
             "docs/reference/components/input-number.md"
           ],
-          "note": "Числовой режим сохраняет прежние strict parser, конечные числа, safe-integer bounds, нормализацию step/precision и commit только черновика. Нет автоматического дополнения до точности step. Native forms/reset, bind:value/function binding, native events/buttons и snippets заменяют React input/node/ref contracts. StringMode переносит исходную decimal арифметику."
+          "note": "Числовой режим сохраняет прежние strict parser, конечные числа, safe-integer bounds, нормализацию step/precision и commit только черновика. Нет автоматического дополнения до точности step. Native forms/reset, bind:value/function binding, native events/buttons и snippets заменяют React input/node/ref contracts. StringMode переносит исходную decimal арифметику. Separate open defect reproduced at 10f283e3 and after the fix for updates between steps. With defaultValue=2 and max=5, enter 10 and blur while onChange(5) replaces a props spread containing only class. Svelte returns to 2 in the editor and aria-valuenow. The pinned React build keeps 5."
         },
         {
           "id": "advanced-theme",

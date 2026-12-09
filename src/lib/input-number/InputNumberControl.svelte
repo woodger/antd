@@ -47,12 +47,15 @@
   import InputNumberAction from './InputNumberAction.svelte';
 
   let {
-    value = $bindable(),
+    value,
+    writeValue,
     inputElement = $bindable(),
     nativeElement = $bindable(),
     ref = $bindable(),
     ...props
-  }: InputNumberProps<Value> = $props();
+  }: InputNumberProps<Value> & {
+    writeValue: (value: Value | null, fromBlur?: boolean) => void;
+  } = $props();
   const config = useConfig();
   const variantContext = useVariant('inputNumber', () => props);
   const componentTheme = useComponentTheme('InputNumber');
@@ -342,6 +345,7 @@
   function prepareValueChange(receiver = props) {
     const { stringMode, onChange, onValueChange } = receiver;
     const current = resolvedValue;
+    const write = writeValue;
 
     return (next: MiniDecimal, fromBlur = false) => {
       const result = inputNumberValue(next, stringMode ?? false) as Value | null;
@@ -351,7 +355,7 @@
       publishing = true;
       try {
         if (alive) {
-          value = result;
+          write(result, fromBlur);
           if (alive) {
             const reflectedValue = fromBlur ? result : value;
             // Let the value effect update the editor when a binding setter removes value.
@@ -586,8 +590,9 @@
 
       composing = false;
       userTyping = false;
-      value = inputNumberValue(inputNumberDecimal(initialDefault, props.stringMode ?? false),
+      const next = inputNumberValue(inputNumberDecimal(initialDefault, props.stringMode ?? false),
         props.stringMode ?? false) as Value | null;
+      writeValue(next);
       previousValue = value;
       editor = { text: formatValue(decimal), dirty: false };
     }, 0);

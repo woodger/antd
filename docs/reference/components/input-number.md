@@ -6,6 +6,9 @@ number. `defaultValue` is captured when a standalone control is
 created. With a binding, set an initial number or `null` in the
 owner and omit `defaultValue`.
 
+Replacing a props spread between steps preserves the current number when the
+owner leaves `value` unset.
+
 Removing a previously supplied `value` clears the committed number
 and formats the editor from the empty value.
 [React measurements](../../../tests/reference/ant-design-input-number-release-reference.json)

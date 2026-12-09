@@ -9,7 +9,7 @@ const { version, locale, timeZone } = antDesignReactReference;
 const viewport = { width: 800, height: 540 };
 
 /** Mounts the public InputNumber with independent nested and direct handler values. */
-function mountFixture(mode) {
+function mountFixture({ mode, uncontrolled }) {
   const { createElement: h, useState } = React;
   const { ConfigProvider, InputNumber } = antd;
 
@@ -38,11 +38,14 @@ function mountFixture(mode) {
     return h(ConfigProvider, { theme: { token: { motion: false } } },
       h('form', { 'data-stage': stage },
         h(InputNumber, {
-          mode, name: 'quantity', 'aria-label': 'Quantity', value, className: 'handler-probe',
+          mode, name: 'quantity', 'aria-label': 'Quantity', className: 'handler-probe',
+          ...(uncontrolled ? { defaultValue: 2 } : { value }),
           controls: nested, ...overrides[stage],
           onChange(next) {
             record('change', next);
-            setValue(next);
+            if (!uncontrolled) {
+              setValue(next);
+            }
           },
           onStep: (value, { offset, type, emitter }) => record('step', value, offset, type, emitter)
         }),
@@ -54,7 +57,7 @@ function mountFixture(mode) {
 }
 
 /** Captures the step controls in a fresh standards-mode document. */
-async function capture(browser, mode, scripts) {
+async function capture(browser, mode, scripts, uncontrolled = false) {
   const page = await browser.newPage({ viewport, locale, timezoneId: timeZone });
   page.setDefaultTimeout(10000);
   const errors = [];
@@ -66,7 +69,7 @@ async function capture(browser, mode, scripts) {
       await page.addScriptTag({ content });
     }
     assert.deepEqual(await page.evaluate(() => [antd.version, document.compatMode]), [version, 'CSS1Compat']);
-    await page.evaluate(mountFixture, mode);
+    await page.evaluate(mountFixture, { mode, uncontrolled });
     const frames = await observeInputNumberHandlers(page);
     assert.deepEqual(errors, []);
     return frames;
@@ -84,6 +87,9 @@ try {
   for (const mode of handlerModes) {
     const frames = await capture(browser, mode, scripts);
     assert.deepEqual(await capture(browser, mode, scripts), frames);
+    for (let repeat = 0; repeat < 2; repeat += 1) {
+      assert.deepEqual(await capture(browser, mode, scripts, true), frames);
+    }
     cases[mode] = frames;
   }
 }
@@ -91,7 +97,7 @@ finally {
   await browser.close();
 }
 
-const reference = { ...antDesignReactReference, viewport, repeat: 2 };
+const reference = { ...antDesignReactReference, viewport, repeat: 2, uncontrolledRepeat: 2 };
 const metadata = JSON.stringify(reference, null, 2).replaceAll('\n', '\n  ');
 const results = Object.entries(cases).map(([mode, frames]) =>
   `    "${mode}": [\n${frames.map(frame => `      ${JSON.stringify(frame)}`).join(',\n')}\n    ]`);

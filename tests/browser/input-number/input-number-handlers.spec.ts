@@ -13,15 +13,20 @@ import { handlerModes, observeInputNumberHandlers } from './input-number-handler
 test.use({ viewport: reference.reference.viewport, locale: reference.reference.locale });
 
 for (const mode of handlerModes) {
-  test(`InputNumber ${mode} applies direct step handlers above nested icon settings`, async ({ page }) => {
-    expect(reference.reference).toMatchObject({
-      version: registry.upstream.version, revision: registry.upstream.revision, repeat: 2
-    });
-    await page.goto(`/select-components-hydration.html?mode=${mode}`);
-    await page.addScriptTag({ type: 'module', url: '/input-number-handlers.client.ts' });
+  for (const uncontrolled of [false, true]) {
+    const valueSource = uncontrolled ? 'defaultValue' : 'value';
+    test(`InputNumber ${mode} keeps the committed value with ${valueSource}`, async ({ page }) => {
+      expect(reference.reference).toMatchObject({
+        version: registry.upstream.version, revision: registry.upstream.revision,
+        repeat: 2, uncontrolledRepeat: 2
+      });
+      const query = uncontrolled ? `mode=${mode}&uncontrolled` : `mode=${mode}`;
+      await page.goto(`/select-components-hydration.html?${query}`);
+      await page.addScriptTag({ type: 'module', url: '/input-number-handlers.client.ts' });
 
-    expect(await observeInputNumberHandlers(page)).toEqual(reference.cases[mode]);
-  });
+      expect(await observeInputNumberHandlers(page)).toEqual(reference.cases[mode]);
+    });
+  }
 }
 
 test('InputNumber strictly hydrates empty handlers and preserves the focused editor', async ({ page }) => {

@@ -15,5 +15,5 @@ if (search.has('hydrate')) {
   target.dataset.hydrated = 'true';
 }
 else {
-  mount(Fixture, { target, props: { mode } });
+  mount(Fixture, { target, props: { mode, uncontrolled: search.has('uncontrolled') } });
 }
