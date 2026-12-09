@@ -4244,6 +4244,22 @@
             "docs/reference/components/dropdown.md"
           ],
           "note": "The eight Trigger delegates use the authored element. Context-menu opening still runs in capture. The listener is fixed before capture can replace the owner and is invoked in bubble after the child. Nested Dropdown and Tooltip share the DOM trigger and deliver observers from inner to outer after the visibility requests. A nested panel or mask click stays within its own popup boundary."
+        },
+        {
+          "id": "delegated-animation-suffix",
+          "title": "Named Dropdown animation suffix and precedence",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/dropdown/dropdown.engine.ts",
+            "tests/browser/fixtures/ant-design-dropdown-animation-capture.mjs",
+            "tests/browser/fixtures/ant-design-dropdown-animation-reference.json",
+            "tests/browser/dropdown/dropdown-animation.spec.ts",
+            "tests/package/dropdown/dropdown-animation.ssr.test.ts",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "The current animation field from rc-dropdown 1.0.3 selects CSS phases using the resolved Dropdown prefix and takes precedence over transitionName. Two equal 6.6.8 captures cover local and inherited prefixes, motion disabling, a live rename, retained and destroyed content, completion, and a translated portal. The popup applies the authored 12 px transform and settles at the anchor."
         }
       ]
     },
@@ -6401,6 +6417,22 @@
             "docs/reference/components/tabs.md"
           ],
           "note": "The eight Trigger callbacks forwarded by Ant Design 6.6.8 through rc-tabs and rc-dropdown are delivered with the More button as currentTarget. Two UMD captures cover event order, descendant targets, the button and panel boundary, listener replacement, and synchronous removal. Svelte delivers the native blur during removal of a focused button, which React suppresses. The click still reaches the original listener and no visibility request outlives the removed button. Strict hydration retains the server button."
+        },
+        {
+          "id": "delegated-animation-suffix",
+          "title": "Named Dropdown animation suffix and precedence",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "src/lib/dropdown/dropdown.engine.ts",
+            "tests/browser/fixtures/ant-design-dropdown-animation-capture.mjs",
+            "tests/browser/fixtures/ant-design-dropdown-animation-reference.json",
+            "tests/browser/dropdown/dropdown-animation.spec.ts",
+            "tests/package/dropdown/dropdown-animation.ssr.test.ts",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "More uses the same name resolution as Dropdown. The pinned local and default namespace cases confirm appear, leave and enter with the animation suffix, plus draft retention."
         }
       ]
     },
@@ -28401,6 +28433,22 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "The sorter Tooltip receives the direct action and keeps the existing sort trigger."
+        },
+        {
+          "id": "delegated-animation-suffix",
+          "title": "Named Dropdown animation suffix and precedence",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/TableFilter.svelte",
+            "src/lib/dropdown/dropdown.engine.ts",
+            "tests/browser/fixtures/ant-design-dropdown-animation-capture.mjs",
+            "tests/browser/fixtures/ant-design-dropdown-animation-reference.json",
+            "tests/browser/dropdown/dropdown-animation.spec.ts",
+            "tests/package/dropdown/dropdown-animation.ssr.test.ts",
+            "docs/reference/components/table.md"
+          ],
+          "note": "Column filterDropdownProps forwards animation through Dropdown. The pinned comparison verifies the local popup prefix, precedence over transitionName, completion, and retention of the same draft editor."
         }
       ]
     },

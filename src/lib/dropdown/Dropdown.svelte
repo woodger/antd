@@ -35,7 +35,7 @@
   import { getTooltipDelay, type TooltipPosition } from '../tooltip/tooltip.engine';
   import {
     captureDropdownMenu, dropdownSemantics, getDropdownActions, getDropdownMatch, getDropdownMotionName,
-    getDropdownSlideDirection, isDropdownMenuKey
+    getDropdownSlideDirection, isDropdownMenuKey, resolveDropdownMotionName
   } from './dropdown.engine';
   import type { DropdownMenuContext, DropdownMenuView } from './dropdown-menu-context';
   import { useMenuMotion } from '../menu/menu-motion.svelte';
@@ -60,7 +60,6 @@
     maskClosable,
     maskMotion,
     destroyOnHidden,
-    transitionName,
     defaultOpen = false,
     onOpenChange,
     afterOpenChange,
@@ -186,7 +185,8 @@
     && destroyOnHidden === undefined && forceRender === undefined);
   const retain = $derived(Boolean(forceRender || visited && !destroyOnHidden));
   const renderRequested = $derived(visible || retain);
-  const motionName = $derived(transitionName ?? getDropdownMotionName(rootPrefix, requestedPlacement));
+  const customMotionName = $derived(resolveDropdownMotionName(componentPrefix, dropdownProps));
+  const motionName = $derived(customMotionName ?? getDropdownMotionName(rootPrefix, requestedPlacement));
   const motionCss = $derived(runtimeStyles && getDropdownMotionCss(componentPrefix, rootPrefix));
   const popupMotion = useMenuMotion(() => host, () => popup, () => ({
     motion: {
@@ -280,7 +280,7 @@
   });
   const portalMotion = $derived.by((): InlineStyleLayer => {
     const { phase, step } = popupMotion.state;
-    if (!phase || step !== 'active' || transitionName !== undefined) return;
+    if (!phase || step !== 'active' || customMotionName !== undefined) return;
 
     const requested = getDropdownSlideDirection(requestedPlacement);
     const actual = actualPlacement ? getDropdownSlideDirection(actualPlacement) : requested;
@@ -515,7 +515,7 @@
           probe.style.setProperty('--ant-dropdown-layout-width', 'auto');
           probe.style.setProperty('--ant-dropdown-anchor-width', width);
         }),
-        canProject: () => !transitionName || !designTokens.state.token.motion || reducedMotion
+        canProject: () => !customMotionName || !designTokens.state.token.motion || reducedMotion
       },
       preserveFocus: false,
       isRelatedTarget: ownsInteractionTarget,

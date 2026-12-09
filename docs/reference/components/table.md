@@ -1569,8 +1569,8 @@ synchronizes its draft when the owner's applied values change.
 visibility, and `onOpenChange(open)` reports requests from the
 trigger or filter API. Selection in Menu keeps the panel open
 until a separate close request. `placement`, `trigger`,
-`getPopupContainer`, `destroyOnHidden`, and `forceRender` follow
-Dropdown rules. `popupRender` accepts a Snippet or an object
+`getPopupContainer`, `destroyOnHidden`, `forceRender`, `animation`, and
+`transitionName` follow Dropdown rules. `popupRender` accepts a Snippet or an object
 with a `render(origin)` method. Include the `origin` Snippet
 in the result to keep the original filter content.
 

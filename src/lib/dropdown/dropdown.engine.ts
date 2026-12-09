@@ -54,6 +54,15 @@ export function isDropdownMenuKey(event: KeyboardEvent) {
     && !event.ctrlKey && !event.altKey && !event.metaKey;
 }
 
+/** Uses the local popup prefix for an animation suffix, as rc-dropdown does. */
+export function resolveDropdownMotionName(
+  prefix: string,
+  options?: Pick<DropdownProps, 'animation' | 'transitionName'>
+) {
+  const { animation, transitionName } = options ?? {};
+  return animation ? `${prefix}-${animation}` : transitionName;
+}
+
 /** Names the phase before CSS accounts for the actual placement. */
 export function getDropdownMotionName(prefix: string, placement: DropdownPlacement) {
   return `${prefix}-slide-${getDropdownSlideDirection(placement)}`;

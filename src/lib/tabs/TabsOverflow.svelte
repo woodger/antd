@@ -17,6 +17,7 @@
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { captureRenderContent } from '../render-content.engine';
+  import { resolveDropdownMotionName } from '../dropdown/dropdown.engine';
   import { getTooltipDelay } from '../tooltip/tooltip.engine';
   import { getPopupPlacement, type PopupFlipCache } from '../popup/popup-position.engine';
   import { getTabsMoreActions, getTabsMorePlacements } from './tabs-more.engine';
@@ -173,8 +174,7 @@
     () => visible || more?.fresh === true,
     capturePopupContent
   );
-  let motionName = $derived(more?.animation ? `${triggerPrefix}-${more.animation}`
-    : more?.transitionName);
+  let motionName = $derived(resolveDropdownMotionName(triggerPrefix, more));
   let present = $derived(visible || motionState.running);
   let motionConfig = $derived({
     motionName,

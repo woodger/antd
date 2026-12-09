@@ -107,6 +107,8 @@ export interface DropdownProps extends PopupMaskOptions, PopupTriggerEvents {
   fresh?: boolean;
   /** CSSMotion class. An empty string disables the transition. */
   transitionName?: string;
+  /** A nonempty suffix uses the resolved Dropdown prefix and takes precedence over transitionName. */
+  animation?: string;
   /** Maintenances bind:open. */
   open?: boolean | undefined;
   /** @defaultValue false */

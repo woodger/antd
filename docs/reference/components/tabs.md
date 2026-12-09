@@ -592,6 +592,7 @@ and reduced motion finish transitions. `openClassName`
 replaces the open button's class, with an empty string
 removing it. The existing native SSR shell is retained
 without content, unless `autoDestroy=true`.
+[Dropdown animation and transition settings](dropdown.md#panel-content-and-lifecycle)
 
 ```svelte
 <script lang="ts">

@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Added
 
+- Support the `animation` suffix for Dropdown and Table filter panels.
 - Support direct `action` overrides for Tooltip, Popover, Popconfirm, and their delegates.
 - Support direct `autoDestroy` overrides for Tooltip, Popover, Popconfirm, and their delegates.
 - Support direct `popupPlacement` and `popupAlign` overrides for Tooltip, Popover, Popconfirm, and their delegates.

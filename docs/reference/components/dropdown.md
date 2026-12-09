@@ -329,12 +329,22 @@ menu from closing it. `maskMotion` configures the mask's CSS motion.
 `getPopupClassNameFromAlign` adds classes based on the popup's resolved
 placement, including overflow flips. [Alignment classes](tooltip.md#classes-from-alignment)
 
-The panel defaults to a slide animation based on the actual
-opening side. `transitionName` sets the base name for custom
-`*-appear`, `*-enter`, `*-leave`, and `*-active` CSS classes. An empty
-string disables the transition. The `theme.token.motion` and system
-reduced-motion settings apply. Closing removes the panel from
-focus and interaction.
+The panel defaults to a slide animation based on the actual opening side.
+`transitionName` sets the base name for the appear, enter, and leave CSS
+classes. A nonempty `animation` takes precedence and appends its value to
+the resolved Dropdown prefix. For example, `prefixCls="project-dropdown"`
+with `animation="pulse"` uses `project-dropdown-pulse-appear-active`
+for the active appear phase. Supply the CSS for custom phase names.
+An empty `animation` uses `transitionName` or the standard slide when
+`transitionName` is omitted. An empty `transitionName` disables motion
+with an empty or omitted `animation`.
+
+Theme motion and reduced motion settings apply. Closing removes the panel
+from focus and interaction. Changing the animation or local prefix while
+open keeps the editor and applies the new name to subsequent phases.
+`column.filterDropdownProps` forwards the same settings.
+[React comparison](../../../tests/browser/fixtures/ant-design-dropdown-animation-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/dropdown/dropdown-animation.spec.ts)
 
 The following references use Ant Design 6.6.8.
 [Upstream content scenarios](../../../tests/browser/fixtures/ant-design-dropdown-lifecycle-reference.json) ·
