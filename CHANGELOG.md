@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Bring ordinary Table rows into view when a surrounding container owns vertical scrolling.
 - Resolve virtual Table scroll keys requested before a row is inserted or revealed by expansion.
 - Apply the ConfigProvider prefix to compact Empty fallbacks.
 - Preserve keyboard focus when toggling horizontal Menu overflow.

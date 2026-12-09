@@ -1289,6 +1289,13 @@ support `start`, `end`, and `nearest`. Ordinary Table supports
 `center`. In virtual mode, `offset` normally leaves a gap above
 the target row. With `align="end"`, the gap is below the row.
 
+When an ordinary table has no vertical scroll range, a row request
+scrolls the surrounding containers as needed to bring it into view.
+This includes a short table with `scroll.y`. A body with vertical
+overflow handles the request locally and applies `offset` to its
+own scroll position.
+[Ordinary Table scroll measurements](../../../tests/reference/ant-design-table-ordinary-scroll-reference.json)
+
 In a mounted virtual table with rows, `scrollTo({ key })` can target a row
 just before the owner inserts it or expands its parent in the same event.
 The viewport finds the key after the rows update. If the handler makes two

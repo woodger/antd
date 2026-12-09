@@ -254,12 +254,21 @@ export function createTableViewport<Entry extends { row: { key: TableKey; }; }>(
       ':scope > [data-ant-table-part="row"]'
     );
     const item = rowsInDom?.[position];
-    if (item) {
-      const head = scroll?.y !== undefined ? table?.tHead?.offsetHeight ?? 0 : 0;
-      const insets = fixedSummary && scroll?.y !== undefined
-        ? { top: topInset, bottom: bottomInset } : { top: head, bottom: 0 };
-      alignTableRow(element, item, insets, align ?? 'nearest', inset);
+    if (!item) {
+      return;
     }
+
+    const block = align ?? 'nearest';
+    if (element.scrollHeight <= element.clientHeight) {
+      // A body that fits its own height relies on the surrounding scroll containers.
+      item.scrollIntoView({ block, inline: 'nearest' });
+      return;
+    }
+
+    const head = scroll?.y !== undefined ? table?.tHead?.offsetHeight ?? 0 : 0;
+    const insets = fixedSummary && scroll?.y !== undefined
+      ? { top: topInset, bottom: bottomInset } : { top: head, bottom: 0 };
+    alignTableRow(element, item, insets, block, inset);
   }
 
   /** Retains the position on request and adheres to the duration of _util/scrollTo. */
