@@ -2,6 +2,22 @@
 import type { SelectTokenSeparators } from './select.types';
 import type { SelectDataFields, SelectDataMaps, SelectDataValue } from './select-data.types';
 
+export interface SelectEditorPaste {
+  event: ClipboardEvent;
+  text: string;
+}
+
+/** Copies clipboard text during dispatch for the input event that follows. */
+export function captureSelectEditorPaste(event: ClipboardEvent): SelectEditorPaste | undefined {
+  const text = event.defaultPrevented ? undefined : event.clipboardData?.getData('text');
+  return text ? { event, text } : undefined;
+}
+
+/** Checks for cancellation by an ancestor after the editor's paste handler returned. */
+export function selectEditorPasteText(paste?: SelectEditorPaste) {
+  return paste && !paste.event.defaultPrevented ? paste.text : undefined;
+}
+
 /** A function may split a newline even when the separator list is unknown. */
 export function selectUsesNewlineTokens(separators?: SelectTokenSeparators) {
   return typeof separators === 'function'

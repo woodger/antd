@@ -84,7 +84,10 @@
   import { connectSelectTagOverflow, measureSelectInput, measureSelectSourceInput } from './select-tag-overflow.dom';
   import { connectTreeSelectComponentOverflow } from '../tree-select/tree-select-component-overflow.dom';
   import type { TreeSelectComponentOverflowLayout } from '../tree-select/tree-select-component-overflow.engine';
-  import { resolveSelectTokenOptions, splitSelectTokens } from './select-token.engine';
+  import {
+    captureSelectEditorPaste, resolveSelectTokenOptions, selectEditorPasteText,
+    selectUsesNewlineTokens, splitSelectTokens, type SelectEditorPaste
+  } from './select-token.engine';
   import SelectComponent from './SelectComponent.svelte';
   import { clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration } from './select-components-hydration.dom';
   import type { SelectRootRegistration, SelectInputRegistration } from './select-components.types';
@@ -366,7 +369,7 @@
   const searchKeyLock = createSelectSearchKeyLock();
   let mouseActivated = false;
   let forwardedSelectorClick: { openBeforeFocus: boolean | undefined; event?: MouseEvent } | undefined;
-  let pastedText: string | undefined;
+  let editorPaste: SelectEditorPaste | undefined;
   let controlId = $derived(id ?? field?.id ?? `ant-select-${generatedId}`);
   let tagMode = $derived(mode === 'tags');
   let multiple = $derived(mode === 'multiple' || tagMode);
@@ -1944,7 +1947,7 @@
       internalOpen = false;
       open = false;
       composing = false;
-      pastedText = undefined;
+      editorPaste = undefined;
     });
   }
 
@@ -2035,7 +2038,7 @@
   function resetEditorKeyState() {
     enterLocked = false;
     composing = false;
-    pastedText = undefined;
+    editorPaste = undefined;
   }
 
   function opensFromInputKey(event: KeyboardEvent) {
@@ -2251,26 +2254,26 @@
     const input = event.currentTarget;
     if (multiple && (!canSearch || resolvedDisabled)) {
       input.value = search;
-      pastedText = undefined;
+      editorPaste = undefined;
       return;
     }
 
     let next = input.value;
+    const pastedText = selectEditorPasteText(editorPaste);
     if (pastedText && /[\r\n]/.test(pastedText)) {
       const normalized = pastedText.replace(/[\r\n]+$/, '')
         .replace(/\r\n/g, ' ').replace(/[\r\n]/g, ' ');
       next = next.replace(normalized, pastedText);
     }
-    pastedText = undefined;
+    editorPaste = undefined;
     updateSearch(next, input);
   }
 
   function handlePaste(event: ClipboardEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     onpaste?.call(event.currentTarget, event);
-    const tokenWithEnter = typeof tokenSeparators === 'function'
-      || tokenSeparators?.some(token => token === '\n' || token === '\r\n');
-    pastedText = !event.defaultPrevented && multiple && tokenWithEnter
-      ? event.clipboardData?.getData('text') : undefined;
+    const tokenWithEnter = selectUsesNewlineTokens(tokenSeparators);
+    const acceptsPaste = !event.defaultPrevented && multiple && tokenWithEnter;
+    editorPaste = acceptsPaste ? captureSelectEditorPaste(event) : undefined;
   }
 
   function handleCompositionStart(

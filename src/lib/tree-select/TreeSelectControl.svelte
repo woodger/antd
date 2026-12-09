@@ -35,6 +35,9 @@
   import { treeSelectChildren, treeSelectData, treeSelectNodeValue } from './tree-select-data.engine';
   import { treeSelectLimit } from './tree-select-limit.engine';
   import { treeSelectPastedSearch, treeSelectTokenSearch } from './tree-select-token.engine';
+  import {
+    captureSelectEditorPaste, selectEditorPasteText, type SelectEditorPaste
+  } from '../select/select-token.engine';
   import type { TreeSelectEditorElement, TreeSelectRootContext, TreeSelectInputContext,
     TreeSelectRootRegistration, TreeSelectInputRegistration } from './tree-select-components.types';
   import { mergeTreeSelectComponentAttributes, treeSelectNativeKeyCancelled } from './tree-select-components.engine';
@@ -332,7 +335,7 @@
   let clearCloseOnRemoval = false;
   let internalSearch = $state('');
   let composing = false;
-  let pastedText: string | undefined;
+  let editorPaste: SelectEditorPaste | undefined;
   let search = $derived(searchConfig.searchValue ?? internalSearch);
   // Suffix receives the original showSearch, including undefined.
   let suffixSearch = $derived(typeof showSearch === 'object' ? true : showSearch);
@@ -1082,8 +1085,9 @@
       own, 'root'), register: registerRoot };
   }
   function editorInput(event: Event & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
+    const pastedText = selectEditorPasteText(editorPaste);
     const next = treeSelectPastedSearch(event.currentTarget.value, pastedText, tokenSeparators);
-    pastedText = undefined;
+    editorPaste = undefined;
     searchInput(next);
   }
   function editorCompositionEnd(
@@ -1139,7 +1143,7 @@
       'aria-required': attributes.required ?? field?.required ?? attributes['aria-required'], 'aria-busy': loading || undefined,
       oninput: editorInput, onkeydown: inputKeyboard, onfocus: editorFocus, onblur: editorBlur,
       onpaste: (event: ClipboardEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) => {
-        pastedText = event.clipboardData?.getData('text');
+        editorPaste = captureSelectEditorPaste(event);
         attributes.onpaste?.(event);
       },
       oncompositionstart: (event: CompositionEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) => {
@@ -2184,7 +2188,7 @@
             )
             || undefined} aria-required={attributes.required ?? field?.required} aria-busy={loading || undefined} autocomplete="off" disabled={blocked} readonly={!canSearch} placeholder={display.length ? '' : placeholderText} value={inputValue}
           onbeforeinput={defaultBeforeInput} oninput={editorInput} onpaste={event => {
-            pastedText = event.clipboardData?.getData('text');
+            editorPaste = captureSelectEditorPaste(event);
             attributes.onpaste?.(event);
           }} oncompositionstart={event => {
             composing = true;

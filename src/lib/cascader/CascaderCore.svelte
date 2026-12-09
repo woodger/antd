@@ -66,7 +66,10 @@
   } from '../select/select-tag-render.engine';
   import { getVisibleTags } from '../select/select-tag-overflow.engine';
   import { isSelectCountReached } from '../select/select.engine';
-  import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
+  import {
+    captureSelectEditorPaste, restoreSelectPastedText, selectEditorPasteText,
+    splitSelectTokens, type SelectEditorPaste
+  } from '../select/select-token.engine';
   import {
     resolveSelectSuffix, resolveSelectSuffixOverride, resolveSelectTagRemoveIcon,
     selectRemoveFallbackClass
@@ -953,7 +956,7 @@
   }
 
   const composingEditors = new WeakSet<HTMLElement>();
-  const pastedEditorText = new WeakMap<HTMLElement, string>();
+  const editorPastes = new WeakMap<HTMLElement, SelectEditorPaste>();
 
   function startEditorComposition(event: CompositionEvent) {
     const input = editor;
@@ -963,8 +966,9 @@
   function rememberEditorPaste(event: ClipboardEvent) {
     const input = editor;
     if (input && acceptsInputEvent(event)) {
-      const text = event.clipboardData?.getData('text') ?? '';
-      pastedEditorText.set(input, text);
+      const paste = captureSelectEditorPaste(event);
+      if (paste) editorPastes.set(input, paste);
+      else editorPastes.delete(input);
     }
   }
 
@@ -974,9 +978,10 @@
       return input.value;
     }
 
-    const pasted = pastedEditorText.get(input);
-    pastedEditorText.delete(input);
-    return restoreSelectPastedText(input.value, pasted, tokenSeparators);
+    const paste = editorPastes.get(input);
+    editorPastes.delete(input);
+    const pastedText = selectEditorPasteText(paste);
+    return restoreSelectPastedText(input.value, pastedText, tokenSeparators);
   }
 
   function searchFromEditor(input: HTMLInputElement | HTMLTextAreaElement, event: Event) {

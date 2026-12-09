@@ -1128,7 +1128,10 @@ was nonempty. Split input skips intermediate `onSearch` with the
 whole original string.
 
 Native paste and composition handlers retain the input receiver and
-`preventDefault`. Svelte corrects two recorded upstream cases:
+`preventDefault`. A paste canceled by an ancestor discards the clipboard text
+before the next edit. [Clipboard cancellation measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
+
+Svelte corrects two recorded upstream cases:
 multiple skips disabled options and tags skips implicit
 whitespace-only values. Existing disabled selections are preserved,
 and explicit whitespace options are valid. The upstream defects

@@ -490,6 +490,9 @@ keeps selected values without `onChange`, `onSelect`, or
 `onDeselect`. `maxCount` does not limit token processing. IME
 defers tokenization until composition ends. Pasted line breaks
 are preserved for relevant delimiters and functions.
+Canceling paste on the editor or an ancestor discards the clipboard text
+before the next edit. [Clipboard cancellation measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
+
 `onSearch` runs when the query changes. Closing single also
 clears search. A splitter function receives the empty string
 on mount and after closing. Initial `open=true` uses the same

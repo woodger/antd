@@ -7985,12 +7985,13 @@
             "src/lib/cascader/cascader.types.ts",
             "src/lib/select/select-token.engine.ts",
             "tests/reference/ant-design-cascader-token-search-observation.json",
+            "tests/reference/ant-design-select-paste-cancellation-reference.json",
             "tests/browser/cascader/cascader-token-search.spec.ts",
             "tests/package/cascader/cascader-token-search.ssr.test.ts",
             "tests/package/cascader/cascader-settings.types.ts",
             "docs/reference/components/cascader.md"
           ],
-          "note": "Two repeatable captures per implementation cover single and multiple selectors, function splitting and its empty client pass, IME, newline paste into the default input and a textarea, maxCount, and owner-controlled search. At a split the query clears without changing the selected paths, search reports the empty query before dismissal, and the editor retains focus. A newer opening request or the field unmount supersedes a pending close. The package consumes the prop without writing it into SSR attributes or running the splitter on the server."
+          "note": "Two repeatable captures per implementation cover single and multiple selectors, function splitting and its empty client pass, IME, newline paste into the default input and a textarea, maxCount, and owner-controlled search. At a split the query clears without changing the selected paths, search reports the empty query before dismissal, and the editor retains focus. A newer opening request or the field unmount supersedes a pending close. The package consumes the prop without writing it into SSR attributes or running the splitter on the server. Ancestor paste cancellation is verified in Select's paste-cancellation feature."
         },
         {
           "id": "query-callback-owner",
@@ -15728,6 +15729,21 @@
           "note": "Ant Design 6.6.8, rc-select 1.10.1: readonly string[] либо split function, raw segments, целая строка при найденном separator, label/explicit search fields для multiple, string values для tags, typed keys и dedup. Callback order, controlled search, autoClearSearchValue=false, CRLF/LF paste, composition deferral и native event receiver/cancellation сохранены. Source raw corpus включает disabled/blank defects; Native не добавляет новые disabled options в обоих modes и не создаёт implicit blank tags. Native forms/required/reset/disabled/RTL и teardown focused input сохранены; другие Source API остаются в extended-api."
         },
         {
+          "id": "paste-cancellation",
+          "title": "Clipboard cancellation before subsequent search input",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/select-token.engine.ts",
+            "tests/browser/fixtures/SelectPasteCancellationFixture.svelte",
+            "tests/browser/fixtures/ant-design-select-paste-cancellation-capture.mjs",
+            "tests/reference/ant-design-select-paste-cancellation-reference.json",
+            "tests/browser/select/select-paste-cancellation.spec.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two identical captures of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover accepted paste and cancellation by an ancestor in Select, Cascader and TreeSelect. With clipboard alpha CRLF beta LF, cancel paste and enter alpha beta. The pinned build restores canceled clipboard line breaks in the next tokenizer and search callbacks, and the input displays alphabeta. Svelte keeps the ordinary alpha beta edit. Accepted pastes preserve raw line breaks in callbacks. The shared cancellation check also serves AutoComplete's previously verified clipboard path."
+        },
+        {
           "id": "max-count",
           "title": "Максимум выбранных значений maxCount",
           "state": "supported",
@@ -20694,6 +20710,7 @@
             "tests/browser/fixtures/TreeSelectTokenCase.svelte",
             "tests/browser/fixtures/TreeSelectTokenFixtures.svelte",
             "tests/browser/fixtures/ant-design-tree-select-token-reference.json",
+            "tests/reference/ant-design-select-paste-cancellation-reference.json",
             "tests/browser/tree-select-token-metrics.ts",
             "tests/browser/tree-select/tree-select-token.spec.ts",
             "tests/package/tree-select/tree-select-token.ssr.test.ts",

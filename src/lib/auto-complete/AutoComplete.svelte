@@ -29,7 +29,9 @@
     selectFields
   } from '../select/select-data.engine';
   import type { SelectDataRow } from '../select/select-data.types';
-  import { restoreSelectPastedText } from '../select/select-token.engine';
+  import {
+    captureSelectEditorPaste, restoreSelectPastedText, selectEditorPasteText, type SelectEditorPaste
+  } from '../select/select-token.engine';
   import { selectValueTitle } from '../select/select-value.engine';
   import {
     hasSelectDisplayContent, mergeSelectSemanticMaps, mergeSelectStyle, resolveSelectSemanticValue, serializeSelectStyle
@@ -347,7 +349,7 @@
   let showClear = $derived(clearIcon.visible);
   let defaultRoot = $state<HTMLDivElement>();
   let defaultEditor = $state<HTMLInputElement | HTMLTextAreaElement>();
-  const editorPastes = new WeakMap<EventTarget, { text: string; event: ClipboardEvent }>();
+  const editorPastes = new WeakMap<EventTarget, SelectEditorPaste>();
   const composingEditors = new WeakSet<EventTarget>();
   let customRoot = $state.raw<{ registration: SelectRootRegistration<RootElement> }>();
   let customInput = $state.raw<{ registration: SelectInputRegistration<EditorElement> }>();
@@ -819,7 +821,7 @@
     const separators = tokenSeparators;
     const paste = editorPastes.get(input);
     editorPastes.delete(input);
-    const pastedText = paste && !paste.event.defaultPrevented ? paste.text : undefined;
+    const pastedText = selectEditorPasteText(paste);
     const next = restoreSelectPastedText(input.value, pastedText, separators);
 
     keyboardPreview = undefined;
@@ -1379,9 +1381,8 @@
       return;
     }
 
-    const text = event.defaultPrevented ? undefined : event.clipboardData?.getData('text');
-    // An ancestor can still prevent the event after this editor handler returns.
-    if (text) editorPastes.set(target, { text, event });
+    const paste = captureSelectEditorPaste(event);
+    if (paste) editorPastes.set(target, paste);
     else editorPastes.delete(target);
   }
   function startEditorComposition(event: CompositionEvent) {

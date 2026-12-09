@@ -430,6 +430,11 @@
     "root": "select-token-fixture"
   },
   {
+    "id": "select-paste-cancellation",
+    "module": "./SelectPasteCancellationFixture.svelte",
+    "root": "select-paste-cancellation-fixture"
+  },
+  {
     "id": "select-composition",
     "module": "./SelectCompositionFixture.svelte",
     "root": "select-composition-fixture"
