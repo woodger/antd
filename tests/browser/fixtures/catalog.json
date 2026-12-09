@@ -430,6 +430,11 @@
     "root": "select-token-fixture"
   },
   {
+    "id": "select-token-owner",
+    "module": "./SelectTokenOwnerFixture.svelte",
+    "root": "select-token-owner-fixture"
+  },
+  {
     "id": "select-paste-cancellation",
     "module": "./SelectPasteCancellationFixture.svelte",
     "root": "select-paste-cancellation-fixture"

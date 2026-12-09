@@ -15729,6 +15729,21 @@
           "note": "Ant Design 6.6.8, rc-select 1.10.1: readonly string[] либо split function, raw segments, целая строка при найденном separator, label/explicit search fields для multiple, string values для tags, typed keys и dedup. Callback order, controlled search, autoClearSearchValue=false, CRLF/LF paste, composition deferral и native event receiver/cancellation сохранены. Source raw corpus включает disabled/blank defects; Native не добавляет новые disabled options в обоих modes и не создаёт implicit blank tags. Native forms/required/reset/disabled/RTL и teardown focused input сохранены; другие Source API остаются в extended-api."
         },
         {
+          "id": "token-callback-owner",
+          "title": "Select token input retains the initiating options and callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/browser/fixtures/SelectTokenOwnerFixture.svelte",
+            "tests/browser/fixtures/ant-design-select-token-owner-capture.mjs",
+            "tests/browser/select/select-token-owner.spec.ts",
+            "tests/reference/ant-design-select-token-owner-reference.json",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two matching captures of Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) cover multiple and tags, splitting and ordinary queries, with default and intrinsic editors. A functional separator can synchronously replace listeners, options, or the field. The originating options, value change, selection, and search callbacks complete. Search reset precedes the close request, which uses the current listener. Removing the focused native editor can publish connected close and blur first. That blur skips the preceding tag draft and close is reported once. Follow-up input uses the updated listeners."
+        },
+        {
           "id": "paste-cancellation",
           "title": "Clipboard cancellation before subsequent search input",
           "state": "supported",

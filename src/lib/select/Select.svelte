@@ -1491,8 +1491,10 @@
       return copySelectData(data);
     }) : undefined;
 
-    useDefault = false;
-    rememberSelection(labeled, state.dataMaps.valueOptions);
+    if (!componentDestroyed) {
+      useDefault = false;
+      rememberSelection(labeled, state.dataMaps.valueOptions);
+    }
     // TypeScript cannot narrow the generic Mode or LabelInValue through a runtime check.
     value = output as typeof value;
     const notifyValue = started ? started.onValueChange : onValueChange as ((value: unknown) => void) | undefined;
@@ -1609,7 +1611,7 @@
         if (!componentDestroyed) internalSearch = '';
         notifySearch?.('');
       }
-      if (!wasMultiple) finishSingleClear(previousCloseRevision);
+      if (!wasMultiple) finishSelectionClose(previousCloseRevision);
     }
     finally {
       clearingSelection = previousClear;
@@ -1628,7 +1630,7 @@
     }
   }
 
-  function finishSingleClear(previousCloseRevision: number) {
+  function finishSelectionClose(previousCloseRevision: number) {
     if (!componentDestroyed) {
       setOpen(false);
       return;
@@ -2205,40 +2207,29 @@
       return;
     }
 
-    if (multiple && tokenSeparators !== undefined && !composing) {
-      const cap = maxCount !== undefined && !Number.isNaN(maxCount)
-        ? maxCount - selectedValues.length : undefined;
-      const words = splitSelectTokens(next, tokenSeparators, cap);
-      if (words !== null) {
-        const previousSearch = search;
-        const onSearch = searchCallback;
-        const nextValues = new Set(selectedValues);
-        for (const option of resolveSelectTokenOptions(dataMaps, words, tagMode, fields))
-          nextValues.add(option.value);
-        const rawOptions = new Map([...nextValues].map(value => [value, optionData(value)]));
-        const notify = selectionNotifier(true);
-        if (nextValues.size !== selectedValues.length) changeMultiple([...nextValues], 'raw');
-        for (const value of nextValues) notify?.(value, rawOptions.get(value));
-        if (componentDestroyed) {
+    const previousSearch = search;
+    const notifySearch = searchCallback;
+    const separators = tokenSeparators;
+    if (multiple && separators !== undefined && !composing) {
+      const previousSubmission = submittingTagQuery;
+      // Removing a focused editor during this input must not submit its preceding draft.
+      if (tagMode) submittingTagQuery = previousSearch;
+      try {
+        const notifyReset = previousSearch !== '' ? notifySearch : undefined;
+        if (commitSearchTokens(next, separators, input, notifyReset)) {
           return;
         }
-
-        internalSearch = '';
-        activeIndex = -1;
-        setOpen(false);
-        if (previousSearch !== '') onSearch?.('');
-        input.value = controlledSearch ?? '';
-        restoreControlledSearch(input);
-        return;
+      }
+      finally {
+        submittingTagQuery = previousSubmission;
       }
     }
-    const previousSearch = search;
     if (compositionEnd && next === previousSearch) {
       return;
     }
 
-    internalSearch = next;
-    if (next !== previousSearch) searchCallback?.(next);
+    if (!componentDestroyed) internalSearch = next;
+    if (next !== previousSearch) notifySearch?.(next);
 
     if (componentDestroyed) {
       // The source can finish the open request after onSearch removes the field.
@@ -2248,6 +2239,51 @@
 
     restoreControlledSearch(input);
     if (next) setOpen(true);
+  }
+
+  /** Keeps the original options and listeners if a functional separator updates its owner. */
+  function commitSearchTokens(
+    text: string,
+    separators: NonNullable<typeof tokenSeparators>,
+    input: HTMLInputElement,
+    notifySearch?: typeof searchCallback
+  ) {
+    const selection = readMultipleChangeState();
+    const notifySelection = selectionNotifier(true);
+    const tags = tagMode;
+    const previousCloseRevision = closeRequestRevision;
+    const cap = maxCount !== undefined && !Number.isNaN(maxCount)
+      ? maxCount - selection.selectedValues.length : undefined;
+    const words = splitSelectTokens(text, separators, cap);
+    if (words === null) {
+      return false;
+    }
+
+    const { selectedValues, dataMaps, fields, selectionData } = selection;
+    const values = new Set(selectedValues);
+    for (const option of resolveSelectTokenOptions(dataMaps, words, tags, fields)) {
+      values.add(option.value);
+    }
+    if (values.size !== selectedValues.length) changeMultiple([...values], 'raw', selection);
+    if (notifySelection) {
+      for (const value of values) {
+        const option = dataMaps.valueOptions.get(value) ?? selectionData.options.get(value);
+        notifySelection(value, option);
+      }
+    }
+
+    if (!componentDestroyed) {
+      internalSearch = '';
+      activeIndex = -1;
+    }
+    notifySearch?.('');
+    finishSelectionClose(previousCloseRevision);
+
+    if (!componentDestroyed && input.isConnected) {
+      input.value = controlledSearch ?? '';
+      restoreControlledSearch(input);
+    }
+    return true;
   }
 
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {

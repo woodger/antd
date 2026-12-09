@@ -77,6 +77,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the current Select edit's options and listeners when `tokenSeparators` updates its owner.
 - Discard canceled clipboard text before the next Select, Cascader, or TreeSelect edit.
 - Keep the countdown tick's original `onFinish` when its `onChange` replaces callbacks.
 - Keep the initiating Mentions validation and search callbacks through synchronous owner updates.

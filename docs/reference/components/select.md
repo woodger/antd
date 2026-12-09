@@ -1127,6 +1127,14 @@ The owner controls controlled search. `onValueChange` precedes
 was nonempty. Split input skips intermediate `onSearch` with the
 whole original string.
 
+The current edit retains its options and change, selection, and search
+listeners when a splitter synchronously updates its owner. Search reset is
+reported before the close request, which uses the current `onOpenChange`.
+Removing a focused editor can report close and blur during removal. The
+edit completes with its original listeners, and that blur discards the
+preceding draft.
+[React callback measurements](../../../tests/reference/ant-design-select-token-owner-reference.json)
+
 Native paste and composition handlers retain the input receiver and
 `preventDefault`. A paste canceled by an ancestor discards the clipboard text
 before the next edit. [Clipboard cancellation measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
