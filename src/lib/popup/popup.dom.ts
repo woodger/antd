@@ -297,6 +297,9 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
       return;
     }
 
+    // A portal may be detached until the new host is resolved after the owner's event handlers.
+    if (!popup.isConnected) return;
+
     if (options.maxWidth !== false) {
       popup.style.maxWidth = `min(${options.maxWidth
         ?? 'var(--ant-tooltip-max-width)'}, ${Math.max(

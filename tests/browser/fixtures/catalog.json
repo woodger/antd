@@ -660,6 +660,11 @@
     "root": "overlay-point-fixture"
   },
   {
+    "id": "popup-point-container",
+    "module": "./PopupPointContainerFixture.svelte",
+    "root": "popup-point-container-fixture"
+  },
+  {
     "id": "popover",
     "module": "./PopoverFixtures.svelte",
     "root": "popover-fixture"

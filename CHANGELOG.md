@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh Dropdown, Popover, and Popconfirm containers after repeated context-menu gestures.
 - Refresh Select and AutoComplete popup containers after keyboard and pointer activation.
 - Keep Select's displayed and submitted selection in sync with its controlled value.
 - Refresh choice popup containers after selecting or deselecting options.

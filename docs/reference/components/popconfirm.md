@@ -3,8 +3,11 @@
 `getPopupContainer` and `getTooltipContainer` pass to Popover
 with the same precedence. Changing a prop such as `title` resolves
 the container again, even when the getter stays the same.
+A repeated context-menu opening gesture also resolves the container again.
 Theme context and the action Promise survive moving the popup into the
 container. Placement accounts for that portal's clipping and transforms.
+[Context gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts)
+
 Trigger and hover delays inherit from
 `ConfigProvider.popconfirm`. Local props take precedence. The default
 trigger remains `click`. `showAction`, `hideAction`, `focusDelay`, and

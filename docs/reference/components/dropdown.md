@@ -160,11 +160,15 @@ a pending delayed close.
 [Portal interaction reference](../../../tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json)
 
 `contextMenu` opens the menu on right-click or a keyboard context
-menu event. Repeating it moves a point-positioned panel to the new
-point. The default closing action is `click`. With `contextMenu`
-in both action lists, a right-click toggles visibility. With `hover`
-and `contextMenu` in `trigger`, a scheduled hover open can finish
-after the pointer leaves.
+menu event. Repeating an opening gesture resolves the container again,
+including at the same coordinates and with `alignPoint={false}`.
+A point-positioned panel follows the new point. `onOpenChange` reports
+the initial opening. If the trigger handler replaces the container,
+the open panel carries its draft and text selection. Removing its former
+host releases focus, as in React. The default closing action is `click`.
+With `contextMenu` in both action lists, a right-click toggles visibility.
+With `hover` and `contextMenu` in `trigger`, a scheduled hover open
+can finish after the pointer leaves.
 
 Hover leaves current focus in place by default. `autoFocus` also
 moves it into the menu on hover, context menu, and owner-driven
@@ -250,8 +254,9 @@ points, offsets, and overflow rules for the selected placement.
 each axis. `false` disables flipping and shifting.
 
 `alignPoint` uses the pointer coordinates when available and defaults
-to `true` for `contextMenu`. A point-positioned popup with a click or
-context-menu trigger closes on ancestor scroll or window resize.
+to `true` for `contextMenu`. With click or context-menu closing, a
+point-positioned popup closes on window resize or when an ancestor of the
+trigger or popup scrolls. This includes its current host in a shadow root.
 The menu list can scroll while open. `minOverlayWidthMatchTrigger`
 sets the trigger width as the panel's minimum and defaults to
 `true` for element alignment. An explicitly supplied `undefined`
@@ -369,7 +374,9 @@ are preserved.
 
 The context menu and placement measurements cover panel and
 arrow geometry, event order, RTL, delays, and dismissal.
-[Context menu measurements](../../../tests/browser/fixtures/ant-design-dropdown-context-reference.json) · [Placement measurements](../../../tests/browser/fixtures/ant-design-dropdown-placement-reference.json)
+[Context menu measurements](../../../tests/browser/fixtures/ant-design-dropdown-context-reference.json) ·
+[Repeated context gestures](../../../tests/browser/popup/popup-point-container.spec.ts) ·
+[Placement measurements](../../../tests/browser/fixtures/ant-design-dropdown-placement-reference.json)
 
 Interaction comparisons also cover touch, delayed hover, menu
 scroll, and autofocus. [Interaction comparison](../../../tests/browser/fixtures/ant-design-dropdown-interactions-reference.json)
