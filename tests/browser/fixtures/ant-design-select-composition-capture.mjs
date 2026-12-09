@@ -1,4 +1,4 @@
-// Records the intermediate and final IME queries from unmodified Ant Design Select.
+// Records IME queries from unmodified Ant Design Select and TreeSelect.
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -7,27 +7,30 @@ import {
   actOnComposition, compositionEditor, compositionOptions, compositionProfiles, readComposition
 } from '../select/select-composition-driver.ts';
 
-/** Mounts a public Select with the specified editor and query ownership. */
-function mountSelect({ profile, options }) {
+/** Mounts the specified choice control and query owner. */
+function mountControl({ profile, options }) {
   const h = React.createElement;
 
   /** Keeps callbacks and controlled query observable outside the selector. */
   function Owner() {
-    const [query, setQuery] = React.useState('');
+    const [query, setQuery] = React.useState(profile.initialQuery ?? '');
     const [events, setEvents] = React.useState([]);
     const showSearch = {
-      optionFilterProp: 'label',
+      ...(profile.tree ? { treeNodeFilterProp: 'title' } : { optionFilterProp: 'label' }),
       ...(profile.controlled ? { searchValue: query } : {}),
       onSearch(next) {
         setEvents(previous => [...previous, ['search', next]]);
-        if (profile.controlled) setQuery(next);
+        if (profile.controlled && (next !== '' || profile.initialQuery === undefined)) setQuery(next);
       }
     };
+    const control = profile.tree ? antd.TreeSelect : antd.Select;
+    const dataProps = profile.tree
+      ? { treeData: options.map(({ value, label }) => ({ value, title: label })) }
+      : { options, mode: profile.mode, components: profile.textarea ? { input: 'textarea' } : undefined };
     return h(antd.ConfigProvider, { theme: { token: { motion: false } } },
-      h(antd.Select, {
-        'aria-label': 'Composition editor', mode: profile.mode, defaultValue: profile.selected,
-        components: profile.textarea ? { input: 'textarea' } : undefined,
-        options, virtual: false, showSearch,
+      h(control, {
+        ...dataProps,
+        'aria-label': 'Composition editor', defaultValue: profile.selected, virtual: false, showSearch,
         onOpenChange(open) { setEvents(previous => [...previous, ['open', open]]); },
         onChange(value) { setEvents(previous => [...previous, ['change', value]]); }
       }),
@@ -51,14 +54,14 @@ async function capture(browser, scripts, profile) {
     await page.setContent('<!doctype html><main></main>');
     for (const content of scripts) await page.addScriptTag({ content });
     assert.equal(await page.evaluate(() => antd.version), version);
-    await page.evaluate(mountSelect, { profile, options: compositionOptions });
+    await page.evaluate(mountControl, { profile, options: compositionOptions });
     await compositionEditor(page).focus();
 
     const frames = [];
     for (const action of profile.actions) {
       await actOnComposition(page, action);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      frames.push({ action, ...await readComposition(page) });
+      frames.push({ action, ...await readComposition(page, profile.tree) });
     }
     assert.deepEqual(errors, [], profile.id);
     return frames;

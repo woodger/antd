@@ -13,7 +13,8 @@ for (const profile of compositionProfiles) {
   if (!entry) throw new Error(`Missing reference for ${profile.id}`);
 
   const [, frames] = entry;
-  test(`Select matches React query processing during ${profile.id} composition`, async ({ page }) => {
+  const component = profile.tree ? 'TreeSelect' : 'Select';
+  test(`${component} matches React query processing during ${profile.id} composition`, async ({ page }) => {
     expect(reference.reference).toMatchObject({
       version: registry.upstream.version, revision: registry.upstream.revision, repeat: 2
     });
@@ -27,8 +28,8 @@ for (const profile of compositionProfiles) {
         const { action: recordedAction, ...frame } = frames[index];
         expect(recordedAction).toBe(action);
         // The native, closed single input displays the selected option itself.
-        const expected = profile.selected ? { ...frame, query: 'Existing choice' } : frame;
-        await expect.poll(() => readComposition(page)).toEqual(expected);
+        const expected = profile.selected && !frame.open ? { ...frame, query: 'Existing choice' } : frame;
+        await expect.poll(() => readComposition(page, profile.tree)).toEqual(expected);
       });
     }
     await expect(compositionEditor(page)).toBeFocused();

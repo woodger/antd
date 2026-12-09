@@ -20734,11 +20734,13 @@
             "tests/browser/fixtures/ant-design-tree-select-token-reference.json",
             "tests/browser/tree-select/tree-select-token.spec.ts",
             "tests/browser/tree-select/tree-select.spec.ts",
+            "tests/browser/select/select-composition.spec.ts",
+            "tests/reference/ant-design-select-composition-reference.json",
             "docs/reference/components/tree-select.md",
             "tests/browser/tree-select-motion-native.ts",
             "tests/browser/tree-select/tree-select-motion.spec.ts"
           ],
-          "note": "Ant Design6.6.8 /984592267de88fbf9cdaecc96a56629e721c709d initial-open-close-on-search: fixed searchValue=Alpha, initial open=true, onSearch(empty) синхронно закрывает popup. Raw Source сохраняет input.value=Alpha; Native сохраняет прежнее закрытое single поле с selected label/пустой строкой вместо отдельного React overlay. Owner query не меняется. Обе реализации вызывают search(empty) ровно1 раз и при reopening показывают Alpha с прежним input/ref. Native expectation задаёт только closed input presentation; raw Source search=Alpha и reopened view не нормализуются. SSR по-прежнему не вызывает search/splitter."
+          "note": "Ant Design6.6.8 /984592267de88fbf9cdaecc96a56629e721c709d initial-open-close-on-search: fixed searchValue=Alpha, initial open=true, onSearch(empty) синхронно закрывает popup. Raw Source сохраняет input.value=Alpha; Native сохраняет прежнее закрытое single поле с selected label/пустой строкой вместо отдельного React overlay. Owner query не меняется. Обе реализации вызывают search(empty) ровно1 раз и при reopening показывают Alpha с прежним input/ref. Native expectation задаёт только closed input presentation; raw Source search=Alpha и reopened view не нормализуются. SSR по-прежнему не вызывает search/splitter. Two repeated composition profiles verify an untouched selection label with empty and retained queries. Svelte processes the current query as the separate React input does. A subsequent committed composition still opens and filters the tree."
         },
         {
           "id": "component-renderers",

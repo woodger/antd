@@ -501,6 +501,12 @@ keeps the query in a separate input beside the label. The
 reference records and tests that display separately.
 [Token API comparison](../../../tests/browser/tree-select/tree-select-token.spec.ts)
 
+When the user cancels IME composition over an unchanged selection label
+in a closed single field, TreeSelect reads the current search query. An empty query
+keeps the popup closed. A retained controlled query follows the usual
+processing for composition end.
+[React composition traces](../../../tests/reference/ant-design-select-composition-reference.json)
+
 If a splitter updates its owner during an edit, the input action
 continues with its original search handler.
 Connected native blur can use the last committed handler during removal.

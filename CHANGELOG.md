@@ -75,6 +75,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the current search query when IME composition is canceled over a selected TreeSelect label.
 - Commit the final IME query in searchable Select editors when composition ends.
 - Keep the initiating Drawer and Modal close listeners when the open binding updates their owner.
 - Preserve the local Pagination page and page size when the owner replaces unrelated props.

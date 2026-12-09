@@ -1086,6 +1086,18 @@
     pastedText = undefined;
     searchInput(next);
   }
+  function editorCompositionEnd(
+    event: CompositionEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }
+  ) {
+    composing = false;
+    const input = event.currentTarget;
+    const text = input.value;
+    // A canceled composition can leave the closed editor's selection label in the input.
+    const showsSelection = input === defaultEditor && !isMultiple && !visible
+      && event.data === '' && text !== '' && text === inputValue;
+    searchInput(showsSelection ? search : text, false);
+    attributes.oncompositionend?.(event);
+  }
   function defaultBeforeInput(event: InputEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     const input = event.currentTarget;
     attributes.onbeforeinput?.call(input, event);
@@ -1134,11 +1146,7 @@
         composing = true;
         attributes.oncompositionstart?.(event);
       },
-      oncompositionend: (event: CompositionEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) => {
-        composing = false;
-        searchInput(event.currentTarget.value, false);
-        attributes.oncompositionend?.(event);
-      }
+      oncompositionend: editorCompositionEnd
     };
     if (typeof inputSlot === 'object') Object.assign(generated, { placeholder: placeholderText });
     return {
@@ -2181,11 +2189,8 @@
           }} oncompositionstart={event => {
             composing = true;
             attributes.oncompositionstart?.(event);
-          }} oncompositionend={event => {
-            composing = false;
-            searchInput(event.currentTarget.value, false);
-            attributes.oncompositionend?.(event);
-          }} onkeydown={inputKeyboard} onfocus={editorFocus} onblur={editorBlur} />
+          }} oncompositionend={editorCompositionEnd}
+          onkeydown={inputKeyboard} onfocus={editorFocus} onblur={editorBlur} />
     {/if}
   </div>
   {#if showSuffix}

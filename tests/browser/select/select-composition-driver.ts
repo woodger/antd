@@ -6,7 +6,9 @@ interface CompositionProfile {
   id: string;
   mode?: 'multiple' | 'tags';
   textarea?: true;
+  tree?: true;
   controlled?: true;
+  initialQuery?: string;
   selected?: string;
   actions: readonly CompositionAction[];
 }
@@ -17,7 +19,15 @@ export const compositionProfiles: readonly CompositionProfile[] = [
   { id: 'tags', mode: 'tags', actions: ['start', 'draft', 'commit', 'echo'] },
   { id: 'textarea', textarea: true, actions: ['start', 'commit', 'echo'] },
   { id: 'same-text', actions: ['start', 'final-draft', 'commit', 'echo'] },
-  { id: 'cancel-selected', selected: 'existing', actions: ['start', 'cancel'] }
+  { id: 'cancel-selected', selected: 'existing', actions: ['start', 'cancel'] },
+  {
+    id: 'tree-cancel-selected', tree: true, selected: 'existing', controlled: true,
+    actions: ['start', 'cancel', 'start', 'commit', 'echo']
+  },
+  {
+    id: 'tree-cancel-retained-query', tree: true, selected: 'existing', controlled: true,
+    initialQuery: 'To', actions: ['start', 'cancel']
+  }
 ];
 
 export const compositionOptions = [
@@ -68,13 +78,15 @@ export async function actOnComposition(page: Page, action: CompositionAction) {
 }
 
 /** Reads the displayed query, popup state, and application callbacks after an editor event. */
-export async function readComposition(page: Page) {
+export async function readComposition(page: Page, tree = false) {
   const editor = compositionEditor(page);
   const events: unknown = JSON.parse(await page.locator('#select-composition-events').innerText());
+  const options = tree ? page.getByRole('treeitem').locator('.ant-select-tree-title, .ant-tree-title')
+    : page.locator('.ant-select-item-option-content:visible');
   return {
     query: await editor.inputValue(),
     open: await editor.getAttribute('aria-expanded') === 'true',
-    labels: await page.locator('.ant-select-item-option-content:visible').allTextContents(),
+    labels: await options.allTextContents(),
     events
   };
 }

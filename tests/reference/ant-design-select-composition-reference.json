@@ -63,6 +63,17 @@
     "cancel-selected": [
       {"action":"start","query":"","open":false,"labels":[],"events":[]},
       {"action":"cancel","query":"","open":false,"labels":[],"events":[]}
+    ],
+    "tree-cancel-selected": [
+      {"action":"start","query":"","open":false,"labels":[],"events":[]},
+      {"action":"cancel","query":"","open":false,"labels":[],"events":[]},
+      {"action":"start","query":"","open":false,"labels":[],"events":[]},
+      {"action":"commit","query":"東京","open":true,"labels":["東京"],"events":[["search","東京"],["open",true]]},
+      {"action":"echo","query":"東京","open":true,"labels":["東京"],"events":[["search","東京"],["open",true]]}
+    ],
+    "tree-cancel-retained-query": [
+      {"action":"start","query":"To","open":false,"labels":[],"events":[["search",""]]},
+      {"action":"cancel","query":"To","open":true,"labels":["Tokyo preview"],"events":[["search",""],["open",true]]}
     ]
   }
 }
