@@ -4519,9 +4519,11 @@
             "tests/reference/ant-design-menu-keyboard-focus-observation.json",
             "tests/browser/fixtures/ant-design-menu-keyboard-focus-capture.mjs",
             "tests/browser/menu/menu-keyboard-focus.spec.ts",
-            "docs/reference/components/menu.md"
+            "docs/reference/components/menu.md",
+            "tests/browser/menu/submenu-gesture-container.spec.ts",
+            "tests/reference/ant-design-submenu-gesture-container-observation.json"
           ],
-          "note": "Ten profiles recorded twice from the published Ant Design 6.6.8 bundle (rc-menu 1.5.0) match callback order, aria-expanded and focused rows in Menu and Dropdown. The first available child is resolved after five animation frames and focused on the following frame. A later move takes precedence, including a key pressed between lookup and focus. A root parent arrow retains the pending move. The traces cover deferred and rejected controlled keys, disabled children, horizontal navigation and vertical LTR/RTL navigation."
+          "note": "Ten profiles recorded twice from the published Ant Design 6.6.8 bundle (rc-menu 1.5.0) match callback order, aria-expanded and focused rows in Menu and Dropdown. The first available child is resolved after five animation frames and focused on the following frame. A later move takes precedence, including a key pressed between lookup and focus. A root parent arrow retains the pending move. The traces cover deferred and rejected controlled keys, disabled children, horizontal navigation and vertical LTR/RTL navigation. Keyboard entry into a controlled open branch refreshes its host before the pending focus move. In the React 6.6.8 retargeting sample focus returns to the title. The native menu focuses the first available command at the new host."
         },
         {
           "id": "keyboard-contexts",
@@ -4564,9 +4566,12 @@
             "tests/browser/menu/menu-container.spec.ts",
             "tests/browser/popup/popup-owner-update.spec.ts",
             "tests/browser/fixtures/ant-design-popup-owner-update-capture.mjs",
-            "tests/reference/ant-design-popup-owner-update-observation.json"
+            "tests/reference/ant-design-popup-owner-update-observation.json",
+            "tests/browser/menu/submenu-gesture-container.spec.ts",
+            "tests/reference/ant-design-submenu-gesture-container-observation.json",
+            "tests/browser/fixtures/ant-design-submenu-gesture-container-capture.mjs"
           ],
-          "note": "Отсутствующий local prop наследует ConfigProvider; собственный undefined отключает global getter. Trigger — согласованный native button заголовка. Обычный inline не вызывает getter; force render с getter создаёт скрытые popup-копии, включая More в horizontal mode. Parameterized getter ждёт trigger; zero-arity при force render может получить undefined. SSR getter не вызывает. Смена функции с тем же target сохраняет DOM/state/draft/selection/focus, смена target пересоздаёт popup contents. Вынесенные уровни сохраняют клавиатуру, нативные ссылки, hover path, тему и cleanup; потребитель подключает стили ShadowRoot. Сравнение включает скрытую поверхность More и её вызовы getter из исходных UMD-снимков. Два прогона UMD 6.6.8 подтверждают повторный вызов прежнего локального или унаследованного getter при обновлении пунктов открытого подменю. Прежний target сохраняет DOM панели. Смена target пересоздаёт её."
+          "note": "Отсутствующий local prop наследует ConfigProvider; собственный undefined отключает global getter. Trigger — согласованный native button заголовка. Обычный inline не вызывает getter; force render с getter создаёт скрытые popup-копии, включая More в horizontal mode. Parameterized getter ждёт trigger; zero-arity при force render может получить undefined. SSR getter не вызывает. Смена функции с тем же target сохраняет DOM/state/draft/selection/focus, смена target пересоздаёт popup contents. Вынесенные уровни сохраняют клавиатуру, нативные ссылки, hover path, тему и cleanup; потребитель подключает стили ShadowRoot. Сравнение включает скрытую поверхность More и её вызовы getter из исходных UMD-снимков. Два прогона UMD 6.6.8 подтверждают повторный вызов прежнего локального или унаследованного getter при обновлении пунктов открытого подменю. Прежний target сохраняет DOM панели. Смена target пересоздаёт её. Two matching React 6.6.8 runs cover controlled open branches through hover entry, departure, focus changes, title clicks, and keyboard disclosure. An external DOM target change waits for a matching event. Title handlers can also mount or replace the host. The same host retains popup contents. Both implementations remount popup contents and retain the selection owned by Menu when the target changes. Menu disposes the previous surface and any nested portals during a remount. Earlier Svelte builds left hidden copies at the original mount."
         },
         {
           "id": "popup-portal-geometry",

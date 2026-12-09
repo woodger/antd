@@ -200,7 +200,8 @@ a popup removes them.
 
 When a key opens a popup submenu, Menu looks for the first available
 command after five animation frames and moves focus on the following
-frame. The owner can commit controlled `openKeys` during that window.
+frame. It resolves the submenu's container before moving focus.
+The owner can commit controlled `openKeys` during that window.
 If the owner declines the request, focus stays on the title. Later
 navigation with a focus target supersedes the pending move. A parent
 arrow at the root leaves it pending.
@@ -447,15 +448,20 @@ created without replacing main list refs. A getter declaring a
 parameter waits for the DOM title. With forced rendering, a
 zero-arity getter can first receive `undefined`. SSR skips the
 getter. A new function returning the same container preserves
-DOM, drafts, selection, and focus. Updating the items of an open
-submenu also resolves its container, even with the same getter.
-A different container recreates popup content as with a React
-portal. Moved submenus retain keyboard behavior, hover delays,
-callbacks, and theme variables.
+DOM, drafts, selection, and focus. An open submenu resolves the
+container again when its items, active item, or branch hover change,
+and when the branch receives a disclosure request. This includes
+requests to close a submenu the owner keeps open through `openKeys`.
+Title handlers can mount or replace the host in the same update.
+A different container remounts the popup content as React does.
+Selection stays with Menu, while drafts local to the popup start fresh.
+Moved submenus retain keyboard behavior, hover delays, callbacks,
+and theme variables.
 The consumer supplies styles in ShadowRoot. Comparisons include
 ordinary and overflow submenus in `?fixture=menu-container`.
 [React 6.6.8 measurements](../../../tests/reference/ant-design-popup-owner-update-observation.json) ·
-[Browser comparison](../../../tests/browser/popup/popup-owner-update.spec.ts)
+[Browser comparison](../../../tests/browser/popup/popup-owner-update.spec.ts) ·
+[Title and focus comparison](../../../tests/browser/menu/submenu-gesture-container.spec.ts)
 
 The structure uses `ul` and `li` with `menu`, `menuitem`, `group`,
 and `separator` roles. Submenu titles use native buttons, and

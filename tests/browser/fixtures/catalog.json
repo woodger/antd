@@ -1391,6 +1391,11 @@
     "root": "menu-disclosure-fixture"
   },
   {
+    "id": "submenu-gesture-container",
+    "module": "./MenuSubmenuGestureContainerFixture.svelte",
+    "root": "submenu-gesture-fixture"
+  },
+  {
     "id": "menu-keyboard-focus",
     "module": "./MenuKeyboardFocusFixture.svelte",
     "root": "menu-keyboard-focus-fixture"

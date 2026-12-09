@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh open Menu submenu containers when hover, focus, or disclosure changes.
+- Remove obsolete Menu submenu surfaces when a container change remounts the branch.
 - Refresh open Dropdown containers after menu commands and retain the menu selection.
 - Resolve Dropdown, Tooltip, Popover, and Popconfirm hosts after hover handlers and pointer re-entry.
 - Refresh Dropdown, Popover, and Popconfirm containers after repeated context-menu gestures.

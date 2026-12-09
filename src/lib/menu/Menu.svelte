@@ -14,7 +14,7 @@
   } from './menu.engine';
   import type { MenuEntry } from './menu.engine';
   import type { MenuProps, MenuClickInfo } from './menu.types';
-  import { provideMenu, type MenuBranchHover } from './menu-context';
+  import { provideMenu, type MenuBranchHandlers } from './menu-context';
   import { takeDropdownMenu } from '../dropdown/dropdown-menu-context';
   import { getDropdownPrefixCss } from '../dropdown/dropdown-prefix.engine';
   import { isDropdownMenuKey } from '../dropdown/dropdown.engine';
@@ -180,7 +180,7 @@
   let mounted = $state(false);
   let reducedMotion = $state(false);
   const elements = new Map<string, HTMLElement>();
-  const hoverHandlers = new Map<string, MenuBranchHover>();
+  const branchHandlers = new Map<string, MenuBranchHandlers>();
   const handledKeys = new WeakSet<KeyboardEvent>();
   let keyboardFocusFrame: number | undefined;
   let keyboardFocusRevision = 0;
@@ -214,7 +214,7 @@
     destroyed = true;
     overflowRevision++;
     cancelKeyboardFocus();
-    hoverHandlers.clear();
+    branchHandlers.clear();
   });
 
   $effect(() => {
@@ -375,16 +375,16 @@
     };
   }
 
-  function registerHover(key: string, handler: MenuBranchHover) {
-    hoverHandlers.set(key, handler);
+  function registerBranch(key: string, handler: MenuBranchHandlers) {
+    branchHandlers.set(key, handler);
     return () => {
-      if (hoverHandlers.get(key) === handler) hoverHandlers.delete(key);
+      if (branchHandlers.get(key) === handler) branchHandlers.delete(key);
     };
   }
 
   function hover(entry: MenuEntry, open: boolean) {
     for (let current: MenuEntry | undefined = entry; current; current = current.parent) {
-      hoverHandlers.get(current.key)?.schedule(open);
+      branchHandlers.get(current.key)?.schedule(open);
     }
   }
 
@@ -395,14 +395,16 @@
     const path = entering ? entry.path : [...entry.path].reverse();
 
     for (const key of path) {
-      hoverHandlers.get(key)?.notify(event, entering, surface);
+      branchHandlers.get(key)?.notify(event, entering, surface);
     }
   }
 
   function setOpen(entry: MenuEntry, next: boolean) {
     if (destroyed) return;
 
+    const branch = branchHandlers.get(entry.key);
     requestSubmenu(entry, next, submenuState);
+    if (branch && branchHandlers.get(entry.key) === branch) branch.refreshContainer();
   }
 
   function requestSubmenu(entry: MenuEntry, next: boolean, state: typeof submenuState) {
@@ -781,7 +783,7 @@
     },
     id,
     register,
-    registerHover,
+    registerBranch,
     hover,
     notifyPopupHover,
     keydown,

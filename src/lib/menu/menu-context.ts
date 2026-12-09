@@ -4,9 +4,10 @@ import type { menuSemantics } from './menu-semantic.engine';
 import type { MenuMode, MenuProps, MenuTheme } from './menu.types';
 import type { DropdownMenuContext } from '../dropdown/dropdown-menu-context';
 
-export interface MenuBranchHover {
+export interface MenuBranchHandlers {
   schedule: (entering: boolean) => void;
   notify: (event: MouseEvent, entering: boolean, surface: HTMLElement) => void;
+  refreshContainer: () => void;
 }
 
 export interface MenuContext {
@@ -53,7 +54,7 @@ export interface MenuContext {
   readonly getPopupContainer: MenuProps['getPopupContainer'];
   id: (key: string) => string;
   register: (key: string, element: HTMLElement) => () => void;
-  registerHover: (key: string, handler: MenuBranchHover) => () => void;
+  registerBranch: (key: string, handler: MenuBranchHandlers) => () => void;
   hover: (entry: MenuEntry, open: boolean) => void;
   notifyPopupHover: (entry: MenuEntry, event: MouseEvent, entering: boolean,
     surface: HTMLElement) => void;

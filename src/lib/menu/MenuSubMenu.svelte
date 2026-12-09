@@ -11,6 +11,7 @@
   import { createMenuPopupPosition } from './menu-popup-align.dom';
   import { connectPopup, type PopupConnection } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import { getPopupPlacement, type PopupSourceAlign } from '../popup/popup-position.engine';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { getMenuHoverRelatedTarget } from './menu-event.dom';
@@ -114,7 +115,9 @@
   let title = $state<HTMLButtonElement>();
   let popup = $state<HTMLDivElement>();
   let positionConnection: PopupConnection | undefined;
-  let popupContainer = $state<HTMLElement | ShadowRoot>();
+  let initialPopupContainer = $state<HTMLElement | ShadowRoot>();
+  let disclosureRevision = $state(0);
+  let titlePoint = $state.raw<PopupPoint>();
   let client = $state(false);
   let shown = $state(false);
   let popupPlacement = $state<TooltipPlacement>();
@@ -223,18 +226,16 @@
   }
 
   function resolveContainer(trigger?: HTMLElement) {
-    const target = context.getPopupContainer!(trigger!);
-    popupContainer = target;
-    return target;
+    return context.getPopupContainer!(trigger!);
   }
   $effect.pre(() => {
     const getter = context.getPopupContainer;
     if (!getter || inactive) {
-      popupContainer = undefined;
+      initialPopupContainer = undefined;
     }
     // A regular Menu opens Trigger after RAF. forceRender allows the first value to be undefined.
     else if (ownerVisible && context.forceRender && !title && !getter.length) {
-      resolveContainer(undefined);
+      initialPopupContainer = resolveContainer(undefined);
     }
   });
   const portal = createPopupContainer(() => ({
@@ -242,8 +243,18 @@
     rendered: popupRendered,
     reference: title,
     getPopupContainer: context.getPopupContainer ? resolveContainer : undefined,
+    // #key пересоздаёт подменю при смене хоста, прежняя панель удаляется целиком.
+    restoreOnDestroy: false,
     themeStyle: popupStyle
-  }), () => entry);
+  }), () => {
+    void entry;
+    if (popupRequested) {
+      void context.active;
+      void childrenActive;
+      void disclosureRevision;
+    }
+  }, () => titlePoint);
+  const popupContainer = $derived(portal.getTarget() ?? initialPopupContainer);
 
   let popupPaint: {
     node: HTMLDivElement;
@@ -376,8 +387,27 @@
   function titleHover(event: MouseEvent, entering: boolean) {
     if (blocked || context.locked || title?.closest('[inert]')) return;
 
+    if (entering && context.mode !== 'inline' && context.trigger === 'hover') {
+      titlePoint = getPopupEventPoint(event);
+    }
     const handler = entering ? item.onTitleMouseEnter : item.onTitleMouseLeave;
-    handler?.({ key: entry.key, domEvent: event });
+    if (handler) notifyPopupOwner(() => handler({ key: entry.key, domEvent: event }));
+  }
+
+  function titleClick(event: MouseEvent) {
+    if (context.locked) return;
+
+    cancel();
+    notifyPopupOwner(() => context.titleClick(entry, event));
+  }
+
+  function notifyPopupOwner(callback: () => void) {
+    if (!blocked && popupRequested) {
+      portal.notifyOwner(callback);
+    }
+    else {
+      callback();
+    }
   }
 
   function popupHover(event: MouseEvent, entering: boolean) {
@@ -412,7 +442,12 @@
     if (context.getPopupContainer) containerUsed = true;
   });
   $effect(() => inactive || overflowHidden || context.locked
-    ? undefined : context.registerHover(entry.key, { schedule: hover, notify: notifyBranchHover }));
+    ? undefined : context.registerBranch(entry.key, {
+      schedule: hover,
+      notify: notifyBranchHover,
+      // Повторный запрос тоже обновляет хост, даже если контролируемые openKeys те же.
+      refreshContainer: () => { disclosureRevision += 1; }
+    }));
   $effect(() => {
     if (!popupPresented || !popup || !title) {
       return;
@@ -603,14 +638,10 @@
         context.mode === 'inline' && `padding-${context.direction === 'rtl'
           ? 'right' : 'left'}:${entry.level * context.inlineIndent}px`
       ].filter(Boolean).join(';') || undefined}
-    onclick={event => {
-        if (context.locked) return;
-        cancel();
-        context.titleClick(entry, event);
-      }} onkeydown={event => {
-          if (event.key === ' ')
-            event.preventDefault();
-        }}
+    onclick={titleClick} onkeydown={event => {
+      if (event.key === ' ')
+        event.preventDefault();
+    }}
     onmouseenter={event => titleHover(event, true)}
     onmouseleave={event => titleHover(event, false)}
     onfocus={() => {

@@ -7,6 +7,7 @@ interface PopupContainerOptions {
   rendered?: boolean;
   reference?: Element;
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
+  restoreOnDestroy?: boolean;
   themeStyle?: string;
   preserveVariables?: readonly string[];
 }
@@ -120,7 +121,8 @@ export function createPopupContainer(
     }
 
     return untrack(() => {
-      const reference = getOptions().reference!;
+      const options = getOptions();
+      const reference = options.reference!;
       const origin = node.parentElement ?? reference as HTMLElement;
       const marker = node.ownerDocument.createComment('popup-container');
       node.before(marker);
@@ -132,7 +134,8 @@ export function createPopupContainer(
         autoLock: false,
         get restoreOnDestroy() {
           // При переносе нужно сохранить исходное место, даже если прежний хост уже удалён.
-          return rendered && (node.isConnected || resolvedTarget !== target);
+          return options.restoreOnDestroy !== false && rendered
+            && (node.isConnected || resolvedTarget !== target);
         },
         get preserveVariables() {
           const style = node.ownerDocument.createElement('span').style;
