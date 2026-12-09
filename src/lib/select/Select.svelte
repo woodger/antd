@@ -806,6 +806,8 @@
     preserveVariables: [anchorWidthVariable]
   }), () => {
     void providedValue;
+    void search;
+    void internalSearch;
     Object.values(componentProps);
   });
 

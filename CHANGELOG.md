@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh choice popup containers after search and restore their default mount after host replacement.
 - Resolve picker popup containers again after calendar navigation and time edits.
 - Resolve Tabs More containers again after menu updates and host replacements.
 - Resolve ColorPicker containers on color updates and after mounting hosts.

@@ -144,12 +144,15 @@ The editor keeps one complete string throughout typing and selection. In the
 pinned React development build, `maxCount` produces a warning in this mode.
 [Inherited limits measurements](../../../tests/reference/ant-design-auto-complete-limits-reference.json)
 
-GetPopupContainer receives the Select root, including with a custom input
-or textarea. A local function overrides ConfigProvider.getPopupContainer.
-Undefined inherits it. The getter runs in the browser after opening.
-Moving the popup preserves Select tokens, search, focus, and FormData.
-ShadowRoot needs its own styles. Replacing a function with one that returns
-the same container preserves the field and list.
+`getPopupContainer` receives the Select root, including with a custom input
+or textarea. A local function overrides `ConfigProvider.getPopupContainer`.
+`undefined` inherits it. After opening, typing runs the getter again even
+with a fixed `showSearch.searchValue`. A host added or replaced by `onSearch`
+is available to that lookup. Moving the popup preserves its live DOM,
+Select tokens, text, focus, and FormData. ShadowRoot needs its own styles.
+Replacing the getter with one that returns the same container preserves
+the field and list.
+[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts)
 
 `placement`, `direction`, `popupStyle`, `popupAlign`, and `builtinPlacements`
 follow Select. A local direction overrides the provider. An explicit

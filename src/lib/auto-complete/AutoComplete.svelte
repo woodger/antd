@@ -471,7 +471,10 @@
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: [anchorWidthVariable]
-  }));
+  }), () => {
+    void filterSearch;
+    void innerValue;
+  });
   let enterLock = false;
   let mouseActivated = false;
   let pendingClearClose = $state.raw<MessageChannel>();

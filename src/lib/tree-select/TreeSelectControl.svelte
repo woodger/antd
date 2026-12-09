@@ -545,7 +545,10 @@
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: [anchorWidthVariable]
-  }));
+  }), () => {
+    void search;
+    void internalSearch;
+  });
   let tree = $state<TreeSelectRef>();
   let treeElement = $state<HTMLDivElement>();
   let active = $state<TreeKey | null>(null);

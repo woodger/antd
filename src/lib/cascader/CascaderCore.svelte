@@ -466,7 +466,11 @@
     getPopupContainer: panel ? undefined : getPopupContainer || config.getPopupContainer,
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: ['--cascader-anchor-width']
-  }), () => Object.values(semanticProps ?? {}));
+  }), () => {
+    void search;
+    void internalSearch;
+    Object.values(semanticProps ?? {});
+  });
   let controlId = $derived(id ?? (!panel ? field?.id : undefined) ?? `ant-cascader-${generated}`);
   let listId = $derived(`${controlId}-list`);
   let activeKey = $derived(search ? searchKey : active.length ? cascaderPathKey(active) : null);

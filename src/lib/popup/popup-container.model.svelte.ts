@@ -13,10 +13,12 @@ interface PopupContainerOptions {
 /** Resolves a popup destination while keeping its existing surface and local state. */
 export function createPopupContainer(
   getOptions: () => PopupContainerOptions,
-  observeOwnerProps?: () => void
+  observePopupInputs?: () => void
 ) {
   let visited = false;
   let rendered = true;
+  // При очистке Svelte читает предыдущие значения runes, поэтому новое назначение хранится отдельно.
+  let resolvedTarget: HTMLElement | ShadowRoot | undefined;
   let container = $state<HTMLElement | ShadowRoot>();
   let connection = $state.raw<ReturnType<typeof connectPopupPortal>>();
 
@@ -31,15 +33,16 @@ export function createPopupContainer(
     visited ||= options.open;
 
     const reference = options.reference;
-    if (!visited || !reference || !options.getPopupContainer) {
-      container = undefined;
-      return;
+    let nextTarget: typeof resolvedTarget;
+    if (visited && reference && options.getPopupContainer) {
+      // Результат стабильного getter может измениться при обновлении данных меню.
+      observePopupInputs?.();
+      // rc-trigger passes the actual DOM trigger, including SVG, despite the upstream HTMLElement type.
+      nextTarget = options.getPopupContainer(reference as HTMLElement) ?? reference.ownerDocument.body;
     }
 
-    // A stable getter can return a different node after the owner updates the popup props.
-    observeOwnerProps?.();
-    // rc-trigger passes the actual DOM trigger, including SVG, despite the upstream HTMLElement type.
-    container = options.getPopupContainer(reference as HTMLElement) ?? reference.ownerDocument.body;
+    resolvedTarget = nextTarget;
+    container = nextTarget;
   });
 
   $effect(() => {
@@ -67,7 +70,10 @@ export function createPopupContainer(
         origin,
         marker,
         autoLock: false,
-        get restoreOnDestroy() { return rendered && node.isConnected; },
+        get restoreOnDestroy() {
+          // При переносе нужно сохранить исходное место, даже если прежний хост уже удалён.
+          return rendered && (node.isConnected || resolvedTarget !== target);
+        },
         get preserveVariables() {
           const style = node.ownerDocument.createElement('span').style;
           style.cssText = getOptions().themeStyle ?? '';

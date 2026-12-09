@@ -2143,6 +2143,11 @@
     "root": "choice-container-update-fixture"
   },
   {
+    "id": "choice-search-container",
+    "module": "./ChoiceSearchContainerFixture.svelte",
+    "root": "choice-search-container-fixture"
+  },
+  {
     "id": "popup-owner-update",
     "module": "./PopupOwnerUpdateFixture.svelte",
     "root": "popup-owner-update-fixture"
