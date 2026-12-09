@@ -305,6 +305,154 @@
           ]
         }
       ]
+    },
+    {
+      "scenario": {
+        "id": "clamp-on-blur-with-replaced-props",
+        "defaultValue": 2,
+        "max": 5,
+        "omitValue": true,
+        "replaceOnChange": true,
+        "actions": [
+          "fill:10",
+          "blur",
+          "press:ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "text": "2",
+          "value": "2",
+          "focused": false,
+          "formValue": "2",
+          "events": []
+        },
+        {
+          "action": "fill:10",
+          "text": "10",
+          "value": "2",
+          "focused": true,
+          "formValue": "10",
+          "events": [
+            [
+              "input",
+              "10"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "text": "5",
+          "value": "5",
+          "focused": false,
+          "formValue": "5",
+          "events": [
+            [
+              "blur"
+            ],
+            [
+              "change",
+              5
+            ]
+          ]
+        },
+        {
+          "action": "press:ArrowDown",
+          "text": "4",
+          "value": "4",
+          "focused": true,
+          "formValue": "4",
+          "events": [
+            [
+              "change",
+              4
+            ],
+            [
+              "step",
+              4,
+              1,
+              "down",
+              "keyboard"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "clamp-string-on-blur-with-replaced-props",
+        "defaultValue": "9007199254740993.000000000001",
+        "max": "9007199254740993.000000000002",
+        "stringMode": true,
+        "step": "0.000000000001",
+        "keepUndefinedValue": true,
+        "replaceOnChange": true,
+        "actions": [
+          "fill:9007199254740993.000000000003",
+          "blur",
+          "press:ArrowDown"
+        ]
+      },
+      "frames": [
+        {
+          "action": "mount",
+          "text": "9007199254740993.000000000001",
+          "value": "9007199254740993.000000000001",
+          "focused": false,
+          "formValue": "9007199254740993.000000000001",
+          "events": []
+        },
+        {
+          "action": "fill:9007199254740993.000000000003",
+          "text": "9007199254740993.000000000003",
+          "value": "9007199254740993.000000000001",
+          "focused": true,
+          "formValue": "9007199254740993.000000000003",
+          "events": [
+            [
+              "input",
+              "9007199254740993.000000000003"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "text": "9007199254740993.000000000002",
+          "value": "9007199254740993.000000000002",
+          "focused": false,
+          "formValue": "9007199254740993.000000000002",
+          "events": [
+            [
+              "blur"
+            ],
+            [
+              "change",
+              "9007199254740993.000000000002"
+            ]
+          ]
+        },
+        {
+          "action": "press:ArrowDown",
+          "text": "9007199254740993.000000000001",
+          "value": "9007199254740993.000000000001",
+          "focused": true,
+          "formValue": "9007199254740993.000000000001",
+          "events": [
+            [
+              "change",
+              "9007199254740993.000000000001"
+            ],
+            [
+              "step",
+              "9007199254740993.000000000001",
+              "0.000000000001",
+              "down",
+              "keyboard"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

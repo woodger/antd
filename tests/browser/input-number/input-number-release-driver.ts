@@ -13,6 +13,7 @@ export async function actOnInputNumberRelease(page: Page, action: string) {
   switch (kind) {
     case 'mount': return;
     case 'fill': return input.fill(argument);
+    case 'blur': return page.locator('#number-blur').click();
     case 'press': return input.press(argument);
     case 'step': return page.locator('#input-number-release-fixture .ant-input-number-action-up')
       .click();

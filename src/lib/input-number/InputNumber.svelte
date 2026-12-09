@@ -1,5 +1,8 @@
 <script module lang="ts">
   export type { InputNumberProps } from './input-number.types';
+
+  // Private owner information passed without enumerating it in the input props.
+  export const inputNumberValueSetter = Symbol('InputNumber.valueSetter');
 </script>
 
 <script lang="ts" generics="Value extends InputNumberValue = number">
@@ -21,6 +24,8 @@
   }: InputNumberProps<Value> = $props();
 
   let alive = true;
+  const hasValueSetter = untrack<unknown>(() => Reflect.get(props, inputNumberValueSetter)) === true;
+  let ownerSuppliesValue = untrack(() => suppliedValue !== undefined);
   // A new props spread can discard a local write to the bindable prop.
   let localValue = $state.raw<Value | null>();
   const currentValue = $derived.by(() => {
@@ -30,7 +35,8 @@
   let control = $state.raw<ReturnType<typeof InputNumberControl>>();
 
   $effect.pre(() => {
-    if (suppliedValue !== undefined) {
+    ownerSuppliesValue = suppliedValue !== undefined;
+    if (ownerSuppliesValue) {
       localValue = undefined;
     }
   });
@@ -40,7 +46,7 @@
   });
 
   function retainLocalValue() {
-    if (!alive || suppliedValue !== undefined) {
+    if (!alive || hasValueSetter || suppliedValue !== undefined) {
       return;
     }
 
@@ -53,13 +59,11 @@
   function writeValue(next: Value | null, fromBlur = false) {
     if (fromBlur) {
       value = next;
-      if (localValue !== undefined) {
+      // Blur can run during keyed removal, when reading the owner's spread is unsafe.
+      // Keep an accepted local write before onChange can replace that spread.
+      if (alive && !hasValueSetter && !ownerSuppliesValue) {
         localValue = next;
-        return;
       }
-      // A keyed field can publish on blur while its owner's spread is being destroyed.
-      // Sample the binding once removal has finished and only while the field still exists.
-      queueMicrotask(retainLocalValue);
       return;
     }
 

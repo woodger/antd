@@ -13622,6 +13622,7 @@
       "priority": "p1",
       "effort": "L",
       "evidence": [
+        "src/lib/input-number/input-number.component.ts",
         "src/lib/input-number/InputNumber.svelte",
         "src/lib/input-number/InputNumberControl.svelte",
         "src/lib/input-number/InputNumberAction.svelte",
@@ -13759,18 +13760,20 @@
         },
         {
           "id": "uncontrolled-spread-updates",
-          "title": "Committed local value when props change between steps",
+          "title": "Committed local value across props spread updates",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/input-number/input-number.component.ts",
             "src/lib/input-number/InputNumber.svelte",
             "tests/browser/fixtures/ant-design-input-number-handlers-reference.json",
             "tests/browser/input-number/input-number-handlers.spec.ts",
             "tests/browser/input-number/input-number-features.spec.ts",
             "tests/browser/input-number/input-number-release.spec.ts",
+            "tests/reference/ant-design-input-number-release-reference.json",
             "docs/reference/components/input-number.md"
           ],
-          "note": "When value is omitted, replacing props between steps preserves the accepted number. Two repeated controlled and uncontrolled runs of Ant Design 6.6.8 agree in both modes. The browser comparison verifies values, FormData, focus, and callbacks. Keyed blur, binding rejection, and release of a supplied value are covered by separate regressions."
+          "note": "Replacing unrelated props preserves the committed local value between steps and on the first blur from a default. Two repeated Ant Design 6.6.8 captures verify numeric clamping with value omitted and exact string clamping with value explicitly undefined. The native checks cover the next step, FormData, editor identity, and rejection through bind:value. Native value callbacks precede onBlur. Keyed blur retains the live owner context captured before removal."
         },
         {
           "id": "semantic-config",
@@ -13849,7 +13852,7 @@
             "src/lib/input-number/input-number.types.ts",
             "docs/reference/components/input-number.md"
           ],
-          "note": "Числовой режим сохраняет прежние strict parser, конечные числа, safe-integer bounds, нормализацию step/precision и commit только черновика. Нет автоматического дополнения до точности step. Native forms/reset, bind:value/function binding, native events/buttons и snippets заменяют React input/node/ref contracts. StringMode переносит исходную decimal арифметику. Separate open defect reproduced at 10f283e3 and after the fix for updates between steps. With defaultValue=2 and max=5, enter 10 and blur while onChange(5) replaces a props spread containing only class. Svelte returns to 2 in the editor and aria-valuenow. The pinned React build keeps 5."
+          "note": "Числовой режим сохраняет прежние strict parser, конечные числа, safe-integer bounds, нормализацию step/precision и commit только черновика. Нет автоматического дополнения до точности step. Native forms/reset, bind:value/function binding, native events/buttons и snippets заменяют React input/node/ref contracts. StringMode переносит исходную decimal арифметику."
         },
         {
           "id": "advanced-theme",

@@ -483,7 +483,7 @@ export type {
   InputPasswordIconRender,
   InputPasswordSemantic
 } from './input/input-password.types';
-export { default as InputNumber } from './input-number/InputNumber.svelte';
+export { default as InputNumber } from './input-number/input-number.component';
 export { default as Slider } from './slider/Slider.svelte';
 export { default as ColorPicker } from './color-picker/ColorPicker.svelte';
 export type { AggregationColor as Color } from './color/color';

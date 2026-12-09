@@ -6,8 +6,9 @@ number. `defaultValue` is captured when a standalone control is
 created. With a binding, set an initial number or `null` in the
 owner and omit `defaultValue`.
 
-Replacing a props spread between steps preserves the current number when the
-owner leaves `value` unset.
+When the owner leaves `value` unset, replacing a props spread preserves the
+local number. This includes an `onChange` update during a blur that clamps the
+draft to `min` or `max`.
 
 Removing a previously supplied `value` clears the committed number
 and formats the editor from the empty value.
@@ -41,7 +42,8 @@ places. Ties round away from zero, so `1.005` at `precision=2`
 becomes `1.01`. Rounding stays within the bounds, and the display
 is padded with zeros to `precision`. When no number at that
 precision fits the range, the value stays intact. The value is a
-JavaScript number, with the same limits on numerical precision.
+JavaScript number, with the same limits on numerical precision. The Svelte
+control publishes value changes before it calls `onBlur`.
 
 `min` and `max` default to `Number.MIN_SAFE_INTEGER` and
 `Number.MAX_SAFE_INTEGER`, and `step` defaults to 1. Positive

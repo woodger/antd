@@ -1,4 +1,4 @@
-// Captures the committed value and draft when the owner stops supplying InputNumber.value.
+// Captures number ownership when the owner releases value or replaces unrelated props.
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -36,12 +36,30 @@ const scenarios = [
     defaultValue: 2,
     releaseInChange: true,
     actions: ['fill:5']
+  },
+  {
+    id: 'clamp-on-blur-with-replaced-props',
+    defaultValue: 2,
+    max: 5,
+    omitValue: true,
+    replaceOnChange: true,
+    actions: ['fill:10', 'blur', 'press:ArrowDown']
+  },
+  {
+    id: 'clamp-string-on-blur-with-replaced-props',
+    defaultValue: '9007199254740993.000000000001',
+    max: '9007199254740993.000000000002',
+    stringMode: true,
+    step: '0.000000000001',
+    keepUndefinedValue: true,
+    replaceOnChange: true,
+    actions: ['fill:9007199254740993.000000000003', 'blur', 'press:ArrowDown']
   }
 ];
 
 /** Mounts the official React build with owner controls that leave focus in the editor. */
 async function mount(page, scripts, scenario) {
-  await page.setContent('<main id="root"></main>');
+  await page.setContent('<!doctype html><main id="root"></main>');
   for (const content of scripts) {
     await page.addScriptTag({ content });
   }
@@ -54,6 +72,9 @@ async function mount(page, scripts, scenario) {
     function Owner() {
       const [value, setValue] = React.useState(scenario.initial);
       const [events, setEvents] = React.useState([]);
+      const [replaced, setReplaced] = React.useState(false);
+      const ownerProps = scenario.omitValue ? {} : { value };
+      const displayProps = replaced ? { className: 'replaced-number-props' } : {};
 
       /** Appends a notification while the owner keeps authority over its value. */
       function record(...event) {
@@ -64,8 +85,10 @@ async function mount(page, scripts, scenario) {
         h(antd.InputNumber, {
           'aria-label': 'Release number',
           name: 'number',
-          value,
+          ...ownerProps,
+          ...displayProps,
           defaultValue: scenario.defaultValue,
+          max: scenario.max,
           step: scenario.step,
           stringMode: scenario.stringMode,
           mode: scenario.stringMode ? 'spinner' : undefined,
@@ -74,7 +97,11 @@ async function mount(page, scripts, scenario) {
             if (scenario.releaseInChange) {
               setValue(undefined);
             }
+            if (scenario.replaceOnChange) {
+              setReplaced(true);
+            }
           },
+          onBlur: scenario.replaceOnChange ? () => record('blur') : undefined,
           onInput: text => record('input', text),
           onStep: (next, { offset, type, emitter }) => record('step', next, offset, type, emitter)
         }),
@@ -82,6 +109,7 @@ async function mount(page, scripts, scenario) {
           'Set zero'),
         h('button', { id: 'number-release', type: 'button', onClick: () => setValue(undefined) },
           'Release number'),
+        h('button', { id: 'number-blur', type: 'button' }, 'Finish editing'),
         h('output', { id: 'number-events' }, JSON.stringify(events)));
     }
 
@@ -115,6 +143,9 @@ async function capture(browser, scripts) {
         }));
 
         const { events, ...state } = await readInputNumberRelease(page);
+        if (action === 'blur') {
+          assert.equal(await page.locator('.replaced-number-props').count(), 1, scenario.id);
+        }
         frames.push({ action, ...state, events: events.slice(previousEventCount) });
         previousEventCount = events.length;
       }
