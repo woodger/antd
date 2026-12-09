@@ -2108,6 +2108,11 @@
     "root": "overlay-container-update-fixture"
   },
   {
+    "id": "popup-container-commit",
+    "module": "./PopupContainerCommitFixture.svelte",
+    "root": "popup-container-commit-fixture"
+  },
+  {
     "id": "select-container",
     "module": "./SelectContainerFixtures.svelte",
     "root": "select-container-fixture"

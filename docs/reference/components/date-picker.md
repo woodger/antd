@@ -717,7 +717,8 @@ provider. The getter receives the `div.ant-picker` root and
 returns an `HTMLElement` or `ShadowRoot`. With `defaultOpen`, a
 zero-argument function is called with `undefined` first, then
 with the root. A function declaring a parameter waits for
-the DOM ref, as in rc-trigger. SSR skips the getter. Native
+the DOM ref, as in rc-trigger. A host mounted with opening can appear
+before or after the picker in the template. SSR skips the getter. Native
 placement applies when no getter is selected.
 
 ### Editor and confirmation button

@@ -21,10 +21,14 @@ export function createPopupContainer(
   let connection = $state.raw<ReturnType<typeof connectPopupPortal>>();
 
   $effect.pre(() => {
+    // Cleanup needs the new presence flag before Svelte removes the previous branch.
+    rendered = getOptions().rendered !== false;
+  });
+
+  // Resolve the host after Svelte commits DOM mounted in the same owner update.
+  $effect(() => {
     const options = getOptions();
     visited ||= options.open;
-    // Cleanup Svelte reads the previous runes; DOM-flag is changed until the conditional branch is removed.
-    rendered = options.rendered !== false;
 
     const reference = options.reference;
     if (!visited || !reference || !options.getPopupContainer) {

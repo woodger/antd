@@ -258,9 +258,10 @@ default is `bottomLeft` or `bottomRight` in RTL. A local
 `direction` overrides the provider for the field and list. The getter
 is skipped during SSR and before first opening. ShadowRoot
 requires its own styles. Updating options while the list is open
-resolves the getter again. The live list moves to the resolved
-container while the editor keeps focus. Replacing the getter with the same
-container preserves list DOM, search, and selection. The default
+resolves the getter again after any new container has mounted in the
+same update. The live list moves to that container while the editor
+keeps focus. Replacing the getter with the same container preserves
+list DOM, search, and selection. The default
 Select list unmounts after its leave phase. AutoComplete retains a
 visited list. `?fixture=select-container` compares 32
 official Ant Design 6.6.8 UMD scenarios for both components.

@@ -632,7 +632,8 @@ FormData, and open panel position. Upstream compact nodes are
 `getPopupContainer` receives the actual root, whether
 `.ant-select` or a registered `components.root`. The local
 function overrides `ConfigProvider.getPopupContainer`. `undefined` inherits the provider. It is skipped on the
-server and before first open. Moving to an HTMLElement or
+server and before first open. Updating `treeData` can move the popup
+to a host mounted in the same update. Moving to an HTMLElement or
 ShadowRoot retains Select and TreeSelect tokens, search,
 keyboard behavior, lazy loading, and native FormData. The
 upstream gap to the field is 4px. A new function returning

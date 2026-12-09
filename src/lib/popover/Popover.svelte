@@ -942,7 +942,11 @@
     }
     // On remove(), the browser fires blur before detaching the DOM and before Svelte cleanup.
     if (event.relatedTarget === null) {
-      queueMicrotask(closeIfOutside);
+      const previousHost = activePopup?.parentNode;
+      queueMicrotask(() => {
+        // A detached host can blur the field while the panel moves to its replacement.
+        if (previousHost?.isConnected !== false) closeIfOutside();
+      });
     }
     else {
       closeIfOutside();

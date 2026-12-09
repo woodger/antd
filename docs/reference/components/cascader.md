@@ -427,7 +427,8 @@ Cascader.
 to refer to the wrapper `div`. The local getter overrides
 `ConfigProvider.getPopupContainer`, and `undefined` inherits the
 provider. The getter runs in the browser after the first open.
-Updating options while the popup is open resolves the getter again.
+Updating options while the popup is open resolves the getter again
+after any new container has mounted in the same update.
 The live panel moves to the resolved container and the editor keeps
 focus. ShadowRoot requires its own styles. Replacing the getter with one
 returning the same container preserves panel state, search, focus, and

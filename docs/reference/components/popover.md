@@ -259,10 +259,14 @@ SSR.
 `getTooltipContainer` and `ConfigProvider.getPopupContainer`.
 Local `undefined` retains the next fallback. The selected getter
 runs after first opening or `forceRender` in the browser and again
-when props such as `title` change. Moving the panel to the resolved
-container preserves its DOM, draft, selection, and focus. Container
-and theme changes retain the native popup lifecycle.
-[Tooltip container rules](tooltip.md#popup-containers)
+when props such as `title` change. A host mounted in that update can
+appear before or after the trigger in the template. The existing panel
+moves to the new host. It stays open with its draft and selection when
+the owner removes the old host in that update. Focus stays within the panel
+when the previous host stays mounted. Container and theme changes
+retain the native popup lifecycle.
+[Tooltip container rules](tooltip.md#popup-containers) ·
+[Container timing comparison](../../../tests/browser/popup/popup-container-commit.spec.ts)
 
 When both sections are absent, the panel hides and removes its
 trigger ARIA links. A Snippet counts as content. The owner controls
