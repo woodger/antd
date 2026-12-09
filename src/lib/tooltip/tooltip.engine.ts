@@ -30,6 +30,24 @@ export function getTooltipActions(
   return { show, hide };
 }
 
+/** Detects the direct Trigger option, including an explicit reset to the Trigger default. */
+export function hasDirectTooltipAction(props?: Pick<TooltipProps, 'action'>): boolean {
+  return Boolean(props && Object.hasOwn(props, 'action'));
+}
+
+/** Resolves the base actions before applying the separate opening and closing lists. */
+export function resolveTooltipActions(
+  trigger: NonNullable<TooltipProps['trigger']>,
+  props?: Pick<TooltipProps, 'action' | 'showAction' | 'hideAction'>
+) {
+  const direct = hasDirectTooltipAction(props);
+  const supplied = direct ? props?.action : trigger;
+  const base = supplied === undefined ? 'hover' : supplied;
+  const { showAction, hideAction } = props ?? {};
+  const overrides = direct || showAction !== undefined || hideAction !== undefined;
+  return { actions: getTooltipActions(base, showAction, hideAction), direct, overrides };
+}
+
 /** Selects the override before evaluating the chosen producer. Direct title zero takes priority. */
 export function getTooltipContent(
   title?: TooltipProps['title'],

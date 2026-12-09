@@ -37,10 +37,10 @@
   import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import {
-    getTooltipActions,
     getTooltipContent,
     getTooltipDelay,
-    hasTooltipContent
+    hasTooltipContent,
+    resolveTooltipActions
   } from './tooltip.engine';
   import { hasTooltipSemanticCallbacks, prepareTooltipSemantics } from './tooltip-semantic.engine';
   import type { TooltipRef, TooltipTrigger } from './tooltip.types';
@@ -87,8 +87,9 @@
   );
   let enterDelay = $derived(mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1);
   let leaveDelay = $derived(mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1);
-  let actionOverrides = $derived(props.showAction !== undefined || props.hideAction !== undefined);
-  let actions = $derived(getTooltipActions(resolvedTrigger, props.showAction, props.hideAction));
+  const { actions, direct: directAction, overrides: actionOverrides } = $derived(
+    resolveTooltipActions(resolvedTrigger, props)
+  );
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   let sourceTouch = $derived(actionOverrides || sourceEvents);
   let sourceTrigger = $derived(sourceEvents || resolvedTrigger.length === 0
@@ -354,7 +355,8 @@
 
     if (event) anchorPoint = getPopupEventPoint(event);
     dismissed = false;
-    clicked = true;
+    // The native hover and focus fallback remembers openings by click.
+    clicked = !directAction;
     request(true);
     // onOpenChange can remove the trigger before request returns.
     if (active && !visible) {

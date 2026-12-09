@@ -145,14 +145,15 @@ export interface TooltipProps extends PopupMaskOptions, PopupTriggerEvents, Popu
   autoAdjustOverflow?: boolean | AdjustOverflow;
   /** Basic events; [] disables them if showAction/hideAction is not specified separately. */
   trigger?: TooltipTrigger | readonly TooltipTrigger[];
+  /** Replaces the base Trigger actions. An explicit undefined uses hover. */
+  action?: TooltipProps['trigger'];
   /**
-   * Replacing only opening events; undefined uses trigger, [] disables them. Hover without click
-   * also includes touch.
+   * Replaces opening events. undefined follows the base actions and [] disables them.
+   * Hover without click also includes touch.
    */
   showAction?: readonly TooltipTrigger[];
   /**
-   * Replaces only closing events; undefined uses trigger. [] disables trigger and outside-closing,
-   * saving Escape.
+   * Replaces closing events. undefined follows the base actions. [] leaves only Escape dismissal.
    */
   hideAction?: readonly TooltipTrigger[];
   /** Focus delay in seconds; default 0, does not inherit mouseEnterDelay. */
@@ -186,6 +187,7 @@ export interface SliderTooltipConfig
   afterOpenChange?: TooltipProps['afterOpenChange'];
   motion?: TooltipProps['motion'];
   trigger?: TooltipProps['trigger'];
+  action?: TooltipProps['action'];
   showAction?: TooltipProps['showAction'];
   hideAction?: TooltipProps['hideAction'];
   mouseEnterDelay?: TooltipProps['mouseEnterDelay'];

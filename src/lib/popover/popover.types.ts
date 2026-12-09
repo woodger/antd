@@ -101,7 +101,8 @@ export interface PopoverProps extends PopupMaskOptions, PopupTriggerEvents, Popu
   stretch?: TooltipProps['stretch'];
   /** Basic events; [] disables them without separate showAction/hideAction. */
   trigger?: PopoverTrigger | readonly PopoverTrigger[];
-  /** Replacing opening events; undefined uses trigger, [] disables them. */
+  action?: TooltipProps['action'];
+  /** Replacing opening events; undefined uses the base actions, [] disables them. */
   showAction?: readonly PopoverTrigger[];
   /** Replacing closing events; [] only preserves Escape and content actions. */
   hideAction?: readonly PopoverTrigger[];

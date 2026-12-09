@@ -3,6 +3,7 @@
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { prefixedIconClass } from '../icon/icon-prefix.engine';
+  import { hasDirectTooltipAction } from '../tooltip/tooltip.engine';
   import type { FormTooltipProps } from './form.types';
   import type { TooltipTrigger } from '../tooltip/tooltip.types';
 
@@ -16,7 +17,12 @@
   // Один участок рендера сохраняет фрагмент при переходе с icon на children.
   const iconContent = $derived(icon || children);
   let trigger = $derived(settings.trigger ?? config.tooltip?.trigger ?? 'hover');
-  let actions = $derived<readonly TooltipTrigger[]>(typeof trigger === 'string' ? [trigger] : trigger);
+  const actions = $derived.by<readonly TooltipTrigger[] | undefined>(() => {
+    if (hasDirectTooltipAction(settings)) {
+      return undefined;
+    }
+    return typeof trigger === 'string' ? [trigger] : trigger;
+  });
   // Let Tooltip choose a supplied getter before using the label tooltip's default body portal.
   let popupContainer = $derived(settings.getPopupContainer
     ?? (settings.getTooltipContainer || config.getPopupContainer ? undefined : defaultContainer));

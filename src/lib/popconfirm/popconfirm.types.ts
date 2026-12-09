@@ -137,7 +137,8 @@ export interface PopconfirmProps<
   arrow?: TooltipArrow;
   /** Local trigger → ConfigProvider.popconfirm → click; [] leaves the software control. */
   trigger?: PopoverTrigger | readonly PopoverTrigger[];
-  /** Replacing only opening events; undefined uses trigger, [] disables them. */
+  action?: TooltipProps['action'];
+  /** Replacing only opening events; undefined uses the base actions, [] disables them. */
   showAction?: readonly PopoverTrigger[];
   /** Replacing trigger/outside- closure; [] preserves Escape and confirmation buttons. */
   hideAction?: readonly PopoverTrigger[];

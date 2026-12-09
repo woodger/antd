@@ -615,6 +615,22 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "An independent tooltip matches the existing FloatButton anchor."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/float-button/FloatButton.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Tooltip options pass the direct action to the floating button tooltip."
         }
       ]
     },
@@ -1330,6 +1346,22 @@
             "docs/reference/components/typography.md"
           ],
           "note": "The ellipsis Tooltip forwards the direct option through its text anchor. The pinned comparison checks draft retention and recreation after truncation is measured."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "After measurement, the ellipsis Tooltip uses the direct actions while text truncation still determines availability."
         }
       ]
     },
@@ -4774,6 +4806,22 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "The collapsed row forwards stretch and matches the full row anchor."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/MenuItemTooltip.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The direct action is forwarded to the item Tooltip while inline Menu is collapsed."
         }
       ]
     },
@@ -12726,6 +12774,22 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "The standalone FormItem label tooltip takes its exact size from the label icon surface."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/FormItemTooltip.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The label tooltip forwards direct actions. Explicit showAction and hideAction retain precedence over the base action."
         }
       ]
     },
@@ -14990,6 +15054,22 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Rate matches the current star box, follows its font-size resize while open, and retains the measurement while closed."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/rate/RateStarTooltip.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "An object in tooltips forwards the direct action to the tooltip anchored to the original star."
         }
       ]
     },
@@ -17585,6 +17665,22 @@
             "docs/reference/components/slider.md"
           ],
           "note": "The direct option goes to the thumb Tooltip. The pinned single-thumb comparison checks removal and restored initial content with true and retention of the same input with false."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Direct thumb actions control visibility requests. The pinned cases exercise the same requests with accepted displayed states fixed open or closed by the owner."
         }
       ]
     },
@@ -22588,6 +22684,22 @@
             "docs/reference/components/avatar.md"
           ],
           "note": "The overflow Popover normally disposes hidden content. An explicitly false max.popover.autoDestroy keeps the same popup input and its draft."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/AvatarGroupOverflow.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The direct action controls the overflow Popover through max.popover."
         }
       ]
     },
@@ -26312,6 +26424,22 @@
             "docs/reference/components/popover.md"
           ],
           "note": "The direct option overrides destroyOnHidden on a standalone card. A live change while closed releases the draft, and temporarily removing forceRender releases the old content before it is mounted again."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "A direct click action overrides hover on the card owner and closes on an outside press."
         }
       ]
     },
@@ -28257,6 +28385,22 @@
             "docs/reference/components/table.md"
           ],
           "note": "The Ant Design sorter spreads Tooltip options into its full-header or sorter-icon Tooltip. The existing Svelte sort button can dispatch the click for an enclosing heading or for its icon. The event callback receives the selected authored target before the sort change. The package browser checks cover both targets."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/table/TableSorterTooltip.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The sorter Tooltip receives the direct action and keeps the existing sort trigger."
         }
       ]
     },
@@ -29892,6 +30036,22 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Omission follows destroyOnHidden. True releases the editor after completion and restarts appear. False and own undefined retain the draft. Force render, the shared panel lifetime, and strict hydration of the stable native shell are covered."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/Tooltip.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "An own action replaces trigger and an own undefined uses hover. Empty and combined lists, separate showAction and hideAction, live updates, a pending hover, and strict hydration are covered. The native shared panel honors outside close actions, as documented."
         }
       ]
     },
@@ -33876,6 +34036,22 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "The confirmation content follows actual disposal by its Popover. A force render after disposal uses the updated payload. The shared panel retains its existing draft."
+        },
+        {
+          "id": "direct-trigger-action",
+          "title": "Direct Trigger action override",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-action-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-action-reference.json",
+            "tests/browser/popup/direct-action.spec.ts",
+            "tests/package/popup/direct-action.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "The confirmation forwards focus and explicit undefined to Popover. Focus and blur or hover and leave control the card according to the authored action."
         }
       ]
     },

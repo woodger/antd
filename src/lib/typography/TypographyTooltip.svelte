@@ -5,7 +5,7 @@
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { isContentRenderer } from '../render-content.engine';
-  import { getTooltipActions, getTooltipDelay } from '../tooltip/tooltip.engine';
+  import { getTooltipDelay, resolveTooltipActions } from '../tooltip/tooltip.engine';
   import { hasTooltipSemanticCallbacks, prepareTooltipSemantics } from '../tooltip/tooltip-semantic.engine';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
@@ -32,8 +32,9 @@
   );
   let enterDelay = $derived(options.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1);
   let leaveDelay = $derived(options.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1);
-  let actionOverrides = $derived(options.showAction !== undefined || options.hideAction !== undefined);
-  let actions = $derived(getTooltipActions(resolvedTrigger, options.showAction, options.hideAction));
+  const { actions, direct: directAction, overrides: actionOverrides } = $derived(
+    resolveTooltipActions(resolvedTrigger, options)
+  );
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   let sourceTouch = $derived(actionOverrides || Boolean(config.tooltip));
   let sourceTrigger = $derived(Boolean(config.tooltip) || resolvedTrigger.length === 0
@@ -248,7 +249,7 @@
     function showByClick(event?: MouseEvent) {
       if (event) anchorPoint = getPopupEventPoint(event);
       dismissed = false;
-      clicked = true;
+      clicked = !directAction;
       request(true);
       if (!visible) clicked = false;
     }

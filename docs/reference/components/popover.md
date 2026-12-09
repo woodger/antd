@@ -286,6 +286,9 @@ the callback. [Tooltip motion rules](tooltip.md#opening-and-closing-completion)
 `onClick` and the other native trigger callbacks use the authored trigger
 as `currentTarget`. [Trigger event rules](tooltip.md#trigger-events)
 
+`action` overrides the base events supplied by `trigger`. Popconfirm and
+`AvatarGroup.max.popover` forward it. [Direct trigger actions](tooltip.md#direct-trigger-actions)
+
 `onPopupClick` receives clicks from the content and its owned popup portals.
 [Popup click rules](tooltip.md#popup-clicks)
 

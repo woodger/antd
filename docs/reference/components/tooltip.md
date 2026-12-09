@@ -284,6 +284,21 @@ An in-flight callback retains its listener and trigger if the owner changes
 them during a visibility request. Removing a focused trigger can deliver
 native `focusout` during removal. [React comparison](../../../tests/browser/fixtures/ant-design-popup-trigger-events-reference.json)
 
+### Direct trigger actions
+
+`action` replaces the Trigger's base event list. Omission uses `trigger`.
+An explicit `undefined` uses hover. An empty array leaves the base list
+empty. `showAction` and `hideAction` still override their own direction.
+Changing `action` on an existing Tooltip applies to subsequent events.
+A scheduled opening or closing can still finish.
+
+Popover and Popconfirm support the same option. It also passes through
+`AvatarGroup.max.popover`, Slider, Typography ellipsis, Rate, FloatButton,
+FormItem, collapsed Menu, and Table sorter tooltips.
+The native shared panel applies enabled close actions to outside presses.
+[React comparison](../../../tests/browser/fixtures/ant-design-direct-action-reference.json) ·
+[Chromium and hydration](../../../tests/browser/popup/direct-action.spec.ts)
+
 ## Popup clicks
 
 `onPopupClick` receives the native `MouseEvent` when a click bubbles to

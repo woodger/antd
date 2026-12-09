@@ -254,6 +254,11 @@ the native gesture cancels the compatibility `mousedown`. The listener
 for an in-flight event survives synchronous replacement or removal of the
 handle. [React event comparison](../../../tests/browser/fixtures/ant-design-slider-trigger-events-reference.json)
 
+`tooltip.action` sets the base actions for the thumb Tooltip's visibility
+requests. Slider still computes its default visibility from hover, focus,
+and drag. A supplied `tooltip.open` controls the panel.
+[Direct trigger actions](tooltip.md#direct-trigger-actions)
+
 `tooltip.getPopupClassNameFromAlign` adds classes using the handle
 tooltip's resolved placement. [Alignment classes](tooltip.md#classes-from-alignment)
 

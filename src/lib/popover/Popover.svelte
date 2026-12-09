@@ -49,11 +49,11 @@
     hasTooltipPopupAncestor, useTooltipUnique, type TooltipUniqueOwner
   } from '../tooltip/tooltip-unique.model.svelte';
   import {
-    getTooltipActions,
     getTooltipArrow,
     getTooltipDelay,
     getTooltipPlacementConfig,
-    isTooltipCorner
+    isTooltipCorner,
+    resolveTooltipActions
   } from '../tooltip/tooltip.engine';
   import type { TooltipPosition } from '../tooltip/tooltip.engine';
   import type {
@@ -126,8 +126,9 @@
   );
   let enterDelay = $derived(mouseEnterDelay ?? config.popover?.mouseEnterDelay ?? 0.1);
   let leaveDelay = $derived(mouseLeaveDelay ?? config.popover?.mouseLeaveDelay ?? 0.1);
-  let actionOverrides = $derived(props.showAction !== undefined || props.hideAction !== undefined);
-  let actions = $derived(getTooltipActions(resolvedTrigger, props.showAction, props.hideAction));
+  const { actions, direct: directAction, overrides: actionOverrides } = $derived(
+    resolveTooltipActions(resolvedTrigger, props)
+  );
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   let sourceTouch = $derived(actionOverrides || Boolean(config.popover)
     || isPopconfirm && Boolean(config.popconfirm));
@@ -839,7 +840,7 @@
 
   function showByClick(event?: MouseEvent) {
     if (event) anchorPoint = getPopupEventPoint(event);
-    clicked = true;
+    clicked = !directAction;
     dismissed = false;
     focusOnShow = !sourceTrigger;
     request(true);
@@ -857,7 +858,7 @@
     }
     else {
       anchorPoint = getPopupEventPoint(event);
-      clicked = true;
+      clicked = !directAction;
       dismissed = false;
       request(true);
     }

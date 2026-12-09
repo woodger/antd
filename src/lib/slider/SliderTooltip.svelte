@@ -9,7 +9,7 @@
   import { hasPopupBodyOverride } from '../popup/popup-surface.engine';
   import { usePopupTriggerListeners } from '../popup/popup-trigger-events.model.svelte';
   import {
-    getTooltipActions, getTooltipContent, getTooltipDelay, hasTooltipContent
+    getTooltipContent, getTooltipDelay, hasTooltipContent, resolveTooltipActions
   } from '../tooltip/tooltip.engine';
   import type { SliderTooltipConfig, TooltipContent, TooltipPlacement } from '../tooltip/tooltip.types';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
@@ -65,12 +65,14 @@
   const popupContainer = $derived(tooltip?.getPopupContainer || config.getPopupContainer);
   const tooltipPrefix = $derived(config.getPrefixCls('tooltip', tooltip?.prefixCls));
   const tooltipTrigger = $derived(tooltip?.trigger ?? config.tooltip?.trigger ?? 'hover');
-  const actions = $derived(getTooltipActions(tooltipTrigger, tooltip?.showAction, tooltip?.hideAction));
+  const { actions, direct: directAction, overrides: actionOverrides } = $derived(
+    resolveTooltipActions(tooltipTrigger, tooltip)
+  );
   const enterDelay = $derived(tooltip?.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1);
   const leaveDelay = $derived(tooltip?.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1);
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   const delegated = $derived(tooltip?.onOpenChange !== undefined || tooltip?.trigger !== undefined
-    || tooltip?.showAction !== undefined || tooltip?.hideAction !== undefined);
+    || actionOverrides);
   const visible = $derived(panelOpen && !tooltip?.disabled);
   let anchorPoint = $state.raw<PopupPoint>();
   let lastInput: HTMLInputElement | undefined;
@@ -364,6 +366,7 @@
 <TooltipPopup title={content} open={panelOpen} {contentAvailable}
   {anchor} describe={formatterEnabled ? trigger : undefined} {trigger} {placement}
   {ownerClassName} alignPoint={tooltip?.alignPoint} {anchorPoint}
+  outsideEvents={directAction ? 'mouse' : undefined}
   arrow={options === false ? false : tooltip?.arrow}
   color={tooltip?.color} prefixCls={tooltip?.prefixCls} openClassName={tooltip?.openClassName}
   fresh={tooltip?.fresh} id={tooltip?.id} disabled={tooltip?.disabled}

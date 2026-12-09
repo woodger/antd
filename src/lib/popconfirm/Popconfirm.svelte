@@ -15,6 +15,7 @@
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { getPopupSurfaceOverrides, hasPopupBodyOverride } from '../popup/popup-surface.engine';
+  import { hasDirectTooltipAction } from '../tooltip/tooltip.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
   import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
@@ -102,6 +103,7 @@
     callbackProps
   ));
   const surfaceOverrides = $derived(getPopupSurfaceOverrides(props));
+  const triggerActionOverride = $derived(hasDirectTooltipAction(props) ? { action: props.action } : {});
   providePopconfirmTheme({
     get onPopupClick() { return props.onPopupClick; }
   });
@@ -402,6 +404,7 @@
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<Popover content={hasPanel ? content : undefined} bind:ref bind:open={() => visible, request}
   trigger={resolvedDisabled ? [] : resolvedTrigger} mouseEnterDelay={enterDelay} mouseLeaveDelay={leaveDelay}
+  {...triggerActionOverride}
   showAction={props.showAction} hideAction={props.hideAction}
   motion={props.motion} afterOpenChange={props.afterOpenChange}
   mask={props.mask} maskClosable={props.maskClosable} maskMotion={props.maskMotion}
