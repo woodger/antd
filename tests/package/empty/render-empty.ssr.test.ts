@@ -41,6 +41,22 @@ describe('ConfigProvider renderEmpty public consumers SSR', () => {
     expect(native).toContain('ant-empty-normal');
   });
 
+  it.each([
+    { component: 'CascaderPanel', count: 1, small: true },
+    { component: 'Transfer', count: 2, small: true },
+    { component: 'Table', count: 1, small: false }
+  ] as const)('resolves the nested preset prefix for $component', ({ component, count, small }) => {
+    const { body } = render(RenderEmptyCase, { props: {
+      sample: { name: 'prefixed', component, renderer: 'false' },
+      prefixCls: 'studio',
+      nestedPrefixCls: 'branch'
+    } });
+
+    expect(body.match(/\bbranch-empty-normal\b/g)).toHaveLength(count);
+    expect(body.match(/\bbranch-empty-small\b/g) ?? []).toHaveLength(small ? count : 0);
+    expect(body).not.toContain('ant-empty-small');
+  });
+
   it('selects Transfer array content by side and recursively renders nested nodes and zero', () => {
     const { body } = render(RenderEmptyCase, { props: { sample: {
       name: 'sides', component: 'Transfer', renderer: 'array'

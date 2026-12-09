@@ -77,6 +77,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Apply the ConfigProvider prefix to compact Empty fallbacks.
 - Preserve keyboard focus when toggling horizontal Menu overflow.
 - Apply live `showScrollBar` changes in Select and AutoComplete.
 - Apply the current Table theme to both virtual scrollbar tracks on hover.

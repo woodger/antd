@@ -15,11 +15,13 @@
     nested?: string;
   }
 
-  let { sample, alternate = false, suffix = '', observed }: {
+  let { sample, alternate = false, suffix = '', observed, prefixCls, nestedPrefixCls }: {
     sample: RenderEmptySample;
     alternate?: boolean;
     suffix?: string;
     observed?: (RenderEmptyComponent | undefined)[];
+    prefixCls?: string;
+    nestedPrefixCls?: string;
   } = $props();
   let count = $state(0);
   let local = $derived(resolveLocalEmpty(sample.local));
@@ -91,9 +93,9 @@
   aria-label="Empty global draft" value="Fresh global draft" />{/snippet}
 {#snippet localContent()}<span data-render-empty-local>Local custom</span>{/snippet}
 
-<ConfigProvider theme={{ cssVar: { key: 'render-empty-source-scope' } }} locale={enUS}
+<ConfigProvider {prefixCls} theme={{ cssVar: { key: 'render-empty-source-scope' } }} locale={enUS}
   renderEmpty={sample.renderer === 'absent' ? undefined : alternate ? second : produce}>
-  <ConfigProvider renderEmpty={sample.nested ? nested : undefined}>
+  <ConfigProvider prefixCls={nestedPrefixCls} renderEmpty={sample.nested ? nested : undefined}>
     <div data-render-empty-frame data-render-empty-component={sample.component} style="width:300px">
       {#if sample.component === 'Select'}<Select options={[]} notFoundContent={local}
         aria-label="Empty Select" />

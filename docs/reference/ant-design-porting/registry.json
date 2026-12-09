@@ -24877,9 +24877,11 @@
             "tests/browser/empty/render-empty.spec.ts",
             "tests/browser/fixtures/ant-design-render-empty-reference.json",
             "tests/browser/fixtures/render-empty-native-reference.json",
+            "tests/browser/fixtures/ant-design-render-empty-prefix-capture.mjs",
+            "tests/reference/ant-design-render-empty-prefix-reference.json",
             "docs/reference/render-empty.md"
           ],
-          "note": "Общий private preset использует simple для Table/List, simple small для Select/TreeSelect/Cascader/Transfer/Mentions и null для Table.filter; сам filter задаёт localized image24 preset. ConfigProvider.empty влияет на styling, local preset image имеет приоритет. Без callback native defaults потребителей сохранены."
+          "note": "Общий private preset использует simple для Table, simple small для Select/TreeSelect/Cascader/Transfer/Mentions и null для Table.filter; сам filter задаёт localized image24 preset. ConfigProvider.empty влияет на styling, local preset image имеет приоритет. Без callback native defaults потребителей сохранены. Компактный класс наследует текущий префикс Empty. Сверены 35px для изображения и 8px для вертикальных отступов. Обычный Empty таблицы сохраняет 40px и 32px. Пакетный SSR проверяет вложенный префикс."
         },
         {
           "id": "global-prefix-cls",
@@ -36960,9 +36962,11 @@
             "tests/browser/empty/render-empty.spec.ts",
             "tests/browser/fixtures/ant-design-render-empty-reference.json",
             "tests/browser/fixtures/render-empty-native-reference.json",
+            "tests/browser/fixtures/ant-design-render-empty-prefix-capture.mjs",
+            "tests/reference/ant-design-render-empty-prefix-reference.json",
             "docs/reference/render-empty.md"
           ],
-          "note": "Renderer наследуется при undefined; собственная функция заменяет родительскую, её falsy не возвращает родительский output. Select/TreeSelect/Cascader/Panel/Mentions/Transfer/Table/filter/List получают исходные имена и fallback priorities. AutoComplete исключён как upstream combobox. Producer вычисляется по потреблению, Transfer при locale; точные React render counts не заявлены. Native defaults без callback и local zero Select/TreeSelect сохраняются."
+          "note": "Renderer наследуется при undefined; собственная функция заменяет родительскую, её falsy не возвращает родительский output. Select/TreeSelect/Cascader/Panel/Mentions/Transfer/Table/filter получают исходные имена и fallback priorities. AutoComplete исключён как upstream combobox. Producer вычисляется по потреблению, Transfer при locale; точные React render counts не заявлены. Native defaults без callback и local zero Select/TreeSelect сохраняются. Семь профилей UMD 6.6.8 в двух одинаковых прогонах сверяют наследуемый prefixCls, компактные размеры и смену префикса в открытом Select."
         },
         {
           "id": "result-config",
