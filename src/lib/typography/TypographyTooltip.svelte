@@ -251,7 +251,10 @@
       dismissed = false;
       clicked = !directAction;
       request(true);
-      if (!visible) clicked = false;
+      // The open callback can remove ellipsis or unmount the text during this event.
+      if (active && !visible) {
+        clicked = false;
+      }
     }
 
     function handleClick(event: MouseEvent) {
@@ -265,7 +268,9 @@
         dismiss();
       }
       else if (!visible && show) showByClick(event);
-      if (sourceTouch) touched = false;
+      if (active && sourceTouch) {
+        touched = false;
+      }
     }
 
     function handleContextMenu(event: MouseEvent) {

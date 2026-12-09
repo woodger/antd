@@ -165,6 +165,10 @@ Provider callbacks also run for the rendered edit and copy buttons.
 The popup uses the resolved overlay content and keeps its lazy mount.
 [Semantic callback comparison](../../../tests/reference/ant-design-typography-tooltip-semantics.json)
 
+A click or context-menu request can remove the text or disable ellipsis inside
+`onOpenChange`. The initiating event still reaches its authored `onClick` or
+`onContextMenu` afterward. [React measurements](../../../tests/reference/ant-design-typography-tooltip-owner-reference.json)
+
 Configuration updates preserve popup DOM, input, selection, and focus.
 The ellipsis tooltip uses the nearest
 `Tooltip.UniqueProvider`. `ellipsis.tooltip.unique=false` keeps its own

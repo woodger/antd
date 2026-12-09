@@ -75,6 +75,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Avoid Svelte warnings when a Typography tooltip's open request removes it during a pointer event.
 - Preserve the clicked image in a synchronously opened PreviewGroup and call the thumbnail's initiating `onClick` listener.
 - Keep the current search query when IME composition is canceled over a selected TreeSelect label.
 - Commit the final IME query in searchable Select editors when composition ends.
