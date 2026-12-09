@@ -1661,6 +1661,11 @@
     "root": "cascader-fixture"
   },
   {
+    "id": "cascader-mode",
+    "module": "./CascaderModeFixture.svelte",
+    "root": "cascader-mode-fixture"
+  },
+  {
     "id": "cascader-suffix-icons",
     "module": "./CascaderSuffixIconsFixture.svelte",
     "root": "cascader-suffix-icons-fixture"

@@ -518,6 +518,7 @@
   let previousVisible: boolean | undefined;
   let previousRawOpen: boolean | undefined;
   let previousFirst: CascaderInternalPath | undefined;
+  let previousMultiple = false;
 
   // The producer sees the closed server state before the initially open popup mounts.
   $effect(() => { suffixMounted = true; });
@@ -631,13 +632,16 @@
   });
   $effect(() => {
     const next = visible;
+    const nextMultiple = isMultiple;
     const first = paths.find(path => !checks.missing.includes(path));
-    if (!isMultiple && (next !== previousVisible || first !== previousFirst)) {
+    // Returning to single mode anchors the columns to the saved path when one exists.
+    const returningToPath = previousMultiple && first !== undefined;
+    if (!nextMultiple && (next !== previousVisible || first !== previousFirst || returningToPath)) {
       active = first ? [...first] : [];
       searchCursor = null;
     }
     if (!panel && next) mounted = true;
-    if (!panel && !isMultiple && rawOpen !== previousRawOpen) {
+    if (!panel && !nextMultiple && rawOpen !== previousRawOpen) {
       // Source runs the initial closed search pass before its client-only popup opens.
       const resetTokens = tokenSeparators !== undefined && (previousRawOpen === undefined || !rawOpen);
       if (resetTokens || !rawOpen && search) untrack(resetClosedSearch);
@@ -645,6 +649,7 @@
     previousVisible = next;
     previousRawOpen = rawOpen;
     previousFirst = first;
+    previousMultiple = nextMultiple;
   });
   $effect(() => {
     if (!blocked || panel) {

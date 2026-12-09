@@ -81,6 +81,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Preserve uncontrolled Select choices when switching between single, multiple, and tags modes.
 - Preserve CheckableTagGroup selection when switching between single and multiple modes.
 - Bring ordinary Table rows into view through the body and surrounding scroll containers.
+- Restore the selected Cascader branch and keyboard target when returning to single mode.
 - Resolve virtual Table scroll keys requested before a row is inserted or revealed by expansion.
 - Apply the ConfigProvider prefix to compact Empty fallbacks.
 - Preserve keyboard focus when toggling horizontal Menu overflow.

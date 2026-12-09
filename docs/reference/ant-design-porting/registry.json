@@ -7950,9 +7950,12 @@
             "src/lib/cascader/cascader.engine.test.ts",
             "src/lib/cascader/cascader.ssr.test.ts",
             "tests/package/cascader/cascader.ssr.test.ts",
-            "tests/browser/cascader/cascader.spec.ts"
+            "tests/browser/cascader/cascader.spec.ts",
+            "tests/browser/cascader/cascader-mode.spec.ts",
+            "tests/browser/fixtures/ant-design-cascader-mode-capture.mjs",
+            "tests/reference/ant-design-cascader-mode-observation.json"
           ],
-          "note": "Source Up/Down/Left/Right/Backspace/Enter/Escape, RTL, focus удерживается в combobox. Standalone Panel получает native buttons/keyboard как явную Svelte accessibility adaptation. Hidden SSR popup, refs очищаются при unmount, popup/resize/RAF ресурсы принадлежат экземпляру. React children заменены trigger snippet с handlers/ARIA. Единый active path сохраняет исходные различия mouse/keyboard при очистке поиска; single missing path не раскрывает известную часть пути."
+          "note": "Source Up/Down/Left/Right/Backspace/Enter/Escape, RTL, focus удерживается в combobox. Standalone Panel получает native buttons/keyboard как явную Svelte accessibility adaptation. Hidden SSR popup, refs очищаются при unmount, popup/resize/RAF ресурсы принадлежат экземпляру. React children заменены trigger snippet с handlers/ARIA. Единый active path сохраняет исходные различия mouse/keyboard при очистке поиска; single missing path не раскрывает известную часть пути. Returning to single mode restores the first available selected path and its keyboard target. Without a selection, the active branch stays open."
         },
         {
           "id": "presentation",

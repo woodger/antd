@@ -60,6 +60,12 @@ paths remain visible using raw values. Selecting the same single path
 again also calls `onChange`. Application-specific serialization of
 paths in `FormData` is left to the owner.
 
+Returning to single mode restores the columns and keyboard target for the
+first selected path present in the options. With an empty selection,
+the current branch stays open. Changing the mode alone leaves the selection intact.
+[Mode change measurements](../../../tests/reference/ant-design-cascader-mode-observation.json) ·
+[Browser tests](../../../tests/browser/cascader/cascader-mode.spec.ts)
+
 In multiple mode, selection propagates through enabled checkboxes only.
 `disabled` and `disableCheckbox` stop propagation. Display and
 `onChange` use `SHOW_PARENT` by default or `SHOW_CHILD`. The constants
