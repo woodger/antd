@@ -94,8 +94,9 @@ in either direction. Omit the prop to retain the defaults. An explicit
 retain their accessible names and actions. [React measurements](../../../tests/browser/fixtures/ant-design-image-action-icons-reference.json)
 
 `preview.getContainer` uses the same types and local-before-provider resolution as
-the single viewer. Changing the destination while open recreates the panel and
-preserves the current index and transform. [Image preview containers](image.md)
+the single viewer. Selectors and getters resolve again when the displayed image
+changes. Changing the destination while open recreates the panel and preserves
+the current index and transform. [Image preview containers](image.md)
 
 The fixture is `?fixture=image-preview-group`. SSR renders children and leaves
 DOM registration and the viewer inactive. Group viewers share Image's

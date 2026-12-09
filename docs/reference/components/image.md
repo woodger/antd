@@ -131,6 +131,11 @@ to the document, including when the owner inserts a detached target or fragment.
 For a nested preview with `focusTrap: false`, use a target within its host dialog
 to keep the preview interactive.
 
+Selectors and getters resolve again after `Image.src` changes or ImagePreviewGroup
+displays a new active image. Changing which node the selector matches or the
+getter returns takes effect on the next resolution.
+[Prop update comparison](../../../tests/browser/image/image-container-update.spec.ts)
+
 Changing the resolved container recreates the viewer panel while preserving the
 transform and opener. The new panel reports `afterOpenChange(true)` after its
 opening phase. A different getter that returns the same target preserves the

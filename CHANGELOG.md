@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Resolve Image and ImagePreviewGroup container selectors and getters again when the displayed image changes.
 - Resolve Modal and Drawer container selectors and getters again when their props change.
 - Resolve contextual Message and Notification containers again when their queue receives a command.
 - Keep Carousel completion callbacks in order when rapid navigation interrupts a slide transition.

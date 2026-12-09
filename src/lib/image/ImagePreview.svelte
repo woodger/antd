@@ -107,13 +107,14 @@
   ) || undefined);
   const layer = useZIndex('preview', () => preview.zIndex);
   const dialogStyle = $derived(inlineStyleText(componentTheme.style, styles?.root, layer.style));
+  // The owner can replace the image while keeping the same preview options.
   const container = createDialogContainer(() => ({
     component: 'image',
     open,
     getContainer: preview.getContainer ?? undefined,
     getPopupContainer: inheritContainer ? context.getPopupContainer : undefined,
     style: dialogStyle
-  }));
+  }), () => image);
   let dialog = $state<HTMLDialogElement>();
   let element = $state<HTMLImageElement>();
   const pictures = new Set<HTMLImageElement>();

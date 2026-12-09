@@ -1456,6 +1456,11 @@
     "root": "image-container-fixture"
   },
   {
+    "id": "image-container-update",
+    "module": "./ImageContainerUpdateFixture.svelte",
+    "root": "image-container-update-fixture"
+  },
+  {
     "id": "image-action-icons",
     "module": "./ImageActionIconsFixtures.svelte",
     "root": "image-action-icons-fixture"
