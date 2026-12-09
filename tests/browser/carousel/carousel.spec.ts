@@ -1,5 +1,7 @@
 import { test, expect } from '../test';
 import type { Page } from '@playwright/test';
+import interruption from '../../reference/ant-design-carousel-interruption-observation.json'
+  with { type: 'json' };
 
 const carousel = (page: Page) => page.locator('#carousel-under-test');
 const output = (page: Page, label: string) => page.getByLabel(label, { exact: true });
@@ -312,6 +314,38 @@ test('Carousel publishes interrupted afterChange before accepting a later comple
   await settled(page);
 
   await expect(output(page, 'Carousel events')).toHaveText('before:0:1|before:1:2|after:1|after:2');
+});
+
+test('Carousel completes commands issued in the same task in selection order', async ({ page }) => {
+  await pausedFixture(page);
+  await output(page, 'Carousel speed').fill(String(interruption.reference.speed));
+  await page.clock.runFor(800);
+  await button(page, 'Clear Carousel events').click();
+
+  const next = carousel(page).locator('.slick-next');
+  const expected = interruption.separate;
+
+  /** Compares the visible position and notifications for each accepted command. */
+  async function expectFrame(frame: typeof expected.afterTwo) {
+    await expect(output(page, 'Carousel current')).toHaveText(frame.current);
+    await expect(output(page, 'Carousel events')).toHaveText(frame.events.join('|'));
+  }
+
+  await next.evaluate((button: HTMLButtonElement) => {
+    button.click();
+    button.click();
+  });
+  await page.clock.runFor(32);
+  await expectFrame(expected.afterTwo);
+
+  await next.evaluate((button: HTMLButtonElement) => button.click());
+  await page.clock.runFor(32);
+  await expectFrame(expected.afterThree);
+
+  await page.clock.runFor(interruption.reference.speed - 50);
+  await expectFrame(expected.afterThree);
+  await page.clock.runFor(150);
+  await expectFrame(expected.settled);
 });
 
 test('Carousel renders fade on a single overlaid slide and preserves source styles', async ({ page }) => {

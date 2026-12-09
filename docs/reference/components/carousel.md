@@ -52,6 +52,12 @@ InnerSlider exposes typed state, list, track, and Slick methods through a
 Svelte adapter. Responsive unslick has no innerSlider and its methods leave the
 current slide unchanged.
 
+With `waitForAnimate={false}`, commands issued in one task can each advance
+the carousel. An interrupting command reports the previous `afterChange`
+before the new transition completes. In the pinned React release, two clicks
+in one task can advance only once and report that slide twice.
+[Interruption measurements](../../../tests/reference/ant-design-carousel-interruption-observation.json)
+
 Autoplay ticks every autoplaySpeed+50ms. The dots duration is autoplaySpeed.
 PauseOnHover, pauseOnDotsHover, and pauseOnFocus preserve playing, paused, hovered,
 and focused states. Focus pause applies to the slick-slide itself. The CSS

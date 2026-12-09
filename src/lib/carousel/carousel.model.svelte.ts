@@ -1,3 +1,4 @@
+// Owns slide transitions and autoplay. Deferred work runs only while the list is attached.
 import { tick, untrack } from 'svelte';
 import {
   carouselCanGoNext,
@@ -20,6 +21,11 @@ import {
 } from './carousel-swipe.engine';
 import type { CarouselSettings } from './carousel-settings.engine';
 import type { CarouselInnerSlider, CarouselPlayType, CarouselState } from './carousel.types';
+
+interface SlideCompletion {
+  phase: 'pending' | 'reported' | 'cancelled';
+  timer?: ReturnType<typeof setTimeout>;
+}
 
 export function createCarouselModel(
   initial: CarouselSettings,
@@ -58,7 +64,7 @@ export function createCarouselModel(
   let active = false;
   let clickable = true;
   let navIndex: number | undefined;
-  let animation: ReturnType<typeof setTimeout> | undefined;
+  let animation: SlideCompletion | undefined;
   let autoplay: ReturnType<typeof setInterval> | undefined;
   let progressive: ReturnType<typeof setInterval> | undefined;
   const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -162,9 +168,53 @@ export function createCarouselModel(
       }
     });
     commit({ animating: false });
-    clearTimeout(animation);
-    if (animation !== undefined) timers.delete(animation);
+    cancelSlideCompletion();
+  }
+
+  /** Retires the completion even if the DOM commit has yet to create its timer. */
+  function cancelSlideCompletion() {
+    const completion = animation;
+    if (!completion) {
+      return;
+    }
+
     animation = undefined;
+    completion.phase = 'cancelled';
+    const timer = completion.timer;
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      timers.delete(timer);
+    }
+  }
+
+  /** Reports a settled slide after its DOM commit and releases its animation flag. */
+  function scheduleSlideCompletion(
+    completion: SlideCompletion,
+    endState: Partial<CarouselState>,
+    delay: number,
+    report: () => void
+  ) {
+    if (completion.phase !== 'pending') {
+      return;
+    }
+
+    completion.timer = defer(() => {
+      const { animating, ...patch } = endState;
+      commit(patch, () => {
+        if (completion.phase !== 'pending') {
+          return;
+        }
+
+        completion.phase = 'reported';
+        completion.timer = defer(() => {
+          if (animation === completion) {
+            animation = undefined;
+            commit({ animating });
+          }
+        }, 10);
+        report();
+      });
+    }, delay);
   }
 
   function slideHandler(index: number, dontAnimate = false) {
@@ -181,32 +231,30 @@ export function createCarouselModel(
     if (!next) {
       return;
     }
-    beforeChange?.(previous, next.currentSlide!);
+    const selected = next.currentSlide ?? previous;
+    beforeChange?.(previous, selected);
     const slides = next.lazyLoadedList?.filter(value => !state.lazyLoadedList.includes(value))
       ?? [];
     if (slides.length) onLazyLoad?.(slides);
-    if (!props.waitForAnimate && animation !== undefined) {
-      clearTimeout(animation);
-      timers.delete(animation);
-      afterChange?.(previous);
-      animation = undefined;
+    if (!props.waitForAnimate && animation) {
+      const interrupted = animation.phase === 'pending';
+      cancelSlideCompletion();
+      if (interrupted) afterChange?.(previous);
     }
+
+    // Another command can start before tick attaches the timer to the committed slide.
+    const endState = result.nextState;
+    const completion: SlideCompletion | undefined = endState ? { phase: 'pending' } : undefined;
+    if (completion) animation = completion;
+
     commit(next, () => {
       if (asNavFor && navIndex !== index) {
         navIndex = index;
         asNavFor.innerSlider?.slideHandler(index);
       }
-      if (!result.nextState) {
-        return;
+      if (completion && endState) {
+        scheduleSlideCompletion(completion, endState, speed, () => afterChange?.(selected));
       }
-      animation = defer(() => {
-        const { animating, ...batch } = result.nextState!;
-        commit(batch, () => {
-          defer(() => commit({ animating }), 10);
-          afterChange?.(next.currentSlide!);
-          animation = undefined;
-        });
-      }, speed);
     });
   }
 
@@ -379,7 +427,7 @@ export function createCarouselModel(
       if (props.lazyLoad === 'progressive') progressive = setInterval(progressiveLoad, 1000);
       return () => {
         active = false;
-        clearTimeout(animation);
+        cancelSlideCompletion();
         clearInterval(autoplay);
         clearInterval(progressive);
         for (const timer of timers) clearTimeout(timer);

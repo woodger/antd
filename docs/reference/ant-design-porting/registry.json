@@ -24127,9 +24127,11 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/carousel/carousel.engine.test.ts",
-            "tests/browser/carousel/carousel.spec.ts"
+            "tests/browser/carousel/carousel.spec.ts",
+            "tests/browser/fixtures/ant-design-carousel-interruption-capture.mjs",
+            "tests/reference/ant-design-carousel-interruption-observation.json"
           ],
-          "note": "WaitForAnimate=false по умолчанию; interrupt публикует исходный afterChange, CSS/transform можно отключить. Typed ref предоставляет goTo/next/prev/autoPlay и innerSlider state/methods. AsNavFor предотвращает рекурсивный обход. Next/prev и currentSlide сохраняют внутреннее направление Slick в RTL; focusOnSelect фокусирует прежний DOM current до commit, как React."
+          "note": "WaitForAnimate=false по умолчанию; interrupt публикует исходный afterChange, CSS/transform можно отключить. Typed ref предоставляет goTo/next/prev/autoPlay и innerSlider state/methods. AsNavFor предотвращает рекурсивный обход. Next/prev и currentSlide сохраняют внутреннее направление Slick в RTL; focusOnSelect фокусирует прежний DOM current до commit, как React. Svelte retains each accepted command issued in one task and publishes completions in the same order as separately committed React actions. The grouped React observation advances twice after three commands and publishes a duplicate completion for the first slide."
         },
         {
           "id": "autoplay-lazy",
