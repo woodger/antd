@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy, untrack } from 'svelte';
+  import { untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { connectTourPortal } from './tour-portal.dom';
@@ -7,56 +7,88 @@
 
   let {
     children,
+    origin,
     getPopupContainer,
+    observeOwner,
     reference,
     popup = false,
     onReady
   }: {
     children: Snippet;
+    origin?: HTMLElement;
     getPopupContainer?: TourProps['getPopupContainer'];
+    observeOwner: () => void;
     reference?: HTMLElement;
     popup?: boolean;
     onReady?: (ready: boolean) => void;
   } = $props();
   const config = useConfig();
-  let origin: HTMLElement | undefined;
-  let marker: Comment | undefined;
+  let destination = $state<HTMLElement>();
+  let mode = $state<'inline' | 'modal' | 'portal'>('portal');
 
-  onDestroy(() => {
-    marker?.remove();
-  });
-</script>
-
-<div class="ant-svelte-theme" style={`display:contents;${config.themeStyle ?? ''}`}
-  data-ant-theme={config.theme.mode} data-ant-primary={config.theme.primary}
-  data-ant-compact={config.theme.compact || undefined}
-  {@attach element => {
-    const getter = getPopupContainer;
+  $effect(() => {
+    const source = origin;
     const trigger = popup ? reference : undefined;
-    if (popup && !trigger) return;
+    if (!source || (popup && !trigger)) {
+      return;
+    }
+
+    // Lookup runs after the same update has committed any newly mounted host.
+    observeOwner();
+    const getter = getPopupContainer;
+    const inline = getter === false;
+    const modal = getter || inline ? null : source.closest<HTMLDialogElement>('dialog:modal');
+    const custom = getter ? untrack(() => trigger ? getter(trigger) : getter()) : undefined;
+
+    destination = inline ? source : custom ?? modal ?? source.ownerDocument.body;
+    mode = inline ? 'inline' : modal ? 'modal' : 'portal';
+  });
+
+  /** Connects the surface using the resolved host without replaying the consumer's getter. */
+  function attach(element: HTMLElement) {
+    const source = origin;
+    const target = destination;
+    const currentMode = mode;
+    if (!source || !target) {
+      return;
+    }
+
     return untrack(() => {
-      origin ??= element.parentElement ?? undefined;
-      if (!origin) return;
-      if (!marker) {
-        marker = element.ownerDocument.createComment('tour-portal');
-        origin.insertBefore(marker, element);
-      }
+      const marker = source.ownerDocument.createComment('tour-portal');
+      element.before(marker);
+
+      const getContainer = currentMode === 'inline' ? false
+        : currentMode === 'modal' ? undefined : () => target;
       const dispose = connectTourPortal(element, {
-        getPopupContainer: getter,
-        reference: trigger,
+        getPopupContainer: getContainer,
+        reference: popup ? reference : undefined,
         autoLock: !popup,
         lockNonce: config.csp?.nonce,
-        origin,
-        marker
+        origin: source,
+        marker,
+        // Restore on an option change at the same host. A replacement disposes its layer.
+        get restoreOnDestroy() { return element.isConnected && destination === target; }
       });
+
       if (!popup) {
-        // Update the style without reattaching the portal or moving its children.
         $effect(() => dispose.syncLockNonce(config.csp?.nonce));
       }
+
       onReady?.(true);
       return () => untrack(() => {
         onReady?.(false);
         dispose();
+        marker.remove();
       });
     });
-  }}>{@render children()}</div>
+  }
+</script>
+
+{#if destination}
+  {#key destination}
+    <div class="ant-svelte-theme" style={`display:contents;${config.themeStyle ?? ''}`}
+      data-ant-theme={config.theme.mode} data-ant-primary={config.theme.primary}
+      data-ant-compact={config.theme.compact || undefined}
+      {@attach attach}>{@render children()}</div>
+  {/key}
+{/if}

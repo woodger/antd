@@ -266,6 +266,12 @@
     props.onChange?.(next);
   }
 
+  /** Tracks the current step and authored props without depending on portal layout state. */
+  function observePortalOwner() {
+    void panel;
+    Object.values(props);
+  }
+
   function handlePlaceholderReady(ready: boolean) {
     placeholderReady = ready;
     if (ready) portalRevision++;
@@ -295,7 +301,8 @@
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`tour-prefix:${prefixCls}:${rootPrefix}`} />{/if}{#if mounted && visible && target !== undefined}
   <div bind:this={host} style="display:contents">
-    <TourPortal getPopupContainer={props.getPopupContainer}>
+    <TourPortal origin={host} getPopupContainer={props.getPopupContainer}
+      observeOwner={observePortalOwner}>
       <div {...prefixAttributes} class={[`${prefixCls}-mask`, ...rootClass, semantics.classes.mask]}
         style={maskInlineStyle}>
         {#if mask}
@@ -324,10 +331,12 @@
         {/if}
       </div>
     </TourPortal>
-    <TourPortal getPopupContainer={props.getPopupContainer} onReady={handlePlaceholderReady}>
+    <TourPortal origin={host} getPopupContainer={props.getPopupContainer}
+      observeOwner={observePortalOwner} onReady={handlePlaceholderReady}>
       <div {...prefixAttributes} bind:this={placeholder} class={[...rootClass, `${prefixCls}-target-placeholder`]}></div>
     </TourPortal>
-    <TourPortal getPopupContainer={props.getPopupContainer} reference={placeholder} popup onReady={handlePopupReady}>
+    <TourPortal origin={host} getPopupContainer={props.getPopupContainer}
+      observeOwner={observePortalOwner} reference={placeholder} popup onReady={handlePopupReady}>
       <div {...prefixAttributes} bind:this={popup} class={[prefixCls, position?.placement && `${prefixCls}-placement-${position.placement}`,
         ...rootClass, step.class]}
         style={popupInlineStyle}>

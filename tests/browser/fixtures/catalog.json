@@ -1801,6 +1801,11 @@
     "root": "tour-fixture"
   },
   {
+    "id": "tour-container-update",
+    "module": "./TourContainerUpdateFixture.svelte",
+    "root": "tour-container-update-fixture"
+  },
+  {
     "id": "carousel",
     "module": "./CarouselFixtures.svelte",
     "root": "carousel-fixture"

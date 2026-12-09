@@ -98,6 +98,16 @@ popup passes the placeholder. In a native Modal or Drawer, the default portal
 stays in the dialog top layer so it remains interactive. CSS variables update
 when the inherited theme changes.
 
+Updating an open Tour or changing its current step resolves each layer's
+container after the owner has mounted any new hosts. A layer keeps its DOM
+while it has the same container. Its content is recreated when the container
+changes. Moving the mask and placeholder independently of the panel preserves
+the panel's draft, selection, and focus. The published React bundle emits a
+transient shadow-root warning when a new getter moves all three layers between
+hosts in the same document.
+[React measurements](../../../tests/reference/ant-design-tour-container-update-observation.json) ·
+[Browser comparison](../../../tests/browser/tour/tour-container-update.spec.ts)
+
 Default portals and explicit `document.body` containers use the nearest
 `ConfigProvider` CSP nonce for the body scroll lock. Changing the nonce replaces
 the lock styles and preserves the active panel and focus. Ant Design React 6.6.8

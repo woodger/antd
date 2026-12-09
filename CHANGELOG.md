@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh Tour containers on step and prop updates, preserving focus while the panel stays in its host.
 - Resolve popup containers after hosts mount or are replaced alongside opening or content updates.
 - Refresh open submenu and Mentions containers when their items or suggestions change.
 - Refresh Select and Cascader containers when their options change while open.

@@ -30548,9 +30548,12 @@
           "evidence": [
             "tests/package/tour/tour.ssr.test.ts",
             "tests/browser/tour/tour.spec.ts",
-            "tests/browser/tour/tour-csp.spec.ts"
+            "tests/browser/tour/tour-csp.spec.ts",
+            "tests/browser/tour/tour-container-update.spec.ts",
+            "tests/browser/fixtures/ant-design-tour-container-update-capture.mjs",
+            "tests/reference/ant-design-tour-container-update-observation.json"
           ],
-          "note": "SSR не рендерит слои и не вызывает DOM getters/snippets. Physical Left/Right игнорируют editable targets; Escape учитывает closable/keyboard и 200ms IME tail. Исходно нет focus trap/autofocus. Portals переносят живые CSS variables; внутри native Modal/Drawer стандартный container остаётся в dialog top layer. Body lock получает действующий nonce ConfigProvider для стандартного портала и явного document.body. Listeners, observers, queued work, locks и portal DOM очищаются."
+          "note": "SSR не рендерит слои и не вызывает DOM getters/snippets. Physical Left/Right игнорируют editable targets; Escape учитывает closable/keyboard и 200ms IME tail. Исходно нет focus trap/autofocus. Portals переносят живые CSS variables; внутри native Modal/Drawer стандартный container остаётся в dialog top layer. Body lock получает действующий nonce ConfigProvider для стандартного портала и явного document.body. Listeners, observers, queued work, locks и portal DOM очищаются. Шесть сценариев UMD 6.6.8 в двух совпавших прогонах покрывают смену getter, текущего шага и добавление host в том же обновлении. Каждый слой пересоздаётся при смене своего контейнера. При прежнем контейнере панели сохраняются DOM, черновик, выделение и фокус, даже если маска и placeholder переехали. При смене getter исходный снимок содержит transient shadow-root warning для двух host в одном document."
         },
         {
           "id": "advanced-source-api",
