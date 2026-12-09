@@ -2213,6 +2213,11 @@
     "root": "dialog-container-fixture"
   },
   {
+    "id": "dialog-container-update",
+    "module": "./DialogContainerUpdateFixture.svelte",
+    "root": "dialog-container-update-fixture"
+  },
+  {
     "id": "dialog-form-style",
     "module": "./DialogFormStyleFixtures.svelte",
     "root": "dialog-form-style-fixture"

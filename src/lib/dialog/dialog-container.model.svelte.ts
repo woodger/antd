@@ -18,7 +18,10 @@ interface DialogContainerOptions {
 }
 
 /** The first move preserves the SSR DOM. Later target changes recreate the panel like a portal. */
-export function createDialogContainer(getOptions: () => DialogContainerOptions) {
+export function createDialogContainer(
+  getOptions: () => DialogContainerOptions,
+  observeOwnerProps?: () => void
+) {
   const config = useConfig();
   let target = $state.raw<Element | DocumentFragment | false>();
   let revision = $state(0);
@@ -42,6 +45,12 @@ export function createDialogContainer(getOptions: () => DialogContainerOptions) 
 
     // The target may mount in the same DOM update as open.
     const choice = options.getContainer;
+    if (typeof choice === 'string' || typeof choice === 'function'
+      || (choice === undefined && options.getPopupContainer)) {
+      // A selector or getter can resolve a new target after an owner prop changes.
+      observeOwnerProps?.();
+    }
+
     let next: Element | DocumentFragment | false | undefined;
     if (choice === undefined) {
       const getter = options.getPopupContainer;

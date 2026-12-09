@@ -295,9 +295,14 @@ content is unneeded. [Modal](modal.md#modal)
 
 When `open` changes, Drawer resolves the container again after the
 DOM update. The node may appear before opening or in the same
-update, on either side of Drawer in the template.
+update, on either side of Drawer in the template. Selectors and
+getters also resolve again when other Drawer props change, such as
+`title`. Changing which node the selector matches or the getter
+returns leaves the panel in its current container until resolution
+runs again.
 `afterOpenChange(true)` runs once when the panel opens in the
-resolved node. [Ant Design 6.6.8 comparison](../../../tests/browser/drawer/drawer-container-timing.spec.ts)
+resolved node. [Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
+[Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts)
 
 A different container recreates the panel and cancels the old
 animation. Replacing the getter with one returning the same

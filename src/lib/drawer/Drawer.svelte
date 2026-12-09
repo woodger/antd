@@ -200,7 +200,7 @@
     onPointerDown: handlePointerDown,
     onPointerUp: handlePointerUp,
     onPointerCancel: () => { backdropPointer = undefined; }
-  }));
+  }), () => Object.values(props));
   const localContainer = $derived(getContainer === false || container.target !== undefined);
   const scrollUnlocked = $derived.by(() => {
     if (!interaction.mask.enabled) return true;

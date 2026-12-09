@@ -72,8 +72,13 @@ calls the global getter without a trigger, as Ant Design 6.6.8
 does. `false` keeps the DOM in place and disables the global
 fallback. On `open` changes, the container resolves after the
 DOM update. Selectors and getters see a node mounted together
-with opening. With neither setting, existing native placement
-applies. [Ant Design 6.6.8 comparison](../../../tests/browser/drawer/drawer-container-timing.spec.ts)
+with opening. They also resolve again after other Modal props
+change, such as `title`. Changing which node the selector matches or
+the getter returns leaves the panel in its current container until
+resolution runs again. With neither setting, existing native placement
+applies.
+[Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
+[Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts)
 
 ```svelte
 <script lang="ts">

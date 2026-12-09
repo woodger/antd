@@ -361,7 +361,7 @@
     },
     onPointerUp: handlePointerUp,
     onPointerCancel: () => { backdropPointer = undefined; }
-  }));
+  }), () => Object.values(props));
   const scrollUnlocked = $derived.by(() => {
     if (!scrollLock) {
       return true;
