@@ -6,6 +6,9 @@ import type { ClassValue } from 'svelte/elements';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import { getPopupSurfaceOverrides } from '../popup/popup-surface.engine';
+import type { PopupSurfaceOverrides } from '../popup/popup-surface.types';
+import { inlineStyleText } from '../style/inline-style-layers.engine';
 import type { TooltipSourcePlacement } from './tooltip.engine';
 import type { AdjustOverflow, TooltipContent, TooltipPlacement, TooltipProps } from './tooltip.types';
 
@@ -31,6 +34,7 @@ export interface TooltipUniqueView extends Pick<PopupMaskOptions, 'mask' | 'mask
   readonly sourceAlign?: PopupSourceAlign;
   readonly placements: Readonly<Record<string, PopupSourceAlign>>;
   readonly classFromAlignment?: TooltipProps['getPopupClassNameFromAlign'];
+  readonly surfaceOverrides?: PopupSurfaceOverrides;
   readonly gap?: number;
   readonly motion: boolean;
   readonly defaultMotionName: string;
@@ -90,6 +94,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
   let owner = $state.raw<TooltipUniqueOwner>();
   let activeMask = $state.raw<{ motion: PopupMaskOptions['maskMotion'] }>();
   let classFromAlignment = $state.raw<TooltipProps['getPopupClassNameFromAlign']>();
+  let surfaceOverrides = $state.raw<PopupSurfaceOverrides>();
   let open = $state(false);
   let ready = $state(false);
   let active = true;
@@ -125,9 +130,14 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
     queued = undefined;
     if (!open) entering = true;
     owner = next;
-    // The shared Trigger accepts mask settings and the class resolver when it acquires an owner.
+    // Trigger options are captured when the shared panel is acquired.
     activeMask = next.view.mask ? { motion: next.view.maskMotion } : undefined;
     classFromAlignment = next.view.classFromAlignment;
+    const overrides = getPopupSurfaceOverrides(next.view.surfaceOverrides);
+    if (Object.hasOwn(overrides, 'popupStyle')) {
+      overrides.popupStyle = inlineStyleText(overrides.popupStyle);
+    }
+    surfaceOverrides = overrides;
     open = true;
   }
 
@@ -190,6 +200,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
     get owner() { return owner; },
     get activeMask() { return activeMask; },
     get classFromAlignment() { return classFromAlignment; },
+    get surfaceOverrides() { return surfaceOverrides; },
     // Switching between open participants retains the appearance of a common surface.
     get open() { return open; },
     // The background moves after the zoom entrance is completed, and when you leave, it retains the calculated position.
@@ -217,6 +228,7 @@ export function provideTooltipUnique(getSurface: () => TooltipUniqueSurface | un
         owner = undefined;
         activeMask = undefined;
         classFromAlignment = undefined;
+        surfaceOverrides = undefined;
       }
     },
     // Applies the last request received during the entry animation.

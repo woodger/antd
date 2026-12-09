@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupSurfaceOverrides } from '../popup/popup-surface.types';
 import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { ButtonContent, ButtonElementProps, ButtonLinkProps, ButtonType } from '../button/button.types';
 import type { CSSStyle } from '../style/inline-style.types';
@@ -81,7 +82,7 @@ type PopconfirmButtonProps<Href extends string | undefined> =
 export interface PopconfirmProps<
   OkHref extends string | undefined = undefined,
   CancelHref extends string | undefined = undefined
-> extends PopupMaskOptions, PopupTriggerEvents {
+> extends PopupMaskOptions, PopupTriggerEvents, PopupSurfaceOverrides {
   children: Snippet;
   /** Forwarded to the outer Popover. The hidden ID follows fresh. */
   id?: string;

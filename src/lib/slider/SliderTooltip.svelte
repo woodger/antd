@@ -4,9 +4,12 @@
   import { onDestroy } from 'svelte';
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
+  import { isContentRenderer } from '../render-content.engine';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import { usePopupTriggerListeners } from '../popup/popup-trigger-events.model.svelte';
-  import { getTooltipActions, getTooltipDelay, hasTooltipContent } from '../tooltip/tooltip.engine';
+  import {
+    getTooltipActions, getTooltipContent, getTooltipDelay, hasTooltipContent
+  } from '../tooltip/tooltip.engine';
   import type { SliderTooltipConfig, TooltipContent, TooltipPlacement } from '../tooltip/tooltip.types';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
   import { observeSliderHandle, sliderHandleContains } from './slider-handle.dom';
@@ -20,6 +23,7 @@
     ownerClassName,
     title,
     requestTitle = title,
+    ownerDisabled = false,
     open,
     placement,
     listenToInput = false,
@@ -34,6 +38,7 @@
     ownerClassName: string;
     title: TooltipContent;
     requestTitle?: TooltipContent;
+    ownerDisabled?: boolean;
     open: boolean;
     placement: TooltipPlacement;
     listenToInput?: boolean;
@@ -44,6 +49,13 @@
 
   const config = useConfig();
   const tooltip = $derived(options === false ? undefined : options);
+  const overlay = $derived(ownerDisabled ? undefined : tooltip?.overlay);
+  const contentSource = $derived(getTooltipContent(title, overlay));
+  const content = $derived(isContentRenderer(contentSource) ? contentSource.render() : contentSource);
+  const requestSource = $derived(getTooltipContent(requestTitle, overlay));
+  const formatterEnabled = $derived(tooltip?.formatter !== null);
+  const panelOpen = $derived(open && formatterEnabled);
+  const contentAvailable = $derived(hasTooltipContent(contentSource));
   const readTriggerListeners = usePopupTriggerListeners(() =>
     listenToInput ? tooltip : undefined
   );
@@ -57,7 +69,7 @@
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   const delegated = $derived(tooltip?.onOpenChange !== undefined || tooltip?.trigger !== undefined
     || tooltip?.showAction !== undefined || tooltip?.hideAction !== undefined);
-  const visible = $derived(open && !tooltip?.disabled);
+  const visible = $derived(panelOpen && !tooltip?.disabled);
   let anchorPoint = $state.raw<PopupPoint>();
   let lastInput: HTMLInputElement | undefined;
   let pending: ReturnType<typeof setTimeout> | undefined;
@@ -97,14 +109,14 @@
       return undefined;
     }
 
-    const current = open;
+    const current = panelOpen;
     const delay = getTooltipDelay(tooltip?.blurDelay, 0);
 
     return { current, delay };
   }
 
   function notify(next: boolean, current: boolean) {
-    if (!active || !trigger?.isConnected || next === current || !hasTooltipContent(requestTitle)) {
+    if (!active || !trigger?.isConnected || next === current || !hasTooltipContent(requestSource)) {
       return;
     }
     const callback = tooltip?.onOpenChange;
@@ -112,7 +124,7 @@
   }
 
   // A delayed request stays queued across changes to the listener and visibility owner.
-  function request(next: boolean, delay = 0, current = open) {
+  function request(next: boolean, delay = 0, current = panelOpen) {
     cancelRequest();
     if (delay === 0) {
       notify(next, current);
@@ -121,7 +133,7 @@
 
     pending = setTimeout(() => {
       pending = undefined;
-      notify(next, open);
+      notify(next, panelOpen);
     }, delay);
   }
 
@@ -347,7 +359,8 @@
   }
 </script>
 
-<TooltipPopup {title} {open} {anchor} describe={trigger} {trigger} {placement}
+<TooltipPopup title={content} open={panelOpen} {contentAvailable}
+  {anchor} describe={formatterEnabled ? trigger : undefined} {trigger} {placement}
   {ownerClassName} alignPoint={tooltip?.alignPoint} {anchorPoint}
   arrow={options === false ? false : tooltip?.arrow}
   color={tooltip?.color} prefixCls={tooltip?.prefixCls} openClassName={tooltip?.openClassName}
@@ -357,7 +370,8 @@
   onPopupAlign={tooltip?.onPopupAlign} destroyOnHidden={tooltip?.destroyOnHidden}
   autoAdjustOverflow={tooltip?.autoAdjustOverflow}
   getPopupContainer={popupContainer}
-  semanticProps={{ ...tooltip, title, open, placement, prefixCls: tooltipPrefix, trigger: tooltipTrigger,
+  semanticProps={{ ...tooltip, title, open: panelOpen,
+    placement, prefixCls: tooltipPrefix, trigger: tooltipTrigger,
     arrow: options === false ? false : tooltip?.arrow,
     mouseEnterDelay: enterDelay, mouseLeaveDelay: leaveDelay }}
   onViewportChange={clickToHide ? () => request(false) : undefined}

@@ -194,13 +194,17 @@
     callbackProps
   ));
   let colorInfo = $derived(getTooltipColor(color, prefix));
+  // Trigger overrides replace the authored root even when the supplied value is empty.
+  const surfaceOptions = $derived(grouped ? group?.surfaceOverrides : semanticProps);
+  const hasClassOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupClassName'));
+  const hasStyleOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupStyle'));
   const stretch = usePopupStretch(
     () => grouped ? undefined : semanticProps?.stretch,
-    () => semantics.styles.root,
+    () => hasStyleOverride ? surfaceOptions?.popupStyle : semantics.styles.root,
     () => popupStyle.refresh()
   );
   let sourcePlacement = $derived(sourceGeometry || hasAlignmentCallback || stretch.enabled);
-  let rootClasses = $derived([
+  let rootClasses = $derived(hasClassOverride ? [prefix, surfaceOptions?.popupClassName] : [
     prefix,
     'ant-tooltip-css-var',
     componentTheme.className,
@@ -213,7 +217,7 @@
   let rootLayers = $derived([
     componentTheme.style,
     layer.style,
-    colorInfo.arrowStyle,
+    hasStyleOverride ? undefined : colorInfo.arrowStyle,
     stretch.style
   ]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
@@ -266,6 +270,7 @@
       get sourceAlign() { return explicitGeometry ? resolvedAlign ?? {} : undefined; },
       get placements() { return resolvedPlacements; },
       get classFromAlignment() { return classResolver; },
+      get surfaceOverrides() { return semanticProps; },
       get gap() {
         return designTokens.enabled || isTooltipCorner(placement) || sourceGeometry
           ? designTokens.state.token.marginXXS : undefined;

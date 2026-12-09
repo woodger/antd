@@ -14,6 +14,7 @@
   import { getPopupActiveElement } from '../popup/popup.dom';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
+  import { getPopupSurfaceOverrides } from '../popup/popup-surface.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
   import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
@@ -100,6 +101,7 @@
     styles,
     callbackProps
   ));
+  const surfaceOverrides = $derived(getPopupSurfaceOverrides(props));
   providePopconfirmTheme({
     get onPopupClick() { return props.onPopupClick; }
   });
@@ -405,7 +407,7 @@
   align={props.align} builtinPlacements={props.builtinPlacements} onPopupAlign={props.onPopupAlign}
   getPopupClassNameFromAlign={props.getPopupClassNameFromAlign}
   id={props.id} forceRender={props.forceRender} fresh={props.fresh} zIndex={props.zIndex}
-  stretch={props.stretch}
+  stretch={props.stretch} {...surfaceOverrides}
   {destroyOnHidden}
   unique={props.unique}
   {placement} {arrow} {color} {openClassName} {autoAdjustOverflow} {getPopupContainer}

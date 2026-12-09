@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupSurfaceOverrides } from '../popup/popup-surface.types';
 import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { ContentRenderer, RenderEmptyContent } from '../types';
@@ -61,7 +62,7 @@ export interface PopoverConfig {
 }
 
 /** Interactive Surface at trigger snippet with bind:open and focus control. */
-export interface PopoverProps extends PopupMaskOptions, PopupTriggerEvents {
+export interface PopoverProps extends PopupMaskOptions, PopupTriggerEvents, PopupSurfaceOverrides {
   children: Snippet;
   /** ID native popup; an empty string uses a stable fallback. Hidden ID follows fresh. */
   id?: string;

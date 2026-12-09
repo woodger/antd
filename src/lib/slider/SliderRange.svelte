@@ -749,8 +749,8 @@
     </div>
     {#if props.tooltip !== false && props.tooltip?.open}
       <SliderTooltip title={formatTooltip(point)} options={props.tooltip} listenToInput
-        ownerClassName={`${prefixCls}-tooltip`}
-        open={!disabledState[0] && props.tooltip.formatter !== null && !draggingDelete}
+        ownerClassName={`${prefixCls}-tooltip`} ownerDisabled={disabledState[0]}
+        open={!disabledState[0] && !draggingDelete}
         anchor={handles[index]} trigger={inputs[index]} sliderRoot={root}
         placement={props.tooltip.placement ?? (orientation === 'vertical'
           ? config.direction === 'rtl' ? 'left' : 'right' : 'top')}
@@ -779,7 +779,8 @@
   {/if}
   {#if props.tooltip === false || !props.tooltip?.open}
     <SliderTooltip title={tooltipTitle} open={tooltipOpen} options={props.tooltip}
-      ownerClassName={`${prefixCls}-tooltip`} anchor={handles[tooltipIndex]}
+      ownerClassName={`${prefixCls}-tooltip`} ownerDisabled={disabledState[0]}
+      anchor={handles[tooltipIndex]}
       trigger={inputs[tooltipIndex]}
       placement={props.tooltip === false ? 'top' : props.tooltip?.placement
         ?? (orientation === 'vertical' ? config.direction === 'rtl' ? 'left' : 'right' : 'top')}

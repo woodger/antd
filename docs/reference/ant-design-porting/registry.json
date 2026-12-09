@@ -1230,6 +1230,22 @@
             "docs/reference/components/typography.md"
           ],
           "note": "Typography ellipsis passes the eight native Tooltip trigger callbacks with the live text element as currentTarget. UMD and Svelte traces cover an ellipsized Text element with actual pointer boundaries and focus, mouse, context-menu, and touch events."
+        },
+        {
+          "id": "direct-popup-root",
+          "title": "Direct popup root class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "tests/browser/fixtures/ant-design-popup-surface-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-surface-reference.json",
+            "tests/browser/popup/popup-surface.spec.ts",
+            "tests/package/tooltip/popup-surface.ssr.test.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "The ellipsis Tooltip forwards direct root overrides from the text owner. The comparison exercises a truncated element, live root replacement, explicit clearing, and restoration of the composed styles."
         }
       ]
     },
@@ -17369,6 +17385,38 @@
             "docs/reference/components/slider.md"
           ],
           "note": "Two Ant Design 6.6.8 UMD runs verify the eight Trigger callbacks, mouse and touch origin, value changes, listener replacement and removal, and pinned-to-active release. Native range inputs are the Svelte currentTarget. The active range tooltip uses an alignment handle in React, so visible unpinned handles keep their existing Slider event ownership. Svelte tracks single-thumb hover on a full-width input and reports the original PointerEvent when the range drag suppresses mousedown. Disabled native inputs keep their activation rules. Browser tests cover native drag, keyboard, track press and strict hydration."
+        },
+        {
+          "id": "direct-popup-root",
+          "title": "Direct popup root class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "tests/browser/fixtures/ant-design-popup-surface-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-surface-reference.json",
+            "tests/browser/popup/popup-surface.spec.ts",
+            "tests/package/tooltip/popup-surface.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "The handle tooltips delegate popupClassName and popupStyle to Tooltip. In the source comparison the direct class replaces the composed Slider tooltip root, and direct styles replace semantic root styles while preserving the container."
+        },
+        {
+          "id": "tooltip-overlay",
+          "title": "Slider Tooltip overlay content and formatter priority",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/tooltip/tooltip.types.ts",
+            "tests/browser/fixtures/ant-design-popup-surface-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-surface-reference.json",
+            "tests/browser/popup/popup-surface.spec.ts",
+            "tests/package/tooltip/popup-surface.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Two Ant Design 6.6.8 UMD runs cover single, pinned range, and active range tooltips. Truthy content and producers override a formatted title unless it is the number zero. A force-rendered closed single tooltip retains that priority and refreshes its cached text with fresh. A null formatter hides the panel and omits its accessible description while a supplied overlay can still enable a focus open request. Strict hydration retains the native range inputs and keyboard focus."
         }
       ]
     },
@@ -25963,6 +26011,22 @@
             "docs/reference/components/popover.md"
           ],
           "note": "The eight delegates use the authored trigger as currentTarget. Immediate visibility requests precede the observers, and the native child retains cancellation of click opening. Focus and portal content have separate boundaries."
+        },
+        {
+          "id": "direct-popup-root",
+          "title": "Direct popup root class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "tests/browser/fixtures/ant-design-popup-surface-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-surface-reference.json",
+            "tests/browser/popup/popup-surface.spec.ts",
+            "tests/package/tooltip/popup-surface.ssr.test.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "Direct popupClassName and popupStyle replace the authored root layer. The measured semantic container and the separate zIndex remain available. Two Ant Design 6.6.8 UMD runs cover live replacement, empty values, explicit undefined, and omission."
         }
       ]
     },
@@ -29437,6 +29501,22 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Ant Design 6.6.8 delegates eight native trigger callbacks through rc-tooltip and rc-trigger. Two UMD runs confirm target identity, trigger boundaries, listener and DOM trigger replacement, and nested order. Svelte preserves authored DOM bubble order and cancelable activation. The observer receives the original native event with its authored trigger as currentTarget. Focusout during native removal remains observable. Nested panels and their masks keep their own event boundaries."
+        },
+        {
+          "id": "direct-popup-root",
+          "title": "Direct popup root class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "tests/browser/fixtures/ant-design-popup-surface-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-surface-reference.json",
+            "tests/browser/popup/popup-surface.spec.ts",
+            "tests/package/tooltip/popup-surface.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Direct popupClassName and popupStyle replace composed root fields without replacing the container. An own empty value or undefined clears its root layer. Separate panels update in place. Tooltip.UniqueProvider acquires the overrides on opening and retains them until the next acquisition. In React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d, supply popupClassName to a shared Tooltip, hover the trigger, then move away. The ant-tooltip-hidden class appears while the panel still paints because the override removed the CSS scope class. The capture records paintedAfterClose. Svelte retains native hidden behavior. Two UMD runs cover replacement, removal, and restoration, with strict package hydration on the native trigger."
         }
       ]
     },
@@ -33320,6 +33400,22 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "Popconfirm passes the eight native trigger options through its Popover. The currentTarget, propagation and listener lifetime on the trigger follow the same rules as Popover. The capture leaves confirmation actions with the popup content."
+        },
+        {
+          "id": "direct-popup-root",
+          "title": "Direct popup root class and style overrides",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popup/popup-surface.types.ts",
+            "tests/browser/fixtures/ant-design-popup-surface-capture.mjs",
+            "tests/browser/fixtures/ant-design-popup-surface-reference.json",
+            "tests/browser/popup/popup-surface.spec.ts",
+            "tests/package/tooltip/popup-surface.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Forwards direct root overrides and preserves the distinction between omitted props and own undefined values. The comparison confirms the composed root classes, including ant-popconfirm, are replaced independently of semantic container styling."
         }
       ]
     },

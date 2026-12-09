@@ -108,6 +108,10 @@
   provideZIndex(() => layer.contextZIndex);
   const group = useTooltipUnique();
   const context = group ? getAllContexts() : undefined;
+  let anchor = $state<Element>();
+  const grouped = $derived(Boolean(
+    group && props.unique === true && !hasTooltipPopupAncestor(anchor)
+  ));
   const tooltipTheme = useComponentTheme('Tooltip');
   const componentTheme = useComponentTheme('Popover');
   const popconfirm = consumePopconfirmTheme();
@@ -150,15 +154,18 @@
       || undefined
   );
   let colorInfo = $derived(getTooltipColor(color, prefix));
+  const surfaceOptions = $derived(grouped ? group?.surfaceOverrides : props);
+  const hasClassOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupClassName'));
+  const hasStyleOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupStyle'));
   const stretch = usePopupStretch(
     () => grouped ? undefined : props.stretch,
-    () => semantics.styles.root,
+    () => hasStyleOverride ? surfaceOptions?.popupStyle : semantics.styles.root,
     () => popupStyle.refresh()
   );
   let rootLayers = $derived([
     popupThemeStyle,
     layer.style,
-    colorInfo.arrowStyle,
+    hasStyleOverride ? undefined : colorInfo.arrowStyle,
     stretch.style
   ]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
@@ -173,7 +180,6 @@
   const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
   const rawOpen = $derived(openState.value);
   let host = $state<HTMLSpanElement>();
-  let anchor = $state<Element>();
   const triggerEvents = usePopupTriggerEvents(() => host, () => props);
   const triggerClick = triggerEvents.forward(handleClick);
   const triggerContextMenu = triggerEvents.forward(handleContextMenu);
@@ -182,9 +188,6 @@
   const triggerBlur = triggerEvents.forward(handleBlur);
   let popup = $state<HTMLDivElement>();
   usePopupClick(() => popup, () => popconfirm?.onPopupClick ?? props.onPopupClick);
-  const grouped = $derived(Boolean(
-    group && props.unique === true && !hasTooltipPopupAncestor(anchor)
-  ));
   const initialStyle = untrack(() => rootStyle);
   let shown = $state(false);
   let actualPlacement = $state(untrack(() => placement));
@@ -279,7 +282,7 @@
   let rendered = $derived(visible || fresh ? payload : cached);
   let id = $derived(rendered.id);
   let renderContent = $derived(!destroy || mounted && (forceRender || visible || motion.retained));
-  let rootClasses = $derived([
+  let rootClasses = $derived(hasClassOverride ? [prefix, surfaceOptions?.popupClassName] : [
     prefix,
     designTokens.enabled && 'ant-popover-css-var',
     designTokens.enabled && designTokens.state.key,
@@ -319,6 +322,7 @@
       get sourceAlign() { return explicitGeometry ? props.align ?? {} : undefined; },
       get placements() { return positionPlacements; },
       get classFromAlignment() { return classResolver; },
+      get surfaceOverrides() { return props; },
       get gap() {
         return designTokens.enabled || isTooltipCorner(placement) || sourceGeometry
           ? designTokens.state.token.marginXXS : undefined;

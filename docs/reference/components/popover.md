@@ -295,6 +295,9 @@ placement. `AvatarGroup.max.popover` forwards it. [Alignment classes](tooltip.md
 `stretch` sets the popup dimensions from its trigger.
 [Sizing rules](tooltip.md#size-from-the-trigger)
 
+`popupClassName` and `popupStyle` replace the direct layers of the card root.
+[Root override rules](tooltip.md#direct-popup-root-overrides)
+
 `arrow` and `autoAdjustOverflow` accept the same object settings
 as Tooltip and pass through Popconfirm and
 `AvatarGroup.max.popover`. Context menu and color follow the

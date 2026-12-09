@@ -569,6 +569,22 @@ styles and content. Dropdown and Tabs More control trigger-width matching throug
 [React comparison](../../../tests/browser/fixtures/ant-design-popup-stretch-reference.json) ·
 [Browser checks](../../../tests/browser/popup/popup-stretch.spec.ts)
 
+### Direct popup root overrides
+
+`popupClassName` replaces the composed root classes. The popup keeps its
+prefix, placement, and motion classes. `popupStyle` replaces the authored
+root style layer and takes precedence over trigger sizing and `zIndex`.
+The semantic container and arrow slots retain their own classes and styles.
+An explicit `undefined` or empty value clears the corresponding root layer.
+Omitting the option restores the normal semantic composition.
+
+Standalone panels apply updates while open. `Tooltip.UniqueProvider`
+reads the direct overrides when it opens the panel for an owner and keeps
+them for that opening. Replacing the root class in React 6.6.8 also removes
+the CSS scope that hides the closed panel. Svelte keeps the closed panel
+hidden through its native surface. [React comparison](../../../tests/browser/fixtures/ant-design-popup-surface-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/popup-surface.spec.ts)
+
 ## ConfigProvider and semantic slots
 
 `ConfigProvider.tooltip`, `popover`, and `popconfirm` supply

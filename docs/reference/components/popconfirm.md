@@ -206,6 +206,9 @@ the Tab order, and moves focus into the card. React 6.6.8 keeps
 Popconfirm passes native trigger callbacks to Popover. The authored
 trigger is their `currentTarget`. [Trigger event rules](tooltip.md#trigger-events)
 
+`popupClassName` and `popupStyle` pass through to the Popover root.
+[Root override rules](tooltip.md#direct-popup-root-overrides)
+
 `onPopupClick(event)` receives a native `MouseEvent` when it bubbles
 to the panel root or a separately portaled child popup. Content handlers,
 including confirm and cancel, run earlier. `event.currentTarget` is

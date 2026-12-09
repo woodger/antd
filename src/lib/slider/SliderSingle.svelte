@@ -209,6 +209,7 @@
   );
   // Root and arrow callbacks can update while the hidden container retains its cached content.
   const updateClosedTooltip = $derived(tooltip !== false && (tooltip?.fresh === true
+    || tooltip?.forceRender === true && tooltip.overlay !== undefined
     || typeof tooltip?.styles === 'function' || typeof config.tooltip?.styles === 'function'));
   const tooltipContent = $derived.by(() => {
     if (tooltip === false
@@ -754,7 +755,7 @@
     </div>
   {/if}
   <SliderTooltip title={tooltipTitle} requestTitle={resolvedDisabled ? '' : tooltipContent}
-    open={tooltipOpen}
+    open={tooltipOpen} ownerDisabled={resolvedDisabled}
     options={tooltip} anchor={handle} trigger={control} placement={tooltipPlacement}
     ownerClassName={`${prefix}-tooltip`} listenToInput
     onAnchorHoverChange={setHandleHover}

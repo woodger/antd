@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupSurfaceOverrides } from '../popup/popup-surface.types';
 import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
@@ -80,7 +81,7 @@ export interface TooltipConfig {
 }
 
 /** Hint with configurable events, bind:open and an accessible description trigger. */
-export interface TooltipProps extends PopupMaskOptions, PopupTriggerEvents {
+export interface TooltipProps extends PopupMaskOptions, PopupTriggerEvents, PopupSurfaceOverrides {
   /** A producer is evaluated with the owner. Its output follows the normal popup cache. */
   title?: TooltipContent | ContentRenderer;
   /** A truthy overlay takes precedence unless the title is the direct value zero. */
@@ -175,7 +176,8 @@ export interface TooltipProps extends PopupMaskOptions, PopupTriggerEvents {
 }
 
 /** Tooltip options for Slider handles. A null formatter disables the tooltip. */
-export interface SliderTooltipConfig extends PopupMaskOptions, PopupTriggerEvents {
+export interface SliderTooltipConfig
+  extends PopupMaskOptions, PopupTriggerEvents, PopupSurfaceOverrides {
   open?: boolean;
   /** Requests a change to the Tooltip. Slider or its owner supplies the displayed state. */
   onOpenChange?: TooltipProps['onOpenChange'];
@@ -227,6 +229,8 @@ export interface SliderTooltipConfig extends PopupMaskOptions, PopupTriggerEvent
   autoAdjustOverflow?: boolean | AdjustOverflow;
   /** Receives the handle value and returns the same content as a Tooltip title. */
   formatter?: ((value: number) => TooltipContent) | null;
+  /** A truthy overlay overrides the formatted title unless that title is the number zero. */
+  overlay?: TooltipProps['overlay'];
   /** Has priority over ConfigProvider; Slider does not have root getPopupContainer. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   /** Used when neither tooltip.getPopupContainer nor ConfigProvider supplies a getter. */

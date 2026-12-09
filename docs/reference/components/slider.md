@@ -260,6 +260,19 @@ tooltip's resolved placement. [Alignment classes](tooltip.md#classes-from-alignm
 `tooltip.stretch` uses the current handle's dimensions for a standalone
 tooltip, including a pinned range tooltip. [Sizing rules](tooltip.md#size-from-the-trigger)
 
+`tooltip.overlay` accepts content or a `{ render }` producer for single,
+pinned range, and active range tooltips. A truthy overlay replaces the
+formatted value. A formatter that returns the number `0` displays `0`.
+A `null` result from a formatter lets the overlay supply the content.
+The same priority applies to a closed single tooltip mounted by `forceRender`.
+`fresh` updates its retained content while it is closed.
+`formatter: null` keeps the panel closed even when an overlay is supplied.
+It also removes the tooltip's accessible description. The overlay can
+still make a focus action report an opening request.
+`tooltip.popupClassName` and `tooltip.popupStyle` use the direct Tooltip
+root overrides. [Root override rules](tooltip.md#direct-popup-root-overrides) ·
+[React comparisons](../../../tests/browser/fixtures/ant-design-popup-surface-reference.json)
+
 A blur with a new focus target handles the close request during the event.
 A blur without a target uses the rendered close settings and checks that the
 handle is still mounted in a microtask. A removed handle drops its request.
