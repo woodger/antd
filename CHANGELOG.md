@@ -76,6 +76,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the initiating Mentions validation and search callbacks through synchronous owner updates.
 - Keep the activated Anchor link's destination and history method through synchronous callbacks.
 - Preserve the highlighted Mentions option when a key handler replaces the suggestions during Enter.
 - Avoid Svelte warnings when a Typography tooltip's open request removes it during a pointer event.

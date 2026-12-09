@@ -14166,6 +14166,21 @@
           "note": "Up/Down пропускают disabled, Enter выбирает, Escape закрывает, IME Enter не выбирает. 11 эталонов UMD 6.6.8 с двумя одинаковыми прогонами фиксируют порядок onPressEnter перед onKeyDown при закрытом списке, включая readonly и capture, и измерение каретки до вызовов keyup. При открытом списке Svelte сохраняет отмену выбора и guard IME, тогда как исходный компонент выбирает option. Popup следует позиции префикса при wrap/scroll, top/bottom/RTL и source gap=4; общий popup gap по умолчанию сохранён. AutoSize/minRows/maxRows по rc-input, ResizeObserver/onResize и cleanup shadow/frames/blur timer. Фокус остаётся в textarea; listbox/option — native Svelte-адаптация исходного DropdownMenu на rc-menu. Four React 6.6.8 profiles verify the initiating Enter callbacks and selected option when a key handler replaces options or unmounts the editor. At 984592267de88fbf9cdaecc96a56629e721c709d, unmounting in onKeyDown while selecting Alice after typing @ reports '@alice @'. Svelte retains the caret through removal and reports '@alice '. The existing canceled-Enter adaptation also applies when the same key handler replaces options."
         },
         {
+          "id": "query-callback-owner",
+          "title": "Mentions validation and search through synchronous owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/Mentions.svelte",
+            "tests/browser/fixtures/MentionsQueryOwnerFixture.svelte",
+            "tests/browser/fixtures/ant-design-mentions-query-owner-capture.mjs",
+            "tests/reference/ant-design-mentions-query-owner-reference.json",
+            "tests/browser/mentions/mentions-query-owner.spec.ts",
+            "docs/reference/components/mentions.md"
+          ],
+          "note": "Two matching captures of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover ordinary typing and synchronous replacement or removal inside onKeyUp and validateSearch. Validation keeps the initiating separator and runs before onSearch with the original prefix and callback. Live replacements retain the text, caret, and focus and render the current options. Native completion after removal calls the original listeners without reading disposed editor state."
+        },
+        {
           "id": "contexts-async",
           "title": "Loading/empty/clear, Form/native attrs, темы/SSR и refs",
           "state": "supported",

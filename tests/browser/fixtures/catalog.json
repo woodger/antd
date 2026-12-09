@@ -1381,6 +1381,11 @@
     "root": "mentions-key-owner-fixture"
   },
   {
+    "id": "mentions-query-owner",
+    "module": "./MentionsQueryOwnerFixture.svelte",
+    "root": "mentions-query-owner-fixture"
+  },
+  {
     "id": "mentions-loading",
     "module": "./MentionsLoadingFixtures.svelte",
     "root": "mentions-loading-fixture"

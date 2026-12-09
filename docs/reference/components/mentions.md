@@ -99,6 +99,11 @@ closes. When suggestions are closed, Enter calls `onPressEnter`, then
 field and when the key is canceled in capture. Handlers receive the
 same `KeyboardEvent` with current `defaultPrevented`. Search uses the
 text and caret at `keyup` before calling `onKeyUp` and `onkeyup`.
+Validation uses the initiating `split` and `validateSearch`, and a valid
+query reaches the original `onSearch` even if a key or validation callback
+synchronously replaces the listeners or removes the field. A field that
+stays mounted uses its current options to render the suggestions.
+[Query callback measurements](../../../tests/reference/ant-design-mentions-query-owner-reference.json)
 
 Enter completes the highlighted choice and calls the original listeners
 when `onKeyDown` replaces the suggestions or removes the editor. If the

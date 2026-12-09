@@ -727,46 +727,59 @@
       measuring = false;
     }
   }
-  function handleKeyup(event: EditorEvent<KeyboardEvent>) {
+  function prepareKeyupSearch(event: EditorEvent<KeyboardEvent>) {
     const { currentTarget, key } = event;
-    // Search uses the caret position at keyup even if the consumer handler moves it.
-    const beforeCaret = currentTarget.value.slice(0, currentTarget.selectionStart);
-    const found = getMentionMeasure(beforeCaret, prefixes);
-
-    onKeyUp?.(event);
-    onkeyup?.(event);
-
     if (blocked || readonly || ['Escape', 'ArrowUp', 'ArrowDown', 'Enter'].includes(key)) {
       return;
     }
+
+    const beforeCaret = currentTarget.value.slice(0, currentTarget.selectionStart);
+    const found = getMentionMeasure(beforeCaret, prefixes);
+    const canUpdate = () => alive && editor === currentTarget && !blocked && !readonly;
     if (found.location < 0) {
-      measuring = false;
-      return;
+      return () => { if (canUpdate()) measuring = false; };
     }
 
     const next = beforeCaret.slice(found.location + found.prefix.length);
-    const valid = validateSearch(next, split);
-    const matches = loading
-      || options.some(
-        option => filterOption === false || filterOption(next, option)
+    const validate = validateSearch;
+    const separator = split;
+    const notifySearch = onSearch;
+    const searchOptions = options;
+    const matchOption = filterOption;
+    const pendingOptions = loading;
+    const queryAtKeyup = query;
+    const openOnKey = key === found.prefix || ['Shift', 'Alt', 'AltGraph'].includes(key) || measuring;
+
+    return () => {
+      const valid = validate(next, separator);
+      const matches = pendingOptions || searchOptions.some(
+        option => matchOption === false || matchOption(next, option)
       );
-    if (valid) {
-      if (key === found.prefix
-        || ['Shift', 'Alt', 'AltGraph'].includes(key)
-        || measuring
-        || next !== query
-        && matches) {
-        query = next;
-        token = found.prefix;
-        location = found.location;
-        active = 0;
-        measuring = true;
+
+      if (canUpdate()) {
+        if (!valid) {
+          measuring = false;
+        }
+        else if (openOnKey || next !== queryAtKeyup && matches) {
+          query = next;
+          token = found.prefix;
+          location = found.location;
+          active = 0;
+          measuring = true;
+        }
       }
-      onSearch?.(next, found.prefix);
-    }
-    else {
-      measuring = false;
-    }
+      if (valid) notifySearch?.(next, found.prefix);
+    };
+  }
+
+  function handleKeyup(event: EditorEvent<KeyboardEvent>) {
+    // Keyup and validation can synchronously update or unmount the owner.
+    const search = prepareKeyupSearch(event);
+    const notifyNativeKeyUp = onkeyup;
+
+    onKeyUp?.(event);
+    notifyNativeKeyUp?.(event);
+    search?.();
   }
   function handleFocus(event: FocusEvent) {
     editorFocused = true;
