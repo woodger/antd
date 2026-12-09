@@ -1314,6 +1314,22 @@
             "docs/reference/components/typography.md"
           ],
           "note": "The ellipsis Tooltip forwards the direct placement and alignment after text truncation is measured. Standalone updates and shared reacquisition are verified with the same text anchor."
+        },
+        {
+          "id": "direct-popup-disposal",
+          "title": "Direct Trigger popup disposal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "src/lib/popup/popup-surface.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-destroy-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-destroy-reference.json",
+            "tests/browser/popup/direct-destroy.spec.ts",
+            "tests/package/popup/direct-destroy.ssr.test.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "The ellipsis Tooltip forwards the direct option through its text anchor. The pinned comparison checks draft retention and recreation after truncation is measured."
         }
       ]
     },
@@ -17553,6 +17569,22 @@
             "docs/reference/components/slider.md"
           ],
           "note": "The Slider tooltip passes each override to the Trigger and measures offsets from the actual handle. Both standalone and shared source traces cover named presets, explicit clears, and reopened alignment."
+        },
+        {
+          "id": "direct-popup-disposal",
+          "title": "Direct Trigger popup disposal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/SliderTooltip.svelte",
+            "src/lib/popup/popup-surface.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-destroy-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-destroy-reference.json",
+            "tests/browser/popup/direct-destroy.spec.ts",
+            "tests/package/popup/direct-destroy.ssr.test.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "The direct option goes to the thumb Tooltip. The pinned single-thumb comparison checks removal and restored initial content with true and retention of the same input with false."
         }
       ]
     },
@@ -22540,6 +22572,22 @@
             "docs/reference/components/avatar-group.md"
           ],
           "note": "AvatarGroup forwards the two raw options through max.popover with unique enabled. The overflow trigger retains its existing behavior and the background acquires the new class and style on reopen."
+        },
+        {
+          "id": "direct-popup-disposal",
+          "title": "Direct Trigger popup disposal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/avatar/AvatarGroupOverflow.svelte",
+            "src/lib/popup/popup-surface.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-destroy-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-destroy-reference.json",
+            "tests/browser/popup/direct-destroy.spec.ts",
+            "tests/package/popup/direct-destroy.ssr.test.ts",
+            "docs/reference/components/avatar.md"
+          ],
+          "note": "The overflow Popover normally disposes hidden content. An explicitly false max.popover.autoDestroy keeps the same popup input and its draft."
         }
       ]
     },
@@ -26248,6 +26296,22 @@
             "docs/reference/components/popover.md"
           ],
           "note": "Direct placement and alignment set the geometry of the dialog. The pinned browser comparison covers standalone and shared updates, closer viewport overflow, and independent clearing of each raw option."
+        },
+        {
+          "id": "direct-popup-disposal",
+          "title": "Direct Trigger popup disposal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popup/popup-surface.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-destroy-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-destroy-reference.json",
+            "tests/browser/popup/direct-destroy.spec.ts",
+            "tests/package/popup/direct-destroy.ssr.test.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "The direct option overrides destroyOnHidden on a standalone card. A live change while closed releases the draft, and temporarily removing forceRender releases the old content before it is mounted again."
         }
       ]
     },
@@ -29811,6 +29875,23 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Direct options independently replace the placement and align inputs. The pinned trace covers unknown or cleared presets, named placements, the measured callback classes, live standalone updates, and shared acquisition and handoff. The default native geometry remains available when direct options are omitted."
+        },
+        {
+          "id": "direct-popup-disposal",
+          "title": "Direct Trigger popup disposal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/TooltipPopup.svelte",
+            "src/lib/popup/popup-surface.engine.ts",
+            "src/lib/popup/overlay-motion.svelte.ts",
+            "tests/browser/fixtures/ant-design-direct-destroy-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-destroy-reference.json",
+            "tests/browser/popup/direct-destroy.spec.ts",
+            "tests/package/popup/direct-destroy.ssr.test.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Omission follows destroyOnHidden. True releases the editor after completion and restarts appear. False and own undefined retain the draft. Force render, the shared panel lifetime, and strict hydration of the stable native shell are covered."
         }
       ]
     },
@@ -33779,6 +33860,22 @@
             "docs/reference/components/popconfirm.md"
           ],
           "note": "Popconfirm forwards the direct options through Popover. The source comparison covers selected and cleared presets, precedence over align, and reacquisition of shared geometry."
+        },
+        {
+          "id": "direct-popup-disposal",
+          "title": "Direct Trigger popup disposal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "src/lib/popup/popup-surface.engine.ts",
+            "tests/browser/fixtures/ant-design-direct-destroy-capture.mjs",
+            "tests/browser/fixtures/ant-design-direct-destroy-reference.json",
+            "tests/browser/popup/direct-destroy.spec.ts",
+            "tests/package/popup/direct-destroy.ssr.test.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "The confirmation content follows actual disposal by its Popover. A force render after disposal uses the updated payload. The shared panel retains its existing draft."
         }
       ]
     },

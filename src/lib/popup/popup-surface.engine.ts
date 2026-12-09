@@ -51,6 +51,14 @@ export function resolvePopupAlignmentOverrides(
   };
 }
 
+/** Resolves the standalone Trigger lifetime, including an explicit reset to retention. */
+export function resolvePopupAutoDestroy(
+  props: Pick<PopupSurfaceOverrides, 'autoDestroy'> | undefined,
+  destroyOnHidden = false
+) {
+  return props && Object.hasOwn(props, 'autoDestroy') ? Boolean(props.autoDestroy) : destroyOnHidden;
+}
+
 /** Copies authored overrides so a delegate preserves the difference between a clear and omission. */
 export function getPopupSurfaceOverrides(props?: PopupSurfaceOverrides): PopupSurfaceOverrides {
   if (!props) {
@@ -67,6 +75,7 @@ export function getPopupSurfaceOverrides(props?: PopupSurfaceOverrides): PopupSu
     ...(hasPopupBodyOverride(props) ? { popup: props.popup } : {}),
     ...(Object.hasOwn(props, 'popupMotion') ? { popupMotion: props.popupMotion } : {}),
     ...(Object.hasOwn(props, 'popupPlacement') ? { popupPlacement: props.popupPlacement } : {}),
-    ...(Object.hasOwn(props, 'popupAlign') ? { popupAlign: props.popupAlign } : {})
+    ...(Object.hasOwn(props, 'popupAlign') ? { popupAlign: props.popupAlign } : {}),
+    ...(Object.hasOwn(props, 'autoDestroy') ? { autoDestroy: props.autoDestroy } : {})
   };
 }

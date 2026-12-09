@@ -307,6 +307,9 @@ keeps its provided `aria-label` or `aria-labelledby`. [Direct popup body](toolti
 `popupMotion` sets the Popover phase callbacks, styles, and completion.
 `AvatarGroup.max.popover` forwards the same option. [Direct popup motion](tooltip.md#direct-popup-motion)
 
+`autoDestroy` overrides retention of the standalone Popover body and is
+forwarded by `AvatarGroup.max.popover`. [Direct popup disposal](tooltip.md#direct-popup-disposal)
+
 With `unique` enabled inside `Tooltip.UniqueProvider`, `uniqueContainerClassName`
 and `uniqueContainerStyle` customize the shared background.
 [Shared background overrides](tooltip.md#direct-shared-background-overrides)

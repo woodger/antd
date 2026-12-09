@@ -667,6 +667,21 @@ while hidden, including when motion releases its content.
 [React comparison](../../../tests/browser/fixtures/ant-design-popup-motion-reference.json) ·
 [Browser and hydration checks](../../../tests/browser/popup/popup-motion.spec.ts)
 
+### Direct popup disposal
+
+`autoDestroy` overrides `destroyOnHidden` for a standalone panel. Omission
+uses the component setting. `false` and an explicit `undefined` disable
+disposal. With `true`, the body is released after the closing transition
+and its completion callbacks. The next opening renders the current content
+and starts a new appear phase. The native popup keeps its ID and root ref.
+
+`forceRender` keeps the body mounted while closed. With `autoDestroy: true`,
+turning off `forceRender` while closed releases it. In `Tooltip.UniqueProvider`,
+the group owns the shared panel's lifetime.
+[React comparison](../../../tests/browser/fixtures/ant-design-direct-destroy-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/direct-destroy.spec.ts) ·
+[Package SSR checks](../../../tests/package/popup/direct-destroy.ssr.test.ts)
+
 ## ConfigProvider and semantic slots
 
 `ConfigProvider.tooltip`, `popover`, and `popconfirm` supply

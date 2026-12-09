@@ -42,7 +42,9 @@
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
-  import { capturePopupBodyOverride, resolvePopupAlignmentOverrides } from '../popup/popup-surface.engine';
+  import {
+    capturePopupBodyOverride, resolvePopupAlignmentOverrides, resolvePopupAutoDestroy
+  } from '../popup/popup-surface.engine';
   import { usePopupBodyOverride } from '../popup/popup-surface.model.svelte';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
@@ -141,7 +143,9 @@
     sourceAnchor || sourcePortal || Boolean(config.tooltip) || typeof arrow === 'object'
     || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment
   );
-  let destroy = $derived(destroyOnHidden ?? semanticProps?.destroyOnHidden ?? false);
+  const destroyFromOwner = $derived(destroyOnHidden ?? semanticProps?.destroyOnHidden ?? false);
+  const destroy = $derived(grouped
+    ? destroyFromOwner : resolvePopupAutoDestroy(semanticProps, destroyFromOwner));
   let localClassNames = $derived(ownerClassName
     ? { root: ownerClassName } : semanticProps?.classNames);
   const resolvedPlacements = $derived(preparedSemantics?.builtinPlacements || configuredPlacements
@@ -173,7 +177,7 @@
     mouseEnterDelay: semanticProps?.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1,
     mouseLeaveDelay: semanticProps?.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1,
     getPopupContainer: configuredContainer,
-    destroyOnHidden: destroy,
+    destroyOnHidden: destroyFromOwner,
     builtinPlacements: resolvedPlacements
   });
   const alignmentClass = usePopupAlignmentClass(() => classResolver, () => {

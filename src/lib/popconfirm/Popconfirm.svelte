@@ -132,6 +132,7 @@
   });
   let errorVisible = $derived(session !== null && session === errorSession);
   let destroy = $derived(destroyOnHidden ?? false);
+  const hasAutoDestroy = $derived(Object.hasOwn(surfaceOverrides, 'autoDestroy'));
   let force = $derived(props.forceRender ?? false);
   let refresh = $derived(props.fresh ?? false);
   // The hidden shell already has a ref. Opening or force rendering activates its producer slots.
@@ -183,7 +184,10 @@
     if (visible || force) {
       initialized = true;
     }
-    else if (destroy) initialized = false;
+    // Popover decides when the direct override actually releases the confirmation snippet.
+    else if (hasAutoDestroy ? panelVisited && !mounted : destroy) {
+      initialized = false;
+    }
 
     panelVisited = mounted;
   });

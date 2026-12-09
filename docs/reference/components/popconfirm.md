@@ -215,6 +215,9 @@ actions. It replaces the standard heading, description, and buttons.
 
 `popupMotion` goes to the Popover surface. [Direct popup motion](tooltip.md#direct-popup-motion)
 
+`autoDestroy` controls disposal of the confirmation body through Popover.
+[Direct popup disposal](tooltip.md#direct-popup-disposal)
+
 `popupPlacement` and `popupAlign` pass through to Popover.
 [Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
 

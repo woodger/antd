@@ -197,6 +197,9 @@ The ellipsis Tooltip still opens according to text truncation. [Direct popup bod
 `ellipsis.tooltip.popupMotion` configures the phases of the ellipsis tooltip.
 [Direct popup motion](tooltip.md#direct-popup-motion)
 
+`ellipsis.tooltip.autoDestroy` controls whether the standalone tooltip body
+is released on close. [Direct popup disposal](tooltip.md#direct-popup-disposal)
+
 `ellipsis.tooltip.uniqueContainerClassName` and `uniqueContainerStyle`
 configure the background inside `Tooltip.UniqueProvider`.
 [Shared background overrides](tooltip.md#direct-shared-background-overrides)

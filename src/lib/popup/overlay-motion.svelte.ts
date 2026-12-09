@@ -13,7 +13,7 @@ interface OverlayMotionInput {
   enabled: boolean;
   defaultName?: string;
   customName?: string;
-  surface?: Pick<PopupSurfaceOverrides, 'popupMotion'>;
+  surface?: Pick<PopupSurfaceOverrides, 'popupMotion' | 'autoDestroy'>;
   hiddenClassName?: string;
   destroyOnHidden?: boolean;
   background?: boolean;
@@ -73,16 +73,17 @@ export function useOverlayMotion(
   const motionName = $derived(config.motionName);
   const builtIn = $derived(motionName !== undefined && motionName === getInput().defaultName);
   const motion = useCssMotion(getMotionOwner, getPopup, () => {
-    const { destroyOnHidden, enabled, forceRender, visible } = getInput();
-    // A destroyed portal starts a new appear phase. Removing just the body preserves the phase history.
-    const inactive = direct && destroyOnHidden && !forceRender && !visible && !retained;
+    const { destroyOnHidden, enabled, forceRender, surface, visible } = getInput();
+    const usesTriggerLifetime = direct || Boolean(surface && Object.hasOwn(surface, 'autoDestroy'));
+    // A disposed Trigger portal mounts CSSMotion again. The native shell survives that reset.
+    const inactive = usesTriggerLifetime && destroyOnHidden && !forceRender && !visible && !retained;
     return {
       motion: config,
       present: true,
       visible,
       enabled: enabled && !reduced,
       inactive,
-      forced: !direct && forceRender,
+      forced: !usesTriggerLifetime && forceRender,
       settleWithoutAnimation: !direct && builtIn
     };
   });

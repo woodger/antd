@@ -306,6 +306,9 @@ Inside `Tooltip.UniqueProvider`, `tooltip.uniqueContainerClassName` and
 
 `tooltip.destroyOnHidden` works in all three Slider tooltip
 modes. Precedence and lazy SSR follow standalone Tooltip.
+`tooltip.autoDestroy` overrides this setting for standalone thumb tooltips.
+[Direct popup disposal](tooltip.md#direct-popup-disposal)
+
 Content is retained by default. Inside Tooltip.UniqueProvider,
 thumbs share the group's panel. `tooltip.unique=false` keeps
 separate thumb tooltips. [Tooltip.UniqueProvider](tooltip.md#shared-tooltip-for-multiple-triggers)

@@ -77,6 +77,8 @@ native compact mode retains its own Avatar sizes.
 Avatar, AvatarGroup, and `max.style` accept CSS objects and CSS text.
 An empty or null property clears the corresponding inherited declaration.
 The overflow counter applies `max.style` after its inherited Avatar style.
+`max.popover.autoDestroy` controls whether the overflow Popover keeps its
+body mounted after closing. [Direct popup disposal](tooltip.md#direct-popup-disposal)
 
 `size` also accepts a numeric breakpoint map
 `{ xs, sm, md, lg, xl, xxl, xxxl }`, for example

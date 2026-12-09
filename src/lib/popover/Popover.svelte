@@ -35,7 +35,7 @@
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
   import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
   import {
-    capturePopupBodyOverride, hasPopupBodyOverride, resolvePopupAlignmentOverrides
+    capturePopupBodyOverride, hasPopupBodyOverride, resolvePopupAlignmentOverrides, resolvePopupAutoDestroy
   } from '../popup/popup-surface.engine';
   import { usePopupBodyOverride } from '../popup/popup-surface.model.svelte';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
@@ -267,7 +267,8 @@
   const hasBodyOverride = $derived(hasPopupBodyOverride(props));
   let available = $derived(sectionsAvailable || hasBodyOverride);
   let visible = $derived(available && !props.disabled && rawOpen);
-  let destroy = $derived(destroyOnHidden ?? false);
+  const destroy = $derived(grouped ? destroyOnHidden ?? false
+    : resolvePopupAutoDestroy(props, destroyOnHidden));
   const motion = useOverlayMotion(() => popup, () => ({
     visible: !grouped && visible,
     forceRender: !grouped && forceRender,

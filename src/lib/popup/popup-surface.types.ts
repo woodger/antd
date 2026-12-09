@@ -31,4 +31,6 @@ export interface PopupSurfaceOverrides {
   popupPlacement?: string | undefined;
   /** Replaces the owner's align options before applying them over the selected placement. */
   popupAlign?: PopupSourceAlign | undefined;
+  /** Overrides destroyOnHidden for a standalone popup. An explicit undefined disables disposal. */
+  autoDestroy?: boolean | undefined;
 }
