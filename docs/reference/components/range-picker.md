@@ -198,6 +198,13 @@ reference reports `start` until the end editor receives focus. Native
 `onfocus` and `onblur` apply to the input and run first when both forms are
 supplied. [Focus callbacks](date-picker.md#focus-callbacks)
 
+When only the focused endpoint becomes disabled, the picker reports blur and
+starts Form validation before requesting closure. The accepted close then
+settles the draft.
+Holding the panel open keeps the draft pending. When both endpoints become
+disabled, the forced close settles the draft before the blur callback.
+[Disabled editor measurements](../../../tests/reference/ant-design-picker-disabled-focus-reference.json)
+
 `autoFocus` targets the first enabled editor. Both endpoints get `tabIndex`
 and `autoComplete`. [Editor options](date-picker.md#editor-options)
 

@@ -490,6 +490,11 @@ native blur. These controls skip validation for that event. An ordinary blur
 after re-enabling the control runs the configured validation.
 [React comparison](../../tests/reference/ant-design-choice-disabled-focus-reference.json)
 
+Date and time pickers forward the native blur from a disabled editor to
+Form. When disabling just the focused endpoint of a range, blur validation
+reads the model before the subsequent close can submit the draft.
+[Picker measurements](../../tests/reference/ant-design-picker-disabled-focus-reference.json)
+
 ```svelte
 <Form {form} validateTrigger="onBlur">
   <FormItem name="password" label="Password">

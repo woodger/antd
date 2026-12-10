@@ -10379,9 +10379,12 @@
             "tests/browser/fixtures/PickerBlurOwnerFixture.svelte",
             "tests/browser/picker/picker-blur-owner.spec.ts",
             "docs/reference/components/date-picker.md",
-            "docs/reference/components/range-picker.md"
+            "docs/reference/components/range-picker.md",
+            "tests/browser/picker/picker-disabled-focus.spec.ts",
+            "tests/reference/ant-design-picker-disabled-focus-reference.json",
+            "tests/browser/fixtures/ant-design-picker-disabled-focus-capture.mjs"
           ],
-          "note": "Two matching React captures cover 171 profiles with native focus, outside pointer dismissal, and a return of focus within the same frame. Outside dismissal requests closure after blur, and an actual close settles the current draft. The replay records controlled visibility, callback revision, owner removal, invalid text, masks, and editor identity. Scalar DatePicker events retain their public source field."
+          "note": "Two matching React captures cover 171 profiles with native focus, outside pointer dismissal, and a return of focus within the same frame. Outside dismissal requests closure after blur, and an actual close settles the current draft. The replay records controlled visibility, callback revision, owner removal, invalid text, masks, and editor identity. Scalar DatePicker events retain their public source field. Twenty-two repeated 6.6.8 profiles also cover disabling a focused editor and enabling it again. An actual close settles the last draft under needConfirm, preserves opted-in raw text, and retains native blur. A declined draft remains displayed while disabled and restores the accepted date if the panel stays closed after enabling. Disabling one focused range endpoint starts blur and Form validation before close and submission; a held popup retains the pending draft. The raw source textarea capture retains aria-invalid after restoring a valid date. Svelte clears the flag."
         },
         {
           "id": "typed-calendar-draft",
@@ -11665,9 +11668,11 @@
             "tests/package/form/form-validation-triggers.ssr.test.ts",
             "tests/browser/popup/choice-disabled-focus.spec.ts",
             "tests/reference/ant-design-choice-disabled-focus-reference.json",
-            "tests/browser/fixtures/ant-design-choice-disabled-focus-capture.mjs"
+            "tests/browser/fixtures/ant-design-choice-disabled-focus-capture.mjs",
+            "tests/browser/picker/picker-disabled-focus.spec.ts",
+            "tests/reference/ant-design-picker-disabled-focus-reference.json"
           ],
-          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): Form and local event name/array/false with inheritance, rule filters, silent programmatic writes and explicit validation, list inheritance and indexed paths, absolute dependencies and dirty transitive traversal, pending callbacks before onValuesChange, rule factories after the UI update without event debounce. Custom Svelte controls send events through changeFieldValue or validateFieldOn. The writeDuringBlur capture shows that the source applies an old value's error after a blur callback replaces the value. The cycle capture shows the edited field's validator running again after the direct check has superseded it. The port cancels both stale checks and also cancels pending dependency frames on reset or removal. Svelte snippets read reactive values for render-only dependencies. Repeated 6.6.8 measurements cover disabling focused AutoComplete, Select, Cascader and TreeSelect. Native blur still occurs, and onBlur validation runs on an ordinary enabled blur."
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): Form and local event name/array/false with inheritance, rule filters, silent programmatic writes and explicit validation, list inheritance and indexed paths, absolute dependencies and dirty transitive traversal, pending callbacks before onValuesChange, rule factories after the UI update without event debounce. Custom Svelte controls send events through changeFieldValue or validateFieldOn. The writeDuringBlur capture shows that the source applies an old value's error after a blur callback replaces the value. The cycle capture shows the edited field's validator running again after the direct check has superseded it. The port cancels both stale checks and also cancels pending dependency frames on reset or removal. Svelte snippets read reactive values for render-only dependencies. Repeated 6.6.8 measurements cover disabling focused AutoComplete, Select, Cascader and TreeSelect. Native blur still occurs, and onBlur validation runs on an ordinary enabled blur. The picker disabling capture verifies that the native DatePicker and TimeRangePicker blur still runs configured validation. The scalar forced close submits before validation, and disabling one focused time range endpoint validates the existing model before a close can submit it."
         },
         {
           "id": "field-preserve-and-clear-on-destroy",
@@ -19035,9 +19040,11 @@
             "tests/reference/ant-design-picker-blur-owner-observation.json",
             "tests/browser/picker/picker-blur-owner.spec.ts",
             "docs/reference/components/time-picker.md",
-            "docs/reference/components/time-range-picker.md"
+            "docs/reference/components/time-range-picker.md",
+            "tests/browser/picker/picker-disabled-focus.spec.ts",
+            "tests/reference/ant-design-picker-disabled-focus-reference.json"
           ],
-          "note": "The shared outside-close capture includes standalone time pickers and the DatePicker family in time mode. The clock draft settles after an accepted close. A held panel or a return of focus keeps the draft available. The typed time in a range retains the saved date of the edited endpoint."
+          "note": "The shared outside-close capture includes standalone time pickers and the DatePicker family in time mode. The clock draft settles after an accepted close. A held panel or a return of focus keeps the draft available. The typed time in a range retains the saved date of the edited endpoint. Repeated 6.6.8 cases also cover disabling single and range time editors. A forced close settles the draft before blur; disabling only the focused endpoint commits after actual close. An unaccepted draft rolls back on enabling when the panel stays closed."
         },
         {
           "id": "range-editor-keyboard",

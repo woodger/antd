@@ -287,8 +287,7 @@
     flushSubmit: submitField,
     resetValue: index => {
       if (index === undefined) {
-        changeCalendar(committed, editorKeySnapshot?.kind === 'escape' ? 'esc' : undefined);
-        submit = [...committed];
+        restoreCommittedRange(editorKeySnapshot?.kind === 'escape' ? 'esc' : undefined);
       }
       else {
         const copy: RangePickerValue<DateType> = [...calendar];
@@ -551,6 +550,7 @@
     : suffixIcon !== undefined ? suffixIcon : config.datePicker?.suffixIcon);
   let editorSize = $derived(pickerEditorSize(firstFormat, Boolean(time), () => adapter.getNow()));
   let previousVisible = untrack(() => visible);
+  let closedWhileDisabled = false;
   let previousCommitted = untrack(() => committed);
   let previousDateValue = untrack(() => value);
   let previousOwnerValue = untrack(() => value);
@@ -689,14 +689,16 @@
       return;
     }
     const next = visible;
-    if (previousVisible && !next) {
+    const closed = previousVisible && !next;
+    previousVisible = next;
+    if (closed) {
+      closedWhileDisabled = untrack(() => blocked.every(Boolean));
       discardPreview();
       untrack(() => send(interaction.currentIndex ?? active, 'popupClose'));
       if (!destroyed && !time && !preserveInvalidOnBlur) {
         untrack(restoreDateEditorsAfterClose);
       }
     }
-    previousVisible = next;
   });
   $effect(() => {
     if (!time) {
@@ -764,19 +766,22 @@
   });
   $effect(() => {
     if (blocked.every(Boolean)) {
+      // The actual close settles the calendar and respects the editor's text preservation option.
       openState.setLocal(false);
-      if (time) {
-        return;
-      }
-      interaction.reset();
-      revision = untrack(() => revision + 1);
-      calendar = [...committed];
-      setFormattedTexts(dateTexts(committed));
+      return;
     }
+    if (!closedWhileDisabled) return;
+
+    closedWhileDisabled = false;
+    untrack(() => {
+      if (!visible) restoreCommittedRange();
+    });
   });
   $effect(() => {
-    if (visible && blocked[active])
+    // An active edit settles on actual close, even if its endpoint becomes disabled.
+    if (visible && blocked[active] && interaction.currentIndex === null) {
       untrack(() => send(blocked.findIndex(item => !item), 'field-switch'));
+    }
   });
   $effect(() => {
     const surface = popup;
@@ -1042,6 +1047,12 @@
       }
     }
   }
+  /** Returns the panel and the staged submission to the owner's accepted range. */
+  function restoreCommittedRange(source?: 'esc') {
+    changeCalendar(committed, source);
+    if (!destroyed) submit = [...committed];
+  }
+
   /** Emits the range once every available field has been confirmed. */
   function submitField(
     index: number, all: boolean, accepted?: RangePickerValue<DateType>, opened?: boolean
@@ -1481,8 +1492,22 @@
       const blurredIndex = inputs().findIndex(editor => editor === blurredEditor);
       if (blurredIndex >= 0) restoreInvalidEditorText(blurredIndex);
 
+      const validateBeforeClose = field && visible && blurredIndex >= 0
+        && blocked[blurredIndex] && !blocked[blurredIndex ^ 1];
       field?.onBlur();
-      if (!destroyed) requestOpen(false);
+      if (destroyed) return;
+
+      if (validateBeforeClose) {
+        // Keep blur validation ahead of the value submission caused by closing this range.
+        container.scheduleClose(root, () => {
+          if (!destroyed && !isPickerFocus(getPopupActiveElement(root))) {
+            requestOpen(false);
+          }
+        });
+      }
+      else {
+        requestOpen(false);
+      }
     });
   }
   /** Retains the last mounted mode handler if a preceding callback removes the range. */

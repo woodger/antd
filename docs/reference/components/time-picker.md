@@ -104,6 +104,10 @@ On outside dismissal, `onBlur` precedes the close request. With
 focus before the next frame or holding `open={true}` keeps the draft open.
 [Outside close behavior](date-picker.md#focus-callbacks)
 
+Disabling an open time editor uses the same confirmation and text preservation
+rules. TimeRangePicker shares the range focus and close order.
+[Disabled range endpoints](range-picker.md)
+
 PreviewValue='hover' temporarily displays the hovered time, including
 disabled units, without callbacks. False disables preview. ChangeOnScroll
 selects the nearest allowed unit 300 ms after manual scrolling. Aligning

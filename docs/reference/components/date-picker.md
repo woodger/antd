@@ -51,8 +51,8 @@ on the editor and within the popup panel, including moves between its
 controls. They receive a native `FocusEvent` with the editor or panel
 container as `currentTarget` and an empty `info` object. This applies to
 `picker="time"` and the accessible editor in multiple mode. If a focused
-control is disabled while the panel is open, focus moves to the panel
-container before the original blur is reported.
+control inside the panel becomes disabled, focus moves to the panel container
+before the original blur is reported.
 
 The native `onfocus` and `onblur` hooks run on the HTML input before the
 composite callbacks when both are supplied. A replacement textarea receives
@@ -70,6 +70,14 @@ submitted value after typing, the editor retains the displayed draft and
 `preserveInvalidOnBlur`, the editor can retain raw text while the picker
 settles the last parsed value.
 [Outside close measurements](../../../tests/reference/ant-design-picker-blur-owner-observation.json)
+
+Disabling an open picker settles the draft through the same close rules.
+Without confirmation, it submits the last valid draft. If the owner declines
+the value, the disabled editor keeps the draft until re-enabled with the panel
+closed. A controlled open panel resumes with its draft. Native blur still
+reaches the blur callback. With `preserveInvalidOnBlur`, the editor keeps raw
+input and its validation state. Restoring valid text clears `aria-invalid`.
+[Disabled editor measurements](../../../tests/reference/ant-design-picker-disabled-focus-reference.json)
 
 ## Editor options
 

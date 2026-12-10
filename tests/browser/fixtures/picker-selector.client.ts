@@ -1,7 +1,9 @@
 import '@woodger/antd/styles.css';
 import { mount } from 'svelte';
+import { pickerDisabledFocusProfiles } from '../picker/picker-disabled-focus-driver';
 import PickerBlurOwnerFixture, { type PickerBlurProfile } from './PickerBlurOwnerFixture.svelte';
 import PickerClickOwnerFixture from './PickerClickOwnerFixture.svelte';
+import PickerDisabledFocusFixture from './PickerDisabledFocusFixture.svelte';
 import PickerInputOwnerFixture, { type PickerInputProfile } from './PickerInputOwnerFixture.svelte';
 import PickerSelectorFixture, {
   type PickerSelectorProfile, selectorPart
@@ -35,6 +37,13 @@ else if (scenario === 'click-owner') {
       authored: query.get('authored') === 'true'
     }
   });
+}
+else if (scenario === 'disabled-focus') {
+  const profile = pickerDisabledFocusProfiles.find(candidate => candidate.id === query.get('profile'));
+  if (!profile) {
+    throw new Error('Missing the disabled picker profile');
+  }
+  mount(PickerDisabledFocusFixture, { target, props: { profile } });
 }
 else {
   const profile = query.get('profile');

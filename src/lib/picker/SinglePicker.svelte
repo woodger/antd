@@ -355,6 +355,7 @@
   let previousDateSettings = untrack(() => time ? undefined : { locale: actualLocale.locale, formats });
   let previousTimeMode = untrack(() => Boolean(time));
   let wasVisible = untrack(() => visible);
+  let closedWhileDisabled = false;
   let datePanelWasOpen = false;
   let previousDateCalendar = untrack(() => draft);
   let panelWasOpen = false;
@@ -707,7 +708,10 @@
       return;
     }
     const next = visible;
-    if (wasVisible && !next) {
+    const closed = wasVisible && !next;
+    wasVisible = next;
+    if (closed) {
+      closedWhileDisabled = untrack(() => blocked);
       hoverValue = null;
       if (time) {
         untrack(() => timeInteraction.trigger(0, 'popupClose'));
@@ -719,7 +723,6 @@
         untrack(settleClosedDateSelection);
       }
     }
-    wasVisible = next;
   });
   $effect(() => {
     const opened = visible;
@@ -776,9 +779,20 @@
   });
   $effect(() => {
     if (blocked) {
+      // Hiding the panel settles its draft through the normal visibility transition.
       openState.setLocal(false);
-      if (!time) resetDateEditor();
+      return;
     }
+    if (!closedWhileDisabled) return;
+
+    closedWhileDisabled = false;
+    untrack(() => {
+      if (visible || multipleOptions || timePickerSameValue(draft, mergedValue)) return;
+
+      // A rejected draft stays displayed while disabled or while the controlled panel reopens.
+      if (time) resetTimeValue();
+      else restoreDateSelection();
+    });
   });
   function valid(next: DateType | null) {
     return Boolean(next && fields.isValidate(next) && selectionIsAllowed(next, validationRules()));
@@ -946,9 +960,21 @@
       publication.notify?.(next, formatPicker(next, publication.locale, publication.formats));
     }
   }
-  function commit(next: DateType | null, accepted?: DateType | null, keepEditorText = false) {
-    if (!time) dateSelectionInteraction.reset();
-    if (!time && blocked || next && !valid(next)) {
+  function commit(
+    next: DateType | null,
+    { accepted, keepEditorText, settlingClose }: {
+      accepted?: DateType | null;
+      keepEditorText?: boolean;
+      settlingClose?: boolean;
+    } = {}
+  ) {
+    if (!time) {
+      dateSelectionInteraction.reset();
+      if (blocked && !settlingClose) {
+        return false;
+      }
+    }
+    if (next && !valid(next)) {
       return false;
     }
     const previous = accepted === undefined ? mergedValue : accepted;
@@ -978,7 +1004,9 @@
   }
   /** A typed value keeps its editor display even if the owner declines the submitted value. */
   function submitClosedDraft(_index: number, all: boolean) {
-    if (all) commit(draft, undefined, draftSource === 'input');
+    if (all) {
+      commit(draft, { keepEditorText: draftSource === 'input', settlingClose: true });
+    }
   }
   /** Rolling back to the same formatted value preserves raw input when the editor opts in. */
   function settleClosedDateSelection() {
@@ -1075,7 +1103,7 @@
       return;
     }
     const currentClose = captureClose(opened);
-    if (!commit(selected, accepted)) {
+    if (!commit(selected, { accepted })) {
       return;
     }
 
@@ -1125,7 +1153,7 @@
       }
     }
     timeInteraction.trigger(0, 'confirm', undefined,
-      (_index, all) => submitTimeSelection(all, () => commit(draft, accepted), opened));
+      (_index, all) => submitTimeSelection(all, () => commit(draft, { accepted }), opened));
   }
 
   /** Emits the time selection before close, including commits from a specific action. */
@@ -1827,7 +1855,7 @@
     const close = captureClose();
     if (retainDraft) retainedDateSelection = 'editor';
 
-    publishScalarAction(() => commit(next, undefined, retainDraft));
+    publishScalarAction(() => commit(next, { keepEditorText: retainDraft }));
     completeClose(close);
   }
   function editorInput(event: PickerEditorEvent<Event>) {
@@ -2177,7 +2205,7 @@
       hoverValue = null;
       retainedDateSelection = 'editor';
 
-      const cleared = commit(null, undefined, true);
+      const cleared = commit(null, { keepEditorText: true });
       if (cleared && !destroyed) setFormattedText(formatPicker(draft, actualLocale.locale, formats));
       if (!cleared) retainedDateSelection = previous;
     }
