@@ -103,10 +103,13 @@ that slot. [Owner layer](../theme-context.md#layering-nested-panels)
 Button, Badge, and Tooltip keep their existing limitations. The CSS recipe
 reproduces 42 rules. The global fade uses WAAPI with upstream durations and
 reduced motion. FloatButtonBackTop changes only opacity with linear easing and
-preserves local transform during entry and exit. The browser checks compare
-intermediate frames with the official UMD. Wave is inherited through the
-shared Button, including BackTop and the group trigger.
+preserves local transform during entry and exit. The provider's
+`theme.token.motion=false` skips new enter and leave animations in both Group
+and BackTop, including when a local duration is positive. Reenabling motion
+uses the current durations on subsequent visibility changes. Wave is inherited
+through the shared Button, including BackTop and the group trigger.
 [Motion test](../../../tests/browser/float-button/float-button-motion.spec.ts) ·
+[React motion measurements](../../../tests/reference/ant-design-float-button-motion-theme-reference.json) ·
 [CSS object measurements](../../../tests/browser/fixtures/ant-design-float-button-css-object-reference.json)
 
 ```svelte

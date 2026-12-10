@@ -28,7 +28,7 @@ export function createFloatButtonMotion(
   reduced.addEventListener('change', reduce);
   return {
     // When changing the direction retains the current calculated styles, and after leaving causes remove.
-    sync(visible: boolean) {
+    sync(visible: boolean, motionEnabled: boolean) {
       if (!active) {
         return;
       }
@@ -48,9 +48,10 @@ export function createFloatButtonMotion(
         menu ? '--ant-motion-duration-slow' : '--ant-motion-duration-mid'
       ).trim();
       const parsed = parseFloat(token) * (token.endsWith('ms') ? 1 : 1000);
-      const duration = reduced.matches
-        ? 0
-        : Number.isFinite(parsed) && parsed >= 0 ? parsed : menu ? 300 : 200;
+      const defaultDuration = menu ? 300 : 200;
+      const configuredDuration = Number.isFinite(parsed) && parsed >= 0 ? parsed : defaultDuration;
+      // The provider can disable motion even when a component or style supplies a duration.
+      const duration = motionEnabled && !reduced.matches ? configuredDuration : 0;
       if (!duration) {
         if (!visible)
           remove();

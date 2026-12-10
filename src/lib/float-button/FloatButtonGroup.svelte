@@ -10,7 +10,7 @@
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import { getFloatButtonPrefixCss } from './float-button-prefix.engine';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useForm } from '../form/form-context';
   import { floatButtonPlacement } from './float-button.engine';
@@ -43,6 +43,7 @@
     ...floatProps
   }: FloatButtonGroupProps = $props();
   const config = useConfig();
+  const designTokens = useDesignTokenContext();
   const componentTheme = useComponentTheme('FloatButton');
   const layer = useZIndex('container');
   const form = useForm();
@@ -183,7 +184,7 @@
   });
   $effect(() => {
     if (menu && motion) {
-      motion.sync(opened);
+      motion.sync(opened, designTokens.state.token.motion);
       motionState = opened;
     }
     else if (!menu)

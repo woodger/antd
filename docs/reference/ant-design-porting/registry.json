@@ -558,9 +558,11 @@
             "src/lib/float-button/float-button-motion.dom.ts",
             "tests/browser/float-button/float-button-motion.spec.ts",
             "tests/browser/fixtures/ant-design-float-back-top-motion-reference.json",
+            "tests/browser/fixtures/ant-design-float-button-motion-theme-capture.mjs",
+            "tests/reference/ant-design-float-button-motion-theme-reference.json",
             "docs/reference/components/float-button.md"
           ],
-          "note": "FloatButtonBackTop fade анимирует только opacity по linear, как antFadeIn/antFadeOut. Raw UMD enter/leave кадры на50/200ms, локальный transform и cleanup после завершения проверяются через настоящий приостановленный WAAPI. Геометрия и easing меню группы сохраняются."
+          "note": "FloatButtonBackTop fade анимирует только opacity по linear, как antFadeIn/antFadeOut. Raw UMD enter/leave кадры на50/200ms, локальный transform и cleanup после завершения проверяются через настоящий приостановленный WAAPI. Геометрия и easing меню группы сохраняются. Two React 6.6.8 runs measure actual enter and leave durations in five themes for BackTop and both Group shapes. A disabled provider skips new motion even with nonzero local aliases and inline CSS. Enabling motion again uses the current durations."
         },
         {
           "id": "prefix-cls",

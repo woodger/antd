@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Honor the provider's disabled motion setting in FloatButton Group and BackTop.
 - Report a completed Modal close before an immediate reopen of the same dialog.
 - Place Modal, Drawer, and Image preview content in their portal hosts before attachments run.
 - Place Message and Notification content in the resolved host before its first client mount.
