@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Close AutoComplete's local popup when disabled so enabling the editor waits for a new opening request.
 - Keep theme-controlled transitions enabled when the provider motion token is explicitly undefined.
 - Honor CSS duration units, exponent notation, and comments in built-in transitions.
 - Resolve CSS time expressions in built-in motion and apply component-scoped Modal durations.

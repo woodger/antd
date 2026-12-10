@@ -74,6 +74,12 @@ AutoComplete uses local content only. SSR leaves the popup closed until mount.
 controlled `open={false}`. Include `'focus'` in `showAction` to request opening
 before `onFocus`. [Empty states](../render-empty.md) · [Focus action](select.md#list-visibility)
 
+Disabling AutoComplete closes its local popup, including when `defaultOpen`
+opened it without editor focus. Re-enabling it leaves the local popup closed
+until another opening request. A controlled `open` applies again when the
+editor is enabled. The editor keeps its text through both changes.
+[React measurements](../../../tests/reference/ant-design-auto-complete-keyboard-observation.json)
+
 `autoFocus` and `tabIndex` follow Select. They also apply to a textarea
 provided through `components.input` or a registered `children` editor.
 [Editor focus and tab order](select.md#editor-focus-and-tab-order)

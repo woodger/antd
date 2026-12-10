@@ -534,6 +534,11 @@
       cancelClearClose();
       innerOpen = Boolean(next.open);
     }
+    if (blocked) {
+      // Disabling closes a local popup even if there is no editor blur.
+      innerOpen = false;
+      focused = false;
+    }
     previous = next;
   });
   $effect(() => {

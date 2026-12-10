@@ -13,12 +13,17 @@ export interface AutoCompleteOwnerUpdate {
   value?: string;
   options?: keyof typeof autoCompleteKeyboardOptions;
   backfill?: boolean;
+  disabled?: boolean;
 }
 
 export interface AutoCompleteKeyboardProfile {
   id: string;
   openByClick?: boolean;
   controlledOpen?: boolean;
+  defaultOpen?: boolean;
+  startUnfocused?: boolean;
+  initiallyDisabled?: boolean;
+  disableThroughProvider?: boolean;
   firstActive?: boolean;
   ownerAction?: OwnerAction;
   defaultValue?: string;
@@ -104,6 +109,18 @@ const backfillProfiles: AutoCompleteKeyboardProfile[] = [
   ] }
 ];
 
+const disableEditor: OwnerStep = ['update', 'owner disables editor', { disabled: true }];
+const enableEditor: OwnerStep = ['update', 'owner enables editor', { disabled: false }];
+const disabledProfiles: AutoCompleteKeyboardProfile[] = [
+  { id: 'disabled-local-default-open', defaultOpen: true, steps: [disableEditor, enableEditor, reopen] },
+  // An explicit false keeps React's disabled context mounted before the owner disables it.
+  { id: 'disabled-provider-default-open', defaultOpen: true, initiallyDisabled: false,
+    disableThroughProvider: true, steps: [disableEditor, enableEditor, reopen] },
+  { id: 'disabled-keeps-controlled-open', controlledOpen: true, steps: [disableEditor, enableEditor] },
+  { id: 'disabled-initial-default-open', defaultOpen: true, initiallyDisabled: true,
+    steps: [enableEditor, reopen] }
+];
+
 export const autoCompleteKeyboardProfiles: readonly AutoCompleteKeyboardProfile[] = [
   { id: 'held-enter-tab', openByClick: true, firstActive: true, steps: [
     ['down', 'Enter'], ['down', 'Enter'], ...arrow, ['down', 'Enter'], ...tab,
@@ -116,32 +133,47 @@ export const autoCompleteKeyboardProfiles: readonly AutoCompleteKeyboardProfile[
   { id: 'owner-removes-editor', openByClick: true, firstActive: true, ownerAction: 'remove', steps: enter },
   ...backfillProfiles.map(profile => ({
     ...profile, openByClick: profile.controlledOpen === undefined, defaultValue: 'draft', recordKeyEvents: false
+  })),
+  ...disabledProfiles.map(profile => ({
+    ...profile, startUnfocused: true, defaultValue: 'draft', recordKeyEvents: false
   }))
 ];
 
-/** Drives physical keys and settles each down or up event before sending the next one. */
+/** Exercises the editor and waits for owner updates to reach the rendered control. */
 export async function observeAutoCompleteKeyboard(page: Page, profile: AutoCompleteKeyboardProfile) {
   const editor = page.locator('#keyboard-editor');
   if (profile.openByClick) {
     await editor.click();
   }
-  else {
+  else if (!profile.startUnfocused) {
     await editor.focus();
   }
-  if (profile.openByClick || profile.controlledOpen) {
+  if (profile.initiallyDisabled) {
+    await page.locator('#keyboard-editor:disabled').waitFor();
+  }
+  else if (profile.openByClick || profile.controlledOpen || profile.defaultOpen) {
     await page.locator('#keyboard-editor[aria-expanded="true"]').waitFor();
   }
 
-  const recordKeyEvents = profile.recordKeyEvents !== false;
-  const initial = { step: 'initial', ...await snapshot(page, recordKeyEvents) };
-  initial.events = [];
-  const frames = [initial];
-  for (const action of profile.steps) {
-    const step = await performKeyboardStep(page, action);
-    const current = await snapshot(page, recordKeyEvents);
-    frames.push({ step, ...current });
+  const originalEditor = profile.startUnfocused ? await editor.elementHandle() : undefined;
+  try {
+    const recordKeyEvents = profile.recordKeyEvents !== false;
+    const initial = { step: 'initial', ...await snapshot(page, recordKeyEvents) };
+    initial.events = [];
+    const frames = [initial];
+    for (const action of profile.steps) {
+      const step = await performKeyboardStep(page, action);
+      const current = await snapshot(page, recordKeyEvents);
+      frames.push({ step, ...current });
+    }
+    if (originalEditor && !await editor.evaluate((current, original) => current === original, originalEditor)) {
+      throw new Error(`The editor was replaced during ${profile.id}`);
+    }
+    return frames;
   }
-  return frames;
+  finally {
+    await originalEditor?.dispose();
+  }
 }
 
 interface BackfillFrame {
@@ -203,6 +235,10 @@ async function performKeyboardStep(page: Page, step: AutoCompleteKeyboardProfile
     return `hover ${detail}`;
   case 'update':
     await page.evaluate(settings => window.updateAutoCompleteKeyboardOwner(settings), update);
+    if (update.disabled !== undefined) {
+      const state = update.disabled ? 'disabled' : 'enabled';
+      await page.locator(`#keyboard-editor:${state}`).waitFor();
+    }
     return detail;
   }
 }

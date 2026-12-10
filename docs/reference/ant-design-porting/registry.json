@@ -6730,9 +6730,12 @@
           "requiredForV1": true,
           "evidence": [
             "tests/package/auto-complete/auto-complete.ssr.test.ts",
-            "tests/browser/auto-complete/auto-complete.spec.ts"
+            "tests/browser/auto-complete/auto-complete.spec.ts",
+            "tests/browser/auto-complete/auto-complete-keyboard.spec.ts",
+            "tests/browser/fixtures/ant-design-auto-complete-keyboard-capture.mjs",
+            "tests/reference/ant-design-auto-complete-keyboard-observation.json"
           ],
-          "note": "Без options и notFoundContent popup скрыт даже при open=true; SSR всегда закрыт как rc-select useOpen. OnOpenChange сообщает запрос до обновления локального open, включая controlled open=false. Native popover сохраняет фокус input, popupMatchSelectWidth/listHeight/onPopupScroll, outside/Escape и cleanup. Native FormData, FormItem/required/status/reset и disabled, размеры/variants, themes/RTL/Compact. CSS Select переиспользуется из vendor/antd.css, как upstream AutoComplete."
+          "note": "Без options и notFoundContent popup скрыт даже при open=true; SSR всегда закрыт как rc-select useOpen. OnOpenChange сообщает запрос до обновления локального open, включая controlled open=false. Native popover сохраняет фокус input, popupMatchSelectWidth/listHeight/onPopupScroll, outside/Escape и cleanup. Native FormData, FormItem/required/status/reset и disabled, размеры/variants, themes/RTL/Compact. CSS Select переиспользуется из vendor/antd.css, как upstream AutoComplete. Four disabled-state profiles captured twice on Ant Design 6.6.8 cover local and provider disabling and an initially disabled default-open editor. The local popup stays closed on reenabling. A supplied open=true resumes visibility. The editor retains its text, and only a subsequent opening interaction requests onOpenChange for an unfocused editor."
         },
         {
           "id": "extended-api",
