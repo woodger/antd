@@ -213,6 +213,16 @@ changing the DOM container recreate `popupRender`. Replacing a getter
 with one returning the same container preserves DOM, state, text,
 focus, and textarea selection.
 
+Mentions resolves the container again when the internal text, measured
+query, or active suggestion changes. An initial rejected edit can update
+the container while the controlled value stays fixed. A repeated edit or
+query follows a host change made by the owner's callback. Keyboard and
+scroll callbacks also resolve any host changes after the owner updates its
+DOM. A stable container preserves the popup draft and scroll position.
+Moving to a different host recreates the list and keeps the textarea,
+its focus, and its selection. [React measurements](../../../tests/reference/ant-design-mentions-request-host-observation.json) ·
+[Browser comparison](../../../tests/browser/mentions/mentions-request-host.spec.ts)
+
 ```svelte
 <script lang="ts">
   import { Mentions, type MentionsPopupMenu, type MentionsPopupRenderInfo } from '@woodger/antd';

@@ -333,29 +333,42 @@
   ]);
   const popupStyle = createOverlayStyle(() => popupLayers);
   let containerOpen = false;
-  function resolvePopupContainer(trigger?: HTMLElement) {
-    const getter: (trigger?: HTMLElement) => HTMLElement | ShadowRoot = getPopupContainer!;
-    const target = getter(trigger);
-    popupContainer = target;
-
-    return target;
-  }
+  const readPopupContainer = $derived.by(() => {
+    const getter: ((trigger?: HTMLElement) => HTMLElement | ShadowRoot) | undefined =
+      getPopupContainer;
+    return getter ? (trigger?: HTMLElement) => getter(trigger) : undefined;
+  });
   $effect.pre(() => {
     const open = visible;
-    // As in rc-trigger, a getter with a parameter waits for the prefix ref. A zero-arity getter can receive undefined.
-    if (!getPopupContainer) {
+    const getter = readPopupContainer;
+    if (!getter) {
       popupContainer = undefined;
     }
-    else if (open && !containerOpen && !getPopupContainer.length) resolvePopupContainer(undefined);
+    else if (open && !containerOpen && getPopupContainer?.length === 0) {
+      // Getter нулевой арности получает undefined до появления элемента префикса.
+      popupContainer = getter();
+    }
     containerOpen = open;
   });
   const portal = createPopupContainer(() => ({
     open: visible,
     rendered: renderPopup,
     reference: prefixElement,
-    getPopupContainer: visible && getPopupContainer ? resolvePopupContainer : undefined,
+    getPopupContainer: visible ? readPopupContainer : undefined,
+    onContainerResolved(target) {
+      // Ключ меняется после подтверждения хоста. Скрытая оболочка сохраняет прежний ключ.
+      if (target !== undefined) popupContainer = target;
+    },
     get themeStyle() { return serializeInlineStyleLayers(popupLayers); }
-  }), () => semanticProps);
+  }), () => {
+    void semanticProps;
+    // Отклонённая правка тоже обновляет внутреннее значение, пока владелец задаёт value.
+    void internalValue;
+    void query;
+    void token;
+    void location;
+    void active;
+  });
   let measure: ReturnType<typeof connectMentionsMeasure> | undefined;
   let blurTimer: ReturnType<typeof setTimeout> | undefined;
   let previousValue = untrack(() => value);
@@ -591,15 +604,17 @@
     const selection = raw !== next ? { start: element.selectionStart, end: element.selectionEnd }
       : undefined;
 
-    if (reportChange) {
-      if (trusted) {
-        nativeEdit = { element, raw, value: next };
+    portal.notifyOwner(() => {
+      if (reportChange) {
+        if (trusted) {
+          nativeEdit = { element, raw, value: next };
+        }
+        change(next, onChange);
       }
-      change(next, onChange);
-    }
-    if (input) {
-      oninput?.(event);
-    }
+      if (input) {
+        oninput?.(event);
+      }
+    });
 
     void tick().then(() => {
       if (!alive || editor !== element || !element.isConnected) {
@@ -697,9 +712,11 @@
     const notifyNativeKeyDown = onkeydown;
 
     // RcInput calls onPressEnter before onKeyDown when the list is closed.
-    notifyPressEnter?.(event);
-    notifyKeyDown?.(event);
-    notifyNativeKeyDown?.(event);
+    portal.notifyOwner(() => {
+      notifyPressEnter?.(event);
+      notifyKeyDown?.(event);
+      notifyNativeKeyDown?.(event);
+    });
 
     if (event.defaultPrevented || isComposing) {
       return;
@@ -775,12 +792,25 @@
   function handleKeyup(event: EditorEvent<KeyboardEvent>) {
     // Keyup and validation can synchronously update or unmount the owner.
     const search = prepareKeyupSearch(event);
+    const notifyKeyUp = onKeyUp;
     const notifyNativeKeyUp = onkeyup;
 
-    onKeyUp?.(event);
-    notifyNativeKeyUp?.(event);
-    search?.();
+    portal.notifyOwner(() => {
+      notifyKeyUp?.(event);
+      notifyNativeKeyUp?.(event);
+      search?.();
+    });
   }
+
+  /** Перепроверяет хост после прокрутки, сохраняя receiver обработчика. */
+  function handlePopupScroll(
+    this: HTMLDivElement,
+    event: UIEvent & { currentTarget: HTMLDivElement; }
+  ) {
+    const notify = onPopupScroll;
+    if (notify) portal.notifyOwner(() => notify.call(this, event));
+  }
+
   function handleFocus(event: FocusEvent) {
     editorFocused = true;
     if (blurTimer !== undefined)
@@ -912,7 +942,7 @@
     label={attributes['aria-label'] ?? config.locale.searchText}
     {loading}
     opened={overrides.opened ?? menuInfo.opened}
-    onScroll={onPopupScroll}
+    onScroll={onPopupScroll ? handlePopupScroll : undefined}
     loadingIndicator={searching}
   >
     {#snippet empty()}

@@ -1456,6 +1456,11 @@
     "root": "mentions-query-owner-fixture"
   },
   {
+    "id": "mentions-request-host",
+    "module": "./MentionsRequestHostFixture.svelte",
+    "root": "mentions-request-host-fixture"
+  },
+  {
     "id": "mentions-loading",
     "module": "./MentionsLoadingFixtures.svelte",
     "root": "mentions-loading-fixture"
