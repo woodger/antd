@@ -468,6 +468,20 @@ body in the new host.
 If the getter alone tracks a Svelte state change, the panel moves with its
 existing content and focus. [React container measurements](../../../tests/reference/ant-design-tabs-more-container-update-observation.json)
 
+A visibility request can resolve a new host while `more.visible` stays
+at its current value. The first request, a pointer gesture that records
+an opening point, and each Escape can pick up a changed lookup result.
+Repeated close clicks, outside presses, and focus openings follow host
+changes made by the owner's handlers. This also applies to a prepared
+hidden menu. When the host changes, More remounts the panel and mask
+together. Escape returns focus to More and reports one close request.
+
+Clicks inside More also run the lookup. The first content click can pick
+up a changed container marker even without an `onOverlayClick` listener.
+Repeated clicks follow host changes from the content and owner handlers.
+The next close request uses the state from the content click.
+[Visibility and content click comparison](../../../tests/reference/ant-design-tabs-more-request-host-observation.json)
+
 More alignment follows rc-dropdown and rc-trigger 3.10.1.
 `placements` replaces the entire map. `builtinPlacements`
 takes precedence, and explicit `undefined` gives Trigger an

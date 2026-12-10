@@ -1,7 +1,7 @@
 <script lang="ts">
   // Displays hidden tabs in a popup. A change in list state cancels pending focus and hover
   // requests.
-  import { flushSync, onDestroy, untrack, type Snippet } from 'svelte';
+  import { flushSync, onDestroy, tick, untrack, type Snippet } from 'svelte';
   import type { FocusEventHandler, TouchEventHandler } from 'svelte/elements';
   import { on } from 'svelte/events';
   import RenderContent from '../RenderContent.svelte';
@@ -112,6 +112,8 @@
   let list = $state<HTMLUListElement>();
   let open = $state(false);
   let triggerOpen = $state(untrack(() => more?.defaultPopupVisible ?? false));
+  // Клик по панели меняет состояние rc-dropdown отдельно от состояния Trigger.
+  let popupVisibilityRequest: boolean | undefined;
   let shown = $state(false);
   let rendered = $state(false);
   let mounted = $state(false);
@@ -143,10 +145,22 @@
     renderedBlurListener = options?.onBlur?.bind(options);
   });
 
-  usePopupClick(() => popup, () => {
+  usePopupClick(() => popup, captured => {
+    if (!active) return;
+
     const options = more;
     const notify = options?.onOverlayClick;
-    return active && notify ? event => notify.call(options, event) : undefined;
+    // Синтетический click стандартной вкладки здесь переносит выбор с клавиатуры.
+    const updatesRequest = captured && visible && !keyboardClick;
+    const refreshHost = updatesRequest
+      ? untrack(() => captureRequestHost(false, popupVisibilityRequest !== false))
+      : undefined;
+
+    return event => {
+      if (updatesRequest && active) popupVisibilityRequest = false;
+      notify?.call(options, event);
+      refreshHost?.();
+    };
   });
   let touched = false;
   let detachPortal: (() => void) | undefined;
@@ -225,7 +239,9 @@
 
     return {
       more, visible, containerGetter, triggerPrefix, popupClassName, overlayStyle,
-      popupDirection, editable, locale, removeIcon, removeClassName, removeStyle
+      popupDirection, editable, locale, removeIcon, removeClassName, removeStyle,
+      // rc-trigger перерисовывает портал после записи новой точки открытия.
+      mousePoint
     };
   });
   let previousPortalOwner: typeof portalOwner | undefined;
@@ -267,14 +283,11 @@
     const requested = getter?.(source);
     const modal = getter ? null : source.closest<HTMLDialogElement>('dialog:modal');
     const destination = requested ?? modal ?? source.ownerDocument.body;
-    const remount = previousPortalTarget && destination !== previousPortalTarget
-      && owner !== previousPortalOwner;
+    const ownerChanged = owner !== previousPortalOwner;
     previousPortalOwner = owner;
-    previousPortalTarget = destination;
 
     // A getter that reacts on its own moves the existing panel with its live state.
-    if (remount) untrack(remountPopup);
-    portalTarget = requested;
+    setPortalTarget(requested, destination, ownerChanged);
   });
 
   $effect.pre(() => {
@@ -554,7 +567,7 @@
           if (reason === 'escape') source.focus({ preventScroll: true });
           if (reason === 'escape' || actions.hide.has('click')
             || actions.hide.has('contextMenu') || actions.hide.has('touch')) {
-            requestVisible(false);
+            requestVisible(false, 0, reason === 'escape');
           }
         },
         onKeydown: event => {
@@ -673,6 +686,19 @@
     // Svelte removes the conditional range once the portal returns to its original position.
     detachPortal?.();
     rendered = false;
+  }
+
+  /** Сохраняет панель на прежней цели и пересоздаёт её при смене хоста владельцем. */
+  function setPortalTarget(
+    requested: typeof portalTarget,
+    destination: NonNullable<typeof previousPortalTarget>,
+    ownerChanged: boolean
+  ) {
+    const remount = ownerChanged && previousPortalTarget && destination !== previousPortalTarget;
+    previousPortalTarget = destination;
+
+    if (remount) untrack(remountPopup);
+    portalTarget = requested;
   }
 
   /** Starts a fresh menu and mask when an owner update changes the portal's host. */
@@ -814,7 +840,51 @@
     notify?.call(options, event);
   };
 
-  function requestVisible(next: boolean, delay = 0) {
+  /** Проверяет хост после DOM-обновления, пока владелец удерживает видимость. */
+  function captureRequestHost(next: boolean, reread: boolean) {
+    const source = button;
+    const getter = containerGetter;
+    if (!contentRendered || !source || !getter) return;
+
+    const previous = reread ? undefined : getter(source) ?? source.ownerDocument.body;
+    return () => {
+      void tick().then(() => {
+        if (!active || !contentRendered || visible === next || button !== source
+          || !source.isConnected || containerGetter !== getter) {
+          return;
+        }
+
+        const requested = getter(source);
+        const destination = requested ?? source.ownerDocument.body;
+        if (reread || destination !== previous) setPortalTarget(requested, destination, true);
+      });
+    };
+  }
+
+  /** Сохраняет исходный порядок запроса и обработчиков кнопки. */
+  function publishVisibility(next: boolean, fromEscape: boolean) {
+    const options = more;
+    // Escape повторно проверяет хост даже при прежнем значении запроса.
+    const reread = fromEscape || popupVisibilityRequest !== next || triggerOpen !== next;
+    popupVisibilityRequest = next;
+
+    let refreshHost: (() => void) | undefined;
+    try {
+      refreshHost = untrack(() => captureRequestHost(next, reread));
+    }
+    finally {
+      triggerOpen = next;
+      if (options && 'onVisibleChange' in options) {
+        options.onVisibleChange?.(next);
+      }
+      else {
+        open = next;
+      }
+    }
+    refreshHost?.();
+  }
+
+  function requestVisible(next: boolean, delay = 0, fromEscape = false) {
     cancelPending();
     if (delay === 0) {
       deliver();
@@ -829,13 +899,7 @@
         return;
       }
 
-      triggerOpen = next;
-      if (more && 'onVisibleChange' in more) {
-        more.onVisibleChange?.(next);
-      }
-      else {
-        open = next;
-      }
+      publishVisibility(next, fromEscape);
     }
   }
 

@@ -1,0 +1,2639 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "browser": "158.0.8127.107",
+    "viewport": {
+      "width": 1100,
+      "height": 760
+    },
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "id": "escape-same",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "escape-passive",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "escape-mount",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "escape-replace",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              false,
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-same",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-passive",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-mount",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-replace",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-same",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-passive",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-mount",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-replace",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "escape-provider-mask",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true
+              }
+            ],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true
+              }
+            ],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true
+              }
+            ],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              false,
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true
+              }
+            ],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-tabs-container",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-click-owner",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              "click"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              "click"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              "click",
+              false,
+              "click"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-open-passive",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": false,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": false,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": false,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": false,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-open-owner",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": false,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": false,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": false,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": false,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "focus-open-passive",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": false,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": false,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": false,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": false,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": false,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": false,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": false,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": false,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-open-retained",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": false,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panels": [],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-open-lazy",
+      "requests": [
+        {
+          "before": {
+            "panels": [],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panels": [],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-accept",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": false,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-unmount",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [],
+            "masks": [],
+            "sameButton": false,
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "overlay-observed-passive",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              "overlay"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              "overlay"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              "overlay",
+              "overlay"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              "overlay",
+              "overlay"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              "overlay",
+              "overlay",
+              "overlay"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "overlay-unobserved-passive",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "overlay-owner-replace",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              "overlay"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              "overlay"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              "overlay"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              "overlay"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              "overlay",
+              "overlay",
+              "overlay"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              "overlay",
+              "overlay",
+              "overlay"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              "overlay",
+              "overlay",
+              "overlay"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "overlay-child-owner",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "content",
+              "overlay"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "content",
+              "overlay"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "content",
+              "overlay",
+              "content",
+              "overlay"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "overlay-then-trigger",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              false,
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              "overlay",
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger-then-overlay",
+      "requests": [
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-first",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": false,
+                "visible": true,
+                "draft": "Initial draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              "overlay"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              "overlay"
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited draft"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              "overlay",
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              "overlay",
+              false
+            ]
+          },
+          "after": {
+            "panels": [
+              {
+                "host": "more-request-second",
+                "same": true,
+                "visible": true,
+                "draft": "Edited again"
+              }
+            ],
+            "masks": [],
+            "sameButton": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              "overlay",
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

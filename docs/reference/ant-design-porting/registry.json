@@ -6389,6 +6389,20 @@
           "note": "Перенесён порядок ConfigProvider → Tabs → OperationNode/Dropdown: отсутствие корневого getPopupContainer наследует provider, собственный undefined выключает его; more.getPopupContainer имеет следующий приоритет, включая undefined. Вложенный provider с undefined сохраняет родителя; theme.inherit=false не меняет container context. Стандартный bar/renderTabBar получает разрешённую функцию, semantic callbacks сохраняют raw props. Portal принимает HTMLElement или ShadowRoot; стили shadow subtree предоставляет потребитель. Native top layer и modal fallback без getter сохранены. Смена функции с тем же контейнером не перемещает popup и сохраняет DOM/state/draft/focus/selection; composedPath защищает внутри-popup pointer/keyboard, lookup и focus используют фактический root. 30 общих эталонов UMD включают локальные/глобальные приоритеты, ShadowRoot и отсутствие наследования Tour. Два совпавших захвата React 6.6.8 проверяют повторный вызов стабильного getter после обновления скрытых вкладок, поздний и заменённый host, фокус и выделение черновика, маску, закрытый кэш, forceRender и выбор клавиатурой. Смена контейнера при обновлении входных данных пересоздаёт меню, а изменение только реактивной зависимости в getter переносит текущие DOM и фокус. Общий перенос provider container на остальные families продолжается; React-specific event wrappers не добавляются."
         },
         {
+          "id": "more-interaction-container",
+          "title": "Tabs More container after visibility requests and content clicks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "docs/reference/components/tabs.md",
+            "tests/reference/ant-design-tabs-more-request-host-observation.json",
+            "tests/browser/fixtures/ant-design-tabs-more-request-host-capture.mjs",
+            "tests/browser/tabs/tabs-more-request-host.spec.ts"
+          ],
+          "note": "Two matching captures of 28 Ant Design 6.6.8 profiles cover dismissal by Escape, the More button and outside press, rejected opening by click or focus, accepted closure or unmount, and overlay click sequences. A prepared hidden panel resolves a new host during opening requests. An already visited body without forceRender is released on a host change while closed. React and Svelte remount the menu and mask at the new host. Repeated Escape and pointer openings resolve a changed marker. A repeated pointer dismissal or focus opening follows changes made by an owner handler. A first content click resolves a changed marker with or without an onOverlayClick listener. Later clicks can pick up hosts mounted by the content or overlay handlers. The content click updates the popup's remembered request before the next trigger click. The captures cover local, root, and provider getters, synchronous owner updates, input drafts and focus. Native delivers one close request per Escape."
+        },
+        {
           "id": "prefix-cls",
           "title": "Локальный и общий prefixCls Tabs, навигации, панелей и More",
           "state": "supported",

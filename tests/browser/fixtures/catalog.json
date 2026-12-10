@@ -2148,6 +2148,11 @@
     "root": "tabs-more-container-update-fixture"
   },
   {
+    "id": "tabs-more-request-host",
+    "module": "./TabsMoreRequestHostFixture.svelte",
+    "root": "tabs-more-request-host-fixture"
+  },
+  {
     "id": "popup-container",
     "module": "./PopupContainerFixtures.svelte",
     "root": "popup-container-fixture"
