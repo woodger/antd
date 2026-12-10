@@ -550,6 +550,7 @@
     void internalValue;
     void search;
     void internalSearch;
+    if (!visible) void internalOpen;
   });
   let tree = $state<TreeSelectRef>();
   let treeElement = $state<HTMLDivElement>();
@@ -1171,8 +1172,10 @@
       initializePanel();
       mounted = true;
     }
-    internalOpen = next;
-    onOpenChange?.(next);
+    portal.notifyVisibilityOwner(next, () => {
+      internalOpen = next;
+      onOpenChange?.(next);
+    });
   }
   function readControlState() {
     return {

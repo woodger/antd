@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh Select, AutoComplete, TreeSelect, and Cascader containers after controlled visibility requests.
+- Send a single close request when an outside press also moves focus from Select, AutoComplete, or Cascader.
 - Refresh Tooltip, Popover, and Popconfirm containers after controlled visibility requests.
 - Refresh Typography ellipsis tooltip containers after visibility requests.
 - Refresh Mentions containers after input, option navigation, and popup callbacks.

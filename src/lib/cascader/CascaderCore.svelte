@@ -471,6 +471,7 @@
     void internalValue;
     void search;
     void internalSearch;
+    if (!popupVisible) void internalOpen;
     Object.values(semanticProps ?? {});
   });
   let controlId = $derived(id ?? (!panel ? field?.id : undefined) ?? `ant-cascader-${generated}`);
@@ -753,7 +754,7 @@
       onPlacement: () => { },
       onVisibilityChange: next => { shown = next; },
       onDismiss: reason => {
-        if (reason === 'outside' && popupRender) {
+        if (reason === 'outside') {
           scheduleClose();
           return;
         }
@@ -804,10 +805,14 @@
       return;
     }
     if (next) mounted = true;
-    internalOpen = next;
-    if (next !== wasVisible) {
-      onOpenChange?.(next);
+    if (next === wasVisible) {
+      internalOpen = next;
+      return;
     }
+    portal.notifyVisibilityOwner(next, () => {
+      internalOpen = next;
+      onOpenChange?.(next);
+    });
   }
 
   function cancelScheduledClose() {

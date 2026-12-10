@@ -431,6 +431,9 @@ Typing, updating options, or toggling a choice while the popup is open resolves
 the getter again after any new container has mounted in the same update.
 The lookup also runs when the owner keeps the search or selection value fixed
 after the corresponding action.
+A declined close resolves the current container, including a host mounted by
+`onOpenChange`. A declined opening can move a previously opened list while it
+stays hidden. An outside press that moves focus produces one close request.
 The live panel moves to the resolved container and the editor keeps
 focus. ShadowRoot requires its own styles. Replacing the getter with one
 returning the same container preserves panel state, search, focus, and
@@ -438,7 +441,8 @@ selection. The default gap to the trigger is 4px. CascaderPanel stays
 inline and bypasses the shared getter.
 [Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts) ·
 [Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
-[Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts)
+[Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts) ·
+[Visibility comparison](../../../tests/browser/popup/choice-visibility-host.spec.ts)
 
 `builtinPlacements` replaces the default placement map, including when
 supplied as `{}`. `popupAlign` shallowly overrides the selected entry.

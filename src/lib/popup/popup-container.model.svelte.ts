@@ -33,6 +33,7 @@ export function createPopupContainer(
   let container = $state<PopupHost>();
   let connection = $state.raw<ReturnType<typeof connectPopupPortal>>();
   let triggerRevision = $state(0);
+  let pendingVisibilityClose: object | undefined;
 
   /** Записывает цель до снятия предыдущего подключения, чтобы оно могло вернуть узел. */
   function setTarget(
@@ -128,6 +129,33 @@ export function createPopupContainer(
     refresh?.();
   }
 
+  /** После запроса закрытия сравнивает новый хост с фактическим местом панели. */
+  function notifyVisibilityOwner(next: boolean, publish: () => void) {
+    if (next) {
+      if (connection) notifyOwner(publish, true);
+      else publish();
+      return;
+    }
+
+    const options = connection ? getOptions() : undefined;
+    const previous = resolvedTarget;
+    const request = {};
+    pendingVisibilityClose = request;
+    try {
+      publish();
+    }
+    finally {
+      // Размонтирование из обработчика может вызвать blur в том же обновлении.
+      void tick().then(() => {
+        if (pendingVisibilityClose === request) pendingVisibilityClose = undefined;
+      });
+    }
+
+    if (options?.reference && options.getPopupContainer) {
+      refreshAfterTick(options.reference, options.getPopupContainer, previous);
+    }
+  }
+
   /** Follows the owner's pending render after a command, including replacement of a detached host. */
   function refreshAfterOwnerUpdate() {
     if (!connection) return;
@@ -203,6 +231,9 @@ export function createPopupContainer(
     getTarget: () => container,
     captureOwnerUpdate: (includeRetained = false) => captureOwnerUpdate(getOptions(), includeRetained),
     notifyOwner,
+    notifyVisibilityOwner,
+    /** Отличает blur из текущего закрытия от самостоятельного перехода фокуса. */
+    hasPendingVisibilityClose: () => pendingVisibilityClose !== undefined,
     refreshAfterOwnerUpdate
   });
 }

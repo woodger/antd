@@ -150,12 +150,16 @@ or textarea. A local function overrides `ConfigProvider.getPopupContainer`.
 with a fixed `showSearch.searchValue`. A host added or replaced by `onSearch`
 is available to that lookup. Changing the active option also runs the getter.
 A host mounted by `onActive` in the same update becomes available to the getter.
+If `open` stays true after a close request, the popup follows the current
+container. A declined opening can also move a previously opened list while it
+stays hidden. An outside press that moves focus produces one close request.
 Moving the popup preserves its live DOM, active option, Select tokens, text,
 focus, and FormData. ShadowRoot needs its own styles.
 Replacing the getter with one that returns the same container preserves
 the field and list.
 [Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
-[Active option comparison](../../../tests/browser/popup/select-activation-container.spec.ts)
+[Active option comparison](../../../tests/browser/popup/select-activation-container.spec.ts) ·
+[Visibility comparison](../../../tests/browser/popup/choice-visibility-host.spec.ts)
 
 `placement`, `direction`, `popupStyle`, `popupAlign`, and `builtinPlacements`
 follow Select. A local direction overrides the provider. An explicit

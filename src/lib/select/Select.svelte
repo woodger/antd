@@ -814,6 +814,7 @@
     void search;
     void internalSearch;
     if (expanded) void activeIndex;
+    else if (popupPresent) void internalOpen;
     Object.values(componentProps);
   });
 
@@ -868,7 +869,8 @@
       onPlacement: () => {},
       onVisibilityChange: next => { shown = next; },
       onDismiss: reason => {
-        if (reason === 'outside' && customPopup) {
+        if (reason === 'outside') {
+          // Если нажатие переводит фокус, закрытие выполнит путь blur.
           scheduleComponentClose(false, true);
         }
         else if (rootSlot || inputSlot) {
@@ -1358,6 +1360,18 @@
     return { attributes: merged, register: registerInput };
   }
 
+  /** Публикует привязку перед обработчиком и сверяет контейнер при отказе владельца. */
+  function publishOpen(next: boolean, requested: boolean, notify: typeof onOpenChange) {
+    function apply() {
+      internalOpen = next;
+      open = next;
+      if (requested) notify?.(next);
+    }
+
+    if (requested && !componentDestroyed) portal.notifyVisibilityOwner(next, apply);
+    else apply();
+  }
+
   function setOpen(next: boolean, fromBlur = false, previousOpen?: boolean) {
     cancelComponentClose();
     if (next) {
@@ -1371,9 +1385,8 @@
       if (next && state.disabled) {
         return;
       }
-      internalOpen = next;
-      open = next;
-      if (state.expanded !== next) committedOpenChange?.(next);
+      const requested = state.expanded !== next;
+      publishOpen(next, requested, committedOpenChange);
       if (!next && state.clearInternalSearch) {
         if (state.componentInput) {
           clearComponentSearchAfterClose();
@@ -1382,7 +1395,7 @@
           internalSearch = '';
         }
       }
-      if (!next && state.expanded !== next && !clearingSelection) state.clearSearch?.('');
+      if (!next && requested && !clearingSelection) state.clearSearch?.('');
       return;
     }
     if (next && resolvedDisabled) {
@@ -1395,9 +1408,7 @@
       ? searchCallback : undefined;
     const clearInternalSearch = !next && !tagMode && (!multiple || autoClearSearch);
     const notifyOpen = notify ? onOpenChange : undefined;
-    internalOpen = next;
-    open = next;
-    notifyOpen?.(next);
+    publishOpen(next, notify, notifyOpen);
     if (componentDestroyed) {
       clearContextSearch?.('');
       return;
@@ -2443,6 +2454,8 @@
   }
 
   function closeFromNativeBlur(wasOpen: boolean, origin: 'editor' | 'popup') {
+    if (portal.hasPendingVisibilityClose()) return;
+
     if (wasOpen && !componentDestroyed) {
       const press = popupPress?.pressRegion(list);
       if (press === 'content') {

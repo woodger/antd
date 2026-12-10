@@ -475,6 +475,7 @@
     void filterSearch;
     void innerValue;
     if (visible) void active;
+    else void innerOpen;
   });
   let enterLock = false;
   let mouseActivated = false;
@@ -588,7 +589,8 @@
         shown = next;
       },
       onDismiss: reason => {
-        if (rootSlot || inputSlot || reason === 'outside' && customPopup) {
+        if (rootSlot || inputSlot || reason === 'outside') {
+          // Если нажатие переводит фокус, закрытие выполнит путь blur.
           scheduleClose();
         }
         else {
@@ -713,14 +715,24 @@
       }
     };
   }
+  /** Сохраняет порядок callback и локального open, включая снятие поля из callback. */
+  function publishOpen(next: boolean, previousVisible: boolean, notify: typeof onOpenChange) {
+    const requested = next !== previousVisible;
+    function apply() {
+      if (requested) notify?.(next);
+      innerOpen = next;
+    }
+
+    if (requested && !componentDestroyed) portal.notifyVisibilityOwner(next, apply);
+    else apply();
+  }
+
   function requestOpen(next: boolean, previousVisible = visible) {
     cancelClearClose();
     if (next && (blocked || readonly)) {
       return;
     }
-    if (next !== previousVisible)
-      onOpenChange?.(next);
-    innerOpen = next;
+    publishOpen(next, previousVisible, onOpenChange);
   }
   const componentClearMouseDowns = new WeakSet<MouseEvent>();
   function clearMouseDown(event: MouseEvent) {
@@ -1059,12 +1071,11 @@
     enterLock = false;
     const target = event.relatedTarget;
     const press = componentDestroyed ? undefined : popupPress?.pressRegion(state.popup);
-    if (press !== 'content' && (!state.customPopup || !(target instanceof Node && state.popup?.contains(target)))) {
+    if (!portal.hasPendingVisibilityClose() && press !== 'content'
+      && (!state.customPopup || !(target instanceof Node && state.popup?.contains(target)))) {
       if (!state.visible || press !== 'padding' || !scheduleBlurClose()) {
         cancelClearClose();
-        const notifyOpen = state.onOpenChange;
-        if (state.visible) notifyOpen?.(false);
-        innerOpen = false;
+        publishOpen(false, state.visible, state.onOpenChange);
       }
     }
     field?.onBlur();
@@ -1257,8 +1268,7 @@
   }
   function requestComponentOpen(next: boolean, wasVisible = committedComponentState.visible) {
     cancelClearClose();
-    if (next !== wasVisible) committedComponentState.onOpenChange?.(next);
-    innerOpen = next;
+    publishOpen(next, wasVisible, committedComponentState.onOpenChange);
   }
   function componentRootFocus(event: FocusEvent) {
     if (isPopupEvent(event)) {

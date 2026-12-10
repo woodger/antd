@@ -274,6 +274,9 @@ even when the option stays active. The live list keeps its DOM, active option
 and scroll position. The editor keeps focus and text selection.
 Replacing the getter with one that returns the same container preserves
 the list and search. Removing the getter restores the standard mount.
+When the owner declines a close request, the open list follows the current
+container after `onOpenChange`. A previously opened `popupRender` list can
+also move during a declined opening while it stays hidden.
 The default Select list unmounts after its leave phase. AutoComplete retains a
 visited list. `?fixture=select-container` compares 32
 official Ant Design 6.6.8 UMD scenarios for both components.
@@ -281,7 +284,8 @@ official Ant Design 6.6.8 UMD scenarios for both components.
 [Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts) ·
 [Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
 [Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts) ·
-[Active option comparison](../../../tests/browser/popup/select-activation-container.spec.ts)
+[Active option comparison](../../../tests/browser/popup/select-activation-container.spec.ts) ·
+[Visibility comparison](../../../tests/browser/popup/choice-visibility-host.spec.ts)
 
 ### Popup styles
 
@@ -468,6 +472,8 @@ and through the press. A replacement root keeps its click toggle, which
 can close a popup just opened by focus. For ordinary native blur, the default
 editor reports the close before `onBlur`. Presses on the
 [popup padding](#mouse-boundary) defer the close until focus settles.
+An outside press that moves focus produces one close request. Blur caused by
+removing the field in that request's handler belongs to the same request.
 [React focus action measurements](../../../tests/reference/ant-design-choice-focus-action-reference.json)
 
 ```svelte
