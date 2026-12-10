@@ -11,7 +11,7 @@
   const profile = pickerLeaveHostProfiles.find(candidate => candidate.id === id);
   if (!profile) throw new Error('Missing picker leave profile ' + id);
 
-  const { family, change, removeFirst, motion } = profile;
+  const { family, change, removeFirst, motion, firstOpenHost } = profile;
   const range = family.endsWith('-range');
   const time = family.startsWith('time');
   const start = dayjs('2025-10-15T10:15:00');
@@ -19,7 +19,8 @@
   const pair: [Dayjs, Dayjs] = [start, end];
   const theme = { token: { motion: motion !== false } };
   const classes = { popup: { root: pickerLeaveHostClass } };
-  let open = $state(true);
+  let open = $state(!firstOpenHost);
+  let hostMounted = $state(!firstOpenHost);
   let changed = $state(false);
   const moved = $derived(changed && change !== 'stable' && change !== 'release');
   const getter = $derived(changed && change === 'release' ? undefined
@@ -50,16 +51,23 @@
     return lookup(anchor);
   }
 
-  /** Сопоставляет реальный монтаж футера с контрольной точкой владельца. */
-  function recordFooter() {
-    record(ids.footers, 'mount');
-    return () => record(ids.footers, 'unmount');
+  /** Записывает фактического предка футера в момент монтажа и очистки. */
+  function recordFooter(node: HTMLInputElement) {
+    const hostSelector = '[data-picker-leave-host]';
+    record(ids.footers, `mount:${node.closest(hostSelector)?.id ?? 'default'}`);
+    return () => record(ids.footers, `unmount:${node.closest(hostSelector)?.id ?? 'default'}`);
   }
 
   /** Владелец может закрыть панель и назначить другой контейнер одним обновлением. */
   function close() {
     if (change === 'close') changed = true;
     open = false;
+  }
+
+  /** Создаёт контейнер в том же обновлении владельца, что и первое открытие. */
+  function reopen() {
+    hostMounted = true;
+    open = true;
   }
 
   /** Принимает запросы закрытия от Escape и щелчка вне панели. */
@@ -80,13 +88,19 @@
 {#snippet footer()}
   <input aria-label={pickerLeaveHostFooter} value="Initial picker footer" {@attach recordFooter} />
 {/snippet}
+{#snippet firstHost()}
+  {#if hostMounted && (!moved || !removeFirst)}
+    <div id={ids.first} data-picker-leave-host data-picker-leave-target={!moved || undefined}></div>
+  {/if}
+{/snippet}
 
 <ConfigProvider locale={enUS} {theme} getPopupContainer={range ? getter : undefined}>
   <section id={ids.fixture} style:margin="120px">
     <button id={ids.close} type="button" onclick={close}>Apply close</button>
     <button id={ids.change} type="button" onclick={() => changed = true}>Update container</button>
-    <button id={ids.reopen} type="button" onclick={() => open = true}>Apply open</button>
+    <button id={ids.reopen} type="button" onclick={reopen}>Apply open</button>
     <button id={ids.outside} type="button">Outside picker</button>
+    {#if firstOpenHost === 'before'}{@render firstHost()}{/if}
     <div id={ids.control}>
       {#if family === 'date-range'}
         <DatePicker.RangePicker {...options} {open}
@@ -100,10 +114,7 @@
         <DatePicker {...options} {open} defaultValue={start} renderExtraFooter={footer} />
       {/if}
     </div>
-    {#if !moved || !removeFirst}
-      <div id={ids.first} data-picker-leave-host
-        data-picker-leave-target={!moved || undefined}></div>
-    {/if}
+    {#if firstOpenHost !== 'before'}{@render firstHost()}{/if}
     {#if moved}<div id={ids.second} data-picker-leave-host data-picker-leave-target></div>{/if}
   </section>
 </ConfigProvider>

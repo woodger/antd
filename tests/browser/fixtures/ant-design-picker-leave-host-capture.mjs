@@ -22,8 +22,8 @@ async function mount(page, scripts, profile) {
 
   const version = await page.evaluate(({ ids, motionName, panelClass, footerLabel, profile }) => {
     const { React, ReactDOM, antd, dayjs } = window;
-    const { createElement: h, useLayoutEffect, useState } = React;
-    const { family, change, motion, removeFirst } = profile;
+    const { createElement: h, useLayoutEffect, useRef, useState } = React;
+    const { family, change, motion, removeFirst, firstOpenHost } = profile;
     const range = family.endsWith('-range');
     const time = family.startsWith('time');
     const kind = time ? antd.TimePicker : antd.DatePicker;
@@ -57,13 +57,16 @@ async function mount(page, scripts, profile) {
       return lookup(anchor);
     }
 
-    /** Показывает число реальных монтажей и отложенное создание неуправляемого черновика. */
+    /** Записывает фактического предка футера в момент монтажа и очистки. */
     function Footer() {
+      const input = useRef(null);
       useLayoutEffect(() => {
-        record(ids.footers, 'mount');
-        return () => record(ids.footers, 'unmount');
+        const node = input.current;
+        const hostSelector = '[data-picker-leave-host]';
+        record(ids.footers, `mount:${node.closest(hostSelector)?.id ?? 'default'}`);
+        return () => record(ids.footers, `unmount:${node.closest(hostSelector)?.id ?? 'default'}`);
       }, []);
-      return h('input', { 'aria-label': footerLabel, defaultValue: 'Initial picker footer' });
+      return h('input', { ref: input, 'aria-label': footerLabel, defaultValue: 'Initial picker footer' });
     }
 
     /** Сохраняет тип пользовательского футера между рендерами API. */
@@ -73,7 +76,8 @@ async function mount(page, scripts, profile) {
 
     /** Меняет опубликованные props в том же обновлении или посреди подтверждённого выхода. */
     function Owner() {
-      const [open, setOpen] = useState(true);
+      const [open, setOpen] = useState(!firstOpenHost);
+      const [hostMounted, setHostMounted] = useState(!firstOpenHost);
       const [changed, setChanged] = useState(false);
       const moved = changed && change !== 'stable' && change !== 'release';
       const getter = changed && change === 'release' ? undefined
@@ -85,26 +89,34 @@ async function mount(page, scripts, profile) {
         setOpen(false);
       }
 
+      /** Создаёт контейнер в том же обновлении владельца, что и первое открытие. */
+      function reopen() {
+        setHostMounted(true);
+        setOpen(true);
+      }
+
       /** Применяет только запрос закрытия, вызванный действием пользователя. */
       function onOpenChange(next) {
         record(ids.requests, next);
         if (!next) close();
       }
 
+      const firstHost = hostMounted && (!moved || !removeFirst) && h('div', {
+        id: ids.first, 'data-picker-leave-host': '',
+        'data-picker-leave-target': moved ? undefined : ''
+      });
       return h(antd.ConfigProvider, { theme, getPopupContainer: range ? getter : undefined },
         h('section', { id: ids.fixture, style: { margin: 120 } },
           h('button', { id: ids.close, onClick: close }, 'Apply close'),
           h('button', { id: ids.change, onClick: () => setChanged(true) }, 'Update container'),
-          h('button', { id: ids.reopen, onClick: () => setOpen(true) }, 'Apply open'),
+          h('button', { id: ids.reopen, onClick: reopen }, 'Apply open'),
           h('button', { id: ids.outside }, 'Outside picker'),
+          firstOpenHost === 'before' && firstHost,
           h('div', { id: ids.control }, h(picker, {
             open, defaultValue, transitionName: motionName, classNames, onOpenChange,
             getPopupContainer: range ? undefined : getter, renderExtraFooter
           })),
-          (!moved || !removeFirst) && h('div', {
-            id: ids.first, 'data-picker-leave-host': '',
-            'data-picker-leave-target': moved ? undefined : ''
-          }),
+          firstOpenHost !== 'before' && firstHost,
           moved && h('div', {
             id: ids.second, 'data-picker-leave-host': '', 'data-picker-leave-target': ''
           })));

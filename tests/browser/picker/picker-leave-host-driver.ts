@@ -12,6 +12,7 @@ export interface PickerLeaveHostProfile {
   trigger: 'owner' | 'escape' | 'outside';
   removeFirst?: true;
   motion?: false;
+  firstOpenHost?: 'before' | 'after';
 }
 
 const families: readonly Family[] = ['date', 'date-range', 'time', 'time-range'];
@@ -33,7 +34,15 @@ export const pickerLeaveHostProfiles: readonly PickerLeaveHostProfile[] = [
       id: family + '-instant-close-and-move',
       family, change: 'close', trigger: 'owner', motion: false
     }
-  ])
+  ]),
+  {
+    id: 'date-open-with-host-before', family: 'date', change: 'stable', trigger: 'owner',
+    firstOpenHost: 'before'
+  },
+  {
+    id: 'time-range-open-with-host-after', family: 'time-range', change: 'stable', trigger: 'owner',
+    firstOpenHost: 'after'
+  }
 ];
 
 export const pickerLeaveHostIds = {
@@ -133,6 +142,10 @@ export async function observePickerLeaveHost(page: Page, profile: PickerLeaveHos
   const panel = page.locator(panelSelector);
   const fields = page.locator(editorSelector);
   const ids = pickerLeaveHostIds;
+  if (profile.firstOpenHost) {
+    await panel.waitFor({ state: 'detached' });
+    await applyOwnerAction(page.locator('#' + ids.reopen));
+  }
   await page.evaluate(advanceTreeSelectMotionFrames, 10);
   await fields.first().focus();
   const original = await panel.elementHandle();

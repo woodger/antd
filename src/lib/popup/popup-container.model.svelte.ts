@@ -1,4 +1,4 @@
-import { tick, untrack } from 'svelte';
+import { onDestroy, tick, untrack } from 'svelte';
 import type { PopupPoint } from './popup-geometry.dom';
 import { connectPopupPortal } from './popup-portal.dom';
 
@@ -32,6 +32,7 @@ export function createPopupContainer(
   let resolvedTarget: PopupHost | undefined;
   let container = $state<PopupHost>();
   let connection = $state.raw<ReturnType<typeof connectPopupPortal>>();
+  let prepared: { node: HTMLElement; target: PopupHost; detach: () => void } | undefined;
   let triggerRevision = $state(0);
   let pendingVisibilityClose: object | undefined;
 
@@ -66,6 +67,18 @@ export function createPopupContainer(
 
     setTarget(nextTarget, options.onContainerResolved);
   });
+
+  /** Seeds the first custom destination before a popup's descendants run their mount effects. */
+  function prepareFirstTarget(reference: Element) {
+    if (visited) return;
+
+    const options = getOptions();
+    if (!options.open || !options.getPopupContainer) return;
+
+    visited = true;
+    const nextTarget = resolveTarget(options, reference);
+    setTarget(nextTarget, options.onContainerResolved);
+  }
 
   if (getTriggerPoint) {
     $effect(() => {
@@ -177,58 +190,81 @@ export function createPopupContainer(
     if (current) queueMicrotask(() => current.syncTheme());
   });
 
-  /** Moves the surface to the current portal target and releases it when the target changes. */
+  /** Connects one surface to a resolved container and its original theme scope. */
+  function place(node: HTMLElement, target: PopupHost, reference: Element) {
+    const options = getOptions();
+    const origin = node.parentElement ?? reference as HTMLElement;
+    const marker = node.ownerDocument.createComment('popup-container');
+    node.before(marker);
+    const current = connectPopupPortal(node, {
+      getPopupContainer: () => target,
+      reference: reference as HTMLElement,
+      origin,
+      marker,
+      autoLock: false,
+      get restoreOnDestroy() {
+        // При переносе нужно сохранить исходное место, даже если прежний хост уже удалён.
+        return options.restoreOnDestroy !== false && rendered
+          && (node.isConnected || resolvedTarget !== target);
+      },
+      get preserveVariables() {
+        const style = node.ownerDocument.createElement('span').style;
+        style.cssText = getOptions().themeStyle ?? '';
+        // The coordinates and CSS-derived arrow variables belong to the surface itself.
+        return [
+          '--arrow-x',
+          '--arrow-y',
+          '--ant-tooltip-valid-offset-x',
+          '--ant-tooltip-arrow-offset-x',
+          '--ant-tooltip-arrow-background-color',
+          '--ant-tooltip-overlay-color',
+          ...(getOptions().preserveVariables ?? []),
+          ...Array.from(style).filter(name => name.startsWith('--'))
+        ];
+      }
+    });
+    connection = current;
+
+    return () => {
+      current();
+      marker.remove();
+      if (connection === current) connection = undefined;
+    };
+  }
+
+  /** Moves the shell before mounted descendants run and leaves cleanup to its attachment. */
+  function prepareSurface(node: HTMLElement, reference: Element) {
+    untrack(() => prepareFirstTarget(reference));
+    const target = container;
+    if (!target || (prepared?.node === node && prepared.target === target)) return;
+
+    prepared?.detach();
+    const detach = untrack(() => place(node, target, reference));
+    prepared = { node, target, detach };
+  }
+
+  onDestroy(() => prepared?.detach());
+
+  /** Owns the shell's portal connection after its descendants are initialized. */
   function attach(node: HTMLElement) {
     const target = container;
-    if (!target) {
-      return;
-    }
-
     return untrack(() => {
-      const options = getOptions();
-      const reference = options.reference!;
-      const origin = node.parentElement ?? reference as HTMLElement;
-      const marker = node.ownerDocument.createComment('popup-container');
-      node.before(marker);
-      const current = connectPopupPortal(node, {
-        getPopupContainer: () => target,
-        reference: reference as HTMLElement,
-        origin,
-        marker,
-        autoLock: false,
-        get restoreOnDestroy() {
-          // При переносе нужно сохранить исходное место, даже если прежний хост уже удалён.
-          return options.restoreOnDestroy !== false && rendered
-            && (node.isConnected || resolvedTarget !== target);
-        },
-        get preserveVariables() {
-          const style = node.ownerDocument.createElement('span').style;
-          style.cssText = getOptions().themeStyle ?? '';
-          // The coordinates and CSS-derived arrow variables belong to the surface itself.
-          return [
-            '--arrow-x',
-            '--arrow-y',
-            '--ant-tooltip-valid-offset-x',
-            '--ant-tooltip-arrow-offset-x',
-            '--ant-tooltip-arrow-background-color',
-            '--ant-tooltip-overlay-color',
-            ...(getOptions().preserveVariables ?? []),
-            ...Array.from(style).filter(name => name.startsWith('--'))
-          ];
-        }
-      });
-      connection = current;
-      return () => {
-        current();
-        marker.remove();
-        if (connection === current) connection = undefined;
-      };
+      if (prepared?.node === node) {
+        const initial = prepared;
+        prepared = undefined;
+        if (initial.target === target) return initial.detach;
+        initial.detach();
+      }
+
+      const reference = getOptions().reference;
+      if (target && reference) return place(node, target, reference);
     });
   }
 
   return Object.assign(attach, {
     /** Reads the resolved target without invoking the caller's container getter again. */
     getTarget: () => container,
+    prepareSurface,
     captureOwnerUpdate: (includeRetained = false) => captureOwnerUpdate(getOptions(), includeRetained),
     notifyOwner,
     notifyVisibilityOwner,

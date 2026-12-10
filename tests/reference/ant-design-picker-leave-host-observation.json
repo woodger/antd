@@ -57,7 +57,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -79,7 +79,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -101,7 +101,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -123,7 +123,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -145,7 +145,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "afterOldEnd": {
@@ -167,7 +167,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       }
     },
@@ -192,7 +192,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -209,8 +209,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -227,8 +227,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -245,8 +245,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -269,9 +269,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -294,9 +294,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -321,7 +321,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -343,7 +343,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -360,8 +360,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -378,8 +378,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -402,9 +402,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -427,9 +427,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -454,7 +454,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -473,8 +473,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -493,8 +493,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -513,8 +513,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -539,9 +539,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -566,9 +566,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -594,7 +594,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -617,7 +617,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -640,7 +640,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -663,7 +663,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -686,7 +686,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "afterOldEnd": {
@@ -709,7 +709,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       }
     },
@@ -735,7 +735,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -753,8 +753,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -772,8 +772,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -791,8 +791,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -816,9 +816,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -842,9 +842,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -870,7 +870,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -893,7 +893,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -911,8 +911,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -930,8 +930,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -955,9 +955,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -981,9 +981,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -1009,7 +1009,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -1029,8 +1029,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -1050,8 +1050,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -1071,8 +1071,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -1098,9 +1098,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -1126,9 +1126,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -1153,7 +1153,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -1175,7 +1175,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -1197,7 +1197,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -1219,7 +1219,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -1241,7 +1241,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "afterOldEnd": {
@@ -1263,7 +1263,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       }
     },
@@ -1288,7 +1288,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -1305,8 +1305,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -1323,8 +1323,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -1341,8 +1341,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -1365,9 +1365,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -1390,9 +1390,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -1417,7 +1417,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -1439,7 +1439,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -1456,8 +1456,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -1474,8 +1474,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -1498,9 +1498,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -1523,9 +1523,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -1550,7 +1550,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -1569,8 +1569,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -1589,8 +1589,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -1609,8 +1609,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -1635,9 +1635,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -1662,9 +1662,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -1690,7 +1690,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -1713,7 +1713,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -1736,7 +1736,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -1759,7 +1759,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -1782,7 +1782,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "afterOldEnd": {
@@ -1805,7 +1805,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       }
     },
@@ -1831,7 +1831,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -1849,8 +1849,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -1868,8 +1868,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -1887,8 +1887,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -1912,9 +1912,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -1938,9 +1938,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -1966,7 +1966,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -1989,7 +1989,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -2007,8 +2007,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -2026,8 +2026,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -2051,9 +2051,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -2077,9 +2077,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -2105,7 +2105,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -2125,8 +2125,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -2146,8 +2146,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -2167,8 +2167,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -2194,9 +2194,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -2222,9 +2222,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -2249,7 +2249,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -2268,8 +2268,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -2288,8 +2288,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -2308,8 +2308,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -2334,9 +2334,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -2361,9 +2361,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -2388,7 +2388,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -2410,7 +2410,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -2426,8 +2426,8 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -2443,8 +2443,8 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -2466,9 +2466,9 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:default"
         ]
       },
       "afterOldEnd": {
@@ -2490,9 +2490,9 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:default"
         ]
       }
     },
@@ -2517,7 +2517,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -2534,8 +2534,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -2552,8 +2552,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -2570,8 +2570,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -2594,9 +2594,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -2619,9 +2619,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -2647,7 +2647,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -2667,8 +2667,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -2688,8 +2688,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -2709,8 +2709,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -2736,9 +2736,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -2764,9 +2764,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       }
     },
@@ -2792,7 +2792,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -2815,7 +2815,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -2832,8 +2832,8 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -2850,8 +2850,8 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -2874,9 +2874,9 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:default"
         ]
       },
       "afterOldEnd": {
@@ -2899,9 +2899,9 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:default"
         ]
       }
     },
@@ -2927,7 +2927,7 @@
           "picker-leave-host-one"
         ],
         "footers": [
-          "mount"
+          "mount:picker-leave-host-one"
         ]
       },
       "leaving": {
@@ -2945,8 +2945,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "changed": {
@@ -2964,8 +2964,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "closed": {
@@ -2983,8 +2983,8 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one"
         ]
       },
       "reopened": {
@@ -3008,9 +3008,9 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
         ]
       },
       "afterOldEnd": {
@@ -3034,9 +3034,285 @@
           "picker-leave-host-two"
         ],
         "footers": [
-          "mount",
-          "unmount",
-          "mount"
+          "mount:picker-leave-host-one",
+          "unmount:picker-leave-host-one",
+          "mount:picker-leave-host-two"
+        ]
+      }
+    },
+    {
+      "id": "date-open-with-host-before",
+      "open": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": null,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "leaving": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": "picker-leave-host-leave-active",
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "changed": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": "picker-leave-host-leave-active",
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "closed": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": false,
+          "phase": null,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "reopened": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": "picker-leave-host-enter-active",
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "afterOldEnd": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": "picker-leave-host-enter-active",
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-open-with-host-after",
+      "open": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": null,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "leaving": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": "picker-leave-host-leave-active",
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "changed": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": "picker-leave-host-leave-active",
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "closed": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": false,
+          "phase": null,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "reopened": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": "picker-leave-host-enter-active",
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
+        ]
+      },
+      "afterOldEnd": {
+        "panel": {
+          "host": "picker-leave-host-one",
+          "visible": true,
+          "phase": "picker-leave-host-enter-active",
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalConnected": true,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": "editor-0",
+        "requests": [],
+        "lookups": [
+          "picker-leave-host-one"
+        ],
+        "footers": [
+          "mount:picker-leave-host-one"
         ]
       }
     }

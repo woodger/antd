@@ -11,6 +11,7 @@ import type { DatePickerFocusEvent, DatePickerMode, DatePickerProps } from './da
 import type { DatePickerPanel, PickerModeFooter, PickerPanelRender } from './picker-components.types';
 
 interface PickerPopupContainerOptions {
+  popupId: string;
   reference?: HTMLElement;
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
   themeStyle?: string;
@@ -321,6 +322,19 @@ export function createPickerPopup(
     void containerRevision;
   });
 
+  /** The selector's attachment runs before the adjacent panel's authored content. */
+  function preparePortal(reference: HTMLElement) {
+    const { getPopupContainer, popupId } = getOptions();
+    if (!rendered || !getPopupContainer) return;
+
+    void panelKey;
+    const node = reference.nextElementSibling;
+    const view = reference.ownerDocument.defaultView;
+    if (view && node instanceof view.HTMLDivElement && node.id === popupId) {
+      portal.prepareSurface(node, reference);
+    }
+  }
+
   /** Styles only the current keyed panel when a container change replaces its node. */
   function attachStyle(node: HTMLElement) {
     const detach = style.attach(node);
@@ -424,7 +438,7 @@ export function createPickerPopup(
   }
 
   return {
-    portal, connect, attachStyle, attachFormBoundary, attachMotion: motion.attach,
+    portal, preparePortal, connect, attachStyle, attachFormBoundary, attachMotion: motion.attach,
     scheduleClose, cancelClose, refreshAfterInteraction,
     get style() { return popupStyle; },
     get key() { return panelKey; },

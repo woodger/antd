@@ -10758,9 +10758,10 @@
             "tests/reference/ant-design-picker-leave-host-observation.json",
             "tests/browser/fixtures/ant-design-picker-leave-host-capture.mjs",
             "tests/browser/picker/picker-leave-host.spec.ts",
+            "tests/browser/picker/picker-popup-motion-hydration.spec.ts",
             "docs/reference/components/date-picker.md"
           ],
-          "note": "Two matching React 6.6.8 runs cover 22 profiles across the four pickers. The panel footer mounts once on first placement. Closing with an unchanged host retains the panel and its edited footer. A new host on close or during leave discards the panel and defers the new footer until reopening. Editor identity and focus match the captures for owner, Escape and outside closes. Completing the old animation after reopening leaves the new panel intact."
+          "note": "Two matching React 6.6.8 runs cover 24 profiles across the four pickers. Mount callbacks see the resolved host, including a host created before or after the picker in the same owner update. Footer cleanup sees the previous host. Closing in the same host preserves the edited footer. A host change on close or during leave defers new content until reopening. The replay compares editor identity, focus and stale animation ends. Strict hydration retains the server editor, panel and edited footer while placing the panel before its footer attachment."
         },
         {
           "id": "closed-container-refresh",
@@ -19266,9 +19267,10 @@
             "tests/reference/ant-design-picker-leave-host-observation.json",
             "tests/browser/fixtures/ant-design-picker-leave-host-capture.mjs",
             "tests/browser/picker/picker-leave-host.spec.ts",
+            "tests/browser/picker/picker-popup-motion-hydration.spec.ts",
             "docs/reference/components/time-picker.md"
           ],
-          "note": "The shared React 6.6.8 captures cover owner-driven and accepted user closes, a stable or replaced getter, release of local or provider hosts, removal of the old host, and disabled motion. First placement keeps the footer and a same-host leave keeps its draft. A host change while closing unmounts the old footer and mounts the next one on reopening. The old animation end has no effect on the new panel."
+          "note": "The 24 shared React 6.6.8 profiles measure the actual host in footer mount and cleanup callbacks. They cover owner and accepted user closes, getter replacement or release, removal of the old host, and disabled motion. First-open mount can discover a host added after the picker. Closing in the same host keeps the footer draft. A host change during closing defers new content until reopening. The strict TimePicker hydration case preserves the original footer and its value and runs the attachment in the resolved host."
         },
         {
           "id": "closed-container-refresh",

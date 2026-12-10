@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Place date and time picker panels in the resolved host before footer attachments run.
 - Preserve the date and time picker panel on first placement and mount a fresh panel on
   reopening after a host change during closing.
 - Refresh closed date and time picker containers on focus and declined open requests.

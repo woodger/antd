@@ -197,6 +197,7 @@
   const form = useForm();
   const compact = useCompact();
   const generatedId = $props.id();
+  const popupId = `ant-picker-${generatedId}`;
   const initialValue = untrack(() => defaultValue ?? null);
   const initialDates = untrack(() => multipleOptions
     ? multipleOptions.defaultValue ?? emptyPickerDates
@@ -584,6 +585,7 @@
     semantic?.styles.popup.root
   ].filter(Boolean).join(';') || undefined);
   const container = createPickerPopup(() => ({
+    popupId,
     reference: rootElement,
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: popupThemeStyle
@@ -1917,7 +1919,7 @@
       role: 'combobox',
       'aria-haspopup': 'dialog',
       'aria-expanded': visible,
-      'aria-controls': `ant-picker-${generatedId}`,
+      'aria-controls': popupId,
       'aria-invalid': editorInvalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,
@@ -2585,7 +2587,8 @@
     </span>
   {/if}
 {/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div
-  bind:this={rootElement} data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
+  bind:this={rootElement} {@attach container.preparePortal}
+  data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
   role={time ? 'presentation' : 'group'} style={rootStyle}
   dir={config.direction} onfocusout={blurWithin}
   onclick={handleRootClick}
@@ -2646,7 +2649,7 @@
       role="combobox"
       aria-haspopup="dialog"
       aria-expanded={visible}
-      aria-controls={`ant-picker-${generatedId}`}
+      aria-controls={popupId}
       aria-invalid={field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined}
       aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined}
       aria-required={attributes.required ?? field?.required ?? attributes['aria-required']}
@@ -2684,7 +2687,7 @@
     {@const panelContainer = readPanelContainer()}
     {@const panelHidden = !shown || !container.present}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus (The panel observes descendant clicks. The input and panel controls own focus and keyboard activation.) -->
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-picker-${generatedId}`} popover="manual" role="dialog" aria-label={attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin} class={[
+    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={popupId} popover="manual" role="dialog" aria-label={attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin} class={[
         `${prefix}-dropdown ant-picker-css-var`,
         panelHidden && `${prefix}-dropdown-hidden`,
         componentTheme.className,

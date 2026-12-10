@@ -225,6 +225,7 @@
   const form = useForm();
   const compact = useCompact();
   const generatedId = $props.id();
+  const popupId = `ant-range-picker-${generatedId}`;
   const initial = untrack(() => rangePair(defaultValue));
   let internalValue = $state.raw<RangePickerValue<DateType>>(initial);
   let committed = $derived(value === undefined ? internalValue : rangePair(value));
@@ -594,6 +595,7 @@
     semantic?.styles.popup.root
   ].filter(Boolean).join(';') || undefined);
   const container = createPickerPopup(() => ({
+    popupId,
     reference: rootElement,
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: popupThemeStyle
@@ -2044,7 +2046,7 @@
       role: 'combobox',
       'aria-haspopup': 'dialog',
       'aria-expanded': visible && active === index,
-      'aria-controls': `ant-range-picker-${generatedId}`,
+      'aria-controls': popupId,
       'aria-invalid': editorInvalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,
@@ -2904,7 +2906,8 @@
     itemStyle={semantic?.styles.popup.item}
   />{/if}
 {/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div
-  bind:this={rootElement} data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
+  bind:this={rootElement} {@attach container.preparePortal}
+  data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
   role={time ? 'presentation' : 'group'}
   style={rootStyle}
   dir={config.direction}
@@ -3000,7 +3003,7 @@
     {@const panelContainerSlots = readPanelContainer()}
     {@const panelPicker = renderedPanel.clockEditor ? 'time' : renderedPanel.picker}
     {@const panelHidden = !shown || !container.present}
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-range-picker-${generatedId}`} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin}
+    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={popupId} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin}
       class={[
           `${prefix}-dropdown ant-picker-css-var`,
           panelHidden && `${prefix}-dropdown-hidden`,
