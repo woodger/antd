@@ -1,6 +1,8 @@
 // Creates a controller of a single DOM node, choosing a fade or menu offset. Animates the
 // visibility of FloatButton or the drop-down list. The audit protects the removal of DOM from the
 // completion of the cancelled care.
+import { readMotionDuration } from '../motion/motion-duration.dom';
+
 export function createFloatButtonMotion(
   node: Element,
   menu: boolean,
@@ -44,14 +46,11 @@ export function createFloatButtonMotion(
         ...(menu ? { transform: style.transform } : {})
       } : undefined;
       cancel();
-      const token = style.getPropertyValue(
-        menu ? '--ant-motion-duration-slow' : '--ant-motion-duration-mid'
-      ).trim();
-      const parsed = parseFloat(token) * (token.endsWith('ms') ? 1 : 1000);
+      const durationProperty = menu ? '--ant-motion-duration-slow' : '--ant-motion-duration-mid';
       const defaultDuration = menu ? 300 : 200;
-      const configuredDuration = Number.isFinite(parsed) && parsed >= 0 ? parsed : defaultDuration;
       // The provider can disable motion even when a component or style supplies a duration.
-      const duration = motionEnabled && !reduced.matches ? configuredDuration : 0;
+      const duration = motionEnabled && !reduced.matches
+        ? readMotionDuration(node, style.getPropertyValue(durationProperty), defaultDuration) : 0;
       if (!duration) {
         if (!visible)
           remove();

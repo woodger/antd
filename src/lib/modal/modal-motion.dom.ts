@@ -2,6 +2,7 @@
 // determines the end of opening and closing Modal. The mask can finish its phase on its own.
 import type { CssMotionState } from '../motion/css-motion.dom';
 import type { CssMotionEvent } from '../motion/css-motion.types';
+import { resolveMotionDurationExpression } from '../motion/motion-duration.dom';
 import { createModalNamedMotion } from './modal-named-motion.dom';
 import { getModalMousePoint, getModalTransformOrigin } from './modal-origin.dom';
 import type { ModalMousePosition } from './modal.types';
@@ -32,8 +33,21 @@ export interface ModalMotionCallbacks {
 const hiddenPanel = { transform: 'scale(0.2)', opacity: '0' };
 const shownPanel = { transform: 'scale(1)', opacity: '1' };
 
-/** Converting canonical tokens into milliseconds for Web Animations. */
-function getDurationMs(value: string, fallback: number): number {
+/** Resolves a stock duration from the dialog's effective component and provider styles. */
+function readStockDuration(
+  dialog: HTMLDialogElement,
+  style: CSSStyleDeclaration,
+  token: ModalMotionToken,
+  speed: 'mid' | 'slow'
+): number {
+  const configured = style.getPropertyValue(`--ant-motion-duration-${speed}`).trim();
+  const value = configured || (speed === 'slow' ? token.motionDurationSlow : token.motionDurationMid);
+  const calculated = resolveMotionDurationExpression(dialog, value);
+  if (calculated !== undefined) {
+    return calculated;
+  }
+
+  const fallback = speed === 'slow' ? 300 : 200;
   const match = value.trim().match(/^(\d*\.?\d+)(ms|s)$/);
   if (!match) {
     return fallback;
@@ -140,8 +154,10 @@ function createModalStockMotion(
       return;
     }
 
-    const maskDuration = getDurationMs(token.motionDurationMid, 200);
-    const panelDuration = open ? getDurationMs(token.motionDurationSlow, 300) : maskDuration;
+    const style = view.getComputedStyle(dialog);
+    const maskDuration = enabled ? readStockDuration(dialog, style, token, 'mid') : 0;
+    const panelDuration = enabled && open
+      ? readStockDuration(dialog, style, token, 'slow') : maskDuration;
     const from = enabled && panelDuration > 0 ? panelStart(open) : undefined;
     const mask = enabled && maskDuration > 0 ? maskStart(open, masked) : undefined;
     cancel();
@@ -215,7 +231,8 @@ export function createModalMotion(dialog: HTMLDialogElement, callbacks: ModalMot
     if (options.named) {
       return options.transitionName !== '';
     }
-    return getDurationMs(options.token.motionDurationMid, 200) > 0;
+    const style = view.getComputedStyle(dialog);
+    return readStockDuration(dialog, style, options.token, 'mid') > 0;
   }
 
   /** A new set of names in open Modal applies to the next change of visibility. */

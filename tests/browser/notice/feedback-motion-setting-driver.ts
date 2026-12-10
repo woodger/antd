@@ -1,22 +1,23 @@
 import type { Page } from '@playwright/test';
 import type { ThemeConfig } from '@woodger/antd';
 
-export const feedbackMotionProfiles = ['default', 'namespaced', 'undefined-token'] as const;
+export const feedbackMotionProfiles = ['default', 'namespaced', 'undefined-token', 'calculated'] as const;
 export type FeedbackMotionProfile = (typeof feedbackMotionProfiles)[number];
 
 /** Keeps positive component durations while switching the provider's motion setting. */
 export function feedbackMotionTheme(profile: FeedbackMotionProfile, enabled: boolean): ThemeConfig {
   const motion = enabled && profile === 'undefined-token' ? undefined : enabled;
+  const calculated = profile === 'calculated';
 
   return {
     token: { motion },
-    cssVar: profile === 'namespaced' ? { prefix: 'feedback-motion' } : undefined,
+    cssVar: profile === 'namespaced' || calculated ? { prefix: 'feedback-motion' } : undefined,
     components: {
-      Alert: { motionDurationSlow: '650ms' },
-      Form: { motionDurationFast: '450ms' },
-      Message: { motionDurationMid: '550ms' },
-      Notification: { motionDurationMid: '600ms' },
-      Segmented: { motionDurationSlow: '600ms' }
+      Alert: { motionDurationSlow: calculated ? 'calc(350ms + .2s)' : '650ms' },
+      Form: { motionDurationFast: calculated ? 'max(.25s, 475ms)' : '450ms' },
+      Message: { motionDurationMid: calculated ? 'calc(250ms + .4s)' : '550ms' },
+      Notification: { motionDurationMid: calculated ? 'min(.85s, 800ms)' : '600ms' },
+      Segmented: { motionDurationSlow: calculated ? 'clamp(.1s, .7s, .9s)' : '600ms' }
     }
   };
 }
@@ -56,22 +57,23 @@ async function observeMotion<Target extends string>(
     }
     control.click();
 
-    const result = Object.fromEntries(Object.keys(targets).map(name => [name, false]));
+    const result = Object.fromEntries(Object.keys(targets).map(name => [name, 0]));
     for (let frame = 0; frame < 9; frame += 1) {
       await new Promise(requestAnimationFrame);
       for (const [name, selector] of Object.entries(targets)) {
-        const nodes = document.querySelectorAll(selector);
-        if ([...nodes].some(node => node.getAnimations({ subtree: true }).some(animation => {
-          const duration = animation.effect?.getTiming().duration;
-          return typeof duration === 'number' && Number.isFinite(duration) && duration > 0;
-        }))) {
-          result[name] = true;
+        for (const node of document.querySelectorAll(selector)) {
+          for (const animation of node.getAnimations({ subtree: true })) {
+            const duration = animation.effect?.getTiming().duration;
+            if (typeof duration === 'number' && Number.isFinite(duration)) {
+              result[name] = Math.max(result[name], Math.round(duration * 1000) / 1000);
+            }
+          }
         }
       }
     }
     return result;
   }, { start, targets: targets as Record<string, string>, radios });
-  return motions as Record<Target, boolean>;
+  return motions as Record<Target, number>;
 }
 
 /** Verifies removal and callback delivery before resetting the theme for the next cycle. */

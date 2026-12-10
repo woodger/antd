@@ -565,7 +565,7 @@
             "tests/reference/ant-design-float-button-motion-theme-reference.json",
             "docs/reference/components/float-button.md"
           ],
-          "note": "FloatButtonBackTop fade анимирует только opacity по linear, как antFadeIn/antFadeOut. Raw UMD enter/leave кадры на50/200ms, локальный transform и cleanup после завершения проверяются через настоящий приостановленный WAAPI. Геометрия и easing меню группы сохраняются. Two React 6.6.8 runs measure actual enter and leave durations in five themes for BackTop and both Group shapes. A disabled provider skips new motion even with nonzero local aliases and inline CSS. Enabling motion again uses the current durations."
+          "note": "FloatButtonBackTop fade анимирует только opacity по linear, как antFadeIn/antFadeOut. Raw UMD enter/leave кадры на50/200ms, локальный transform и cleanup после завершения проверяются через настоящий приостановленный WAAPI. Геометрия и easing меню группы сохраняются. Two React 6.6.8 runs measure actual enter and leave durations across seven theme profiles for BackTop and both Group shapes. A disabled provider skips new motion even with nonzero local aliases and inline CSS. Enabling motion again uses the current durations. The duration profiles include component CSS expressions and a list time that resolves from its own font size."
         },
         {
           "id": "prefix-cls",
@@ -11985,7 +11985,7 @@
             "tests/browser/notice/feedback-motion-setting.spec.ts",
             "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "Текущие errors/warnings, non-null help (включая false/0/пустую строку), helpStatus, fieldId и callback видимости; class заменяет React className, snippets заменяют ReactNode. Вложенный FormList задаёт prefixCls без изменения соседних FormItem. Темы Form, opacity/height motion, CSS easing, deadline 500 ms, debounce очистки 10 ms, disabled/reduced motion и cleanup перенесены. Порядок leaving rows сверён с неизменённым diffKeys @rc-component/motion 1.3.3; в поставке есть MIT-лицензия. Обычные сообщения сохраняют key при перестановке, дубликаты получают уникальные keys. Дефект неизменённого UMD 6.6.8 с текстом toString зафиксирован: после обновления остаются 7 DOM-сообщений вместо переданных 5; здесь лишние строки не сохраняются. Help/helpItem наследуют Form semantics. Native List prefix сохраняет приоритет; без списка используется ближайший styled Item через noStyle, затем ConfigProvider. Canonical media-scoped explain styles подключены. The disabled provider skips holder and row transitions even with a positive Form motion duration. Both visibility callbacks and debounced removal match the React 6.6.8 cycles with motion disabled, enabled, and disabled again."
+          "note": "Текущие errors/warnings, non-null help (включая false/0/пустую строку), helpStatus, fieldId и callback видимости; class заменяет React className, snippets заменяют ReactNode. Вложенный FormList задаёт prefixCls без изменения соседних FormItem. Темы Form, opacity/height motion, CSS easing, deadline 500 ms, debounce очистки 10 ms, disabled/reduced motion и cleanup перенесены. Порядок leaving rows сверён с неизменённым diffKeys @rc-component/motion 1.3.3; в поставке есть MIT-лицензия. Обычные сообщения сохраняют key при перестановке, дубликаты получают уникальные keys. Дефект неизменённого UMD 6.6.8 с текстом toString зафиксирован: после обновления остаются 7 DOM-сообщений вместо переданных 5; здесь лишние строки не сохраняются. Help/helpItem наследуют Form semantics. Native List prefix сохраняет приоритет; без списка используется ближайший styled Item через noStyle, затем ConfigProvider. Canonical media-scoped explain styles подключены. The disabled provider skips holder and row transitions even with a positive Form motion duration. Both visibility callbacks and debounced removal match the React 6.6.8 cycles with motion disabled, enabled, and disabled again. The calculated-duration trace measures 475ms on entry and exit with max(.25s, 475ms)."
         },
         {
           "id": "item-message-motion",
@@ -27475,7 +27475,7 @@
             "tests/browser/notice/feedback-motion-setting.spec.ts",
             "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "Thumb с геометрией текущих labels, Web Animations API и штатными duration/easing. Повторная смена отменяет прошлый запуск; ResizeObserver и reduced motion завершают движение; SSR не создаёт DOM/observer/animation. The provider motion flag controls the moving thumb even with a positive Segmented duration. Two React 6.6.8 captures compare ordinary and custom namespaces across live disable and reenable cycles, including the checked radio."
+          "note": "Thumb с геометрией текущих labels, Web Animations API и штатными duration/easing. Повторная смена отменяет прошлый запуск; ResizeObserver и reduced motion завершают движение; SSR не создаёт DOM/observer/animation. The provider motion flag controls the moving thumb even with a positive Segmented duration. Two React 6.6.8 captures compare ordinary and custom namespaces across live disable and reenable cycles, including the checked radio. The calculated-duration trace measures the thumb at 700ms with clamp(.1s, .7s, .9s)."
         },
         {
           "id": "tooltip",
@@ -30549,9 +30549,12 @@
             "tests/browser/fixtures/TooltipUniqueFixtures.svelte",
             "tests/browser/tooltip/tooltip-unique.spec.ts",
             "tests/browser/tooltip/tooltip-unique-hydration.spec.ts",
-            "tests/package/tooltip/tooltip-unique.ssr.test.ts"
+            "tests/package/tooltip/tooltip-unique.ssr.test.ts",
+            "tests/browser/motion/layer-motion-duration.spec.ts",
+            "tests/browser/fixtures/ant-design-layer-motion-duration-capture.mjs",
+            "tests/reference/ant-design-layer-motion-duration-reference.json"
           ],
-          "note": "Общая native панель с отдельным движением фона, сохранением DOM между целями и очередью во время enter. Opt-out unique=false, независимые провайдеры, controlled/default open и двухэтапные задержки сверены с 10 профилями и 52 кадрами React UMD 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d). Группа разрешает config/theme/locale владельца, отдаёт активной цели общий popupElement и связывает реальный ID с aria-describedby. Source в профилях controlled/remove:a и nested-popup оставляет панель после удаления trigger либо пропускает вложенный Tooltip. Svelte освобождает удалённый trigger и сохраняет самостоятельную вложенную подсказку с родным Escape. Source switch/hover:a при color=blue окрашивает общий фон в colorBgSpotlight. Svelte применяет выбранный preset. Отмена ожидающей цели во время enter закрывает панель после ухода с обоих триггеров. Two matching React 6.6.8 runs check the first shared content attachment when its provider is inside a form. The shared content mounts in the body portal, and removing its provider releases the attachment once."
+          "note": "Общая native панель с отдельным движением фона, сохранением DOM между целями и очередью во время enter. Opt-out unique=false, независимые провайдеры, controlled/default open и двухэтапные задержки сверены с 10 профилями и 52 кадрами React UMD 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d). Группа разрешает config/theme/locale владельца, отдаёт активной цели общий popupElement и связывает реальный ID с aria-describedby. Source в профилях controlled/remove:a и nested-popup оставляет панель после удаления trigger либо пропускает вложенный Tooltip. Svelte освобождает удалённый trigger и сохраняет самостоятельную вложенную подсказку с родным Escape. Source switch/hover:a при color=blue окрашивает общий фон в colorBgSpotlight. Svelte применяет выбранный preset. Отмена ожидающей цели во время enter закрывает панель после ухода с обоих триггеров. Two matching React 6.6.8 runs check the first shared content attachment when its provider is inside a form. The shared content mounts in the body portal, and removing its provider releases the attachment once. The shared background uses the active Tooltip theme duration. The calculated-duration trace measures 630ms on owner transfer."
         },
         {
           "id": "popup-mask",
@@ -32019,7 +32022,7 @@
             "tests/browser/notice/feedback-motion-setting.spec.ts",
             "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "Четыре filled status icons, title/description/action, banner warning/showIcon defaults и local overrides. Native button, callback snapshot, inert/aria-hidden при уходе, WAAPI/reduced motion, afterClose после удаления, owner focus и ограничение dialog. Закрытый экземпляр не открывается props updates; unmount отменяет motion и afterClose. Two matching captures at Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d verify the disabled provider skips exit despite a 650ms component duration. React emits only onClose with the provider disabled and calls afterClose with a connected node when enabled. Svelte retains its completion callback after DOM removal in both modes."
+          "note": "Четыре filled status icons, title/description/action, banner warning/showIcon defaults и local overrides. Native button, callback snapshot, inert/aria-hidden при уходе, WAAPI/reduced motion, afterClose после удаления, owner focus и ограничение dialog. Закрытый экземпляр не открывается props updates; unmount отменяет motion и afterClose. Two matching captures at Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d verify the disabled provider skips exit despite a 650ms component duration. React emits only onClose with the provider disabled and calls afterClose with a connected node when enabled. Svelte retains its completion callback after DOM removal in both modes. The calculated-duration trace measures a 550ms exit with calc(350ms + .2s)."
         },
         {
           "id": "source-content-close",
@@ -32601,7 +32604,7 @@
             "tests/browser/drawer/drawer-motion-theme.spec.ts",
             "tests/reference/ant-design-drawer-motion-theme-reference.json"
           ],
-          "note": "Четыре UMD-профиля 6.6.8 проверяют внешний open, начальный показ, forceRender, destroyOnHidden и прерванный уход. afterOpenChange(false) вызывается с ещё смонтированным содержимым после закрытия native dialog. Прерывание инвалидирует предыдущую фазу. SSR готовит оболочку и содержимое без уведомления. Two React 6.6.8 captures verify the provider motion flag also controls the default panel and mask with positive Drawer durations, in both ordinary and custom CSS namespaces. Disabling and reenabling the setting preserves every afterOpenChange notification and destroyOnHidden teardown."
+          "note": "Четыре UMD-профиля 6.6.8 проверяют внешний open, начальный показ, forceRender, destroyOnHidden и прерванный уход. afterOpenChange(false) вызывается с ещё смонтированным содержимым после закрытия native dialog. Прерывание инвалидирует предыдущую фазу. SSR готовит оболочку и содержимое без уведомления. Two React 6.6.8 captures verify the provider motion flag also controls the default panel and mask with positive Drawer durations, in both ordinary and custom CSS namespaces. Disabling and reenabling the setting preserves every afterOpenChange notification and destroyOnHidden teardown. Both surfaces take 520ms with a calculated local duration. A CSS calculation clamped to zero settles without starting either effect."
         },
         {
           "id": "custom-motion",
@@ -32745,7 +32748,7 @@
             "tests/browser/notice/feedback-motion-setting.spec.ts",
             "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "11 профилей контекстной очереди повторены на UMD Ant Design 6.6.8 дважды. createMessage и MessageHolder соответствуют message.useMessage. App.message передаёт настройки той же очереди. Проверены пять типов, нейтральный open, скаляры, Snippet, два значения ключа, обновление, FIFO, таймер, явное закрытие и чистый SSR. Известные адаптации Svelte: type=info и role=status по умолчанию, нейтральный type=null, приоритет позиционных аргументов, callable PromiseLike handle с завершением после удаления DOM. Глобальные методы отмечены deprecated в components/message/index.en-US.md закреплённой ревизии и исключены из целевого объёма. Two matching React 6.6.8 captures verify the default enter and exit follow the provider motion flag even when Message overrides the duration. Closing releases the DOM with motion disabled."
+          "note": "11 профилей контекстной очереди повторены на UMD Ant Design 6.6.8 дважды. createMessage и MessageHolder соответствуют message.useMessage. App.message передаёт настройки той же очереди. Проверены пять типов, нейтральный open, скаляры, Snippet, два значения ключа, обновление, FIFO, таймер, явное закрытие и чистый SSR. Известные адаптации Svelte: type=info и role=status по умолчанию, нейтральный type=null, приоритет позиционных аргументов, callable PromiseLike handle с завершением после удаления DOM. Глобальные методы отмечены deprecated в components/message/index.en-US.md закреплённой ревизии и исключены из целевого объёма. Two matching React 6.6.8 captures verify the default enter and exit follow the provider motion flag even when Message overrides the duration. Closing releases the DOM with motion disabled. A calculated mid duration of 650ms applies to both entry and exit."
         },
         {
           "id": "contextual-semantics",
@@ -33281,9 +33284,12 @@
             "tests/browser/modal/modal-lifecycle.spec.ts",
             "tests/browser/modal/modal-lifecycle-hydration.spec.ts",
             "tests/package/modal/modal-lifecycle.ssr.test.ts",
-            "tests/browser/modal/modal-static.spec.ts"
+            "tests/browser/modal/modal-static.spec.ts",
+            "tests/browser/motion/layer-motion-duration.spec.ts",
+            "tests/browser/fixtures/ant-design-layer-motion-duration-capture.mjs",
+            "tests/reference/ant-design-layer-motion-duration-reference.json"
           ],
-          "note": "Восемь циклов и две смены forceRender повторены на UMD 6.6.8. forceRender, destroyOnHidden, штатные zoom и fade по токенам темы, afterClose перед afterOpenChange(false), прерывание закрытия с сохранением DOM и draft. Колбэки доступны и контекстным подтверждениям. Svelte сохраняет eager SSR и DOM закрытого Modal без явных настроек монтажа. Ленивый default из React доступен через forceRender=false. Положение нативной панели сохраняется. Поддержаны reduced motion и строгая гидратация. A completed native close emits afterClose and afterOpenChange(false) before an immediate reopen, including when the owner observes the open attribute before the queued browser close event. Static confirmations read the closing configuration until the native hide completes. The completed hide reports its callbacks even if update has already requested another opening with new handlers."
+          "note": "Восемь циклов и две смены forceRender повторены на UMD 6.6.8. forceRender, destroyOnHidden, штатные zoom и fade по токенам темы, afterClose перед afterOpenChange(false), прерывание закрытия с сохранением DOM и draft. Колбэки доступны и контекстным подтверждениям. Svelte сохраняет eager SSR и DOM закрытого Modal без явных настроек монтажа. Ленивый default из React доступен через forceRender=false. Положение нативной панели сохраняется. Поддержаны reduced motion и строгая гидратация. A completed native close emits afterClose and afterOpenChange(false) before an immediate reopen, including when the owner observes the open attribute before the queued browser close event. Static confirmations read the closing configuration until the native hide completes. The completed hide reports its callbacks even if update has already requested another opening with new handlers. Two React 6.6.8 traces measure the stock scale and fade with global and component-duration expressions. The panel reads the scoped slow duration on entry and the mid duration on exit. The mask uses the scoped mid duration for both directions."
         },
         {
           "id": "modal-named-motion",
@@ -33664,7 +33670,7 @@
             "tests/browser/notice/feedback-motion-setting.spec.ts",
             "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "createNotification и NotificationHolder соответствуют notification.useNotification; четыре типизированных метода и open возвращают void. Ключи, FIFO по нескольким placements, explicit 0/false, focus/hover и скрытие, сроки, закрытие, нативный возврат фокуса, App defaults и SSR сверены. Пустые строки title/description, простая раскладка до порога и inline-контекст без getter сохраняют договорённости Svelte. Устаревшие message/btn и глобальные методы, обозначенные deprecated в components/notification/index.en-US.md, исключены из объёма. Two matching React 6.6.8 captures verify enter and exit follow the provider motion flag even when Notification overrides the duration. Closing releases the DOM with motion disabled."
+          "note": "createNotification и NotificationHolder соответствуют notification.useNotification; четыре типизированных метода и open возвращают void. Ключи, FIFO по нескольким placements, explicit 0/false, focus/hover и скрытие, сроки, закрытие, нативный возврат фокуса, App defaults и SSR сверены. Пустые строки title/description, простая раскладка до порога и inline-контекст без getter сохраняют договорённости Svelte. Устаревшие message/btn и глобальные методы, обозначенные deprecated в components/notification/index.en-US.md, исключены из объёма. Two matching React 6.6.8 captures verify enter and exit follow the provider motion flag even when Notification overrides the duration. Closing releases the DOM with motion disabled. A calculated mid duration of 800ms applies to both entry and exit."
         },
         {
           "id": "component-theme",

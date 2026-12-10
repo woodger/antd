@@ -39,32 +39,32 @@
     "default": {
       "initial": {
         "enter": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         },
         "leave": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         }
       },
       "enabled": {
         "enter": {
-          "panel": true,
-          "mask": true
+          "panel": 650,
+          "mask": 650
         },
         "leave": {
-          "panel": true,
-          "mask": true
+          "panel": 650,
+          "mask": 650
         }
       },
       "disabledAgain": {
         "enter": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         },
         "leave": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         }
       },
       "events": [
@@ -79,32 +79,32 @@
     "namespaced": {
       "initial": {
         "enter": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         },
         "leave": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         }
       },
       "enabled": {
         "enter": {
-          "panel": true,
-          "mask": true
+          "panel": 650,
+          "mask": 650
         },
         "leave": {
-          "panel": true,
-          "mask": true
+          "panel": 650,
+          "mask": 650
         }
       },
       "disabledAgain": {
         "enter": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         },
         "leave": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         }
       },
       "events": [
@@ -119,32 +119,112 @@
     "undefined-token": {
       "initial": {
         "enter": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         },
         "leave": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         }
       },
       "enabled": {
         "enter": {
-          "panel": true,
-          "mask": true
+          "panel": 650,
+          "mask": 650
         },
         "leave": {
-          "panel": true,
-          "mask": true
+          "panel": 650,
+          "mask": 650
         }
       },
       "disabledAgain": {
         "enter": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
         },
         "leave": {
-          "panel": false,
-          "mask": false
+          "panel": 0,
+          "mask": 0
+        }
+      },
+      "events": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    "calculated": {
+      "initial": {
+        "enter": {
+          "panel": 0,
+          "mask": 0
+        },
+        "leave": {
+          "panel": 0,
+          "mask": 0
+        }
+      },
+      "enabled": {
+        "enter": {
+          "panel": 520,
+          "mask": 520
+        },
+        "leave": {
+          "panel": 520,
+          "mask": 520
+        }
+      },
+      "disabledAgain": {
+        "enter": {
+          "panel": 0,
+          "mask": 0
+        },
+        "leave": {
+          "panel": 0,
+          "mask": 0
+        }
+      },
+      "events": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    "calculated-zero": {
+      "initial": {
+        "enter": {
+          "panel": 0,
+          "mask": 0
+        },
+        "leave": {
+          "panel": 0,
+          "mask": 0
+        }
+      },
+      "enabled": {
+        "enter": {
+          "panel": 0,
+          "mask": 0
+        },
+        "leave": {
+          "panel": 0,
+          "mask": 0
+        }
+      },
+      "disabledAgain": {
+        "enter": {
+          "panel": 0,
+          "mask": 0
+        },
+        "leave": {
+          "panel": 0,
+          "mask": 0
         }
       },
       "events": [

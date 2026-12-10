@@ -1,5 +1,6 @@
 // Moves the background of the general clue separately from its contents. Positions come after the
 // usual align, and the new goal starts from the actually drawn frame of an unfinished transition.
+import { readMotionDuration } from '../motion/motion-duration.dom';
 import type { TooltipPosition } from './tooltip.engine';
 
 /** Moves the background with Source easing and theme duration, saving the native top layer Tooltip. */
@@ -33,10 +34,7 @@ export function connectTooltipUniqueBackground<Owner extends object>(
   // Reads the duration of the CSS level of the active owner.
   function duration() {
     const value = view?.getComputedStyle(node).getPropertyValue('--ant-motion-duration-slow').trim();
-    if (!value) return 300;
-
-    const magnitude = Number.parseFloat(value);
-    return magnitude * (value.endsWith('ms') ? 1 : 1000);
+    return value ? readMotionDuration(node, value, 0) : 300;
   }
 
   // Reads the painted position and the CSS dimensions selected by the current background styles.

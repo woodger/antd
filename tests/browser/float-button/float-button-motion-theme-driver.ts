@@ -2,11 +2,17 @@ import type { Page } from '@playwright/test';
 import type { ThemeConfig } from '@woodger/antd';
 
 const durationOverrides = { motionDurationMid: '650ms', motionDurationSlow: '750ms' };
+export const floatRelativeDuration = 'calc(150ms * (2em / 10px))';
 
 export const floatMotionProfiles = {
   default: {},
   global: { theme: { token: { motionDurationMid: '0.4s', motionDurationSlow: '0.5s' } } },
   aliases: { theme: { components: { FloatButton: durationOverrides } } },
+  calculated: { theme: { components: { FloatButton: {
+    motionDurationMid: 'calc(325ms + .145s)',
+    motionDurationSlow: 'clamp(.3s, .76s, .91s)'
+  } } } },
+  relative: { listStyle: { fontSize: '20px', '--ant-motion-duration-slow': floatRelativeDuration } },
   algorithm: { theme: { components: {
     FloatButton: { algorithm: true, motionBase: 0.3, motionUnit: 0.2 }
   } } },
@@ -51,7 +57,9 @@ async function observeChange(page: Page, open: boolean) {
 
         for (const animation of element.getAnimations()) {
           const duration = animation.effect?.getTiming().duration;
-          if (typeof duration === 'number') durations[name] = Math.max(durations[name], duration);
+          if (typeof duration === 'number' && Number.isFinite(duration)) {
+            durations[name] = Math.max(durations[name], Math.round(duration * 1000) / 1000);
+          }
         }
       }
     }

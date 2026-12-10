@@ -6,7 +6,9 @@ import reference from '../fixtures/ant-design-float-back-top-motion-reference.js
 };
 import themeReference from '../../reference/ant-design-float-button-motion-theme-reference.json'
   with { type: 'json' };
-import { observeFloatMotionTheme, type FloatMotionProfile } from './float-button-motion-theme-driver';
+import {
+  floatRelativeDuration, observeFloatMotionTheme, type FloatMotionProfile
+} from './float-button-motion-theme-driver';
 
 async function snapshotFrame(node: Locator, time: number) {
   return node.evaluate((element, currentTime) => {
@@ -78,6 +80,12 @@ test.describe('FloatButton motion theme', () => {
 
   for (const [profile, expected] of Object.entries(themeReference.cases)) {
     test(`uses the source enter and leave durations with ${profile}`, async ({ page }) => {
+      if (profile === 'relative') {
+        const supported = await page.evaluate(value => CSS.supports('transition-duration', value),
+          floatRelativeDuration);
+        test.skip(!supported, 'This CSS expression divides two length units');
+      }
+
       await page.goto(`/select-components-hydration.html?profile=${profile}`);
       await page.addScriptTag({ type: 'module', url: '/float-button-motion-theme.client.ts' });
 

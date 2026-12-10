@@ -78,6 +78,34 @@
         }
       }
     },
+    "calculated": {
+      "initial": {
+        "enter": {
+          "backTop": 470,
+          "circle": 300,
+          "square": 760
+        },
+        "leave": {
+          "backTop": 470,
+          "circle": 300,
+          "square": 760
+        }
+      }
+    },
+    "relative": {
+      "initial": {
+        "enter": {
+          "backTop": 200,
+          "circle": 600,
+          "square": 300
+        },
+        "leave": {
+          "backTop": 200,
+          "circle": 600,
+          "square": 300
+        }
+      }
+    },
     "algorithm": {
       "initial": {
         "enter": {

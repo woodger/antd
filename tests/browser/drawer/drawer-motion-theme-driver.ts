@@ -1,17 +1,21 @@
 import type { Page } from '@playwright/test';
 import type { ThemeConfig } from '@woodger/antd';
 
-export const drawerMotionThemeProfiles = ['default', 'namespaced', 'undefined-token'] as const;
+export const drawerMotionThemeProfiles = [
+  'default', 'namespaced', 'undefined-token', 'calculated', 'calculated-zero'
+] as const;
 export type DrawerMotionThemeProfile = (typeof drawerMotionThemeProfiles)[number];
 
-/** Applies a positive local duration with either value of the provider's motion token. */
+/** Applies a component duration independently of the provider's motion token. */
 export function drawerMotionTheme(profile: DrawerMotionThemeProfile, enabled: boolean): ThemeConfig {
   const motion = enabled && profile === 'undefined-token' ? undefined : enabled;
+  const motionDurationSlow = profile === 'calculated' ? 'min(.75s, 520ms)'
+    : profile === 'calculated-zero' ? 'calc(.1s - 500ms)' : '650ms';
 
   return {
     token: { motion },
-    cssVar: profile === 'namespaced' ? { prefix: 'drawer-motion' } : undefined,
-    components: { Drawer: { motionDurationSlow: '650ms' } }
+    cssVar: profile === 'namespaced' || profile === 'calculated' ? { prefix: 'drawer-motion' } : undefined,
+    components: { Drawer: { motionDurationSlow } }
   };
 }
 
@@ -22,15 +26,17 @@ async function observeTransition(page: Page, open: boolean, expected: boolean[])
     if (!control) throw new Error('Missing the Drawer visibility control');
     control.click();
 
-    const observed = { panel: false, mask: false };
+    const observed = { panel: 0, mask: 0 };
     for (let frame = 0; frame < 8; frame += 1) {
       await new Promise(requestAnimationFrame);
       for (const part of ['panel', 'mask'] as const) {
         const element = document.querySelector(`.drawer-motion-${part}`);
-        if (element?.getAnimations().some(animation => {
+        for (const animation of element?.getAnimations() ?? []) {
           const duration = animation.effect?.getTiming().duration;
-          return typeof duration === 'number' && duration > 0;
-        })) observed[part] = true;
+          if (typeof duration === 'number' && Number.isFinite(duration)) {
+            observed[part] = Math.max(observed[part], Math.round(duration * 1000) / 1000);
+          }
+        }
       }
     }
     return observed;

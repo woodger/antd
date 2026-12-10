@@ -1,6 +1,8 @@
 // Creates a temporary aria-hidden thumb and returns the completion function. Without valid
 // measurements or the duration of DOM remains the same. Moves a temporary Segmented indicator
 // between measured points. Changing geometry or motion settings completes the transition.
+import { readMotionDuration } from '../motion/motion-duration.dom';
+
 export function animateSegmentedThumb(
   group: HTMLElement,
   from: HTMLElement,
@@ -13,13 +15,15 @@ export function animateSegmentedThumb(
   const view = group.ownerDocument.defaultView!;
   const reduced = view.matchMedia('(prefers-reduced-motion: reduce)');
   const style = view.getComputedStyle(group);
-  const durationText = style.getPropertyValue('--ant-motion-duration-slow').trim();
-  const duration = Number.parseFloat(durationText) * (durationText.endsWith('ms') ? 1 : 1000);
   if (reduced.matches
     || !from.getClientRects().length
-    || !to.getClientRects().length
-    || !(duration > 0)) {
+    || !to.getClientRects().length) {
     // In this branch, a temporary indicator and subscriptions have not yet been created.
+    return () => { };
+  }
+
+  const duration = readMotionDuration(group, style.getPropertyValue('--ant-motion-duration-slow'), 0);
+  if (duration === 0) {
     return () => { };
   }
 

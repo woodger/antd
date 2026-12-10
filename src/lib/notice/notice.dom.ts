@@ -1,6 +1,7 @@
 // It only sends the focus to an accessible neighbor, when the notification still owned it. Manages
 // the popup surface of notifications, its motion and focus return. The monitoring is tied to the
 // owner's document.
+import { readMotionDuration } from '../motion/motion-duration.dom';
 import type { NoticeClock } from './notice-queue.model.svelte';
 
 /** Binds the queue's clock to the browsing context of the mounted host. */
@@ -200,9 +201,8 @@ export function animateNotice(
   const view = node.ownerDocument.defaultView!;
   const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)');
   const style = view.getComputedStyle(node);
-  const token = style.getPropertyValue('--ant-motion-duration-mid').trim();
-  const parsed = Number.parseFloat(token) * (token.endsWith('ms') ? 1 : 1000);
-  const duration = Number.isFinite(parsed) && parsed >= 0 ? parsed : 200;
+  const duration = enabled && !reducedMotion.matches
+    ? readMotionDuration(node, style.getPropertyValue('--ant-motion-duration-mid'), 200) : 0;
   let motion: Animation | undefined;
   let disposed = false;
 
@@ -226,7 +226,7 @@ export function animateNotice(
       motion?.finish();
   }
 
-  if (!enabled || reducedMotion.matches || duration === 0) {
+  if (duration === 0) {
     finish();
   }
   else {

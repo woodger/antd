@@ -337,7 +337,8 @@ after the provider class changes. [Provider scope rules](../config-provider.md#c
 
 The nearest provider shows one shared panel without an arrow.
 When the trigger changes, the panel retains its DOM node while
-the background animates to the new position and size. The
+the background animates to the new position and size using the
+active owner's effective `motionDurationSlow`. The
 background and contents share one native popover surface.
 When requested during opening motion, the group uses the last
 target after that phase completes. If the pointer leaves both

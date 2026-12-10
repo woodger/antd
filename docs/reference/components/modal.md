@@ -204,8 +204,10 @@ Its last visible result stays in the container until reopening.
 [React array measurements](../../../tests/browser/fixtures/ant-design-modal-arrays-reference.json)
 
 The panel scales from 0.2 to 1 on opening and reverses on close.
-The mask fades independently. Durations come from theme
-tokens. `theme.token.motion: false` and
+The panel uses the effective `motionDurationSlow` on opening and
+`motionDurationMid` on closing. The mask fades independently using
+`motionDurationMid` in both directions. Durations include overrides
+from `theme.components.Modal`. `theme.token.motion: false` and
 `prefers-reduced-motion: reduce` finish transitions without
 animation. Focus and scroll lock rules apply until the dialog
 closes. `afterOpenChange(true)` runs after opening. On close,
@@ -223,6 +225,7 @@ can see their updates. SSR runs neither animation nor
 callbacks. The first opening during hydration uses the rendered
 DOM. [Ant Design 6.6.8 snapshots](../../../tests/browser/fixtures/ant-design-modal-lifecycle-reference.json) ·
 [Chromium](../../../tests/browser/modal/modal-lifecycle.spec.ts) · [SSR](../../../tests/package/modal/modal-lifecycle.ssr.test.ts) · [Hydration](../../../tests/browser/modal/modal-lifecycle-hydration.spec.ts)
+[Duration comparison](../../../tests/reference/ant-design-layer-motion-duration-reference.json)
 
 ## Named transitions and transform origin
 
