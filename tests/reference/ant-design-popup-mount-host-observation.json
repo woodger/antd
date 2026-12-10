@@ -887,6 +887,964 @@
       ],
       "releasesWhileMounted": 0,
       "releasesAfterRemoval": 1
+    },
+    {
+      "family": "modal",
+      "start": "open",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "modal",
+      "start": "ready",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "modal",
+      "start": "requested",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "modal",
+      "start": "inline",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "inline",
+          "form": "mount-source-form"
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "modal",
+      "start": "open",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "modal",
+      "start": "ready",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "modal",
+      "start": "requested",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "modal",
+      "start": "open",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "modal",
+      "start": "ready",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "modal",
+      "start": "before-requested",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "modal",
+      "start": "body-fallback",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "modal",
+      "start": "open",
+      "selection": "nullable",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "modal",
+      "start": "requested",
+      "selection": "nullable",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "modal",
+      "start": "open",
+      "selection": "bound",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "modal",
+      "start": "requested",
+      "selection": "bound",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "modal",
+      "start": "forced",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "open",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "ready",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "drawer",
+      "start": "requested",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "inline",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "inline",
+          "form": "mount-source-form"
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "drawer",
+      "start": "open",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "ready",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "drawer",
+      "start": "requested",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "open",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "ready",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "drawer",
+      "start": "before-requested",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "body-fallback",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "drawer",
+      "start": "open",
+      "selection": "nullable",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "requested",
+      "selection": "nullable",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "open",
+      "selection": "bound",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "drawer",
+      "start": "requested",
+      "selection": "bound",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "drawer",
+      "start": "forced",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image",
+      "start": "open",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image",
+      "start": "ready",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image",
+      "start": "requested",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image",
+      "start": "inline",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "inline",
+          "form": "mount-source-form"
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image",
+      "start": "open",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image",
+      "start": "ready",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image",
+      "start": "requested",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image",
+      "start": "open",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image",
+      "start": "ready",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image",
+      "start": "before-requested",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image",
+      "start": "body-fallback",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image",
+      "start": "open",
+      "selection": "nullable",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image",
+      "start": "requested",
+      "selection": "nullable",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image",
+      "start": "open",
+      "selection": "bound",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image",
+      "start": "requested",
+      "selection": "bound",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image-group",
+      "start": "open",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image-group",
+      "start": "ready",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image-group",
+      "start": "requested",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image-group",
+      "start": "inline",
+      "selection": "getter",
+      "mounts": [
+        {
+          "host": "inline",
+          "form": "mount-source-form"
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image-group",
+      "start": "open",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image-group",
+      "start": "ready",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image-group",
+      "start": "requested",
+      "selection": "provider",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image-group",
+      "start": "open",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image-group",
+      "start": "ready",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image-group",
+      "start": "before-requested",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image-group",
+      "start": "body-fallback",
+      "selection": "selector",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image-group",
+      "start": "open",
+      "selection": "nullable",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image-group",
+      "start": "requested",
+      "selection": "nullable",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "image-group",
+      "start": "open",
+      "selection": "bound",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "image-group",
+      "start": "requested",
+      "selection": "bound",
+      "mounts": [
+        {
+          "host": "detached",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
     }
   ]
 }

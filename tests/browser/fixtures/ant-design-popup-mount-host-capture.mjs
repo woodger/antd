@@ -32,17 +32,33 @@ for (const family of ['message', 'notification']) {
     profiles.push({ family, start });
   }
 }
+for (const family of ['modal', 'drawer', 'image', 'image-group']) {
+  const dialogStarts = {
+    getter: ['open', 'ready', 'requested', 'inline'],
+    provider: ['open', 'ready', 'requested'],
+    selector: ['open', 'ready', 'before-requested', 'body-fallback'],
+    nullable: ['open', 'requested'],
+    bound: ['open', 'requested']
+  };
+  for (const [selection, starts] of Object.entries(dialogStarts)) {
+    profiles.push(...starts.map(start => ({ family, start, selection })));
+  }
+  if (family === 'modal' || family === 'drawer') {
+    profiles.push({ family, start: 'forced', selection: 'getter' });
+  }
+}
 
 /** Renders a verified React release and exposes the same host and unmount actions as the fixture. */
 async function mount(page, scripts, profile) {
   await page.setContent('<!doctype html><main style="margin: 100px"></main>');
   for (const content of scripts) await page.addScriptTag({ content });
 
-  const version = await page.evaluate(({ family, start }) => {
+  const version = await page.evaluate(({ family, start, selection }) => {
     const { React, ReactDOM, antd } = window;
     const { createElement: h, useLayoutEffect, useRef, useState } = React;
     const theme = { token: { motion: false } };
     const options = [{ key: 'one', value: 'one', label: 'One' }];
+    const dialog = ['modal', 'drawer', 'image', 'image-group'].includes(family);
 
     function lookup(anchor) {
       if (!anchor && family !== 'tour') throw new Error('Missing popup trigger');
@@ -63,7 +79,8 @@ async function mount(page, scripts, profile) {
         const node = ref.current;
         const log = node.ownerDocument.getElementById('mount-log');
         const host = node.closest('[data-mount-host]')?.id
-          ?? (node.closest('#mount-source-form') ? 'inline' : 'body');
+          ?? (node.closest('#mount-source-form') ? 'inline'
+            : dialog && !node.isConnected ? 'detached' : 'body');
         const form = node.form?.id ?? null;
         const previous = JSON.parse(log.textContent);
         log.textContent = JSON.stringify([...previous, { host, form }]);
@@ -104,6 +121,7 @@ async function mount(page, scripts, profile) {
       const forceRender = start === 'forced' || start === 'forced-zero';
       const hostPresent = forceRender || start === 'ready' || start === 'zero-ready'
         || open && start !== 'default' && start !== 'inline' && start !== 'body-fallback';
+      const hostBefore = start === 'before-requested';
       const zeroArity = start === 'forced-zero' || start === 'zero' || start === 'zero-ready';
       const bound = start === 'bound-open' || start === 'bound-requested';
       const lookupHost = bound ? lookupBound : lookup;
@@ -188,6 +206,38 @@ async function mount(page, scripts, profile) {
         control = h(Notice, { getContainer, initiallyOpen: start === 'open' || start === 'bound-open',
           register: notice });
       }
+      else if (dialog) {
+        /** Reads the selected destination in the phase when React actually invokes its getter. */
+        function lookupDialog(...args) {
+          const drawerProvider = family === 'drawer' && selection === 'provider';
+          if (args.length !== Number(drawerProvider) || drawerProvider && args[0] !== document.body) {
+            throw new Error('Unexpected dialog container argument');
+          }
+
+          if (selection === 'bound') return destination.current;
+          const host = document.getElementById('mount-destination');
+          return selection === 'nullable' ? host : host ?? document.body;
+        }
+
+        let getContainer = lookupDialog;
+        if (start === 'inline') getContainer = false;
+        else if (selection === 'selector') getContainer = '#mount-destination';
+        else if (selection === 'provider') {
+          getContainer = undefined;
+          getPopupContainer = lookupDialog;
+        }
+
+        if (family === 'modal' || family === 'drawer') {
+          const Dialog = family === 'modal' ? antd.Modal : antd.Drawer;
+          control = h(Dialog, { open, forceRender, getContainer, title: 'Mount dialog' }, h(Content));
+        }
+        else {
+          const image = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40"/%3E';
+          const preview = { open, getContainer, imageRender: () => h(Content) };
+          control = family === 'image' ? h(antd.Image, { src: image, alt: 'Mount image', preview })
+            : h(antd.Image.PreviewGroup, { items: [image], preview });
+        }
+      }
       else {
         const components = family === 'select-root'
           ? { root: h('div', { style: { width: 180, height: 32 } }) } : undefined;
@@ -199,13 +249,18 @@ async function mount(page, scripts, profile) {
         setOpen(true);
         notice.current?.();
       }
+
+      const host = hostPresent && h('div', {
+        id: 'mount-destination', 'data-mount-host': '', ref: destination
+      });
       return h(React.Fragment, null,
         h('output', { id: 'mount-log', 'data-releases': '0' }, '[]'),
         h('button', { id: 'mount-open', type: 'button', onClick: show }, 'Open popup'),
         h('button', { id: 'mount-remove', type: 'button', onClick: () => setActive(false) }, 'Remove popup'),
         h(antd.ConfigProvider, { theme, getPopupContainer },
+          hostBefore && host,
           h('form', { id: 'mount-source-form' }, active ? control : null),
-          hostPresent && h('div', { id: 'mount-destination', 'data-mount-host': '', ref: destination })));
+          !hostBefore && host));
     }
 
     const root = ReactDOM.createRoot(document.querySelector('main'));

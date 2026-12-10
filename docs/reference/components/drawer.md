@@ -302,7 +302,12 @@ returns leaves the panel in its current container until resolution
 runs again. When `open` stays true after a close request, Drawer follows
 a host mounted or replaced by `onClose` in that update.
 `afterOpenChange(true)` runs once when the panel opens in the
-resolved node. [Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
+resolved node. Client content mounts in its first selected host.
+If the owner creates a new destination with `open`, Drawer can
+replace a provisional panel before presenting the native dialog.
+Hydration moves the existing server panel and keeps its fields.
+[Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
+[First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json) ·
 [Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts) ·
 [Visibility request comparison](../../../tests/browser/dialog/dialog-request-host.spec.ts)
 

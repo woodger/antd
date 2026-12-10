@@ -346,10 +346,12 @@
   const container = createDialogContainer(() => ({
     component: 'modal',
     open,
+    renderContent: renderPanel,
+    forceRender,
     getContainer,
     getPopupContainer: config.getPopupContainer,
     // A detached panel or an immediate close settles on the current attachment.
-    resolveWhenClosed: renderDialog && (
+    resolveWhenClosed: (!destroyOnHidden || renderDialog) && (
       open || !presented || untrack(() =>
         dialog?.isConnected === true && runtime?.canAnimateClose(motionSettings) !== false)
     ),
@@ -974,7 +976,8 @@
 
 <!-- The keyed range contains only the dialog being moved. The head style anchors stay outside. -->
 <NoCompactStyle>
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}{#if layout.css && layout.scope}<ThemeScopeStyle css={layout.css} scope={layout.scope} />{/if}{#if renderDialog}{#key container.key}<dialog
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}{#if layout.css && layout.scope}<ThemeScopeStyle css={layout.css} scope={layout.scope} />{/if}
+{@render container.hydrationMarker?.()}{#if renderDialog}{#key container.key}<dialog
   {...wrapper.attributes}
   data-ant-modal-prefix={componentPrefix} data-ant-modal-root-prefix={rootPrefix}
   data-ant-modal-icon-prefix={customIconPrefix}
@@ -1008,7 +1011,7 @@
   aria-modal={interaction.trap || undefined}
   oncancel={handleCancel}
   onclose={handleClose}
-  {@attach container.attach}
+  {...container.portalAttributes}
   {@attach connectDialog}
 >
   {#if !interaction.native || elementBackdrop}
@@ -1018,7 +1021,7 @@
       {@render backdropSurface()}
     {/if}
   {/if}
-  {#if renderPanel}<div data-ant-modal-panel data-ant-modal-prefix={componentPrefix}
+  {#if renderPanel && container.contentReady}<div data-ant-modal-panel data-ant-modal-prefix={componentPrefix}
     data-ant-modal-root-prefix={rootPrefix}
     data-ant-modal-icon-prefix={customIconPrefix}
     class={[componentPrefix, config.modal?.class, panelMotion.className]}

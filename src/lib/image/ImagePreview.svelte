@@ -109,9 +109,11 @@
   ) || undefined);
   const layer = useZIndex('preview', () => preview.zIndex);
   const dialogStyle = $derived(inlineStyleText(componentTheme.style, styles?.root, layer.style));
+  let mounted = $state(false);
   const container = createDialogContainer(() => ({
     component: 'image',
     open,
+    renderContent: open || mounted,
     getContainer: preview.getContainer ?? undefined,
     getPopupContainer: inheritContainer ? context.getPopupContainer : undefined,
     style: dialogStyle
@@ -123,7 +125,6 @@
   let dialog = $state<HTMLDialogElement>();
   let element = $state<HTMLImageElement>();
   const pictures = new Set<HTMLImageElement>();
-  let mounted = $state(false);
   let transform = $state.raw(initialImageTransform());
   let moving = $state(false);
   let focusTrap = $derived(preview.focusTrap !== false);
@@ -587,7 +588,7 @@
   {:else if typeof node === 'function'}{@render node()}
   {:else if typeof node !== 'boolean'}{node}{/if}
 {/snippet}
-{#if mounted}{#key container.key}
+{#if mounted && container.contentReady}{#key container.key}
   <NoCompactStyle>
     <dialog data-ant-image-prefix={imagePrefix} data-ant-image-preview-prefix={previewPrefix} bind:this={dialog} tabindex="-1" class={[
         `image-preview-dialog ${previewPrefix} ant-image-css-var`,
@@ -599,7 +600,7 @@
         moving && `${previewPrefix}-moving`
       ]}
       dir={context.direction} aria-label={image.alt || context.locale.image?.preview || 'Image preview'} aria-modal={focusTrap ? 'true' : undefined}
-      style={dialogStyle} {@attach container.attach} oncancel={event => {
+      style={dialogStyle} {...container.portalAttributes} oncancel={event => {
               event.preventDefault();
               requestClose();
             }}>

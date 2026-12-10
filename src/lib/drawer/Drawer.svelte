@@ -192,6 +192,8 @@
   const container = createDialogContainer(() => ({
     component: 'drawer',
     open,
+    renderContent,
+    forceRender,
     getContainer,
     getPopupContainer: config.getPopupContainer,
     // Немедленное завершение должно вызвать afterOpenChange на текущем узле.
@@ -520,7 +522,8 @@
 
 <!-- The keyed range contains only the dialog being moved. The head style anchors stay outside. -->
 <NoCompactStyle>
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`drawer-prefix:${componentPrefix}`} />{/if}{#key container.key}<dialog
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`drawer-prefix:${componentPrefix}`} />{/if}
+{@render container.hydrationMarker?.()}{#key container.key}<dialog
   {...attributes.dialog}
   data-ant-drawer-prefix={componentPrefix}
   data-ant-drawer-placement={placement}
@@ -543,7 +546,7 @@
   ]} style={dialogStyle} style:--ant-svelte-drawer-size={sizeInCss} dir={config.direction}
     aria-modal={dialogModal} aria-labelledby={dialogLabelId}
     oncancel={handleCancel} onclose={handleClose}
-    {@attach container.attach} {@attach connectRuntime}>
+    {...container.portalAttributes} {@attach connectRuntime}>
   {#if renderMask}<div data-ant-drawer-mask
     data-ant-drawer-mask-passive={maskMotion && !interaction.mask.enabled || undefined} class={[
     `${componentPrefix}-mask`, interaction.mask.blur && `${componentPrefix}-mask-blur`,
@@ -557,8 +560,9 @@
     resizing && `${componentPrefix}-content-wrapper-dragging`,
     classes.wrapper,
     !resizing && panelCss.className
-  ]} style={wrapperStyle} {@attach renderContent ? rememberContent : undefined}>
-    {#if renderContent}
+  ]} style={wrapperStyle}
+    {@attach renderContent && container.contentReady ? rememberContent : undefined}>
+    {#if renderContent && container.contentReady}
       {#if resizable}<div data-ant-drawer-dragger aria-hidden="true" class={[
         `${componentPrefix}-resizable-dragger`,
         `${componentPrefix}-resizable-dragger-${placement}`,

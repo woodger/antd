@@ -1,15 +1,16 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    AutoComplete, Cascader, ColorPicker, ConfigProvider, Dropdown, Mentions, Menu, MessageHolder,
-    NotificationHolder, Popover, Select, Tabs, Tooltip, Tour, TreeSelect,
-    createMessage, createNotification, type TreeSelectRootContext
+    AutoComplete, Cascader, ColorPicker, ConfigProvider, Drawer, Dropdown, Image, ImagePreviewGroup,
+    Mentions, Menu, MessageHolder, Modal, NotificationHolder, Popover, Select, Tabs, Tooltip, Tour,
+    TreeSelect, createMessage, createNotification, type GetContainer, type TreeSelectRootContext
   } from '@woodger/antd';
 
   const query = new URLSearchParams(globalThis.location?.search);
-  let { family = query.get('family'), start = query.get('start') }: {
+  let { family = query.get('family'), start = query.get('start'), selection = query.get('selection') }: {
     family?: string | null;
     start?: string | null;
+    selection?: string | null;
   } = $props();
   let open = $state(untrack(() =>
     start === 'open' || start === 'default' || start === 'inline' || start === 'bound-open'
@@ -17,6 +18,7 @@
   ));
   let active = $state(true);
   let destination = $state<HTMLDivElement>();
+  let dialogOpenings = $state<string[]>([]);
   const forced = $derived(start === 'forced' || start === 'forced-zero');
   const hostPresent = $derived(forced || start === 'ready' || start === 'zero-ready'
     || open && start !== 'default' && start !== 'inline' && start !== 'body-fallback');
@@ -31,8 +33,23 @@
     || start === 'browser-container-open' && typeof document === 'undefined');
   const noticeHost = $derived(noNoticeHost ? undefined
     : start === 'fallback-requested' || start === 'body-fallback' ? emptyHost : lookupNotice);
+  const dialog = $derived(family === 'modal' || family === 'drawer' || family === 'image'
+    || family === 'image-group');
+  const hostBefore = $derived(start === 'before-requested');
+  const dialogHost = $derived.by<GetContainer | undefined>(() => {
+    if (start === 'inline') return false;
+    if (selection === 'provider' || start === 'default') return undefined;
+    if (start === 'browser-container-open' && typeof document === 'undefined') return undefined;
+    if (selection === 'selector') return '#mount-destination';
+    return lookupDialog as () => HTMLElement;
+  });
   const providerHost = $derived(family === 'popover' ? lookup
-    : notice && inheritedNoticeHost ? lookupNoticeProvider : undefined);
+    : notice && inheritedNoticeHost ? lookupNoticeProvider
+      : dialog && selection === 'provider' ? lookupDialogProvider : undefined);
+  const image = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40"/%3E';
+  const preview = $derived({
+    open, getContainer: dialogHost, imageRender: content, afterOpenChange: recordOpening
+  });
   const tourHost = $derived(start === 'inline' ? false : popupHostGetter);
   const message = createMessage();
   const notification = createNotification();
@@ -80,6 +97,38 @@
     return null;
   }
 
+  /** Simulates as-yet absent DOM and unset bound references, including nullish results at runtime. */
+  function lookupDialog(...args: unknown[]) {
+    const drawerProvider = family === 'drawer' && selection === 'provider';
+    if (args.length !== Number(drawerProvider) || drawerProvider && args[0] !== document.body) {
+      throw new Error('Unexpected dialog container argument');
+    }
+
+    if (selection === 'bound') return destination;
+    const host = document.getElementById('mount-destination');
+    return selection === 'nullable' ? host : host ?? document.body;
+  }
+
+  /** A provider supplies a container even before its owner creates the custom target. */
+  function lookupDialogProvider(...args: unknown[]) {
+    return lookupDialog(...args) ?? document.body;
+  }
+
+  /** Records where native presentation finishes, independently of descendant mounting. */
+  function recordOpening(visible: boolean) {
+    if (!visible) return;
+    const field = document.getElementById('mount-draft');
+    dialogOpenings.push(field ? readMountHost(field) : 'missing');
+  }
+
+  /** Reads the DOM owner, including a fallback that has not been attached to the document. */
+  function readMountHost(node: HTMLElement) {
+    const host = node.closest('[data-mount-host]')?.id;
+    if (host) return host;
+    if (node.closest('#mount-source-form')) return 'inline';
+    return dialog && !node.isConnected ? 'detached' : 'body';
+  }
+
   /** Возвращает цель Tour после того, как владелец добавит её в DOM. */
   function tourTarget() {
     return document.getElementById('mount-trigger');
@@ -101,8 +150,7 @@
     const log = node.ownerDocument.getElementById('mount-log');
     if (!log) throw new Error('Missing popup mount log');
 
-    const host = node.closest('[data-mount-host]')?.id
-      ?? (node.closest('#mount-source-form') ? 'inline' : 'body');
+    const host = readMountHost(node);
     const form = node.form?.id ?? null;
     const previous: { host: string; form: string | null }[] = JSON.parse(log.textContent || '[]');
     log.textContent = JSON.stringify([...previous, { host, form }]);
@@ -126,12 +174,16 @@
   <Tooltip {open} getPopupContainer={lookup} trigger="click" forceRender={forced}
     destroyOnHidden={start === 'requested'} title={content} children={trigger} />
 {/snippet}
+{#snippet destinationHost()}
+  <div id="mount-destination" data-mount-host bind:this={destination}></div>
+{/snippet}
 
 <section id="popup-mount-host-fixture" style="margin: 100px">
-  <output id="mount-log" data-releases="0">[]</output>
+  <output id="mount-log" data-releases="0" data-dialog-openings={JSON.stringify(dialogOpenings)}>[]</output>
   <button id="mount-open" type="button" onclick={showPopup}>Open popup</button>
   <button id="mount-remove" type="button" onclick={() => active = false}>Remove popup</button>
   <ConfigProvider {theme} getPopupContainer={providerHost}>
+    {#if hostPresent && hostBefore}{@render destinationHost()}{/if}
     <form id="mount-source-form">
       {#if active}
         {#if family === 'popover'}
@@ -173,12 +225,22 @@
           <MessageHolder {message} getContainer={noticeHost} />
         {:else if family === 'notification'}
           <NotificationHolder {notification} getContainer={noticeHost} />
+        {:else if family === 'modal'}
+          <Modal {open} title="Mount dialog" forceRender={forced} getContainer={dialogHost}
+            afterOpenChange={recordOpening} children={content} />
+        {:else if family === 'drawer'}
+          <Drawer {open} title="Mount dialog" forceRender={forced} getContainer={dialogHost}
+            afterOpenChange={recordOpening} children={content} />
+        {:else if family === 'image'}
+          <Image src={image} alt="Mount image" {preview} />
+        {:else if family === 'image-group'}
+          <ImagePreviewGroup items={[image]} {preview} />
         {:else}
           <Select {open} getPopupContainer={lookup} {options} {components} popupRender={() => content} />
         {/if}
       {/if}
     </form>
-    {#if hostPresent}<div id="mount-destination" data-mount-host bind:this={destination}></div>{/if}
+    {#if hostPresent && !hostBefore}{@render destinationHost()}{/if}
   </ConfigProvider>
 </section>
 

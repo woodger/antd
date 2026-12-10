@@ -98,9 +98,14 @@ new panel.
 </Modal>
 ```
 
-The getter runs only after browser mount, including for a
-closed Modal. The first move into a ready container preserves
-SSR DOM. A new function returning the same container preserves
+Container getters run in the browser, including for a closed Modal.
+Client content mounts in its first selected host. A host created
+together with opening can replace a provisional panel before the
+native dialog opens. On hydration, Modal keeps and moves the
+server-rendered panel, including when the getter is client-only.
+[First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json)
+
+A new function returning the same container preserves
 content, drafts, selection, and focus. Changing the actual
 container recreates the dialog and contents as with a React
 portal. Moving a closing Drawer cancels the old panel's motion
