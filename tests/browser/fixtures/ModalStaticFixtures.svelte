@@ -207,6 +207,12 @@
 <button type="button" id="static-hide" onclick={() => active?.update({ open: false })}>Hide</button>
 <button type="button" id="static-reopen"
   onclick={() => active?.update({ open: true, title: 'Reopened' })}>Reopen</button>
+<button type="button" id="static-reopen-new-callbacks" onclick={() => active?.update({
+  open: true,
+  title: 'Reopened',
+  afterClose: () => track('reopen-close'),
+  afterOpenChange: visible => track('reopen-visible', visible)
+})}>Reopen with new callbacks</button>
 <button type="button" id="static-release" onclick={() => finishAction?.()}>Release</button>
 <button type="button" id="static-update-object"
   onclick={() => active?.update({ okText: 'Applied object' })}>Update object</button>

@@ -213,7 +213,8 @@ Modal first releases modality, restores focus according to
 `focusable`, and finishes removal with `destroyOnHidden`.
 It calls `afterClose()` and then `afterOpenChange(false)`.
 Reopening during exit retains contents and cancels the close
-notification.
+notification. A reopen after the native dialog closes keeps the
+completed close's callbacks before the next opening notification.
 
 The options also apply to contextual confirmations. Their
 owner settles `await` when a decision is made. After close,
@@ -503,7 +504,8 @@ The handle exposes `destroy()` and `update()`. An object passed
 to `update` extends current settings. A function receives a
 snapshot with `open` and `close` and returns the entire new
 configuration. `update({ open: false })` hides the panel while
-allowing it to reopen. Multiple changes before the next
+allowing it to reopen. A completed hide uses the callbacks from
+the closing configuration before the next opening. Multiple changes before the next
 render apply together. Closing before first show releases
 the root without visibility or close callbacks.
 

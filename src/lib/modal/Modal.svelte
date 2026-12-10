@@ -178,6 +178,7 @@
   let backdrop = $state<HTMLDivElement>();
   let backdropPointer: number | undefined;
   let presented = $state(false);
+  let closingNode = $state.raw<HTMLDialogElement>();
   let openingTrigger: HTMLElement | undefined;
   let visited = $state(false);
   let panelMotion = $state.raw<CssMotionState>({});
@@ -189,7 +190,8 @@
   const preload = $derived(forceRender ?? (
     destroyOnHidden === undefined && !modalRenderer && !isModalFooterRenderer(footer)
   ));
-  const renderPanel = $derived(open || presented || preload || (visited && !destroyOnHidden));
+  const requestedOpen = $derived(open && !closingNode);
+  const renderPanel = $derived(requestedOpen || presented || preload || (visited && !destroyOnHidden));
   const renderDialog = $derived(renderPanel || maskLeaving);
   const panelNodeProps = $derived<DialogPanelNodeProps>({
     class: [`${componentPrefix}-container`, classes.container].filter(Boolean).join(' '),
@@ -345,14 +347,14 @@
   }>();
   const container = createDialogContainer(() => ({
     component: 'modal',
-    open,
+    open: requestedOpen,
     renderContent: renderPanel,
     forceRender,
     getContainer,
     getPopupContainer: config.getPopupContainer,
     // A detached panel or an immediate close settles on the current attachment.
-    resolveWhenClosed: (!destroyOnHidden || renderDialog) && (
-      open || !presented || untrack(() =>
+    resolveWhenClosed: !closingNode && (!destroyOnHidden || renderDialog) && (
+      requestedOpen || !presented || untrack(() =>
         dialog?.isConnected === true && runtime?.canAnimateClose(motionSettings) !== false)
     ),
     portalByDefault: !interaction.native && (open || presented || maskLeaving),
@@ -380,7 +382,8 @@
     const current = runtime;
     const node = dialog;
     const connected = container.connected;
-    const requested = open;
+    const requested = requestedOpen;
+    const completingClose = closingNode === node;
     const settings = motionSettings;
     const movingMask = maskLeaving;
     if (!current || !node) {
@@ -390,7 +393,7 @@
     if (!node.isConnected) {
       if (!requested) {
         queueMicrotask(() => {
-          if (runtime === current && !open && !node.isConnected) {
+          if (runtime === current && !requestedOpen && !node.isConnected) {
             current.closeDetached();
           }
         });
@@ -398,7 +401,7 @@
       return;
     }
 
-    if (connected) untrack(() => current.sync(requested, settings, movingMask));
+    if (connected && !completingClose) untrack(() => current.sync(requested, settings, movingMask));
   });
 
   $effect(() => {
@@ -494,6 +497,8 @@
       }
       else {
         const keepNativeLayer = maskLeaving && focus.ownsNativeLayer();
+        // The queued close event finishes this phase before another opening uses the node.
+        closingNode = node;
         pendingRestore = focus.close();
         if (maskLeaving && node.isConnected) presentMask(keepNativeLayer);
       }
@@ -512,9 +517,11 @@
       motion.closed();
       const destroy = destroyOnHidden === true && forceRender !== true;
       const afterCloseButton = closeCallbacks?.afterClose;
-      finishClose(destroy);
-      restore?.();
+      const completingClose = closingNode === node;
+      const reopen = completingClose && open;
       try {
+        finishClose(destroy, reopen);
+        restore?.();
         afterCloseButton?.();
         afterClose?.();
         afterOpenChange?.(false);
@@ -522,6 +529,7 @@
       finally {
         // With destroyOnHidden, callbacks can still access the mask before it is removed with the wrapper.
         if (destroy) motion.reset();
+        if (completingClose) closingNode = undefined;
       }
     }
 
@@ -569,17 +577,17 @@
     };
   }
 
-  function finishClose(destroy: boolean) {
+  function finishClose(destroy: boolean, reopen: boolean) {
     if (destroy) {
       // afterClose sees the children removed and cleanup complete.
       flushSync(() => {
-        if (open) open = false;
+        if (open && !reopen) open = false;
         presented = false;
         visited = false;
       });
     }
     else {
-      if (open) open = false;
+      if (open && !reopen) open = false;
       presented = false;
     }
   }

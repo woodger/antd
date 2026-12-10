@@ -33265,9 +33265,10 @@
             "tests/browser/fixtures/ant-design-modal-lifecycle-reference.json",
             "tests/browser/modal/modal-lifecycle.spec.ts",
             "tests/browser/modal/modal-lifecycle-hydration.spec.ts",
-            "tests/package/modal/modal-lifecycle.ssr.test.ts"
+            "tests/package/modal/modal-lifecycle.ssr.test.ts",
+            "tests/browser/modal/modal-static.spec.ts"
           ],
-          "note": "Восемь циклов и две смены forceRender повторены на UMD 6.6.8. forceRender, destroyOnHidden, штатные zoom и fade по токенам темы, afterClose перед afterOpenChange(false), прерывание закрытия с сохранением DOM и draft. Колбэки доступны и контекстным подтверждениям. Svelte сохраняет eager SSR и DOM закрытого Modal без явных настроек монтажа. Ленивый default из React доступен через forceRender=false. Положение нативной панели сохраняется. Поддержаны reduced motion и строгая гидратация."
+          "note": "Восемь циклов и две смены forceRender повторены на UMD 6.6.8. forceRender, destroyOnHidden, штатные zoom и fade по токенам темы, afterClose перед afterOpenChange(false), прерывание закрытия с сохранением DOM и draft. Колбэки доступны и контекстным подтверждениям. Svelte сохраняет eager SSR и DOM закрытого Modal без явных настроек монтажа. Ленивый default из React доступен через forceRender=false. Положение нативной панели сохраняется. Поддержаны reduced motion и строгая гидратация. A completed native close emits afterClose and afterOpenChange(false) before an immediate reopen, including when the owner observes the open attribute before the queued browser close event. Static confirmations read the closing configuration until the native hide completes. The completed hide reports its callbacks even if update has already requested another opening with new handlers."
         },
         {
           "id": "modal-named-motion",

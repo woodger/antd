@@ -62,6 +62,7 @@ function createStaticModal(
   let shown = false;
   let disposed = false;
   let closing: CloseReason | undefined;
+  let pendingClose: { config: ModalStaticConfig; reason: CloseReason | undefined } | undefined;
   let waitForClose = false;
   let actionRevision = 0;
   const running = new Set<boolean>();
@@ -98,6 +99,7 @@ function createStaticModal(
     unregister?.();
     unregister = undefined;
     panel = undefined;
+    pendingClose = undefined;
     const instance = host;
     host = undefined;
     if (instance) {
@@ -121,6 +123,17 @@ function createStaticModal(
     panel = element;
   }
 
+  /** Keeps the closing configuration until the native panel confirms the hide or reverses it. */
+  function renderConfirmation(next: ModalConfirmation) {
+    if (next.open) {
+      if (panel?.open) pendingClose = undefined;
+    }
+    else if (pendingClose || shown || panel?.open) {
+      pendingClose = { config: next.config, reason: closing };
+    }
+    confirmation = next;
+  }
+
   /** Читает глобальные настройки при рендере и использует обёртку, выбранную при вызове. */
   function render() {
     timer = undefined;
@@ -141,7 +154,7 @@ function createStaticModal(
     settings = readGlobalConfig();
     locale = readModalLocale();
     const { afterOpenChange, getContainer } = options;
-    confirmation = {
+    renderConfirmation({
       ...confirmation,
       type: options.type,
       open,
@@ -150,11 +163,12 @@ function createStaticModal(
         getContainer: getContainer === false ? undefined : getContainer,
         afterOpenChange(visible) {
           shown = visible;
+          if (visible) pendingClose = undefined;
           afterOpenChange?.(visible);
         }
       },
       ...actionPending
-    };
+    });
     if (computedHolder) {
       renderedConfig = { ...options };
     }
@@ -190,7 +204,7 @@ function createStaticModal(
     current = { ...current, open: false };
     invalidateActions();
     if (reason === 'dismiss' && !computedHolder) {
-      confirmation = { ...confirmation, open: false, ...actionPending };
+      renderConfirmation({ ...confirmation, open: false, ...actionPending });
     }
     schedule();
   }
@@ -211,15 +225,18 @@ function createStaticModal(
     close('dismiss');
   }
 
-  /** Causes close callbacks shown picture before the release of a separate root. */
+  /** Notifies the completed hide before reusing or disposing of the static root. */
   function complete() {
-    if (disposed || current.open) {
+    const reopening = current.open === true;
+    const completed = pendingClose;
+    if (disposed || reopening && !completed) {
       return;
     }
 
+    pendingClose = undefined;
     shown = false;
-    const reason = closing;
-    const options = confirmation.config;
+    const reason = closing ?? completed?.reason;
+    const options = completed?.config ?? confirmation.config;
     const afterClose = reason ? initial.afterClose : options.afterClose;
     const afterCloseButton = typeof options.closable === 'object'
       ? options.closable.afterClose : undefined;
@@ -232,7 +249,7 @@ function createStaticModal(
       options.afterOpenChange?.(false);
     }
     finally {
-      if (reason) {
+      if (reason && !reopening) {
         dispose();
       }
     }
