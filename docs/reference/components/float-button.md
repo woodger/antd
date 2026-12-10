@@ -73,12 +73,16 @@ and trigger. Within each wrapper layer, `style` follows `styles.root`.
 
 FloatButtonBackTop accepts target={() => window | document | element | null},
 visibilityHeight (400), duration (450ms), and showProgress. SSR displays it only
-with visibilityHeight=0 and defers target until the browser. After mount, scroll
-updates visibility and progress, and resize updates progress alone. Click starts
-a cubic scroll to 0 before the user callback. Reduced motion makes it instant.
+with visibilityHeight=0 and defers target until the browser. Each subscription
+resolves the target once. Scroll events from that target update visibility and
+progress. Resize resolves the current target and updates progress alone.
+Click resolves the current target and starts a cubic scroll to 0 before the user
+callback. Reduced motion makes it instant.
 The local style can override or clear the generated CSS scroll progress variable.
 Unmount cancels its animation frames and listeners. Bind:nativeElement is
 available on FloatButton and FloatButtonBackTop and exposes the group div on Group.
+[React target trace](../../../tests/reference/ant-design-float-back-top-target-reference.json) ·
+[Browser comparison](../../../tests/browser/float-button/float-back-top-target.spec.ts)
 
 ConfigProvider.floatButton.backTopIcon supplies the FloatButtonBackTop icon,
 including nested arrays. As in upstream 6.6.8, FloatButton's global class,

@@ -53,7 +53,6 @@
     };
   });
   $effect(() => {
-    getTarget();
     runtime?.configure({ getTarget, visibilityHeight, showProgress });
   });
   $effect(() => {

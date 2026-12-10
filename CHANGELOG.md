@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Resolve the FloatButton BackTop scroll target once per subscription.
 - Honor the provider's disabled motion setting in FloatButton Group and BackTop.
 - Report a completed Modal close before an immediate reopen of the same dialog.
 - Place Modal, Drawer, and Image preview content in their portal hosts before attachments run.

@@ -481,9 +481,12 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/float-button/float-button-back-top.dom.test.ts",
-            "tests/browser/float-button/float-button.spec.ts"
+            "tests/browser/float-button/float-button.spec.ts",
+            "tests/browser/fixtures/ant-design-float-back-top-target-capture.mjs",
+            "tests/browser/float-button/float-back-top-target.spec.ts",
+            "tests/reference/ant-design-float-back-top-target-reference.json"
           ],
-          "note": "Window/Document/Element, visibilityHeight=400 и duration=450; resize обновляет progress. Reduced motion и отмена собственных RAF при unmount — адаптации проекта."
+          "note": "Window/Document/Element, visibilityHeight=400 и duration=450; resize обновляет progress. Reduced motion и отмена собственных RAF при unmount — адаптации проекта. Two React 6.6.8 captures confirm one unbound getter call per scroll subscription, separate resolution for click and resize, and no getter calls from the former scroll source or after unmount. The click callback observes the updated offset with duration=0."
         },
         {
           "id": "styles-config",
