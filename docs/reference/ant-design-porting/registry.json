@@ -16806,6 +16806,20 @@
           "note": "Ant Design 6.6.8 and rc-select 1.10.1 keep the original root key listener and opening state. Navigation or confirmation in an open list uses live option records. Removal during onInputKeyDown stops option work and still delivers the original root event. Backspace removes the original last enabled tag using the selection and callbacks from that key. Controlled closed tags submission completes once before the input hook, including when the hook unmounts. Escape from a closed editor reaches ancestors if its input hook opens the popup. Svelte retains connected blur, immediate standard selection close, and native arrow and Backspace prevention. The raw disabled profile records the source's reopen request and activation after the control is disabled. Svelte blocks both."
         },
         {
+          "id": "closed-editor-modifier-arrows",
+          "title": "Caret and opening requests for modifier arrows in Select",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/browser/fixtures/ant-design-choice-closed-editor-capture.mjs",
+            "tests/reference/ant-design-select-closed-editor-reference.json",
+            "tests/browser/select/select-closed-editor.spec.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures cover 44 frames across the default editor, readonly mode, a controlled query, and the input and textarea replacements. Up and Down with Ctrl, Alt, or Meta stay with the closed editor and move the active option when open. The comparison checks focus, caret, popup state, active option, and callback order. Separate native tests exercise the plain ArrowUp and ArrowDown opening shortcuts and their last and first enabled targets."
+        },
+        {
           "id": "held-keys",
           "title": "Enter confirmation and Backspace after search during repeated keydown",
           "state": "supported",

@@ -1,12 +1,14 @@
 // Shares physical key actions and caret measurements with the React capture.
 import type { Page } from '@playwright/test';
 
-type Step = 'focus' | 'caret' | 'focus-caret' | 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'
-  | 'Control+ArrowDown' | 'Alt+ArrowDown' | 'A';
+type ModifiedArrow = `${'Control' | 'Alt' | 'Meta'}+${'ArrowUp' | 'ArrowDown'}`;
+type Step = 'focus' | 'caret' | 'focus-caret' | 'click'
+  | 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown' | ModifiedArrow | 'A';
 
 const activeSelectors = {
   AutoComplete: '.ant-select-item-option-active',
   Cascader: '.ant-cascader-menu-item-active',
+  Select: '.ant-select-item-option-active',
   TreeSelect: '[class*="-treenode-active"]'
 };
 
@@ -71,8 +73,34 @@ export const autoCompleteClosedEditorCases = {
 
 export type AutoCompleteClosedEditorProfile = keyof typeof autoCompleteClosedEditorCases;
 
+const modifiedArrows = [
+  'Control+ArrowUp', 'Control+ArrowDown', 'Alt+ArrowUp', 'Alt+ArrowDown',
+  'Meta+ArrowUp', 'Meta+ArrowDown'
+] as const satisfies readonly ModifiedArrow[];
+
+const selectLockedQuery = {
+  closed: true,
+  query: 'cedar',
+  steps: ['focus-caret', ...modifiedArrows, 'caret', 'Control+ArrowDown']
+} as const satisfies ClosedEditorCase;
+
+export const selectClosedEditorCases = {
+  default: { steps: ['focus', ...modifiedArrows, 'click', 'Control+ArrowDown', 'Alt+ArrowUp'] },
+  readonly: { closed: true, readonly: true, steps: ['focus', ...modifiedArrows] },
+  query: selectLockedQuery,
+  input: { ...selectLockedQuery, componentInput: 'input' },
+  textarea: { ...selectLockedQuery, componentInput: 'textarea' }
+} as const satisfies Record<string, ClosedEditorCase>;
+
+export type SelectClosedEditorProfile = keyof typeof selectClosedEditorCases;
+
 export const closedEditorOptions = [
   { value: 'alpha', label: 'Alpha' }, { value: 'cedar', label: 'Cedar' }
+];
+
+export const selectClosedEditorOptions = [
+  ...closedEditorOptions,
+  { value: 'last', label: 'Blocked', disabled: true }
 ];
 
 export const closedEditorTreeData = closedEditorOptions.map(({ value, label }) => ({
@@ -82,6 +110,11 @@ export const closedEditorTreeData = closedEditorOptions.map(({ value, label }) =
 /** Starts from a known caret and delivers the rest of the gestures through the browser. */
 export async function actOnClosedEditor(page: Page, step: Step) {
   const editor = page.locator('#closed-editor');
+  if (step === 'click') {
+    await editor.click();
+    return;
+  }
+
   if (step === 'focus' || step === 'focus-caret') {
     await editor.focus();
     if (step === 'focus') return;

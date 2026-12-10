@@ -2140,7 +2140,10 @@
     }
 
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (!wasExpanded && expanded) return;
+      if (!wasExpanded && (expanded || event.ctrlKey || event.altKey || event.metaKey)) {
+        return;
+      }
+
       if (!(event.target instanceof HTMLTextAreaElement)) event.preventDefault();
 
       if (!wasExpanded) {

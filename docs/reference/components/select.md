@@ -505,6 +505,10 @@ single value when choosing the active option. ArrowUp on
 user opening keeps the existing native behavior of moving
 to the last enabled option.
 
+Up and Down with Ctrl, Alt, or Meta stay with the closed
+editor. They move the active option while the list is open.
+[Closed editor comparison](../../../tests/reference/ant-design-select-closed-editor-reference.json)
+
 With empty results, `notFoundContent=null`, `false`, or the empty
 string hides the popup and retains raw `open` and input. The
 popup returns when options appear. Numeric 0 is visible.

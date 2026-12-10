@@ -6,13 +6,15 @@ import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design
 import { drainSelectSurface } from '../select-surface-driver.ts';
 import {
   actOnClosedEditor, autoCompleteClosedEditorCases, closedEditorCases, closedEditorOptions,
-  closedEditorTreeData, readClosedEditor, treeSelectClosedEditorCases
+  closedEditorTreeData, readClosedEditor, selectClosedEditorCases, selectClosedEditorOptions,
+  treeSelectClosedEditorCases
 } from '../choice-closed-editor-driver.ts';
 
 const viewport = { width: 960, height: 640 };
 const profiles = {
   AutoComplete: autoCompleteClosedEditorCases,
   Cascader: closedEditorCases,
+  Select: selectClosedEditorCases,
   TreeSelect: treeSelectClosedEditorCases
 };
 
@@ -22,6 +24,18 @@ function fieldPropsFor(component, settings) {
     return {
       options: closedEditorOptions, virtual: false,
       value: settings.query, showSearch: { filterOption: false }
+    };
+  }
+
+  if (component === 'Select') {
+    const search = {
+      searchValue: settings.query, autoClearSearchValue: false, filterOption: false
+    };
+    return {
+      options: selectClosedEditorOptions,
+      virtual: false,
+      mode: settings.query === undefined ? undefined : 'multiple',
+      showSearch: settings.readonly ? false : search
     };
   }
 
@@ -111,7 +125,7 @@ async function capture(browser, scripts, component) {
 
 const [output, component = 'Cascader'] = process.argv.slice(2);
 assert.ok(output, 'Pass the reference output path');
-assert.ok(Object.hasOwn(profiles, component), 'Pass AutoComplete, Cascader, or TreeSelect');
+assert.ok(Object.hasOwn(profiles, component), 'Pass AutoComplete, Cascader, Select, or TreeSelect');
 const scripts = loadAntDesignReactScripts();
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 try {
