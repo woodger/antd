@@ -117,6 +117,7 @@
   let positionConnection: PopupConnection | undefined;
   let initialPopupContainer = $state<HTMLElement | ShadowRoot>();
   let disclosureRevision = $state(0);
+  let requestedAtResolution = false;
   let titlePoint = $state.raw<PopupPoint>();
   let client = $state(false);
   let shown = $state(false);
@@ -245,9 +246,11 @@
     getPopupContainer: context.getPopupContainer ? resolveContainer : undefined,
     // #key пересоздаёт подменю при смене хоста, прежняя панель удаляется целиком.
     restoreOnDestroy: false,
+    onContainerResolved: reconcilePopupCache,
     themeStyle: popupStyle
   }), () => {
     void entry;
+    if (popupRendered) void context.open;
     if (popupRequested) {
       void context.active;
       void context.selected;
@@ -256,6 +259,18 @@
     }
   }, () => titlePoint);
   const popupContainer = $derived(portal.getTarget() ?? initialPopupContainer);
+
+  /** Сбрасывает кеш закрытой панели, когда портал пересоздаёт содержимое в другом хосте. */
+  function reconcilePopupCache(target: typeof popupContainer, previous: typeof popupContainer) {
+    const wasRequested = requestedAtResolution;
+    requestedAtResolution = popupRequested;
+
+    // Только что закрытая панель сохраняет текущий переход при переносе хоста.
+    if (previous && target !== previous && !popupPresented && !forcePopup && !wasRequested) {
+      popupVisited = false;
+      popupForced = false;
+    }
+  }
 
   let popupPaint: {
     node: HTMLDivElement;
@@ -370,6 +385,7 @@
     const handler = entering ? item.onMouseEnter : item.onMouseLeave;
     if (handler) {
       withEventCurrentTarget(event, row, domEvent => handler({ key: entry.key, domEvent }));
+      context.refreshSubmenuContainers();
     }
   }
 
@@ -392,23 +408,17 @@
       titlePoint = getPopupEventPoint(event);
     }
     const handler = entering ? item.onTitleMouseEnter : item.onTitleMouseLeave;
-    if (handler) notifyPopupOwner(() => handler({ key: entry.key, domEvent: event }));
+    if (handler) {
+      handler({ key: entry.key, domEvent: event });
+      context.refreshSubmenuContainers();
+    }
   }
 
   function titleClick(event: MouseEvent) {
     if (context.locked) return;
 
     cancel();
-    notifyPopupOwner(() => context.titleClick(entry, event));
-  }
-
-  function notifyPopupOwner(callback: () => void) {
-    if (!blocked && popupRequested) {
-      portal.notifyOwner(callback);
-    }
-    else {
-      callback();
-    }
+    context.titleClick(entry, event);
   }
 
   function popupHover(event: MouseEvent, entering: boolean) {
@@ -449,7 +459,7 @@
       // Повторный запрос тоже обновляет хост, даже если контролируемые openKeys те же.
       refreshContainer: () => { disclosureRevision += 1; },
       refreshAfterOwnerUpdate: () => {
-        if (popupRequested) portal.refreshAfterOwnerUpdate();
+        if (ownerVisible && popupRendered) portal.refreshAfterOwnerUpdate();
       }
     }));
   $effect(() => {

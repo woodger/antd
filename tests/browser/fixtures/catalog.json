@@ -1401,6 +1401,11 @@
     "root": "submenu-selection-fixture"
   },
   {
+    "id": "submenu-disclosure-container",
+    "module": "./MenuSubmenuDisclosureContainerFixture.svelte",
+    "root": "submenu-disclosure-fixture"
+  },
+  {
     "id": "menu-keyboard-focus",
     "module": "./MenuKeyboardFocusFixture.svelte",
     "root": "menu-keyboard-focus-fixture"

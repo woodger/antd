@@ -122,7 +122,10 @@
     if (locked || blocked || element?.closest('[inert]')) return;
 
     const handler = item.onMouseEnter;
-    handler?.({ key: entry.key, domEvent: event });
+    if (handler && context.shouldNotifyItemEnter(entry.key, event)) {
+      handler({ key: entry.key, domEvent: event });
+      context.refreshSubmenuContainers();
+    }
     context.activate(entry.key);
   }
 
@@ -130,7 +133,10 @@
     if (locked || element?.closest('[inert]')) return;
 
     const handler = item.onMouseLeave;
-    if (!blocked) handler?.({ key: entry.key, domEvent: event });
+    if (!blocked && handler) {
+      handler({ key: entry.key, domEvent: event });
+      context.refreshSubmenuContainers();
+    }
     if (!dropdown && context.active === entry.key) context.activate(null);
   }
 

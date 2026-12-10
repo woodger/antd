@@ -28,6 +28,7 @@
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getMenuMotionCss, getMenuPrefixCss } from './menu-prefix.engine';
+  import { createMenuPopupItemHover } from './menu-event.dom';
   import { menuSemantics } from './menu-semantic.engine';
   import { buildMenuMore, getMenuMoreKey } from './menu-overflow.engine';
   import { connectMenuOverflow, type MenuOverflowLayout } from './menu-overflow.dom';
@@ -181,6 +182,7 @@
   let reducedMotion = $state(false);
   const elements = new Map<string, HTMLElement>();
   const branchHandlers = new Map<string, MenuBranchHandlers>();
+  const popupItemHover = createMenuPopupItemHover();
   const handledKeys = new WeakSet<KeyboardEvent>();
   let keyboardFocusFrame: number | undefined;
   let keyboardFocusRevision = 0;
@@ -215,6 +217,7 @@
     overflowRevision++;
     cancelKeyboardFocus();
     branchHandlers.clear();
+    popupItemHover.clear();
   });
 
   $effect(() => {
@@ -407,7 +410,7 @@
     if (branch && branchHandlers.get(entry.key) === branch) branch.refreshContainer();
   }
 
-  /** Refreshes every open branch when a Menu callback changes the surrounding DOM. */
+  /** Перепроверяет хосты смонтированных веток после обновления владельца из обработчика. */
   function refreshSubmenuContainers() {
     if (destroyed) return;
 
@@ -523,7 +526,10 @@
     const next = toggles && !actualOpen.includes(entry.key);
     // rc-trigger requests popup visibility before forwarding the title click.
     if (!inline && toggles) setOpen(entry, next);
-    submenu.onTitleClick?.({ key: entry.key, domEvent: event });
+    if (submenu.onTitleClick) {
+      submenu.onTitleClick({ key: entry.key, domEvent: event });
+      refreshSubmenuContainers();
+    }
     if (inline) {
       // The title click fixes the toggle direction. The request uses the owner's current keys.
       const state = destroyed ? committedCommand.submenu : submenuState;
@@ -799,6 +805,9 @@
     id,
     register,
     registerBranch,
+    refreshSubmenuContainers,
+    shouldNotifyItemEnter: (key, event) =>
+      !popupContainer || popupItemHover.shouldNotify(key, event),
     hover,
     notifyPopupHover,
     keydown,

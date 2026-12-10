@@ -2,12 +2,15 @@ import { tick, untrack } from 'svelte';
 import type { PopupPoint } from './popup-geometry.dom';
 import { connectPopupPortal } from './popup-portal.dom';
 
+type PopupHost = HTMLElement | ShadowRoot;
+
 interface PopupContainerOptions {
   open: boolean;
   rendered?: boolean;
   reference?: Element;
-  getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
+  getPopupContainer?: (trigger: HTMLElement) => PopupHost;
   restoreOnDestroy?: boolean;
+  onContainerResolved?: (target: PopupHost | undefined, previous: PopupHost | undefined) => void;
   themeStyle?: string;
   preserveVariables?: readonly string[];
 }
@@ -26,14 +29,18 @@ export function createPopupContainer(
   let visited = false;
   let rendered = true;
   // При очистке Svelte читает предыдущие значения runes, поэтому новое назначение хранится отдельно.
-  let resolvedTarget: HTMLElement | ShadowRoot | undefined;
-  let container = $state<HTMLElement | ShadowRoot>();
+  let resolvedTarget: PopupHost | undefined;
+  let container = $state<PopupHost>();
   let connection = $state.raw<ReturnType<typeof connectPopupPortal>>();
   let triggerRevision = $state(0);
 
   /** Записывает цель до снятия предыдущего подключения, чтобы оно могло вернуть узел. */
-  function setTarget(target: typeof resolvedTarget) {
+  function setTarget(
+    target: typeof resolvedTarget, onResolved?: PopupContainerOptions['onContainerResolved']
+  ) {
+    const previous = resolvedTarget;
     resolvedTarget = target;
+    if (onResolved) untrack(() => onResolved(target, previous));
     container = target;
   }
 
@@ -56,7 +63,7 @@ export function createPopupContainer(
       nextTarget = resolveTarget(options, reference);
     }
 
-    setTarget(nextTarget);
+    setTarget(nextTarget, options.onContainerResolved);
   });
 
   if (getTriggerPoint) {
@@ -81,17 +88,19 @@ export function createPopupContainer(
   function refreshAfterTick(
     reference: Element,
     getter: NonNullable<PopupContainerOptions['getPopupContainer']>,
-    previous: typeof resolvedTarget
+    previous: typeof resolvedTarget,
+    includeRetained = false
   ) {
     void tick().then(() => {
       if (!connection) return;
       const current = getOptions();
-      if (!current.open || current.reference !== reference || current.getPopupContainer !== getter) {
+      const present = includeRetained ? current.rendered !== false : current.open;
+      if (!present || current.reference !== reference || current.getPopupContainer !== getter) {
         return;
       }
 
       const next = resolveTarget(current, reference);
-      if (next !== previous) setTarget(next);
+      if (next !== previous) setTarget(next, current.onContainerResolved);
     });
   }
 
@@ -121,13 +130,13 @@ export function createPopupContainer(
     if (!connection) return;
 
     const options = getOptions();
-    const { open, reference, getPopupContainer } = options;
-    if (!open || !reference || !getPopupContainer) return;
+    const { rendered, reference, getPopupContainer } = options;
+    if (rendered === false || !reference || !getPopupContainer) return;
 
     // A marker changed before the owner renders does not commit the submenu's next destination.
     const previous = resolvedTarget && !resolvedTarget.isConnected
       ? resolvedTarget : resolveTarget(options, reference);
-    refreshAfterTick(reference, getPopupContainer, previous);
+    refreshAfterTick(reference, getPopupContainer, previous, true);
   }
 
   $effect(() => {

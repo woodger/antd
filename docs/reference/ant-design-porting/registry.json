@@ -3969,6 +3969,20 @@
           "note": "Ant Design 6.6.8 delegates alignPoint, minOverlayWidthMatchTrigger and onPopupAlign to the installed overlay packages at runtime. Nine profiles and 40 frames from two matching UMD runs cover click and hover points, repeated context menus, element anchoring, explicitly undefined options, stretch updates, overflow flips, and resize dismissal. Dropdown exposes the three options in its Svelte types. The alignment callback receives the actual panel and carries no work beyond its removal. SSR emits the trigger without calling alignment."
         },
         {
+          "id": "submenu-disclosure-container",
+          "title": "Mounted submenu hosts after open key and interaction updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-submenu-disclosure-container-observation.json",
+            "tests/reference/ant-design-submenu-disclosure-container-timing.json",
+            "tests/browser/fixtures/ant-design-submenu-disclosure-container-capture.mjs",
+            "tests/browser/menu/submenu-disclosure-container.spec.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Two matching profile replays in the Ant Design 6.6.8 browser bundle cover 18 cases with a stable getter and the same or a changed host. A new set of open keys refreshes visible peers, nested branches, and hidden surfaces. Changing the host drops a previously closed draft and recreates a forced hidden panel. Title and item hover callbacks can mount or remove a host. A leaf remounted under the same pointer receives one entry callback and a real re-entry receives the next callback. A separate React capture recorded removal of the newly closed surface in two title-close profiles. The other capture and the deterministic Svelte lifecycle retain one hidden surface at the new host. Opening, selection, focus, and disclosure events match across those captures."
+        },
+        {
           "id": "popup-portal-geometry",
           "title": "Dropdown portal placement, content fitting and built-in slides",
           "state": "supported",

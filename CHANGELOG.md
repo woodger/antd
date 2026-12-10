@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh mounted Menu submenu hosts after changes to open keys and owner interaction callbacks.
 - Refresh open Menu submenu containers after selection and menu command callbacks.
 - Refresh open Menu submenu containers when hover, focus, or disclosure changes.
 - Remove obsolete Menu submenu surfaces when a container change remounts the branch.

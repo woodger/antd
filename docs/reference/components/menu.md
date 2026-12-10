@@ -452,7 +452,11 @@ DOM, drafts, selection, and focus. An open submenu resolves the
 container again when its items, active item, or branch hover change,
 and when the branch receives a disclosure request. This includes
 requests to close a submenu the owner keeps open through `openKeys`.
-Title handlers can mount or replace the host in the same update.
+Changing the open keys refreshes every mounted branch, including
+siblings and retained hidden panels. Title and item hover handlers
+can change those hosts in the owner's DOM update. Remounting a row
+under a stationary pointer preserves its logical hover. Moving away
+and returning produces the next `onMouseEnter` event.
 
 Changes to the rendered selection refresh every open branch, including
 updates to controlled `selectedKeys`. A rejected selection keeps the
@@ -461,6 +465,11 @@ Menu. Command and `onOpenChange` callbacks can also mount a new host
 through an owner update while both sets of keys stay controlled.
 A different container remounts the popup content as React does.
 Selection stays with Menu, while drafts local to the popup start fresh.
+On host change an already hidden panel drops its cached content.
+`forceSubMenuRender` mounts a fresh hidden panel at the new host.
+If the same update closes and moves a visible panel, Svelte retains
+the newly closed panel at the destination. Ant Design React was seen
+both retaining and removing the newly closed panel in repeated runs.
 Moved submenus retain keyboard behavior, hover delays, callbacks,
 and theme variables.
 The consumer supplies styles in ShadowRoot. Comparisons include
@@ -468,7 +477,9 @@ ordinary and overflow submenus in `?fixture=menu-container`.
 [React 6.6.8 measurements](../../../tests/reference/ant-design-popup-owner-update-observation.json) ·
 [Browser comparison](../../../tests/browser/popup/popup-owner-update.spec.ts) ·
 [Title and focus comparison](../../../tests/browser/menu/submenu-gesture-container.spec.ts) ·
-[Selection and command comparison](../../../tests/browser/menu/submenu-selection-container.spec.ts)
+[Selection and command comparison](../../../tests/browser/menu/submenu-selection-container.spec.ts) ·
+[Open keys and host comparison](../../../tests/browser/menu/submenu-disclosure-container.spec.ts) ·
+[React close timing](../../../tests/reference/ant-design-submenu-disclosure-container-timing.json)
 
 The structure uses `ul` and `li` with `menu`, `menuitem`, `group`,
 and `separator` roles. Submenu titles use native buttons, and
