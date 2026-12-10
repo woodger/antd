@@ -122,9 +122,15 @@ for programmatic visibility. `mouseEnterDelay` and
 `mouseLeaveDelay` are in seconds and default to 0.1. Focus opens
 immediately. Touch pointers do not simulate hover. Moving the
 pointer onto the tooltip keeps it visible, and clicking it
-preserves focus. Escape and outside click close it. After
-Escape it stays hidden until another hover or focus. Inside
-Modal, the first Escape closes Tooltip and the next closes Modal.
+preserves focus. Escape and outside click close it in the default
+mode. After Escape it stays hidden until another hover or focus.
+Inside Modal, the first Escape closes Tooltip and the next closes Modal.
+
+When focus is the only close action, an outside press leaves the panel
+open while focus stays on the trigger. Blur or Escape closes it.
+Changing `hideAction` to include `click` enables outside click dismissal on
+the open panel. The same rule applies to shared panels and inherited triggers.
+[React comparison](../../../tests/reference/ant-design-overlay-focus-dismissal-reference.json)
 
 A popup opened by tooltip content counts as inside the separate or
 shared panel, even when it uses its own portal. A mouse exit from both

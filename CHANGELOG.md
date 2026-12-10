@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep focus-triggered tooltips and cards open when an outside press leaves the trigger focused.
 - Dismiss click-triggered Typography ellipsis tooltips on their inline mask and honor focus-driven dismissal.
 - Settle picker drafts and preserve raw editor text when disabling a focused date or time field.
 - Skip AutoComplete blur notifications and choice-field Form validation when disabling a focused editor.

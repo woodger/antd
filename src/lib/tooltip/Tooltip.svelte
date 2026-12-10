@@ -37,6 +37,7 @@
   import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import {
+    canDismissTooltipOnOutsidePress,
     getTooltipContent,
     getTooltipDelay,
     hasTooltipContent,
@@ -424,8 +425,8 @@
   }
 
   function dismiss(reason?: 'escape' | 'outside') {
-    if (reason === 'outside' && (props.mask || actionOverrides)
-      && !clickToHide && !actions.hide.has('touch')) {
+    if (reason === 'outside'
+      && !canDismissTooltipOnOutsidePress(actions.hide, props.mask || actionOverrides)) {
       return;
     }
 

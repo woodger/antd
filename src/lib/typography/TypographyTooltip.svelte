@@ -5,7 +5,9 @@
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { isContentRenderer } from '../render-content.engine';
-  import { getTooltipDelay, resolveTooltipActions } from '../tooltip/tooltip.engine';
+  import {
+    canDismissTooltipOnOutsidePress, getTooltipDelay, resolveTooltipActions
+  } from '../tooltip/tooltip.engine';
   import { hasTooltipSemanticCallbacks, prepareTooltipSemantics } from '../tooltip/tooltip-semantic.engine';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
@@ -260,8 +262,8 @@
     }
 
     dismiss = reason => {
-      if (reason === 'outside' && (options.mask || sourceTrigger)
-        && !clickToHide && !actions.hide.has('touch')) {
+      if (reason === 'outside'
+        && !canDismissTooltipOnOutsidePress(actions.hide, options.mask || actionOverrides)) {
         return;
       }
 

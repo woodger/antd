@@ -49,6 +49,7 @@
     hasTooltipPopupAncestor, useTooltipUnique, type TooltipUniqueOwner
   } from '../tooltip/tooltip-unique.model.svelte';
   import {
+    canDismissTooltipOnOutsidePress,
     getTooltipArrow,
     getTooltipDelay,
     getTooltipPlacementConfig,
@@ -973,8 +974,8 @@
   }
 
   function dismiss(reason: 'escape' | 'outside' | 'trigger') {
-    if (reason === 'outside' && (props.mask || actionOverrides)
-      && !clickToHide && !actions.hide.has('touch')) {
+    if (reason === 'outside'
+      && !canDismissTooltipOnOutsidePress(actions.hide, props.mask || actionOverrides)) {
       return;
     }
 

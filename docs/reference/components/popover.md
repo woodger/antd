@@ -95,6 +95,11 @@ trigger. Clicking outside keeps focus on the selected external
 element. Closing via `bind:open` restores focus if it was
 inside the card.
 
+When focus is the only close action, an outside press that retains focus
+leaves the card open. A blur to an outside control or Escape closes it.
+This applies to Popconfirm and to shared panels.
+[Focus dismissal comparison](../../../tests/reference/ant-design-overlay-focus-dismissal-reference.json)
+
 `unique={true}` joins the nearest Tooltip.UniqueProvider.
 The group moves one `div` and its background between owners.
 The panel retains its dialog role, accessible name, and focus

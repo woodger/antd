@@ -48,6 +48,15 @@ export function resolveTooltipActions(
   return { actions: getTooltipActions(base, showAction, hideAction), direct, overrides };
 }
 
+/** Keeps native dismissal for an empty trigger and checks the close actions for a press. */
+export function canDismissTooltipOnOutsidePress(
+  hide: ReadonlySet<TooltipTrigger | 'touch'>,
+  maskOrActionOverrides: boolean
+) {
+  const nativeEmptyTrigger = hide.size === 0 && !maskOrActionOverrides;
+  return nativeEmptyTrigger || hide.has('click') || hide.has('contextMenu') || hide.has('touch');
+}
+
 /** Selects the override before evaluating the chosen producer. Direct title zero takes priority. */
 export function getTooltipContent(
   title?: TooltipProps['title'],

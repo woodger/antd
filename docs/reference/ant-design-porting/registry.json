@@ -1198,7 +1198,9 @@
             "tests/browser/tooltip/tooltip-actions.spec.ts",
             "tests/package/tooltip/tooltip-actions.ssr.test.ts",
             "docs/reference/components/typography.md",
-            "docs/reference/components/tooltip.md"
+            "docs/reference/components/tooltip.md",
+            "tests/reference/ant-design-overlay-focus-dismissal-reference.json",
+            "tests/browser/popup/overlay-focus-dismissal.spec.ts"
           ],
           "note": "Независимые списки заменяют trigger; undefined возвращает его, [] отключает выбранное направление. FocusDelay/blurDelay задаются в секундах с default 0 независимо от mouse delays; отрицательные значения сохраняют асинхронный timer 0 rc-trigger. Неявный touch добавляется к hover без click отдельно для show/hide; touched подавляет совместимые mouse события до обработанного click. Новые overrides используют исходное outside mousedown/contextmenu только для hide click/contextMenu/touch; Escape сохраняется. Отключённый hide и замена actions не отменяют ожидающий show. 54 официальных UMD-сценария / 310 кадров фиксируют Tooltip и Typography JS ellipsis, raw callbacks и sync timing, controlled owner через getter/setter binding, prop removal, popup hover, disabled visibility и touch. Четыре source cleanup traces закрепляют отсутствие callback после удаления pending/visible focused trigger. Native blur без relatedTarget ждёт microtask для проверки connected/cleanup; blur с relatedTarget сохраняет source sync timing. SSR не запускает DOM/timers, unmount отменяет задержку. Native defaults без новых actions, Svelte binding и существующий popup lifecycle сохраняются; Typography вычисляет disabled по ellipsis. Source motion/UniqueProvider и полный аудит остальных delegated props этим этапом не объявляются завершёнными."
         },
@@ -26682,7 +26684,9 @@
             "tests/browser/fixtures/PopoverActionsFixtures.svelte",
             "tests/browser/popover/popover-actions.spec.ts",
             "tests/package/popover/popover-actions.ssr.test.ts",
-            "docs/reference/components/popover.md"
+            "docs/reference/components/popover.md",
+            "tests/reference/ant-design-overlay-focus-dismissal-reference.json",
+            "tests/browser/popup/overlay-focus-dismissal.spec.ts"
           ],
           "note": "Popover и Popconfirm наследуют независимые show/hide lists: undefined возвращает trigger, [] отключает выбранное направление, включая outside hide; Escape и кнопки подтверждения сохраняются. FocusDelay/blurDelay имеют default 0 в секундах независимо от mouse delays; отрицательные значения сохраняют timer 0. Hover без click добавляет touch отдельно для show/hide; touched подавляет совместимые mouse events. Явные overrides используют window mousedown/contextmenu, не отменяют pending hide при popup focus и допускают hide focus при переходе внутрь popup. Уже запущенный source action переживает замену и удаление overrides. Uncontrolled raw open переживает spread updates, а Popconfirm сохраняет Promise session и прежнюю защиту loading/disabled. Popover.disabled скрывает панель, сохраняя raw open, callbacks и pending events; Popconfirm.disabled сохраняет прежний native contract. 67 UMD-сценариев / 389 кадров фиксируют public callbacks, команды Confirm/Cancel и передачу через AvatarGroup; шесть cleanup traces проверяют unmount с pending/visible focus после 1500ms. Native role/ARIA, binding, возврат фокуса и прежняя интерактивная модель без overrides сохранены. Native blur без relatedTarget ждёт microtask для проверки удаления DOM; Source callbacks с relatedTarget сохраняют sync timing. Controlled owner проверяется через getter/setter binding, обычный open следует Svelte. SSR не запускает DOM/timers. Полный fresh/lifecycle/motion API Popover этим этапом не объявляется завершённым."
         },
@@ -30457,6 +30461,21 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Независимые списки заменяют trigger; undefined возвращает его, [] отключает выбранное направление. FocusDelay/blurDelay задаются в секундах с default 0 независимо от mouse delays; отрицательные значения сохраняют асинхронный timer 0 rc-trigger. Неявный touch добавляется к hover без click отдельно для show/hide; touched подавляет совместимые mouse события до обработанного click. Новые overrides используют исходное outside mousedown/contextmenu только для hide click/contextMenu/touch; Escape сохраняется. Отключённый hide и замена actions не отменяют ожидающий show. 54 официальных UMD-сценария / 310 кадров фиксируют Tooltip и Typography JS ellipsis, raw callbacks и sync timing, controlled owner через getter/setter binding, prop removal, popup hover, disabled visibility и touch. Четыре source cleanup traces закрепляют отсутствие callback после удаления pending/visible focused trigger. Native blur без relatedTarget ждёт microtask для проверки connected/cleanup; blur с relatedTarget сохраняет source sync timing. SSR не запускает DOM/timers, unmount отменяет задержку. Native defaults без новых actions, Svelte binding и существующий popup lifecycle сохраняются; Typography вычисляет disabled по ellipsis. Motion и UniqueProvider описаны отдельными features."
+        },
+        {
+          "id": "focus-outside-dismissal",
+          "title": "Outside press and focus-only overlay dismissal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tooltip/tooltip.engine.ts",
+            "tests/browser/fixtures/ant-design-overlay-focus-dismissal-capture.mjs",
+            "tests/reference/ant-design-overlay-focus-dismissal-reference.json",
+            "tests/browser/popup/overlay-focus-dismissal.spec.ts",
+            "tests/browser/popup/overlay-empty-trigger.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Nine profiles recorded twice with the React 6.6.8 UMD cover local and inherited focus triggers, standalone and shared Tooltip and card panels, and the ellipsis tooltip. A real outside mouse press that retains focus leaves the panel open without a close request. Blur and Escape close it. An already-open Tooltip uses the current hideAction when click dismissal is enabled. The separate empty-trigger tests retain native outside dismissal for programmatic visibility."
         },
         {
           "id": "global-prefix-cls",
@@ -34342,7 +34361,9 @@
             "tests/browser/fixtures/PopoverActionsFixtures.svelte",
             "tests/browser/popover/popover-actions.spec.ts",
             "tests/package/popover/popover-actions.ssr.test.ts",
-            "docs/reference/components/popconfirm.md"
+            "docs/reference/components/popconfirm.md",
+            "tests/reference/ant-design-overlay-focus-dismissal-reference.json",
+            "tests/browser/popup/overlay-focus-dismissal.spec.ts"
           ],
           "note": "Popover и Popconfirm наследуют независимые show/hide lists: undefined возвращает trigger, [] отключает выбранное направление, включая outside hide; Escape и кнопки подтверждения сохраняются. FocusDelay/blurDelay имеют default 0 в секундах независимо от mouse delays; отрицательные значения сохраняют timer 0. Hover без click добавляет touch отдельно для show/hide; touched подавляет совместимые mouse events. Явные overrides используют window mousedown/contextmenu, не отменяют pending hide при popup focus и допускают hide focus при переходе внутрь popup. Уже запущенный source action переживает замену и удаление overrides. Uncontrolled raw open переживает spread updates, а Popconfirm сохраняет Promise session и прежнюю защиту loading/disabled. Popover.disabled скрывает панель, сохраняя raw open, callbacks и pending events; Popconfirm.disabled сохраняет прежний native contract. 67 UMD-сценариев / 389 кадров фиксируют public callbacks, команды Confirm/Cancel и передачу через AvatarGroup; шесть cleanup traces проверяют unmount с pending/visible focus после 1500ms. Native role/ARIA, binding, возврат фокуса и прежняя интерактивная модель без overrides сохранены. Native blur без relatedTarget ждёт microtask для проверки удаления DOM; Source callbacks с relatedTarget сохраняют sync timing. Controlled owner проверяется через getter/setter binding, обычный open следует Svelte. SSR не запускает DOM/timers. Полный fresh/lifecycle/motion API Popover этим этапом не объявляется завершённым."
         },

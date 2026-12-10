@@ -77,9 +77,8 @@ outside dismissal. [Tooltip](tooltip.md#tooltip)
 
 When click is a hide action, pressing the inline mask sends one close
 request for a standalone hint. `maskClosable=false` blocks that dismissal.
-A focus-only hint with a mask or an inherited trigger waits for blur when
-an outside press leaves focus on the text. An inline mask shares the text's
-native focus boundary.
+A focus-only hint waits for blur when an outside press leaves focus on the
+text. An inline mask shares the text's native focus boundary.
 [React comparison](../../../tests/reference/ant-design-typography-tooltip-mask-reference.json)
 
 Copy and edit tooltips inherit the same configuration. Copying, the
