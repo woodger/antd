@@ -17383,6 +17383,19 @@
           "note": "Сохраняется Svelte bind-модель; onChange получает число/массив до bind update, onValueChange после. Range pointer/keyboard публикует дополнительные input/change после DOM update с isTrusted=false. Native inputs/form/label и keyboardable mark buttons заменяют React div/span; typed refs не являются React instance. DOM dir наследуется от существующего Svelte ConfigProvider wrapper; UMD-сверка использует такой же frame dir. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены."
         },
         {
+          "id": "tooltip-host-updates",
+          "title": "Slider tooltip hosts after value and owner updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-slider-tooltip-host-observation.json",
+            "tests/browser/fixtures/ant-design-slider-tooltip-host-capture.mjs",
+            "tests/browser/slider/slider-tooltip-host.spec.ts",
+            "docs/reference/components/slider.md"
+          ],
+          "note": "Two matching React 6.6.8 captures cover 17 profiles at stable and changed hosts. Scalar, pinned range, and active range resolve a stable getter after keyboard, mark, drag, and external value updates. The captures include a constant formatter, rejected controlled value, navigation at a limit, and disabled keyboard navigation. Changing one value in a pinned range updates both hosts. Value completion, controlled visibility, and thumb hover callbacks can mount a destination or remove the original host. A declined Escape with a passive host marker keeps the previous destination. Native reparenting retains panel identity, the draft, and the thumb's accessible description. The verified React bundle remounts the panels. Scalar completion follows the existing native policy for accepted changes."
+        },
+        {
           "id": "range-tooltip",
           "title": "Current SliderTooltipConfig and full upstream Tooltip API",
           "state": "partial",

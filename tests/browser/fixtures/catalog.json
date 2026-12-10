@@ -2478,6 +2478,11 @@
     "root": "slider-tooltip-fixture"
   },
   {
+    "id": "slider-tooltip-host",
+    "module": "./SliderTooltipHostFixture.svelte",
+    "root": "slider-tooltip-host-fixture"
+  },
+  {
     "id": "slider-focus-release",
     "module": "./SliderFocusReleaseFixture.svelte",
     "root": "slider-focus-release-fixture"

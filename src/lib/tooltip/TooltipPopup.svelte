@@ -336,7 +336,15 @@
     for (const key of Object.keys(props) as (keyof TooltipPopupProps)[]) {
       if (key !== 'anchorPoint') void props[key];
     }
+    props.observeContainerInputs?.();
   }, () => anchorPoint);
+
+  $effect(() => props.registerContainerRefresh?.(refreshContainerAfterOwnerUpdate));
+
+  /** Перепроверяет хост отдельной подсказки после обновления разметки владельца. */
+  function refreshContainerAfterOwnerUpdate() {
+    if (!grouped && configuredContainer) portal.refreshAfterOwnerUpdate();
+  }
 
   onMount(() => { mounted = true; });
   onDestroy(() => { if (owner) group?.release(owner); });

@@ -14,10 +14,11 @@
   import type { SliderTooltipConfig, TooltipContent, TooltipPlacement } from '../tooltip/tooltip.types';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
   import { observeSliderHandle, sliderHandleContains } from './slider-handle.dom';
-  import { createSliderTooltipEvents } from './slider-tooltip-events.dom';
+  import { createSliderTooltipEvents, type SliderTooltipHosts } from './slider-tooltip-events.dom';
 
   let {
     options,
+    hosts,
     anchor,
     trigger,
     sliderRoot,
@@ -33,6 +34,7 @@
     onAnchorHoverChange
   }: {
     options?: SliderTooltipConfig | false;
+    hosts: SliderTooltipHosts;
     anchor?: HTMLDivElement;
     trigger?: HTMLInputElement;
     sliderRoot?: HTMLDivElement;
@@ -124,7 +126,11 @@
       return;
     }
     const callback = tooltip?.onOpenChange;
-    callback?.(next);
+    if (callback) {
+      const { refreshAfterOwnerUpdate } = hosts;
+      callback(next);
+      refreshAfterOwnerUpdate();
+    }
   }
 
   // A delayed request stays queued across changes to the listener and visibility owner.
@@ -148,7 +154,7 @@
     root: HTMLDivElement | undefined
   ) {
     const events = createSliderTooltipEvents(
-      input, () => anchor, readTriggerListeners, Boolean(anchorHover)
+      input, () => anchor, readTriggerListeners, Boolean(anchorHover), hosts.refreshAfterOwnerUpdate
     );
     let connected = true;
     let touched = false;
@@ -364,6 +370,7 @@
 </script>
 
 <TooltipPopup title={content} open={panelOpen} {contentAvailable}
+  observeContainerInputs={hosts.observeInputs} registerContainerRefresh={hosts.register}
   {anchor} describe={formatterEnabled ? trigger : undefined} {trigger} {placement}
   {ownerClassName} alignPoint={tooltip?.alignPoint} {anchorPoint}
   outsideEvents={directAction ? 'mouse' : undefined}

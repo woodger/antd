@@ -33,6 +33,7 @@
   import RenderContent from '../RenderContent.svelte';
   import type { SliderRangeProps } from './slider-range.types';
   import SliderTooltip from './SliderTooltip.svelte';
+  import { createSliderTooltipHosts } from './slider-tooltip-events.dom';
   import { createSliderFocusRelease } from './slider-handle.dom';
 
   let { suppliedValue, value = $bindable(), ref = $bindable(), nativeElement = $bindable(), ...props }:
@@ -110,6 +111,12 @@
   let editable = $derived(settings.editable && !disabledState[1]);
   let draggableTrack = $derived(settings.draggableTrack && !disabledState[1] && step !== null);
   let displayed = $derived(active ? sliderRangeCache(raw, cache, editable) : raw);
+  let tooltipHostRevision = $state(0);
+  const tooltipHosts = createSliderTooltipHosts(() => {
+    void raw;
+    void displayed;
+    void tooltipHostRevision;
+  });
   let sorted = $derived([...displayed].sort((a, b) => a - b));
   let included = $derived(props.included ?? true);
   let mergedProps = $derived({
@@ -229,6 +236,7 @@
       notify?.call(props, result);
       if (mounted && index >= 0) dispatchNative('input', index);
     }
+    if (mounted) tooltipHostRevision += 1;
   }
 
   function complete(result: number[], notify: SliderRangeProps['onChangeComplete'], index = -1) {
@@ -237,6 +245,7 @@
 
     locked = false;
     if (index >= 0) dispatchNative('change', index);
+    if (notify) tooltipHosts.refreshAfterOwnerUpdate();
   }
 
   function focusIndex(index: number) {
@@ -264,6 +273,7 @@
 
     const notify = tooltip.onMouseDown;
     withEventCurrentTarget(event, target, native => notify.call(tooltip, native));
+    if (mounted) tooltipHosts.refreshAfterOwnerUpdate();
   }
 
   function start(
@@ -749,6 +759,7 @@
     </div>
     {#if props.tooltip !== false && props.tooltip?.open}
       <SliderTooltip title={formatTooltip(point)} options={props.tooltip} listenToInput
+        hosts={tooltipHosts}
         ownerClassName={`${prefixCls}-tooltip`} ownerDisabled={disabledState[0]}
         open={!disabledState[0] && !draggingDelete}
         anchor={handles[index]} trigger={inputs[index]} sliderRoot={root}
@@ -779,6 +790,7 @@
   {/if}
   {#if props.tooltip === false || !props.tooltip?.open}
     <SliderTooltip title={tooltipTitle} open={tooltipOpen} options={props.tooltip}
+      hosts={tooltipHosts}
       ownerClassName={`${prefixCls}-tooltip`} ownerDisabled={disabledState[0]}
       anchor={handles[tooltipIndex]}
       trigger={inputs[tooltipIndex]}

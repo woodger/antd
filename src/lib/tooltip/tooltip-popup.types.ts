@@ -35,6 +35,10 @@ export interface TooltipPopupProps {
   arrow?: TooltipArrow;
   autoAdjustOverflow?: boolean | AdjustOverflow;
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
+  /** Реактивные входы владельца, которые могут обновить результат поиска хоста. */
+  observeContainerInputs?: () => void;
+  /** Регистрирует панель для обновлений разметки из обработчиков владельца. */
+  registerContainerRefresh?: (refresh: () => void) => () => void;
   semanticProps?: Omit<TooltipProps, 'children'>;
   /** A lazy owner can resolve the callback results before the surface exists. */
   preparedSemantics?: PreparedTooltipSemantics;

@@ -10,12 +10,33 @@ type SelectCallback<T extends Event> = (
   callbacks: PopupTriggerEvents
 ) => ((event: InputEvent<T>) => void) | undefined;
 
+/** Связывает обновления одного Slider с хостами всех его смонтированных подсказок. */
+export function createSliderTooltipHosts(observeInputs: () => void) {
+  const observers = new Set<() => void>();
+
+  /** Хранит обработчик в пределах времени жизни соответствующей панели. */
+  function register(observer: () => void) {
+    observers.add(observer);
+    return () => { observers.delete(observer); };
+  }
+
+  /** Позволяет всем подсказкам увидеть разметку, которую обновил callback владельца. */
+  function refreshAfterOwnerUpdate() {
+    for (const observer of observers) observer();
+  }
+
+  return { observeInputs, register, refreshAfterOwnerUpdate };
+}
+
+export type SliderTooltipHosts = ReturnType<typeof createSliderTooltipHosts>;
+
 /** Tracks compatibility mouse events independently of the Slider's open and drag state. */
 export function createSliderTooltipEvents(
   input: HTMLInputElement,
   readHandle: () => HTMLElement | undefined,
   readListeners: () => PopupTriggerListeners | undefined,
-  fullInput: boolean
+  fullInput: boolean,
+  afterOwnerEvent: () => void
 ) {
   let mouseInside = false;
   let press: { pointerId: number; onHandle: boolean; } | undefined;
@@ -68,9 +89,12 @@ export function createSliderTooltipEvents(
     const callback = select(current.callbacks);
     if (!callback) return undefined;
 
-    return () => withEventCurrentTarget(event, input, native => {
-      callback.call(current.receiver, native);
-    });
+    return () => {
+      withEventCurrentTarget(event, input, native => {
+        callback.call(current.receiver, native);
+      });
+      afterOwnerEvent();
+    };
   }
 
   /** Delivers a changed mouse boundary, including movement from the track onto a single thumb. */

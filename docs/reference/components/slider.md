@@ -445,8 +445,20 @@ formatter, native popover, and input description. The container
 resolves from `tooltip.getPopupContainer`, then
 `ConfigProvider.getPopupContainer`, then
 `tooltip.getTooltipContainer`. The local getters go inside
-`tooltip` for both single and range modes. The rest of
-`SliderTooltipProps` remains in the migration audit.
+`tooltip` for both single and range modes.
+
+A value update or an enabled navigation request resolves the
+containers for the mounted thumb tooltips. This includes an unchanged
+formatter result, a request at a limit, and a value declined by a
+controlled owner. In pinned range mode both tooltips resolve their
+containers when one thumb changes. A value completion, visibility
+request, or trigger callback can move the tooltips by updating the
+owner's DOM. Retargeting moves the native panels with their contents
+and keeps the thumb's focus and tooltip description.
+[React measurements](../../../tests/reference/ant-design-slider-tooltip-host-observation.json) ·
+[Browser comparison](../../../tests/browser/slider/slider-tooltip-host.spec.ts)
+
+The rest of `SliderTooltipProps` remains in the migration audit.
 [Slider coverage](../ant-design-porting/status.md)
 
 Local `prefixCls` changes BEM classes for both modes, tracks,

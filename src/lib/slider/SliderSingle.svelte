@@ -31,6 +31,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import SliderTooltip from './SliderTooltip.svelte';
+  import { createSliderTooltipHosts } from './slider-tooltip-events.dom';
   import { createSliderFocusRelease } from './slider-handle.dom';
 
   interface Interaction {
@@ -166,6 +167,12 @@
     disabled: false
   }));
   let resolvedValue = $derived(formatValue(valueState.value));
+  let tooltipHostRevision = $state(0);
+  const tooltipHosts = createSliderTooltipHosts(() => {
+    void valueState.value;
+    void resolvedValue;
+    void tooltipHostRevision;
+  });
   let mergedDisabled = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
@@ -347,12 +354,20 @@
 
     cancelInteraction();
 
-    if (notify)
-      onChangeComplete?.(next);
+    if (notify) notifyCompletion(next, onChangeComplete);
+  }
+
+  function notifyCompletion(next: number, notify: SliderSingleProps['onChangeComplete']) {
+    if (!notify) return;
+
+    notify(next);
+    if (!destroyed) tooltipHosts.refreshAfterOwnerUpdate();
   }
 
   function publish(next: number) {
     if (next === resolvedValue) {
+      // rc-slider обновляет подсказку и при попытке шага на границе диапазона.
+      if (!destroyed) tooltipHostRevision += 1;
       return;
     }
 
@@ -380,6 +395,8 @@
         active.pendingValue = undefined;
       }
     }
+
+    if (!destroyed) tooltipHostRevision += 1;
   }
 
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -568,7 +585,7 @@
     const mark = begin('native');
     publish(next);
     if (interaction === mark) cancelInteraction();
-    notify?.(next);
+    notifyCompletion(next, notify);
   }
 </script>
 
@@ -755,6 +772,7 @@
     </div>
   {/if}
   <SliderTooltip title={tooltipTitle} requestTitle={resolvedDisabled ? '' : tooltipContent}
+    hosts={tooltipHosts}
     open={tooltipOpen} ownerDisabled={resolvedDisabled}
     options={tooltip} anchor={handle} trigger={control} placement={tooltipPlacement}
     ownerClassName={`${prefix}-tooltip`} listenToInput
