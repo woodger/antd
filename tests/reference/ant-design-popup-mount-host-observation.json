@@ -695,6 +695,198 @@
       ],
       "releasesWhileMounted": 0,
       "releasesAfterRemoval": 1
+    },
+    {
+      "family": "message",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "message",
+      "start": "ready",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "message",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "message",
+      "start": "bound-open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "message",
+      "start": "bound-requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "message",
+      "start": "provider-requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "message",
+      "start": "fallback-requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "message",
+      "start": "body-fallback",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "notification",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "notification",
+      "start": "ready",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "notification",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "notification",
+      "start": "bound-open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "notification",
+      "start": "bound-requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "notification",
+      "start": "provider-requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "notification",
+      "start": "fallback-requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "notification",
+      "start": "body-fallback",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
     }
   ]
 }

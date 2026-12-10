@@ -181,6 +181,13 @@ container recreates the lists and preserves the queue and timers.
 `rtl` overrides provider direction. `onAllRemoved` runs once the
 final card finishes exiting and the queue is empty.
 
+On the first client render, authored content mounts in the resolved
+container. The holder waits for hosts that appear in the same update
+as `open()`. During hydration it keeps the server-rendered nodes and
+moves the surface once the destination is ready, including when the
+getter is only configured in the browser.
+[First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json)
+
 Opening, updating, or closing a notification programmatically resolves
 the getter again. A stable getter can return a node that appeared after
 the holder mounted. If a close moves the surface, Svelte still reports

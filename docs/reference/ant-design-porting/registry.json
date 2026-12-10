@@ -32776,9 +32776,12 @@
             "tests/package/message/message-api.ssr.test.ts",
             "tests/browser/notice/notice-container-refresh.spec.ts",
             "tests/browser/fixtures/ant-design-notice-container-refresh-capture.mjs",
-            "tests/reference/ant-design-notice-container-refresh-observation.json"
+            "tests/reference/ant-design-notice-container-refresh-observation.json",
+            "tests/browser/popup/popup-mount-host.spec.ts",
+            "tests/browser/fixtures/ant-design-popup-mount-host-capture.mjs",
+            "tests/reference/ant-design-popup-mount-host-observation.json"
           ],
-          "note": "Проверены RTL, top=0, порядок свежих сообщений, getContainer без аргументов и fallback к getPopupContainer, смена цели с сохранением очереди и внешнего фокуса, свёрнутый и раскрытый стек, именованное движение и отключение пустым transitionName. Без getter используется прежний inline-контекст holder и viewport нативного popover. Размеры и события измеряются после показа в браузере. The Message and Notification holders re-resolve stable getters on open, update and programmatic close. A changed destination remounts the surface and keeps existing entries and outside focus. Native onClose still runs once when destruction also changes the target. The pinned React observations omit it in this case."
+          "note": "Проверены RTL, top=0, порядок свежих сообщений, getContainer без аргументов и fallback к getPopupContainer, смена цели с сохранением очереди и внешнего фокуса, свёрнутый и раскрытый стек, именованное движение и отключение пустым transitionName. Без getter используется прежний inline-контекст holder и viewport нативного popover. Размеры и события измеряются после показа в браузере. The Message and Notification holders re-resolve stable getters on open, update and programmatic close. A changed destination remounts the surface and keeps existing entries and outside focus. Native onClose still runs once when destruction also changes the target. The pinned React observations omit it in this case. The first client mount uses the resolved host, including a host created by the opening update. Browser tests compare form ownership and cleanup with two captures of the pinned UMD and verify that hydration retains the server-rendered controls."
         },
         {
           "id": "source-programmatic-completion",
@@ -33721,9 +33724,12 @@
             "tests/package/notification/notification-api.ssr.test.ts",
             "tests/browser/notice/notice-container-refresh.spec.ts",
             "tests/browser/fixtures/ant-design-notice-container-refresh-capture.mjs",
-            "tests/reference/ant-design-notice-container-refresh-observation.json"
+            "tests/reference/ant-design-notice-container-refresh-observation.json",
+            "tests/browser/popup/popup-mount-host.spec.ts",
+            "tests/browser/fixtures/ant-design-popup-mount-host-capture.mjs",
+            "tests/reference/ant-design-popup-mount-host-observation.json"
           ],
-          "note": "Восемь профилей официального UMD 6.6.8 повторены дважды. Одиннадцать семантических слотов, callbacks props, приоритет ConfigProvider.notification, holder и записи, root props и native onClick. CloseIcon, aria-label и порядок closable.onClose/onClose. Portal и fallback без аргументов, смена контейнера без потери внешнего focus/selection, top/bottom=0, RTL, новые App defaults и onAllRemoved. Стек по умолчанию включён с порогом три, свёрнутая и раскрытая раскладки сверены по исходным координатам. Клавиатурный фокус раскрывает стек Svelte; hover-пауза ограничена placement. Нативный progress читает оставшееся время той же очереди, следует паузам, поддерживает progressBg и индивидуальный showProgress=false. CSS-объекты проверены на всех слотах в двух прогонах 6.6.8. Обновление по ключу сохраняет редактор, выделение и фокус. SSR и браузер проверяют стили поверхности, списка и записи. The Message and Notification holders re-resolve stable getters on open, update and programmatic close. A changed destination remounts the surface and keeps existing entries and outside focus. Native onClose still runs once when destruction also changes the target. The pinned React observations omit it in this case."
+          "note": "Восемь профилей официального UMD 6.6.8 повторены дважды. Одиннадцать семантических слотов, callbacks props, приоритет ConfigProvider.notification, holder и записи, root props и native onClick. CloseIcon, aria-label и порядок closable.onClose/onClose. Portal и fallback без аргументов, смена контейнера без потери внешнего focus/selection, top/bottom=0, RTL, новые App defaults и onAllRemoved. Стек по умолчанию включён с порогом три, свёрнутая и раскрытая раскладки сверены по исходным координатам. Клавиатурный фокус раскрывает стек Svelte; hover-пауза ограничена placement. Нативный progress читает оставшееся время той же очереди, следует паузам, поддерживает progressBg и индивидуальный showProgress=false. CSS-объекты проверены на всех слотах в двух прогонах 6.6.8. Обновление по ключу сохраняет редактор, выделение и фокус. SSR и браузер проверяют стили поверхности, списка и записи. The Message and Notification holders re-resolve stable getters on open, update and programmatic close. A changed destination remounts the surface and keeps existing entries and outside focus. Native onClose still runs once when destruction also changes the target. The pinned React observations omit it in this case. The first client mount uses the resolved host, including a host created by the opening update. Browser tests compare form ownership and cleanup with two captures of the pinned UMD and verify that hydration retains the server-rendered controls."
         },
         {
           "id": "source-notification-fifo-close",

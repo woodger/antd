@@ -145,6 +145,13 @@ getters are absent, the surface stays in the holder's DOM context.
 Changing the target recreates the surface and preserves the queue,
 handles, deadlines, and focus outside it.
 
+On the first client render, authored content mounts in the resolved
+container. The holder waits for hosts that appear in the same update
+as `open()`. During hydration it keeps the server-rendered nodes and
+moves the surface once the destination is ready, including when the
+getter is only configured in the browser.
+[First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json)
+
 Opening, updating, or closing a message programmatically resolves the
 getter again. A stable getter can return a node that appeared after
 the holder mounted. If a close moves the surface, Svelte still reports

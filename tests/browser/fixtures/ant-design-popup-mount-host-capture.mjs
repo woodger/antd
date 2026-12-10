@@ -26,6 +26,12 @@ for (const [family, extra] of [
 for (const family of ['color-picker', 'tour', 'tabs-more']) {
   profiles.push({ family, start: 'bound-open' }, { family, start: 'bound-requested' });
 }
+for (const family of ['message', 'notification']) {
+  for (const start of ['open', 'ready', 'requested', 'bound-open', 'bound-requested',
+    'provider-requested', 'fallback-requested', 'body-fallback']) {
+    profiles.push({ family, start });
+  }
+}
 
 /** Renders a verified React release and exposes the same host and unmount actions as the fixture. */
 async function mount(page, scripts, profile) {
@@ -66,22 +72,44 @@ async function mount(page, scripts, profile) {
       return h('input', { id: 'mount-draft', 'aria-label': 'Popup draft', defaultValue: 'Initial draft', ref });
     }
 
+    /** Publishes through the actual hook holder after its ref is connected. */
+    function Notice({ getContainer, initiallyOpen, register }) {
+      const [api, holder] = family === 'message'
+        ? antd.message.useMessage({ getContainer })
+        : antd.notification.useNotification({ getContainer });
+
+      useLayoutEffect(() => {
+        function publish() {
+          const options = { key: 'mount', duration: 0 };
+          if (family === 'message') api.open({ ...options, content: h(Content) });
+          else api.open({ ...options, title: 'Notice', description: h(Content) });
+        }
+
+        register.current = publish;
+        if (initiallyOpen) publish();
+      }, [api, initiallyOpen, register]);
+
+      return holder;
+    }
+
     function Owner() {
       const [open, setOpen] = useState(
         start === 'open' || start === 'default' || start === 'inline' || start === 'bound-open'
       );
       const [active, setActive] = useState(true);
       const destination = useRef();
+      const notice = useRef();
       const lookupBound = React.useCallback(anchor => destination.current
         ?? anchor?.ownerDocument.body ?? document.body, []);
       const forceRender = start === 'forced' || start === 'forced-zero';
       const hostPresent = forceRender || start === 'ready' || start === 'zero-ready'
-        || open && start !== 'default' && start !== 'inline';
+        || open && start !== 'default' && start !== 'inline' && start !== 'body-fallback';
       const zeroArity = start === 'forced-zero' || start === 'zero' || start === 'zero-ready';
       const bound = start === 'bound-open' || start === 'bound-requested';
       const lookupHost = bound ? lookupBound : lookup;
       const popupHostGetter = start === 'default' ? undefined : zeroArity ? lookupDocument : lookupHost;
       const anchor = h('button', { id: 'mount-trigger', type: 'button' }, 'Popup trigger');
+      let getPopupContainer = family === 'popover' ? lookup : undefined;
       let control;
       if (family === 'popover') {
         control = h(antd.Popover, {
@@ -141,6 +169,25 @@ async function mount(page, scripts, profile) {
           more: { visible: open, forceRender, getPopupContainer: popupHostGetter,
             popupRender: () => h(Content) } }));
       }
+      else if (family === 'message' || family === 'notification') {
+        function lookupNotice(...args) {
+          if (args.length) throw new Error('Notice getters must receive no arguments');
+          return bound ? destination.current : document.getElementById('mount-destination');
+        }
+
+        function emptyHost(...args) {
+          if (args.length) throw new Error('Notice getters must receive no arguments');
+          return null;
+        }
+
+        const fromProvider = start === 'provider-requested';
+        const fallback = start === 'fallback-requested';
+        const getContainer = fromProvider ? undefined
+          : fallback || start === 'body-fallback' ? emptyHost : lookupNotice;
+        if (fromProvider || fallback) getPopupContainer = lookupNotice;
+        control = h(Notice, { getContainer, initiallyOpen: start === 'open' || start === 'bound-open',
+          register: notice });
+      }
       else {
         const components = family === 'select-root'
           ? { root: h('div', { style: { width: 180, height: 32 } }) } : undefined;
@@ -148,11 +195,15 @@ async function mount(page, scripts, profile) {
           popupRender: () => h(Content) });
       }
 
+      function show() {
+        setOpen(true);
+        notice.current?.();
+      }
       return h(React.Fragment, null,
         h('output', { id: 'mount-log', 'data-releases': '0' }, '[]'),
-        h('button', { id: 'mount-open', type: 'button', onClick: () => setOpen(true) }, 'Open popup'),
+        h('button', { id: 'mount-open', type: 'button', onClick: show }, 'Open popup'),
         h('button', { id: 'mount-remove', type: 'button', onClick: () => setActive(false) }, 'Remove popup'),
-        h(antd.ConfigProvider, { theme, getPopupContainer: family === 'popover' ? lookup : undefined },
+        h(antd.ConfigProvider, { theme, getPopupContainer },
           h('form', { id: 'mount-source-form' }, active ? control : null),
           hostPresent && h('div', { id: 'mount-destination', 'data-mount-host': '', ref: destination })));
     }
@@ -181,14 +232,16 @@ async function capture(browser, scripts, profile) {
       assert.equal(await field.count(), 0);
       await page.locator('textarea').pressSequentially('@o');
     }
-    else if (['requested', 'ready', 'bound-requested'].includes(profile.start)) {
+    else if (profile.start.endsWith('requested') || ['ready', 'body-fallback'].includes(profile.start)) {
       assert.equal(await field.count(), 0);
       await page.locator('#mount-open').evaluate(button => button.click());
     }
 
     let destination = page.locator('#mount-destination #mount-draft');
     if (profile.family === 'tooltip-unique') destination = field;
-    else if (profile.start === 'default') destination = page.locator('body > :not(main) #mount-draft');
+    else if (profile.start === 'default' || profile.start === 'body-fallback') {
+      destination = page.locator('body > :not(main) #mount-draft');
+    }
     else if (profile.start === 'inline') destination = page.locator('#mount-source-form #mount-draft');
     const forced = profile.start === 'forced' || profile.start === 'forced-zero';
     await destination.waitFor({ state: forced ? 'attached' : 'visible' });

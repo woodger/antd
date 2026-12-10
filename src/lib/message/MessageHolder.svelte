@@ -37,6 +37,7 @@
   let anchor = $state<HTMLSpanElement>();
   let surface = $state<HTMLDivElement>();
   let notices = $derived(runtime.notices);
+  let hasNotices = $derived(notices.length > 0);
   let top = $derived(options.top ?? 8);
   let rtl = $derived(options.rtl ?? config.direction === 'rtl');
   let appearance = $derived(resolveMessageHolder(options, config.message));
@@ -70,6 +71,8 @@
   const container = createNoticeContainer(
     () => anchor,
     () => ({
+      owner: runtime,
+      hasNotices,
       getContainer: options.getContainer,
       getPopupContainer: config.getPopupContainer,
       commandRevision: runtime.commandRevision
@@ -205,7 +208,8 @@
 
 <span bind:this={anchor} class="ant-message-anchor" aria-hidden="true" {@attach connectHost}></span>
 {#key message}
-  {#if notices.length}
+  {@render container.hydrationMarker?.()}
+  {#if hasNotices && container.ready}
     {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`message-prefix:${componentPrefix}:${rootPrefix}`} />{/if}
     {#key container.key}
     <div bind:this={surface}
@@ -220,7 +224,7 @@
         hovering && `${componentPrefix}-list-hovered`,
         appearance.classes.list,
         className
-      ]} style={untrack(() => rootStyle)} {@attach connectRootStyle}>
+      ]} style={untrack(() => rootStyle)} {...container.portalAttributes} {@attach connectRootStyle}>
       <div
         data-ant-message-content
         data-ant-message-stack={stack || undefined}
