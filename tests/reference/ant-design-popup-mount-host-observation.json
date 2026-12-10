@@ -335,6 +335,110 @@
       ],
       "releasesWhileMounted": 0,
       "releasesAfterRemoval": 1
+    },
+    {
+      "family": "menu",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "menu",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "menu",
+      "start": "forced",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "menu",
+      "start": "forced-zero",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "mentions",
+      "start": "ready",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "mentions",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "mentions",
+      "start": "zero",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "mentions",
+      "start": "zero-ready",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
     }
   ]
 }

@@ -115,7 +115,9 @@
   let title = $state<HTMLButtonElement>();
   let popup = $state<HTMLDivElement>();
   let positionConnection: PopupConnection | undefined;
-  let initialPopupContainer = $state<HTMLElement | ShadowRoot>();
+  const firstPopupKey = Symbol();
+  let firstPopupHost = $state<HTMLElement | ShadowRoot>();
+  let inlinePopup: HTMLElement | undefined;
   let disclosureRevision = $state(0);
   let requestedAtResolution = false;
   let titlePoint = $state.raw<PopupPoint>();
@@ -229,16 +231,6 @@
   function resolveContainer(trigger?: HTMLElement) {
     return context.getPopupContainer!(trigger!);
   }
-  $effect.pre(() => {
-    const getter = context.getPopupContainer;
-    if (!getter || inactive) {
-      initialPopupContainer = undefined;
-    }
-    // A regular Menu opens Trigger after RAF. forceRender allows the first value to be undefined.
-    else if (ownerVisible && context.forceRender && !title && !getter.length) {
-      initialPopupContainer = resolveContainer(undefined);
-    }
-  });
   const portal = createPopupContainer(() => ({
     open: ownerVisible && !inactive && (popupPresented || context.forceRender),
     rendered: popupRendered,
@@ -258,10 +250,28 @@
       void disclosureRevision;
     }
   }, () => titlePoint);
-  const popupContainer = $derived(portal.getTarget() ?? initialPopupContainer);
+  const popupPortalAttributes = portal.prepareAttributes();
+  const popupContainer = $derived(portal.getTarget());
+  const popupKey = $derived(popupContainer === firstPopupHost ? firstPopupKey : popupContainer);
+
+  $effect.pre(() => {
+    const getter = context.getPopupContainer;
+    if (!getter || inactive) {
+      portal.setInitialTarget();
+    }
+    // A regular Menu opens Trigger after RAF. forceRender allows the first value to be undefined.
+    else if (ownerVisible && context.forceRender && !title && !getter.length) {
+      portal.setInitialTarget(resolveContainer(undefined));
+    }
+  });
 
   /** Сбрасывает кеш закрытой панели, когда портал пересоздаёт содержимое в другом хосте. */
   function reconcilePopupCache(target: typeof popupContainer, previous: typeof popupContainer) {
+    // Первая готовая цель принимает уже созданную оболочку, в том числе при гидратации.
+    if (target && !previous && !firstPopupHost && !inlinePopup && !portal.hasInitialTarget()) {
+      firstPopupHost = target;
+    }
+
     const wasRequested = requestedAtResolution;
     requestedAtResolution = popupRequested;
 
@@ -429,6 +439,7 @@
   }
 
   function connectEvents(element: HTMLElement) {
+    if (untrack(() => !context.getPopupContainer || !ownerVisible)) inlinePopup = element;
     const disconnectOwner = dropdown?.registerPopup(element) ?? context.registerPopup?.(element);
     const keyboard = on(element, 'keydown', event => {
       const root = context.nativeElement;
@@ -443,6 +454,7 @@
     // Svelte calls delegated child handlers inside the ShadowRoot first and preserves domEvent.target.
     const click = on(element, 'click', () => {});
     return () => {
+      if (inlinePopup === element) inlinePopup = undefined;
       disconnectOwner?.();
       keyboard();
       click();
@@ -523,6 +535,14 @@
       if (positionConnection === connection) positionConnection = undefined;
       connection();
     };
+  });
+  $effect(() => {
+    if (context.parentPopupShown) {
+      // Панель, измеренная до открытия родителя, должна стать доступной до восстановления фокуса.
+      untrack(() => {
+        if (!shown) positionConnection?.align();
+      });
+    }
   });
   $effect(() => {
     if (!ownerVisible || blocked || context.locked || context.mode === 'inline'
@@ -696,7 +716,7 @@
     <MenuInlineSubMenu {entry} {theme} id={popupId} style={nestedStyle} open={opened} />
   {/if}
   {#if popupRendered}
-    {#key popupContainer}
+    {#key popupKey}
       <div data-ant-menu-prefix={dropdown ? undefined : context.prefixCls}
         data-ant-menu-root-prefix={dropdown ? undefined : context.rootPrefixCls}
         data-ant-menu-icon-prefix={dropdown ? undefined : context.iconPrefixCls}
@@ -706,7 +726,8 @@
         data-ant-dropdown-source-theme={dropdown?.sourceTheme || undefined}
         data-menu-popup-path={popupPath} id={popupRender && !context.exiting ? surfaceId : undefined}
         data-ant-menu-motion={context.rootPrefixCls}
-        bind:this={popup} role="presentation" popover="manual" onclick={notifyPopupClick}
+        {...popupPortalAttributes} bind:this={popup} role="presentation" popover="manual"
+        onclick={notifyPopupClick}
         hidden={!popupPresented || !shown}
         inert={popupLeaving || context.locked || undefined}
         aria-hidden={popupLeaving || context.locked || undefined}
@@ -733,7 +754,7 @@
         {@attach portal}
         {@attach connectPopupStyle}
         {@attach connectEvents}>
-        <MenuPopupContent {entry} {theme} {popupRender} isInlineCopy={inlineCopy}
+        <MenuPopupContent {entry} {theme} {popupRender} {shown} isInlineCopy={inlineCopy}
           mode={inlineCopy ? 'inline' : effectivePopupMode} leaving={popupLeaving}
           id={popupLeaving && popupMode === 'inline' ? undefined
             : inlineCopy && popupRender ? `${surfaceId}-list` : popupId}

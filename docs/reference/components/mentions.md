@@ -151,6 +151,12 @@ with a parameter waits for that DOM ref, as in rc-trigger. Without a
 getter, native placement applies. SSR does not call it. The consumer
 provides ShadowRoot styles.
 
+Popup attachments run in the resolved container. A parameterless
+getter can return `body` before the owner mounts the custom host during
+search. When the prefix resolves the custom host, the content is
+mounted there again. A getter that waits for the prefix mounts directly
+in the custom host. [First mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts)
+
 Updating options while suggestions are open resolves their container again.
 If the target changes, the popup is recreated and the textarea keeps its
 value, caret and focus.

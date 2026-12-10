@@ -235,7 +235,7 @@
   let popup = $state<HTMLDivElement>();
   let listboxes = $state.raw<readonly MentionsListboxRef[]>([]);
   let baseMenuIdClaimed = false;
-  let popupContainer = $state<HTMLElement | ShadowRoot>();
+  let retainedPopupContainer = $state<HTMLElement | ShadowRoot>();
   let popupConnection: PopupConnection | undefined;
   let alignedPlacement = $state<string>();
   const popupShown = $derived(visible && shown);
@@ -338,18 +338,6 @@
       getPopupContainer;
     return getter ? (trigger?: HTMLElement) => getter(trigger) : undefined;
   });
-  $effect.pre(() => {
-    const open = visible;
-    const getter = readPopupContainer;
-    if (!getter) {
-      popupContainer = undefined;
-    }
-    else if (open && !containerOpen && getPopupContainer?.length === 0) {
-      // Getter нулевой арности получает undefined до появления элемента префикса.
-      popupContainer = getter();
-    }
-    containerOpen = open;
-  });
   const portal = createPopupContainer(() => ({
     open: visible,
     rendered: renderPopup,
@@ -357,7 +345,7 @@
     getPopupContainer: visible ? readPopupContainer : undefined,
     onContainerResolved(target) {
       // Ключ меняется после подтверждения хоста. Скрытая оболочка сохраняет прежний ключ.
-      if (target !== undefined) popupContainer = target;
+      if (target !== undefined) retainedPopupContainer = target;
     },
     get themeStyle() { return serializeInlineStyleLayers(popupLayers); }
   }), () => {
@@ -368,6 +356,24 @@
     void token;
     void location;
     void active;
+  });
+  const popupPortalAttributes = portal.prepareAttributes();
+  const popupContainer = $derived(portal.getTarget() ?? retainedPopupContainer);
+  const popupContentReady = $derived(!visible || !readPopupContainer || portal.getTarget() !== undefined);
+
+  $effect.pre(() => {
+    const open = visible;
+    const getter = readPopupContainer;
+    if (!open || !getter) {
+      portal.setInitialTarget();
+      if (!getter) retainedPopupContainer = undefined;
+    }
+    else if (!containerOpen && getPopupContainer?.length === 0) {
+      // Getter нулевой арности получает undefined до появления элемента префикса.
+      const fallback = untrack(() => root?.ownerDocument.body);
+      portal.setInitialTarget(getter() ?? fallback);
+    }
+    containerOpen = open;
   });
   let measure: ReturnType<typeof connectMentionsMeasure> | undefined;
   let blurTimer: ReturnType<typeof setTimeout> | undefined;
@@ -1018,7 +1024,7 @@
   {#key popupContainer}
     {#if renderPopup}
       {@const initialPopupStyle = untrack(popupStyle.initialStyle)}
-      <div {...prefixAttributes} bind:this={popup} popover="manual" hidden={!popupShown}
+      <div {...prefixAttributes} {...popupPortalAttributes} bind:this={popup} popover="manual" hidden={!popupShown}
         onclick={notifyPopupClick}
         class={['popup', `${componentPrefix}-dropdown ant-mentions-css-var`,
           componentTheme.className, semantics.classes.popup, popupClassName, rootClassName,
@@ -1027,9 +1033,11 @@
         style={initialPopupStyle} {@attach popupStyle.attach}
         dir={config.direction} {@attach portal}
         onanimationend={popupMotion.end} ontransitionend={popupMotion.end}>
-        {#if popupRender}
-          {#if visible}<MentionsPopupContent {popupRender} {menu} info={menuInfo} />{/if}
-        {:else}{@render menu()}{/if}
+        {#if popupContentReady}
+          {#if popupRender}
+            {#if visible}<MentionsPopupContent {popupRender} {menu} info={menuInfo} />{/if}
+          {:else}{@render menu()}{/if}
+        {/if}
       </div>
     {/if}
   {/key}

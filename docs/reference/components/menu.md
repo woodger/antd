@@ -445,12 +445,15 @@ passes a `div`. Without a getter, native placement applies.
 Ordinary inline lists skip the getter. With `forceSubMenuRender`
 and a getter, hidden popup copies of inline submenus are also
 created without replacing main list refs. A getter declaring a
-parameter waits for the DOM title. With forced rendering, a
-zero-arity getter can first receive `undefined`. SSR skips the
-getter. A new function returning the same container preserves
-DOM, drafts, selection, and focus. An open submenu resolves the
-container again when its items, active item, or branch hover change,
-and when the branch receives a disclosure request. This includes
+parameter waits for the DOM title. The first popup attachments run
+inside the resolved container. With forced rendering, a zero-arity
+getter can first receive `undefined`. If that call returns `body`
+and the trigger later resolves a different host, content mounts in
+each host in order. SSR skips the getter. A new function returning
+the same container preserves DOM, drafts, selection, and focus.
+An open submenu resolves the container again when its items,
+active item, or branch hover change, and when the branch receives
+a disclosure request. This includes
 requests to close a submenu the owner keeps open through `openKeys`.
 Changing the open keys refreshes every mounted branch, including
 siblings and retained hidden panels. Title and item hover handlers
@@ -474,6 +477,7 @@ Moved submenus retain keyboard behavior, hover delays, callbacks,
 and theme variables.
 The consumer supplies styles in ShadowRoot. Comparisons include
 ordinary and overflow submenus in `?fixture=menu-container`.
+[First mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
 [React 6.6.8 measurements](../../../tests/reference/ant-design-popup-owner-update-observation.json) ·
 [Browser comparison](../../../tests/browser/popup/popup-owner-update.spec.ts) ·
 [Title and focus comparison](../../../tests/browser/menu/submenu-gesture-container.spec.ts) ·

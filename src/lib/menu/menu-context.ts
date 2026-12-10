@@ -30,6 +30,7 @@ export interface MenuContext {
   readonly motionReady: boolean;
   readonly motionEnabled: boolean;
   readonly locked: boolean;
+  readonly parentPopupShown?: boolean;
   /** The outgoing surface gives DOM-ID a new copy of the same lines. */
   readonly exiting: boolean;
   readonly componentTheme: {

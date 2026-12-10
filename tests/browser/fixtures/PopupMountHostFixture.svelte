@@ -1,7 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    AutoComplete, Cascader, ConfigProvider, Dropdown, Popover, Select, Tooltip, TreeSelect,
+    AutoComplete, Cascader, ConfigProvider, Dropdown, Mentions, Menu, Popover, Select, Tooltip,
+    TreeSelect,
     type TreeSelectRootContext
   } from '@woodger/antd';
 
@@ -12,8 +13,12 @@
   } = $props();
   let open = $state(untrack(() => start === 'open'));
   let active = $state(true);
-  const forced = $derived(start === 'forced');
+  const forced = $derived(start === 'forced' || start === 'forced-zero');
+  const hostPresent = $derived(open || forced || start === 'ready' || start === 'zero-ready');
+  const zeroArity = $derived(start === 'forced-zero' || start === 'zero' || start === 'zero-ready');
+  const popupHostGetter = $derived(zeroArity ? lookupDocument : lookup);
   const options = [{ key: 'one', value: 'one', label: 'One' }];
+  const menuItems = [{ key: 'branch', label: 'Branch', children: [{ key: 'one', label: 'One' }] }];
   const treeData = [{ value: 'one', title: 'One' }];
   const theme = { token: { motion: false } };
   const components = $derived(family === 'select-root'
@@ -28,6 +33,16 @@
 
     const document = anchor.ownerDocument;
     return document.getElementById('mount-destination') ?? document.body;
+  }
+
+  /** Resolves the host from the document when the component calls the getter without a trigger. */
+  function lookupDocument() {
+    return document.getElementById('mount-destination') ?? document.body;
+  }
+
+  /** Commits a new host with the open request or the first mention search. */
+  function showPopup() {
+    open = true;
   }
 
   /** Reads the actual DOM and form owner during mount, before any later layout update. */
@@ -60,7 +75,7 @@
 
 <section id="popup-mount-host-fixture" style="margin: 100px">
   <output id="mount-log" data-releases="0">[]</output>
-  <button id="mount-open" type="button" onclick={() => open = true}>Open popup</button>
+  <button id="mount-open" type="button" onclick={showPopup}>Open popup</button>
   <button id="mount-remove" type="button" onclick={() => active = false}>Remove popup</button>
   <ConfigProvider {theme} getPopupContainer={family === 'popover' ? lookup : undefined}>
     <form id="mount-source-form">
@@ -83,12 +98,18 @@
           {@render tooltip()}
         {:else if family === 'tooltip-unique'}
           <Tooltip.UniqueProvider>{@render tooltip()}</Tooltip.UniqueProvider>
+        {:else if family === 'menu'}
+          <Menu mode="vertical" items={menuItems} openKeys={open ? ['branch'] : []}
+            forceSubMenuRender={forced} getPopupContainer={popupHostGetter} popupRender={content} />
+        {:else if family === 'mentions'}
+          <Mentions {options} getPopupContainer={popupHostGetter} popupRender={content}
+            onSearch={showPopup} />
         {:else}
           <Select {open} getPopupContainer={lookup} {options} {components} popupRender={() => content} />
         {/if}
       {/if}
     </form>
-    {#if open || forced}<div id="mount-destination" data-mount-host></div>{/if}
+    {#if hostPresent}<div id="mount-destination" data-mount-host></div>{/if}
   </ConfigProvider>
 </section>
 

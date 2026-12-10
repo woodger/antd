@@ -14,6 +14,10 @@ const profiles = families.flatMap(family => {
   const starts = forcedFamilies.has(family) ? ['open', 'requested', 'forced'] : ['open', 'requested'];
   return starts.map(start => ({ family, start }));
 });
+profiles.push(
+  ...['open', 'requested', 'forced', 'forced-zero'].map(start => ({ family: 'menu', start })),
+  ...['ready', 'requested', 'zero', 'zero-ready'].map(start => ({ family: 'mentions', start }))
+);
 
 /** Renders a verified React release and exposes the same host and unmount actions as the fixture. */
 async function mount(page, scripts, profile) {
@@ -34,6 +38,10 @@ async function mount(page, scripts, profile) {
       return document.getElementById('mount-destination') ?? document.body;
     }
 
+    function lookupDocument() {
+      return document.getElementById('mount-destination') ?? document.body;
+    }
+
     function Content() {
       const ref = useRef();
       useLayoutEffect(() => {
@@ -51,7 +59,10 @@ async function mount(page, scripts, profile) {
     function Owner() {
       const [open, setOpen] = useState(start === 'open');
       const [active, setActive] = useState(true);
-      const forceRender = start === 'forced';
+      const forceRender = start === 'forced' || start === 'forced-zero';
+      const hostPresent = open || forceRender || start === 'ready' || start === 'zero-ready';
+      const zeroArity = start === 'forced-zero' || start === 'zero' || start === 'zero-ready';
+      const popupHostGetter = zeroArity ? lookupDocument : lookup;
       const anchor = h('button', { id: 'mount-trigger', type: 'button' }, 'Popup trigger');
       let control;
       if (family === 'popover') {
@@ -83,6 +94,15 @@ async function mount(page, scripts, profile) {
           forceRender, destroyOnHidden: start === 'requested', title: h(Content) }, anchor);
         control = family === 'tooltip-unique' ? h(antd.Tooltip.UniqueProvider, null, tooltip) : tooltip;
       }
+      else if (family === 'menu') {
+        const items = [{ key: 'branch', label: 'Branch', children: [{ key: 'one', label: 'One' }] }];
+        control = h(antd.Menu, { mode: 'vertical', items, openKeys: open ? ['branch'] : [],
+          forceSubMenuRender: forceRender, getPopupContainer: popupHostGetter, popupRender: () => h(Content) });
+      }
+      else if (family === 'mentions') {
+        control = h(antd.Mentions, { options, getPopupContainer: popupHostGetter,
+          popupRender: () => h(Content), onSearch: () => setOpen(true) });
+      }
       else {
         const components = family === 'select-root'
           ? { root: h('div', { style: { width: 180, height: 32 } }) } : undefined;
@@ -96,7 +116,7 @@ async function mount(page, scripts, profile) {
         h('button', { id: 'mount-remove', type: 'button', onClick: () => setActive(false) }, 'Remove popup'),
         h(antd.ConfigProvider, { theme, getPopupContainer: family === 'popover' ? lookup : undefined },
           h('form', { id: 'mount-source-form' }, active ? control : null),
-          (open || forceRender) && h('div', { id: 'mount-destination', 'data-mount-host': '' })));
+          hostPresent && h('div', { id: 'mount-destination', 'data-mount-host': '' })));
     }
 
     const root = ReactDOM.createRoot(document.querySelector('main'));
@@ -119,15 +139,20 @@ async function capture(browser, scripts, profile) {
     await mount(page, scripts, profile);
     const field = page.locator('#mount-draft');
     const log = page.locator('#mount-log');
-    if (profile.start === 'requested') {
+    if (profile.family === 'mentions') {
+      assert.equal(await field.count(), 0);
+      await page.locator('textarea').pressSequentially('@o');
+    }
+    else if (profile.start === 'requested') {
       assert.equal(await field.count(), 0);
       await page.locator('#mount-open').evaluate(button => button.click());
     }
 
     const destination = profile.family === 'tooltip-unique' ? field
       : page.locator('#mount-destination #mount-draft');
-    await destination.waitFor({ state: profile.start === 'forced' ? 'attached' : 'visible' });
-    if (profile.start === 'forced') assert.equal(await destination.isVisible(), false);
+    const forced = profile.start === 'forced' || profile.start === 'forced-zero';
+    await destination.waitFor({ state: forced ? 'attached' : 'visible' });
+    if (forced) assert.equal(await destination.isVisible(), false);
     const mounts = JSON.parse(await log.textContent());
     const releasesWhileMounted = Number(await log.getAttribute('data-releases'));
     await page.locator('#mount-remove').evaluate(button => button.click());

@@ -21,7 +21,7 @@ async function expectLifecycle(page: Page, sample: Observation) {
   await expect(field).toBeAttached();
   await expect.poll(async () => JSON.parse(await log.textContent() || '[]')).toEqual(sample.mounts);
   await expect(log).toHaveAttribute('data-releases', String(sample.releasesWhileMounted));
-  if (sample.start === 'forced') await expect(field).toBeHidden();
+  if (sample.start === 'forced' || sample.start === 'forced-zero') await expect(field).toBeHidden();
   else await expect(field).toBeVisible();
 
   await page.locator('#mount-remove').evaluate((button: HTMLButtonElement) => button.click());
@@ -34,7 +34,11 @@ for (const sample of observation.cases) {
     const query = new URLSearchParams({ fixture: 'popup-mount-host',
       family: sample.family, start: sample.start });
     await page.goto('/?' + query);
-    if (sample.start === 'requested') {
+    if (sample.family === 'mentions') {
+      await expect(page.locator('#mount-draft')).toHaveCount(0);
+      await page.locator('textarea').pressSequentially('@o');
+    }
+    else if (sample.start === 'requested') {
       await expect(page.locator('#mount-draft')).toHaveCount(0);
       await page.locator('#mount-open').evaluate((button: HTMLButtonElement) => button.click());
     }
@@ -42,7 +46,7 @@ for (const sample of observation.cases) {
   });
 }
 
-for (const family of ['popover', 'tree-select', 'cascader', 'tooltip']) {
+for (const family of ['popover', 'tree-select', 'cascader', 'tooltip', 'menu']) {
   test(`${family} hydrates the existing field in the destination before its attachment`, async ({ page }) => {
     const sample = observation.cases.find(item => item.family === family && item.start === 'open');
     if (!sample) throw new Error(`Missing initial ${family} observation`);

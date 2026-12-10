@@ -17,7 +17,8 @@
     popupRender,
     isInlineCopy,
     mode,
-    leaving
+    leaving,
+    shown
   }: {
     entry: MenuEntry;
     theme: MenuTheme;
@@ -27,6 +28,7 @@
     isInlineCopy: boolean;
     mode: MenuContext['mode'];
     leaving: boolean;
+    shown: boolean;
   } = $props();
   const parent = useMenu();
   // The hidden inline portal leaves the main list's native refs in place. The getters stay reactive.
@@ -39,6 +41,9 @@
     },
     exiting: {
       get: () => leaving || parent.exiting
+    },
+    parentPopupShown: {
+      get: () => shown
     },
     open: {
       get: () => context.locked ? [] : parent.open

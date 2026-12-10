@@ -33,6 +33,8 @@ export function createPopupContainer(
   // При очистке Svelte читает предыдущие значения runes, поэтому новое назначение хранится отдельно.
   let resolvedTarget: PopupHost | undefined;
   let container = $state<PopupHost>();
+  let initialTarget = $state.raw<{ host: PopupHost; settling?: boolean }>();
+  const surfaceTarget = $derived(initialTarget?.host ?? container);
   let connection = $state.raw<{ node: HTMLElement; syncTheme: () => void }>();
   let prepared: { node: HTMLElement; target: PopupHost; detach: () => void } | undefined;
   let triggerRevision = $state(0);
@@ -46,6 +48,20 @@ export function createPopupContainer(
     resolvedTarget = target;
     if (onResolved) untrack(() => onResolved(target, previous));
     container = target;
+
+    const first = untrack(() => initialTarget);
+    if (target && first && !first.settling) {
+      first.settling = true;
+      // Даём временной панели завершить первый монтаж до смены хоста.
+      void tick().then(() => {
+        if (initialTarget === first) initialTarget = undefined;
+      });
+    }
+  }
+
+  /** Хранит результат getter без аргументов до первого монтажа временной панели. */
+  function setInitialTarget(host?: PopupHost) {
+    initialTarget = host ? { host } : undefined;
   }
 
   $effect.pre(() => {
@@ -237,8 +253,10 @@ export function createPopupContainer(
 
   /** Moves the shell before mounted descendants run and leaves cleanup to its attachment. */
   function prepareSurface(node: HTMLElement, reference: Element) {
-    untrack(() => prepareFirstTarget(reference));
-    const target = container;
+    untrack(() => {
+      if (!initialTarget) prepareFirstTarget(reference);
+    });
+    const target = surfaceTarget;
     if (!target || (prepared?.node === node && prepared.target === target)) return;
 
     prepared?.detach();
@@ -250,7 +268,8 @@ export function createPopupContainer(
   function prepareAttributes() {
     return {
       [preparePopupKey](node: HTMLElement) {
-        const { open, getPopupContainer, reference } = getOptions();
+        const { open, getPopupContainer, reference: trigger } = getOptions();
+        const reference = trigger ?? (initialTarget ? node.parentElement : undefined);
         if (!open || !getPopupContainer || !reference) {
           return;
         }
@@ -262,11 +281,14 @@ export function createPopupContainer(
     };
   }
 
-  onDestroy(() => prepared?.detach());
+  onDestroy(() => {
+    initialTarget = undefined;
+    prepared?.detach();
+  });
 
   /** Owns the shell's portal connection after its descendants are initialized. */
   function attach(node: HTMLElement) {
-    const target = container;
+    const target = surfaceTarget;
     return untrack(() => {
       if (prepared?.node === node) {
         const initial = prepared;
@@ -282,7 +304,10 @@ export function createPopupContainer(
 
   return Object.assign(attach, {
     /** Reads the resolved target without invoking the caller's container getter again. */
-    getTarget: () => container,
+    getTarget: () => surfaceTarget,
+    setInitialTarget,
+    /** Проверяет, держит ли первая оболочка временный хост. */
+    hasInitialTarget: () => initialTarget !== undefined,
     prepareAttributes,
     prepareSurface,
     captureOwnerUpdate: (includeRetained = false) => captureOwnerUpdate(getOptions(), includeRetained),
