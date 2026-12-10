@@ -106,6 +106,20 @@
         }
       }
     },
+    "css-time": {
+      "initial": {
+        "enter": {
+          "backTop": 470,
+          "circle": 300,
+          "square": 760
+        },
+        "leave": {
+          "backTop": 470,
+          "circle": 300,
+          "square": 760
+        }
+      }
+    },
     "relative": {
       "initial": {
         "enter": {

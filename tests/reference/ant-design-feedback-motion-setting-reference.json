@@ -351,6 +351,85 @@
           false
         ]
       }
+    },
+    "css-time": {
+      "initial": {
+        "start": {
+          "alert": 0,
+          "form": 0,
+          "message": 0,
+          "notification": 0,
+          "segmented": 0
+        },
+        "end": {
+          "form": 0,
+          "message": 0,
+          "notification": 0
+        },
+        "selected": 1,
+        "alertEvents": [
+          "close"
+        ],
+        "formEvents": [
+          true,
+          false
+        ]
+      },
+      "enabled": {
+        "start": {
+          "alert": 550,
+          "form": 475,
+          "message": 650,
+          "notification": 800,
+          "segmented": 700
+        },
+        "end": {
+          "form": 475,
+          "message": 650,
+          "notification": 800
+        },
+        "selected": 0,
+        "alertEvents": [
+          "close",
+          "close",
+          "after:connected"
+        ],
+        "formEvents": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "disabledAgain": {
+        "start": {
+          "alert": 0,
+          "form": 0,
+          "message": 0,
+          "notification": 0,
+          "segmented": 0
+        },
+        "end": {
+          "form": 0,
+          "message": 0,
+          "notification": 0
+        },
+        "selected": 1,
+        "alertEvents": [
+          "close",
+          "close",
+          "after:connected",
+          "close"
+        ],
+        "formEvents": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
     }
   }
 }

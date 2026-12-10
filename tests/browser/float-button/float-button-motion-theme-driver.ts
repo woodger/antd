@@ -15,6 +15,9 @@ export const floatMotionProfiles = {
     motionDurationMid: 'calc(325ms + .145s)',
     motionDurationSlow: 'clamp(.3s, .76s, .91s)'
   } } } },
+  'css-time': { theme: { components: { FloatButton: {
+    motionDurationMid: '4.7e2MS', motionDurationSlow: '+7.6E-1S'
+  } } } },
   relative: { listStyle: { fontSize: '20px', '--ant-motion-duration-slow': floatRelativeDuration } },
   algorithm: { theme: { components: {
     FloatButton: { algorithm: true, motionBase: 0.3, motionUnit: 0.2 }

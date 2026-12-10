@@ -1,23 +1,39 @@
 import type { Page } from '@playwright/test';
 import type { ThemeConfig } from '@woodger/antd';
 
-export const feedbackMotionProfiles = ['default', 'namespaced', 'undefined-token', 'calculated'] as const;
+export const feedbackMotionProfiles = [
+  'default', 'namespaced', 'undefined-token', 'calculated', 'css-time'
+] as const;
 export type FeedbackMotionProfile = (typeof feedbackMotionProfiles)[number];
+
+const timings = {
+  default: { alert: '650ms', form: '450ms', message: '550ms', notification: '600ms', segmented: '600ms' },
+  calculated: {
+    alert: 'calc(350ms + .2s)', form: 'max(.25s, 475ms)', message: 'calc(250ms + .4s)',
+    notification: 'min(.85s, 800ms)', segmented: 'clamp(.1s, .7s, .9s)'
+  },
+  'css-time': {
+    alert: '+5.5e-1S', form: '4.75E2MS', message: '6.5e2\\6d s /* entrance and exit */',
+    notification: '+8e-1S', segmented: '+7e-1S'
+  }
+};
 
 /** Keeps positive component durations while switching the provider's motion setting. */
 export function feedbackMotionTheme(profile: FeedbackMotionProfile, enabled: boolean): ThemeConfig {
   const motion = enabled && profile === 'undefined-token' ? undefined : enabled;
-  const calculated = profile === 'calculated';
+  const duration = profile === 'calculated' || profile === 'css-time'
+    ? timings[profile] : timings.default;
 
   return {
     token: { motion },
-    cssVar: profile === 'namespaced' || calculated ? { prefix: 'feedback-motion' } : undefined,
+    cssVar: profile === 'namespaced' || profile === 'calculated' || profile === 'css-time'
+      ? { prefix: 'feedback-motion' } : undefined,
     components: {
-      Alert: { motionDurationSlow: calculated ? 'calc(350ms + .2s)' : '650ms' },
-      Form: { motionDurationFast: calculated ? 'max(.25s, 475ms)' : '450ms' },
-      Message: { motionDurationMid: calculated ? 'calc(250ms + .4s)' : '550ms' },
-      Notification: { motionDurationMid: calculated ? 'min(.85s, 800ms)' : '600ms' },
-      Segmented: { motionDurationSlow: calculated ? 'clamp(.1s, .7s, .9s)' : '600ms' }
+      Alert: { motionDurationSlow: duration.alert },
+      Form: { motionDurationFast: duration.form },
+      Message: { motionDurationMid: duration.message },
+      Notification: { motionDurationMid: duration.notification },
+      Segmented: { motionDurationSlow: duration.segmented }
     }
   };
 }

@@ -2,15 +2,20 @@ import type { Page } from '@playwright/test';
 import type { ThemeConfig } from '@woodger/antd';
 
 export const drawerMotionThemeProfiles = [
-  'default', 'namespaced', 'undefined-token', 'calculated', 'calculated-zero'
+  'default', 'namespaced', 'undefined-token', 'calculated', 'calculated-zero', 'css-time'
 ] as const;
 export type DrawerMotionThemeProfile = (typeof drawerMotionThemeProfiles)[number];
+
+const durations: Partial<Record<DrawerMotionThemeProfile, string>> = {
+  calculated: 'min(.75s, 520ms)',
+  'calculated-zero': 'calc(.1s - 500ms)',
+  'css-time': '+5.2E2MS'
+};
 
 /** Applies a component duration independently of the provider's motion token. */
 export function drawerMotionTheme(profile: DrawerMotionThemeProfile, enabled: boolean): ThemeConfig {
   const motion = enabled && profile === 'undefined-token' ? undefined : enabled;
-  const motionDurationSlow = profile === 'calculated' ? 'min(.75s, 520ms)'
-    : profile === 'calculated-zero' ? 'calc(.1s - 500ms)' : '650ms';
+  const motionDurationSlow = durations[profile] ?? '650ms';
 
   return {
     token: { motion },

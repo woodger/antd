@@ -74,6 +74,19 @@
         }
       },
       "tooltip": 630
+    },
+    "css-time": {
+      "modal": {
+        "enter": {
+          "panel": 610,
+          "mask": 450
+        },
+        "leave": {
+          "panel": 450,
+          "mask": 450
+        }
+      },
+      "tooltip": 630
     }
   }
 }

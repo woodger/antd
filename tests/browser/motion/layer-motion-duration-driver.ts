@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import type { ThemeConfig } from '@woodger/antd';
 
-export const layerDurationProfiles = ['global', 'component', 'undefined-token'] as const;
+export const layerDurationProfiles = ['global', 'component', 'undefined-token', 'css-time'] as const;
 export type LayerDurationProfile = (typeof layerDurationProfiles)[number];
 
 /** Supplies a scoped variable to Modal and a separate time expression to Tooltip. */
@@ -10,15 +10,19 @@ export function layerDurationTheme(profile: LayerDurationProfile): ThemeConfig {
     motionDurationSlow: 'calc(var(--layer-motion-time) + .27s)',
     motionDurationMid: 'clamp(.1s, .52s, .65s)'
   } : undefined;
+  const literal = profile === 'css-time';
 
   return {
     cssVar: { prefix: 'layer-duration' },
     token: {
       ...(profile === 'undefined-token' ? { motion: undefined } : {}),
-      motionDurationSlow: 'calc(var(--layer-motion-time) + 210ms)',
-      motionDurationMid: 'max(.43s, 450ms)'
+      motionDurationSlow: literal ? '+6.1e-1S' : 'calc(var(--layer-motion-time) + 210ms)',
+      motionDurationMid: literal ? '+4.5e2MS' : 'max(.43s, 450ms)'
     },
-    components: { Modal: modal, Tooltip: { motionDurationSlow: 'min(.72s, 630ms)' } }
+    components: {
+      Modal: modal,
+      Tooltip: { motionDurationSlow: literal ? '6.3e2mS /* background */' : 'min(.72s, 630ms)' }
+    }
   };
 }
 

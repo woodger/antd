@@ -235,6 +235,46 @@
         true,
         false
       ]
+    },
+    "css-time": {
+      "initial": {
+        "enter": {
+          "panel": 0,
+          "mask": 0
+        },
+        "leave": {
+          "panel": 0,
+          "mask": 0
+        }
+      },
+      "enabled": {
+        "enter": {
+          "panel": 520,
+          "mask": 520
+        },
+        "leave": {
+          "panel": 520,
+          "mask": 520
+        }
+      },
+      "disabledAgain": {
+        "enter": {
+          "panel": 0,
+          "mask": 0
+        },
+        "leave": {
+          "panel": 0,
+          "mask": 0
+        }
+      },
+      "events": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
     }
   }
 }

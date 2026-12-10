@@ -94,6 +94,8 @@ describe('Drawer motion', () => {
     expect(getDrawerMotionDuration(' 0.3s ')).toBe(300);
     expect(getDrawerMotionDuration('150ms')).toBe(150);
     expect(getDrawerMotionDuration('.2s')).toBe(200);
+    expect(getDrawerMotionDuration('+5.2E2MS')).toBe(520);
+    expect(getDrawerMotionDuration('.35S')).toBe(350);
     expect(getDrawerMotionDuration('0s')).toBe(0);
   });
 

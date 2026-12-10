@@ -3,6 +3,7 @@
 import type { CssMotionState } from '../motion/css-motion.dom';
 import type { CssMotionEvent } from '../motion/css-motion.types';
 import { resolveMotionDurationExpression } from '../motion/motion-duration.dom';
+import { parseCssDuration } from '../motion/motion-duration.engine';
 import { createModalNamedMotion } from './modal-named-motion.dom';
 import { getModalMousePoint, getModalTransformOrigin } from './modal-origin.dom';
 import type { ModalMousePosition } from './modal.types';
@@ -42,19 +43,8 @@ function readStockDuration(
 ): number {
   const configured = style.getPropertyValue(`--ant-motion-duration-${speed}`).trim();
   const value = configured || (speed === 'slow' ? token.motionDurationSlow : token.motionDurationMid);
-  const calculated = resolveMotionDurationExpression(dialog, value);
-  if (calculated !== undefined) {
-    return calculated;
-  }
-
   const fallback = speed === 'slow' ? 300 : 200;
-  const match = value.trim().match(/^(\d*\.?\d+)(ms|s)$/);
-  if (!match) {
-    return fallback;
-  }
-
-  const milliseconds = Number(match[1]) * (match[2] === 's' ? 1000 : 1);
-  return Number.isFinite(milliseconds) ? milliseconds : fallback;
+  return parseCssDuration(value) ?? resolveMotionDurationExpression(dialog, value) ?? fallback;
 }
 
 /** The built-in effects use WAAPI for the panel and the current mask surface. */
