@@ -66,10 +66,11 @@ throws a TypeError, matching the pinned cssinjs 2.1.2.
 
 Static calculation leaves component styles intact and skips component overrides.
 Theme context covers runtime token, algorithm, and components settings, inheritance,
-useToken, and global CSS variables. Application of all component tokens to CSS and
-Wave is still in progress. DesignTokenConfig describes static token and algorithm
-settings. getDesignToken also accepts a full ThemeConfig and ignores runtime
-fields. [Theme context](theme-context.md) · [ThemeConfig](../../src/lib/types.ts)
+useToken, and global CSS variables. Every current styled component entry has a
+runtime token consumer. Wave takes its typography and motion from the triggering
+control's theme. DesignTokenConfig describes static token and algorithm settings.
+getDesignToken also accepts a full ThemeConfig and ignores runtime fields.
+[Theme context](theme-context.md) · [Wave](wave.md) · [ThemeConfig](../../src/lib/types.ts)
 
 The seed, map, and alias source modules are independent of the Svelte runtime.
 The AliasToken textDecoration fields use CSS strings.
