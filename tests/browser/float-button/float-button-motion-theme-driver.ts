@@ -8,6 +8,9 @@ export const floatMotionProfiles = {
   default: {},
   global: { theme: { token: { motionDurationMid: '0.4s', motionDurationSlow: '0.5s' } } },
   aliases: { theme: { components: { FloatButton: durationOverrides } } },
+  'undefined-token': { theme: {
+    token: { motion: undefined }, components: { FloatButton: durationOverrides }
+  } },
   calculated: { theme: { components: { FloatButton: {
     motionDurationMid: 'calc(325ms + .145s)',
     motionDurationSlow: 'clamp(.3s, .76s, .91s)'

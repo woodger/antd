@@ -604,7 +604,7 @@
     get shown() { return shown; },
     get name() { return pickerPopupMotionName(rawAttributes, rootPrefix); },
     get rootPrefix() { return rootPrefix; },
-    get enabled() { return tokens.token.motion; }
+    get enabled() { return tokens.token.motion !== false; }
   }, () => renderedPanel);
 
   let timePanel = $state<{ captureScroll: () => void }>();

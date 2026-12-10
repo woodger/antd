@@ -409,7 +409,7 @@
     const options = motionConfig;
     const ready = shown;
     const release = controlledRelease;
-    const enabled = tokens.token.motion && (ready || release !== undefined);
+    const enabled = tokens.token.motion !== false && (ready || release !== undefined);
     if (controller && release === 'prepare') {
       controlledRelease = 'leave';
       motionStarted = true;
@@ -584,7 +584,7 @@
           const name = motionName;
           const slide = name === rootPrefixCls + '-slide-up' ? 'up'
             : name === rootPrefixCls + '-slide-down' ? 'down' : undefined;
-          const custom = Boolean(name && !slide && tokens.token.motion);
+          const custom = Boolean(name && !slide && tokens.token.motion !== false);
           return { className: motionState.className, slide, custom };
         },
         onAlign(result) {

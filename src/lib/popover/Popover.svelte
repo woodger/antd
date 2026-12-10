@@ -273,7 +273,7 @@
   const motion = useOverlayMotion(() => popup, () => ({
     visible: !grouped && visible,
     forceRender: !grouped && forceRender,
-    enabled: designTokens.state.token.motion,
+    enabled: designTokens.state.token.motion !== false,
     defaultName: `${config.getPrefixCls()}-zoom-big`,
     customName: props.motion?.motionName,
     surface: props,
@@ -355,7 +355,7 @@
         return designTokens.enabled || isTooltipCorner(placement) || sourceGeometry
           ? designTokens.state.token.marginXXS : undefined;
       },
-      get motion() { return designTokens.state.token.motion; },
+      get motion() { return designTokens.state.token.motion !== false; },
       get defaultMotionName() { return `${config.getPrefixCls()}-zoom-big`; },
       get motionName() { return props.motion?.motionName; },
       get ariaLabel() { return ariaLabel; },

@@ -245,7 +245,7 @@
   const motion = useOverlayMotion(() => popup, () => ({
     visible,
     forceRender: force,
-    enabled: designTokens.state.token.motion,
+    enabled: designTokens.state.token.motion !== false,
     defaultName: semanticProps ? `${config.getPrefixCls()}-zoom-big-fast` : undefined,
     customName: semanticProps?.motion?.motionName,
     surface: semanticProps,
@@ -310,7 +310,7 @@
         return designTokens.enabled || isTooltipCorner(placement) || sourceGeometry
           ? designTokens.state.token.marginXXS : undefined;
       },
-      get motion() { return designTokens.state.token.motion; },
+      get motion() { return designTokens.state.token.motion !== false; },
       get defaultMotionName() { return `${config.getPrefixCls()}-zoom-big-fast`; },
       get motionName() { return semanticProps?.motion?.motionName; },
       get outsideEvents() { return outsideEvents; },

@@ -120,7 +120,7 @@
     get collapsible() { return props.collapsible; },
     get destroyOnHidden() { return rootDestroy; },
     get motion() { return motion; },
-    get motionEnabled() { return tokens.token.motion && !reducedMotion; },
+    get motionEnabled() { return tokens.token.motion !== false && !reducedMotion; },
     get region() { return region; },
     get classes() { return semantics.classes; },
     get styles() { return semantics.styles; },

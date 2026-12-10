@@ -494,12 +494,12 @@
   const popupMotion = createPopupCssMotion({
     get visible() { return visible; },
     get name() { return popupMotionName; },
-    get enabled() { return tokens.token.motion; },
+    get enabled() { return tokens.token.motion !== false; },
     get alignment() { return popupAlignment; }
   });
   const popupMotionState = $derived(popupMotion.state);
   let popupPresent = $derived(visible || popupMotionState.present);
-  let sourceMotionUsed = $state(untrack(() => Boolean(popupMotionName) && tokens.token.motion));
+  let sourceMotionUsed = $state(untrack(() => Boolean(popupMotionName) && tokens.token.motion !== false));
   let sourceAlignmentUsed = $state(untrack(() => popupAlign !== undefined
     || builtinPlacements !== undefined || config.popupOverflow !== undefined));
   let cachedPopupAlignment = $state.raw<PopupSourceAlign>();
@@ -517,7 +517,7 @@
       || config.popupOverflow !== undefined) {
       sourceAlignmentUsed = true;
     }
-    if (popupMotionName && tokens.token.motion) sourceMotionUsed = true;
+    if (popupMotionName && tokens.token.motion !== false) sourceMotionUsed = true;
   });
   $effect(() => {
     if (sourceAlignmentUsed && popup && !semantics.popupHasMaxWidth)

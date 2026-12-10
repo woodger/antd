@@ -61,6 +61,19 @@
         }
       },
       "tooltip": 630
+    },
+    "undefined-token": {
+      "modal": {
+        "enter": {
+          "panel": 610,
+          "mask": 450
+        },
+        "leave": {
+          "panel": 450,
+          "mask": 450
+        }
+      },
+      "tooltip": 630
     }
   }
 }

@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep theme-controlled transitions enabled when the provider motion token is explicitly undefined.
 - Resolve CSS time expressions in built-in motion and apply component-scoped Modal durations.
 - Honor the provider motion setting in the default Drawer panel and mask transitions.
 - Honor the provider motion setting in Alert, FormErrorList, Message, Notification, and Segmented.

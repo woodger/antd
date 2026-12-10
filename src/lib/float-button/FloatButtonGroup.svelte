@@ -184,7 +184,7 @@
   });
   $effect(() => {
     if (menu && motion) {
-      motion.sync(opened, designTokens.state.token.motion);
+      motion.sync(opened, designTokens.state.token.motion !== false);
       motionState = opened;
     }
     else if (!menu)

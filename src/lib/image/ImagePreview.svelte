@@ -100,7 +100,7 @@
   const design = useDesignTokenContext();
   const motionSettings = $derived({
     name: motionName,
-    enabled: design.state.token.motion,
+    enabled: design.state.token.motion !== false,
     builtInFade: motionName === `${imagePrefix}-preview-fade`
   });
   const bodyStyle = $derived(inlineStyleText(

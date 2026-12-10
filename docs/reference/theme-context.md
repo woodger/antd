@@ -61,6 +61,9 @@ A duration that computes to zero skips the effect.
 [Drawer comparison](../../tests/reference/ant-design-drawer-motion-theme-reference.json) ·
 [Modal and Tooltip comparison](../../tests/reference/ant-design-layer-motion-duration-reference.json)
 
+`theme.token.motion: false` disables theme-controlled transitions. Passing
+`motion: undefined` explicitly keeps the provider's motion enabled.
+
 ### Override the theme within a page
 
 A nested provider merges tokens by name. Both buttons in the example have a

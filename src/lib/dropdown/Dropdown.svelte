@@ -201,7 +201,7 @@
     },
     present: mounted && renderRequested,
     visible: mounted && visible,
-    enabled: mounted && designTokens.state.token.motion && !reducedMotion,
+    enabled: mounted && designTokens.state.token.motion !== false && !reducedMotion,
     inactive: !mounted || resolvedDisabled,
     forced: Boolean(forceRender),
     settleWithoutAnimation: true
@@ -537,7 +537,8 @@
           probe.style.setProperty('--ant-dropdown-layout-width', 'auto');
           probe.style.setProperty('--ant-dropdown-anchor-width', width);
         }),
-        canProject: () => !customMotionName || !designTokens.state.token.motion || reducedMotion
+        canProject: () => !customMotionName || designTokens.state.token.motion === false
+          || reducedMotion
       },
       preserveFocus: false,
       isRelatedTarget: ownsInteractionTarget,

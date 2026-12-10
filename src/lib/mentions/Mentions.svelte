@@ -250,7 +250,7 @@
     present: popupShown,
     visible: popupShown,
     inactive: !popupShown,
-    enabled: designTheme.state.token.motion
+    enabled: designTheme.state.token.motion !== false
   }));
   const menuInfo = $derived<MentionsPopupRenderInfo>({
     prefixCls: `${componentPrefix}-dropdown`,
@@ -494,7 +494,7 @@
         getTarget: portal.getTarget,
         getAuthoredStyle: popupStyle.initialStyle,
         fitPopup: createPopupPortalFit(surface, view),
-        canProject: () => !transitionName || !designTheme.state.token.motion,
+        canProject: () => !transitionName || designTheme.state.token.motion === false,
         hideUnmeasurable: true,
         getAlignment: getKeywordAlignment
       },

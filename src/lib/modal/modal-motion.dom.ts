@@ -148,7 +148,7 @@ function createModalStockMotion(
   /** Schedules only the most recently requested transition. The mask does not delay the panel callback. */
   function sync(open: boolean, options: ModalMotionSettings) {
     const { token, masked, mousePosition } = options;
-    const enabled = token.motion && !reducedMotion.matches;
+    const enabled = token.motion !== false && !reducedMotion.matches;
     if (requested === open) {
       if (!enabled) finish();
       return;
@@ -225,7 +225,7 @@ export function createModalMotion(dialog: HTMLDialogElement, callbacks: ModalMot
 
   /** Identifies closes that can leave the panel animating under its current attachment. */
   function canAnimateClose(options: ModalMotionSettings) {
-    if (!options.token.motion || reducedMotion.matches) {
+    if (options.token.motion === false || reducedMotion.matches) {
       return false;
     }
     if (options.named) {

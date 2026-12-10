@@ -78,6 +78,20 @@
         }
       }
     },
+    "undefined-token": {
+      "initial": {
+        "enter": {
+          "backTop": 650,
+          "circle": 300,
+          "square": 750
+        },
+        "leave": {
+          "backTop": 650,
+          "circle": 300,
+          "square": 750
+        }
+      }
+    },
     "calculated": {
       "initial": {
         "enter": {

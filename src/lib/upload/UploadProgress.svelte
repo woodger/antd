@@ -51,7 +51,7 @@
     const controller = motion;
     const next = visible;
     const name = `${config.getPrefixCls()}-fade`;
-    const enabled = tokens.token.motion;
+    const enabled = tokens.token.motion !== false;
     untrack(() => controller?.sync({
       visible: next,
       motionName: name,

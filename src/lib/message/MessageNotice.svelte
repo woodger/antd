@@ -110,7 +110,8 @@
     const visible = runtime.visible;
     const name = transitionName;
     const controller = namedMotion;
-    const motionEnabled = name !== undefined && designTheme.state.token.motion && !reducedMotion;
+    const motionEnabled = name !== undefined
+      && designTheme.state.token.motion !== false && !reducedMotion;
     if (!root || !present || !visible && !current.closing) {
       return;
     }

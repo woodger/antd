@@ -49,7 +49,7 @@
     const controller = motion;
     const next = visible;
     const name = `${prefixCls}-animate-inline`;
-    const enabled = tokens.token.motion;
+    const enabled = tokens.token.motion !== false;
     untrack(() => controller?.sync({
       visible: next,
       motionName: name,

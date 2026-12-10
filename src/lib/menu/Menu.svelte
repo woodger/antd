@@ -749,7 +749,9 @@
     get builtinPlacements() { return builtinPlacements; },
     get motion() { return mounted ? motion : undefined; },
     get motionReady() { return mounted; },
-    get motionEnabled() { return mounted && tokens.token.motion && !reducedMotion; },
+    get motionEnabled() {
+      return mounted && tokens.token.motion !== false && !reducedMotion;
+    },
     locked: false,
     exiting: false,
     get mode() {

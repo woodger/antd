@@ -684,7 +684,7 @@
   const popupMotion = createPopupCssMotion({
     get visible() { return expanded; },
     get name() { return popupName; },
-    get enabled() { return tokens.token.motion; },
+    get enabled() { return tokens.token.motion !== false; },
     get hidden() { return !shown; },
     get alignment() { return popupAlignment; }
   });

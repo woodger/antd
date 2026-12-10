@@ -74,7 +74,7 @@
   });
   $effect(() => {
     if (motion) {
-      motion.sync(visible, designTokens.state.token.motion);
+      motion.sync(visible, designTokens.state.token.motion !== false);
       motionState = visible;
     }
   });

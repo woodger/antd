@@ -110,7 +110,7 @@
     const next = visible;
     const prefix = prefixCls;
     const inline = card;
-    const enabled = tokens.token.motion;
+    const enabled = tokens.token.motion !== false;
     untrack(() => controller?.sync({
       visible: next,
       motionName: `${prefix}-animate${inline ? '-inline' : ''}`,

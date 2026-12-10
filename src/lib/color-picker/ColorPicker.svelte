@@ -78,7 +78,7 @@
     () => ({
       visible: open,
       forceRender: false,
-      enabled: designTheme.state.token.motion,
+      enabled: designTheme.state.token.motion !== false,
       defaultName: `${config.getPrefixCls()}-zoom-big`
     })
   );
