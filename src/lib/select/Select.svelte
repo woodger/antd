@@ -946,6 +946,23 @@
   let lastListLength = -1;
   let lastListSearch: string | undefined;
   let openingKeyboardActivation: { index: number } | undefined;
+  let previousControlledSearch = untrack(() => controlledSearch);
+
+  // Releasing the controlled query discards drafts before the editor and list render.
+  $effect.pre(() => {
+    const next = controlledSearch;
+    if (next === previousControlledSearch) {
+      return;
+    }
+
+    // An empty owner can discard a draft while keeping the same effective query.
+    const releasingEmptyQuery = next === undefined && previousControlledSearch === '';
+    if (releasingEmptyQuery && untrack(() => internalSearch) !== '') {
+      lastListSearch = undefined;
+    }
+    previousControlledSearch = next;
+    internalSearch = next ?? '';
+  });
 
   // Upstream retains OptionList after its first open. Conditional native DOM does not reset activation.
   $effect(() => {
@@ -956,6 +973,8 @@
     }
     const rows = optionList.items;
     const query = search;
+    // A released empty query can invalidate activation with the same text.
+    void controlledSearch;
     if (!listVisited && !visible) {
       return;
     }
@@ -2226,12 +2245,13 @@
     }
   }
 
-  function restoreControlledSearch(input: HTMLInputElement) {
+  function restoreControlledSearch(input: HTMLInputElement, wasControlled = false) {
     if (inputSlot) {
       restoreComponentInput(input);
       return;
     }
-    if (controlledSearch === undefined) {
+    // A controlled edit can release its query during the current callback.
+    if (!wasControlled && controlledSearch === undefined) {
       return;
     }
 
@@ -2249,6 +2269,7 @@
     }
 
     const previousSearch = search;
+    const wasControlled = controlledSearch !== undefined;
     const notifySearch = searchCallback;
     const separators = tokenSeparators;
     if (multiple && separators !== undefined && !composing) {
@@ -2278,7 +2299,7 @@
       return;
     }
 
-    restoreControlledSearch(input);
+    restoreControlledSearch(input, wasControlled);
     if (next) setOpen(true);
   }
 

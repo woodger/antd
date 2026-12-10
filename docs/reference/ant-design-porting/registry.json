@@ -16749,6 +16749,20 @@
           "note": "Two captures per profile from Ant Design 6.6.8 cover 32 cases across single, multiple and tags, the default editor and components.input. Clear completes the binding and callbacks for the original selection, discards a draft during removal and emits the single close at most once. Typing tests cover replacing the displayed selection label, physical key ordering, controlled open and erasing the last character. Eleven native removal ledgers retain connected blur and its close timing. Separate native tests cover onValueChange and beforeinput cancellation."
         },
         {
+          "id": "controlled-query-release",
+          "title": "Local search after releasing the controlled query",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/browser/fixtures/ant-design-select-search-release-capture.mjs",
+            "tests/reference/ant-design-select-search-release-reference.json",
+            "tests/browser/select/select-search-release.spec.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two matching captures from Ant Design 6.6.8 cover four profiles across single, multiple and tags. Releasing the query discards a rejected edit or a pre-takeover draft. Releasing an explicit empty query preserves activation when its owner made no rejected edit. A rejected edit resets the active option at release, including a synchronous release in onSearch. The tags profile exercises inherited showSearch, a custom textarea, release while closed, and reopening. The browser comparison includes the editor, focus, active option, visible candidates, selected labels, and activation, search, selection and visibility events."
+        },
+        {
           "id": "keyboard-dispatch",
           "title": "Select keyboard actions during synchronous input-owner updates",
           "state": "supported",

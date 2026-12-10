@@ -1371,12 +1371,15 @@ markup-associated text. [Search measurements](../../../tests/reference/ant-desig
 
 `searchValue` controls the query, and `onSearch` receives user
 input. The owner can reject an update by keeping `searchValue`
-unchanged. External text changes skip `onSearch`. Without
-`searchValue`, text is local. Selection, closing, and reset clear
-local search by default without `onSearch`, subject to the tags
-and `autoClearSearchValue` rules above. The owner clears controlled
-search when needed. Search text is excluded from FormData and
-leaves selected values intact. `onSearch` has no built-in debounce.
+unchanged. External text changes skip `onSearch`. Removing
+`searchValue` starts local search with an empty query, including
+when control comes from `ConfigProvider`. An explicit empty string
+keeps the query controlled. Selection, closing, and reset clear local
+search by default without `onSearch`, subject to the tags and
+`autoClearSearchValue` rules above. The owner clears controlled search
+when needed. Search text is excluded from FormData and leaves selected
+values intact. `onSearch` has no built-in debounce.
+[Query release measurements](../../../tests/reference/ant-design-select-search-release-reference.json)
 
 An editing key that opens the list requests opening before the input
 event. Inserting text into a closed single editor starts a query in
