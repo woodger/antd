@@ -470,6 +470,8 @@ the original DOM trigger, including SVG, after the first opening or
 A prop update such as a new `title`, hover re-entry, or a repeated context-menu
 opening gesture resolves the container again. Hover entry sees hosts mounted
 or replaced by the trigger's handlers, including on first opening.
+A standalone controlled Tooltip that stays open after a dismissal request
+follows hosts mounted by its binding setter or `onOpenChange`.
 A change in which DOM node the getter returns takes effect on the
 next resolution. The existing panel moves to the new container,
 retaining its content. Focus stays within the panel when the former host stays
@@ -482,6 +484,7 @@ color.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-tooltip-container-reference.json) ·
 [Prop update comparison](../../../tests/browser/popup/overlay-container-update.spec.ts) ·
 [Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts) ·
+[Dismissal comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts) ·
 [Browser tests](../../../tests/browser/popup/overlay-container.spec.ts) ·
 [Package SSR](../../../tests/package/popup/overlay-container.ssr.test.ts)
 

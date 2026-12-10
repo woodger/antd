@@ -605,6 +605,11 @@
     "root": "overlay-owner-fixture"
   },
   {
+    "id": "overlay-dismiss-host",
+    "module": "./OverlayDismissHostFixture.svelte",
+    "root": "overlay-dismiss-host-fixture"
+  },
+  {
     "id": "overlay-delay-owner",
     "module": "./OverlayDelayOwnerFixture.svelte",
     "root": "overlay-delay-owner-fixture"

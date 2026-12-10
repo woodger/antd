@@ -453,6 +453,7 @@
 
   onMount(() => {
     mounted = true;
+    const disconnectOwner = popconfirm?.registerOwnerUpdate(portal.notifyOwner);
     ref = {
       get nativeElement() { return active ? anchor : undefined; },
       get popupElement() { return active ? activePopup : undefined; },
@@ -464,7 +465,10 @@
       })
     };
 
-    return () => { ref = undefined; };
+    return () => {
+      disconnectOwner?.();
+      ref = undefined;
+    };
   });
 
   $effect(() => {
@@ -690,6 +694,20 @@
         ));
   }
 
+  /** Применяет запрос к привязке и учитывает изменения хоста при закрытии. */
+  function publishOpen(next: boolean) {
+    const notifyOpen = onOpenChange;
+
+    function publish() {
+      openState.setLocal(next);
+      open = next;
+      notifyOpen?.(next);
+    }
+
+    if (next) publish();
+    else portal.notifyOwner(publish);
+  }
+
   function request(next: boolean, delay = 0) {
     cancelPending();
     const target = anchor;
@@ -708,10 +726,7 @@
       }
 
       if (next !== rawOpen) {
-        const notifyOpen = onOpenChange;
-        openState.setLocal(next);
-        open = next;
-        notifyOpen?.(next);
+        publishOpen(next);
       }
 
       // The binding or notification can remove the trigger and its surface.

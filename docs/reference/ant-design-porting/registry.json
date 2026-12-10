@@ -26128,6 +26128,19 @@
           "note": "Наследует source Tooltip container chain: getPopupContainer → getTooltipContainer → ConfigProvider.getPopupContainer. Явный undefined сохраняет следующий fallback. Getter ленивый и browser-only. Reactive portal сохраняет контент, focus/selection и popup при неизменном target, переносит наследуемые CSS variables без потери своих Popover/Tooltip aliases; changes/removal overrides проверяются в DOM. Открытый ShadowRoot использует собственные стили потребителя; focus lookup и возврат на trigger учитывают фактический root. Исходные 39 UMD-профилей задают priority, getter payload и state retention; native default inline/top-layer surface и прежний retained content сохраняются. Destroy описан отдельной feature; motion описан в open-change-motion. Унаследованные arrow coordinates и CSS-derived arrow variables родительского popup не перезаписывают собственный controller текущей поверхности. Повторная матрица для getTooltipContainer подтверждает приоритет и замену функции с прежним контейнером. Перемещение открытого Popover по alias сохраняет черновик, выделение и фокус, а Escape возвращает фокус на trigger. Two matching React 6.6.8 runs in 11 Tooltip, Popover, Popconfirm, and Dropdown cases confirm a stable local, alias, or provider getter resolves again after a title or menu update. Changing only the DOM destination leaves the panel in place until the next resolution. The same destination preserves the panel and its state. React recreates the panel at a different destination. The native portal carries the existing DOM, draft, selection, and focus to the new container. Two matching React 6.6.8 runs cover a host mounted before or after Popover, Dropdown, Select, TreeSelect, Cascader, or DatePicker. The host appears in the same owner update as a content change or first opening. Popup lookups run after that DOM update. The native portal retains content identity, draft and selection in Popover, and focus in choice editors. Two additional Popover cases replace the old host while the controlled panel stays open and keeps its edited field. Focus remains inside the panel when the previous host stays mounted. Two matching React 6.6.8 runs cover repeat context-menu opening gestures at the same and at a different point and with element alignment. An authored context handler can mount the new host. The native panel keeps its DOM, draft, selection, and focus while the former host remains mounted. The React 6.6.8 gesture comparison includes element-aligned re-entry and hosts mounted or replaced by native trigger handlers on first and repeated hover. With the old host still mounted, the native panel carries the edited draft, selection, and focus to the new host."
         },
         {
+          "id": "dismissal-container-refresh",
+          "title": "Popover container after a dismissal request",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-overlay-dismiss-host-observation.json",
+            "tests/browser/fixtures/ant-design-overlay-dismiss-host-capture.mjs",
+            "tests/browser/popup/overlay-dismiss-host.spec.ts",
+            "docs/reference/components/popover.md"
+          ],
+          "note": "Two matching React 6.6.8 captures show host resolution after declined Escape, trigger clicks, and delayed hover leave. Both synchronous updates and the provider getter are covered. Native retains the card node, edited content, and trigger focus during moves. Accepting the close request hides the card."
+        },
+        {
           "id": "content-lifecycle",
           "title": "Boolean content и destroyOnHidden lifecycle",
           "state": "supported",
@@ -29759,6 +29772,19 @@
             "tests/reference/ant-design-popup-point-container-observation.json"
           ],
           "note": "Изучены Ant Design 6.6.8 и rc-tooltip 1.5.2 (a43ecc7977059b91c96951556c31be29981d6b72), делегирующий container Trigger 3.10.1. getPopupContainer → getTooltipContainer → ConfigProvider.getPopupContainer с исходным || fallback: own undefined сохраняет следующий слой. Getter получает реальный DOM trigger, включая SVG с исходным HTMLElement в типе; вызывается после первого открытия или forceRender в браузере. Общий reactive portal разрешает DOM-target отдельно от callback identity и сохраняет DOM/state/draft/focus/selection при замене функции с тем же контейнером. Наследуемые CSS variables копируются отдельно от component-theme variables; смена владельца переменной не стирает новый override. HTMLElement/открытый ShadowRoot, обновление container/theme и cleanup проверяются публичными browser/SSR fixtures и 39 UMD-профилями исходной матрицы. Согласованный native default сохраняется: без getter скрытый SSR shell и DOM остаются inline, используется manual popover; callback count, точный React DOM и вся rc-trigger lifecycle здесь не заявлены. Унаследованные arrow coordinates и CSS-derived arrow variables родительского popup не перезаписывают собственный controller текущей поверхности. getTooltipContainer объявлен в опубликованном rc-tooltip 1.5.2 без @deprecated; Ant Design включает его в AbstractTooltipProps и выбирает в компонентах Tooltip, Popover и Popconfirm. Два побайтно совпавших захвата из Ant Design 6.6.8 дают 36 профилей, включая SVG, явный undefined, Slider и делегирующие компоненты. Semantic props сохраняют исходный getTooltipContainer, а getPopupContainer указывает на выбранную функцию. SSR не вызывает оба getter. При неизменном контейнере сохраняются DOM, состояние, фокус и выделение. Two matching React 6.6.8 runs in 11 Tooltip, Popover, Popconfirm, and Dropdown cases confirm a stable local, alias, or provider getter resolves again after a title or menu update. Changing only the DOM destination leaves the panel in place until the next resolution. The same destination preserves the panel and its state. React recreates the panel at a different destination. The native portal carries the existing DOM, draft, selection, and focus to the new container. Two matching React 6.6.8 runs also confirm container resolution on repeat context-menu opening gestures at the same and at a different point and with element alignment. The native tooltip carries the existing surface and emits one opening event. The React 6.6.8 gesture comparison includes re-entry, host insertion on pointer enter, replacement on mouse enter, and replacement at first hover. The native portal resolves after the trigger handler, carries the existing panel on re-entry, and retains element alignment when point alignment is disabled."
+        },
+        {
+          "id": "dismissal-container-refresh",
+          "title": "Tooltip container after a dismissal request",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-overlay-dismiss-host-observation.json",
+            "tests/browser/fixtures/ant-design-overlay-dismiss-host-capture.mjs",
+            "tests/browser/popup/overlay-dismiss-host.spec.ts",
+            "docs/reference/components/tooltip.md"
+          ],
+          "note": "Two matching React 6.6.8 captures show that Escape and outside press resolve a stable getter after an owner mounts or replaces the host while open stays true. Native also supports a Svelte binding setter that commits this update synchronously. Passive marker changes leave the existing host in place. Native moves the same panel with the edited draft and leaves focus on the trigger or the outside control. Synchronous owner unmount still removes the overlay."
         },
         {
           "id": "arrow-overflow-options",
@@ -33754,6 +33780,19 @@
             "tests/reference/ant-design-popup-point-container-observation.json"
           ],
           "note": "Оба getter передаются Popover: getPopupContainer → getTooltipContainer → ConfigProvider.getPopupContainer. Явный undefined сохраняет следующий fallback. Getter запускается после первого открытия или forceRender в браузере. Общий portal сохраняет snippet state/DOM, ввод/focus/selection, темы и Promise action при том же DOM-target. Native focus перед отключением buttons во время Promise берётся из фактического root. Приоритеты, trigger DOM payload и замена callback с тем же контейнером включены в 39 UMD-эталонов; native SSR shell, сохранённое содержимое и собственные callback/Promise contracts не меняются. Полный rc-trigger/motion API не заявлен. Новая матрица проверяет оба getter одновременно и DOM payload; замена alias с прежним контейнером сохраняет состояние и фокус. Two matching React 6.6.8 runs in 11 Tooltip, Popover, Popconfirm, and Dropdown cases confirm a stable local, alias, or provider getter resolves again after a title or menu update. Changing only the DOM destination leaves the panel in place until the next resolution. The same destination preserves the panel and its state. React recreates the panel at a different destination. The native portal carries the existing DOM, draft, selection, and focus to the new container. Two matching React 6.6.8 runs cover repeat context-menu opening gestures at the same and at a different point and with element alignment. Popover resolves the host again and carries the existing confirmation panel without a duplicate opening event. The React 6.6.8 gesture comparison includes point-aligned re-entry and host insertion or replacement by hover handlers on first and repeated entry. The native Popover surface stays live on retarget and reports a single opening."
+        },
+        {
+          "id": "dismissal-container-refresh",
+          "title": "Popconfirm container after dismissal and action callbacks",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-overlay-dismiss-host-observation.json",
+            "tests/browser/fixtures/ant-design-overlay-dismiss-host-capture.mjs",
+            "tests/browser/popup/overlay-dismiss-host.spec.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Two matching React 6.6.8 captures cover declined Escape, Cancel and its button handler, synchronous Confirm, and a pending confirmation. The stable getter follows updates from onOpenChange, onCancel, onConfirm, and the action button handler. Native retains the panel and draft while preserving callback order and the pending action session."
         },
         {
           "id": "corner-placements",

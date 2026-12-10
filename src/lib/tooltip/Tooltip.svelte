@@ -111,6 +111,7 @@
   let popupController = $state<{
     getPopupElement: () => HTMLSpanElement | undefined;
     forceAlign: () => void;
+    notifyContainerOwner: (callback: () => void) => void;
   }>();
   let pending: ReturnType<typeof setTimeout> | undefined;
   let hovered = false;
@@ -239,6 +240,24 @@
         || popupHovered);
   }
 
+  /** Позволяет панели отследить изменения разметки при отклонённом закрытии. */
+  function publishOpen(next: boolean) {
+    const notifyOpen = onOpenChange;
+
+    function publish() {
+      // When attached to an existing node, state belongs to its owner.
+      if (!external) {
+        openState.setLocal(next);
+        open = next;
+      }
+      notifyOpen?.(next);
+    }
+
+    const popup = popupController;
+    if (next || !popup) publish();
+    else popup.notifyContainerOwner(publish);
+  }
+
   function request(next: boolean, delay = 0) {
     cancelPending();
     const target = anchor;
@@ -258,13 +277,7 @@
         return;
       }
 
-      const notifyOpen = onOpenChange;
-      // When attached to an existing node, state belongs to its owner.
-      if (!external) {
-        openState.setLocal(next);
-        open = next;
-      }
-      notifyOpen?.(next);
+      publishOpen(next);
     }
 
     if (delay !== 0) {

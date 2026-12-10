@@ -104,8 +104,15 @@
   ));
   const surfaceOverrides = $derived(getPopupSurfaceOverrides(props));
   const triggerActionOverride = $derived(hasDirectTooltipAction(props) ? { action: props.action } : {});
+  let notifyPanelOwner: ((callback: () => void) => void) | undefined;
   providePopconfirmTheme({
-    get onPopupClick() { return props.onPopupClick; }
+    get onPopupClick() { return props.onPopupClick; },
+    registerOwnerUpdate(notify) {
+      notifyPanelOwner = notify;
+      return () => {
+        if (notifyPanelOwner === notify) notifyPanelOwner = undefined;
+      };
+    }
   });
   const form = useForm();
   const generatedId = $props.id();
@@ -290,18 +297,26 @@
     return matchesClick(event, 'button') ? applyClick(event, options) : undefined;
   }
 
+  /** Проверяет хост после общей последовательности обработчиков одной кнопки. */
+  function runPanelAction(callback: () => void) {
+    if (notifyPanelOwner) notifyPanelOwner(callback);
+    else callback();
+  }
+
   function confirm(event: ActionClick) {
     if (!visible || action.loading || okButtonProps?.disabled) {
       return;
     }
 
-    const afterAction = prepareClick(event, okButtonProps);
-    if (event.defaultPrevented) {
-      return;
-    }
+    runPanelAction(() => {
+      const afterAction = prepareClick(event, okButtonProps);
+      if (event.defaultPrevented) {
+        return;
+      }
 
-    errorSession = undefined;
-    void action.run(() => onConfirm?.(event), afterAction);
+      errorSession = undefined;
+      void action.run(() => onConfirm?.(event), afterAction);
+    });
   }
 
   function cancel(event: ActionClick) {
@@ -310,14 +325,16 @@
     }
 
     const notifyCancel = onCancel;
-    const afterAction = prepareClick(event, cancelButtonProps);
-    if (event.defaultPrevented) {
-      return;
-    }
+    runPanelAction(() => {
+      const afterAction = prepareClick(event, cancelButtonProps);
+      if (event.defaultPrevented) {
+        return;
+      }
 
-    request(false);
-    notifyCancel?.(event);
-    afterAction?.();
+      request(false);
+      notifyCancel?.(event);
+      afterAction?.();
+    });
   }
 </script>
 

@@ -403,6 +403,12 @@
     });
   }
 
+  /** Проверяет настроенный хост после обновления владельца отдельной панели. */
+  export function notifyContainerOwner(callback: () => void) {
+    if (!grouped && configuredContainer) portal.notifyOwner(callback);
+    else callback();
+  }
+
   function settleVisibility(next: boolean) {
     if (next) connection?.align();
     semanticProps?.afterOpenChange?.(next);

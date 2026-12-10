@@ -3,7 +3,10 @@ import { getContext, setContext } from 'svelte';
 import type { PopconfirmProps } from '../popconfirm/popconfirm.types';
 
 const popconfirmThemeKey = Symbol('ant-popconfirm-theme');
-type PopconfirmPopupContext = Readonly<Pick<PopconfirmProps, 'onPopupClick'>>;
+type PopconfirmPopupContext = Readonly<Pick<PopconfirmProps, 'onPopupClick'> & {
+  /** Связывает обработчики кнопок подтверждения с проверкой хоста текущей панели. */
+  registerOwnerUpdate: (notify: (callback: () => void) => void) => () => void;
+}>;
 
 /** Passes the handler through a getter so the panel can read the owner's current prop. */
 export function providePopconfirmTheme(popup: PopconfirmPopupContext) {

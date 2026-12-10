@@ -270,8 +270,12 @@ moves to the new host. It stays open with its draft and selection when
 the owner removes the old host in that update. Focus stays within the panel
 when the previous host stays mounted. Container and theme changes
 retain the native popup lifecycle.
+A standalone controlled Popover that stays open after a close request follows
+a host mounted or replaced by its binding or `onOpenChange`, including on a
+delayed leave or a synchronous DOM update.
 [Tooltip container rules](tooltip.md#popup-containers) ·
-[Container timing comparison](../../../tests/browser/popup/popup-container-commit.spec.ts)
+[Container timing comparison](../../../tests/browser/popup/popup-container-commit.spec.ts) ·
+[Dismissal comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts)
 
 When both sections are absent, the panel hides and removes its
 trigger ARIA links. A Snippet counts as content. The owner controls
