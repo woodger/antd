@@ -104,25 +104,28 @@ export function createPopupContainer(
     });
   }
 
-  /** Перепроверяет назначение после того, как callback владельца обновит DOM. */
-  function notifyOwner(callback: () => void) {
-    const options = getOptions();
-    const { open, reference, getPopupContainer } = options;
-    if (!open || !reference || !getPopupContainer) {
-      callback();
-      return;
-    }
+  /** Запоминает текущий хост до обработчика и проверяет его после обновления DOM. */
+  function captureOwnerUpdate(options: PopupContainerOptions, includeRetained: boolean) {
+    const { open, rendered, reference, getPopupContainer } = options;
+    const active = open || includeRetained && rendered !== false && connection !== undefined;
+    if (!active || !reference || !getPopupContainer) return undefined;
 
-    // Сравниваем результат getter до и после callback: прежний активный пункт может остаться тем же.
-    let previous: HTMLElement | ShadowRoot | undefined;
+    const previous = resolveTarget(options, reference);
+    return () => refreshAfterTick(reference, getPopupContainer, previous, includeRetained);
+  }
+
+  /** Перепроверяет назначение после того, как callback владельца обновит DOM. */
+  function notifyOwner(callback: () => void, includeRetained = false) {
+    const options = getOptions();
+    let refresh: (() => void) | undefined;
     try {
-      previous = resolveTarget(options, reference);
+      refresh = captureOwnerUpdate(options, includeRetained);
     }
     finally {
       callback();
     }
 
-    refreshAfterTick(reference, getPopupContainer, previous);
+    refresh?.();
   }
 
   /** Follows the owner's pending render after a command, including replacement of a detached host. */
@@ -198,6 +201,7 @@ export function createPopupContainer(
   return Object.assign(attach, {
     /** Reads the resolved target without invoking the caller's container getter again. */
     getTarget: () => container,
+    captureOwnerUpdate: (includeRetained = false) => captureOwnerUpdate(getOptions(), includeRetained),
     notifyOwner,
     refreshAfterOwnerUpdate
   });

@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh Dropdown containers after visibility requests and clicks inside the popup.
 - Move controlled Tooltip, Popover, and Popconfirm panels after owner callbacks change the host.
 - Refresh Slider tooltip hosts after value requests and owner callbacks.
 - Refresh mounted Menu submenu hosts after changes to open keys and owner interaction callbacks.

@@ -160,7 +160,11 @@
   let search = { text: '', time: 0 };
   let active = true;
   const menuCommand = $derived({ keepOpen: Boolean(menu?.selectable && menu.multiple), onOpenChange });
-  let menuCommandRevision = $state(0);
+  let visibilityHostRevision = $state(0);
+  let popupVisibilityRequest: boolean | undefined;
+  let triggerVisibilityRequest = false;
+  let pendingContentHostCheck = false;
+  const menuClicks = new WeakMap<Event, 'menu' | 'keyboard'>();
   let committedMenuCommand = untrack(() => menuCommand);
   let mounted = $state(false);
   let visited = $state(false);
@@ -238,7 +242,7 @@
     themeStyle: popupStyle,
     preserveVariables: ['--ant-dropdown-anchor-width', ...dropdownFitVariables]
   }), () => {
-    void menuCommandRevision;
+    void visibilityHostRevision;
     Object.values(dropdownProps);
   }, () => pointer);
   const legacySide = $derived(requestedPlacement.startsWith('top') ? 'top' : 'bottom');
@@ -365,6 +369,10 @@
 
     // Preserves the previous defaultOpen fallback when external control is removed.
     if (next === undefined && previousOwnerOpen !== undefined) internalOpen = initialDefault;
+    if (next !== previousOwnerOpen) {
+      triggerVisibilityRequest = next ?? initialDefault;
+      pendingContentHostCheck = false;
+    }
     previousOwnerOpen = next;
   });
 
@@ -469,10 +477,19 @@
     return untrack(() => connectPosition(surface, source));
   });
 
-  usePopupClick(() => popup, () => {
+  usePopupClick(() => popup, captured => {
     const notify = onOverlayClick;
-    // Dropdown invokes the forwarded callback without a DOM receiver.
-    return notify && (event => notify(event));
+    const refresh = captured ? portal.captureOwnerUpdate(true) : undefined;
+    return event => {
+      const command = menuClicks.get(event);
+      const refreshing = active && command !== 'keyboard'
+        && trackPopupRequest(false, command ?? 'content');
+      if (refreshing) publishAndResolveHost(() => notify?.(event));
+      else {
+        notify?.(event);
+        refresh?.();
+      }
+    };
   });
 
   // Owns the ordinary fit-content insets and the portal projection for this surface.
@@ -673,6 +690,48 @@
       || hovered && actions.show.has('hover'));
   }
 
+  /** Отражает внутренние запросы rc-dropdown, от которых зависит перечитывание getter. */
+  function trackPopupRequest(next: boolean, source: 'trigger' | 'menu' | 'content') {
+    const popupChanged = popupVisibilityRequest !== next;
+    const triggerChanged = source === 'trigger' && triggerVisibilityRequest !== next;
+    const refresh = popupChanged || triggerChanged || pendingContentHostCheck;
+
+    if (source === 'trigger') triggerVisibilityRequest = next;
+    popupVisibilityRequest = next;
+    // Отдельный клик по содержимому даёт ещё одно чтение при следующем запросе.
+    pendingContentHostCheck = source === 'content' && popupChanged;
+    return refresh;
+  }
+
+  /** Перечитывает хост после синхронных обновлений владельца в обработчике. */
+  function publishAndResolveHost(publish: () => void) {
+    try {
+      publish();
+    }
+    finally {
+      if (active) visibilityHostRevision += 1;
+    }
+  }
+
+  /** Публикует запрос с исходным слушателем даже при смене владельца в bind:open. */
+  function publishVisibility(next: boolean, source: DropdownOpenChangeInfo['source']) {
+    const changed = next !== isOpen;
+    if (!changed && source !== 'menu') return;
+
+    const notify = onOpenChange;
+    function publish() {
+      if (changed) {
+        internalOpen = next;
+        open = next;
+      }
+      notify?.(next, { source });
+    }
+
+    if (source === 'menu') publish();
+    else if (trackPopupRequest(next, source)) publishAndResolveHost(publish);
+    else portal.notifyOwner(publish, true);
+  }
+
   function request(
     next: boolean,
     delay = 0,
@@ -698,16 +757,7 @@
         }
       }
 
-      const changed = next !== isOpen;
-      if (changed || source === 'menu') {
-        // A function binding can replace this listener before the request is delivered.
-        const notify = onOpenChange;
-        if (changed) {
-          internalOpen = next;
-          open = next;
-        }
-        notify?.(next, { source });
-      }
+      publishVisibility(next, source);
       if (active && next && visible && shown && focusPending) {
         focusRequestedEdge();
       }
@@ -832,20 +882,12 @@
   }
 
   function runMenuCommand(event: MouseEvent | KeyboardEvent, dispatch: () => void) {
-    const popupClick = event.type === 'click' && (event.detail > 0 || !event.isTrusted);
-    if (!popupClick) {
+    if (event.type === 'click') {
       // Нативный click кнопки при Enter соответствует обработке команды через keydown в React.
-      portal.notifyOwner(dispatch);
-      return;
+      const command = event.detail > 0 || !event.isTrusted ? 'menu' : 'keyboard';
+      menuClicks.set(event, command);
     }
-
-    try {
-      dispatch();
-    }
-    finally {
-      // Команда может изменить DOM владельца даже при отмене выбора или сохранении открытого меню.
-      if (active && visible) menuCommandRevision += 1;
-    }
+    portal.notifyOwner(dispatch);
   }
 
   function closeFromCommand() {

@@ -2,7 +2,7 @@
 import { on } from 'svelte/events';
 
 type PopupClickHandler = (event: MouseEvent) => void;
-export type PopupClickObserver = () => PopupClickHandler | undefined;
+export type PopupClickObserver = (event?: MouseEvent) => PopupClickHandler | undefined;
 
 export const popupConnections = new WeakMap<Element, { anchor: Element }>();
 const popupMasks = new WeakSet<Element>();
@@ -68,7 +68,7 @@ export function retainPopupClickCapture(surface: HTMLElement) {
       return;
     }
 
-    const deliveries = getPopupClickDeliveries(surfaces, new Set(path));
+    const deliveries = getPopupClickDeliveries(surfaces, new Set(path), event);
     if (!deliveries.size) {
       pendingClicks.delete(event);
       return;
@@ -99,20 +99,22 @@ export function observePopupClick(surface: HTMLElement, observer: PopupClickObse
 }
 
 /** Associates each listener with the native bubble boundary that reaches it. */
-function getPopupClickDeliveries(surfaces: HTMLElement[], nativePath: ReadonlySet<EventTarget>) {
+function getPopupClickDeliveries(
+  surfaces: HTMLElement[], nativePath: ReadonlySet<EventTarget>, event: MouseEvent
+) {
   const deliveries = new Map<HTMLElement, PopupClickHandler[]>();
   const visitedOwners = new Set<Element>();
 
   for (const surface of surfaces) {
     const listeners: PopupClickHandler[] = [];
-    const direct = observers.get(surface)?.();
+    const direct = observers.get(surface)?.(event);
     if (direct) listeners.push(direct);
 
     // A connected popup may continue through its anchor to a separately mounted owner.
     let owner = popupConnections.get(surface)?.anchor;
     while (owner && !nativePath.has(owner) && !visitedOwners.has(owner)) {
       visitedOwners.add(owner);
-      const notify = observers.get(owner)?.();
+      const notify = observers.get(owner)?.(event);
       if (notify) listeners.push(notify);
       owner = getLogicalParent(owner);
     }

@@ -725,6 +725,11 @@
     "root": "dropdown-command-container-fixture"
   },
   {
+    "id": "dropdown-visibility-host",
+    "module": "./DropdownVisibilityHostFixture.svelte",
+    "root": "dropdown-visibility-host-fixture"
+  },
+  {
     "id": "dropdown-placement",
     "module": "./DropdownPlacementFixtures.svelte",
     "root": "dropdown-placement-fixture"

@@ -284,16 +284,25 @@ fallback. `undefined` inherits the provider. It is called after
 the first opening or when preparing the hidden panel via
 `forceRender`. A host can mount with the first opening, before or
 after the trigger in the template. Prop updates such as replacing
-`menu.items` also resolve the container again. A mouse click or `click()`
-on an item rechecks the container after the command while Dropdown stays
-open. Keyboard activation picks up host changes made by the command's
-handlers. A host change from a handler still takes effect when
-`preventDefault` cancels the remaining command.
+`menu.items` also resolve the container again.
+
+A visibility request can resolve a new host while the controlled
+`open` value stays the same. This includes a rejected opening request
+when `forceRender` has prepared the panel. A repeated request follows a
+host mounted or replaced by its callbacks. Dropdown also resolves hosts
+after clicks on its content or menu. Keyboard activation picks up changes
+made by the command's handlers. A host change from a handler still takes
+effect when `preventDefault` cancels the remaining command.
 
 The live menu keeps its rows and selection when it moves. Focus stays
 in the menu if its previous host remains mounted. React 6.6.8 remounts
 the menu on a host change and restores its initial uncontrolled selection.
 [Command and container comparison](../../../tests/reference/ant-design-dropdown-command-container-observation.json)
+
+When the same host getter resolves a new container during a visibility
+request, the native panel preserves its draft through the move and through
+the next opening. The captured React frames remount it when the host changes.
+[Visibility and popup click comparison](../../../tests/reference/ant-design-dropdown-visibility-host-observation.json)
 
 Placement uses clipping boundaries along the portal's DOM ancestry.
 The portal's CSS containing block determines the space available
