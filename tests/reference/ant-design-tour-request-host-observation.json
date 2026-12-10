@@ -1,0 +1,4940 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1100,
+      "height": 760
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "id": "close-same",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "close",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "close",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "close-passive",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "close",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "close-mount",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "close-replace",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "escape-same",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "escape-passive",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "escape-mount",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "escape-replace",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "finish-same",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "next",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "next",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ],
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "finish-passive",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "next",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ],
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "finish-mount",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ],
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "finish-replace",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ],
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "close-panel-only",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "close",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "close-layers-only",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "close",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "close",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "escape-mount-panel",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "escape-mount-layers",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "close-mixed",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "finish-mixed",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ],
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "close-sync-replace",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "finish-button-owner",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ],
+              [
+                "button"
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ],
+              [
+                "button"
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ],
+              [
+                "button"
+              ],
+              [
+                "close",
+                0
+              ],
+              [
+                "finish"
+              ],
+              [
+                "button"
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "close-default-false",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "close",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "close",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ],
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "close-unobserved",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": []
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "close",
+            "firstHost": true,
+            "events": []
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "close-accepted",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": null,
+              "placeholder": null,
+              "panel": null
+            },
+            "title": null,
+            "draft": null,
+            "focus": "other",
+            "firstHost": false,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "escape-unmounted",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 0",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": null,
+              "placeholder": null,
+              "panel": null
+            },
+            "title": null,
+            "draft": null,
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "close",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "next-passive",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "next",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ],
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "next-mount",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ],
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "right-passive",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "anchor",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "anchor",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "anchor",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "anchor",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ],
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "right-replace",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "anchor",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "anchor",
+            "firstHost": false,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "anchor",
+            "firstHost": false,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "anchor",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ],
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "previous-passive",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "previous",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                0
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "previous",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                0
+              ],
+              [
+                "change",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "step-alternate",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ],
+              [
+                "change",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "next-default-current",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "next",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "next",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ],
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "next-button-owner",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": false,
+            "events": [
+              [
+                "change",
+                2
+              ],
+              [
+                "button"
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              [
+                "change",
+                2
+              ],
+              [
+                "button"
+              ]
+            ]
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ],
+              [
+                "button"
+              ],
+              [
+                "change",
+                2
+              ],
+              [
+                "button"
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    },
+    {
+      "id": "right-accepted",
+      "requests": [
+        {
+          "before": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-first",
+                "same": true,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 1",
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "focus": "anchor",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "layers": {
+              "mask": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "placeholder": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              },
+              "panel": {
+                "host": "tour-request-second",
+                "same": false,
+                "visible": true
+              }
+            },
+            "title": "Controlled step 2",
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "focus": "anchor",
+            "firstHost": true,
+            "events": [
+              [
+                "change",
+                2
+              ]
+            ]
+          }
+        }
+      ],
+      "diagnostics": [
+        "Warning: trigger element and popup element should in same shadow root."
+      ]
+    }
+  ]
+}

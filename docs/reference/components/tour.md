@@ -108,6 +108,14 @@ hosts in the same document.
 [React measurements](../../../tests/reference/ant-design-tour-container-update-observation.json) ·
 [Browser comparison](../../../tests/browser/tour/tour-container-update.spec.ts)
 
+A close or step request can also resolve the containers when the owner
+keeps `open` or `current` at its current value. A new internal request
+runs the lookup after the owner's handlers. A repeated request follows
+a host mounted or replaced by a handler. This includes updates from
+step button callbacks, which run after `onChange` or after `onClose`
+and `onFinish` on the final step.
+[React request comparison](../../../tests/reference/ant-design-tour-request-host-observation.json)
+
 Default portals and explicit `document.body` containers use the nearest
 `ConfigProvider` CSP nonce for the body scroll lock. Changing the nonce replaces
 the lock styles and preserves the active panel and focus. Ant Design React 6.6.8

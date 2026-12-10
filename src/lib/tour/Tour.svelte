@@ -1,7 +1,7 @@
 <script lang="ts">
   // Connects the current Tour step, target, and popup. Completion and dismissal notify the owner
   // through separate events.
-  import { onDestroy, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
@@ -97,6 +97,7 @@
   let popupReady = $state(false);
   let placeholderReady = $state(false);
   let portalRevision = $state(0);
+  let portalRequestRevision = $state(0);
   let activePopup = $derived(popupReady ? popup : undefined);
   let activePlaceholder = $derived(placeholderReady ? placeholder : undefined);
   let highlight = $state.raw<TourHighlight | null>(null);
@@ -261,15 +262,60 @@
     layout?.destroy();
   });
 
-  function change(next: number) {
-    innerCurrent = next;
-    props.onChange?.(next);
-  }
-
-  /** Tracks the current step and authored props without depending on portal layout state. */
+  /** Следит за шагом, входными данными и запросами, затрагивающими хосты. */
   function observePortalOwner() {
     void panel;
+    void portalRequestRevision;
     Object.values(props);
+  }
+
+  /** Запоминает хосты повторного запроса до вызова обработчиков владельца. */
+  function capturePortalRequest(changedRequest: boolean) {
+    const source = host;
+    const anchor = placeholder;
+    const getter = props.getPopupContainer;
+    if (!source || !anchor || !getter) return;
+
+    const currentIndex = current;
+    const body = source.ownerDocument.body;
+    const previous = changedRequest ? undefined : {
+      layers: getter() ?? body,
+      panel: getter(anchor) ?? body
+    };
+
+    return () => {
+      void tick().then(() => {
+        const reference = placeholder;
+        if (!visible || !Object.is(currentIndex, current)
+          || host !== source || !source.isConnected || !reference
+          || props.getPopupContainer !== getter) {
+          return;
+        }
+
+        const sameHosts = previous && (getter() ?? body) === previous.layers
+          && (getter(reference) ?? body) === previous.panel;
+        if (!sameHosts) portalRequestRevision += 1;
+      });
+    };
+  }
+
+  /** Выполняет запрос в прежнем порядке и ждёт DOM после всех синхронных обработчиков. */
+  function publishTourRequest(changedRequest: boolean, apply: () => void) {
+    let refresh: (() => void) | undefined;
+    try {
+      refresh = untrack(() => capturePortalRequest(changedRequest));
+    }
+    finally {
+      apply();
+    }
+    refresh?.();
+  }
+
+  function change(next: number) {
+    publishTourRequest(!Object.is(innerCurrent, next), () => {
+      innerCurrent = next;
+      props.onChange?.(next);
+    });
   }
 
   function handlePlaceholderReady(ready: boolean) {
@@ -283,8 +329,10 @@
   }
 
   function handleClose() {
-    innerOpen = false;
-    props.onClose?.(current);
+    publishTourRequest(innerOpen !== false, () => {
+      innerOpen = false;
+      props.onClose?.(current);
+    });
   }
 
   function handleFinish() {

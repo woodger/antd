@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh Tour containers after declined dismissal and step changes.
 - Refresh Tabs More containers after visibility requests and clicks inside the menu.
 - Refresh date and time picker containers when the owner keeps the panel open after dismissal.
 - Refresh Dropdown containers after visibility requests and clicks inside the popup.

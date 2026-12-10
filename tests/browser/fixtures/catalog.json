@@ -1846,6 +1846,11 @@
     "root": "tour-container-update-fixture"
   },
   {
+    "id": "tour-request-host",
+    "module": "./TourRequestHostFixture.svelte",
+    "root": "tour-request-host-fixture"
+  },
+  {
     "id": "carousel",
     "module": "./CarouselFixtures.svelte",
     "root": "carousel-fixture"
