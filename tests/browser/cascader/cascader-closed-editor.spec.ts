@@ -4,7 +4,7 @@ import reference from '../../reference/ant-design-cascader-closed-editor-referen
 import { expect, test } from '../test';
 import {
   actOnClosedEditor, closedEditorCases, readClosedEditor, type ClosedEditorProfile
-} from './cascader-closed-editor-driver';
+} from '../choice-closed-editor-driver';
 
 const { viewport, locale, timeZone } = reference.reference;
 test.use({ viewport, locale, timezoneId: timeZone });
@@ -29,7 +29,7 @@ for (const [profile, { steps }] of Object.entries(closedEditorCases)) {
           expect(frame.events.at(-1)).toEqual(['selector', step, false]);
           frame.events = [...frame.events.slice(0, -1), ['selector', step, true]];
         }
-        await expect.poll(() => readClosedEditor(page)).toEqual(frame);
+        await expect.poll(() => readClosedEditor(page, 'Cascader')).toEqual(frame);
       });
     }
   });

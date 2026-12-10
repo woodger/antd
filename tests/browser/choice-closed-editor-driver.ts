@@ -1,8 +1,15 @@
 // Shares physical key actions and caret measurements with the React capture.
 import type { Page } from '@playwright/test';
 
-type Step = 'focus' | 'caret' | 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'
+type Step = 'focus' | 'caret' | 'focus-caret' | 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'
   | 'Control+ArrowDown' | 'Alt+ArrowDown' | 'A';
+
+const activeSelectors = {
+  Cascader: '.ant-cascader-menu-item-active',
+  TreeSelect: '[class*="-treenode-active"]'
+};
+
+export type ClosedEditorComponent = keyof typeof activeSelectors;
 
 export interface ClosedEditorCase {
   closed?: true;
@@ -35,17 +42,30 @@ export const closedEditorCases = {
 
 export type ClosedEditorProfile = keyof typeof closedEditorCases;
 
+export const treeSelectClosedEditorCases = {
+  ...closedEditorCases,
+  textarea: {
+    ...closedEditorCases.textarea,
+    steps: ['focus-caret', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']
+  }
+} as const satisfies Record<ClosedEditorProfile, ClosedEditorCase>;
+
 export const closedEditorOptions = [
   { value: 'alpha', label: 'Alpha' }, { value: 'cedar', label: 'Cedar' }
 ];
 
+export const closedEditorTreeData = closedEditorOptions.map(({ value, label }) => ({
+  value, title: label
+}));
+
 /** Starts from a known caret and delivers the rest of the gestures through the browser. */
 export async function actOnClosedEditor(page: Page, step: Step) {
   const editor = page.locator('#closed-editor');
-  if (step === 'focus') {
+  if (step === 'focus' || step === 'focus-caret') {
     await editor.focus();
+    if (step === 'focus') return;
   }
-  else if (step === 'caret') {
+  if (step === 'caret' || step === 'focus-caret') {
     await editor.evaluate((node: HTMLInputElement | HTMLTextAreaElement) => {
       node.setSelectionRange(2, 2);
     });
@@ -56,12 +76,12 @@ export async function actOnClosedEditor(page: Page, step: Step) {
 }
 
 /** Reads popup state, the editable caret, and the opening and key callbacks. */
-export function readClosedEditor(page: Page) {
+export function readClosedEditor(page: Page, component: ClosedEditorComponent) {
   return page.locator('#closed-editor').evaluate((
-    editor: HTMLInputElement | HTMLTextAreaElement
+    editor: HTMLInputElement | HTMLTextAreaElement, activeSelector
   ) => {
     const open = editor.getAttribute('aria-expanded') === 'true';
-    const label = open ? document.querySelector('.ant-cascader-menu-item-active') : null;
+    const label = open ? document.querySelector(activeSelector) : null;
     const log = document.getElementById('closed-editor-events');
 
     return {
@@ -72,5 +92,5 @@ export function readClosedEditor(page: Page) {
       selection: [editor.selectionStart, editor.selectionEnd],
       events: JSON.parse(log?.textContent ?? '[]') as unknown[][]
     };
-  });
+  }, activeSelectors[component]);
 }

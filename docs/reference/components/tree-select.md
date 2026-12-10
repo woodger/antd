@@ -172,8 +172,11 @@ selection cancels its deferred close.
 Space opens a readonly field with one `onOpenChange(true)`. In the
 raw React 6.6.8 observation, one keydown fires two identical
 callbacks before rerender. Svelte retains idempotent opening.
-Native Escape cancels default behavior and bubbling. ArrowUp,
-Left, and Right retain opening behavior for a closed field.
+Native Escape cancels default behavior and bubbling. Left, Right, and Up stay
+with the closed standard editor. Down can open the list unless Ctrl, Alt, or
+Meta is held. A printable key can also open a readonly selector.
+[Closed editor comparison](../../../tests/reference/ant-design-tree-select-closed-editor-reference.json)
+
 Enter ignores an active node removed from `treeData`. Missing
 selected values can still be removed through tags.
 

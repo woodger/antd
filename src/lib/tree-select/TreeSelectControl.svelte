@@ -1789,9 +1789,10 @@
     }
     if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       if (!wasOpen) {
-        if (!inputSlot && !started?.requestedOpen) requestOpen(true);
+        // The editor handles opening keys. This key can navigate only a tree that was already open.
         return;
       }
+
       event.preventDefault();
       const forwarded = new KeyboardEvent('keydown', {
         key: event.key, bubbles: true, cancelable: true, composed: true

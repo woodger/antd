@@ -8113,7 +8113,7 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/cascader/CascaderCore.svelte",
-            "tests/browser/fixtures/ant-design-cascader-closed-editor-capture.mjs",
+            "tests/browser/fixtures/ant-design-choice-closed-editor-capture.mjs",
             "tests/reference/ant-design-cascader-closed-editor-reference.json",
             "tests/browser/cascader/cascader-closed-editor.spec.ts",
             "docs/reference/components/cascader.md"
@@ -21240,6 +21240,20 @@
             "docs/reference/components/tree-select.md"
           ],
           "note": "Two captures from Ant Design React 6.6.8 verify the displayed query, keyboard target and Enter selection for release inside onSearch, delayed release in multiple mode, release without a rejected edit and release with a selected single node. Discarding an edit selects the first available node as the target, with priority for the selected single node. A clean release of an empty query retains the manually navigated node. Search, value and visibility callbacks follow the captured order."
+        },
+        {
+          "id": "closed-editor-keys",
+          "title": "Opening and caret movement from a closed TreeSelect editor",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/browser/fixtures/ant-design-choice-closed-editor-capture.mjs",
+            "tests/reference/ant-design-tree-select-closed-editor-reference.json",
+            "tests/browser/tree-select/tree-select-closed-editor.spec.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures cover the default input, a readonly selector, a controlled query and arrows in an authored textarea after explicit caret placement. Left, Right, Up and Down with Ctrl or Alt stay with the closed editor. Plain Down and a printable key retain their opening requests. The 24 frames compare focus, caret, popup state, the active node and callback order without projecting the reference."
         },
         {
           "id": "keyboard-dispatch",

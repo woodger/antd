@@ -2,7 +2,7 @@ import '@woodger/antd/styles.css';
 import { mount } from 'svelte';
 import {
   closedEditorCases, type ClosedEditorProfile
-} from '../cascader/cascader-closed-editor-driver';
+} from '../choice-closed-editor-driver';
 import Fixture from './CascaderClosedEditorFixture.svelte';
 
 const parameters = new URLSearchParams(location.search);

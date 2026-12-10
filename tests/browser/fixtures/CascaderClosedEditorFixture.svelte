@@ -2,7 +2,7 @@
   import { Cascader, ConfigProvider } from '@woodger/antd';
   import {
     closedEditorCases, closedEditorOptions, type ClosedEditorCase, type ClosedEditorProfile
-  } from '../cascader/cascader-closed-editor-driver';
+  } from '../choice-closed-editor-driver';
 
   let { profile }: { profile: ClosedEditorProfile } = $props();
   const settings: ClosedEditorCase = $derived(closedEditorCases[profile]);
