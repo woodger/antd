@@ -438,6 +438,9 @@
 
   // Native blur can run while Svelte is detaching the field. Read the last committed props.
   $effect(() => { committedControl = readControlState(); });
+  // A disabled attribute can blur the editor before the post-update snapshot.
+  let editorBlurBlocked = untrack(() => blocked);
+  $effect.pre(() => { editorBlurBlocked = blocked; });
   $effect(() => {
     if (!onChange) {
       committedClear = undefined;
@@ -1019,6 +1022,7 @@
       return;
     }
 
+    const disabled = editorBlurBlocked;
     const target = event.relatedTarget;
     const enteredPopup = target instanceof Node && popup?.contains(target);
     if (state.customSelector || enteredPopup) {
@@ -1030,8 +1034,8 @@
     }
 
     const notify = state.onBlur;
-    if (!state.blocked) notify?.(event);
-    blurWithin(event);
+    if (!disabled) notify?.(event);
+    blurWithin(event, disabled);
   }
   function customRootClick(event: MouseEvent & { currentTarget: EventTarget & RootElement; }) {
     if (isPopupEvent(event)) {
@@ -1619,7 +1623,7 @@
       internalSearch = '';
     }
   }
-  function blurWithin(event: FocusEvent) {
+  function blurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
     if (componentDestroyed) {
       return;
     }
@@ -1644,7 +1648,7 @@
         return;
       }
       focused = false;
-      field?.onBlur();
+      if (!disabled) field?.onBlur();
       if (componentDestroyed || mouseDownInPopup) {
         return;
       }

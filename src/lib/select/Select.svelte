@@ -716,9 +716,9 @@
   $effect(() => { committedBlurState = readBlurState(); });
   // Setting disabled can synchronously blur before post-commit snapshots update.
   // Keep this new-input phase current before DOM writes, without reading paused deriveds.
-  let componentInputBlurDisabled = untrack(() => resolvedDisabled);
+  let editorBlurDisabled = untrack(() => resolvedDisabled);
   $effect.pre(() => {
-    if (inputSlot) componentInputBlurDisabled = resolvedDisabled;
+    editorBlurDisabled = resolvedDisabled;
   });
   let popupVisited = $state(false);
   $effect(() => { if (expanded && popupRender && list) popupVisited = true; });
@@ -1071,17 +1071,19 @@
     focused = false;
     resetEditorKeyState();
     const state = committedBlurState;
-    const disabled = state.componentInput ? componentInputBlurDisabled : state.disabled;
+    const disabled = editorBlurDisabled;
     finishEditorBlurQuery(state);
     if (state.expanded && !disabled && popupPress?.pressRegion(list) !== 'content'
       && !(event.relatedTarget instanceof Node && list?.contains(event.relatedTarget))) {
       scheduleComponentClose(true);
     }
-    if (!state.componentInput || !disabled) field?.onBlur();
-    if (!disabled) committedPublicBlur?.(event);
+    if (!disabled) {
+      field?.onBlur();
+      committedPublicBlur?.(event);
+    }
   }
   function componentPublicBlur(event: FocusEvent) {
-    if (!componentDestroyed && !committedBlurState.disabled && !isPopupEvent(event)) {
+    if (!componentDestroyed && !editorBlurDisabled && !isPopupEvent(event)) {
       committedPublicBlur?.(event);
     }
   }
@@ -2419,6 +2421,7 @@
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     focused = false;
     resetEditorKeyState();
+    const disabled = editorBlurDisabled;
     const next = event.relatedTarget;
     const state = committedBlurState;
     const enteredPopup = next instanceof Node && list?.contains(next);
@@ -2427,7 +2430,7 @@
     if (!enteredPopup) {
       closeFromNativeBlur(state.expanded, 'editor');
     }
-    field?.onBlur();
+    if (!disabled) field?.onBlur();
     committedBlur?.(event);
   }
 

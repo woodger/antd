@@ -365,10 +365,11 @@
   const { commit: commitEditorAutofocus } = createSelectEditorAutofocus();
   const componentInputStyle = createSelectComponentInputStyle();
   let replacingDefaultComponentRoot = false;
-  let componentInputBlurBlocked = untrack(() => blocked);
+  let editorBlurBlocked = untrack(() => blocked);
   $effect.pre(() => {
     replacingDefaultComponentRoot = Boolean(rootSlot);
-    if (inputSlot) componentInputBlurBlocked = blocked;
+    // Writing the native disabled flag can dispatch blur during the DOM update.
+    editorBlurBlocked = blocked;
   });
   let root = $derived(rootSlot ? customRoot && selectComponentNativeElement(customRoot.registration) : defaultRoot);
   let editor = $derived((rootSlot ? customRoot && selectComponentInputElement(customRoot.registration)
@@ -1073,6 +1074,7 @@
   function handleBlur(event: FocusEvent) {
     // Removal can dispatch native blur after Svelte pauses the rendered branch.
     const state = committedComponentState;
+    const disabled = editorBlurBlocked;
     focused = false;
     enterLock = false;
     const target = event.relatedTarget;
@@ -1084,9 +1086,11 @@
         publishOpen(false, state.visible, state.onOpenChange);
       }
     }
-    field?.onBlur();
-    const notifyBlur = state.onBlur;
-    notifyBlur?.(event);
+    if (!disabled) {
+      field?.onBlur();
+      const notifyBlur = state.onBlur;
+      notifyBlur?.(event);
+    }
   }
   function handlePopupFocusOut(event: FocusEvent & { currentTarget: HTMLDivElement }) {
     if (!customPopup || !event.currentTarget.isConnected) {
@@ -1295,6 +1299,7 @@
       return;
     }
     const state = committedComponentState;
+    const disabled = editorBlurBlocked;
     // Focusout can reach the native root while its reactive state is being disposed.
     const selector = owner instanceof HTMLElement ? owner : undefined;
     focused = false;
@@ -1304,7 +1309,7 @@
       && !scheduleBlurClose(selector)) {
       scheduleClose();
     }
-    if (!state.blocked) {
+    if (!disabled) {
       field?.onBlur();
       state.onBlur?.(event);
     }
@@ -1313,7 +1318,7 @@
     if (replacingDefaultComponentRoot) {
       return;
     }
-    if (componentInputBlurBlocked) {
+    if (editorBlurBlocked) {
       focused = false;
       enterLock = false;
       return;

@@ -405,6 +405,9 @@
   }
   let committedControl: ReturnType<typeof readControlState> | undefined;
   $effect(() => { committedControl = readControlState(); });
+  // Capture disabled before the DOM update can blur the native editor.
+  let editorBlurBlocked = untrack(() => blocked);
+  $effect.pre(() => { editorBlurBlocked = blocked; });
 
   onDestroy(() => {
     disposed = true;
@@ -1415,7 +1418,7 @@
     if (isMultiple) internalSearch = '';
   }
 
-  function blurWithin(event: FocusEvent) {
+  function blurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
     const element = root;
     if (!element) {
       return;
@@ -1438,7 +1441,7 @@
       }
       focused = false;
       enterHeld = false;
-      field?.onBlur();
+      if (!disabled) field?.onBlur();
       if (press === 'content' || disposed) {
         return;
       }
@@ -1938,8 +1941,9 @@
       onfocusin?.(event);
       if (!blocked) focused = true;
     }} onfocusout={event => {
+      const disabled = editorBlurBlocked;
       onfocusout?.(event);
-      blurWithin(event);
+      blurWithin(event, disabled);
     }}>
     {#if children}
       {@render children({

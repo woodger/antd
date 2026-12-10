@@ -1153,6 +1153,11 @@ updates to the open state and first-option selection in uncontrolled mode. Both 
 observations are retained in the manifest and tags tests alongside
 the earlier raw reference.
 
+Disabling the focused editor keeps the pending tag in the query. The next
+ordinary blur after re-enabling the editor submits it. Ant Design 6.6.8
+submits the tag during the disabling blur.
+[React comparison](../../../tests/reference/ant-design-choice-disabled-focus-reference.json)
+
 `showSearch.autoClearSearchValue=false` preserves search on selection
 and Escape in multiple and tags modes. Multiple blur clears local
 search without a callback. Tags blur finishes input. Other selection,

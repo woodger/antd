@@ -485,6 +485,11 @@ untouched field touched. A custom control can pass an event name as the third
 argument to `changeFieldValue`, or call `validateFieldOn(name, event)` for an
 event that does not change the value.
 
+Disabling a focused AutoComplete, Select, Cascader, or TreeSelect can cause
+native blur. These controls skip validation for that event. An ordinary blur
+after re-enabling the control runs the configured validation.
+[React comparison](../../tests/reference/ant-design-choice-disabled-focus-reference.json)
+
 ```svelte
 <Form {form} validateTrigger="onBlur">
   <FormItem name="password" label="Password">

@@ -80,6 +80,11 @@ until another opening request. A controlled `open` applies again when the
 editor is enabled. The editor keeps its text through both changes.
 [React measurements](../../../tests/reference/ant-design-auto-complete-keyboard-observation.json)
 
+When disabling a focused editor causes native blur, AutoComplete skips its
+public `onBlur` callback and Form's blur validation. A subsequent blur while
+enabled reports `onBlur` and runs any configured blur validation.
+[Focused editor measurements](../../../tests/reference/ant-design-choice-disabled-focus-reference.json)
+
 `autoFocus` and `tabIndex` follow Select. They also apply to a textarea
 provided through `components.input` or a registered `children` editor.
 [Editor focus and tab order](select.md#editor-focus-and-tab-order)

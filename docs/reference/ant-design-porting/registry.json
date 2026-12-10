@@ -6733,9 +6733,11 @@
             "tests/browser/auto-complete/auto-complete.spec.ts",
             "tests/browser/auto-complete/auto-complete-keyboard.spec.ts",
             "tests/browser/fixtures/ant-design-auto-complete-keyboard-capture.mjs",
-            "tests/reference/ant-design-auto-complete-keyboard-observation.json"
+            "tests/reference/ant-design-auto-complete-keyboard-observation.json",
+            "tests/browser/popup/choice-disabled-focus.spec.ts",
+            "tests/reference/ant-design-choice-disabled-focus-reference.json"
           ],
-          "note": "Без options и notFoundContent popup скрыт даже при open=true; SSR всегда закрыт как rc-select useOpen. OnOpenChange сообщает запрос до обновления локального open, включая controlled open=false. Native popover сохраняет фокус input, popupMatchSelectWidth/listHeight/onPopupScroll, outside/Escape и cleanup. Native FormData, FormItem/required/status/reset и disabled, размеры/variants, themes/RTL/Compact. CSS Select переиспользуется из vendor/antd.css, как upstream AutoComplete. Four disabled-state profiles captured twice on Ant Design 6.6.8 cover local and provider disabling and an initially disabled default-open editor. The local popup stays closed on reenabling. A supplied open=true resumes visibility. The editor retains its text, and only a subsequent opening interaction requests onOpenChange for an unfocused editor."
+          "note": "Без options и notFoundContent popup скрыт даже при open=true; SSR всегда закрыт как rc-select useOpen. OnOpenChange сообщает запрос до обновления локального open, включая controlled open=false. Native popover сохраняет фокус input, popupMatchSelectWidth/listHeight/onPopupScroll, outside/Escape и cleanup. Native FormData, FormItem/required/status/reset и disabled, размеры/variants, themes/RTL/Compact. CSS Select переиспользуется из vendor/antd.css, как upstream AutoComplete. Four disabled-state profiles captured twice on Ant Design 6.6.8 cover local and provider disabling and an initially disabled default-open editor. The local popup stays closed on reenabling. A supplied open=true resumes visibility. The editor retains its text, and only a subsequent opening interaction requests onOpenChange for an unfocused editor. When disabling an already focused editor dispatches native blur, AutoComplete suppresses public onBlur and Form validation. The repeated 6.6.8 capture covers local and provider disabled, controlled open, children and components.input, and ordinary blur after enabling."
         },
         {
           "id": "extended-api",
@@ -8180,9 +8182,11 @@
             "tests/reference/ant-design-cascader-focus-events-reference.json",
             "tests/browser/popup/dependent-select-editor-focus.spec.ts",
             "tests/package/popup/dependent-select-editor-focus.ssr.test.ts",
-            "docs/reference/components/cascader.md"
+            "docs/reference/components/cascader.md",
+            "tests/browser/popup/choice-disabled-focus.spec.ts",
+            "tests/reference/ant-design-choice-disabled-focus-reference.json"
           ],
-          "note": "Seven mount profiles and ten event sequences against repeated official React UMD captures cover native and replaced editors, an authored trigger, default and controlled opening, disabled input, live autofocus changes, replacement, and hydration. The initial open request precedes onFocus even with a visible defaultOpen panel. The real trigger receives focusin and focusout. Popup focus emits the selector blur and keeps the list open, including when the popup is nested in the trigger. Native editor hooks retain their receivers and order. The package keeps its hidden server shell and adopts the parsed textarea without stealing outside focus. The shared editor commit also serves Select, AutoComplete, and TreeSelect."
+          "note": "Seven mount profiles and ten event sequences against repeated official React UMD captures cover native and replaced editors, an authored trigger, default and controlled opening, disabled input, live autofocus changes, replacement, and hydration. The initial open request precedes onFocus even with a visible defaultOpen panel. The real trigger receives focusin and focusout. Popup focus emits the selector blur and keeps the list open, including when the popup is nested in the trigger. Native editor hooks retain their receivers and order. The package keeps its hidden server shell and adopts the parsed textarea without stealing outside focus. The shared editor commit also serves Select, AutoComplete, and TreeSelect. Disabling a focused editor keeps native blur but skips the Form validation trigger, as measured on Ant Design 6.6.8. Subsequent enabled blur validates again."
         },
         {
           "id": "mouse-enter-leave",
@@ -11658,9 +11662,12 @@
             "tests/browser/fixtures/FormValidationTriggerFixtures.svelte",
             "tests/browser/fixtures/ant-design-form-validation-trigger-observation.json",
             "tests/browser/form/form-validation-triggers.spec.ts",
-            "tests/package/form/form-validation-triggers.ssr.test.ts"
+            "tests/package/form/form-validation-triggers.ssr.test.ts",
+            "tests/browser/popup/choice-disabled-focus.spec.ts",
+            "tests/reference/ant-design-choice-disabled-focus-reference.json",
+            "tests/browser/fixtures/ant-design-choice-disabled-focus-capture.mjs"
           ],
-          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): Form and local event name/array/false with inheritance, rule filters, silent programmatic writes and explicit validation, list inheritance and indexed paths, absolute dependencies and dirty transitive traversal, pending callbacks before onValuesChange, rule factories after the UI update without event debounce. Custom Svelte controls send events through changeFieldValue or validateFieldOn. The writeDuringBlur capture shows that the source applies an old value's error after a blur callback replaces the value. The cycle capture shows the edited field's validator running again after the direct check has superseded it. The port cancels both stale checks and also cancels pending dependency frames on reset or removal. Svelte snippets read reactive values for render-only dependencies."
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/form 1.8.6): Form and local event name/array/false with inheritance, rule filters, silent programmatic writes and explicit validation, list inheritance and indexed paths, absolute dependencies and dirty transitive traversal, pending callbacks before onValuesChange, rule factories after the UI update without event debounce. Custom Svelte controls send events through changeFieldValue or validateFieldOn. The writeDuringBlur capture shows that the source applies an old value's error after a blur callback replaces the value. The cycle capture shows the edited field's validator running again after the direct check has superseded it. The port cancels both stale checks and also cancels pending dependency frames on reset or removal. Svelte snippets read reactive values for render-only dependencies. Repeated 6.6.8 measurements cover disabling focused AutoComplete, Select, Cascader and TreeSelect. Native blur still occurs, and onBlur validation runs on an ordinary enabled blur."
         },
         {
           "id": "field-preserve-and-clear-on-destroy",
@@ -15779,9 +15786,11 @@
           "evidence": [
             "tests/browser/select/multiple-select.spec.ts",
             "tests/browser/form/form.spec.ts",
-            "tests/browser/select/select-mode.spec.ts"
+            "tests/browser/select/select-mode.spec.ts",
+            "tests/browser/popup/choice-disabled-focus.spec.ts",
+            "tests/reference/ant-design-choice-disabled-focus-reference.json"
           ],
-          "note": ""
+          "note": "Disabling a focused Select keeps native blur and skips Form blur validation, as in the repeated Ant Design 6.6.8 capture. Ordinary enabled blur validates again."
         },
         {
           "id": "tags",
@@ -15801,9 +15810,11 @@
             "tests/browser/fixtures/select-tags-cases.ts",
             "tests/browser/fixtures/ant-design-select-tags-options-reference.json",
             "tests/browser/fixtures/ant-design-select-tags-interaction-reference.json",
-            "tests/package/select/select-tags.ssr.test.ts"
+            "tests/package/select/select-tags.ssr.test.ts",
+            "tests/browser/popup/choice-disabled-focus.spec.ts",
+            "tests/reference/ant-design-choice-disabled-focus-reference.json"
           ],
-          "note": "Mode=\"tags\" расширяет native multiple UI свободными строками; public value/defaultValue/onValueChange допускают Value|string только для tags, остальные mode-specific types сохраняются. Source value filtering, selected missing options, synthetic query option, disabled exact-value guard, uppercase OR optionFilterProp fields и autoClearSearchValue в showSearch; legacy single/multiple label/NFKD defaults сохранены. Созданные/selected labels и disabled сохраняют native cache при remote выдаче, numeric 0 и string 0 различаются. Двадцать восемь UMD option cases и двадцать четыре Playwright interaction cases фиксируют Enter/open/closed, raw selection versus trimmed blur, duplicates, disabled, Escape, controlled query, clear callbacks и multiple autoClearSearchValue=false. Native required/clear/reset/FormData, readonly defaults, disabled/RTL, cache и SSR защищены отдельно. Values остаются primitive; raw options/fieldNames расширены отдельным raw-option-data этапом, пустой массив остаётся default. Token separators описаны отдельной supported feature; остальные rc-select API остаются gaps."
+          "note": "Mode=\"tags\" расширяет native multiple UI свободными строками; public value/defaultValue/onValueChange допускают Value|string только для tags, остальные mode-specific types сохраняются. Source value filtering, selected missing options, synthetic query option, disabled exact-value guard, uppercase OR optionFilterProp fields и autoClearSearchValue в showSearch; legacy single/multiple label/NFKD defaults сохранены. Созданные/selected labels и disabled сохраняют native cache при remote выдаче, numeric 0 и string 0 различаются. Двадцать восемь UMD option cases и двадцать четыре Playwright interaction cases фиксируют Enter/open/closed, raw selection versus trimmed blur, duplicates, disabled, Escape, controlled query, clear callbacks и multiple autoClearSearchValue=false. Native required/clear/reset/FormData, readonly defaults, disabled/RTL, cache и SSR защищены отдельно. Values остаются primitive; raw options/fieldNames расширены отдельным raw-option-data этапом, пустой массив остаётся default. Token separators описаны отдельной supported feature; остальные rc-select API остаются gaps. The repeated 6.6.8 disabling-blur capture submits a pending tag during disable. The Svelte editor keeps the pending query and submits it on the next ordinary enabled blur."
         },
         {
           "id": "remote-search",
@@ -20989,9 +21000,11 @@
             "tests/reference/ant-design-dependent-select-editor-focus-observation.json",
             "tests/browser/popup/dependent-select-editor-focus.spec.ts",
             "tests/package/popup/dependent-select-editor-focus.ssr.test.ts",
-            "docs/reference/components/tree-select.md"
+            "docs/reference/components/tree-select.md",
+            "tests/browser/popup/choice-disabled-focus.spec.ts",
+            "tests/reference/ant-design-choice-disabled-focus-reference.json"
           ],
-          "note": "ShowAction focus открывает перед onFocus; click/[] сохраняют pointer opening. AutoFocus/tabIndex имеют native autofocus/tabindex overrides. MaxLength, как в Source TreeSelect, не ограничивает поиск; lowercase maxlength продолжает задавать native limit. OnInputKeyDown получает INPUT. OnKeyDown/up, onFocus/Blur, onMouseEnter/Leave и onClick относятся к корню поля. OnMouseDown получает событие поля или попапа. Native lowercase handlers сохраняют input currentTarget и отмену built-in через onkeydown.preventDefault; Source input hook preventDefault не отменяет выбор, stopPropagation останавливает root handler. Keyboard close и outside dismiss откладываются после root key/blur callback; повторный Enter заблокирован до keyup/blur, Enter/Space кнопки очистки не передаются root keydown, pending close отменяется при unmount. 21 неизменённый UMD6.6.8 сценарий /99 отдельных settled keydown/keyup и pointer/focus actions, 6 DOM-free SSR случаев, strict hydration, controlled open acceptance/rejection и reactive props. SSR DOM projection выполняется в inert host, чтобы browser autofocus не менял результат. Seven repeated React profiles also verify mount focus with another control already focused, the same editor on updates, native and authored priority, disabled and replacement-root cases, and the initial open request before onFocus with defaultOpen. The package retains the hidden SSR shell, and strict hydration keeps the focused outside control and the parsed textarea with its autofocus attribute."
+          "note": "ShowAction focus открывает перед onFocus; click/[] сохраняют pointer opening. AutoFocus/tabIndex имеют native autofocus/tabindex overrides. MaxLength, как в Source TreeSelect, не ограничивает поиск; lowercase maxlength продолжает задавать native limit. OnInputKeyDown получает INPUT. OnKeyDown/up, onFocus/Blur, onMouseEnter/Leave и onClick относятся к корню поля. OnMouseDown получает событие поля или попапа. Native lowercase handlers сохраняют input currentTarget и отмену built-in через onkeydown.preventDefault; Source input hook preventDefault не отменяет выбор, stopPropagation останавливает root handler. Keyboard close и outside dismiss откладываются после root key/blur callback; повторный Enter заблокирован до keyup/blur, Enter/Space кнопки очистки не передаются root keydown, pending close отменяется при unmount. 21 неизменённый UMD6.6.8 сценарий /99 отдельных settled keydown/keyup и pointer/focus actions, 6 DOM-free SSR случаев, strict hydration, controlled open acceptance/rejection и reactive props. SSR DOM projection выполняется в inert host, чтобы browser autofocus не менял результат. Seven repeated React profiles also verify mount focus with another control already focused, the same editor on updates, native and authored priority, disabled and replacement-root cases, and the initial open request before onFocus with defaultOpen. The package retains the hidden SSR shell, and strict hydration keeps the focused outside control and the parsed textarea with its autofocus attribute. Disabling a focused editor keeps native blur without forwarding it to Form validation, as measured on Ant Design 6.6.8. Subsequent enabled blur validates again."
         },
         {
           "id": "native-trigger-event-boundary",
