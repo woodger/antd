@@ -48,6 +48,7 @@
     || Boolean(resolvedTitle) || resolvedTitle === 0);
   let visible = $derived(enabled !== false && available && rawOpen);
   let mounted = $state(false);
+  let refreshContainer: (() => void) | undefined;
   const authoredTitle = $derived(isContentRenderer(title) || isTooltipContent(title)
     ? title : toTooltipContent(title));
   const semanticProps = $derived({
@@ -109,6 +110,30 @@
       ? resolvedTrigger === trigger : resolvedTrigger.includes(trigger);
   }
 
+  /** Учитывает внутреннее состояние запроса при управляемом open. */
+  function observeContainerInputs() {
+    void innerOpen;
+  }
+
+  /** Привязывает обновление контейнера ко времени жизни текущей панели. */
+  function registerContainerRefresh(refresh: () => void) {
+    refreshContainer = refresh;
+    return () => {
+      if (refreshContainer === refresh) refreshContainer = undefined;
+    };
+  }
+
+  /** Планирует сверку контейнера после обработки запроса владельцем. */
+  function publishOpen(next: boolean) {
+    try {
+      refreshContainer?.();
+    }
+    finally {
+      innerOpen = next;
+      options.onOpenChange?.(next);
+    }
+  }
+
   function connect(element: HTMLElement) {
     anchorPoint = undefined;
     let hovered = false;
@@ -157,8 +182,7 @@
           return;
         }
 
-        innerOpen = next;
-        options.onOpenChange?.(next);
+        publishOpen(next);
       };
       if (delay !== 0) {
         timer = setTimeout(apply, delay);
@@ -361,6 +385,7 @@
 {#if panel.mounted}
   <NoCompactStyle>
     <TooltipPopup title={panel.title} contentAvailable={available} {runtimeStyles}
+      {observeContainerInputs} {registerContainerRefresh}
       sourcePortalGeometry open={visible} anchor={target} describe={target} trigger={target}
       {anchorPoint} onViewportChange={clickToHide ? () => dismiss() : undefined}
       color={options.color} prefixCls={options.prefixCls} openClassName={options.openClassName}

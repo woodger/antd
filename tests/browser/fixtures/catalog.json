@@ -2468,6 +2468,11 @@
     "root": "typography-tooltip-owner-fixture"
   },
   {
+    "id": "typography-tooltip-request-host",
+    "module": "./TypographyTooltipRequestHostFixture.svelte",
+    "root": "typography-tooltip-request-host-fixture"
+  },
+  {
     "id": "overlay-lifecycle",
     "module": "./OverlayLifecycleFixtures.svelte",
     "root": "overlay-lifecycle-fixture"

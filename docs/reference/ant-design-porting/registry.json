@@ -1030,7 +1030,22 @@
             "tests/reference/ant-design-typography-portal-geometry-reference.json",
             "tests/browser/popup/overlay-portal-geometry.spec.ts"
           ],
-          "note": "Ellipsis tooltip options передают getPopupContainer и getTooltipContainer общему Tooltip с его приоритетом. Edit/copy tooltips наследуют ConfigProvider автоматически. Getter получает native typography element, не исполняется при SSR и до показа подсказки. Открытый ShadowRoot, замена container callback и cleanup следуют общему portal; прежние нативные ellipsis измерения/hover, callback contracts и SSR сохраняются. Сценарии ellipsis local/global, child provider и shadow входят в 39 эталонов UMD. Остальные расширенные Tooltip props остаются gaps; локальный prefix popup перенесён отдельной feature. Два новых UMD-профиля проверяют getTooltipContainer и приоритет явного getPopupContainer. Three repeated React 6.6.8 CPU Chromium profiles compare placement and painted boxes without onPopupAlign for local and inherited containers with clipping, scrolling, rotation, scaling and zoom. The open popup retains its draft, selection and focus through changes."
+          "note": "Ellipsis tooltip options передают getPopupContainer и getTooltipContainer общему Tooltip с его приоритетом. Edit/copy tooltips наследуют ConfigProvider автоматически. Getter получает native typography element и впервые вызывается в браузере после открытия или подготовки через forceRender. Открытый ShadowRoot, замена container callback и cleanup следуют общему portal; прежние нативные ellipsis измерения/hover, callback contracts и SSR сохраняются. Сценарии ellipsis local/global, child provider и shadow входят в 39 эталонов UMD. Остальные расширенные Tooltip props остаются gaps; локальный prefix popup перенесён отдельной feature. Два новых UMD-профиля проверяют getTooltipContainer и приоритет явного getPopupContainer. Three repeated React 6.6.8 CPU Chromium profiles compare placement and painted boxes without onPopupAlign for local and inherited containers with clipping, scrolling, rotation, scaling and zoom. The open popup retains its draft, selection and focus through changes."
+        },
+        {
+          "id": "tooltip-visibility-container",
+          "title": "Typography tooltip containers after visibility requests",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyTooltip.svelte",
+            "tests/browser/typography/typography-tooltip-request-host.spec.ts",
+            "tests/browser/fixtures/TypographyTooltipRequestHostFixture.svelte",
+            "tests/browser/fixtures/ant-design-typography-tooltip-request-host-capture.mjs",
+            "tests/reference/ant-design-typography-tooltip-request-host-observation.json",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "Two matching captures of the Ant Design 6.6.8 bundle cover 32 scenarios and 59 requests. Escape, trigger clicks, outside clicks, hover leave, and focus compare initial control, accepted open, repeated requests, forced rendering and retained hidden content. Internal visibility changes can refresh a passive marker. Unchanged state follows owner host changes made in onOpenChange. The first lookup stays lazy until opening or forceRender. The React records retain portal remounts and hidden-content release. Svelte moves the original popup and keeps editor state, with focus preserved when its former host stays mounted. The comparisons include getPopupContainer, getTooltipContainer, and ConfigProvider, acceptance and owner removal."
         },
         {
           "id": "overlay-prefix",

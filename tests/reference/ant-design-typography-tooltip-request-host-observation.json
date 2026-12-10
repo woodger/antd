@@ -1,0 +1,2619 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1090,
+      "height": 740
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "id": "escape-same",
+        "action": "escape",
+        "host": "same"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "escape-passive",
+        "action": "escape",
+        "host": "passive"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "escape-mount",
+        "action": "escape",
+        "host": "mount"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "escape-replace",
+        "action": "escape",
+        "host": "replace"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "other",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "trigger-same",
+        "action": "trigger",
+        "host": "same"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "trigger-passive",
+        "action": "trigger",
+        "host": "passive"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "trigger-mount",
+        "action": "trigger",
+        "host": "mount"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "trigger-replace",
+        "action": "trigger",
+        "host": "replace"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "outside-same",
+        "action": "outside",
+        "host": "same"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "outside-passive",
+        "action": "outside",
+        "host": "passive"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "outside-mount",
+        "action": "outside",
+        "host": "mount"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "outside-replace",
+        "action": "outside",
+        "host": "replace"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "leave-same",
+        "action": "leave",
+        "host": "same"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "leave-passive",
+        "action": "leave",
+        "host": "passive"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "leave-mount",
+        "action": "leave",
+        "host": "mount"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "leave-replace",
+        "action": "leave",
+        "host": "replace"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "other",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "outside-provider-sync",
+        "action": "outside",
+        "host": "replace",
+        "via": "provider",
+        "sync": true
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "trigger-tooltip-container",
+        "action": "trigger",
+        "host": "replace",
+        "via": "tooltip"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "trigger-accepted",
+        "action": "trigger",
+        "host": "replace",
+        "accept": "close",
+        "sync": true
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "outside-unmounts",
+        "action": "outside",
+        "host": "replace",
+        "accept": "unmount",
+        "sync": true
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "trigger": false,
+            "focus": "outside",
+            "firstHost": false,
+            "events": [
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "trigger-after-opening",
+        "action": "trigger",
+        "host": "passive",
+        "phase": "opened"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "escape-after-opening",
+        "action": "escape",
+        "host": "passive",
+        "phase": "opened"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "other",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "outside-after-opening",
+        "action": "outside",
+        "host": "passive",
+        "phase": "opened",
+        "via": "provider"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": true,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "draft",
+            "firstHost": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": true,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "focus-forced-same",
+        "action": "focus",
+        "host": "same",
+        "phase": "force"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "focus-forced-passive",
+        "action": "focus",
+        "host": "passive",
+        "phase": "force"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": false,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": false,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": false,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "focus-forced-mount",
+        "action": "focus",
+        "host": "mount",
+        "phase": "force"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": false,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": false,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "focus-forced-replace",
+        "action": "focus",
+        "host": "replace",
+        "phase": "force",
+        "sync": true
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": false,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": false,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": false,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "click-forced-replace",
+        "action": "open-click",
+        "host": "replace",
+        "phase": "force",
+        "sync": true
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": false,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-second",
+              "visible": false,
+              "same": true,
+              "value": "Another draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": false,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": false,
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "sameDraft": false
+            },
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "focus-retained-passive",
+        "action": "focus",
+        "host": "passive",
+        "phase": "retained"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "resolvedHost": "ellipsis-request-second"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "focus-retained-mount",
+        "action": "focus",
+        "host": "mount",
+        "phase": "retained"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "resolvedHost": "ellipsis-request-second"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "focus-retained-replace",
+        "action": "focus",
+        "host": "replace",
+        "phase": "retained",
+        "sync": true
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "ellipsis-request-first",
+              "visible": false,
+              "same": true,
+              "value": "Edited draft",
+              "selection": [
+                1,
+                5
+              ],
+              "sameDraft": true
+            },
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": false,
+            "events": [
+              true
+            ]
+          },
+          "resolvedHost": "ellipsis-request-second"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "profile": {
+        "id": "focus-never-opened",
+        "action": "focus",
+        "host": "mount",
+        "phase": "lazy"
+      },
+      "requests": [
+        {
+          "before": {
+            "panel": null,
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": null,
+            "trigger": true,
+            "focus": "outside",
+            "firstHost": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": null,
+            "trigger": true,
+            "focus": "trigger",
+            "firstHost": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}

@@ -169,6 +169,18 @@ A click or context-menu request can remove the text or disable ellipsis inside
 `onOpenChange`. The initiating event still reaches its authored `onClick` or
 `onContextMenu` afterward. [React measurements](../../../tests/reference/ant-design-typography-tooltip-owner-reference.json)
 
+A prepared ellipsis tooltip follows container changes made in `onOpenChange`
+even when the owner keeps its visibility fixed. A first rejected request can
+also pick up a changed DOM marker when the internal visibility state changes.
+This includes an open popup, a hidden popup prepared by `forceRender` and a
+popup retained after closing. The first container lookup occurs on opening or
+when `forceRender` prepares content.
+
+The popup moves with its draft and selection. A focused field keeps focus
+while its former container stays mounted.
+[React measurements](../../../tests/reference/ant-design-typography-tooltip-request-host-observation.json) ·
+[Browser comparison](../../../tests/browser/typography/typography-tooltip-request-host.spec.ts)
+
 Configuration updates preserve popup DOM, input, selection, and focus.
 The ellipsis tooltip uses the nearest
 `Tooltip.UniqueProvider`. `ellipsis.tooltip.unique=false` keeps its own
