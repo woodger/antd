@@ -498,6 +498,7 @@ are preserved for relevant delimiters and functions.
 Clipboard text is restored at the insertion range. Canceling paste or
 its `beforeinput` leaves the next edit independent.
 [Select clipboard handling](select.md#input-separators) · [React measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
+· [Native custom editor measurements](../../../tests/reference/ant-design-tree-select-input-canceled-paste-native.json)
 
 `onSearch` runs when the query changes. Closing single also
 clears search. A splitter function receives the empty string

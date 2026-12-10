@@ -1,4 +1,6 @@
 import type { Page } from '@playwright/test';
+import canceledPaste from '../../reference/ant-design-tree-select-input-canceled-paste-native.json'
+  with { type: 'json' };
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tree-select-input-reference.json' with { type: 'json' };
 import type { TreeSelectInputAction } from '../fixtures/tree-select-input-cases';
@@ -73,8 +75,10 @@ for (const entry of reference.cases) {
 
     await expect(page.locator('[data-input-refs]')).toHaveAttribute('data-input-refs', 'true');
     const sample = treeSelectInputSamples.find(sample => sample.id === entry.id)!;
+    const nativeFrames = entry.id === canceledPaste.sample ? canceledPaste.frames : [];
     const read = () => page.evaluate(readTreeSelectInput);
-    async function verify(view: ReturnType<typeof readTreeSelectInput>) {
+    type InputView = ReturnType<typeof readTreeSelectInput>;
+    async function verify(view: InputView, nativeView?: InputView) {
       // Native connects the field with its Tree, including its active descendant. The UMD callbacks
       // are compared to the explicit Native boundary of noncancelable events; own attrs and
       // cancelable events remain raw.
@@ -82,7 +86,7 @@ for (const entry of reference.cases) {
         const actual = await read();
         const tree = page.locator('[role="tree"]');
         const descendant = await tree.count() ? await tree.getAttribute('aria-activedescendant') : null;
-        expect(actual).toEqual(nativeTreeSelectInputView(view, sample, descendant));
+        expect(actual).toEqual(nativeView ?? nativeTreeSelectInputView(view, sample, descendant));
       }).toPass({ timeout: 5000 });
     }
     await verify(entry.initial.view);
@@ -96,9 +100,12 @@ for (const entry of reference.cases) {
       nativeIsEditor: entry.initial.refs.nativeIsEditor, nativeContainsEditor: entry.initial.refs.nativeContainsEditor }));
     const field = page.locator('[data-tree-select-input-case] input,[data-tree-select-input-case] textarea');
     const original = await field.elementHandle();
-    for (const step of entry.steps) {
+    for (const [index, step] of entry.steps.entries()) {
       await act(page, step.action as TreeSelectInputAction);
-      await verify(step.view);
+      // The next edit after a canceled paste has its own query and blur sequence.
+      const nativeFrame = nativeFrames.find(frame => frame.index === index);
+      if (nativeFrame) expect(step.action).toEqual(nativeFrame.action);
+      await verify(step.view, nativeFrame?.view);
       expect(await field.evaluate((node, old) => node === old, original)).toBe(step.sameInput);
     }
   });
