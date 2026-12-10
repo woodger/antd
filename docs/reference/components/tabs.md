@@ -460,6 +460,13 @@ precedence, including its own `undefined`. These rules
 also apply to default tab bar props in `renderTabBar`.
 Semantic callbacks receive raw props.
 
+More waits for its trigger and resolves the host before mounting and aligning
+popup content. The first alignment uses the portal's actual CSS geometry.
+With `forceRender`, a getter declared without parameters can resolve `body`
+before the trigger exists. If the trigger then resolves another host, the
+content mounts in each host in order.
+[First mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts)
+
 More resolves the container again after updates to its inputs, including
 when a new host mounts in the same update. Moving to a different host
 on such an update mounts a new menu and mask. A host change while closed

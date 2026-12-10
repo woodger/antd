@@ -15,8 +15,11 @@ type Observation = (typeof observation.cases)[number];
 
 /** Compares the lifecycle trace as well as removal of the actual portaled field. */
 async function expectLifecycle(page: Page, sample: Observation) {
-  const field = page.locator(sample.family === 'tooltip-unique'
-    ? 'body > [data-ant-tooltip-unique] #mount-draft' : '#mount-destination #mount-draft');
+  let selector = '#mount-destination #mount-draft';
+  if (sample.family === 'tooltip-unique') selector = 'body > [data-ant-tooltip-unique] #mount-draft';
+  else if (sample.start === 'default') selector = 'body > :not(#app) #mount-draft';
+  else if (sample.start === 'inline') selector = '#mount-source-form #mount-draft';
+  const field = page.locator(selector);
   const log = page.locator('#mount-log');
   await expect(field).toBeAttached();
   await expect.poll(async () => JSON.parse(await log.textContent() || '[]')).toEqual(sample.mounts);
@@ -38,7 +41,7 @@ for (const sample of observation.cases) {
       await expect(page.locator('#mount-draft')).toHaveCount(0);
       await page.locator('textarea').pressSequentially('@o');
     }
-    else if (sample.start === 'requested') {
+    else if (['requested', 'ready', 'bound-requested'].includes(sample.start)) {
       await expect(page.locator('#mount-draft')).toHaveCount(0);
       await page.locator('#mount-open').evaluate((button: HTMLButtonElement) => button.click());
     }
@@ -46,7 +49,7 @@ for (const sample of observation.cases) {
   });
 }
 
-for (const family of ['popover', 'tree-select', 'cascader', 'tooltip', 'menu']) {
+for (const family of ['popover', 'tree-select', 'cascader', 'tooltip', 'menu', 'color-picker']) {
   test(`${family} hydrates the existing field in the destination before its attachment`, async ({ page }) => {
     const sample = observation.cases.find(item => item.family === family && item.start === 'open');
     if (!sample) throw new Error(`Missing initial ${family} observation`);

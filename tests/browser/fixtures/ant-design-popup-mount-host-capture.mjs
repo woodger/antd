@@ -18,6 +18,14 @@ profiles.push(
   ...['open', 'requested', 'forced', 'forced-zero'].map(start => ({ family: 'menu', start })),
   ...['ready', 'requested', 'zero', 'zero-ready'].map(start => ({ family: 'mentions', start }))
 );
+for (const [family, extra] of [
+  ['color-picker', []], ['tour', ['inline']], ['tabs-more', ['forced', 'forced-zero']]
+]) {
+  profiles.push(...['open', 'ready', 'requested', 'default', ...extra].map(start => ({ family, start })));
+}
+for (const family of ['color-picker', 'tour', 'tabs-more']) {
+  profiles.push({ family, start: 'bound-open' }, { family, start: 'bound-requested' });
+}
 
 /** Renders a verified React release and exposes the same host and unmount actions as the fixture. */
 async function mount(page, scripts, profile) {
@@ -31,11 +39,12 @@ async function mount(page, scripts, profile) {
     const options = [{ key: 'one', value: 'one', label: 'One' }];
 
     function lookup(anchor) {
+      if (!anchor && family !== 'tour') throw new Error('Missing popup trigger');
       if (family === 'cascader-trigger' || family === 'tree-select-root') {
-        if (anchor.id !== 'mount-trigger') throw new Error('Expected the authored popup trigger');
+        if (anchor?.id !== 'mount-trigger') throw new Error('Expected the authored popup trigger');
       }
-      const document = anchor.ownerDocument;
-      return document.getElementById('mount-destination') ?? document.body;
+      const ownerDocument = anchor?.ownerDocument ?? document;
+      return ownerDocument.getElementById('mount-destination') ?? ownerDocument.body;
     }
 
     function lookupDocument() {
@@ -47,7 +56,8 @@ async function mount(page, scripts, profile) {
       useLayoutEffect(() => {
         const node = ref.current;
         const log = node.ownerDocument.getElementById('mount-log');
-        const host = node.closest('[data-mount-host]')?.id ?? (node.closest('main') ? 'inline' : 'body');
+        const host = node.closest('[data-mount-host]')?.id
+          ?? (node.closest('#mount-source-form') ? 'inline' : 'body');
         const form = node.form?.id ?? null;
         const previous = JSON.parse(log.textContent);
         log.textContent = JSON.stringify([...previous, { host, form }]);
@@ -57,12 +67,20 @@ async function mount(page, scripts, profile) {
     }
 
     function Owner() {
-      const [open, setOpen] = useState(start === 'open');
+      const [open, setOpen] = useState(
+        start === 'open' || start === 'default' || start === 'inline' || start === 'bound-open'
+      );
       const [active, setActive] = useState(true);
+      const destination = useRef();
+      const lookupBound = React.useCallback(anchor => destination.current
+        ?? anchor?.ownerDocument.body ?? document.body, []);
       const forceRender = start === 'forced' || start === 'forced-zero';
-      const hostPresent = open || forceRender || start === 'ready' || start === 'zero-ready';
+      const hostPresent = forceRender || start === 'ready' || start === 'zero-ready'
+        || open && start !== 'default' && start !== 'inline';
       const zeroArity = start === 'forced-zero' || start === 'zero' || start === 'zero-ready';
-      const popupHostGetter = zeroArity ? lookupDocument : lookup;
+      const bound = start === 'bound-open' || start === 'bound-requested';
+      const lookupHost = bound ? lookupBound : lookup;
+      const popupHostGetter = start === 'default' ? undefined : zeroArity ? lookupDocument : lookupHost;
       const anchor = h('button', { id: 'mount-trigger', type: 'button' }, 'Popup trigger');
       let control;
       if (family === 'popover') {
@@ -103,6 +121,26 @@ async function mount(page, scripts, profile) {
         control = h(antd.Mentions, { options, getPopupContainer: popupHostGetter,
           popupRender: () => h(Content), onSearch: () => setOpen(true) });
       }
+      else if (family === 'color-picker') {
+        control = h(antd.ColorPicker, { open, getPopupContainer: popupHostGetter,
+          panelRender: () => h(Content) });
+      }
+      else if (family === 'tour') {
+        control = h(React.Fragment, null, anchor, h(antd.Tour, {
+          open, mask: false, scrollIntoViewOptions: false,
+          getPopupContainer: start === 'inline' ? false : popupHostGetter,
+          steps: [{ target: () => document.getElementById('mount-trigger'), title: 'Tour step',
+            description: h(Content) }]
+        }));
+      }
+      else if (family === 'tabs-more') {
+        const items = Array.from({ length: 10 }, (_, index) => ({
+          key: String(index), label: `Section ${index}`, children: `Pane ${index}`
+        }));
+        control = h('div', { style: { width: 240 } }, h(antd.Tabs, { items, tabBarGutter: 0,
+          more: { visible: open, forceRender, getPopupContainer: popupHostGetter,
+            popupRender: () => h(Content) } }));
+      }
       else {
         const components = family === 'select-root'
           ? { root: h('div', { style: { width: 180, height: 32 } }) } : undefined;
@@ -116,7 +154,7 @@ async function mount(page, scripts, profile) {
         h('button', { id: 'mount-remove', type: 'button', onClick: () => setActive(false) }, 'Remove popup'),
         h(antd.ConfigProvider, { theme, getPopupContainer: family === 'popover' ? lookup : undefined },
           h('form', { id: 'mount-source-form' }, active ? control : null),
-          hostPresent && h('div', { id: 'mount-destination', 'data-mount-host': '' })));
+          hostPresent && h('div', { id: 'mount-destination', 'data-mount-host': '', ref: destination })));
     }
 
     const root = ReactDOM.createRoot(document.querySelector('main'));
@@ -143,13 +181,15 @@ async function capture(browser, scripts, profile) {
       assert.equal(await field.count(), 0);
       await page.locator('textarea').pressSequentially('@o');
     }
-    else if (profile.start === 'requested') {
+    else if (['requested', 'ready', 'bound-requested'].includes(profile.start)) {
       assert.equal(await field.count(), 0);
       await page.locator('#mount-open').evaluate(button => button.click());
     }
 
-    const destination = profile.family === 'tooltip-unique' ? field
-      : page.locator('#mount-destination #mount-draft');
+    let destination = page.locator('#mount-destination #mount-draft');
+    if (profile.family === 'tooltip-unique') destination = field;
+    else if (profile.start === 'default') destination = page.locator('body > :not(main) #mount-draft');
+    else if (profile.start === 'inline') destination = page.locator('#mount-source-form #mount-draft');
     const forced = profile.start === 'forced' || profile.start === 'forced-zero';
     await destination.waitFor({ state: forced ? 'attached' : 'visible' });
     if (forced) assert.equal(await destination.isVisible(), false);

@@ -439,6 +439,262 @@
       ],
       "releasesWhileMounted": 0,
       "releasesAfterRemoval": 1
+    },
+    {
+      "family": "color-picker",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "color-picker",
+      "start": "ready",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "color-picker",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "color-picker",
+      "start": "default",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tour",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tour",
+      "start": "ready",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tour",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tour",
+      "start": "default",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tour",
+      "start": "inline",
+      "mounts": [
+        {
+          "host": "inline",
+          "form": "mount-source-form"
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tabs-more",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tabs-more",
+      "start": "ready",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tabs-more",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tabs-more",
+      "start": "default",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tabs-more",
+      "start": "forced",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tabs-more",
+      "start": "forced-zero",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        },
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 1,
+      "releasesAfterRemoval": 2
+    },
+    {
+      "family": "color-picker",
+      "start": "bound-open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "color-picker",
+      "start": "bound-requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tour",
+      "start": "bound-open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tour",
+      "start": "bound-requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tabs-more",
+      "start": "bound-open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tabs-more",
+      "start": "bound-requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
     }
   ]
 }

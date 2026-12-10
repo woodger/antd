@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Place ColorPicker, Tour, and Tabs More content in the resolved host before attachments run.
 - Place Menu and Mentions content in its resolved container before attachments run.
 - Place newly mounted AutoComplete, TreeSelect, Cascader, and Tooltip content in the resolved portal before attachments run.
 - Place newly mounted Popover, Dropdown, and Select content in its custom host before attachments run.

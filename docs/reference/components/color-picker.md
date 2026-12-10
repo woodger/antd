@@ -84,6 +84,8 @@ getPopupContainer. The default portal goes in body or stays in the dialog
 inside a native modal. Theme CSS variables use the mechanism shared with Tour.
 Local getPopupContainer takes precedence over ConfigProvider.getPopupContainer.
 Undefined uses the provider. The getter first runs when the palette opens.
+On a client opening, palette attachments run in the resolved container, including
+when the owner mounts and binds the host in the same update.
 Color and prop updates resolve the container after the corresponding DOM
 changes. A lookup that returns the same container preserves the palette DOM,
 along with the draft, selection, and focus of an unchanged authored field.
@@ -92,6 +94,7 @@ its container changes, its contents are released until it reopens.
 Escape restores focus, and an outside interaction closes the popup.
 The panel isolates FormItem and Compact. As upstream does, ColorPicker reports
 the value through callbacks without adding a hidden FormData field.
+[First mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
 [React measurements](../../../tests/reference/ant-design-color-picker-container-update-observation.json) ·
 [Browser comparison](../../../tests/browser/color-picker/color-picker-container-update.spec.ts)
 
@@ -151,7 +154,7 @@ becomes inert while it paints `leave`. `destroyOnHidden` removes its contents
 after that phase. Reopening during `leave` keeps the panel and draft. A new
 panel runs `appear` after destruction. The native popover keeps its hidden
 shell for SSR and hydration. The first custom portal keeps the server-rendered
-palette and its draft. [Motion comparison](../../../tests/browser/color-picker/color-picker-motion.spec.ts) · [Strict hydration](../../../tests/browser/color-picker/color-picker-motion-hydration.spec.ts)
+palette and its draft while the destination resolves. [Motion comparison](../../../tests/browser/color-picker/color-picker-motion.spec.ts) · [Strict hydration](../../../tests/browser/color-picker/color-picker-motion-hydration.spec.ts)
 
 `ConfigProvider.theme.components.ColorPicker` supports alias overrides, component
 algorithms, dark and compact modes, cssVar prefix, and nested themes. ColorPicker

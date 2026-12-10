@@ -1,8 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    AutoComplete, Cascader, ConfigProvider, Dropdown, Mentions, Menu, Popover, Select, Tooltip,
-    TreeSelect,
+    AutoComplete, Cascader, ColorPicker, ConfigProvider, Dropdown, Mentions, Menu, Popover, Select,
+    Tabs, Tooltip, Tour, TreeSelect,
     type TreeSelectRootContext
   } from '@woodger/antd';
 
@@ -11,33 +11,50 @@
     family?: string | null;
     start?: string | null;
   } = $props();
-  let open = $state(untrack(() => start === 'open'));
+  let open = $state(untrack(() =>
+    start === 'open' || start === 'default' || start === 'inline' || start === 'bound-open'
+  ));
   let active = $state(true);
+  let destination = $state<HTMLDivElement>();
   const forced = $derived(start === 'forced' || start === 'forced-zero');
-  const hostPresent = $derived(open || forced || start === 'ready' || start === 'zero-ready');
+  const hostPresent = $derived(forced || start === 'ready' || start === 'zero-ready'
+    || open && start !== 'default' && start !== 'inline');
   const zeroArity = $derived(start === 'forced-zero' || start === 'zero' || start === 'zero-ready');
-  const popupHostGetter = $derived(zeroArity ? lookupDocument : lookup);
+  const bound = $derived(start === 'bound-open' || start === 'bound-requested');
+  const popupHostGetter = $derived(
+    start === 'default' ? undefined : zeroArity ? lookupDocument : lookup
+  );
+  const tourHost = $derived(start === 'inline' ? false : popupHostGetter);
   const options = [{ key: 'one', value: 'one', label: 'One' }];
   const menuItems = [{ key: 'branch', label: 'Branch', children: [{ key: 'one', label: 'One' }] }];
   const treeData = [{ value: 'one', title: 'One' }];
+  const tabs = Array.from({ length: 10 }, (_, index) => ({
+    key: String(index), label: `Section ${index}`, children: `Pane ${index}`
+  }));
   const theme = { token: { motion: false } };
   const components = $derived(family === 'select-root'
     ? { root: { element: 'div', props: { class: 'mount-select-root' } } } : undefined);
 
-  /** Resolves the owner-controlled host as soon as it exists in the trigger's document. */
+  /** Разрешает хост в документе триггера. У маски и placeholder Tour триггера нет. */
   function lookup(anchor?: HTMLElement) {
-    if (!anchor) throw new Error('Missing popup trigger');
+    if (!anchor && family !== 'tour') throw new Error('Missing popup trigger');
     if (family === 'cascader-trigger' || family === 'tree-select-root') {
-      if (anchor.id !== 'mount-trigger') throw new Error('Expected the authored popup trigger');
+      if (anchor?.id !== 'mount-trigger') throw new Error('Expected the authored popup trigger');
     }
 
-    const document = anchor.ownerDocument;
-    return document.getElementById('mount-destination') ?? document.body;
+    const ownerDocument = anchor?.ownerDocument ?? document;
+    if (bound) return destination ?? ownerDocument.body;
+    return ownerDocument.getElementById('mount-destination') ?? ownerDocument.body;
   }
 
   /** Resolves the host from the document when the component calls the getter without a trigger. */
   function lookupDocument() {
     return document.getElementById('mount-destination') ?? document.body;
+  }
+
+  /** Возвращает цель Tour после того, как владелец добавит её в DOM. */
+  function tourTarget() {
+    return document.getElementById('mount-trigger');
   }
 
   /** Commits a new host with the open request or the first mention search. */
@@ -50,7 +67,8 @@
     const log = node.ownerDocument.getElementById('mount-log');
     if (!log) throw new Error('Missing popup mount log');
 
-    const host = node.closest('[data-mount-host]')?.id ?? (node.closest('main') ? 'inline' : 'body');
+    const host = node.closest('[data-mount-host]')?.id
+      ?? (node.closest('#mount-source-form') ? 'inline' : 'body');
     const form = node.form?.id ?? null;
     const previous: { host: string; form: string | null }[] = JSON.parse(log.textContent || '[]');
     log.textContent = JSON.stringify([...previous, { host, form }]);
@@ -104,12 +122,23 @@
         {:else if family === 'mentions'}
           <Mentions {options} getPopupContainer={popupHostGetter} popupRender={content}
             onSearch={showPopup} />
+        {:else if family === 'color-picker'}
+          <ColorPicker {open} getPopupContainer={popupHostGetter} panelRender={content} />
+        {:else if family === 'tour'}
+          {@render trigger()}
+          <Tour {open} mask={false} scrollIntoViewOptions={false} getPopupContainer={tourHost}
+            steps={[{ target: tourTarget, title: 'Tour step', description: content }]} />
+        {:else if family === 'tabs-more'}
+          <div style="width:240px">
+            <Tabs items={tabs} tabBarGutter={0} more={{ visible: open, forceRender: forced,
+              getPopupContainer: popupHostGetter, popupRender: content }} />
+          </div>
         {:else}
           <Select {open} getPopupContainer={lookup} {options} {components} popupRender={() => content} />
         {/if}
       {/if}
     </form>
-    {#if hostPresent}<div id="mount-destination" data-mount-host></div>{/if}
+    {#if hostPresent}<div id="mount-destination" data-mount-host bind:this={destination}></div>{/if}
   </ConfigProvider>
 </section>
 

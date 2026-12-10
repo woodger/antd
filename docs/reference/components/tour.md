@@ -97,6 +97,8 @@ As in rc-tour, mask and placeholder call the getter without an argument, and
 popup passes the placeholder. In a native Modal or Drawer, the default portal
 stays in the dialog top layer so it remains interactive. CSS variables update
 when the inherited theme changes.
+Step content mounts in its resolved popup container. Inline content keeps its
+native form owner. [First mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts)
 
 Updating an open Tour or changing its current step resolves each layer's
 container after the owner has mounted any new hosts. A layer keeps its DOM

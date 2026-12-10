@@ -2,6 +2,7 @@
   // Displays hidden tabs in a popup. A change in list state cancels pending focus and hover
   // requests.
   import { flushSync, onDestroy, tick, untrack, type Snippet } from 'svelte';
+  import { createAttachmentKey } from 'svelte/attachments';
   import type { FocusEventHandler, TouchEventHandler } from 'svelte/elements';
   import { on } from 'svelte/events';
   import RenderContent from '../RenderContent.svelte';
@@ -109,6 +110,7 @@
   const tokens = useToken();
   let button = $state<HTMLButtonElement>();
   let popup = $state<HTMLDivElement>();
+  let placedPopup = $state<HTMLDivElement>();
   let list = $state<HTMLUListElement>();
   let open = $state(false);
   let triggerOpen = $state(untrack(() => more?.defaultPopupVisible ?? false));
@@ -181,7 +183,13 @@
   let autoDestroy = $derived(more?.autoDestroy === true);
   const forceRender = $derived(more?.forceRender === true);
   const destroyWhenHidden = $derived(autoDestroy && !forceRender);
-  const contentRendered = $derived(rendered || mounted && forceRender);
+  let containerGetter = $derived(more && Object.hasOwn(more, 'getPopupContainer')
+    ? more.getPopupContainer : getPopupContainer);
+  let customContainer = $derived(containerGetter !== undefined);
+  let initialPortal = $state.raw<{ target: HTMLElement | ShadowRoot; settling?: boolean }>();
+  let contentReady = $state(false);
+  const contentRequested = $derived(mounted && (rendered || forceRender));
+  const contentRendered = $derived(contentRequested && (!customContainer || contentReady));
   let portalRevision = $state(0);
   const readPopupContent = usePopupContentCache(
     getPopupContent,
@@ -216,10 +224,8 @@
   const alignmentClass = usePopupAlignmentClass(
     () => more?.getPopupClassNameFromAlign, () => placements[placement]
   );
-  let containerGetter = $derived(more && Object.hasOwn(more, 'getPopupContainer')
-    ? more.getPopupContainer : getPopupContainer);
-  let customContainer = $derived(containerGetter !== undefined);
   let portalTarget = $state<HTMLElement | ShadowRoot>();
+  const portalAttributes = { [createAttachmentKey()]: attachPortal };
   let overlayStyle = $derived.by(() => {
     const style = more && Object.hasOwn(more, 'overlayStyle') ? more.overlayStyle : popupStyle;
 
@@ -265,7 +271,43 @@
 
   $effect.pre(() => {
     // Return a prepared portal before removal of the shell's Svelte range.
-    if (!contentRendered && detachPortal) untrack(detachPortal);
+    if (!contentRendered) {
+      if (detachPortal) untrack(detachPortal);
+      placedPopup = undefined;
+    }
+  });
+
+  $effect.pre(() => {
+    const getter = containerGetter;
+    if (!forceRender || !getter || getter.length !== 0) {
+      initialPortal = undefined;
+      return;
+    }
+
+    // forceRender может вызвать getter без аргументов до привязки кнопки More.
+    if (!button) {
+      const resolveInitialHost = getter as () => HTMLElement | ShadowRoot;
+      initialPortal = { target: resolveInitialHost() ?? document.body };
+    }
+  });
+
+  $effect(() => {
+    if (!contentRequested) {
+      contentReady = false;
+      return;
+    }
+    if (contentReady) return;
+    if (!customContainer || initialPortal) {
+      contentReady = true;
+      return;
+    }
+
+    // После обновления владелец успевает привязать хост, созданный вместе с открытием.
+    let current = true;
+    void tick().then(() => {
+      if (current) contentReady = true;
+    });
+    return () => { current = false; };
   });
 
   $effect(() => {
@@ -277,7 +319,23 @@
       return;
     }
 
-    // Resolve after the owner commits DOM that may include a new host.
+    resolvePortal(source);
+  });
+
+  /** Разрешает назначение после обновления DOM, сохраняя временную панель до её монтажа. */
+  function resolvePortal(source: HTMLButtonElement) {
+    const initial = initialPortal;
+    if (initial) {
+      if (!initial.settling) {
+        initial.settling = true;
+        setPortalTarget(initial.target, initial.target, false);
+        void tick().then(() => {
+          if (initialPortal === initial) initialPortal = undefined;
+        });
+      }
+      return initial.target;
+    }
+
     const owner = portalOwner;
     const getter = owner.containerGetter;
     const requested = getter?.(source);
@@ -288,7 +346,8 @@
 
     // A getter that reacts on its own moves the existing panel with its live state.
     setPortalTarget(requested, destination, ownerChanged);
-  });
+    return requested;
+  }
 
   $effect.pre(() => {
     const next = dropdownVisible;
@@ -403,19 +462,20 @@
     }
   });
 
-  $effect(() => {
-    const surface = popup;
+  /** Подключает портал до запуска эффектов меню и пользовательского содержимого. */
+  function attachPortal(surface: HTMLDivElement) {
     const source = button;
     const origin = nativeElement;
     const container = portalTarget;
     const custom = customContainer;
     const cssText = overlayStyle;
     const inherited = themeStyle;
-    if (!surface || !source || !origin || !contentRendered) {
+    if (!source || !origin || !contentRendered) {
       return;
     }
 
     return untrack(() => {
+      const target = previousPortalTarget === undefined ? resolvePortal(source) : container;
       // Markup includes initial styles before first open, by which point props may have changed.
       if (initialStyleElement !== surface) {
         const initial = surface.ownerDocument.createElement('span').style;
@@ -434,7 +494,7 @@
       const marker = surface.ownerDocument.createComment('tabs-popup');
       surface.before(marker);
       const disconnect = connectPopupPortal(surface, {
-        getPopupContainer: custom ? () => container ?? surface.ownerDocument.body : undefined,
+        getPopupContainer: custom ? () => target ?? source.ownerDocument.body : undefined,
         reference: source,
         origin,
         marker,
@@ -457,12 +517,13 @@
         marker.remove();
       };
       detachPortal = cleanup;
+      placedPopup = surface;
       return () => {
         cleanup();
         if (detachPortal === cleanup) detachPortal = undefined;
       };
     });
-  });
+  }
 
   $effect(() => {
     const surface = popup;
@@ -501,7 +562,8 @@
     const requestedPoint = point;
     const authorStyle = overlayStyle;
     const match = matchWidth;
-    if (!surface || !source || !show || !rendered) {
+    // Геометрия читается после переноса оболочки, когда доступны масштабы её контейнера.
+    if (!surface || surface !== placedPopup || !source || !show || !contentRendered) {
       return;
     }
 
@@ -637,6 +699,7 @@
 
   onDestroy(() => {
     active = false;
+    initialPortal = undefined;
     cancelPending();
     cancelFocus();
     detachPortal?.();
@@ -704,6 +767,7 @@
   /** Starts a fresh menu and mask when an owner update changes the portal's host. */
   function remountPopup() {
     detachPortal?.();
+    placedPopup = undefined;
     portalRevision++;
     alignmentFlips = {};
     aligned = false;
@@ -1171,7 +1235,7 @@
           !ownOverlayClass && (rtl ?? config.direction === 'rtl')
             && `${dropdownPrefix}-rtl`,
           more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
-        ]} style={initialStyle}
+        ]} style={initialStyle} {...portalAttributes}
         onpointerenter={enterPopup}
         onclick={notifyPopupClick}>
         {#if contentRendered && more?.arrow}

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import { createAttachmentKey } from 'svelte/attachments';
   import type { Snippet } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { connectTourPortal } from './tour-portal.dom';
@@ -25,6 +26,8 @@
   const config = useConfig();
   let destination = $state<HTMLElement>();
   let mode = $state<'inline' | 'modal' | 'portal'>('portal');
+  // Атрибут переносит слой до запуска эффектов пользовательского содержимого.
+  const portalAttributes = { [createAttachmentKey()]: attach };
 
   $effect(() => {
     const source = origin;
@@ -89,6 +92,6 @@
     <div class="ant-svelte-theme" style={`display:contents;${config.themeStyle ?? ''}`}
       data-ant-theme={config.theme.mode} data-ant-primary={config.theme.primary}
       data-ant-compact={config.theme.compact || undefined}
-      {@attach attach}>{@render children()}</div>
+      {...portalAttributes}>{@render children()}</div>
   {/key}
 {/if}
