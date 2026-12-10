@@ -9,8 +9,11 @@ Theme context and the action Promise survive moving the popup into the
 container. Placement accounts for that portal's clipping and transforms.
 When the owner keeps `open` true, a standalone card follows a new host mounted by
 `onOpenChange`, `onConfirm`, `onCancel`, or an action button handler.
+A declined opening request follows host changes through the same container rules
+as Popover once the card has connected to its container.
 [Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts) ·
-[Dismissal and confirmation comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts)
+[Dismissal and confirmation comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts) ·
+[Controlled visibility comparison](../../../tests/browser/popup/popup-visibility-host.spec.ts)
 
 Trigger and hover delays inherit from
 `ConfigProvider.popconfirm`. Local props take precedence. The default

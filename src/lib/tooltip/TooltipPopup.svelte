@@ -404,8 +404,8 @@
   }
 
   /** Проверяет настроенный хост после обновления владельца отдельной панели. */
-  export function notifyContainerOwner(callback: () => void) {
-    if (!grouped && configuredContainer) portal.notifyOwner(callback);
+  export function notifyContainerOwner(callback: () => void, includeRetained = false) {
+    if (!grouped && configuredContainer) portal.notifyOwner(callback, includeRetained);
     else callback();
   }
 

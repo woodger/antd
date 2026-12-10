@@ -472,6 +472,11 @@ opening gesture resolves the container again. Hover entry sees hosts mounted
 or replaced by the trigger's handlers, including on first opening.
 A standalone controlled Tooltip that stays open after a dismissal request
 follows hosts mounted by its binding setter or `onOpenChange`.
+When the owner changes `open` from `false` to `true`, the first declined
+dismissal also resolves a changed host marker. A declined opening request
+follows host changes made by the owner once `forceRender` or a previous opening
+has connected the panel, including when `destroyOnHidden` has removed its
+content. Before that connection, a declined opening leaves the getter idle.
 A change in which DOM node the getter returns takes effect on the
 next resolution. The existing panel moves to the new container,
 retaining its content. Focus stays within the panel when the former host stays
@@ -485,6 +490,7 @@ color.
 [Prop update comparison](../../../tests/browser/popup/overlay-container-update.spec.ts) ·
 [Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts) ·
 [Dismissal comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts) ·
+[Controlled visibility comparison](../../../tests/browser/popup/popup-visibility-host.spec.ts) ·
 [Browser tests](../../../tests/browser/popup/overlay-container.spec.ts) ·
 [Package SSR](../../../tests/package/popup/overlay-container.ssr.test.ts)
 

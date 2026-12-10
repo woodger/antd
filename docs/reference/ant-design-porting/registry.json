@@ -26227,16 +26227,19 @@
         },
         {
           "id": "dismissal-container-refresh",
-          "title": "Popover container after a dismissal request",
+          "title": "Popover container after controlled visibility requests",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "tests/reference/ant-design-overlay-dismiss-host-observation.json",
             "tests/browser/fixtures/ant-design-overlay-dismiss-host-capture.mjs",
             "tests/browser/popup/overlay-dismiss-host.spec.ts",
+            "tests/reference/ant-design-popup-visibility-host-observation.json",
+            "tests/browser/fixtures/ant-design-popup-visibility-host-capture.mjs",
+            "tests/browser/popup/popup-visibility-host.spec.ts",
             "docs/reference/components/popover.md"
           ],
-          "note": "Two matching React 6.6.8 captures show host resolution after declined Escape, trigger clicks, and delayed hover leave. Both synchronous updates and the provider getter are covered. Native retains the card node, edited content, and trigger focus during moves. Accepting the close request hides the card."
+          "note": "Two matching React 6.6.8 captures show host resolution after declined Escape, trigger clicks, and delayed hover leave. Both synchronous updates and the provider getter are covered. A first dismissal after the owner opened the card resolves the new host. A declined opening can retarget a forced or previously opened panel, including a panel with destroyed content. Before first connection the getter remains idle. Native retains the card node, edited content, and trigger focus during moves. Accepting the close request hides the card."
         },
         {
           "id": "content-lifecycle",
@@ -29873,16 +29876,19 @@
         },
         {
           "id": "dismissal-container-refresh",
-          "title": "Tooltip container after a dismissal request",
+          "title": "Tooltip container after controlled visibility requests",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "tests/reference/ant-design-overlay-dismiss-host-observation.json",
             "tests/browser/fixtures/ant-design-overlay-dismiss-host-capture.mjs",
             "tests/browser/popup/overlay-dismiss-host.spec.ts",
+            "tests/reference/ant-design-popup-visibility-host-observation.json",
+            "tests/browser/fixtures/ant-design-popup-visibility-host-capture.mjs",
+            "tests/browser/popup/popup-visibility-host.spec.ts",
             "docs/reference/components/tooltip.md"
           ],
-          "note": "Two matching React 6.6.8 captures show that Escape and outside press resolve a stable getter after an owner mounts or replaces the host while open stays true. Native also supports a Svelte binding setter that commits this update synchronously. Passive marker changes leave the existing host in place. Native moves the same panel with the edited draft and leaves focus on the trigger or the outside control. Synchronous owner unmount still removes the overlay."
+          "note": "Two matching React 6.6.8 captures show that Escape and outside press resolve a stable getter after an owner mounts or replaces the host while open stays true. Native also supports a Svelte binding setter that commits this update synchronously. With an initially open tooltip, a passive marker alone leaves the existing host in place. The first dismissal after the owner opens the tooltip resolves a changed marker. Opening requests can retarget forced or previously opened panels without showing them, including after content destruction. Before first connection the getter remains idle. Native moves the same panel with the edited draft and preserves focus while the former host stays mounted. Synchronous owner unmount still removes the overlay."
         },
         {
           "id": "arrow-overflow-options",
@@ -33896,16 +33902,19 @@
         },
         {
           "id": "dismissal-container-refresh",
-          "title": "Popconfirm container after dismissal and action callbacks",
+          "title": "Popconfirm container after visibility and action callbacks",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "tests/reference/ant-design-overlay-dismiss-host-observation.json",
             "tests/browser/fixtures/ant-design-overlay-dismiss-host-capture.mjs",
             "tests/browser/popup/overlay-dismiss-host.spec.ts",
+            "tests/reference/ant-design-popup-visibility-host-observation.json",
+            "tests/browser/fixtures/ant-design-popup-visibility-host-capture.mjs",
+            "tests/browser/popup/popup-visibility-host.spec.ts",
             "docs/reference/components/popconfirm.md"
           ],
-          "note": "Two matching React 6.6.8 captures cover declined Escape, Cancel and its button handler, synchronous Confirm, and a pending confirmation. The stable getter follows updates from onOpenChange, onCancel, onConfirm, and the action button handler. Native retains the panel and draft while preserving callback order and the pending action session."
+          "note": "Two matching React 6.6.8 captures cover declined Escape, Cancel and its button handler, synchronous Confirm, and a pending confirmation. The stable getter follows updates from onOpenChange, onCancel, onConfirm, and the action button handler. A declined opening follows host changes by the owner once forceRender or a previous opening connects the panel. A never connected panel keeps the getter idle. Native retains the panel and draft while preserving callback order and the pending action session."
         },
         {
           "id": "corner-placements",

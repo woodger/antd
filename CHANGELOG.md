@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh Tooltip, Popover, and Popconfirm containers after controlled visibility requests.
 - Refresh Typography ellipsis tooltip containers after visibility requests.
 - Refresh Mentions containers after input, option navigation, and popup callbacks.
 - Refresh ColorPicker palette containers after visibility and format requests.

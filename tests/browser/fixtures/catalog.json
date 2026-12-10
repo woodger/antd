@@ -610,6 +610,11 @@
     "root": "overlay-dismiss-host-fixture"
   },
   {
+    "id": "popup-visibility-host",
+    "module": "./PopupVisibilityHostFixture.svelte",
+    "root": "popup-visibility-host-fixture"
+  },
+  {
     "id": "overlay-delay-owner",
     "module": "./OverlayDelayOwnerFixture.svelte",
     "root": "overlay-delay-owner-fixture"

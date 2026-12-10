@@ -391,7 +391,10 @@
     reference: anchor,
     getPopupContainer: getPopupContainer || props.getTooltipContainer || config.getPopupContainer,
     themeStyle: rootStyle
-  }), () => Object.values(props), () => grouped ? undefined : anchorPoint);
+  }), () => {
+    Object.values(props);
+    if (!grouped) void openState.localOpen;
+  }, () => grouped ? undefined : anchorPoint);
 
   function containerStyle(node: HTMLElement) {
     const update = connectInlineStyle(node);
@@ -694,7 +697,7 @@
         ));
   }
 
-  /** Применяет запрос к привязке и учитывает изменения хоста при закрытии. */
+  /** Применяет запрос к привязке и учитывает изменения хоста в уже подготовленной панели. */
   function publishOpen(next: boolean) {
     const notifyOpen = onOpenChange;
 
@@ -704,8 +707,7 @@
       notifyOpen?.(next);
     }
 
-    if (next) publish();
-    else portal.notifyOwner(publish);
+    portal.notifyOwner(publish, next && !grouped);
   }
 
   function request(next: boolean, delay = 0) {

@@ -111,7 +111,7 @@
   let popupController = $state<{
     getPopupElement: () => HTMLSpanElement | undefined;
     forceAlign: () => void;
-    notifyContainerOwner: (callback: () => void) => void;
+    notifyContainerOwner: (callback: () => void, includeRetained?: boolean) => void;
   }>();
   let pending: ReturnType<typeof setTimeout> | undefined;
   let hovered = false;
@@ -240,7 +240,7 @@
         || popupHovered);
   }
 
-  /** Позволяет панели отследить изменения разметки при отклонённом закрытии. */
+  /** Сверяет контейнер после обновления разметки из привязки или обработчика видимости. */
   function publishOpen(next: boolean) {
     const notifyOpen = onOpenChange;
 
@@ -254,8 +254,8 @@
     }
 
     const popup = popupController;
-    if (next || !popup) publish();
-    else popup.notifyContainerOwner(publish);
+    if (!popup) publish();
+    else popup.notifyContainerOwner(publish, next);
   }
 
   function request(next: boolean, delay = 0) {
@@ -447,6 +447,7 @@
   onmousedown={triggerEvents.deliver} onfocusin={triggerFocus} onfocusout={triggerBlur}
   onclick={triggerClick} oncontextmenu={triggerContextMenu} ontouchstart={triggerTouch}
 >{@render children()}</span>{/if}{#if popupContent}<TooltipPopup bind:this={popupController}
+  observeContainerInputs={() => { void openState.localOpen; }}
   title={popupContent.title} contentAvailable={popupAvailable} color={props.color}
   prefixCls={props.prefixCls} open={visible} {anchor} {describe} trigger={host}
   {placement} {arrow} {autoAdjustOverflow} {getPopupContainer}

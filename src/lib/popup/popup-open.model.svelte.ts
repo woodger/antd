@@ -29,6 +29,8 @@ export function createPopupOpenState(
   return {
     /** The owner's value takes precedence while it is supplied. */
     get value() { return value; },
+    /** Позволяет учесть смену внутреннего состояния при заданном владельцем open. */
+    get localOpen() { return localOpen; },
     /** Stores the request before the component calls its binding or listener. */
     setLocal(next: boolean) { localOpen = next; }
   };
