@@ -730,6 +730,14 @@ A different host mounts a new panel. The selector stays mounted and a
 focused editor retains focus. The same host keeps the panel and its
 authored content. [React measurements](../../../tests/reference/ant-design-picker-panel-container-observation.json)
 
+When Escape, an outside press, or OK requests closing and the owner keeps
+`open` true, the picker resolves the host again after the owner callback.
+Each request runs the lookup, even without a callback, and can see a host
+mounted in the same update. The same host keeps the panel and its footer
+draft. A new host mounts a fresh panel while retaining the editor and its
+value. Escape leaves focus on the editor. Native OK retains an already focused
+editor while the panel stays open. [Dismissal comparison](../../../tests/reference/ant-design-picker-dismiss-host-observation.json)
+
 ### Editor and confirmation button
 
 `components.input` accepts `'input'`, `'textarea'`, or a Svelte

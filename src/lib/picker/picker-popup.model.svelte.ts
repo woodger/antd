@@ -201,6 +201,7 @@ export function createPickerPopup(
   let closeFrame: { view: Window; id: number } | undefined;
   let processingOutsideClose = $state(false);
   let visited = $state(false);
+  let dismissalRevision = $state(0);
   onDestroy(cancelClose);
   const motion = createPopupCssMotion({
     get visible() { return motionOptions.open; },
@@ -272,6 +273,15 @@ export function createPickerPopup(
     return next;
   }
 
+  /** Открытая панель перечитывает getter после каждого отклонённого закрытия. */
+  function refreshAfterDismissal() {
+    untrack(() => {
+      if (motionOptions.open && getOptions().getPopupContainer) {
+        dismissalRevision += 1;
+      }
+    });
+  }
+
   $effect.pre(() => {
     const { reference, getPopupContainer } = getOptions();
     if (!getPopupContainer) {
@@ -289,7 +299,10 @@ export function createPickerPopup(
       getPopupContainer: options.getPopupContainer ? resolve : undefined,
       preserveVariables: [pickerPopupAnchorWidth, pickerPopupViewportWidth]
     };
-  }, observePanelView);
+  }, () => {
+    observePanelView();
+    void dismissalRevision;
+  });
 
   /** Styles only the current keyed panel when a container change replaces its node. */
   function attachStyle(node: HTMLElement) {
@@ -395,7 +408,7 @@ export function createPickerPopup(
 
   return {
     portal, connect, attachStyle, attachFormBoundary, attachMotion: motion.attach,
-    scheduleClose, cancelClose,
+    scheduleClose, cancelClose, refreshAfterDismissal,
     get style() { return popupStyle; },
     get target() { return target; },
     get processingOutsideClose() { return processingOutsideClose; },

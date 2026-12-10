@@ -10686,6 +10686,19 @@
           "note": "54 эталона официального UMD задают local → ConfigProvider fallback, undefined/nesting/theme reset, div.ant-picker trigger и defaultOpen с учётом нулевой/положительной арности getter. Исходные offset=4 с округлением координат вниз при scale=1, min-width selector и default bottomRight в RTL перенесены в общие single/range cores. Новый callback с прежним контейнером сохраняет panel/editor DOM, draft, state, focus/selection; смена самого DOM target пересоздаёт panel, как React portal. Поддержаны ShadowRoot со стилями потребителя, native refs/cleanup и SSR без вызова getter. Dayjs, точность/UTC, FormData и машины подтверждения сохранены. Скрытая панель остаётся в своём контейнере до размонтирования пикера или смены DOM target. Two matching React 6.6.8 runs cover a host mounted before or after Popover, Dropdown, Select, TreeSelect, Cascader, or DatePicker. The host appears in the same owner update as a content change or first opening. Popup lookups run after that DOM update. The native portal retains content identity, draft and selection in Popover, and focus in choice editors. Two additional Popover cases replace the old host while the controlled panel stays open and keeps its edited field. Focus remains inside the panel when the previous host stays mounted. The published 6.6.8 panel captures cover navigation, mode and endpoint changes, stable and changing hosts, and hosts added or replaced during onPanelChange. The keyed panel follows the resolved host and the existing editor keeps its value, focus and selection."
         },
         {
+          "id": "dismissal-container-refresh",
+          "title": "DatePicker and RangePicker containers after a dismissal request",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-picker-dismiss-host-observation.json",
+            "tests/browser/fixtures/ant-design-picker-dismiss-host-capture.mjs",
+            "tests/browser/picker/picker-dismiss-host.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching React 6.6.8 captures across the four pickers show a new host lookup when the picker stays open after Escape, outside press, or single-picker OK. An unchanged host retains the panel and its footer draft. A changed host remounts the panel and preserves the editors and their values. Escape covers repeated passive marker changes, owner insertion and replacement, and omission of the open handler. Native OK retains focus on the active editor when the panel stays open."
+        },
+        {
           "id": "popup-portal-geometry",
           "title": "Picker placement and sizing in document and custom portals",
           "state": "supported",
@@ -19133,6 +19146,19 @@
             "tests/reference/ant-design-picker-panel-container-observation.json"
           ],
           "note": "54 эталона официального UMD задают local → ConfigProvider fallback, undefined/nesting/theme reset, div.ant-picker trigger и defaultOpen с учётом нулевой/положительной арности getter. Исходные offset=4 с округлением координат вниз при scale=1, min-width selector и default bottomRight в RTL перенесены в общие single/range cores. Новый callback с прежним контейнером сохраняет panel/editor DOM, draft, state, focus/selection; смена самого DOM target пересоздаёт panel, как React portal. Поддержаны ShadowRoot со стилями потребителя, native refs/cleanup и SSR без вызова getter. Dayjs, точность/UTC, FormData и машины подтверждения сохранены. Скрытая панель остаётся в своём контейнере до размонтирования пикера или смены DOM target. The published 6.6.8 captures cover pending hour selection in an open single and range picker. The new host mounts a fresh panel while the editor keeps focus, shows the new draft, and emits the calendar event."
+        },
+        {
+          "id": "dismissal-container-refresh",
+          "title": "TimePicker and TimeRangePicker containers after a dismissal request",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/reference/ant-design-picker-dismiss-host-observation.json",
+            "tests/browser/fixtures/ant-design-picker-dismiss-host-capture.mjs",
+            "tests/browser/picker/picker-dismiss-host.spec.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Two matching React 6.6.8 captures across the four pickers show a new host lookup when the picker stays open after Escape, outside press, or single-picker OK. An unchanged host retains the panel and its footer draft. A changed host remounts the panel and preserves the editors and their values. Escape covers repeated passive marker changes, owner insertion and replacement, and omission of the open handler. Native OK retains focus on the active editor when the panel stays open."
         },
         {
           "id": "popup-portal-geometry",

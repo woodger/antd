@@ -2218,6 +2218,11 @@
     "root": "picker-panel-container-fixture"
   },
   {
+    "id": "picker-dismiss-host",
+    "module": "./PickerDismissHostFixture.svelte",
+    "root": "picker-dismiss-host-fixture"
+  },
+  {
     "id": "picker-portal",
     "module": "./PickerPortalFixtures.svelte",
     "root": "picker-portal-fixture"

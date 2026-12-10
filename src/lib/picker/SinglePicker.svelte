@@ -825,6 +825,7 @@
     }
     if (!next) closeRevision++;
     onOpenChange?.(next);
+    if (!next && !destroyed) container.refreshAfterDismissal();
   }
 
   /** Retains the committed visibility and handler if an action removes its editor. */

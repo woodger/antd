@@ -244,9 +244,13 @@ Date and time pickers share `popupAlign`, `builtinPlacements`, and
 `transitionName`. TimePicker and TimeRangePicker use the custom container for
 sizing, placement, and built-in slides. A panel taller than the viewport can
 scroll with the page in the default document portal. Changing a time draft in
-the open panel runs the configured container getter again.
+the open panel runs the configured container getter again. When the owner
+keeps the picker open after a close request, the getter runs after the owner
+callback. The panel follows the new host and the time editors retain their
+values. Native OK retains an already focused editor.
 [Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion) ·
-[Container lookup](./date-picker.md#popup-container)
+[Container lookup](./date-picker.md#popup-container) ·
+[Dismissal comparison](../../../tests/reference/ant-design-picker-dismiss-host-observation.json)
 
 Labels and time formats come from the ConfigProvider.locale dictionary.
 [Locale setup](../themes.md#interface-language)

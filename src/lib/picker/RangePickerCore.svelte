@@ -1116,6 +1116,7 @@
     }
     if (!next) closeRevision++;
     publishRangeAction(() => onOpenChange?.(next));
+    if (!next && !destroyed) container.refreshAfterDismissal();
   }
 
   /** Retains the committed visibility and handler if an action removes its endpoints. */
