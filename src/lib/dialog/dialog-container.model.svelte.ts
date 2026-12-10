@@ -1,4 +1,4 @@
-import { onMount, untrack } from 'svelte';
+import { onMount, tick, untrack } from 'svelte';
 import { on } from 'svelte/events';
 import { useConfig } from '../config-provider/config-context';
 import type { GetContainer, GetPopupContainer } from '../types';
@@ -17,13 +17,36 @@ interface DialogContainerOptions {
   onPointerCancel?: () => void;
 }
 
+type DialogTarget = Element | DocumentFragment | false | undefined;
+
+/** Определяет настройку, которая может менять контейнер без смены значения prop. */
+function hasDynamicTarget({ getContainer, getPopupContainer }: DialogContainerOptions) {
+  return typeof getContainer === 'string' || typeof getContainer === 'function'
+    || getContainer === undefined && Boolean(getPopupContainer);
+}
+
+/** Разрешает локальную настройку до наследуемой и сохраняет аргументы getter. */
+function resolveDialogTarget(options: DialogContainerOptions): DialogTarget {
+  const choice = options.getContainer;
+  if (choice === undefined) {
+    const getter = options.getPopupContainer;
+    return getter
+      ? (options.component === 'drawer' ? getter(document.body) : getter()) ?? document.body
+      : undefined;
+  }
+  if (typeof choice === 'string') {
+    return (choice ? document.querySelector(choice) : null) ?? document.body;
+  }
+  return (typeof choice === 'function' ? choice() : choice) ?? document.body;
+}
+
 /** The first move preserves the SSR DOM. Later target changes recreate the panel like a portal. */
 export function createDialogContainer(
   getOptions: () => DialogContainerOptions,
   observeOwnerProps?: () => void
 ) {
   const config = useConfig();
-  let target = $state.raw<Element | DocumentFragment | false>();
+  let target = $state.raw<DialogTarget>();
   let revision = $state(0);
   let connected = $state(false);
   let connection = $state.raw<ReturnType<typeof connectPopupPortal>>();
@@ -33,6 +56,17 @@ export function createDialogContainer(
   let mounted = $state(false);
   const portalByDefault = $derived(getOptions().portalByDefault === true);
   onMount(() => { mounted = true; });
+
+  /** Смена назначения создаёт новый узел, сохраняя первый перенос SSR-оболочки. */
+  function setTarget(next: DialogTarget) {
+    if (initialized && next !== untrack(() => target)) {
+      // Visibility effects must wait for the new keyed attachment.
+      connected = false;
+      revision = ++currentRevision;
+    }
+    initialized = true;
+    target = next;
+  }
 
   $effect(() => {
     if (!mounted) {
@@ -44,38 +78,53 @@ export function createDialogContainer(
     }
 
     // The target may mount in the same DOM update as open.
-    const choice = options.getContainer;
-    if (typeof choice === 'string' || typeof choice === 'function'
-      || (choice === undefined && options.getPopupContainer)) {
+    if (hasDynamicTarget(options)) {
       // A selector or getter can resolve a new target after an owner prop changes.
       observeOwnerProps?.();
     }
 
-    let next: Element | DocumentFragment | false | undefined;
-    if (choice === undefined) {
-      const getter = options.getPopupContainer;
-      next = getter
-        ? (options.component === 'drawer' ? getter(document.body) : getter()) ?? document.body
-        : undefined;
+    setTarget(resolveDialogTarget(options));
+  });
+
+  /** Сравнивает результаты одного getter по обе стороны обновления владельца. */
+  function captureOwnerUpdate() {
+    const node = activeNode;
+    if (!node?.open) return undefined;
+
+    const options = getOptions();
+    if (!options.open || !hasDynamicTarget(options)) return undefined;
+
+    // Пассивная метка могла измениться раньше запроса, пока окно ещё было в старом хосте.
+    const previous = resolveDialogTarget(options);
+    return () => {
+      void tick().then(() => {
+        if (activeNode !== node) return;
+
+        const current = getOptions();
+        const providerChanged = current.getContainer === undefined
+          && current.getPopupContainer !== options.getPopupContainer;
+        if (!current.open || current.getContainer !== options.getContainer || providerChanged) {
+          return;
+        }
+
+        const next = resolveDialogTarget(current);
+        if (next !== previous) setTarget(next);
+      });
+    };
+  }
+
+  /** Перепроверяет контейнер после callback, пока владелец оставляет окно открытым. */
+  function notifyOwner(notify: () => void) {
+    let refresh: (() => void) | undefined;
+    try {
+      refresh = captureOwnerUpdate();
     }
-    else if (choice === false) {
-      next = false;
-    }
-    else if (typeof choice === 'string') {
-      next = (choice ? document.querySelector(choice) : null) ?? document.body;
-    }
-    else {
-      next = (typeof choice === 'function' ? choice() : choice) ?? document.body;
+    finally {
+      notify();
     }
 
-    if (initialized && next !== untrack(() => target)) {
-      // Visibility effects must wait for the new keyed attachment.
-      connected = false;
-      revision = ++currentRevision;
-    }
-    initialized = true;
-    target = next;
-  });
+    refresh?.();
+  }
 
   $effect(() => {
     void getOptions().style;
@@ -219,6 +268,7 @@ export function createDialogContainer(
     get key() { return revision; },
     get target() { return target; },
     get connected() { return connected; },
-    attach
+    attach,
+    notifyOwner
   };
 }

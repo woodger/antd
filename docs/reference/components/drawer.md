@@ -299,13 +299,17 @@ update, on either side of Drawer in the template. Selectors and
 getters also resolve again when other Drawer props change, such as
 `title`. Changing which node the selector matches or the getter
 returns leaves the panel in its current container until resolution
-runs again.
+runs again. When `open` stays true after a close request, Drawer follows
+a host mounted or replaced by `onClose` in that update.
 `afterOpenChange(true)` runs once when the panel opens in the
 resolved node. [Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
-[Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts)
+[Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts) ·
+[Visibility request comparison](../../../tests/browser/dialog/dialog-request-host.spec.ts)
 
 A different container recreates the panel and cancels the old
-animation. Replacing the getter with one returning the same
+animation. An accepted close without an animation completes on its current
+panel and reports `afterOpenChange(false)` before the new attachment.
+Replacing the getter with one returning the same
 container preserves DOM, state, and focus. In controlled mode,
 the default portal moves the same dialog to the nearest dialog
 or `body`. With `getContainer={false}`, the panel and mask use

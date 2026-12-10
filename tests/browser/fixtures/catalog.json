@@ -2348,6 +2348,11 @@
     "root": "dialog-container-update-fixture"
   },
   {
+    "id": "dialog-request-host",
+    "module": "./DialogRequestHostFixture.svelte",
+    "root": "dialog-request-host-fixture"
+  },
+  {
     "id": "dialog-form-style",
     "module": "./DialogFormStyleFixtures.svelte",
     "root": "dialog-form-style-fixture"

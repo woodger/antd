@@ -134,7 +134,11 @@ to keep the preview interactive.
 Selectors and getters resolve again after `Image.src` changes or ImagePreviewGroup
 displays a new active image. Changing which node the selector matches or the
 getter returns takes effect on the next resolution.
-[Prop update comparison](../../../tests/browser/image/image-container-update.spec.ts)
+The first declined close request also resolves the container. If a later
+`onOpenChange` mounts or replaces the host while the viewer stays open,
+the viewer follows that host in the same update.
+[Prop update comparison](../../../tests/browser/image/image-container-update.spec.ts) ·
+[Visibility request comparison](../../../tests/browser/dialog/dialog-request-host.spec.ts)
 
 Changing the resolved container recreates the viewer panel while preserving the
 transform and opener. The new panel reports `afterOpenChange(true)` after its

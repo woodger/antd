@@ -194,7 +194,9 @@
     open,
     getContainer,
     getPopupContainer: config.getPopupContainer,
-    resolveWhenClosed: !destroyOnHidden || closing || forceRender,
+    // Немедленное завершение должно вызвать afterOpenChange на текущем узле.
+    resolveWhenClosed: (!destroyOnHidden || closing || forceRender)
+      && !(closing && untrack(() => runtime?.settlingWithoutMotion)),
     portalByDefault: !interaction.native && (open || closing),
     style: dialogStyle,
     onPointerDown: handlePointerDown,
@@ -359,8 +361,10 @@
     // The binding setter may replace or remove the Drawer before the close is reported.
     const notifyClose = onClose;
     backdropPointer = undefined;
-    open = false;
-    notifyClose?.(event);
+    container.notifyOwner(() => {
+      open = false;
+      notifyClose?.(event);
+    });
   }
 
   function handleCancel(event: Event) {

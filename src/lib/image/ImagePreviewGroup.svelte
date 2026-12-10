@@ -112,7 +112,7 @@
 </script>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`image-prefix:${componentPrefix}`} />{/if}{#if children}{@render children()}{/if}<ImagePreview imagePrefix={componentPrefix}
-  open={opened} image={previewImage} config={viewerConfig}
+  open={opened} localOpen={innerOpen} image={previewImage} config={viewerConfig}
   {motionName} inheritContainer={preview !== false} icons={viewerIcons}
   origin={previewOrigin} {appearance} classNames={semantics.classes.popup} styles={semantics.styles.popup} {fallback}
   imageAttributes={data} onClose={close} {current} count={entries.length} group onChange={change} countRender={config.countRender} />

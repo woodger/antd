@@ -301,7 +301,7 @@
 {/if}
 {#if canPreview && !group}
   <ImagePreview imagePrefix={componentPrefix} previewPrefix={previewPrefixCls}
-    open={actualOpen} image={{ url: previewSource, alt: previewAlt, width, height }}
+    open={actualOpen} localOpen={internalOpen} image={{ url: previewSource, alt: previewAlt, width, height }}
     {config} motionName={effectivePreview.motionName} origin={previewOrigin} {appearance}
     classNames={semantics.classes.popup} styles={semantics.styles.popup}
     fallback={resolvedFallback} imageAttributes={common} onClose={() => requestOpen(false)} />

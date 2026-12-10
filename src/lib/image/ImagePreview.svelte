@@ -46,6 +46,7 @@
 
   let {
     open,
+    localOpen,
     imagePrefix = 'ant-image',
     previewPrefix: customizePreviewPrefix,
     image,
@@ -67,6 +68,7 @@
     styles
   }: {
     open: boolean;
+    localOpen: boolean;
     imagePrefix?: string;
     previewPrefix?: string;
     image: ImageInfo;
@@ -107,14 +109,17 @@
   ) || undefined);
   const layer = useZIndex('preview', () => preview.zIndex);
   const dialogStyle = $derived(inlineStyleText(componentTheme.style, styles?.root, layer.style));
-  // The owner can replace the image while keeping the same preview options.
   const container = createDialogContainer(() => ({
     component: 'image',
     open,
     getContainer: preview.getContainer ?? undefined,
     getPopupContainer: inheritContainer ? context.getPopupContainer : undefined,
     style: dialogStyle
-  }), () => image);
+  }), () => {
+    void image;
+    // Первый запрос закрытия меняет локальное состояние даже при фиксированном open.
+    if (open) void localOpen;
+  });
   let dialog = $state<HTMLDialogElement>();
   let element = $state<HTMLImageElement>();
   const pictures = new Set<HTMLImageElement>();
@@ -230,7 +235,7 @@
   }
 
   function requestClose() {
-    if (open) onClose();
+    if (open) container.notifyOwner(onClose);
   }
 
   /** Cancels phases tied to a root that will be removed or replaced. */

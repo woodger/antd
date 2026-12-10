@@ -59,6 +59,7 @@ export function createDrawerDialog(
   let maskWasVisible = false;
   let requested = false;
   let cssTransition = false;
+  let finishingWithoutMotion = false;
 
   /** The mask can be mounted and hidden regardless of the wrapper. */
   function getMask() {
@@ -109,6 +110,7 @@ export function createDrawerDialog(
   /** Without a timeline, the notification still awaits an update of tied DOM. */
   function finishWithoutMotion(open: boolean) {
     const current = revision;
+    finishingWithoutMotion = !open;
     queueMicrotask(() => finish(current, open));
   }
 
@@ -138,6 +140,7 @@ export function createDrawerDialog(
     visited = true;
     phase = open ? 'opening' : 'closing';
     cssTransition = options.motion !== undefined;
+    finishingWithoutMotion = false;
     side = placement;
     panel.cancelNative();
     mask.cancelNative();
@@ -254,6 +257,8 @@ export function createDrawerDialog(
   return {
     sync,
     get projected() { return layout.projected; },
+    /** Закрытие без анимации должно завершиться на прежнем узле. */
+    get settlingWithoutMotion() { return phase === 'closing' && finishingWithoutMotion; },
     /** The owner's semantic style takes precedence over the built-in effect. */
     syncStyles() {
       panel.syncStyles();

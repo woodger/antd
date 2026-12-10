@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh Modal, Drawer, and Image preview containers after controlled visibility requests.
+- Publish one close request in Modal and complete immediate Drawer closes before retargeting.
 - Refresh Select, AutoComplete, TreeSelect, and Cascader containers after controlled visibility requests.
 - Send a single close request when an outside press also moves focus from Select, AutoComplete, or Cascader.
 - Refresh Tooltip, Popover, and Popconfirm containers after controlled visibility requests.

@@ -571,13 +571,13 @@
     if (destroy) {
       // afterClose sees the children removed and cleanup complete.
       flushSync(() => {
-        open = false;
+        if (open) open = false;
         presented = false;
         visited = false;
       });
     }
     else {
-      open = false;
+      if (open) open = false;
       presented = false;
     }
   }
@@ -633,9 +633,11 @@
     // Both callbacks belong to the render that started the dismissal.
     const notifyCancel = onCancel;
     const notifyClose = closeCallbacks?.onClose;
-    open = false;
-    notifyCancel?.();
-    notifyClose?.();
+    container.notifyOwner(() => {
+      open = false;
+      notifyCancel?.();
+      notifyClose?.();
+    });
   }
 
   function handleCancel(event: Event) {
@@ -677,14 +679,13 @@
   }
 
   function handleOk() {
-    const onClose = closeCallbacks?.onClose;
-    if (onOk) {
-      onOk();
-    }
-    else {
-      open = false;
-    }
-    onClose?.();
+    const notifyOk = onOk;
+    const notifyClose = closeCallbacks?.onClose;
+    container.notifyOwner(() => {
+      if (notifyOk) notifyOk();
+      else open = false;
+      notifyClose?.();
+    });
   }
 </script>
 

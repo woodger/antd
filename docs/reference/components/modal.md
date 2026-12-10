@@ -77,8 +77,13 @@ change, such as `title`. Changing which node the selector matches or
 the getter returns leaves the panel in its current container until
 resolution runs again. With neither setting, existing native placement
 applies.
+A Modal that stays open follows a container mounted or replaced by
+`onCancel`, `onOk`, or `closable.onClose` in the same update. Moving to that
+container recreates the panel and reports `afterOpenChange(true)` for the
+new panel.
 [Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
-[Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts)
+[Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts) ·
+[Visibility request comparison](../../../tests/browser/dialog/dialog-request-host.spec.ts)
 
 ```svelte
 <script lang="ts">
@@ -254,6 +259,8 @@ A button runs the Modal action first and then its `onclick`
 or `onClick`. In a confirmation, pressing the same button
 again during its Promise skips both handlers, even with the
 loading indicator turned off through `loading: false`.
+An accepted cancel request sets `bind:open` to `false` once and reports its
+completion through `afterOpenChange(false)`.
 
 The footer Snippet receives the default group and Snippets for
 individual buttons. For example, ordinary and confirmation
