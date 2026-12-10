@@ -8107,6 +8107,20 @@
           "note": "Loading follows option state. A children array, an explicit or inferred leaf, or a removed option clears the indicator. Two React 6.6.8 captures compare populated and empty children, an explicit leaf, and removing isLeaf=false from a childless option. The Promise finishes before each update, and the inferred leaf can then be selected. SSR and search start no loads. The consumer owns requests, errors and option updates. Search keeps explicit isLeaf=false nodes, and single mode without changeOnSelect skips selecting them."
         },
         {
+          "id": "closed-editor-keys",
+          "title": "Opening and caret movement from a closed Cascader editor",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "tests/browser/fixtures/ant-design-cascader-closed-editor-capture.mjs",
+            "tests/reference/ant-design-cascader-closed-editor-reference.json",
+            "tests/browser/cascader/cascader-closed-editor.spec.ts",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures cover the default input, a read-only selector, a controlled query and an authored textarea. Unmodified Down opens the closed single-line editor, while Left, Right, Up and modified Down leave it closed. A printable key can open a read-only selector. The comparisons cover focus, caret, popup visibility, opening requests and keyboard order. Native keeps prevention of caret movement during the handled opening Down."
+        },
+        {
           "id": "columns-panel",
           "title": "Click/hover columns, native keyboard, Panel, refs, SSR и cleanup",
           "state": "supported",

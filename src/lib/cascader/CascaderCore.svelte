@@ -1554,6 +1554,12 @@
       }
       if (key === 'Enter') enterHeld = true;
     }
+    else if (!visible && event.currentTarget === defaultEditor) {
+      if (opensFromEditorKey(event, false)) {
+        if (key === 'ArrowDown') event.preventDefault();
+        requestOpen(true);
+      }
+    }
     else if (replacement && !wasOpen && key !== 'Backspace') {
       if (!visible && (key === ' ' || opensFromEditorKey(event, replacement.textarea))) {
         requestOpen(true);
@@ -1569,11 +1575,6 @@
       else if (visible && menuMounted) {
         navigateOpenColumns(key);
       }
-    }
-    else if (!visible && canSearch && event.currentTarget === defaultEditor
-      && opensFromEditorKey(event, false)) {
-      // The key opens the columns before the text input, including with a full selection.
-      requestOpen(true);
     }
     if (!disposed) onkeydown?.(event);
   }

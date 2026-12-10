@@ -221,6 +221,12 @@ requests close. The default editor retains native key cancellation,
 including prevention of caret movement on the handled opening arrow.
 The lowercase key hooks continue to receive editor events.
 
+When the list is closed, Left, Right, and Up keep their native editor
+behavior. Down opens a single-line editor unless Ctrl, Alt, or Meta
+is held. Typing an opening key can also open a read-only selector.
+A closed textarea handles arrows as ordinary editing keys.
+[Closed editor measurements](../../../tests/reference/ant-design-cascader-closed-editor-reference.json)
+
 An in-flight key keeps its original opening state and selector callback
 through synchronous updates in `onInputKeyDown`. When the hook opens the
 list, navigation starts with the next key. Escape follows normal bubbling
