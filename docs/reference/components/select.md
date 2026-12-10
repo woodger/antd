@@ -263,7 +263,9 @@ getter it keeps the existing DOM parent. `placement` accepts
 `bottomLeft`, `bottomRight`, `topLeft`, and `topRight`. The
 default is `bottomLeft` or `bottomRight` in RTL. A local
 `direction` overrides the provider for the field and list. The getter
-is skipped during SSR and before first opening. ShadowRoot
+is skipped during SSR and before first opening. Authored `popupRender`
+attachments see the custom host on first mount when the getter can return
+it from the committed DOM, including with `components.root`. ShadowRoot
 requires its own styles. Typing, option updates, and selection requests while
 the list is open resolve the getter after any new container has mounted in the
 same update. The lookup also runs when the owner keeps a controlled search
@@ -281,6 +283,7 @@ The default Select list unmounts after its leave phase. AutoComplete retains a
 visited list. `?fixture=select-container` compares 32
 official Ant Design 6.6.8 UMD scenarios for both components.
 [Container tests](../../../tests/browser/select/select-container.spec.ts) ·
+[Authored mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
 [Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts) ·
 [Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
 [Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts) ·

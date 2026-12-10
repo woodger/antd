@@ -817,6 +817,7 @@
     else if (popupPresent) void internalOpen;
     Object.values(componentProps);
   });
+  const popupPortalAttributes = portal.prepareAttributes();
 
   $effect(() => {
     if (!popupVisible || !list || !reference) {
@@ -3113,6 +3114,7 @@
     {@const initialPopupStyle = untrack(() => popupStyle.initialStyle())}
     <div
       bind:this={list}
+      {...popupPortalAttributes}
       data-ant-select-dropdown data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
       data-ant-select-popup-motion
       data-ant-select-component-popup={rootSlot || inputSlot ? '' : undefined}

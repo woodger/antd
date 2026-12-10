@@ -1,8 +1,10 @@
 import { onDestroy, tick, untrack } from 'svelte';
+import { createAttachmentKey } from 'svelte/attachments';
 import type { PopupPoint } from './popup-geometry.dom';
 import { connectPopupPortal } from './popup-portal.dom';
 
 type PopupHost = HTMLElement | ShadowRoot;
+const preparePopupKey = createAttachmentKey();
 
 interface PopupContainerOptions {
   open: boolean;
@@ -31,7 +33,7 @@ export function createPopupContainer(
   // При очистке Svelte читает предыдущие значения runes, поэтому новое назначение хранится отдельно.
   let resolvedTarget: PopupHost | undefined;
   let container = $state<PopupHost>();
-  let connection = $state.raw<ReturnType<typeof connectPopupPortal>>();
+  let connection = $state.raw<{ node: HTMLElement; syncTheme: () => void }>();
   let prepared: { node: HTMLElement; target: PopupHost; detach: () => void } | undefined;
   let triggerRevision = $state(0);
   let pendingVisibilityClose: object | undefined;
@@ -196,7 +198,7 @@ export function createPopupContainer(
     const origin = node.parentElement ?? reference as HTMLElement;
     const marker = node.ownerDocument.createComment('popup-container');
     node.before(marker);
-    const current = connectPopupPortal(node, {
+    const disconnect = connectPopupPortal(node, {
       getPopupContainer: () => target,
       reference: reference as HTMLElement,
       origin,
@@ -223,10 +225,11 @@ export function createPopupContainer(
         ];
       }
     });
+    const current = { node, syncTheme: disconnect.syncTheme };
     connection = current;
 
     return () => {
-      current();
+      disconnect();
       marker.remove();
       if (connection === current) connection = undefined;
     };
@@ -241,6 +244,22 @@ export function createPopupContainer(
     prepared?.detach();
     const detach = untrack(() => place(node, target, reference));
     prepared = { node, target, detach };
+  }
+
+  /** Attribute attachments run before child effects. The final attachment owns teardown. */
+  function prepareAttributes() {
+    return {
+      [preparePopupKey](node: HTMLElement) {
+        const { open, getPopupContainer, reference } = getOptions();
+        if (!open || !getPopupContainer || !reference) {
+          return;
+        }
+
+        untrack(() => {
+          if (connection?.node !== node) prepareSurface(node, reference);
+        });
+      }
+    };
   }
 
   onDestroy(() => prepared?.detach());
@@ -264,6 +283,7 @@ export function createPopupContainer(
   return Object.assign(attach, {
     /** Reads the resolved target without invoking the caller's container getter again. */
     getTarget: () => container,
+    prepareAttributes,
     prepareSurface,
     captureOwnerUpdate: (includeRetained = false) => captureOwnerUpdate(getOptions(), includeRetained),
     notifyOwner,

@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Place newly mounted Popover, Dropdown, and Select content in its custom host before attachments run.
 - Place date and time picker panels in the resolved host before footer attachments run.
 - Preserve the date and time picker panel on first placement and mount a fresh panel on
   reopening after a host change during closing.

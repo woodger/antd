@@ -237,7 +237,7 @@
   const portal = createPopupContainer(() => ({
     open: mounted && (presented || Boolean(forceRender)),
     rendered,
-    reference: anchor,
+    reference: anchor?.isConnected ? anchor : host?.firstElementChild ?? host,
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: popupStyle,
     preserveVariables: ['--ant-dropdown-anchor-width', ...dropdownFitVariables]
@@ -245,6 +245,7 @@
     void visibilityHostRevision;
     Object.values(dropdownProps);
   }, () => pointer);
+  const popupPortalAttributes = portal.prepareAttributes();
   const legacySide = $derived(requestedPlacement.startsWith('top') ? 'top' : 'bottom');
   const legacyAlignment = $derived(
     requestedPlacement.endsWith('Left')
@@ -1412,7 +1413,8 @@
   data-ant-dropdown-source-align={sourceAligned || undefined}
   data-ant-dropdown-motion data-ant-dropdown-static-motion={!runtimeStyles || undefined}
   data-ant-dropdown-placement={actualPlacement}
-  bind:this={popup} id={popupId} popover="manual" role={customContent ? 'dialog' : 'presentation'}
+  {...popupPortalAttributes} bind:this={popup} id={popupId} popover="manual"
+  role={customContent ? 'dialog' : 'presentation'}
   tabindex="-1" aria-label={customContent ? ariaLabel : undefined}
   aria-labelledby={customContent ? ariaLabelledby ?? (ariaLabel ? undefined : triggerId) : undefined}
   hidden

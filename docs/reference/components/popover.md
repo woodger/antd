@@ -265,8 +265,11 @@ SSR.
 Local `undefined` retains the next fallback. The selected getter
 runs after first opening or `forceRender` in the browser and again
 when props such as `title` change. A host mounted in that update can
-appear before or after the trigger in the template. The existing panel
-moves to the new host. It stays open with its draft and selection when
+appear before or after the trigger in the template. For an initially open
+card, a forced render, or the first mount with `destroyOnHidden`, authored
+attachments see the host as soon as the getter can return it from the DOM.
+Content mounted while the default card is still closed starts inline.
+The existing panel moves to the new host. It stays open with its draft and selection when
 the owner removes the old host in that update. Focus stays within the panel
 when the previous host stays mounted. Container and theme changes
 retain the native popup lifecycle.
@@ -278,6 +281,7 @@ previous opening. A panel still waiting for its first connection keeps its
 container getter idle.
 [Tooltip container rules](tooltip.md#popup-containers) ·
 [Container timing comparison](../../../tests/browser/popup/popup-container-commit.spec.ts) ·
+[Authored mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
 [Dismissal comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts) ·
 [Controlled visibility comparison](../../../tests/browser/popup/popup-visibility-host.spec.ts)
 

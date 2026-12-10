@@ -388,13 +388,15 @@
   const initialContainerStyle = untrack(() => serializeInlineStyleLayers(rendered.layers));
   const portal = createPopupContainer(() => ({
     open: !grouped && (forceRender || presented),
-    reference: anchor,
+    // The wrapper binding is available before the anchor observer on first mount.
+    reference: anchor?.isConnected ? anchor : host?.firstElementChild ?? host,
     getPopupContainer: getPopupContainer || props.getTooltipContainer || config.getPopupContainer,
     themeStyle: rootStyle
   }), () => {
     Object.values(props);
     if (!grouped) void openState.localOpen;
   }, () => grouped ? undefined : anchorPoint);
+  const popupPortalAttributes = portal.prepareAttributes();
 
   function containerStyle(node: HTMLElement) {
     const update = connectInlineStyle(node);
@@ -1054,7 +1056,8 @@
     {forceRender} motion={props.maskMotion} motionEnabled={designTokens.state.token.motion} />
 {/if}<PopupContentContext>
 <!-- svelte-ignore a11y_click_events_have_key_events (The root receives bubbled clicks from accessible controls.) -->
-<div bind:this={popup} {id} role="dialog" popover="manual" hidden tabindex="-1" dir={config.direction}
+<div {...popupPortalAttributes} bind:this={popup} {id} role="dialog" popover="manual"
+  hidden tabindex="-1" dir={config.direction}
   inert={motion.leaving || undefined}
   data-ant-popover="" data-ant-custom-prefix={prefix !== 'ant-popover' || undefined}
   data-ant-placement={classPlacement} data-ant-overlay-motion={motion.zoom}

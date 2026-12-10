@@ -2193,6 +2193,11 @@
     "root": "popup-container-commit-fixture"
   },
   {
+    "id": "popup-mount-host",
+    "module": "./PopupMountHostFixture.svelte",
+    "root": "popup-mount-host-fixture"
+  },
+  {
     "id": "select-container",
     "module": "./SelectContainerFixtures.svelte",
     "root": "select-container-fixture"

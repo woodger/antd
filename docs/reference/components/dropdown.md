@@ -283,8 +283,11 @@ explicitly. [Nested popup layers](../theme-context.md#layering-nested-panels)
 fallback. `undefined` inherits the provider. It is called after
 the first opening or when preparing the hidden panel via
 `forceRender`. A host can mount with the first opening, before or
-after the trigger in the template. Prop updates such as replacing
-`menu.items` also resolve the container again.
+after the trigger in the template. Authored `popupRender` attachments see
+the custom host on first mount, including during `forceRender`, when the
+getter can return that host from the committed DOM. Prop updates such as
+replacing `menu.items` also resolve the container again.
+[Authored mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts)
 
 A visibility request can resolve a new host while the controlled
 `open` value stays the same. This includes a rejected opening request

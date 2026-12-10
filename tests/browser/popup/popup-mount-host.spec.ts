@@ -1,0 +1,87 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { createServer as createHttpServer } from 'node:http';
+import { fileURLToPath } from 'node:url';
+import type { Page } from '@playwright/test';
+import { createServer, type ViteDevServer } from 'vite';
+import observation from '../../reference/ant-design-popup-mount-host-observation.json'
+  with { type: 'json' };
+import type { renderPopupMountHost } from '../fixtures/popup-mount-host.server';
+import { expect, test } from '../test';
+
+test.use({ viewport: observation.reference.viewport, reducedMotion: 'reduce' });
+
+type Observation = (typeof observation.cases)[number];
+
+/** Compares the lifecycle trace as well as removal of the actual portaled field. */
+async function expectLifecycle(page: Page, sample: Observation) {
+  const field = page.locator('#mount-destination #mount-draft');
+  const log = page.locator('#mount-log');
+  await expect(field).toBeAttached();
+  await expect.poll(async () => JSON.parse(await log.textContent() || '[]')).toEqual(sample.mounts);
+  await expect(log).toHaveAttribute('data-releases', String(sample.releasesWhileMounted));
+  if (sample.start === 'forced') await expect(field).toBeHidden();
+  else await expect(field).toBeVisible();
+
+  await page.locator('#mount-remove').evaluate((button: HTMLButtonElement) => button.click());
+  await expect(page.locator('#mount-draft')).toHaveCount(0);
+  await expect(log).toHaveAttribute('data-releases', String(sample.releasesAfterRemoval));
+}
+
+for (const sample of observation.cases) {
+  test(`${sample.family} mounts authored content in its ${sample.start} portal`, async ({ page }) => {
+    const query = new URLSearchParams({ fixture: 'popup-mount-host',
+      family: sample.family, start: sample.start });
+    await page.goto('/?' + query);
+    if (sample.start === 'requested') {
+      await expect(page.locator('#mount-draft')).toHaveCount(0);
+      await page.locator('#mount-open').evaluate((button: HTMLButtonElement) => button.click());
+    }
+    await expectLifecycle(page, sample);
+  });
+}
+
+test('hydrates the existing popup field in the destination before its attachment runs', async ({ page }) => {
+  const sample = observation.cases.find(item => item.family === 'popover' && item.start === 'open');
+  if (!sample) throw new Error('Missing initial Popover observation');
+  const directory = new URL('../../../.upstream/artifacts/popup-mount-hydration-', import.meta.url);
+  const cacheDir = await mkdtemp(fileURLToPath(directory));
+  let server: ViteDevServer | undefined;
+
+  try {
+    server = await createServer({
+      configFile: fileURLToPath(new URL('../vite.config.ts', import.meta.url)),
+      server: { middlewareMode: true, hmr: { server: createHttpServer() }, watch: null },
+      appType: 'custom',
+      cacheDir
+    });
+    const file = fileURLToPath(new URL('../fixtures/popup-mount-host.server.ts', import.meta.url));
+    const module = await server.ssrLoadModule(file);
+    const render: typeof renderPopupMountHost = module.renderPopupMountHost;
+    const { body, head } = render();
+
+    await page.goto('/select-components-hydration.html');
+    const root = page.locator('#root');
+    await root.evaluate((node, markup) => {
+      document.head.insertAdjacentHTML('beforeend', markup.head);
+      node.innerHTML = markup.body;
+    }, { body, head });
+    const original = await root.locator('#mount-source-form #mount-draft').elementHandle();
+    try {
+      await original.evaluate((field: HTMLInputElement) => { field.value = 'Before hydration'; });
+      await page.addScriptTag({ type: 'module', url: '/popup-mount-host.client.ts' });
+      await expect(root).toHaveAttribute('data-hydrated', 'true');
+
+      const destination = root.locator('#mount-destination #mount-draft');
+      await expect(destination).toHaveValue('Before hydration');
+      expect(await destination.evaluate((field, previous) => field === previous, original)).toBe(true);
+      await expectLifecycle(page, sample);
+    }
+    finally {
+      await original.dispose();
+    }
+  }
+  finally {
+    await server?.close();
+    await rm(cacheDir, { recursive: true });
+  }
+});
