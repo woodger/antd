@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Honor the provider motion setting in the default Drawer panel and mask transitions.
 - Honor the provider motion setting in Alert, FormErrorList, Message, Notification, and Segmented.
 - Resolve the FloatButton BackTop scroll target once per subscription.
 - Honor the provider's disabled motion setting in FloatButton Group and BackTop.

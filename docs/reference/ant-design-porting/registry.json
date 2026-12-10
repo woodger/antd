@@ -32597,9 +32597,11 @@
             "tests/browser/fixtures/ant-design-drawer-geometry-reference.json",
             "tests/browser/drawer/drawer-geometry.spec.ts",
             "tests/browser/drawer/drawer-geometry-hydration.spec.ts",
-            "tests/package/drawer/drawer-geometry.ssr.test.ts"
+            "tests/package/drawer/drawer-geometry.ssr.test.ts",
+            "tests/browser/drawer/drawer-motion-theme.spec.ts",
+            "tests/reference/ant-design-drawer-motion-theme-reference.json"
           ],
-          "note": "Четыре UMD-профиля 6.6.8 проверяют внешний open, начальный показ, forceRender, destroyOnHidden и прерванный уход. afterOpenChange(false) вызывается с ещё смонтированным содержимым после закрытия native dialog. Прерывание инвалидирует предыдущую фазу. SSR готовит оболочку и содержимое без уведомления."
+          "note": "Четыре UMD-профиля 6.6.8 проверяют внешний open, начальный показ, forceRender, destroyOnHidden и прерванный уход. afterOpenChange(false) вызывается с ещё смонтированным содержимым после закрытия native dialog. Прерывание инвалидирует предыдущую фазу. SSR готовит оболочку и содержимое без уведомления. Two React 6.6.8 captures verify the provider motion flag also controls the default panel and mask with positive Drawer durations, in both ordinary and custom CSS namespaces. Disabling and reenabling the setting preserves every afterOpenChange notification and destroyOnHidden teardown."
         },
         {
           "id": "custom-motion",

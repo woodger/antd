@@ -114,9 +114,13 @@ export function createDrawerDialog(
     queueMicrotask(() => finish(current, open));
   }
 
-  /** The duration of regular effects is taken from the current design of Drawer. */
-  function nativeTiming() {
-    const duration = reducedMotion.matches ? 0 : getDrawerMotionDuration(
+  /** Resolves built-in timing after applying provider and reduced-motion settings. */
+  function nativeTiming(enabled: boolean) {
+    if (!enabled || reducedMotion.matches) {
+      return undefined;
+    }
+
+    const duration = getDrawerMotionDuration(
       view.getComputedStyle(dialog).getPropertyValue('--ant-motion-duration-slow')
     );
     if (!duration) {
@@ -148,7 +152,7 @@ export function createDrawerDialog(
     if (open && !dialog.open) focus.open();
     layout.sync();
 
-    const timing = nativeTiming();
+    const timing = nativeTiming(options.enabled);
     if (!cssTransition) {
       const to = open ? 'translate(0, 0)' : getDrawerTransform(placement);
       const started = panel.animate('transform', from, to, timing, () => {

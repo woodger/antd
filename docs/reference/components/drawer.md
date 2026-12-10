@@ -218,13 +218,15 @@ changes opacity. Explicit `styles.wrapper` with `transform` and
 `afterOpenChange` keeps its completion timing. When a close
 is requested, the dialog retains its mode until the animation
 ends. Updates to `mask` and `focusable` apply to the same open
-dialog. Reopening interrupts exit and preserves drafts. Reduced
-motion disables animation. Toggling it finishes a running
-animation. `afterOpenChange(open)` runs after show or hide
+dialog. Reopening interrupts exit and preserves drafts. Reduced motion
+or `theme.token.motion=false` skips new panel and mask transitions,
+even with a positive local duration. Enabling reduced motion also
+finishes a running animation. `afterOpenChange(open)` runs after show or hide
 completes. At `afterOpenChange(false)`, the dialog is already
 closed and its content remains available until the next Svelte
 update. An interrupted exit produces no hide notification.
 Hydrating initial `open={true}` produces one show completion.
+[React motion comparison](../../../tests/reference/ant-design-drawer-motion-theme-reference.json)
 
 ### Custom transitions
 

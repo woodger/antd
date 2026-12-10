@@ -78,7 +78,7 @@
   const transitionOptions = $derived({
     motion: motion && typeof motion !== 'function' ? { ...motion } : motion,
     maskMotion: maskMotion && { ...maskMotion },
-    enabled: designTheme.state.token.motion,
+    enabled: designTheme.state.token.motion !== false,
     forceRender,
     destroyOnHidden
   });
