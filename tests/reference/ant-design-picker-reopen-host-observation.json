@@ -1,0 +1,2922 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1130,
+      "height": 820
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "id": "date-unvisited-click-stable",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-unvisited-click-passive",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-unvisited-click-mount",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-unvisited-click-replace",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-retained-click-stable",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": {
+            "host": "picker-reopen-one",
+            "visible": false,
+            "original": true,
+            "draft": "Edited picker footer"
+          },
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        },
+        {
+          "panel": {
+            "host": "picker-reopen-one",
+            "visible": false,
+            "original": true,
+            "draft": "Edited picker footer"
+          },
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-retained-click-passive",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-retained-click-mount",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one",
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two",
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-two",
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-retained-click-replace",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one",
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two",
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-two",
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-retained-focus-passive",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-retained-enter-mount",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-range-unvisited-click-stable",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 1,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": 1,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-range-unvisited-click-passive",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 1,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": 1,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-range-unvisited-click-mount",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 1,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": 1,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-range-unvisited-click-replace",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 1,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": 1,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-range-retained-click-stable",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": {
+            "host": "picker-reopen-one",
+            "visible": false,
+            "original": true,
+            "draft": "Edited picker footer"
+          },
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        },
+        {
+          "panel": {
+            "host": "picker-reopen-one",
+            "visible": false,
+            "original": true,
+            "draft": "Edited picker footer"
+          },
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 1,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": 1,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-range-retained-click-passive",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 1,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": 1,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-range-retained-click-mount",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one",
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 1,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two",
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": 1,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-two",
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-range-retained-click-replace",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one",
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 1,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two",
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": 1,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-two",
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-range-retained-focus-passive",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 0,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15",
+            "2025-10-20"
+          ],
+          "focus": 1,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15",
+          "2025-10-20"
+        ],
+        "focus": 1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-unvisited-click-stable",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-unvisited-click-passive",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-unvisited-click-mount",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-unvisited-click-replace",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-retained-click-stable",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": {
+            "host": "picker-reopen-one",
+            "visible": false,
+            "original": true,
+            "draft": "Edited picker footer"
+          },
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        },
+        {
+          "panel": {
+            "host": "picker-reopen-one",
+            "visible": false,
+            "original": true,
+            "draft": "Edited picker footer"
+          },
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-retained-click-passive",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-retained-click-mount",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one",
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two",
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-two",
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-retained-click-replace",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one",
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two",
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-two",
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-retained-focus-passive",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-retained-enter-mount",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-unvisited-click-stable",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-unvisited-click-passive",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-unvisited-click-mount",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-unvisited-click-replace",
+      "initial": {
+        "panel": null,
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": []
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": []
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-retained-click-stable",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": {
+            "host": "picker-reopen-one",
+            "visible": false,
+            "original": true,
+            "draft": "Edited picker footer"
+          },
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        },
+        {
+          "panel": {
+            "host": "picker-reopen-one",
+            "visible": false,
+            "original": true,
+            "draft": "Edited picker footer"
+          },
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-retained-click-passive",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-retained-click-mount",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one",
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two",
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-two",
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-retained-click-replace",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true
+          ],
+          "lookups": [
+            "picker-reopen-one",
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [
+            true,
+            true
+          ],
+          "lookups": [
+            "picker-reopen-two",
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": 0,
+        "requests": [
+          true,
+          true
+        ],
+        "lookups": [
+          "picker-reopen-two",
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-retained-focus-passive",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": 0,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": 0,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-retained-switch-getter",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": -1,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": -1,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "date-retained-switch-release",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": -1,
+          "requests": [],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "2025-10-15"
+          ],
+          "focus": -1,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "2025-10-15"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-retained-switch-getter",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": -1,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-two"
+          ]
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": -1,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    },
+    {
+      "id": "time-range-retained-switch-release",
+      "initial": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": false,
+          "original": true,
+          "draft": "Edited picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      },
+      "steps": [
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": -1,
+          "requests": [],
+          "lookups": []
+        },
+        {
+          "panel": null,
+          "originalEditors": true,
+          "values": [
+            "10:15:00",
+            "12:15:00"
+          ],
+          "focus": -1,
+          "requests": [],
+          "lookups": [
+            "picker-reopen-one"
+          ]
+        }
+      ],
+      "reopened": {
+        "panel": {
+          "host": "picker-reopen-one",
+          "visible": true,
+          "original": false,
+          "draft": "Initial picker footer"
+        },
+        "originalEditors": true,
+        "values": [
+          "10:15:00",
+          "12:15:00"
+        ],
+        "focus": -1,
+        "requests": [],
+        "lookups": [
+          "picker-reopen-one"
+        ]
+      }
+    }
+  ]
+}

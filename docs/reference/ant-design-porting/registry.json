@@ -10749,6 +10749,20 @@
           "note": "Two matching React 6.6.8 captures across the four pickers show a new host lookup when the picker stays open after Escape, outside press, or single-picker OK. An unchanged host retains the panel and its footer draft. A changed host remounts the panel and preserves the editors and their values. Escape covers repeated passive marker changes, owner insertion and replacement, and omission of the open handler. Native OK retains focus on the active editor when the panel stays open."
         },
         {
+          "id": "closed-container-refresh",
+          "title": "DatePicker and RangePicker containers before reopening",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "tests/reference/ant-design-picker-reopen-host-observation.json",
+            "tests/browser/fixtures/ant-design-picker-reopen-host-capture.mjs",
+            "tests/browser/picker/picker-reopen-host.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching React 6.6.8 runs cover 42 profiles across the four pickers. Editor focus, declined open requests, and getter replacement or release resolve a new container for a visited closed panel. It retains its footer draft at the same host and discards the hidden content after a host change. The next accepted opening mounts fresh content. The editors retain their DOM and values. An unvisited panel defers its getter until opening is accepted."
+        },
+        {
           "id": "popup-portal-geometry",
           "title": "Picker placement and sizing in document and custom portals",
           "state": "supported",
@@ -19227,6 +19241,20 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "Two matching React 6.6.8 captures across the four pickers show a new host lookup when the picker stays open after Escape, outside press, or single-picker OK. An unchanged host retains the panel and its footer draft. A changed host remounts the panel and preserves the editors and their values. Escape covers repeated passive marker changes, owner insertion and replacement, and omission of the open handler. Native OK retains focus on the active editor when the panel stays open."
+        },
+        {
+          "id": "closed-container-refresh",
+          "title": "TimePicker and TimeRangePicker containers before reopening",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "tests/reference/ant-design-picker-reopen-host-observation.json",
+            "tests/browser/fixtures/ant-design-picker-reopen-host-capture.mjs",
+            "tests/browser/picker/picker-reopen-host.spec.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Two matching React 6.6.8 runs cover 42 profiles across the four pickers. Editor focus and declined click or keyboard requests re-resolve a visited panel's host, including passive markers and hosts mounted or replaced by an owner callback. A changed host discards the hidden content after leave and the next opening mounts a fresh footer. An unchanged host preserves the draft. Requests preserve editor identity and values. Native TimeRangePicker keeps focus on the chosen endpoint. In the measured React range with confirmation enabled, focus returns to the first visited endpoint while the owner keeps the panel closed."
         },
         {
           "id": "popup-portal-geometry",

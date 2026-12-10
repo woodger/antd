@@ -2253,6 +2253,11 @@
     "root": "picker-dismiss-host-fixture"
   },
   {
+    "id": "picker-reopen-host",
+    "module": "./PickerReopenHostFixture.svelte",
+    "root": "picker-reopen-host-fixture"
+  },
+  {
     "id": "picker-portal",
     "module": "./PickerPortalFixtures.svelte",
     "root": "picker-portal-fixture"

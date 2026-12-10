@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Refresh closed date and time picker containers on focus and declined open requests.
 - Refresh Modal, Drawer, and Image preview containers after controlled visibility requests.
 - Publish one close request in Modal and complete immediate Drawer closes before retargeting.
 - Refresh Select, AutoComplete, TreeSelect, and Cascader containers after controlled visibility requests.

@@ -825,7 +825,7 @@
     }
     if (!next) closeRevision++;
     onOpenChange?.(next);
-    if (!next && !destroyed) container.refreshAfterDismissal();
+    if (!destroyed) container.refreshAfterInteraction(next ? 'open' : 'close');
   }
 
   /** Retains the committed visibility and handler if an action removes its editor. */
@@ -1866,6 +1866,7 @@
     else {
       onFocus?.(event, {});
     }
+    if (!destroyed) container.refreshAfterInteraction('focus');
   }
   function editorBlur(event: PickerEditorEvent<FocusEvent>) {
     maskInput.blur();

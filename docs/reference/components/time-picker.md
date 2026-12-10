@@ -252,6 +252,12 @@ values. Native OK retains an already focused editor.
 [Container lookup](./date-picker.md#popup-container) ·
 [Dismissal comparison](../../../tests/reference/ant-design-picker-dismiss-host-observation.json)
 
+Once the panel has closed, editor focus and declined open requests run a new
+lookup. The same host retains the footer draft. A new host discards the hidden
+panel, and the next accepted opening mounts a fresh footer. TimeRangePicker
+keeps focus on the endpoint chosen by the user.
+[Reopening comparison](../../../tests/reference/ant-design-picker-reopen-host-observation.json)
+
 Labels and time formats come from the ConfigProvider.locale dictionary.
 [Locale setup](../themes.md#interface-language)
 

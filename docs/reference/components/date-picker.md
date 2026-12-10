@@ -738,6 +738,15 @@ draft. A new host mounts a fresh panel while retaining the editor and its
 value. Escape leaves focus on the editor. Native OK retains an already focused
 editor while the panel stays open. [Dismissal comparison](../../../tests/reference/ant-design-picker-dismiss-host-observation.json)
 
+After leave, focusing an editor or declining an open request resolves the
+container again for a previously opened picker. The same host keeps the hidden
+panel and its footer draft. A different host releases the hidden panel. The
+next accepted opening mounts a fresh footer in the current host and keeps the
+same editors and values. Replacing the getter with one that resolves to a
+different host or removing the custom container also releases the closed panel.
+A picker that has never opened resolves its first host on accepted opening.
+[Reopening comparison](../../../tests/reference/ant-design-picker-reopen-host-observation.json)
+
 ### Editor and confirmation button
 
 `components.input` accepts `'input'`, `'textarea'`, or a Svelte

@@ -1116,7 +1116,7 @@
     }
     if (!next) closeRevision++;
     publishRangeAction(() => onOpenChange?.(next));
-    if (!next && !destroyed) container.refreshAfterDismissal();
+    if (!destroyed) container.refreshAfterInteraction(next ? 'open' : 'close');
   }
 
   /** Retains the committed visibility and handler if an action removes its endpoints. */
@@ -1951,6 +1951,7 @@
         onFocus?.(event, info);
       }
     });
+    if (!destroyed) container.refreshAfterInteraction('focus');
   }
   function editorBlur(
     index: number,

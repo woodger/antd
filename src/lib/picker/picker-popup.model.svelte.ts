@@ -190,7 +190,7 @@ export function preservePickerPanelFocus(read: () => PickerPanelFocusOptions) {
   };
 }
 
-/** Keeps a visited picker mounted and aligns it through the closing animation. */
+/** Хранит панель после закрытия в её контейнере и ведёт выравнивание во время анимации. */
 export function createPickerPopup(
   getOptions: () => PickerPopupContainerOptions,
   motionOptions: PickerPopupMotionOptions,
@@ -200,8 +200,8 @@ export function createPickerPopup(
   let alignment: ReturnType<typeof connectPickerPopup> | undefined;
   let closeFrame: { view: Window; id: number } | undefined;
   let processingOutsideClose = $state(false);
-  let visited = $state(false);
-  let dismissalRevision = $state(0);
+  let retainPanel = $state(false);
+  let containerRevision = $state(0);
   onDestroy(cancelClose);
   const motion = createPopupCssMotion({
     get visible() { return motionOptions.open; },
@@ -212,7 +212,7 @@ export function createPickerPopup(
   });
   const frame = $derived(motion.state);
   const present = $derived(motionOptions.open || frame.present);
-  const rendered = $derived(visited || present);
+  const rendered = $derived(retainPanel || present);
   const popupStyle = $derived([frame.style, getOptions().themeStyle].filter(Boolean).join(';')
     || undefined);
   const style = createOverlayStyle(() => [popupStyle]);
@@ -220,7 +220,7 @@ export function createPickerPopup(
 
   $effect.pre(() => {
     if (motionOptions.open) {
-      visited = true;
+      retainPanel = true;
       // An owner can reopen before the previous panel's blur finishes on the next frame.
       cancelClose();
     }
@@ -265,19 +265,28 @@ export function createPickerPopup(
     if (name === `${rootPrefix}-slide-down`) return 'down';
   }
 
-  /** Updates the key only when the caller actually resolves a different portal target. */
+  /** Скрытый футер освобождается при смене хоста и появляется при следующем открытии. */
+  function setTarget(next: HTMLElement | ShadowRoot | undefined) {
+    if (untrack(() => !present && next !== target)) {
+      retainPanel = false;
+    }
+    target = next;
+  }
+
+  /** Передаёт getter корень пикера и применяет найденное назначение. */
   function resolve(trigger?: HTMLElement) {
     // Only a zero-argument getter is invoked before the root ref is available, matching rc-trigger.
     const next = getOptions().getPopupContainer!(trigger!);
-    target = next;
+    setTarget(next);
     return next;
   }
 
-  /** Открытая панель перечитывает getter после каждого отклонённого закрытия. */
-  function refreshAfterDismissal() {
+  /** Перечитывает getter, когда фокус или отклонённый запрос оставляет прежнюю фазу. */
+  function refreshAfterInteraction(action: 'focus' | 'open' | 'close') {
     untrack(() => {
-      if (motionOptions.open && getOptions().getPopupContainer) {
-        dismissalRevision += 1;
+      const staysInPhase = action === 'close' ? motionOptions.open : !present;
+      if (staysInPhase && getOptions().getPopupContainer) {
+        containerRevision += 1;
       }
     });
   }
@@ -285,7 +294,7 @@ export function createPickerPopup(
   $effect.pre(() => {
     const { reference, getPopupContainer } = getOptions();
     if (!getPopupContainer) {
-      target = undefined;
+      setTarget(undefined);
     }
     else if (motionOptions.open && !reference && !getPopupContainer.length) resolve(undefined);
   });
@@ -301,7 +310,7 @@ export function createPickerPopup(
     };
   }, () => {
     observePanelView();
-    void dismissalRevision;
+    void containerRevision;
   });
 
   /** Styles only the current keyed panel when a container change replaces its node. */
@@ -408,7 +417,7 @@ export function createPickerPopup(
 
   return {
     portal, connect, attachStyle, attachFormBoundary, attachMotion: motion.attach,
-    scheduleClose, cancelClose, refreshAfterDismissal,
+    scheduleClose, cancelClose, refreshAfterInteraction,
     get style() { return popupStyle; },
     get target() { return target; },
     get processingOutsideClose() { return processingOutsideClose; },
