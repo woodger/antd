@@ -6783,6 +6783,20 @@
           "note": "Five repeated Ant Design 6.6.8 profiles exercise inherited optionFilterProp, group and leaf sorting, a controlled suggestion query, its empty value and release, and local object and boolean overrides. The provider query reaches the comparator and controls suggestions. The editor and its callbacks follow the accepted combobox value, including with components.input textarea. Package SSR keeps the editor value and a closed popup."
         },
         {
+          "id": "controlled-suggestion-query",
+          "title": "Suggestion query and active option with a controlled editor",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/browser/fixtures/ant-design-auto-complete-controlled-query-capture.mjs",
+            "tests/reference/ant-design-auto-complete-controlled-query-reference.json",
+            "tests/browser/auto-complete/auto-complete-controlled-query.spec.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Seven Ant Design 6.6.8 profiles captured twice cover a declined edit, transformed value, replaced options, explicit provider query and its release, clear, and opening after an initially empty controlled list. The default input, custom textarea, and components.input keep the accepted editor value. Filtering and option state use the candidate query. A subsequent click still chooses the visible suggestion. A separate Svelte scenario checks native form reset."
+        },
+        {
           "id": "inherited-limits",
           "title": "Inherited Select limits in the AutoComplete combobox",
           "state": "supported",

@@ -51,11 +51,18 @@ shallow copy of the raw option or group. [Search measurements](../../../tests/re
 
 When AutoComplete inherits `ConfigProvider.select.showSearch`, it uses the
 provider's `optionFilterProp` and `filterSort`. A provider `searchValue` controls
-the query used to filter and sort suggestions. The editor still displays its
-own value and reports typed text to `onChange` and `onSearch`. An empty provider
+the query used for filtering, sorting, and list navigation. The editor displays
+its own value and reports typed text to `onChange` and `onSearch`. An empty provider
 query includes all options before sorting. A local `showSearch` object or boolean
 replaces the provider record as a whole.
 [Provider search measurements](../../../tests/reference/ant-design-auto-complete-provider-search-reference.json)
+
+When the owner declines an edit to a controlled `value`, the editor shows the
+accepted value and the list uses the edited query. The active option and
+`aria-selected` follow that query. Replacing the value or options synchronizes
+the query with the editor. Clearing resets the query even if the owner declines
+the value change. The provider's explicit query has priority.
+[Controlled query measurements](../../../tests/reference/ant-design-auto-complete-controlled-query-reference.json)
 
 Use classNames.popup.root for the popup class. PopupClassName has been removed.
 A nested panel inherits the owner layer. PopupRender, prefix, semantic classNames

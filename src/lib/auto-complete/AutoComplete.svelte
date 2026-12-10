@@ -212,7 +212,7 @@
   let actualValue = $derived((value === undefined ? innerValue : value) ?? undefined);
   let openOnFocus = $derived(showAction?.includes('focus') === true);
   let text = $derived(components ? String(actualValue ?? '') : actualValue ?? '');
-  let listSearch = $state(untrack(() => text));
+  let localQuery = $state(untrack(() => text));
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
@@ -226,16 +226,20 @@
   let searchConfig = $derived<SelectSearchConfig<string, OptionType>>(
     { ...(typeof effectiveShowSearch === 'object' ? effectiveShowSearch : {}) }
   );
-  // The provider can control the candidate query independently of the combobox text.
-  const filterSearch = $derived(searchConfig.searchValue ?? listSearch);
+  const controlledQuery = $derived(searchConfig.searchValue);
+  const filterFields = $derived(searchConfig.optionFilterProp);
+  // The editor value and the query that drives suggestions have independent owners.
+  const listSearch = $derived(controlledQuery ?? localQuery);
   let fields = $derived(selectFields(fieldNames));
   let maps = $derived(collectSelectData<string, OptionType>(options, fields));
-  const filtered = $derived(filterSelectData(options, filterSearch, fields, {
+  const querySource = $derived({ text, maps, controlledQuery, filterFields });
+  let synchronizedQuerySource = untrack(() => querySource);
+  const filtered = $derived(filterSelectData(options, listSearch, fields, {
     filterOption: searchConfig.filterOption ?? false,
-    optionFilterProp: searchConfig.optionFilterProp,
+    optionFilterProp: filterFields,
     defaultMatch: autoCompleteMatchesData
   }));
-  const ordered = $derived(sortSelectData(filtered, filterSearch, searchConfig.filterSort));
+  const ordered = $derived(sortSelectData(filtered, listSearch, searchConfig.filterSort));
   let entries = $derived(flattenSelectData<string, OptionType>(ordered, fields));
   let previousCache = $state.raw(emptySelectDataCache<string, OptionType>());
   let cache = $derived(resolveSelectDataCache(
@@ -473,7 +477,7 @@
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: [anchorWidthVariable]
   }), () => {
-    void filterSearch;
+    void listSearch;
     void innerValue;
     if (visible) void active;
     else void innerOpen;
@@ -509,10 +513,15 @@
   });
 
   $effect.pre(() => {
-    const query = text;
-    // React syncs combobox search in a separate effect. A queued continuous pointer task runs it
-    // before close. Otherwise, close arrives first.
-    if (!pendingClearClose || searchBeforeClose) listSearch = query;
+    const source = querySource;
+    if (source === synchronizedQuerySource || pendingClearClose && !searchBeforeClose) {
+      return;
+    }
+
+    // React synchronizes search with the accepted text when the value or option mapping changes.
+    // The pending close can retain the current list until that update finishes.
+    synchronizedQuerySource = source;
+    localQuery = source.text;
   });
 
   // Without bind, a spread-prop update can reset the local ref prop.
@@ -622,7 +631,7 @@
     // Source srlist text reads literal data.value; selection remains logically mapped.
     ariaValue: entry.data.value as string | number | undefined,
     get ariaSelected() {
-      return !entry.group && String(entry.value).toLowerCase() === text.toLowerCase();
+      return !entry.group && String(entry.value).toLowerCase() === listSearch.toLowerCase();
     },
     ariaDisabled: entry.data.disabled as boolean | undefined,
     disabled: Boolean(entry.data.disabled),
@@ -865,6 +874,7 @@
     if (typeof separators === 'function' && !composing) separators(next);
 
     if (publishChange) {
+      if (!componentDestroyed) localQuery = next;
       publishChange();
       notifySearch?.call(componentInput ? undefined : search, next);
     }
@@ -883,7 +893,8 @@
       requestComponentOpen(true);
     }
     else {
-      requestOpen(true);
+      // Opening is requested against the last committed visibility, before the draft filters it.
+      requestOpen(true, committedComponentState.visible);
     }
   }
 
@@ -960,6 +971,7 @@
 
     // Rc-select uses a separate search path after clearing the display values.
     if (typeof separators === 'function') separators('');
+    if (!componentDestroyed) localQuery = '';
     if (beforeText) {
       if (!componentDestroyed) innerValue = '';
       if (before !== '') notifyChange?.('', copySelectData(emptyOption));
@@ -1180,6 +1192,7 @@
         editorPastes.delete(editor);
         composingEditors.delete(editor);
         innerValue = defaultValue ?? undefined;
+        localQuery = text;
         keyboardPreview = undefined;
         innerOpen = false;
         editor.value = text;
