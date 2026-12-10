@@ -10,7 +10,7 @@ import {
 } from '../tooltip/tooltip.engine';
 import type { PopupFlipCache, PopupSourceAlign } from './popup-position.engine';
 import { getPopupBoxScale, type PopupPoint } from './popup-geometry.dom';
-import { popupConnections, retainPopupClickCapture } from './popup-ownership.dom';
+import { isPopupMaskFor, popupConnections, retainPopupClickCapture } from './popup-ownership.dom';
 import type { AdjustOverflow, TooltipPlacement } from '../tooltip/tooltip.types';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import {
@@ -494,6 +494,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     const popupRoot = popup.getRootNode();
     const trigger = options.trigger ?? anchor;
     const triggerRoot = trigger.getRootNode();
+    const maskPress = options.mask && target instanceof Element && isPopupMaskFor(target, popup);
 
     if (shown
       && options.interactive !== false
@@ -502,7 +503,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
       && target instanceof Node
       && !popup.contains(target)
       && !('host' in popupRoot && popupRoot.host === target)
-      && !trigger.contains(target)
+      && (maskPress || !trigger.contains(target))
       && !('host' in triggerRoot && triggerRoot.host === target)
       && !options.isRelatedTarget?.(target)) {
       options.onDismiss('outside', target);

@@ -982,6 +982,22 @@
           "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Three additional profiles verify removal of controlled open with a default, a rejected request, or a pending focus delay. The panel resets to closed, retains prepared content, and accepts the next trigger request. The React trace includes afterOpenChange(false) on release from an already hidden state in the rejected-request and pending-focus profiles. Svelte reports completion for actual visibility changes. Ellipsis tooltip producers run while closed, including SSR. Three React captures verify callback order when onOpenChange synchronously removes the text, removes just the tooltip, or accepts open. Svelte completes the initiating event without reading disposed tooltip state. Полный delegated API остаётся в области аудита."
         },
         {
+          "id": "ellipsis-tooltip-mask",
+          "title": "Ellipsis tooltip mask ownership and focus dismissal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popup/popup-ownership.dom.ts",
+            "src/lib/popup/popup.dom.ts",
+            "src/lib/typography/TypographyTooltip.svelte",
+            "tests/browser/fixtures/ant-design-typography-tooltip-mask-capture.mjs",
+            "tests/reference/ant-design-typography-tooltip-mask-reference.json",
+            "tests/browser/typography/typography-tooltip-mask.spec.ts",
+            "docs/reference/components/typography.md"
+          ],
+          "note": "Eight profiles recorded twice with the React 6.6.8 UMD cover a physical click on the mask, maskClosable=false, Escape, and focus transfer with inherited or explicit triggers. The standalone panel treats its own mask as an outside press surface even when it is mounted inside the trigger. An inherited focus-only trigger waits for actual blur after an outside press. The inline mask retains the text element's native focus boundary."
+        },
+        {
           "id": "tooltip-semantic-props",
           "title": "Authored Tooltip props and semantic callback preparation",
           "state": "supported",

@@ -63,7 +63,7 @@
 
   /** Places the mask before the popup without calling the consumer's container getter twice. */
   function attachMask(node: HTMLDivElement) {
-    const release = registerPopupMask(node);
+    const release = registerPopupMask(node, () => popup);
     const target = container;
     const next = popup?.parentNode === target ? popup : null;
     if (!target || node.parentNode === target && next === node.nextElementSibling) {

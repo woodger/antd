@@ -260,8 +260,8 @@
     }
 
     dismiss = reason => {
-      if (reason === 'outside' && actionOverrides && !actions.hide.has('click')
-        && !actions.hide.has('contextMenu') && !actions.hide.has('touch')) {
+      if (reason === 'outside' && (options.mask || sourceTrigger)
+        && !clickToHide && !actions.hide.has('touch')) {
         return;
       }
 

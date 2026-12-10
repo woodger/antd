@@ -75,6 +75,13 @@ independently. `focusDelay` and `blurDelay` are independent of the mouse
 delays. The Tooltip reference covers their precedence, touch fallback, and
 outside dismissal. [Tooltip](tooltip.md#tooltip)
 
+When click is a hide action, pressing the inline mask sends one close
+request for a standalone hint. `maskClosable=false` blocks that dismissal.
+A focus-only hint with a mask or an inherited trigger waits for blur when
+an outside press leaves focus on the text. An inline mask shares the text's
+native focus boundary.
+[React comparison](../../../tests/reference/ant-design-typography-tooltip-mask-reference.json)
+
 Copy and edit tooltips inherit the same configuration. Copying, the
 success title, and entering edit mode retain their normal behavior.
 The ellipsis tooltip also accepts `destroyOnHidden`. Closing removes its

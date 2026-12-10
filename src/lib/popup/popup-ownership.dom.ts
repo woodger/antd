@@ -5,16 +5,21 @@ type PopupClickHandler = (event: MouseEvent) => void;
 export type PopupClickObserver = (event?: MouseEvent) => PopupClickHandler | undefined;
 
 export const popupConnections = new WeakMap<Element, { anchor: Element }>();
-const popupMasks = new WeakSet<Element>();
+const popupMasks = new WeakMap<Element, () => Element | undefined>();
 const observers = new WeakMap<Element, PopupClickObserver>();
 const captures = new WeakMap<HTMLElement, { count: number; dispose: () => void }>();
 const pendingClicks = new WeakMap<MouseEvent, Map<HTMLElement, PopupClickHandler[]>>();
 let observerCount = 0;
 
-/** Marks a mask as part of a popup rather than the surrounding trigger snippet. */
-export function registerPopupMask(mask: Element) {
-  popupMasks.add(mask);
+/** Associates the mask with its popup and marks a trigger event boundary. */
+export function registerPopupMask(mask: Element, getPopup: () => Element | undefined) {
+  popupMasks.set(mask, getPopup);
   return () => { popupMasks.delete(mask); };
+}
+
+/** The mask is an outside press surface even when the popup is mounted inside its trigger. */
+export function isPopupMaskFor(mask: Element, popup: Element) {
+  return popupMasks.get(mask)?.() === popup;
 }
 
 /** Recognizes the popup surfaces through which a trigger event cannot pass. */
