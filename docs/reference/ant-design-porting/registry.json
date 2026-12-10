@@ -9286,6 +9286,21 @@
           "note": "ColorPicker → Popover/Tooltip выбирает локальную функцию getPopupContainer или ConfigProvider fallback через ||; собственный undefined сохраняет provider, в отличие от Tabs. Вложенный provider наследует функцию и при undefined, независимо от theme.inherit. Общий portal принимает HTMLElement или ShadowRoot, переносит theme variables и сохраняет native modal fallback без getter. Смена функции с тем же DOM-контейнером сохраняет popup, inputs, state/focus/selection. ComposedPath отличает pointer внутри shadow popup от внешнего; закрытие возвращает focus в native trigger. Стили document не внедряются в ShadowRoot автоматически. Приоритеты, payload trigger и обновления сверены с официальным UMD; SSR не вызывает getter. Как source lazy popup, ColorPicker не вызывает локальный/provider getter до первого открытия; destroyOnHidden снимает скрытый custom portal. Остальные source consumers общего container context переносятся отдельно. Source visibleFirst учитывает document scroll region: при y=343.64/344 панель высотой 365px остаётся bottomLeft на прокручиваемой странице. Как в React 6.6.8, размещение не гарантирует, что высокая панель целиком помещается в окне. Native popover использует absolute document coordinates и добавляет scroll overflow короткой страницы: 212px при окне 1280×360 и 32px при 1280×720 с раскрытой зелёной и свёрнутой тёплой группой. Прокрутка не скрывает popup при уходе trigger за край окна; мышь выбирает нижний цвет без сворачивания верхней группы. Native buttons сохраняют Tab/Enter и полностью видимый focused rect; Source swatches остаются нетабулируемыми DIV, равенство keyboard API не заявляется. Два совпавших прогона UMD 6.6.8 покрывают 14 сценариев повторного выбора контейнера прежним локальным или унаследованным getter. Обновление цвета, выбор пресета, появление нового host после триггера и замена старого host разрешаются после обновления DOM. Прежний контейнер сохраняет палитру и редактируемое поле. Смена контейнера пересоздаёт палитру и сохраняет порядок onChange и onChangeComplete. Смена контейнера закрытой палитры освобождает её содержимое до повторного открытия. Strict hydration переносит исходную серверную палитру с пользовательским черновиком в первый custom host."
         },
         {
+          "id": "request-container",
+          "title": "ColorPicker hosts after visibility and format requests",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/ColorPicker.svelte",
+            "tests/browser/color-picker/color-picker-request-host.spec.ts",
+            "tests/browser/fixtures/ColorPickerRequestHostFixture.svelte",
+            "tests/browser/fixtures/ant-design-color-picker-request-host-capture.mjs",
+            "tests/reference/ant-design-color-picker-request-host-observation.json",
+            "docs/reference/components/color-picker.md"
+          ],
+          "note": "Two matching Ant Design 6.6.8 captures cover 35 scenarios and 65 interactions. Trigger clicks, outside clicks, Escape, hover, and the nested format Select cover declined and accepted requests. Internal request changes and entry over the open hover trigger can recheck a passive host marker. Repeated close and format requests follow owner updates with local and inherited getters. A stable host retains the palette, editor, selection, and action-specific focus. A replacement recreates the open palette and releases hidden content. Deferred checks stop at owner removal. The host lookup remains lazy until the first actual opening."
+        },
+        {
           "id": "component-theme",
           "title": "Aliases/algorithms ColorPicker и независимые темы popup/внутренних controls",
           "state": "supported",

@@ -1876,6 +1876,11 @@
     "root": "palette-container-update-fixture"
   },
   {
+    "id": "palette-request-host",
+    "module": "./ColorPickerRequestHostFixture.svelte",
+    "root": "palette-request-host-fixture"
+  },
+  {
     "id": "color-picker-preset-icons",
     "module": "./ColorPickerPresetIconsFixtures.svelte",
     "root": "preset-icon-fixture"

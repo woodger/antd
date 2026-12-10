@@ -95,6 +95,16 @@ the value through callbacks without adding a hidden FormData field.
 [React measurements](../../../tests/reference/ant-design-color-picker-container-update-observation.json) ·
 [Browser comparison](../../../tests/browser/color-picker/color-picker-container-update.spec.ts)
 
+Visibility and format requests can recheck the destination while a controlled
+value stays fixed. The first close request after the owner opens the palette
+can pick up a changed host. A repeated close or format request also follows a
+host change made by its owner callback. Entering an open hover trigger
+rechecks the destination. A declined opening can release a retained palette
+if its host changes. A never-opened palette waits for the first actual opening
+before resolving its host.
+[React measurements](../../../tests/reference/ant-design-color-picker-request-host-observation.json) ·
+[Browser comparison](../../../tests/browser/color-picker/color-picker-request-host.spec.ts)
+
 `ConfigProvider.popover` supplies the palette's root, container, content, and
 arrow classes and styles. Root styles apply in order from Popover's
 `styles.root` and `style` to ColorPicker's `styles.popup.root`. A local

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Manages the color value, format, and panel visibility. Editing and completing a selection emit
   // separate events.
-  import { onDestroy, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -87,6 +87,7 @@
   let usesModalPortal = $state(false);
   let previousPaletteTarget: HTMLElement | ShadowRoot | undefined;
   let paletteRevision = $state(0);
+  let paletteRequestRevision = $state(0);
   const containerGetter = $derived(props.getPopupContainer || config.getPopupContainer);
   let actualPlacement = $state('bottom');
   let arrowStyle = $state('');
@@ -232,11 +233,13 @@
     if (getter) {
       // Resolve stable getters after the owner's new host and palette state are committed.
       void mergedProps;
+      void open;
       void color;
       void mode;
       void format;
       void activeIndex;
       void dragging;
+      void paletteRequestRevision;
       destination = getter(source) ?? body;
     }
 
@@ -393,10 +396,52 @@
     }
   }
 
+  /** Запоминает назначение до запроса и перепроверяет его после обновления DOM владельцем. */
+  function capturePaletteRequest(recheck: boolean) {
+    const source = anchor;
+    const getter = containerGetter;
+    if (!source || !getter || !rendered) {
+      return;
+    }
+
+    const previousOpen = open;
+    const previousFormat = format;
+    const previousTarget = recheck ? undefined : getter(source) ?? source.ownerDocument.body;
+
+    return () => {
+      void tick().then(() => {
+        if (!mounted || !rendered || !source.isConnected || anchor !== source
+          || containerGetter !== getter || open !== previousOpen || format !== previousFormat) {
+          return;
+        }
+
+        // Повторный запрос учитывает изменения владельца после начала обработчика.
+        if (previousTarget === undefined
+          || (getter(source) ?? source.ownerDocument.body) !== previousTarget) {
+          paletteRequestRevision += 1;
+        }
+      });
+    };
+  }
+
+  /** Сохраняет порядок записи внутреннего состояния и вызова обработчика владельца. */
+  function publishPaletteRequest(recheck: boolean, apply: () => void) {
+    let refresh: (() => void) | undefined;
+    try {
+      refresh = untrack(() => capturePaletteRequest(recheck));
+    }
+    finally {
+      apply();
+    }
+    refresh?.();
+  }
+
   function changeFormat(next: ColorFormat) {
     const previous = format;
-    innerFormat = next;
-    if (previous !== next) props.onFormatChange?.(next);
+    publishPaletteRequest(innerFormat !== next, () => {
+      innerFormat = next;
+      if (previous !== next) props.onFormatChange?.(next);
+    });
   }
 
   function requestOpen(next: boolean) {
@@ -406,8 +451,11 @@
     if (next === (props.open ?? innerOpen)) {
       return;
     }
-    innerOpen = next;
-    props.onOpenChange?.(next);
+    // При открытии rc-trigger заново определяет положение указателя над триггером.
+    publishPaletteRequest(next || innerOpen !== next, () => {
+      innerOpen = next;
+      props.onOpenChange?.(next);
+    });
   }
 
   /** Discards the pending pointer action when the pointer changes surface or the owner unmounts. */
@@ -420,6 +468,11 @@
     cancelHover();
     if (!mounted || props.trigger !== 'hover') {
       return;
+    }
+
+    // Вход указателя обновляет назначение даже при уже открытой палитре.
+    if (next && open && containerGetter) {
+      paletteRequestRevision += 1;
     }
 
     const delay = getTooltipDelay(next ? enterDelay : leaveDelay);
