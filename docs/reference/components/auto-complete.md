@@ -199,6 +199,11 @@ activate the first prefix match. Home and End remain native input keys.
 ArrowUp from an open list with no active row follows the Select option cycle.
 [Select reference](select.md)
 
+Up, Left, and Right stay in the closed default editor. Down requests opening
+unless Ctrl, Alt, or Meta is held. A replacement textarea keeps native caret
+movement for all four arrows while closed.
+[Closed editor comparison](../../../tests/reference/ant-design-auto-complete-closed-editor-reference.json)
+
 `backfill` previews a keyboard suggestion while the list is open. Closing
 shows the query again. Reopening restores the preview when that option is
 still selectable. Typing, clearing, confirming, or changing the controlled

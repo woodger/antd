@@ -6844,6 +6844,20 @@
           "note": "Two matching Ant Design 6.6.8 / rc-select 1.10.1 captures cover held Enter with Tab confirmation, confirmation without an active row, and owner opening, closing, replacing suggestions, or removing the field from onInputKeyDown. An in-flight key keeps its original visibility and root callback and navigates using the current option list. Removal stops selection. The native default editor and snippet issue a single Enter open request, and native blur remains observable during removal."
         },
         {
+          "id": "closed-editor-keys",
+          "title": "Opening and caret movement from a closed AutoComplete editor",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/browser/fixtures/ant-design-choice-closed-editor-capture.mjs",
+            "tests/reference/ant-design-auto-complete-closed-editor-reference.json",
+            "tests/browser/auto-complete/auto-complete-closed-editor.spec.ts",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures cover the default input, a controlled closed query and the input and textarea replacements. The 32 frames compare focus, caret, popup state, the active option and callback order. Up and modified Down stay with the closed editor. Plain Down opens the single-line field, and the following key can navigate the open options."
+        },
+        {
           "id": "backfill-preview",
           "title": "AutoComplete keyboard preview across close, reopen, and option updates",
           "state": "supported",

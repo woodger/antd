@@ -5,14 +5,41 @@ import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 import { drainSelectSurface } from '../select-surface-driver.ts';
 import {
-  actOnClosedEditor, closedEditorCases, closedEditorOptions, closedEditorTreeData,
-  readClosedEditor, treeSelectClosedEditorCases
+  actOnClosedEditor, autoCompleteClosedEditorCases, closedEditorCases, closedEditorOptions,
+  closedEditorTreeData, readClosedEditor, treeSelectClosedEditorCases
 } from '../choice-closed-editor-driver.ts';
 
 const viewport = { width: 960, height: 640 };
+const profiles = {
+  AutoComplete: autoCompleteClosedEditorCases,
+  Cascader: closedEditorCases,
+  TreeSelect: treeSelectClosedEditorCases
+};
 
-/** Mounts an ordinary field or an authored textarea with the same opening owner. */
-function mount({ component, settings, collection }) {
+/** Supplies the options and controlled query through each field's public props. */
+function fieldPropsFor(component, settings) {
+  if (component === 'AutoComplete') {
+    return {
+      options: closedEditorOptions, virtual: false,
+      value: settings.query, showSearch: { filterOption: false }
+    };
+  }
+
+  const search = { searchValue: settings.query };
+  if (component === 'TreeSelect') search.autoClearSearchValue = false;
+  const showSearch = settings.readonly ? false : search;
+  return component === 'TreeSelect'
+    ? {
+      treeData: closedEditorTreeData,
+      virtual: false,
+      multiple: settings.query !== undefined,
+      showSearch
+    }
+    : { options: closedEditorOptions, showSearch };
+}
+
+/** Mounts an ordinary or replacement editor with the same opening owner. */
+function mount({ component, settings, fieldProps }) {
   const { createElement: h, forwardRef } = React;
   const { ConfigProvider } = antd;
   const output = document.getElementById('closed-editor-events');
@@ -29,15 +56,13 @@ function mount({ component, settings, collection }) {
     return h('textarea', { ...props, ref, style: { ...props.style, width: 180, height: 38 } });
   }
 
-  const Textarea = forwardRef(editor);
-  const search = { searchValue: settings.query };
-  if (component === 'TreeSelect') search.autoClearSearchValue = false;
+  const textarea = settings.textarea ? forwardRef(editor) : undefined;
+  const replacement = settings.componentInput ?? textarea;
   const field = h(antd[component], {
     id: 'closed-editor', style: { width: 240 }, transitionName: '',
-    ...collection,
+    ...fieldProps,
     open: settings.closed ? false : undefined,
-    showSearch: settings.readonly ? false : search,
-    components: settings.textarea ? { input: Textarea } : undefined,
+    components: replacement ? { input: replacement } : undefined,
     onOpenChange: open => record('open', open),
     onInputKeyDown: event => record('input', event.key, event.defaultPrevented),
     onKeyDown: event => record('selector', event.key, event.defaultPrevented)
@@ -52,9 +77,7 @@ function mount({ component, settings, collection }) {
 async function capture(browser, scripts, component) {
   const { locale, timeZone: timezoneId, version } = antDesignReactReference;
   const cases = {};
-  const treeSelect = component === 'TreeSelect';
-  const profiles = treeSelect ? treeSelectClosedEditorCases : closedEditorCases;
-  for (const [id, settings] of Object.entries(profiles)) {
+  for (const [id, settings] of Object.entries(profiles[component])) {
     const page = await browser.newPage({ viewport, locale, timezoneId });
     page.setDefaultTimeout(7500);
     const errors = [];
@@ -67,10 +90,8 @@ async function capture(browser, scripts, component) {
       await page.setContent(`<!doctype html><div id="root"></div>
         <output id="closed-editor-events">[]</output>`);
       for (const script of scripts) await page.addScriptTag({ content: script });
-      const collection = treeSelect
-        ? { treeData: closedEditorTreeData, virtual: false, multiple: settings.query !== undefined }
-        : { options: closedEditorOptions };
-      const actual = await page.evaluate(mount, { component, settings, collection });
+      const fieldProps = fieldPropsFor(component, settings);
+      const actual = await page.evaluate(mount, { component, settings, fieldProps });
       assert.equal(actual, version);
       const frames = [];
       for (const step of settings.steps) {
@@ -90,7 +111,7 @@ async function capture(browser, scripts, component) {
 
 const [output, component = 'Cascader'] = process.argv.slice(2);
 assert.ok(output, 'Pass the reference output path');
-assert.ok(component === 'Cascader' || component === 'TreeSelect', 'Pass Cascader or TreeSelect');
+assert.ok(Object.hasOwn(profiles, component), 'Pass AutoComplete, Cascader, or TreeSelect');
 const scripts = loadAntDesignReactScripts();
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 try {

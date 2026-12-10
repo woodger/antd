@@ -5,6 +5,7 @@ type Step = 'focus' | 'caret' | 'focus-caret' | 'ArrowLeft' | 'ArrowRight' | 'Ar
   | 'Control+ArrowDown' | 'Alt+ArrowDown' | 'A';
 
 const activeSelectors = {
+  AutoComplete: '.ant-select-item-option-active',
   Cascader: '.ant-cascader-menu-item-active',
   TreeSelect: '[class*="-treenode-active"]'
 };
@@ -16,6 +17,7 @@ export interface ClosedEditorCase {
   query?: string;
   readonly?: true;
   textarea?: true;
+  componentInput?: 'input' | 'textarea';
   steps: readonly Step[];
 }
 
@@ -49,6 +51,25 @@ export const treeSelectClosedEditorCases = {
     steps: ['focus-caret', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']
   }
 } as const satisfies Record<ClosedEditorProfile, ClosedEditorCase>;
+
+const autoCompleteLockedQuery = {
+  closed: true,
+  query: 'cedar',
+  steps: [...closedEditorCases.query.steps, 'Control+ArrowDown', 'Alt+ArrowDown', 'ArrowDown']
+} as const satisfies ClosedEditorCase;
+
+export const autoCompleteClosedEditorCases = {
+  default: { steps: [...closedEditorCases.default.steps, 'ArrowDown', 'ArrowUp'] },
+  query: autoCompleteLockedQuery,
+  input: { ...autoCompleteLockedQuery, componentInput: 'input' },
+  textarea: {
+    ...autoCompleteLockedQuery,
+    componentInput: 'textarea',
+    steps: ['focus-caret', ...closedEditorCases.default.steps.slice(1)]
+  }
+} as const satisfies Record<string, ClosedEditorCase>;
+
+export type AutoCompleteClosedEditorProfile = keyof typeof autoCompleteClosedEditorCases;
 
 export const closedEditorOptions = [
   { value: 'alpha', label: 'Alpha' }, { value: 'cedar', label: 'Cedar' }

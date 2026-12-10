@@ -1,0 +1,1708 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 640
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "default": [
+      {
+        "step": "focus",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "",
+        "selection": [
+          0,
+          0
+        ],
+        "events": []
+      },
+      {
+        "step": "ArrowLeft",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowRight",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowUp",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "Control+ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "Alt+ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowDown",
+        "open": true,
+        "active": null,
+        "focused": true,
+        "value": "",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowDown",
+        "open": true,
+        "active": "Alpha",
+        "focused": true,
+        "value": "",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            true
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "ArrowUp",
+        "open": true,
+        "active": "Cedar",
+        "focused": true,
+        "value": "",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            true
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            true
+          ],
+          [
+            "input",
+            "ArrowUp",
+            true
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            true
+          ]
+        ]
+      }
+    ],
+    "query": [
+      {
+        "step": "focus",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": []
+      },
+      {
+        "step": "caret",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          2,
+          2
+        ],
+        "events": []
+      },
+      {
+        "step": "ArrowLeft",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          1,
+          1
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowRight",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          2,
+          2
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowUp",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "Control+ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "Alt+ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      }
+    ],
+    "input": [
+      {
+        "step": "focus",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": []
+      },
+      {
+        "step": "caret",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          2,
+          2
+        ],
+        "events": []
+      },
+      {
+        "step": "ArrowLeft",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          1,
+          1
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowRight",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          2,
+          2
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowUp",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "Control+ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "Alt+ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      }
+    ],
+    "textarea": [
+      {
+        "step": "focus-caret",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          2,
+          2
+        ],
+        "events": []
+      },
+      {
+        "step": "ArrowLeft",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          1,
+          1
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowRight",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          2,
+          2
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowUp",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "Control+ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "Alt+ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "ArrowDown",
+        "open": false,
+        "active": null,
+        "focused": true,
+        "value": "cedar",
+        "selection": [
+          5,
+          5
+        ],
+        "events": [
+          [
+            "input",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "selector",
+            "ArrowLeft",
+            false
+          ],
+          [
+            "input",
+            "ArrowRight",
+            false
+          ],
+          [
+            "selector",
+            "ArrowRight",
+            false
+          ],
+          [
+            "input",
+            "ArrowUp",
+            false
+          ],
+          [
+            "selector",
+            "ArrowUp",
+            false
+          ],
+          [
+            "input",
+            "Control",
+            false
+          ],
+          [
+            "selector",
+            "Control",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "Alt",
+            false
+          ],
+          [
+            "selector",
+            "Alt",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ],
+          [
+            "input",
+            "ArrowDown",
+            false
+          ],
+          [
+            "selector",
+            "ArrowDown",
+            false
+          ]
+        ]
+      }
+    ]
+  }
+}

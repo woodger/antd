@@ -1038,8 +1038,7 @@
       || (wasVisible && event.cancelBubble)) {
       return;
     }
-    if (!wasVisible && arrow) {
-      if (!textarea) requestOpen(true);
+    if (!wasVisible && textarea && arrow) {
       return;
     }
     if (wasVisible && customPopup && !menuElement) {

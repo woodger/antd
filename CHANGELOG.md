@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Preserve caret navigation and opening keys in the closed AutoComplete editor.
 - Preserve caret navigation and opening keys in the closed TreeSelect editor.
 - Preserve caret navigation and opening keys in the closed Cascader editor.
 - Restore the TreeSelect keyboard target when releasing a controlled search discards an edit.
