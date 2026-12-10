@@ -201,6 +201,8 @@ export function createPickerPopup(
   let closeFrame: { view: Window; id: number } | undefined;
   let processingOutsideClose = $state(false);
   let retainPanel = $state(false);
+  let panelKey = $state(0);
+  let targetCommitted = false;
   let containerRevision = $state(0);
   onDestroy(cancelClose);
   const motion = createPopupCssMotion({
@@ -211,8 +213,8 @@ export function createPickerPopup(
     get alignment() { return alignment; }
   });
   const frame = $derived(motion.state);
-  const present = $derived(motionOptions.open || frame.present);
-  const rendered = $derived(retainPanel || present);
+  const present = $derived(motionOptions.open || (retainPanel && frame.present));
+  const rendered = $derived(motionOptions.open || retainPanel);
   const popupStyle = $derived([frame.style, getOptions().themeStyle].filter(Boolean).join(';')
     || undefined);
   const style = createOverlayStyle(() => [popupStyle]);
@@ -265,19 +267,25 @@ export function createPickerPopup(
     if (name === `${rootPrefix}-slide-down`) return 'down';
   }
 
-  /** Скрытый футер освобождается при смене хоста и появляется при следующем открытии. */
-  function setTarget(next: HTMLElement | ShadowRoot | undefined) {
-    if (untrack(() => !present && next !== target)) {
-      retainPanel = false;
-    }
-    target = next;
+  /** Preserves the panel on first placement and releases it if a closed picker changes hosts. */
+  function setTarget(next: HTMLElement | ShadowRoot | undefined, commitsTarget = true) {
+    untrack(() => {
+      const open = motionOptions.open;
+      if (next !== target) {
+        if (!open) retainPanel = false;
+        if (targetCommitted) panelKey += 1;
+      }
+
+      if (open && commitsTarget) targetCommitted = true;
+      target = next;
+    });
   }
 
   /** Передаёт getter корень пикера и применяет найденное назначение. */
   function resolve(trigger?: HTMLElement) {
     // Only a zero-argument getter is invoked before the root ref is available, matching rc-trigger.
     const next = getOptions().getPopupContainer!(trigger!);
-    setTarget(next);
+    setTarget(next, trigger !== undefined);
     return next;
   }
 
@@ -419,6 +427,7 @@ export function createPickerPopup(
     portal, connect, attachStyle, attachFormBoundary, attachMotion: motion.attach,
     scheduleClose, cancelClose, refreshAfterInteraction,
     get style() { return popupStyle; },
+    get key() { return panelKey; },
     get target() { return target; },
     get processingOutsideClose() { return processingOutsideClose; },
     get frame() { return frame; },

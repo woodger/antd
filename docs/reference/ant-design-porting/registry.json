@@ -10749,6 +10749,20 @@
           "note": "Two matching React 6.6.8 captures across the four pickers show a new host lookup when the picker stays open after Escape, outside press, or single-picker OK. An unchanged host retains the panel and its footer draft. A changed host remounts the panel and preserves the editors and their values. Escape covers repeated passive marker changes, owner insertion and replacement, and omission of the open handler. Native OK retains focus on the active editor when the panel stays open."
         },
         {
+          "id": "closing-container-lifecycle",
+          "title": "DatePicker and RangePicker panel lifetime across host changes",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "tests/reference/ant-design-picker-leave-host-observation.json",
+            "tests/browser/fixtures/ant-design-picker-leave-host-capture.mjs",
+            "tests/browser/picker/picker-leave-host.spec.ts",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Two matching React 6.6.8 runs cover 22 profiles across the four pickers. The panel footer mounts once on first placement. Closing with an unchanged host retains the panel and its edited footer. A new host on close or during leave discards the panel and defers the new footer until reopening. Editor identity and focus match the captures for owner, Escape and outside closes. Completing the old animation after reopening leaves the new panel intact."
+        },
+        {
           "id": "closed-container-refresh",
           "title": "DatePicker and RangePicker containers before reopening",
           "state": "supported",
@@ -19241,6 +19255,20 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "Two matching React 6.6.8 captures across the four pickers show a new host lookup when the picker stays open after Escape, outside press, or single-picker OK. An unchanged host retains the panel and its footer draft. A changed host remounts the panel and preserves the editors and their values. Escape covers repeated passive marker changes, owner insertion and replacement, and omission of the open handler. Native OK retains focus on the active editor when the panel stays open."
+        },
+        {
+          "id": "closing-container-lifecycle",
+          "title": "TimePicker and TimeRangePicker panel lifetime across host changes",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.model.svelte.ts",
+            "tests/reference/ant-design-picker-leave-host-observation.json",
+            "tests/browser/fixtures/ant-design-picker-leave-host-capture.mjs",
+            "tests/browser/picker/picker-leave-host.spec.ts",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "The shared React 6.6.8 captures cover owner-driven and accepted user closes, a stable or replaced getter, release of local or provider hosts, removal of the old host, and disabled motion. First placement keeps the footer and a same-host leave keeps its draft. A host change while closing unmounts the old footer and mounts the next one on reopening. The old animation end has no effect on the new panel."
         },
         {
           "id": "closed-container-refresh",

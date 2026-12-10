@@ -2679,7 +2679,7 @@
   </div>
   {/if}
   {#if !time || multipleOptions}{@render clearButton()}{/if}
-</div><NoCompactStyle>{#key container.target}{#if container.rendered}
+</div><NoCompactStyle>{#key container.key}{#if container.rendered}
     {@const initialPopupStyle = untrack(() => container.style)}
     {@const panelContainer = readPanelContainer()}
     {@const panelHidden = !shown || !container.present}

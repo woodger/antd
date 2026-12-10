@@ -2258,6 +2258,11 @@
     "root": "picker-reopen-host-fixture"
   },
   {
+    "id": "picker-leave-host",
+    "module": "./PickerLeaveHostFixture.svelte",
+    "root": "picker-leave-host-fixture"
+  },
+  {
     "id": "picker-portal",
     "module": "./PickerPortalFixtures.svelte",
     "root": "picker-portal-fixture"

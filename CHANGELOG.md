@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Preserve the date and time picker panel on first placement and mount a fresh panel on
+  reopening after a host change during closing.
 - Refresh closed date and time picker containers on focus and declined open requests.
 - Refresh Modal, Drawer, and Image preview containers after controlled visibility requests.
 - Publish one close request in Modal and complete immediate Drawer closes before retargeting.

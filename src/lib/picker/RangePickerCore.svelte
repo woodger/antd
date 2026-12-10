@@ -2995,7 +2995,7 @@
     {:else if clearContent !== undefined}<RenderContent value={clearContent} />
     {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
-</div><NoCompactStyle>{#key container.target}{#if container.rendered}
+</div><NoCompactStyle>{#key container.key}{#if container.rendered}
     {@const initialPopupStyle = untrack(() => container.style)}
     {@const panelContainerSlots = readPanelContainer()}
     {@const panelPicker = renderedPanel.clockEditor ? 'time' : renderedPanel.picker}

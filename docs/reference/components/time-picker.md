@@ -252,6 +252,11 @@ values. Native OK retains an already focused editor.
 [Container lookup](./date-picker.md#popup-container) ·
 [Dismissal comparison](../../../tests/reference/ant-design-picker-dismiss-host-observation.json)
 
+The first panel keeps its footer when it moves into the configured host. If
+the host changes during closing, the old panel unmounts and the next opening
+mounts a new footer. Closing in the same host preserves the footer draft.
+[Closing comparison](../../../tests/reference/ant-design-picker-leave-host-observation.json)
+
 Once the panel has closed, editor focus and declined open requests run a new
 lookup. The same host retains the footer draft. A new host discards the hidden
 panel, and the next accepted opening mounts a fresh footer. TimeRangePicker

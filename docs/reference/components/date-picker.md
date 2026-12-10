@@ -720,8 +720,9 @@ returns an `HTMLElement` or `ShadowRoot`. With `defaultOpen`, a
 zero-argument function is called with `undefined` first, then
 with the root. A function declaring a parameter waits for
 the DOM ref, as in rc-trigger. A host mounted with opening can appear
-before or after the picker in the template. SSR skips the getter. Native
-placement applies when no getter is selected.
+before or after the picker in the template. Moving the first panel into
+that host preserves its contents. SSR skips the getter. Native placement
+applies when no getter is selected.
 
 While open, a change to the rendered panel runs the getter again. This
 includes calendar navigation, a mode or range endpoint change, and time
@@ -737,6 +738,11 @@ mounted in the same update. The same host keeps the panel and its footer
 draft. A new host mounts a fresh panel while retaining the editor and its
 value. Escape leaves focus on the editor. Native OK retains an already focused
 editor while the panel stays open. [Dismissal comparison](../../../tests/reference/ant-design-picker-dismiss-host-observation.json)
+
+When the picker closes and its resolved host changes, the old panel unmounts.
+The next accepted opening mounts the panel and footer in the new host. An
+unchanged host keeps the panel and its footer draft through the leave animation.
+[Closing comparison](../../../tests/reference/ant-design-picker-leave-host-observation.json)
 
 After leave, focusing an editor or declining an open request resolves the
 container again for a previously opened picker. The same host keeps the hidden
