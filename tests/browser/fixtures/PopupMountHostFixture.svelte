@@ -1,6 +1,9 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { ConfigProvider, Dropdown, Popover, Select } from '@woodger/antd';
+  import {
+    AutoComplete, Cascader, ConfigProvider, Dropdown, Popover, Select, Tooltip, TreeSelect,
+    type TreeSelectRootContext
+  } from '@woodger/antd';
 
   const query = new URLSearchParams(globalThis.location?.search);
   let { family = query.get('family'), start = query.get('start') }: {
@@ -11,6 +14,7 @@
   let active = $state(true);
   const forced = $derived(start === 'forced');
   const options = [{ key: 'one', value: 'one', label: 'One' }];
+  const treeData = [{ value: 'one', title: 'One' }];
   const theme = { token: { motion: false } };
   const components = $derived(family === 'select-root'
     ? { root: { element: 'div', props: { class: 'mount-select-root' } } } : undefined);
@@ -18,6 +22,9 @@
   /** Resolves the owner-controlled host as soon as it exists in the trigger's document. */
   function lookup(anchor?: HTMLElement) {
     if (!anchor) throw new Error('Missing popup trigger');
+    if (family === 'cascader-trigger' || family === 'tree-select-root') {
+      if (anchor.id !== 'mount-trigger') throw new Error('Expected the authored popup trigger');
+    }
 
     const document = anchor.ownerDocument;
     return document.getElementById('mount-destination') ?? document.body;
@@ -28,7 +35,7 @@
     const log = node.ownerDocument.getElementById('mount-log');
     if (!log) throw new Error('Missing popup mount log');
 
-    const host = node.closest('[data-mount-host]')?.id ?? 'inline';
+    const host = node.closest('[data-mount-host]')?.id ?? (node.closest('main') ? 'inline' : 'body');
     const form = node.form?.id ?? null;
     const previous: { host: string; form: string | null }[] = JSON.parse(log.textContent || '[]');
     log.textContent = JSON.stringify([...previous, { host, form }]);
@@ -40,7 +47,16 @@
 {#snippet content()}
   <input id="mount-draft" aria-label="Popup draft" value="Initial draft" {@attach recordMount} />
 {/snippet}
-{#snippet trigger()}<button type="button">Popup trigger</button>{/snippet}
+{#snippet trigger()}<button id="mount-trigger" type="button">Popup trigger</button>{/snippet}
+{#snippet treeRoot(context: TreeSelectRootContext<HTMLButtonElement>)}
+  <button {...context.attributes} id="mount-trigger" type="button" {@attach context.register}>
+    Popup trigger
+  </button>
+{/snippet}
+{#snippet tooltip()}
+  <Tooltip {open} getPopupContainer={lookup} trigger="click" forceRender={forced}
+    destroyOnHidden={start === 'requested'} title={content} children={trigger} />
+{/snippet}
 
 <section id="popup-mount-host-fixture" style="margin: 100px">
   <output id="mount-log" data-releases="0">[]</output>
@@ -55,6 +71,18 @@
         {:else if family === 'dropdown'}
           <Dropdown {open} getPopupContainer={lookup} trigger="click" forceRender={forced}
             mask={start === 'open'} menu={{ items: options }} popupRender={content} children={trigger} />
+        {:else if family === 'auto-complete'}
+          <AutoComplete {open} getPopupContainer={lookup} {options} popupRender={() => content} />
+        {:else if family === 'tree-select' || family === 'tree-select-root'}
+          <TreeSelect {open} getPopupContainer={lookup} {treeData} popupRender={content}
+            components={family === 'tree-select-root' ? { root: treeRoot } : undefined} />
+        {:else if family === 'cascader' || family === 'cascader-trigger'}
+          <Cascader {open} getPopupContainer={lookup} {options} popupRender={content}
+            children={family === 'cascader-trigger' ? trigger : undefined} />
+        {:else if family === 'tooltip'}
+          {@render tooltip()}
+        {:else if family === 'tooltip-unique'}
+          <Tooltip.UniqueProvider>{@render tooltip()}</Tooltip.UniqueProvider>
         {:else}
           <Select {open} getPopupContainer={lookup} {options} {components} popupRender={() => content} />
         {/if}

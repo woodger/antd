@@ -460,9 +460,12 @@
     popupStyle
   ]);
   const popupOverlay = createOverlayStyle(() => popupLayers);
+  // До запуска наблюдателя корневой узел уже доступен через binding.
+  const popupReference = $derived(anchor?.isConnected
+    ? anchor : (children && root?.firstElementChild) ?? root);
   const portal = createPopupContainer(() => ({
     open: popupVisible,
-    reference: anchor,
+    reference: popupReference,
     getPopupContainer: panel ? undefined : getPopupContainer || config.getPopupContainer,
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: ['--cascader-anchor-width']
@@ -474,6 +477,7 @@
     if (!popupVisible) void internalOpen;
     Object.values(semanticProps ?? {});
   });
+  const popupPortalAttributes = portal.prepareAttributes();
   let controlId = $derived(id ?? (!panel ? field?.id : undefined) ?? `ant-cascader-${generated}`);
   let listId = $derived(`${controlId}-list`);
   let activeKey = $derived(search ? searchKey : active.length ? cascaderPathKey(active) : null);
@@ -2085,8 +2089,8 @@
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (The panel observes clicks from its controls, which own activation and keyboard handling.) -->
       <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix}
         data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
-        data-ant-cascader-motion
-        bind:this={popup} popover="manual" hidden={!popupPresent || !shown}
+        data-ant-cascader-motion=""
+        {...popupPortalAttributes} bind:this={popup} popover="manual" hidden={!popupPresent || !shown}
         onclick={notifyPopupClick}
         class={[
           `popup ${selectPrefix}-dropdown ant-select-css-var ${cascaderPrefix}-dropdown ant-cascader-css-var`,

@@ -5,9 +5,13 @@ import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 
 const viewport = { width: 1150, height: 850 };
-const profiles = ['popover', 'dropdown', 'select', 'select-root'].flatMap(family => {
-  const starts = family === 'popover' || family === 'dropdown' ? ['open', 'requested', 'forced']
-    : ['open', 'requested'];
+const families = [
+  'popover', 'dropdown', 'select', 'select-root', 'auto-complete', 'tree-select', 'tree-select-root',
+  'cascader', 'cascader-trigger', 'tooltip', 'tooltip-unique'
+];
+const forcedFamilies = new Set(['popover', 'dropdown', 'tooltip']);
+const profiles = families.flatMap(family => {
+  const starts = forcedFamilies.has(family) ? ['open', 'requested', 'forced'] : ['open', 'requested'];
   return starts.map(start => ({ family, start }));
 });
 
@@ -23,6 +27,9 @@ async function mount(page, scripts, profile) {
     const options = [{ key: 'one', value: 'one', label: 'One' }];
 
     function lookup(anchor) {
+      if (family === 'cascader-trigger' || family === 'tree-select-root') {
+        if (anchor.id !== 'mount-trigger') throw new Error('Expected the authored popup trigger');
+      }
       const document = anchor.ownerDocument;
       return document.getElementById('mount-destination') ?? document.body;
     }
@@ -32,7 +39,7 @@ async function mount(page, scripts, profile) {
       useLayoutEffect(() => {
         const node = ref.current;
         const log = node.ownerDocument.getElementById('mount-log');
-        const host = node.closest('[data-mount-host]')?.id ?? 'inline';
+        const host = node.closest('[data-mount-host]')?.id ?? (node.closest('main') ? 'inline' : 'body');
         const form = node.form?.id ?? null;
         const previous = JSON.parse(log.textContent);
         log.textContent = JSON.stringify([...previous, { host, form }]);
@@ -45,7 +52,7 @@ async function mount(page, scripts, profile) {
       const [open, setOpen] = useState(start === 'open');
       const [active, setActive] = useState(true);
       const forceRender = start === 'forced';
-      const anchor = h('button', { type: 'button' }, 'Popup trigger');
+      const anchor = h('button', { id: 'mount-trigger', type: 'button' }, 'Popup trigger');
       let control;
       if (family === 'popover') {
         control = h(antd.Popover, {
@@ -57,6 +64,24 @@ async function mount(page, scripts, profile) {
           open, getPopupContainer: lookup, trigger: ['click'], forceRender, mask: start === 'open',
           menu: { items: options }, popupRender: () => h(Content)
         }, anchor);
+      }
+      else if (family === 'auto-complete') {
+        control = h(antd.AutoComplete, { open, getPopupContainer: lookup, options,
+          popupRender: () => h(Content) });
+      }
+      else if (family === 'tree-select' || family === 'tree-select-root') {
+        control = h(antd.TreeSelect, { open, getPopupContainer: lookup,
+          treeData: [{ value: 'one', title: 'One' }], popupRender: () => h(Content),
+          components: family === 'tree-select-root' ? { root: anchor } : undefined });
+      }
+      else if (family === 'cascader' || family === 'cascader-trigger') {
+        control = h(antd.Cascader, { open, getPopupContainer: lookup, options,
+          popupRender: () => h(Content) }, family === 'cascader-trigger' ? anchor : undefined);
+      }
+      else if (family === 'tooltip' || family === 'tooltip-unique') {
+        const tooltip = h(antd.Tooltip, { open, trigger: ['click'], getPopupContainer: lookup,
+          forceRender, destroyOnHidden: start === 'requested', title: h(Content) }, anchor);
+        control = family === 'tooltip-unique' ? h(antd.Tooltip.UniqueProvider, null, tooltip) : tooltip;
       }
       else {
         const components = family === 'select-root'
@@ -99,7 +124,8 @@ async function capture(browser, scripts, profile) {
       await page.locator('#mount-open').evaluate(button => button.click());
     }
 
-    const destination = page.locator('#mount-destination #mount-draft');
+    const destination = profile.family === 'tooltip-unique' ? field
+      : page.locator('#mount-destination #mount-draft');
     await destination.waitFor({ state: profile.start === 'forced' ? 'attached' : 'visible' });
     if (profile.start === 'forced') assert.equal(await destination.isVisible(), false);
     const mounts = JSON.parse(await log.textContent());

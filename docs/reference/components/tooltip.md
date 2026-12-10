@@ -362,7 +362,8 @@ stage. The group then applies its own `mouseEnterDelay` and
 its lifecycle and alignment. Custom `afterOpenChange` and
 `onPopupAlign` apply to a standalone panel. The group retains
 a hidden shell after first open and selects a container in
-`body` or an open native dialog. The container getters,
+`body` or an open native dialog. The first content attachments run
+in the selected container. The container getters,
 `forceRender`, and `destroyOnHidden` control the standalone
 panel when using `unique={false}`.
 
@@ -467,6 +468,9 @@ The container resolves from `getPopupContainer`, then
 `undefined` keeps the next fallback. The selected getter receives
 the original DOM trigger, including SVG, after the first opening or
 `forceRender` in the browser.
+Authored attachments see the custom host on first mount when the getter
+can return it from the committed DOM. Content mounted while the default
+tooltip is still closed starts inline.
 A prop update such as a new `title`, hover re-entry, or a repeated context-menu
 opening gesture resolves the container again. Hover entry sees hosts mounted
 or replaced by the trigger's handlers, including on first opening.
@@ -487,6 +491,7 @@ variables and preserves precedence of its own component
 tokens. Nested popups keep their own coordinates and arrow
 color.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-tooltip-container-reference.json) ·
+[Authored mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
 [Prop update comparison](../../../tests/browser/popup/overlay-container-update.spec.ts) ·
 [Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts) ·
 [Dismissal comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts) ·

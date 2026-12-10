@@ -8,13 +8,15 @@ import observation from '../../reference/ant-design-popup-mount-host-observation
 import type { renderPopupMountHost } from '../fixtures/popup-mount-host.server';
 import { expect, test } from '../test';
 
-test.use({ viewport: observation.reference.viewport, reducedMotion: 'reduce' });
+test.use({ viewport: observation.reference.viewport, locale: observation.reference.locale,
+  timezoneId: observation.reference.timeZone, reducedMotion: 'reduce' });
 
 type Observation = (typeof observation.cases)[number];
 
 /** Compares the lifecycle trace as well as removal of the actual portaled field. */
 async function expectLifecycle(page: Page, sample: Observation) {
-  const field = page.locator('#mount-destination #mount-draft');
+  const field = page.locator(sample.family === 'tooltip-unique'
+    ? 'body > [data-ant-tooltip-unique] #mount-draft' : '#mount-destination #mount-draft');
   const log = page.locator('#mount-log');
   await expect(field).toBeAttached();
   await expect.poll(async () => JSON.parse(await log.textContent() || '[]')).toEqual(sample.mounts);
@@ -40,48 +42,51 @@ for (const sample of observation.cases) {
   });
 }
 
-test('hydrates the existing popup field in the destination before its attachment runs', async ({ page }) => {
-  const sample = observation.cases.find(item => item.family === 'popover' && item.start === 'open');
-  if (!sample) throw new Error('Missing initial Popover observation');
-  const directory = new URL('../../../.upstream/artifacts/popup-mount-hydration-', import.meta.url);
-  const cacheDir = await mkdtemp(fileURLToPath(directory));
-  let server: ViteDevServer | undefined;
+for (const family of ['popover', 'tree-select', 'cascader', 'tooltip']) {
+  test(`${family} hydrates the existing field in the destination before its attachment`, async ({ page }) => {
+    const sample = observation.cases.find(item => item.family === family && item.start === 'open');
+    if (!sample) throw new Error(`Missing initial ${family} observation`);
+    const directory = new URL('../../../.upstream/artifacts/popup-mount-hydration-', import.meta.url);
+    const cacheDir = await mkdtemp(fileURLToPath(directory));
+    let server: ViteDevServer | undefined;
 
-  try {
-    server = await createServer({
-      configFile: fileURLToPath(new URL('../vite.config.ts', import.meta.url)),
-      server: { middlewareMode: true, hmr: { server: createHttpServer() }, watch: null },
-      appType: 'custom',
-      cacheDir
-    });
-    const file = fileURLToPath(new URL('../fixtures/popup-mount-host.server.ts', import.meta.url));
-    const module = await server.ssrLoadModule(file);
-    const render: typeof renderPopupMountHost = module.renderPopupMountHost;
-    const { body, head } = render();
-
-    await page.goto('/select-components-hydration.html');
-    const root = page.locator('#root');
-    await root.evaluate((node, markup) => {
-      document.head.insertAdjacentHTML('beforeend', markup.head);
-      node.innerHTML = markup.body;
-    }, { body, head });
-    const original = await root.locator('#mount-source-form #mount-draft').elementHandle();
     try {
-      await original.evaluate((field: HTMLInputElement) => { field.value = 'Before hydration'; });
-      await page.addScriptTag({ type: 'module', url: '/popup-mount-host.client.ts' });
-      await expect(root).toHaveAttribute('data-hydrated', 'true');
+      server = await createServer({
+        configFile: fileURLToPath(new URL('../vite.config.ts', import.meta.url)),
+        server: { middlewareMode: true, hmr: { server: createHttpServer() }, watch: null },
+        appType: 'custom',
+        cacheDir
+      });
+      const file = fileURLToPath(new URL('../fixtures/popup-mount-host.server.ts', import.meta.url));
+      const module = await server.ssrLoadModule(file);
+      const render: typeof renderPopupMountHost = module.renderPopupMountHost;
+      const { body, head } = render(family);
 
-      const destination = root.locator('#mount-destination #mount-draft');
-      await expect(destination).toHaveValue('Before hydration');
-      expect(await destination.evaluate((field, previous) => field === previous, original)).toBe(true);
-      await expectLifecycle(page, sample);
+      const query = new URLSearchParams({ family, start: sample.start });
+      await page.goto('/select-components-hydration.html?' + query);
+      const root = page.locator('#root');
+      await root.evaluate((node, markup) => {
+        document.head.insertAdjacentHTML('beforeend', markup.head);
+        node.innerHTML = markup.body;
+      }, { body, head });
+      const original = await root.locator('#mount-source-form #mount-draft').elementHandle();
+      try {
+        await original.evaluate((field: HTMLInputElement) => { field.value = 'Before hydration'; });
+        await page.addScriptTag({ type: 'module', url: '/popup-mount-host.client.ts' });
+        await expect(root).toHaveAttribute('data-hydrated', 'true');
+
+        const destination = root.locator('#mount-destination #mount-draft');
+        await expect(destination).toHaveValue('Before hydration');
+        expect(await destination.evaluate((field, previous) => field === previous, original)).toBe(true);
+        await expectLifecycle(page, sample);
+      }
+      finally {
+        await original.dispose();
+      }
     }
     finally {
-      await original.dispose();
+      await server?.close();
+      await rm(cacheDir, { recursive: true });
     }
-  }
-  finally {
-    await server?.close();
-    await rm(cacheDir, { recursive: true });
-  }
-});
+  });
+}

@@ -477,6 +477,7 @@
     if (visible) void active;
     else void innerOpen;
   });
+  const popupPortalAttributes = portal.prepareAttributes();
   let enterLock = false;
   let mouseActivated = false;
   let pendingClearClose = $state.raw<MessageChannel>();
@@ -1792,7 +1793,7 @@
           popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
           popupMotionState.className, !popupVisible && `${prefix}-dropdown-hidden`,
           rootClassName, semantics.classes.popup.root]} dir={direction}
-      {...selectStyleAttributes(popupRootStyle)} style={initialPopupStyle}
+      {...selectStyleAttributes(popupRootStyle)} {...popupPortalAttributes} style={initialPopupStyle}
       onfocusout={handlePopupFocusOut}
       onmouseenter={reservePointerUpdate}
       {@attach popupStyle.attach}

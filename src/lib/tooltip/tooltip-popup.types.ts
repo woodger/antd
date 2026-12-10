@@ -23,6 +23,8 @@ export interface TooltipPopupProps {
   /** The trigger supplies its initial style setting when the popup mounts later. */
   runtimeStyles?: boolean;
   anchor?: Element;
+  /** Триггер портала, доступный до инициализации позиционирования. */
+  portalAnchor?: Element;
   describe?: Element | ((id: string) => () => void);
   trigger?: Element;
   alignPoint?: TooltipProps['alignPoint'];

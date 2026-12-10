@@ -146,8 +146,10 @@ pinned React development build, `maxCount` produces a warning in this mode.
 
 `getPopupContainer` receives the Select root, including with a custom input
 or textarea. A local function overrides `ConfigProvider.getPopupContainer`.
-`undefined` inherits it. After opening, typing runs the getter again even
-with a fixed `showSearch.searchValue`. A host added or replaced by `onSearch`
+`undefined` inherits it. On first mount, `popupRender` attachments see the
+custom host when the getter can return it from the committed DOM.
+After opening, typing runs the getter again even with a fixed
+`showSearch.searchValue`. A host added or replaced by `onSearch`
 is available to that lookup. Changing the active option also runs the getter.
 A host mounted by `onActive` in the same update becomes available to the getter.
 If `open` stays true after a close request, the popup follows the current
@@ -157,6 +159,7 @@ Moving the popup preserves its live DOM, active option, Select tokens, text,
 focus, and FormData. ShadowRoot needs its own styles.
 Replacing the getter with one that returns the same container preserves
 the field and list.
+[Authored mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
 [Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
 [Active option comparison](../../../tests/browser/popup/select-activation-container.spec.ts) ·
 [Visibility comparison](../../../tests/browser/popup/choice-visibility-host.spec.ts)

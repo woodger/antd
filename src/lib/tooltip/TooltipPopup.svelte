@@ -69,6 +69,7 @@
     zIndex,
     zIndexLayer,
     anchor,
+    portalAnchor,
     describe,
     trigger,
     alignPoint,
@@ -329,7 +330,7 @@
   let initialized = false;
   const portal = createPopupContainer(() => ({
     open: !grouped && (force || presented),
-    reference: anchor,
+    reference: portalAnchor ?? anchor,
     getPopupContainer: grouped ? undefined : container,
     themeStyle: rootStyle
   }), () => {
@@ -338,6 +339,7 @@
     }
     props.observeContainerInputs?.();
   }, () => anchorPoint);
+  const popupPortalAttributes = portal.prepareAttributes();
 
   $effect(() => props.registerContainerRefresh?.(refreshContainerAfterOwnerUpdate));
 
@@ -551,7 +553,8 @@
 {/if}<!-- svelte-ignore
   a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions
   (The popup observes clicks bubbling from its content.) --><span
-  bind:this={popup} {id} role="tooltip" popover="manual" hidden dir={config.direction}
+  {...popupPortalAttributes} bind:this={popup} {id} role="tooltip" popover="manual"
+  hidden dir={config.direction}
   inert={motion.leaving || undefined}
   data-ant-tooltip="" data-ant-placement={classPlacement} data-ant-overlay-motion={motion.zoom}
   data-ant-tooltip-inline={!container || undefined} class={[

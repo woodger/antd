@@ -5,5 +5,5 @@ import Fixture from './PopupMountHostFixture.svelte';
 const target = document.getElementById('root');
 if (!target) throw new Error('Missing popup hydration target');
 
-hydrate(Fixture, { target, props: { family: 'popover', start: 'open' }, recover: false });
+hydrate(Fixture, { target, recover: false });
 target.dataset.hydrated = 'true';

@@ -155,6 +155,186 @@
       ],
       "releasesWhileMounted": 0,
       "releasesAfterRemoval": 1
+    },
+    {
+      "family": "auto-complete",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "auto-complete",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tree-select",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tree-select",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tree-select-root",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tree-select-root",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "cascader",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "cascader",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "cascader-trigger",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "cascader-trigger",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tooltip",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tooltip",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tooltip",
+      "start": "forced",
+      "mounts": [
+        {
+          "host": "mount-destination",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tooltip-unique",
+      "start": "open",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
+    },
+    {
+      "family": "tooltip-unique",
+      "start": "requested",
+      "mounts": [
+        {
+          "host": "body",
+          "form": null
+        }
+      ],
+      "releasesWhileMounted": 0,
+      "releasesAfterRemoval": 1
     }
   ]
 }

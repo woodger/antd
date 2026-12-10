@@ -552,6 +552,7 @@
     void internalSearch;
     if (!visible) void internalOpen;
   });
+  const popupPortalAttributes = portal.prepareAttributes();
   let tree = $state<TreeSelectRef>();
   let treeElement = $state<HTMLDivElement>();
   let active = $state<TreeKey | null>(null);
@@ -2230,9 +2231,10 @@
 </div>{/if}<NoCompactStyle>{#if popupView.mounted}
 {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
 <div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
-  data-ant-tree-select-motion
+  data-ant-tree-select-motion=""
   data-ant-tree-select-prefix={treePrefix} data-ant-tree-select-root-prefix={rootPrefix}
-  bind:this={popup} role="presentation" popover="manual" hidden={!popupPresent || !shown} dir={config.direction}
+  {...popupPortalAttributes} bind:this={popup} role="presentation" popover="manual"
+  hidden={!popupPresent || !shown} dir={config.direction}
   onclick={notifyPopupClick} class={[
     `popup ${prefix}-dropdown ant-select-css-var ${treePrefix}-dropdown ant-tree-select-css-var`,
     selectTheme.className,

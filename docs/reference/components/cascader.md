@@ -427,6 +427,8 @@ Cascader.
 to refer to the wrapper `div`. The local getter overrides
 `ConfigProvider.getPopupContainer`, and `undefined` inherits the
 provider. The getter runs in the browser after the first open.
+On first mount or hydration, `popupRender` attachments see the custom
+host when the getter can return it from the committed DOM.
 Typing, updating options, or toggling a choice while the popup is open resolves
 the getter again after any new container has mounted in the same update.
 The lookup also runs when the owner keeps the search or selection value fixed
@@ -439,6 +441,7 @@ focus. ShadowRoot requires its own styles. Replacing the getter with one
 returning the same container preserves panel state, search, focus, and
 selection. The default gap to the trigger is 4px. CascaderPanel stays
 inline and bypasses the shared getter.
+[Authored mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
 [Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts) ·
 [Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
 [Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts) ·

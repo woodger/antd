@@ -632,7 +632,9 @@ FormData, and open panel position. Upstream compact nodes are
 `getPopupContainer` receives the actual root, whether
 `.ant-select` or a registered `components.root`. The local
 function overrides `ConfigProvider.getPopupContainer`. `undefined` inherits
-the provider. It is skipped on the server and before first open. Updating
+the provider. It is skipped on the server and before first open. Authored
+`popupRender` attachments see the custom host on first mount or hydration
+when the getter can return it from the committed DOM. Updating
 `treeData`, typing, or toggling a choice can move the popup to a host mounted
 in the same update. The lookup also runs when the owner keeps the search
 or selection value fixed after the corresponding action.
@@ -646,6 +648,7 @@ the same container preserves panel DOM, focus, and selection.
 Consumers supply ShadowRoot styles. TreeSelect and Cascader
 have 40 official UMD scenarios in `?fixture=choice-container`.
 [Container comparison](../../../tests/browser/popup/choice-container.spec.ts) ·
+[Authored mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
 [Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
 [Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts) ·
 [Visibility comparison](../../../tests/browser/popup/choice-visibility-host.spec.ts)

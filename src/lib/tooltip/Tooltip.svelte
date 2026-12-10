@@ -100,6 +100,9 @@
   let childAnchor = $state<Element>();
   let host = $derived(external ? external.element() : wrapper);
   let anchor = $derived(external ? host : childAnchor);
+  // При первом монтаже портал получает триггер до обновления наблюдателя.
+  const portalAnchor = $derived(external || anchor?.isConnected
+    ? anchor : wrapper?.firstElementChild ?? wrapper);
   const triggerEvents = usePopupTriggerEvents(
     () => external && !external.enabled() ? undefined : host, () => props, !external
   );
@@ -448,7 +451,7 @@
   onclick={triggerClick} oncontextmenu={triggerContextMenu} ontouchstart={triggerTouch}
 >{@render children()}</span>{/if}{#if popupContent}<TooltipPopup bind:this={popupController}
   observeContainerInputs={() => { void openState.localOpen; }}
-  title={popupContent.title} contentAvailable={popupAvailable} color={props.color}
+  title={popupContent.title} contentAvailable={popupAvailable} color={props.color} {portalAnchor}
   prefixCls={props.prefixCls} open={visible} {anchor} {describe} trigger={host}
   {placement} {arrow} {autoAdjustOverflow} {getPopupContainer}
   {anchorPoint} onViewportChange={clickToHide ? dismiss : undefined}
