@@ -38,9 +38,10 @@
     resolveTooltipActions(resolvedTrigger, options)
   );
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
-  let sourceTouch = $derived(actionOverrides || Boolean(config.tooltip));
-  let sourceTrigger = $derived(Boolean(config.tooltip) || resolvedTrigger.length === 0
-    || supports('click') || supports('contextMenu') || actionOverrides);
+  // Typography defaults to hover. Configured focus uses independent Trigger actions.
+  let sourceTouch = $derived(actionOverrides || Boolean(config.tooltip) || supports('focus'));
+  let sourceTrigger = $derived(sourceTouch || resolvedTrigger.length === 0
+    || supports('click') || supports('contextMenu'));
   const controlledOpen = $derived(options.open);
   let lastControlledOpen = untrack(() => controlledOpen);
   let innerOpen = $state(untrack(() => options.defaultOpen ?? false));

@@ -81,6 +81,11 @@ A focus-only hint waits for blur when an outside press leaves focus on the
 text. An inline mask shares the text's native focus boundary.
 [React comparison](../../../tests/reference/ant-design-typography-tooltip-mask-reference.json)
 
+A local `focus` trigger closes when focus moves from the text into its
+tooltip. With `trigger: ['hover', 'focus']`, blur and pointer leave close
+independently, and touchstart toggles the hint through the hover action.
+[Focus and hover comparison](../../../tests/reference/ant-design-typography-tooltip-focus-reference.json)
+
 Copy and edit tooltips inherit the same configuration. Copying, the
 success title, and entering edit mode retain their normal behavior.
 The ellipsis tooltip also accepts `destroyOnHidden`. Closing removes its
