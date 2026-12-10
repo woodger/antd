@@ -336,7 +336,8 @@
   let internalSearch = $state('');
   let composing = false;
   let editorPaste: SelectEditorPaste | undefined;
-  let search = $derived(searchConfig.searchValue ?? internalSearch);
+  let controlledSearch = $derived(searchConfig.searchValue);
+  let search = $derived(controlledSearch ?? internalSearch);
   // Suffix receives the original showSearch, including undefined.
   let suffixSearch = $derived(typeof showSearch === 'object' ? true : showSearch);
   let canSearch = $derived(suffixSearch ?? isMultiple);
@@ -603,8 +604,8 @@
 
   let previousSearch = '';
   let panelOpened = false;
-  let panelSearch = '';
-  let previousProps = untrack(() => ({ value, open, search: searchConfig.searchValue }));
+  let panelSearch: string | undefined;
+  let previousProps = untrack(() => ({ value, open, search: controlledSearch }));
   let handledSearchOpen: boolean | undefined;
   $effect(() => () => {
     componentDestroyed = true;
@@ -709,15 +710,21 @@
     return () => { inputElement = undefined; };
   });
   $effect(() => {
-    const next = { value, open, search: searchConfig.searchValue };
+    const next = { value, open, search: controlledSearch };
     if (next.value !== previousProps.value)
       internalValue = next.value;
     if (next.open !== previousProps.open) {
       cancelClose();
       internalOpen = Boolean(next.open);
     }
-    if (next.search !== previousProps.search)
+    if (next.search !== previousProps.search) {
+      const releasingEmptyQuery = next.search === undefined && previousProps.search === '';
+      // A discarded edit resets the keyboard target even when the accepted query stays empty.
+      if (releasingEmptyQuery && untrack(() => internalSearch) !== '') {
+        panelSearch = undefined;
+      }
       internalSearch = next.search ?? '';
+    }
     previousProps = next;
   });
   $effect(() => {
@@ -758,6 +765,8 @@
     }
     const panel = tree;
     const query = search;
+    // Ownership changes can invalidate the target independently of the displayed query.
+    void controlledSearch;
     if (!shown || panelOpened && panelSearch === query) {
       return;
     }

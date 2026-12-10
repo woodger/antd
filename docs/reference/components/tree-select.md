@@ -483,6 +483,11 @@ clears local search after selection, and the owner clears controlled
 search. Automatic clearing does not call `onSearch`. Node loading is
 disabled during search. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
 
+Removing `searchValue` resumes local search with an empty query.
+When the handoff discards an edit, TreeSelect updates the keyboard target.
+In single mode it gives the selected node priority when search is empty.
+[Query release measurements](../../../tests/reference/ant-design-tree-select-search-release-reference.json)
+
 `tokenSeparators` accepts an array of delimiters or a function
 returning an array of strings. As in the pinned TreeSelect,
 successful tokenization clears search and defers closing. It

@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Restore the TreeSelect keyboard target when releasing a controlled search discards an edit.
 - Reset the local Select query when `showSearch.searchValue` is released.
 - Filter AutoComplete suggestions using the edit when a controlled value declines it.
 - Keep focus-triggered tooltips and cards open when an outside press leaves the trigger focused.

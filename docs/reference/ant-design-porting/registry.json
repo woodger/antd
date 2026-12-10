@@ -21212,6 +21212,20 @@
           "note": "Two pinned React captures per profile cover 33 cases. Clear uses the latest committed selection mode, labels, and onChange after onClear and focus. Empty search and tokenization use the original callbacks. A single pointer clear completes its close if its owner removes the field. Native observations retain connected blur, the authored multiple blur reset, and cancellation of delayed token closes. Native closed single fields begin the query with the inserted text and preserve the displayed label on cancellation."
         },
         {
+          "id": "controlled-query-release",
+          "title": "Keyboard target after releasing the controlled query",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/browser/fixtures/ant-design-tree-select-search-release-capture.mjs",
+            "tests/reference/ant-design-tree-select-search-release-reference.json",
+            "tests/browser/tree-select/tree-select-search-release.spec.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two captures from Ant Design React 6.6.8 verify the displayed query, keyboard target and Enter selection for release inside onSearch, delayed release in multiple mode, release without a rejected edit and release with a selected single node. Discarding an edit selects the first available node as the target, with priority for the selected single node. A clean release of an empty query retains the manually navigated node. Search, value and visibility callbacks follow the captured order."
+        },
+        {
           "id": "keyboard-dispatch",
           "title": "TreeSelect keyboard actions during synchronous input-owner updates",
           "state": "supported",
