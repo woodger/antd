@@ -14,6 +14,7 @@ export interface SegmentedPrefixSample {
 
 export const segmentedPrefixCases: readonly SegmentedPrefixSample[] = [
   ...reference.cases as SegmentedPrefixSample[],
+  { name: 'tenant-motion', prefix: 'tenant-segmented', config: { token: { motion: true } } },
   { name: 'native-light', prefix: 'native-segmented', native: 'light' },
   { name: 'native-dark', prefix: 'native-segmented', native: 'dark' },
   { name: 'native-dark-compact', prefix: 'native-segmented', native: 'dark', compact: true }

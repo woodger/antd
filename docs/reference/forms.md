@@ -864,8 +864,9 @@ FieldId sets id to `${fieldId}_help`. Class adds a container class. The
 container is omitted when there are no messages.
 
 Clearing errors and warnings waits 10 ms so a brief intermediate empty list
-can keep the messages visible. Enter and exit are animated. Set `theme.token.motion`
-to `false` in ConfigProvider or enable reduced motion to disable animation.
+can keep the messages visible. Enter and exit are animated. Reduced motion or
+`theme.token.motion=false` skips those transitions even with a positive local
+duration.
 OnVisibleChanged runs after entry or exit, excluding the initial empty list
 and unmount. Reinsertion during exit cancels the previous callback. Duplicate
 messages get separate keys, and reordering text messages preserves their DOM.

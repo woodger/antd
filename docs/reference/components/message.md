@@ -67,9 +67,10 @@ instances are independent.
 Call the returned `MessageHandle` to close it, or wait for it with
 `await` or `then`. `onClose` runs once when close is requested,
 including for timers and FIFO removal. The handle resolves to
-`true` after animation and actual DOM removal. Exiting content
-gets `inert` and `aria-hidden`. Under reduced motion, exit finishes
-immediately. Enabling it finishes an ongoing animation. An
+`true` after actual DOM removal. Exiting content gets `inert` and
+`aria-hidden`. Reduced motion or `theme.token.motion=false` skips the
+default enter and exit transitions, even with a positive local duration.
+Enabling reduced motion finishes an ongoing animation. An
 `onClose` error does not interrupt closure of other messages in
 `destroy()`. It propagates to the caller after processing.
 

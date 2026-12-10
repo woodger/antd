@@ -88,14 +88,15 @@ restores the checked state after reset.
 [React traces](../../../tests/reference/ant-design-segmented-owner-reference.json) ·
 [Browser checks](../../../tests/browser/segmented/segmented-owner.spec.ts)
 
-A change between existing visible options creates the standard thumb. Layout
+A change between existing visible options can create the standard thumb. Layout
 geometry uses label offsets and client sizes after the DOM update and avoids
 applying CSS scale again. Web Animations API moves the indicator with the token
 duration and easing. Selected text stays styled during motion, and the normal
 selected background returns when it ends. A new value change cancels the previous
 animation. ResizeObserver, axis or RTL changes, option updates, and unmount
 clean up animation and observation. Reduced motion skips or ends the movement.
-The thumb, observers, and animations run only in the browser.
+`theme.token.motion=false` skips the moving thumb even with a positive local
+duration. The thumb, observers, and animations run only in the browser.
 
 Option.tooltip accepts a string or existing Svelte Tooltip props without children.
 Hover, focus, and Escape also work for disabled options. A local Tooltip adds

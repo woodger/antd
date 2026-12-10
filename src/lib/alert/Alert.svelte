@@ -8,7 +8,7 @@
   import type { CSSStyle } from '../style/inline-style.types';
   import { getAlertPrefixCss } from './alert-prefix.engine';
   import { resolveAlertClose } from './alert.engine';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import { closeAlert, focusAfterAlert } from './alert.dom';
@@ -48,6 +48,7 @@
   } = $derived(props);
 
   const config = useConfig();
+  const designTheme = useDesignTokenContext();
   const componentTheme = useComponentTheme('Alert');
   let root = $state<HTMLDivElement>();
   let phase = $state<'open' | 'closing' | 'closed'>('open');
@@ -138,7 +139,7 @@
     finally {
       if (active && node.isConnected) {
         focusAfterAlert(node, ownedFocus);
-        disposeMotion = closeAlert(node, () => {
+        disposeMotion = closeAlert(node, designTheme.state.token.motion !== false, () => {
           phase = 'closed';
           // afterClose runs once the content is gone and is skipped after unmount.
           void tick().then(() => {

@@ -181,6 +181,7 @@
     }
 
     untrack(() => {
+      const enabled = designTheme.state.token.motion !== false;
       const shift = current.placement.endsWith('Left')
         ? 'translateX(-64px)'
         : current.placement.endsWith('Right')
@@ -201,12 +202,12 @@
           finish();
         }
         else {
-          disposeMotion = animateNotice(root, true, from, finish, shift);
+          disposeMotion = animateNotice(root, { enabled, leaving: true, from, shift }, finish);
         }
       }
       else if (visible && !entered) {
         entered = true;
-        disposeMotion = animateNotice(root, false, undefined, () => { }, shift);
+        disposeMotion = animateNotice(root, { enabled, leaving: false, shift }, () => { });
       }
     });
   });

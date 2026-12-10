@@ -144,15 +144,18 @@
         return;
       }
 
+      const enabled = designTheme.state.token.motion !== false;
       if (current.closing) {
         const style = root.ownerDocument.defaultView!.getComputedStyle(root);
         const from = { opacity: style.opacity, transform: style.transform };
         disposeMotion?.();
-        disposeMotion = animateMessageNotice(root, true, from, () => finish(current.version));
+        disposeMotion = animateMessageNotice(
+          root, { enabled, leaving: true, from }, () => finish(current.version)
+        );
       }
       else if (visible && !entered) {
         entered = true;
-        disposeMotion = animateMessageNotice(root, false, undefined, () => { });
+        disposeMotion = animateMessageNotice(root, { enabled, leaving: false }, () => { });
       }
     });
   });

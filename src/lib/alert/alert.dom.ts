@@ -4,7 +4,7 @@ export { focusAfterNotice as focusAfterAlert } from '../notice/notice.dom';
 
 // Captures geometry and styles before changing height. Returns a dismissal cancellation callback
 // for the component lifecycle.
-export function closeAlert(root: HTMLElement, onHidden: () => void) {
+export function closeAlert(root: HTMLElement, enabled: boolean, onHidden: () => void) {
   const view = root.ownerDocument.defaultView!;
   const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)');
   const style = view.getComputedStyle(root);
@@ -38,7 +38,7 @@ export function closeAlert(root: HTMLElement, onHidden: () => void) {
       motion?.finish();
   }
 
-  if (reducedMotion.matches || duration === 0) {
+  if (!enabled || reducedMotion.matches || duration === 0) {
     finish();
   }
   else {

@@ -184,13 +184,18 @@ export function connectNoticeSurface(
   };
 }
 
-// Launches motion with calculated duration and support reduced motion.
+interface NoticeMotionOptions {
+  enabled: boolean;
+  leaving: boolean;
+  from?: { opacity: string; transform: string; };
+  shift?: string;
+}
+
+// Completes the visibility change using the provider setting and the current CSS timing.
 export function animateNotice(
   node: HTMLElement,
-  leaving: boolean,
-  from: { opacity: string; transform: string; } | undefined,
-  complete: () => void,
-  shift = 'translateY(-64px)'
+  { enabled, leaving, from, shift = 'translateY(-64px)' }: NoticeMotionOptions,
+  complete: () => void
 ) {
   const view = node.ownerDocument.defaultView!;
   const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)');
@@ -221,7 +226,7 @@ export function animateNotice(
       motion?.finish();
   }
 
-  if (reducedMotion.matches || duration === 0) {
+  if (!enabled || reducedMotion.matches || duration === 0) {
     finish();
   }
   else {

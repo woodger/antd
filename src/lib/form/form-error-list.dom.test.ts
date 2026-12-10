@@ -45,7 +45,7 @@ describe('formErrorMotion', () => {
     vi.useFakeTimers();
     const { node, animations, animate } = fixture('0.2s');
     const onFinish = vi.fn();
-    const motion = formErrorMotion(node, { visible: true, kind: 'message', onFinish });
+    const motion = formErrorMotion(node, { visible: true, enabled: true, kind: 'message', onFinish });
 
     expect(animate).toHaveBeenCalledWith([
       { height: '0px', opacity: 0, transform: 'translateY(-5px)', overflow: 'hidden' },
@@ -64,9 +64,9 @@ describe('formErrorMotion', () => {
     vi.useFakeTimers();
     const { node, animations } = fixture();
     const onFinish = vi.fn();
-    const motion = formErrorMotion(node, { visible: true, kind: 'holder', onFinish });
+    const motion = formErrorMotion(node, { visible: true, enabled: true, kind: 'holder', onFinish });
 
-    motion.update({ visible: false, kind: 'holder', onFinish });
+    motion.update({ visible: false, enabled: true, kind: 'holder', onFinish });
     animations[0].complete();
     await Promise.resolve();
 
@@ -83,7 +83,7 @@ describe('formErrorMotion', () => {
     vi.useFakeTimers();
     const { node } = fixture('2s');
     const onFinish = vi.fn();
-    const motion = formErrorMotion(node, { visible: false, kind: 'holder', onFinish });
+    const motion = formErrorMotion(node, { visible: false, enabled: true, kind: 'holder', onFinish });
 
     await vi.advanceTimersByTimeAsync(500);
 
@@ -92,12 +92,12 @@ describe('formErrorMotion', () => {
     motion.destroy();
   });
 
-  it.each([['0s', false], ['100ms', true]] as const)(
-    'skips animation with duration %s and reduced motion %s',
-    async (duration, reduced) => {
+  it.each([['0s', false, true], ['100ms', true, true], ['100ms', false, false]] as const)(
+    'skips animation with duration %s, reduced motion %s, and enabled %s',
+    async (duration, reduced, enabled) => {
       const { node, animate } = fixture(duration, reduced);
       const onFinish = vi.fn();
-      const motion = formErrorMotion(node, { visible: true, kind: 'holder', onFinish });
+      const motion = formErrorMotion(node, { visible: true, enabled, kind: 'holder', onFinish });
 
       await Promise.resolve();
 
@@ -111,7 +111,7 @@ describe('formErrorMotion', () => {
     vi.useFakeTimers();
     const { node, animations, listeners } = fixture();
     const onFinish = vi.fn();
-    const motion = formErrorMotion(node, { visible: true, kind: 'holder', onFinish });
+    const motion = formErrorMotion(node, { visible: true, enabled: true, kind: 'holder', onFinish });
 
     motion.destroy();
     animations[0].complete();
@@ -126,7 +126,7 @@ describe('formErrorMotion', () => {
     vi.useFakeTimers();
     const { node, media, listeners } = fixture();
     const onFinish = vi.fn();
-    const motion = formErrorMotion(node, { visible: true, kind: 'holder', onFinish });
+    const motion = formErrorMotion(node, { visible: true, enabled: true, kind: 'holder', onFinish });
 
     media.matches = true;
     for (const listener of listeners) listener();

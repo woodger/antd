@@ -11981,9 +11981,11 @@
             "tests/browser/form/form-error-list.spec.ts",
             "tests/browser/fixtures/FormErrorListFixtures.svelte",
             "tests/browser/fixtures/ant-design-form-error-list-observation.json",
-            "tests/package/form/form-error-list.ssr.test.ts"
+            "tests/package/form/form-error-list.ssr.test.ts",
+            "tests/browser/notice/feedback-motion-setting.spec.ts",
+            "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "Текущие errors/warnings, non-null help (включая false/0/пустую строку), helpStatus, fieldId и callback видимости; class заменяет React className, snippets заменяют ReactNode. Вложенный FormList задаёт prefixCls без изменения соседних FormItem. Темы Form, opacity/height motion, CSS easing, deadline 500 ms, debounce очистки 10 ms, disabled/reduced motion и cleanup перенесены. Порядок leaving rows сверён с неизменённым diffKeys @rc-component/motion 1.3.3; в поставке есть MIT-лицензия. Обычные сообщения сохраняют key при перестановке, дубликаты получают уникальные keys. Дефект неизменённого UMD 6.6.8 с текстом toString зафиксирован: после обновления остаются 7 DOM-сообщений вместо переданных 5; здесь лишние строки не сохраняются. Help/helpItem наследуют Form semantics. Native List prefix сохраняет приоритет; без списка используется ближайший styled Item через noStyle, затем ConfigProvider. Canonical media-scoped explain styles подключены."
+          "note": "Текущие errors/warnings, non-null help (включая false/0/пустую строку), helpStatus, fieldId и callback видимости; class заменяет React className, snippets заменяют ReactNode. Вложенный FormList задаёт prefixCls без изменения соседних FormItem. Темы Form, opacity/height motion, CSS easing, deadline 500 ms, debounce очистки 10 ms, disabled/reduced motion и cleanup перенесены. Порядок leaving rows сверён с неизменённым diffKeys @rc-component/motion 1.3.3; в поставке есть MIT-лицензия. Обычные сообщения сохраняют key при перестановке, дубликаты получают уникальные keys. Дефект неизменённого UMD 6.6.8 с текстом toString зафиксирован: после обновления остаются 7 DOM-сообщений вместо переданных 5; здесь лишние строки не сохраняются. Help/helpItem наследуют Form semantics. Native List prefix сохраняет приоритет; без списка используется ближайший styled Item через noStyle, затем ConfigProvider. Canonical media-scoped explain styles подключены. The disabled provider skips holder and row transitions even with a positive Form motion duration. Both visibility callbacks and debounced removal match the React 6.6.8 cycles with motion disabled, enabled, and disabled again."
         },
         {
           "id": "item-message-motion",
@@ -27469,9 +27471,11 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/segmented/segmented.dom.ts",
-            "tests/browser/segmented/segmented.spec.ts"
+            "tests/browser/segmented/segmented.spec.ts",
+            "tests/browser/notice/feedback-motion-setting.spec.ts",
+            "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "Thumb с геометрией текущих labels, Web Animations API и штатными duration/easing. Повторная смена отменяет прошлый запуск; ResizeObserver и reduced motion завершают движение; SSR не создаёт DOM/observer/animation."
+          "note": "Thumb с геометрией текущих labels, Web Animations API и штатными duration/easing. Повторная смена отменяет прошлый запуск; ResizeObserver и reduced motion завершают движение; SSR не создаёт DOM/observer/animation. The provider motion flag controls the moving thumb even with a positive Segmented duration. Two React 6.6.8 captures compare ordinary and custom namespaces across live disable and reenable cycles, including the checked radio."
         },
         {
           "id": "tooltip",
@@ -32011,9 +32015,11 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/alert/alert.ssr.test.ts",
-            "tests/browser/alert/alert.spec.ts"
+            "tests/browser/alert/alert.spec.ts",
+            "tests/browser/notice/feedback-motion-setting.spec.ts",
+            "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "Четыре filled status icons, title/description/action, banner warning/showIcon defaults и local overrides. Native button, callback snapshot, inert/aria-hidden при уходе, WAAPI/reduced motion, afterClose после удаления, owner focus и ограничение dialog. Закрытый экземпляр не открывается props updates; unmount отменяет motion и afterClose."
+          "note": "Четыре filled status icons, title/description/action, banner warning/showIcon defaults и local overrides. Native button, callback snapshot, inert/aria-hidden при уходе, WAAPI/reduced motion, afterClose после удаления, owner focus и ограничение dialog. Закрытый экземпляр не открывается props updates; unmount отменяет motion и afterClose. Two matching captures at Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d verify the disabled provider skips exit despite a 650ms component duration. React emits only onClose with the provider disabled and calls afterClose with a connected node when enabled. Svelte retains its completion callback after DOM removal in both modes."
         },
         {
           "id": "source-content-close",
@@ -32733,9 +32739,11 @@
             "tests/browser/fixtures/ant-design-message-api-reference.json",
             "tests/browser/message/message-api.spec.ts",
             "tests/browser/message/message.spec.ts",
-            "tests/package/message/message-api.ssr.test.ts"
+            "tests/package/message/message-api.ssr.test.ts",
+            "tests/browser/notice/feedback-motion-setting.spec.ts",
+            "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "11 профилей контекстной очереди повторены на UMD Ant Design 6.6.8 дважды. createMessage и MessageHolder соответствуют message.useMessage. App.message передаёт настройки той же очереди. Проверены пять типов, нейтральный open, скаляры, Snippet, два значения ключа, обновление, FIFO, таймер, явное закрытие и чистый SSR. Известные адаптации Svelte: type=info и role=status по умолчанию, нейтральный type=null, приоритет позиционных аргументов, callable PromiseLike handle с завершением после удаления DOM. Глобальные методы отмечены deprecated в components/message/index.en-US.md закреплённой ревизии и исключены из целевого объёма."
+          "note": "11 профилей контекстной очереди повторены на UMD Ant Design 6.6.8 дважды. createMessage и MessageHolder соответствуют message.useMessage. App.message передаёт настройки той же очереди. Проверены пять типов, нейтральный open, скаляры, Snippet, два значения ключа, обновление, FIFO, таймер, явное закрытие и чистый SSR. Известные адаптации Svelte: type=info и role=status по умолчанию, нейтральный type=null, приоритет позиционных аргументов, callable PromiseLike handle с завершением после удаления DOM. Глобальные методы отмечены deprecated в components/message/index.en-US.md закреплённой ревизии и исключены из целевого объёма. Two matching React 6.6.8 captures verify the default enter and exit follow the provider motion flag even when Message overrides the duration. Closing releases the DOM with motion disabled."
         },
         {
           "id": "contextual-semantics",
@@ -33650,9 +33658,11 @@
             "tests/browser/fixtures/ant-design-notification-api-reference.json",
             "tests/browser/notification/notification-api.spec.ts",
             "tests/browser/notification/notification.spec.ts",
-            "tests/package/notification/notification-api.ssr.test.ts"
+            "tests/package/notification/notification-api.ssr.test.ts",
+            "tests/browser/notice/feedback-motion-setting.spec.ts",
+            "tests/reference/ant-design-feedback-motion-setting-reference.json"
           ],
-          "note": "createNotification и NotificationHolder соответствуют notification.useNotification; четыре типизированных метода и open возвращают void. Ключи, FIFO по нескольким placements, explicit 0/false, focus/hover и скрытие, сроки, закрытие, нативный возврат фокуса, App defaults и SSR сверены. Пустые строки title/description, простая раскладка до порога и inline-контекст без getter сохраняют договорённости Svelte. Устаревшие message/btn и глобальные методы, обозначенные deprecated в components/notification/index.en-US.md, исключены из объёма."
+          "note": "createNotification и NotificationHolder соответствуют notification.useNotification; четыре типизированных метода и open возвращают void. Ключи, FIFO по нескольким placements, explicit 0/false, focus/hover и скрытие, сроки, закрытие, нативный возврат фокуса, App defaults и SSR сверены. Пустые строки title/description, простая раскладка до порога и inline-контекст без getter сохраняют договорённости Svelte. Устаревшие message/btn и глобальные методы, обозначенные deprecated в components/notification/index.en-US.md, исключены из объёма. Two matching React 6.6.8 captures verify enter and exit follow the provider motion flag even when Notification overrides the duration. Closing releases the DOM with motion disabled."
         },
         {
           "id": "component-theme",

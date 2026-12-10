@@ -2,6 +2,7 @@
 // the initial values from the current DOM.
 interface FormErrorMotion {
   visible: boolean;
+  enabled: boolean;
   kind: 'holder' | 'message';
   onFinish(visible: boolean): void;
 }
@@ -33,7 +34,8 @@ export function formErrorMotion(node: HTMLElement, initial: FormErrorMotion) {
     const fromTransform = appearing ? 'translateY(-5px)' : current.transform;
     const token = current.getPropertyValue('--ant-motion-duration-fast').trim();
     const parsed = Number.parseFloat(token) * (token.endsWith('ms') ? 1 : 1000);
-    const duration = reduced.matches ? 0 : Number.isFinite(parsed) && parsed >= 0 ? parsed : 100;
+    const configuredDuration = Number.isFinite(parsed) && parsed >= 0 ? parsed : 100;
+    const duration = parameters.enabled && !reduced.matches ? configuredDuration : 0;
     const easing = current.getPropertyValue('--ant-motion-ease-in-out').trim()
       || 'cubic-bezier(0.645, 0.045, 0.355, 1)';
     const visible = parameters.visible;

@@ -101,6 +101,7 @@ for (const preset of ['native-light', 'native-dark', 'native-dark-compact']) {
 }
 
 test('Segmented prefix changes cancel an active thumb and retain keyboard focus', async ({ page }) => {
+  await page.getByLabel('Segmented prefix preset', { exact: true }).selectOption('tenant-motion');
   const root = page.getByRole('radiogroup', { name: 'Prefix control normal', exact: true });
   await root.evaluate(node => (node as HTMLElement).style
     .setProperty('--ant-motion-duration-slow', '2s'));
