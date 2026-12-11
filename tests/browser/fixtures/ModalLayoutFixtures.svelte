@@ -3,6 +3,7 @@
   import {
     ConfigProvider, Modal, ModalHolder, createModal, type ConfigProviderProps, type ModalWidth
   } from '@woodger/antd';
+  import ModalLocalLayoutFixture from './ModalLocalLayoutFixture.svelte';
   import reference from './ant-design-modal-layout-reference.json';
 
   let { profile = 'default' }: { profile?: string; } = $props();
@@ -32,6 +33,9 @@
 </script>
 
 {#snippet editor()}<input id="layout-editor" aria-label="Layout editor" value="Seed" />{/snippet}
+{#if profile.startsWith('local-')}
+  <ModalLocalLayoutFixture profile={profile.slice('local-'.length)} />
+{:else}
 <div id="layout-host" style="width:280px"></div>
 <button type="button" onclick={() => centered = undefined}>Inherit alignment</button>
 <button type="button" onclick={() => width = '50%'}>Use percentage width</button>
@@ -67,3 +71,4 @@
     </Modal>
   {/if}
 </ConfigProvider>
+{/if}

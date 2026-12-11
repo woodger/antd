@@ -118,6 +118,16 @@ open. Consumers supply ShadowRoot styles. Native dialog mode
 retains modality, `inert`, and focus restoration in any
 container.
 
+When a configured host or its ancestor establishes a fixed containing
+block, the panel and mask follow that block. Percentage widths resolve
+there, and the backdrop paints and dismisses within the projected mask.
+Moving or resizing the block preserves the native dialog, editor, and
+focus. A host `clip-path` can leave the mask visible and clickable in the
+clipped area. Overflow scrolling within the block still needs comparison.
+[React measurements](../../../tests/reference/ant-design-modal-local-layout-reference.json) ·
+[Chromium](../../../tests/browser/modal/modal-local-layout.spec.ts) ·
+[Hydration](../../../tests/browser/modal/modal-layout-hydration.spec.ts)
+
 If the host disappears during close, Modal releases modality and finishes the
 close callbacks in their usual order. Changing a connected target during an
 animated close discards the old panel and its animation. A move while open

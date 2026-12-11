@@ -14,6 +14,7 @@
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { resolveModalClose } from './modal-close.engine';
   import { getModalLayout } from './modal-layout.engine';
+  import { connectModalLocalLayout } from './modal-local-layout.dom';
   import { resolveModalPart, resolveModalSemantics, type ModalSemanticBody }
     from './modal-semantic.engine';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
@@ -344,6 +345,7 @@
     closeDetached(): void;
     canAnimateClose(options: ModalMotionSettings): boolean;
     end(part: ModalMotionPart, event: CssMotionEvent): void;
+    backdropAt(x: number, y: number): boolean | undefined;
   }>();
   const container = createDialogContainer(() => ({
     component: 'modal',
@@ -420,6 +422,10 @@
       paint,
       origin: value => { transformOrigin = value; }
     });
+    const localLayout = connectModalLocalLayout(node, () => ({
+      local: container.target !== undefined, style: dialogStyle,
+      width: layout.width, height: layout.height
+    }));
     let shown = false;
     let passiveMask = false;
     let pendingRestore: (() => void) | undefined;
@@ -440,6 +446,7 @@
           presented = true;
         }
       }
+      localLayout.sync();
       if (node.open || movingMask) {
         motion.sync(visible, options);
       }
@@ -501,6 +508,7 @@
         closingNode = node;
         pendingRestore = focus.close();
         if (maskLeaving && node.isConnected) presentMask(keepNativeLayer);
+        localLayout.sync();
       }
     }
 
@@ -545,7 +553,8 @@
     }
 
     const current = {
-      sync, closed, closeDetached, canAnimateClose: motion.canAnimateClose, end: motion.end
+      sync, closed, closeDetached, canAnimateClose: motion.canAnimateClose, end: motion.end,
+      backdropAt: localLayout.backdropAt
     };
     panelMotion = {};
     maskMotion = {};
@@ -556,6 +565,7 @@
       const active = getPopupActiveElement(node);
       const restore = pendingRestore ?? focus.close();
       releaseMask();
+      localLayout.reset();
       motion.reset();
       if (runtime === current) {
         runtime = undefined;
@@ -666,6 +676,11 @@
     }
     if (!dialog || event.target !== dialog || !dialog.matches(':modal')) {
       return false;
+    }
+
+    const projected = runtime?.backdropAt(event.clientX, event.clientY);
+    if (projected !== undefined) {
+      return projected;
     }
 
     const bounds = dialog.getBoundingClientRect();
@@ -783,6 +798,9 @@
     max-height: calc(100dvh - var(--ant-svelte-modal-offset) - 24px);
   }
   .ant-svelte-dialog::backdrop { background: var(--ant-color-bg-mask); }
+  .ant-svelte-dialog[data-ant-modal-projected]::backdrop {
+    clip-path: var(--ant-svelte-modal-local-clip);
+  }
   .ant-svelte-dialog[data-ant-modal-mask-blur]::backdrop,
   [data-ant-modal-mask][data-ant-modal-mask-blur] { backdrop-filter: blur(4px); }
   .ant-svelte-dialog[data-ant-modal-element-mask]::backdrop {
@@ -807,6 +825,15 @@
   }
   .ant-svelte-dialog:not([data-ant-modal-managed]) > [data-ant-modal-mask-layer],
   [data-ant-modal-mask-layer] > [data-ant-modal-backdrop] { pointer-events: none; }
+  .ant-svelte-dialog[data-ant-modal-projected] > [data-ant-modal-mask-layer] {
+    position: absolute;
+    inset: var(--ant-svelte-modal-local-mask-top) auto auto var(--ant-svelte-modal-local-mask-left);
+    width: var(--ant-svelte-modal-local-mask-width);
+    height: var(--ant-svelte-modal-local-mask-height);
+    transform-origin: 0 0;
+    transform: var(--ant-svelte-modal-local-mask-transform);
+    pointer-events: auto;
+  }
   [data-ant-modal-mask] { background: var(--ant-color-bg-mask); }
   [data-ant-modal-zoom='before'] { opacity: 0; }
   [data-ant-modal-zoom='enter'] { animation: antZoomIn var(--ant-svelte-modal-zoom-in) both; }
@@ -1023,7 +1050,7 @@
   {@attach connectDialog}
 >
   {#if !interaction.native || elementBackdrop}
-    {#if customMask && elementBackdrop}
+    {#if elementBackdrop && (customMask || container.target !== undefined)}
       <div data-ant-modal-mask-layer>{@render backdropSurface()}</div>
     {:else}
       {@render backdropSurface()}
