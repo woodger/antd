@@ -293,16 +293,24 @@
       pending = undefined;
 
       if (!active
-        || !available
         || !target?.isConnected
         || target !== anchor
         || !independentActions && !actionOverrides && next
-        && !wanted()
-        || next === rawOpen) {
+        && !wanted()) {
         return;
       }
 
-      publishOpen(next);
+      if (!available) {
+        // A trigger that tries to open without content clears stored local visibility.
+        if (next && standalone && providedOpen === undefined && rawOpen) {
+          openState.setLocal(false);
+        }
+        return;
+      }
+
+      if (next !== rawOpen) {
+        publishOpen(next);
+      }
     }
 
     if (delay !== 0) {

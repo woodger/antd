@@ -51,6 +51,13 @@ the requested visibility and the owner can keep its current value.
 own visibility from `defaultOpen` in uncontrolled mode. External `open`
 changes and initial state leave the callback uncalled.
 
+A completed opening request without a title or overlay clears the stored
+local visibility. Once content arrives, a new trigger can open the popup.
+If the pointer leaves before the opening delay elapses, `defaultOpen` still
+applies when content arrives.
+[React measurements](../../../tests/browser/fixtures/ant-design-tooltip-title-gate-reference.json) ·
+[Browser tests](../../../tests/browser/tooltip/tooltip-title-gate.spec.ts)
+
 Releasing a supplied `open` returns to local control with the popup closed.
 Retained content keeps its state and a scheduled trigger action keeps its
 delay. React 6.6.8 also reports `afterOpenChange(false)` when an already

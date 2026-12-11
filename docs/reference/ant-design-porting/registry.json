@@ -30757,10 +30757,13 @@
             "tests/browser/fixtures/TooltipContentFixtures.svelte",
             "tests/browser/fixtures/TooltipContentConsumers.svelte",
             "tests/browser/tooltip/tooltip-content.spec.ts",
+            "tests/browser/fixtures/ant-design-tooltip-title-gate-capture.mjs",
+            "tests/browser/fixtures/ant-design-tooltip-title-gate-reference.json",
+            "tests/browser/tooltip/tooltip-title-gate.spec.ts",
             "tests/package/tooltip/tooltip-content.ssr.test.ts",
             "docs/reference/components/tooltip.md"
           ],
-          "note": "MemoOverlay сохраняет особый приоритет title=0; truthy legacy overlay перекрывает title, falsy использует fallback. Boolean/вложенные массивы и пассивный Snippet используют общий renderer; true и пустой массив допускают пустую панель, false/NaN без fallback отключают показ. 24 публичных UMD-сценария закрепляют текст, visible и onOpenChange, включая escaping и массив со Snippet. Native suppression whitespace/controlled empty title, eager SSR/hidden shell и постоянная ARIA связь сохраняются и явно отличаются от Source. Typography передаёт overlay и сохраняет bigint/whitespace через собственный native adapter."
+          "note": "MemoOverlay сохраняет особый приоритет title=0; truthy legacy overlay перекрывает title, falsy использует fallback. Boolean/вложенные массивы и пассивный Snippet используют общий renderer; true и пустой массив допускают пустую панель, false/NaN без fallback отключают показ. 24 публичных UMD-сценария закрепляют текст, visible и onOpenChange, включая escaping и массив со Snippet. Native suppression whitespace/controlled empty title, eager SSR/hidden shell и постоянная ARIA связь сохраняются и явно отличаются от Source. Typography передаёт overlay и сохраняет bigint/whitespace через собственный native adapter. Six profiles from two matching 6.6.8 captures check local defaultOpen after clicks, delayed hover, canceled hover, and hide-only events while content is absent. A controlled direct body stays visible and reports requests only with authored content."
         },
         {
           "id": "content-producers",

@@ -6,11 +6,16 @@
   import TooltipCacheCase from './TooltipCacheCase.svelte';
   import TooltipContentConsumers from './TooltipContentConsumers.svelte';
   import OverlayLifecycleContent from './OverlayLifecycleContent.svelte';
+  import TooltipTitleGateCase from './TooltipTitleGateCase.svelte';
+  import {
+    tooltipTitleGateProfiles, type TooltipTitleGateProfile
+  } from '../tooltip/tooltip-title-gate-driver';
 
   let source = $state(true);
   let mode = $state('content');
   let selected = $state('plain');
   let selectedCache = $state('fresh-default-destroy-false');
+  let titleGate = $state<TooltipTitleGateProfile>('untouched');
   let sample = $derived(contentCases.find(item => item.name === selected)!);
   let cache = $derived(reference.caches.find(item => item.name === selectedCache)!);
   let open = $state(true);
@@ -28,6 +33,7 @@
     <option value="cache">Cache lifetime</option>
     <option value="state">Retained content state</option>
     <option value="consumers">Content consumers</option>
+    <option value="title-gate">Opening without a title</option>
   </select>
   <select aria-label="Tooltip content case" bind:value={selected}>
     {#each contentCases as item}<option value={item.name}>{item.name}</option>{/each}
@@ -43,6 +49,11 @@
         {#key cache.name}<TooltipCacheCase sample={cache} />{/key}
       {:else if mode === 'consumers'}
         <TooltipContentConsumers />
+      {:else if mode === 'title-gate'}
+        <select aria-label="Tooltip title gate" bind:value={titleGate}>
+          {#each tooltipTitleGateProfiles as profile}<option value={profile}>{profile}</option>{/each}
+        </select>
+        {#key titleGate}<TooltipTitleGateCase profile={titleGate} />{/key}
       {:else}
         <label><input type="checkbox" bind:checked={open} /> State tooltip open</label>
         <label><input type="checkbox" bind:checked={fresh} /> State tooltip fresh</label>
