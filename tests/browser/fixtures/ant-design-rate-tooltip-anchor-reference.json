@@ -738,6 +738,396 @@
           ]
         ]
       }
+    ],
+    "styled": [
+      {
+        "step": "initial",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": -1,
+        "checked": [
+          "true",
+          "false",
+          "false"
+        ],
+        "openClasses": [],
+        "described": [],
+        "popups": [],
+        "portalTrigger": null,
+        "events": []
+      },
+      {
+        "step": "focus-styled",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": 0,
+        "checked": [
+          "true",
+          "false",
+          "false"
+        ],
+        "openClasses": [
+          0
+        ],
+        "described": [
+          0
+        ],
+        "popups": [
+          {
+            "text": "Styled first",
+            "target": "portal"
+          }
+        ],
+        "portalTrigger": "LI:rate-anchor",
+        "events": [
+          [
+            "open",
+            0,
+            true
+          ]
+        ]
+      },
+      {
+        "step": "update-styled",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": 0,
+        "checked": [
+          "true",
+          "false",
+          "false"
+        ],
+        "openClasses": [
+          0
+        ],
+        "described": [
+          0
+        ],
+        "popups": [
+          {
+            "text": "Updated first",
+            "target": "portal"
+          }
+        ],
+        "portalTrigger": "LI:rate-anchor",
+        "events": [
+          [
+            "open",
+            0,
+            true
+          ]
+        ]
+      },
+      {
+        "step": "blur-styled",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": -1,
+        "checked": [
+          "true",
+          "false",
+          "false"
+        ],
+        "openClasses": [],
+        "described": [],
+        "popups": [],
+        "portalTrigger": "LI:rate-anchor",
+        "events": [
+          [
+            "open",
+            0,
+            true
+          ],
+          [
+            "open",
+            0,
+            false
+          ]
+        ]
+      }
+    ],
+    "body": [
+      {
+        "step": "initial",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": -1,
+        "checked": [
+          "true",
+          "false",
+          "false"
+        ],
+        "openClasses": [],
+        "described": [],
+        "popups": [],
+        "portalTrigger": null,
+        "events": []
+      },
+      {
+        "step": "click-without-title",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": 0,
+        "checked": [
+          "false",
+          "false",
+          "false"
+        ],
+        "openClasses": [],
+        "described": [],
+        "popups": [],
+        "portalTrigger": null,
+        "events": [
+          [
+            "change",
+            0
+          ]
+        ]
+      },
+      {
+        "step": "controlled-open",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": 0,
+        "checked": [
+          "false",
+          "false",
+          "false"
+        ],
+        "openClasses": [],
+        "described": [],
+        "popups": [
+          {
+            "text": "Direct rating help",
+            "target": "portal"
+          }
+        ],
+        "portalTrigger": "LI:rate-anchor",
+        "events": [
+          [
+            "change",
+            0
+          ]
+        ]
+      },
+      {
+        "step": "controlled-click",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": 0,
+        "checked": [
+          "true",
+          "false",
+          "false"
+        ],
+        "openClasses": [],
+        "described": [],
+        "popups": [
+          {
+            "text": "Direct rating help",
+            "target": "portal"
+          }
+        ],
+        "portalTrigger": "LI:rate-anchor",
+        "events": [
+          [
+            "change",
+            0
+          ],
+          [
+            "change",
+            1
+          ]
+        ]
+      },
+      {
+        "step": "release-open",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": 0,
+        "checked": [
+          "true",
+          "false",
+          "false"
+        ],
+        "openClasses": [],
+        "described": [],
+        "popups": [],
+        "portalTrigger": "LI:rate-anchor",
+        "events": [
+          [
+            "change",
+            0
+          ],
+          [
+            "change",
+            1
+          ]
+        ]
+      },
+      {
+        "step": "restore-title",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": 0,
+        "checked": [
+          "true",
+          "false",
+          "false"
+        ],
+        "openClasses": [],
+        "described": [],
+        "popups": [],
+        "portalTrigger": "LI:rate-anchor",
+        "events": [
+          [
+            "change",
+            0
+          ],
+          [
+            "change",
+            1
+          ]
+        ]
+      },
+      {
+        "step": "click-with-title",
+        "direct": [
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gaps": [
+          "11px",
+          "11px",
+          "0px"
+        ],
+        "retained": true,
+        "focus": 0,
+        "checked": [
+          "false",
+          "false",
+          "false"
+        ],
+        "openClasses": [],
+        "described": [],
+        "popups": [
+          {
+            "text": "Direct rating help",
+            "target": "portal"
+          }
+        ],
+        "portalTrigger": "LI:rate-anchor",
+        "events": [
+          [
+            "change",
+            0
+          ],
+          [
+            "change",
+            1
+          ],
+          [
+            "change",
+            0
+          ],
+          [
+            "open",
+            0,
+            true
+          ]
+        ]
+      }
     ]
   }
 }

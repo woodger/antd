@@ -9,6 +9,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Describe focused Rate stars with custom tooltip styles and honor controlled
+  `open` for direct bodies without a title.
 - Keep Cascader keyboard navigation and confirmation in sync with live option updates.
 - Preserve Cascader editor focus and its query on disabled option presses.
 - Keep TreeSelect open when Tab is canceled or focus enters the popup, and reset multiple search on blur.

@@ -4,23 +4,20 @@
     rateTooltipHost, rateTooltipOptions, type RateTooltipEvent, type RateTooltipProfile
   } from '../rate/rate-tooltip-anchor-driver';
 
-  let { profile, nativeDefaults = false, styled = false }: {
+  let { profile, nativeDefaults = false }: {
     profile: RateTooltipProfile;
     nativeDefaults?: boolean;
-    styled?: boolean;
   } = $props();
   const theme = { token: { motion: false, marginXS: 11 } };
   let phase = $state(0);
   let events = $state<RateTooltipEvent[]>([]);
   const tooltip = $derived(nativeDefaults ? undefined : { mouseEnterDelay: 0, mouseLeaveDelay: 0 });
+  const styledTrigger = { class: 'authored-trigger', style: '--probe-trigger:red' };
   const tooltips = $derived.by(() => {
-    if (styled) {
-      return [{ title: 'Styled first', class: 'authored-trigger', style: '--probe-trigger:red' }];
-    }
     if (nativeDefaults) {
       return ['First', 'Second', 'Third'];
     }
-    return rateTooltipOptions(profile, phase, emit, rateTooltipHost);
+    return rateTooltipOptions(profile, phase, emit, rateTooltipHost, styledTrigger);
   });
 
   /** Stores both the rating requests and the tooltip callbacks in their original order. */

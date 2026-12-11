@@ -2,23 +2,28 @@
   import { getContext, setContext } from 'svelte';
   import type { TooltipProps } from './tooltip.types';
 
+  type TooltipDescriptionTarget = (anchor: Element) => Element | null;
+
   interface TooltipAnchor {
     element: () => HTMLElement | undefined;
     enabled: () => boolean;
     connectClick: (handler: (event: MouseEvent) => void) => () => void;
     connectDescription?: (id: string) => () => void;
-    /** Retains standalone focus, hover, and eager content when a wrapper is replaced. */
-    useWrapperDefaults?: boolean;
+    descriptionTarget?: TooltipDescriptionTarget;
+    /** Uses standalone trigger defaults and open prop handling without adding a wrapper. */
+    standalone?: boolean;
     /** Mounts retained content while an owner releases to closed local state. */
     prepareHiddenPopup?: boolean;
     /** Supplies authored values when the anchor owner passes effective visibility or content. */
     getSemanticProps?: () => Pick<TooltipProps, 'open' | 'overlay'>;
   }
 
+  type TooltipAnchorContext = TooltipAnchor | { descriptionTarget: TooltipDescriptionTarget };
+
   const anchorKey = Symbol('tooltip-anchor');
 
-  /** Attaches Tooltip to an existing element without a wrapper or public prop changes. */
-  export function provideTooltipAnchor(anchor: TooltipAnchor) {
+  /** Sets an existing anchor or chooses the described control inside a wrapped trigger. */
+  export function provideTooltipAnchor(anchor: TooltipAnchorContext) {
     setContext(anchorKey, anchor);
   }
 </script>
@@ -76,13 +81,15 @@
   const runtimeStyles = useRuntimeStyles();
   const layer = useZIndex('container', () => props.zIndex);
   provideZIndex(() => layer.contextZIndex);
-  const external = getContext<TooltipAnchor | undefined>(anchorKey);
-  if (external) {
+  const anchorContext = getContext<TooltipAnchorContext | undefined>(anchorKey);
+  const external = anchorContext && 'element' in anchorContext ? anchorContext : undefined;
+  const descriptionTarget = anchorContext?.descriptionTarget;
+  if (anchorContext) {
     // A Tooltip inside custom content gets its own trigger.
     setContext(anchorKey, undefined);
   }
-  const wrapperDefaults = !external || external.useWrapperDefaults === true;
-  const sourceEvents = $derived(!wrapperDefaults || Boolean(config.tooltip));
+  const standalone = !external || external.standalone === true;
+  const sourceEvents = $derived(!standalone || Boolean(config.tooltip));
   // Upstream configuration uses hover. Without it, the existing native hover and focus behavior stays in use.
   let resolvedTrigger = $derived<TooltipTrigger | readonly TooltipTrigger[]>(
     trigger || config.tooltip?.trigger || (sourceEvents ? 'hover' : ['hover', 'focus'])
@@ -136,8 +143,18 @@
   let available = $derived(hasTooltipContent(contentSource));
   const popupAvailable = $derived(available || providedOpen !== undefined && hasPopupBodyOverride(props));
   let visible = $derived(!props.disabled && popupAvailable && rawOpen);
-  const describe = $derived(anchor && (!external || visible)
-    ? external?.connectDescription ?? anchor : undefined);
+  const describe = $derived.by(() => {
+    const element = anchor;
+    if (!element || ((external || descriptionTarget) && !visible)) {
+      return undefined;
+    }
+
+    if (descriptionTarget) {
+      return descriptionTarget(element) ?? undefined;
+    }
+
+    return external?.connectDescription ?? element;
+  });
   let popupVisited = $state(false);
   const semanticProps = $derived({
     ...props,
@@ -153,7 +170,7 @@
     // Prepare external content and slots even when the owner keeps its popup unmounted.
     const title = content;
     const semantics = preparedSemantics;
-    const shouldMount = wrapperDefaults || props.forceRender || visible || popupVisited;
+    const shouldMount = standalone || props.forceRender || visible || popupVisited;
     return shouldMount ? { title, semantics } : undefined;
   });
 
@@ -253,8 +270,8 @@
     const notifyOpen = onOpenChange;
 
     function publish() {
-      // When attached to an existing node, state belongs to its owner.
-      if (!external) {
+      // Some composite anchors supply effective visibility from their own state.
+      if (standalone) {
         openState.setLocal(next);
         open = next;
       }

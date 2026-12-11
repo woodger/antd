@@ -20,7 +20,8 @@ function mountFixture(profile) {
     const [phase, setPhase] = useState(0);
     const [events, setEvents] = useState([]);
     const emit = event => setEvents(previous => [...previous, event]);
-    const tooltips = getOptions(profile, phase, emit, getHost);
+    const appearance = { className: 'authored-trigger', style: { '--probe-trigger': 'red' } };
+    const tooltips = getOptions(profile, phase, emit, getHost, appearance);
     return h(ConfigProvider, {
       theme: { token: { motion: false, marginXS: 11 } },
       tooltip: { mouseEnterDelay: 0, mouseLeaveDelay: 0 }
@@ -38,7 +39,7 @@ function mountFixture(profile) {
   ReactDOM.flushSync(() => root.render(h(Fixture)));
 }
 
-/** Runs both public interaction sequences with isolated documents and popup state. */
+/** Runs each public interaction sequence with isolated documents and popup state. */
 async function capture(browser, scripts) {
   const cases = {};
   for (const profile of rateTooltipProfiles) {

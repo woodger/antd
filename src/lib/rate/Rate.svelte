@@ -16,7 +16,6 @@
   import type { RenderEmptyContent } from '../types';
   import RenderContent from '../RenderContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
-  import Tooltip from '../tooltip/Tooltip.svelte';
   import RateStarTooltip from './RateStarTooltip.svelte';
 
   type ListEvent<E extends Event> = E & { currentTarget: HTMLUListElement; };
@@ -385,10 +384,9 @@
     {#if typeof characterRender === 'function'}
       {@render characterRender(star, prepared.info)}
     {:else if prepared.wrapperTooltip}
-      <Tooltip {...prepared.wrapperTooltip}
-        style={`display:contents;${prepared.wrapperTooltip.style ?? ''}`}>
+      <RateStarTooltip options={prepared.wrapperTooltip}>
         {@render star()}
-      </Tooltip>
+      </RateStarTooltip>
     {:else}
       {@render renderResult(prepared.result)}
     {/if}

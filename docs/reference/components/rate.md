@@ -55,7 +55,13 @@ strings or `TooltipProps` without `children`. Each tooltip uses the original
 focusable radio receives the open tooltip's accessible description. Adding
 or removing ordinary tooltips keeps the list items, spacing, and focus.
 Tooltip entries with their own `class` or `style` retain the `display:contents`
-trigger wrapper for that styling.
+trigger wrapper for that styling. The focused radio receives the tooltip's
+description in this composition as well.
+
+For a direct `popup` body without a `title` or `overlay`, pass `open` to control
+visibility. A local `defaultOpen` leaves that panel hidden. Add a title or an
+overlay to enable opening and closing requests from the trigger.
+
 [Structured character tests](../../../tests/browser/rate/rate-character.spec.ts)
 [Tooltip anchor comparison](../../../tests/browser/rate/rate-tooltip-anchor.spec.ts) ·
 [Ant Design React measurements](../../../tests/browser/fixtures/ant-design-rate-tooltip-anchor-reference.json)
