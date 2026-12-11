@@ -50,9 +50,10 @@ popup's parent item.
 
 Tabs uses a tablist, native buttons with role=tab, and associated tabpanels.
 Aria-selected reports selection. Arrow keys move focus without activating a tab.
-Tab skips hidden panels. More uses a listbox with native options and close
-buttons. Escape closes its popup before the containing Modal. Focus in a portal
-is taken into account when hiding the outer panel.
+Keyboard focus reports the header's position among enabled tabs in a polite
+live region outside the tablist. Tab skips hidden panels. More uses a listbox
+with native options and close buttons. Escape closes its popup before the
+containing Modal. Focus in a portal is taken into account when hiding the outer panel.
 
 Collapse places native buttons inside headings and uses aria-expanded,
 aria-controls, and the normal Tab order. Extra stays outside the header button.

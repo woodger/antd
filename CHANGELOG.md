@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Announce the keyboard-focused tab's position among enabled tabs and restore
+  the selected tab's Tab stop on blur.
 - Keep Tabs More keyboard confirmation on its trigger and preserve popup click callbacks.
 - Preserve Breadcrumb menu title fallbacks, command label values, and optional popup origins.
 - Keep Dropdown panel content mounted when its original menu is removed.

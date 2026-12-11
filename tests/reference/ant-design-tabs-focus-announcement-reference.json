@@ -1,0 +1,958 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1090,
+      "height": 690
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "keyboard": [
+      {
+        "action": "initial",
+        "focus": "body",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "before",
+        "focus": "before",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "Tab",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focus": "t1",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 2 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "End",
+        "focus": "t4",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 5 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "Home",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focus": "t1",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 2 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focus": "t1",
+        "selected": "t1",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t1",
+        "announcement": "Tab 2 of 5",
+        "regionInsideTab": true,
+        "events": [
+          [
+            "tab",
+            "t1",
+            "keyboard"
+          ],
+          [
+            "change",
+            "t1"
+          ]
+        ]
+      },
+      {
+        "action": "Space",
+        "focus": "t1",
+        "selected": "t1",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t1",
+        "announcement": "Tab 2 of 5",
+        "regionInsideTab": true,
+        "events": [
+          [
+            "tab",
+            "t1",
+            "keyboard"
+          ],
+          [
+            "change",
+            "t1"
+          ],
+          [
+            "tab",
+            "t1",
+            "keyboard"
+          ]
+        ]
+      },
+      {
+        "action": "after",
+        "focus": "after",
+        "selected": "t1",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t1",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": [
+          [
+            "tab",
+            "t1",
+            "keyboard"
+          ],
+          [
+            "change",
+            "t1"
+          ],
+          [
+            "tab",
+            "t1",
+            "keyboard"
+          ]
+        ]
+      }
+    ],
+    "disabled": [
+      {
+        "action": "initial",
+        "focus": "body",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t2",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "before",
+        "focus": "before",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t2",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "Tab",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t2",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 3",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focus": "t2",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t2",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 3 of 3",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "End",
+        "focus": "t4",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t2",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 5 of 3",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "Home",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t2",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 3",
+        "regionInsideTab": true,
+        "events": []
+      }
+    ],
+    "pointer": [
+      {
+        "action": "initial",
+        "focus": "body",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "click-first",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": [
+          [
+            "tab",
+            "t0",
+            "mouse"
+          ]
+        ]
+      },
+      {
+        "action": "Home",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": [
+          [
+            "tab",
+            "t0",
+            "mouse"
+          ]
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "focus": "t1",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 2 of 5",
+        "regionInsideTab": true,
+        "events": [
+          [
+            "tab",
+            "t0",
+            "mouse"
+          ]
+        ]
+      },
+      {
+        "action": "click-last",
+        "focus": "t4",
+        "selected": "t4",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t4",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": [
+          [
+            "tab",
+            "t0",
+            "mouse"
+          ],
+          [
+            "tab",
+            "t4",
+            "mouse"
+          ],
+          [
+            "change",
+            "t4"
+          ]
+        ]
+      },
+      {
+        "action": "before",
+        "focus": "before",
+        "selected": "t4",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t4",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": [
+          [
+            "tab",
+            "t0",
+            "mouse"
+          ],
+          [
+            "tab",
+            "t4",
+            "mouse"
+          ],
+          [
+            "change",
+            "t4"
+          ]
+        ]
+      },
+      {
+        "action": "Tab",
+        "focus": "t4",
+        "selected": "t4",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t4",
+        "announcement": "Tab 5 of 5",
+        "regionInsideTab": true,
+        "events": [
+          [
+            "tab",
+            "t0",
+            "mouse"
+          ],
+          [
+            "tab",
+            "t4",
+            "mouse"
+          ],
+          [
+            "change",
+            "t4"
+          ]
+        ]
+      }
+    ],
+    "blur": [
+      {
+        "action": "initial",
+        "focus": "body",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "before",
+        "focus": "before",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "Tab",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focus": "t1",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 2 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "blur",
+        "focus": "body",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "before",
+        "focus": "before",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "Tab",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": []
+      }
+    ],
+    "editable-accept": [
+      {
+        "action": "initial",
+        "focus": "body",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "before",
+        "focus": "before",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "Tab",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "End",
+        "focus": "t4",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 5 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "Delete",
+        "focus": "t3",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 4 of 4",
+        "regionInsideTab": true,
+        "events": [
+          [
+            "edit",
+            "remove",
+            "t4"
+          ]
+        ]
+      }
+    ],
+    "editable-refuse": [
+      {
+        "action": "initial",
+        "focus": "body",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "before",
+        "focus": "before",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "Tab",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "End",
+        "focus": "t4",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 5 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "Backspace",
+        "focus": "t3",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 4 of 5",
+        "regionInsideTab": true,
+        "events": [
+          [
+            "edit",
+            "remove",
+            "t4"
+          ]
+        ]
+      }
+    ],
+    "rtl": [
+      {
+        "action": "initial",
+        "focus": "body",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "before",
+        "focus": "before",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "Tab",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focus": "t1",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 2 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": []
+      }
+    ],
+    "vertical": [
+      {
+        "action": "initial",
+        "focus": "body",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "before",
+        "focus": "before",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "",
+        "regionInsideTab": false,
+        "events": []
+      },
+      {
+        "action": "Tab",
+        "focus": "t0",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 1 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "ArrowDown",
+        "focus": "t1",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 2 of 5",
+        "regionInsideTab": true,
+        "events": []
+      },
+      {
+        "action": "End",
+        "focus": "t4",
+        "selected": "t0",
+        "enabled": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "tabStop": "t0",
+        "announcement": "Tab 5 of 5",
+        "regionInsideTab": true,
+        "events": []
+      }
+    ]
+  }
+}

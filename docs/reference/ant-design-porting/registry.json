@@ -6671,6 +6671,21 @@
           "note": "Two matching captures of ten Ant Design React 6.6.8 profiles distinguish Enter and Space on the More button from clicks inside the popup. More confirmation delivers selection before the button's native click. A separately dispatched content click still reaches the wrapper and onOverlayClick. The profiles cover hover and click triggers, accepted and rejected keys, wrapped and replaced lists, cancellation, and selection inside the list. Svelte adapts the More keyboard event to MouseEvent and preserves cancellation. A focused native option emits a real click and pointer selection keeps trigger focus."
         },
         {
+          "id": "keyboard-focus-announcement",
+          "title": "Tab positions announced on keyboard focus",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsNav.svelte",
+            "tests/browser/fixtures/ant-design-tabs-focus-announcement-capture.mjs",
+            "tests/browser/tabs/tabs-focus-announcement.spec.ts",
+            "tests/browser/tabs/tabs-direction.spec.ts",
+            "tests/reference/ant-design-tabs-focus-announcement-reference.json",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Two matching captures of eight Ant Design React 6.6.8 profiles (984592267de88fbf9cdaecc96a56629e721c709d) cover keyboard entry, navigation, activation, pointer focus, blur, editable tabs, RTL, and vertical placement. With two disabled tabs between three enabled tabs, pressing End announces Tab 5 of 3. React uses the full-list index with the enabled count. Svelte counts enabled tabs for both values and keeps a persistent live region outside the tablist so button names stay stable. A blur without a related target also restores the selected tab's Tab stop. Strict hydration retains the server-rendered live region."
+        },
+        {
           "id": "delegated-animation-suffix",
           "title": "Named Dropdown animation suffix and precedence",
           "state": "supported",

@@ -93,6 +93,13 @@ removing or disabling a focused header moves focus to an
 available header or tablist. Changes while focus is outside Tabs
 leave it outside.
 
+Keyboard entry and navigation report the focused header's position
+among enabled tabs through a polite live region. The region is separate
+from the tab labels and clears when focus leaves the headers. Pointer
+focus alone leaves it empty. In Ant Design React 6.6.8, End can announce
+`Tab 5 of 3` because the position includes disabled tabs.
+[React keyboard focus capture](../../../tests/reference/ant-design-tabs-focus-announcement-reference.json)
+
 Content is lazy. It first mounts on activation and is retained
 in the hidden panel by default, including child local state
 and DOM drafts. `destroyOnHidden=true` removes it on hiding, or
