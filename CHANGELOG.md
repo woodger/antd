@@ -7,6 +7,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.7]
+
 ### Added
 
 - Apply inherited Select search fields, sorting, and list queries in AutoComplete.
