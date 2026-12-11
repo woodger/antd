@@ -212,8 +212,12 @@ After mouseup or the end of a captured mouse drag, Slider clears the
 tooltip's focus state on the second animation frame. The handle stays
 focused. Hover and `open: true` can keep the tooltip visible. A new
 focus event supersedes a close queued for the second frame. Tooltip
-close actions can still request closure on an outside press.
+close actions can still request closure on an outside press. A completed touch
+on the range rail uses the element hit at the start of the gesture. The rail
+remains outside both pinned tooltips when the gesture moves a thumb under the
+contact. A canceled rail touch leaves those tooltips open.
 [Focus release comparison](../../../tests/browser/slider/slider-focus-release.spec.ts)
+[Outside press comparison](../../../tests/reference/ant-design-slider-tooltip-outside-reference.json)
 
 `tooltip.alignPoint` uses the pointer-entry position for single
 and pinned range tooltips. The point stays fixed as the pointer

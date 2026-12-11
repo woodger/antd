@@ -11,7 +11,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { useForm } from '../form/form-context';
   import {
-    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave,
+    connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin, watchPopupMouseLeave,
     type PopupConnection
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
@@ -180,6 +180,7 @@
   const actionOverrides = $derived(showAction !== undefined || hideAction !== undefined);
   const actions = $derived(getDropdownActions(trigger, showAction, hideAction));
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
+  const dismissOnOutsidePress = $derived(clickToHide || actions.hide.has('touch'));
   // The delegated options treat an explicitly supplied undefined as false.
   const alignPoint = $derived('alignPoint' in dropdownProps
     ? Boolean(dropdownProps.alignPoint) : contextMenuTrigger);
@@ -509,7 +510,8 @@
       get sourceAlign() { return align; },
       get builtinPlacements() { return builtinPlacements; },
       get alignPoint() { return alignPoint; },
-      get outsideEvents() { return mask || actionOverrides || contextMenuTrigger ? 'mouse' : 'pointer'; },
+      outsideEvents: 'mouse',
+      outsidePointerPress: isNativeOutsidePress,
       get mask() { return mask; },
       get maskClosable() { return maskClosable; },
       get interactive() { return visible; },
@@ -849,7 +851,7 @@
 
   // An outside click can move focus to the same control after requesting close.
   function handleDismiss(reason: 'escape' | 'outside', target?: Node) {
-    if (reason === 'outside' && (mask || actionOverrides) && !clickToHide && !actions.hide.has('touch')) {
+    if (reason === 'outside' && !dismissOnOutsidePress) {
       return;
     }
 
@@ -1195,8 +1197,10 @@
       && (next.contains(outsideTarget) || outsideTarget.contains(next));
     const returnsToTrigger = next instanceof Node && host?.contains(next);
     const maskLocked = mask && maskClosable === false;
-    const keepOpen = !leavingByTab
-      && (maskLocked || actionOverrides || clickedOutside || returnsToTrigger);
+    // The native range can move focus before touchstart has a chance to cancel the gesture.
+    const focusInRange = next instanceof Element && Boolean(next.closest('[data-ant-slider-range]'));
+    const keepOpen = !leavingByTab && (maskLocked || !dismissOnOutsidePress
+      || actionOverrides || clickedOutside || returnsToTrigger || focusInRange);
     menuFocused = false;
     focusedMenu = undefined;
     leavingByTab = false;

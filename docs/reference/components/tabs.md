@@ -406,9 +406,12 @@ delivers the visibility request during the event. An explicit
 mouse fallback can repeat the request if a controlled owner
 declines it. Click and touch dismissal respond to an outside
 mouse down or context menu, including Shift+F10. A canceled
-touch gesture leaves the menu open. Selecting an option in
-a nested popup keeps More open even when that popup uses
-a separate portal.
+touch gesture leaves the menu open. A mouse press or a completed touch click
+on a native range or a neighboring Tooltip can request closure even when the
+surface consumes `mousedown`.
+Presses and selections in an owned popup keep More open, including in a
+separate portal.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
 
 With hover dismissal, the pointer can move between More and
 its nested popup in the document or in a shared shadow root.

@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Honor canceled outside touches in Dropdown and report outside presses on native ranges
+  and neighboring tooltips in Dropdown and Tabs More.
 - Clear the Tabs More keyboard highlight when its option becomes visible in the header,
   is removed, or is disabled.
 - Honor canceled outside touches in Tooltip, Popover, Popconfirm, and Typography hints.

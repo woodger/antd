@@ -886,6 +886,978 @@
           false
         ]
       }
+    ],
+    "dropdown-click": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-focusable",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "dropdown-hover": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "dropdown-context": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "dropdown-explicit-click": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "dropdown-empty": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-focusable",
+        "requests": []
+      }
+    ],
+    "dropdown-empty-hide": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      }
+    ],
+    "dropdown-accept": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": false,
+        "focus": "outside-press-focusable",
+        "requests": [
+          false
+        ]
+      }
+    ],
+    "dropdown-owned": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": []
+      }
+    ],
+    "dropdown-locked-mask": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      }
+    ],
+    "tabs-more-click": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-focusable",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "tabs-more-hover": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "tabs-more-context": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "tabs-more-empty": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      }
+    ],
+    "tabs-more-accept": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": false,
+        "focus": "",
+        "requests": [
+          false
+        ]
+      }
+    ],
+    "tabs-more-owned": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-peer",
+        "requests": []
+      }
+    ],
+    "tabs-more-locked-mask": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      }
+    ],
+    "dropdown-range-touch": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "Last",
+        "requests": [
+          false
+        ]
+      }
+    ],
+    "tabs-more-range-touch": [
+      {
+        "visible": true,
+        "focus": "",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "outside-press-inside",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "Last",
+        "requests": [
+          false
+        ]
+      }
     ]
   }
 }

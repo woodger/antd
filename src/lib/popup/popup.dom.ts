@@ -131,6 +131,11 @@ export function watchPortaledPopupLeave(surface: HTMLElement, root: Node, onLeav
   return watchPopupMouseLeave(surface, root, ownsTarget, leavePortal, { ignoreTouch: true });
 }
 
+/** Finds the nearest native surface that can suppress compatibility mouse events. */
+function getNativePressSurface(target: EventTarget | null | undefined) {
+  return target instanceof Element ? target.closest('[popover], [data-ant-slider-range]') : null;
+}
+
 /** Restores outside requests when native range or tooltip handling consumes mousedown. */
 export function isNativeOutsidePress(event: PointerEvent): boolean {
   if (!event.isTrusted) {
@@ -138,29 +143,21 @@ export function isNativeOutsidePress(event: PointerEvent): boolean {
   }
 
   const target = event.composedPath()[0];
-  if (!(target instanceof Element)) {
+  const surface = getNativePressSurface(target);
+  const range = surface?.hasAttribute('data-ant-slider-range');
+  if (!range && !surface?.hasAttribute('data-ant-tooltip')) {
     return false;
   }
 
-  const surface = target.closest('[popover], [data-ant-slider-range]');
-  if (surface?.hasAttribute('data-ant-tooltip')) {
-    // A completed touch still clicks the tooltip even though its pointerdown preserves focus.
-    return event.pointerType === 'touch'
-      ? event.type === 'click'
-      : event.type === 'pointerdown' && event.isPrimary;
+  // A completed touch can emit click after native handling suppresses mousedown.
+  if (event.pointerType === 'touch') {
+    return event.type === 'click';
   }
-
-  if (!surface?.hasAttribute('data-ant-slider-range')
-    || event.type !== 'pointerdown' || !event.isPrimary) {
+  if (range && target instanceof HTMLInputElement && target.disabled) {
     return false;
   }
 
-  if (target instanceof HTMLInputElement && target.classList.contains('slider-range-input')) {
-    // Thumb touches use the trigger's own action. The rail has no Tooltip trigger.
-    return event.pointerType !== 'touch' && !target.disabled;
-  }
-
-  return true;
+  return event.type === 'pointerdown' && event.isPrimary;
 }
 
 // Starts measurement and returns one handle for popup updates and cleanup.
@@ -232,6 +229,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   let lastAlignment = '';
   let flips: PopupFlipCache | undefined;
   let stretchScaleX = 1;
+  let rangeTouch: { press: PointerEvent; origin: Element; surface: Element } | undefined;
   const stretch = options.stretch;
   let lastAnchorSize: Pick<DOMRectReadOnly, 'width' | 'height'> | undefined;
 
@@ -285,6 +283,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
       popup.hidePopover();
     popup.hidden = true;
     shown = false;
+    rangeTouch = undefined;
     lastAnchorSize = undefined;
   }
 
@@ -519,12 +518,11 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   }
 
   // Considers popup and their Shadow DOM hosts to be part of a single interaction surface.
-  function handleOutside(event: MouseEvent | PointerEvent) {
+  function handleOutside(target: EventTarget | null) {
     if (options.mask && options.maskClosable === false) {
       return;
     }
 
-    const target = event.composedPath()[0] ?? event.target;
     const popupRoot = popup.getRootNode();
     const trigger = options.trigger ?? anchor;
     const triggerRoot = trigger.getRootNode();
@@ -546,20 +544,57 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
 
   // The default outside is the pointerdown, including touch and pen.
   function handlePointerdown(event: PointerEvent) {
-    if (options.outsideEvents !== 'mouse' || options.outsidePointerPress?.(event)) {
-      handleOutside(event);
+    const target = event.composedPath()[0] ?? event.target;
+    const mouseEvents = options.outsideEvents === 'mouse';
+    if (shown && mouseEvents && options.outsidePointerPress) {
+      rememberRangeTouch(event, target);
     }
+    if (!mouseEvents || options.outsidePointerPress?.(event)) {
+      handleOutside(target);
+    }
+  }
+
+  /** Retains the first hit because a range contact can move a thumb under the pointer. */
+  function rememberRangeTouch(event: PointerEvent, target: EventTarget | null) {
+    if (!event.isTrusted || !event.isPrimary) return;
+
+    rangeTouch = undefined;
+    if (event.pointerType !== 'touch' || !(target instanceof Element)) return;
+
+    const surface = getNativePressSurface(target);
+    if (surface?.hasAttribute('data-ant-slider-range')) {
+      rangeTouch = { press: event, origin: target, surface };
+    }
+  }
+
+  /** Releases the contact on completion or cancellation. */
+  function clearRangeTouch(event: PointerEvent) {
+    if (rangeTouch?.press.pointerId === event.pointerId) rangeTouch = undefined;
   }
 
   // Mode uses mouse events and a context menu.
   function handleMousedown(event: MouseEvent) {
-    if (options.outsideEvents === 'mouse') handleOutside(event);
+    if (options.outsideEvents === 'mouse') {
+      handleOutside(event.composedPath()[0] ?? event.target);
+    }
   }
 
   // A focus-preserving popup can suppress mousedown and still receive a completed touch click.
   function handleOutsideClick(event: PointerEvent) {
-    if (shown && options.outsideEvents === 'mouse' && options.outsidePointerPress?.(event)) {
-      handleOutside(event);
+    const touch = rangeTouch;
+    clearRangeTouch(event);
+    if (!shown || options.outsideEvents !== 'mouse' || !options.outsidePointerPress?.(event)) {
+      return;
+    }
+
+    const target = event.composedPath()[0] ?? event.target;
+    const surface = getNativePressSurface(target);
+    if (!surface?.hasAttribute('data-ant-slider-range')) {
+      handleOutside(target);
+    }
+    else if (touch?.press.pointerId === event.pointerId && touch.press.defaultPrevented
+      && touch.surface === surface && surface.contains(touch.origin)) {
+      handleOutside(touch.origin);
     }
   }
 
@@ -577,6 +612,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   view.addEventListener('contextmenu', handleMousedown, true);
   if ('outsidePointerPress' in options) {
     view.addEventListener('click', handleOutsideClick, true);
+    document.addEventListener('pointercancel', clearRangeTouch, true);
   }
   if (options.preserveFocus !== false)
     popup.addEventListener('pointerdown', preserveFocus);
@@ -586,12 +622,14 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   // Removes listeners immediately. With retarget may postpone the release of DOM-surface.
   function disconnect(retainSurface = false) {
     disposed = true;
+    rangeTouch = undefined;
     view.cancelAnimationFrame(frame);
     document.removeEventListener('keydown', handleKeydown);
     document.removeEventListener('pointerdown', handlePointerdown, true);
     view.removeEventListener('mousedown', handleMousedown, true);
     view.removeEventListener('contextmenu', handleMousedown, true);
     view.removeEventListener('click', handleOutsideClick, true);
+    document.removeEventListener('pointercancel', clearRangeTouch, true);
     popup.removeEventListener('pointerdown', preserveFocus);
     releasePopupClick();
     // The surface remains open if a new owner has already joined it.

@@ -14,13 +14,17 @@ const viewport = { width: 940, height: 630 };
 function mountFixture(profile) {
   const { React, ReactDOM, antd } = window;
   const { createElement: h, useState } = React;
-  const { ConfigProvider, Popconfirm, Popover, Slider, Tooltip, Typography } = antd;
+  const { ConfigProvider, Dropdown, Popconfirm, Popover, Slider, Tabs, Tooltip, Typography } = antd;
+  const tabs = Array.from({ length: 8 }, (_, index) => ({
+    key: String(index), label: `Section ${index}`
+  }));
 
   /** Keeps the request journal alive after the owner accepts a close. */
   function Fixture() {
     const [open, setOpen] = useState(true);
     const [requests, setRequests] = useState([]);
     const config = profile.provider ? { trigger: profile.provider } : undefined;
+    const menuFamily = profile.family === 'dropdown' || profile.family === 'tabs-more';
     const options = {
       open, trigger: profile.trigger, hideAction: profile.hideAction,
       unique: Boolean(profile.shared), rootClassName: 'outside-press-surface',
@@ -37,6 +41,16 @@ function mountFixture(profile) {
       type: 'button', id: 'outside-press-inside', onMouseDown: event => event.preventDefault()
     }, 'Inside');
     const trigger = h('button', { type: 'button', id: 'outside-press-trigger' }, 'Trigger');
+    const peer = h(Tooltip, {
+      defaultOpen: true, open: menuFamily ? true : undefined, trigger: [], unique: false,
+      getPopupContainer: profile.ownedPeer ? node => node.ownerDocument.body : undefined,
+      title: h('button', { type: 'button', id: 'outside-press-peer' }, 'Peer panel')
+    }, h('span', null, 'Peer trigger'));
+    const menuOptions = {
+      trigger: profile.trigger, hideAction: profile.hideAction, mask: profile.lockedMask,
+      maskClosable: !profile.lockedMask,
+      popupRender: () => profile.ownedPeer ? h('div', null, body, peer) : body
+    };
 
     /** Renders the family under test with the public props used by the Svelte fixture. */
     function overlay() {
@@ -45,6 +59,17 @@ function mountFixture(profile) {
         case 'popover': return h(Popover, { ...options, title: 'Overlay', content: body }, trigger);
         case 'popconfirm':
           return h(Popconfirm, { ...options, title: 'Overlay', description: body }, trigger);
+        case 'dropdown':
+          return h(Dropdown, {
+            ...menuOptions, open, onOpenChange: request, rootClassName: 'outside-press-surface'
+          }, trigger);
+        case 'tabs-more':
+          return h(Tabs, {
+            id: 'outside-press-tabs', items: tabs, style: { width: 300 }, more: {
+              ...menuOptions, visible: open, onVisibleChange: request,
+              overlayClassName: 'outside-press-surface', transitionName: ''
+            }
+          });
         case 'typography':
           return h(Typography.Text, {
             id: 'outside-press-trigger', tabIndex: 0, style: { display: 'inline-block', width: 90 },
@@ -65,13 +90,12 @@ function mountFixture(profile) {
     },
       h(Slider, { range: true, defaultValue: [30, 65], ariaLabelForHandle: ['First', 'Last'],
         tooltip: { open: false, formatter: null } })),
-    profile.peer && h('div', { style: { margin: '80px 120px' } },
-      h(Tooltip, { defaultOpen: true, trigger: [], unique: false,
-        title: h('button', { type: 'button', id: 'outside-press-peer' }, 'Peer panel')
-      }, h('span', null, 'Peer trigger'))),
+    profile.peer && h('div', { style: { margin: '80px 120px' } }, peer),
     h('button', {
       type: 'button', id: 'outside-press-control', onMouseDown: event => event.preventDefault()
-    }, 'Outside'), h('output', { id: 'outside-press-requests' }, JSON.stringify(requests))));
+    }, 'Outside'),
+    menuFamily && h('button', { type: 'button', id: 'outside-press-focusable' }, 'Focusable outside'),
+    h('output', { id: 'outside-press-requests' }, JSON.stringify(requests))));
   }
 
   const root = ReactDOM.createRoot(document.getElementById('root'));

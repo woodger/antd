@@ -148,6 +148,17 @@ either request. A tap inside an owned child popup follows the same
 dismissal rules as a tap inside the panel. Mouse hover uses the
 configured delays.
 
+The click, context-menu, and hover closing actions handle outside `mousedown`
+and `contextmenu`. A canceled touch leaves the menu open. With `trigger=[]`
+and no closing override, or with `hideAction=[]`, an outside press can move
+focus while the menu stays open. Escape and Tab remain available. Native range
+sliders and neighboring Tooltip panels may consume `mousedown`. A mouse press
+or a completed touch click on those surfaces still reaches the outside handler.
+A range thumb can claim focus before a touch is canceled. Moving focus into the
+range during that gesture leaves the menu open. A right click can report both
+mouse and context-menu requests if the owner keeps the menu open.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
+
 An owned popup, such as a Select list opened from `popupRender`,
 belongs to Dropdown's hover and click area even in a separate portal.
 Hover dismissal starts when the pointer leaves the panel and its

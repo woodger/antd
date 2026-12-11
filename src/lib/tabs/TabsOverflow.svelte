@@ -9,7 +9,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { encodeDomIdKey } from '../dom-id';
   import {
-    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave
+    connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin, watchPopupMouseLeave
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
@@ -612,6 +612,7 @@
         preserveFocus: false,
         // Dropdown dismisses on mouse events and includes child popups mounted in other portals.
         outsideEvents: 'mouse',
+        outsidePointerPress: isNativeOutsidePress,
         get mask() { return more?.mask; },
         get maskClosable() { return more?.maskClosable; },
         isRelatedTarget: target => isMorePopupTarget(surface, target),

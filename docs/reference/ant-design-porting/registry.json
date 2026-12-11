@@ -3919,6 +3919,21 @@
           "note": "Как rc-trigger 3.10.1, pointer leave запрашивает закрытие при наличии hover без contextMenu. Внешне открытое меню с click или пустым массивом trigger сохраняет видимость и не вызывает onOpenChange при уходе указателя. Задержки и закрытие contextMenu описаны в placement-and-context. Two matching Ant Design 6.6.8 captures record 45 states across eleven profiles. A portaled Select inside popupRender belongs to the parent hover and outside press boundary. On return to the trigger, a zero-delay departure requests closing before entry requests opening. A rejected close retains the panel and receives just the close request. A delayed enter leaves the panel closed until its deadline, and entry cancels a delayed close. The profiles include a shared shadow root and the corresponding departure from the main panel."
         },
         {
+          "id": "outside-press-events",
+          "title": "Dropdown outside mouse and touch dismissal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/ant-design-overlay-outside-press-capture.mjs",
+            "tests/browser/popup/overlay-outside-press.spec.ts",
+            "tests/reference/ant-design-overlay-outside-press-reference.json",
+            "docs/reference/components/dropdown.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures cover ten Dropdown profiles at 984592267de88fbf9cdaecc96a56629e721c709d. Trigger 3.10.1 requests closure on mousedown and contextmenu with a click, context-menu or touch closing action. An empty closing action list and an unclosable mask retain the panel, including a focus move out of an owner-controlled empty-trigger menu. Mouse presses and completed touch clicks on native range and Tooltip surfaces can dismiss the panel when these surfaces consume mousedown. A range claims focus on pointerdown before touchstart can cancel the contact. The menu stays open after cancellation or a thumb tap that emits no click. Owned tooltips remain inside the menu boundary. The Svelte tooltip preserves focus during these presses. Accepted and rejected closure and both events of a right click are covered."
+        },
+        {
           "id": "delegated-trigger-actions",
           "title": "Dropdown independent show and hide actions and focus delays",
           "state": "supported",
@@ -6586,6 +6601,21 @@
             "docs/reference/components/tabs.md"
           ],
           "note": "The eight Trigger callbacks forwarded by Ant Design 6.6.8 through rc-tabs and rc-dropdown are delivered with the More button as currentTarget. Two UMD captures cover event order, descendant targets, the button and panel boundary, listener replacement, and synchronous removal. Svelte delivers the native blur during removal of a focused button, which React suppresses. The click still reaches the original listener and no visibility request outlives the removed button. Strict hydration retains the server button."
+        },
+        {
+          "id": "more-outside-press-events",
+          "title": "Tabs More dismissal from neighboring native controls",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/fixtures/ant-design-overlay-outside-press-capture.mjs",
+            "tests/browser/popup/overlay-outside-press.spec.ts",
+            "tests/reference/ant-design-overlay-outside-press-reference.json",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Two matching captures of eight Ant Design 6.6.8 More profiles check mouse, touch and context-menu dismissal through rc-dropdown and Trigger. Mouse presses and completed touch clicks on a native range or a separate Tooltip panel still reach More when the Svelte surface consumes mousedown. A canceled touch and a range thumb gesture that emits no click leave More open. An owned tooltip in its own portal stays within More's boundary. The profiles also cover locked masks, empty triggers, both right-click requests with a rejecting owner, accepted closure, and native tooltip and range focus."
         },
         {
           "id": "more-keyboard-live-options",
@@ -17816,9 +17846,10 @@
             "tests/browser/fixtures/ant-design-slider-tooltip-outside-capture.mjs",
             "tests/reference/ant-design-slider-tooltip-outside-reference.json",
             "tests/browser/slider/slider-tooltip-outside.spec.ts",
+            "tests/browser/popup/overlay-outside-press.spec.ts",
             "docs/reference/components/slider.md"
           ],
-          "note": "Two matching captures of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover 11 profiles and 65 presses or focus steps. A touch of a pinned thumb makes one hover-close request. Canceled outside touches suppress the associated request. A rail press keeps its original target when the thumb moves. Presses on a native range that consumes the browser's mousedown retain the applicable outside requests, including from another Slider. Local and inherited actions, controlled acceptance, and a locked mask are covered. The React shared panel keeps its log empty. The Svelte shared panel applies enabled outside actions as documented for Tooltip."
+          "note": "Two matching captures of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover 11 profiles and 65 presses or focus steps. A touch of a pinned thumb makes one hover-close request. Canceled outside touches suppress the associated request. A completed tap on the rail keeps its original target when the thumb moves under the contact. Presses on a native range that consumes the browser's mousedown retain the applicable outside requests, including from another Slider. Local and inherited actions, controlled acceptance, and a locked mask are covered. The React shared panel keeps its log empty. The Svelte shared panel applies enabled outside actions as documented for Tooltip."
         },
         {
           "id": "component-theme-tokens",
