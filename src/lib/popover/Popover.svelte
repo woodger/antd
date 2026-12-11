@@ -25,8 +25,8 @@
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { consumePopconfirmTheme } from './popover-theme-context';
   import {
-    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPortaledPopupLeave,
-    type PopupConnection
+    connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin,
+    watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
@@ -52,6 +52,7 @@
     canDismissTooltipOnOutsidePress,
     getTooltipArrow,
     getTooltipDelay,
+    getTooltipOutsidePressEvents,
     getTooltipPlacementConfig,
     isTooltipCorner,
     resolveTooltipActions
@@ -130,6 +131,7 @@
   const { actions, direct: directAction, overrides: actionOverrides } = $derived(
     resolveTooltipActions(resolvedTrigger, props)
   );
+  const outsideEvents = $derived(getTooltipOutsidePressEvents(actions.hide, actionOverrides));
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   const localConfirmationActions = $derived(isPopconfirm && Array.isArray(trigger));
   const confirmationTouch = $derived(isPopconfirm && Boolean(config.popconfirm)
@@ -368,7 +370,8 @@
         return getPanelDescription(hasPopupBodyOverride(surfaceOptions));
       },
       get ariaBusy() { return ariaBusy; },
-      get outsideEvents() { return actionOverrides ? 'mouse' : undefined; },
+      get outsideEvents() { return outsideEvents; },
+      outsidePointerPress: isNativeOutsidePress,
       get mask() { return props.mask; },
       get maskMotion() { return props.maskMotion; },
       get zIndex() { return layer.zIndex; },
@@ -583,7 +586,8 @@
       get interactive() { return visible; },
       stretch,
       pauseAlignment: () => motion.pauseAlignment,
-      get outsideEvents() { return props.mask || actionOverrides ? 'mouse' : undefined; },
+      get outsideEvents() { return props.mask ? 'mouse' : outsideEvents; },
+      get outsidePointerPress() { return props.mask ? undefined : isNativeOutsidePress; },
       get mask() { return props.mask; },
       get maskClosable() { return props.maskClosable; },
       get placement() {

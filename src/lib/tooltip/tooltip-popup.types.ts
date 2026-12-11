@@ -50,8 +50,6 @@ export interface TooltipPopupProps {
   sourcePortalGeometry?: boolean;
   unique?: boolean;
   outsideEvents?: 'pointer' | 'mouse';
-  /** Matches native control presses that suppress the corresponding mousedown. */
-  outsidePointerPress?: (event: PointerEvent) => boolean;
   onDismiss: (reason: 'escape' | 'outside') => void;
   onHoverChange?: (hovered: boolean) => void;
 }

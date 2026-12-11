@@ -100,6 +100,11 @@ leaves the card open. A blur to an outside control or Escape closes it.
 This applies to Popconfirm and to shared panels.
 [Focus dismissal comparison](../../../tests/reference/ant-design-overlay-focus-dismissal-reference.json)
 
+Configured outside close actions follow Tooltip's mouse and touch
+handling. Canceling a touch suppresses its close request. Pressing a
+native range or a neighboring tooltip can still dismiss the card.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
+
 `unique={true}` joins the nearest Tooltip.UniqueProvider.
 The group moves one `div` and its background between owners.
 The panel retains its dialog role, accessible name, and focus

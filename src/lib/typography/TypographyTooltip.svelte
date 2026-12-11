@@ -6,7 +6,8 @@
   import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { isContentRenderer } from '../render-content.engine';
   import {
-    canDismissTooltipOnOutsidePress, getTooltipDelay, resolveTooltipActions
+    canDismissTooltipOnOutsidePress, getTooltipDelay, getTooltipOutsidePressEvents,
+    resolveTooltipActions
   } from '../tooltip/tooltip.engine';
   import { hasTooltipSemanticCallbacks, prepareTooltipSemantics } from '../tooltip/tooltip-semantic.engine';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
@@ -37,6 +38,7 @@
   const { actions, direct: directAction, overrides: actionOverrides } = $derived(
     resolveTooltipActions(resolvedTrigger, options)
   );
+  const outsideEvents = $derived(getTooltipOutsidePressEvents(actions.hide, actionOverrides));
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   // Typography defaults to hover. Configured focus uses independent Trigger actions.
   let sourceTouch = $derived(actionOverrides || Boolean(config.tooltip) || supports('focus'));
@@ -394,7 +396,7 @@
       color={options.color} prefixCls={options.prefixCls} openClassName={options.openClassName}
       {semanticProps} preparedSemantics={panel.semantics}
       placement={options.placement} arrow={options.arrow} autoAdjustOverflow={options.autoAdjustOverflow}
-      outsideEvents={actionOverrides ? 'mouse' : undefined}
+      {outsideEvents}
       getPopupContainer={options.getPopupContainer}
       onDismiss={reason => dismiss(reason)} onHoverChange={value => hoverPopup(value)} />
   </NoCompactStyle>

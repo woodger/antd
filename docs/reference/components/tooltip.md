@@ -156,9 +156,17 @@ toggles the enabled direction, and later hover events are
 suppressed until a handled click. Upstream component
 configuration also uses touch fallback. The existing native
 default without new actions keeps touch hover suppressed.
-With explicit overrides, outside dismissal uses mousedown or
-contextmenu and requires hide click, hide contextMenu, or
-implicit touch. `hideAction=[]` disables it. Escape still closes
+Outside dismissal for hide click, hide contextMenu, or implicit touch
+uses `mousedown` and `contextmenu`. Canceling a touch suppresses its
+outside request. Native range presses and completed presses on a
+neighboring tooltip also reach the outside handler when the library
+consumes `mousedown`. A tap on a neighboring tooltip preserves
+focus and requests closure on its `click`. The Svelte shared panel
+applies enabled outside actions. The React shared capture keeps its
+outside request journal empty.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
+
+`hideAction=[]` disables outside dismissal. Escape still closes
 an open tooltip. These settings also apply to Typography
 ellipsis. Measured truncation still gates visibility, and
 `onOpenChange` reports raw `open`. Controlled comparisons use

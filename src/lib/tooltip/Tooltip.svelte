@@ -40,6 +40,7 @@
     canDismissTooltipOnOutsidePress,
     getTooltipContent,
     getTooltipDelay,
+    getTooltipOutsidePressEvents,
     hasTooltipContent,
     resolveTooltipActions
   } from './tooltip.engine';
@@ -91,6 +92,7 @@
   const { actions, direct: directAction, overrides: actionOverrides } = $derived(
     resolveTooltipActions(resolvedTrigger, props)
   );
+  const outsideEvents = $derived(getTooltipOutsidePressEvents(actions.hide, actionOverrides));
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   // A local focus trigger uses independent actions. The native default combines hover and focus.
   const localFocus = $derived(Boolean(trigger) && supports('focus'));
@@ -459,7 +461,7 @@
   {placement} {arrow} {autoAdjustOverflow} {getPopupContainer}
   {anchorPoint} onViewportChange={clickToHide ? dismiss : undefined}
   sourceAnchor={Boolean(external)}
-  outsideEvents={actionOverrides ? 'mouse' : undefined}
+  {outsideEvents}
   zIndexLayer={layer}
   {runtimeStyles}
   {semanticProps} preparedSemantics={popupContent.semantics}

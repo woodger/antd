@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Honor canceled outside touches in Tooltip, Popover, Popconfirm, and Typography hints.
 - Avoid duplicate Slider tooltip close requests and honor canceled outside touches.
 - Toggle hover-triggered Menu submenus on touch, including inside Dropdown.
 - Handle taps on hover-triggered ColorPicker palettes and preserve mouse hover.

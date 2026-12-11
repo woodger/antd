@@ -14,9 +14,7 @@
   import type { SliderTooltipConfig, TooltipContent, TooltipPlacement } from '../tooltip/tooltip.types';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
   import { observeSliderHandle, sliderHandleContains } from './slider-handle.dom';
-  import {
-    createSliderTooltipEvents, isSliderRangeOutsidePress, type SliderTooltipHosts
-  } from './slider-tooltip-events.dom';
+  import { createSliderTooltipEvents, type SliderTooltipHosts } from './slider-tooltip-events.dom';
 
   let {
     options,
@@ -375,7 +373,7 @@
   observeContainerInputs={hosts.observeInputs} registerContainerRefresh={hosts.register}
   {anchor} describe={formatterEnabled ? trigger : undefined} {trigger} {placement}
   {ownerClassName} alignPoint={tooltip?.alignPoint} {anchorPoint}
-  outsideEvents={delegated ? 'mouse' : undefined} outsidePointerPress={isSliderRangeOutsidePress}
+  outsideEvents={delegated ? 'mouse' : undefined}
   arrow={options === false ? false : tooltip?.arrow}
   color={tooltip?.color} prefixCls={tooltip?.prefixCls} openClassName={tooltip?.openClassName}
   fresh={tooltip?.fresh} id={tooltip?.id} disabled={tooltip?.disabled}

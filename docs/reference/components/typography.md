@@ -75,6 +75,9 @@ independently. `focusDelay` and `blurDelay` are independent of the mouse
 delays. The Tooltip reference covers their precedence, touch fallback, and
 outside dismissal. [Tooltip](tooltip.md#tooltip)
 
+Canceling an outside touch suppresses the hint's close request.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
+
 When click is a hide action, pressing the inline mask sends one close
 request for a standalone hint. `maskClosable=false` blocks that dismissal.
 A focus-only hint waits for blur when an outside press leaves focus on the

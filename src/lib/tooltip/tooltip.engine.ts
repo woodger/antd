@@ -48,13 +48,27 @@ export function resolveTooltipActions(
   return { actions: getTooltipActions(base, showAction, hideAction), direct, overrides };
 }
 
+type TooltipCloseActions = ReadonlySet<TooltipTrigger | 'touch'>;
+
+/** Maps the closing actions that use rc-trigger's outside mouse listener. */
+function hasOutsideCloseAction(hide: TooltipCloseActions): boolean {
+  return hide.has('click') || hide.has('contextMenu') || hide.has('touch');
+}
+
+/** Waits for an actual mouse event when an outside close action is configured. */
+export function getTooltipOutsidePressEvents(
+  hide: TooltipCloseActions, actionOverrides: boolean
+): 'mouse' | undefined {
+  return actionOverrides || hasOutsideCloseAction(hide) ? 'mouse' : undefined;
+}
+
 /** Keeps native dismissal for an empty trigger and checks the close actions for a press. */
 export function canDismissTooltipOnOutsidePress(
-  hide: ReadonlySet<TooltipTrigger | 'touch'>,
+  hide: TooltipCloseActions,
   maskOrActionOverrides: boolean
 ) {
   const nativeEmptyTrigger = hide.size === 0 && !maskOrActionOverrides;
-  return nativeEmptyTrigger || hide.has('click') || hide.has('contextMenu') || hide.has('touch');
+  return nativeEmptyTrigger || hasOutsideCloseAction(hide);
 }
 
 /** Selects the override before evaluating the chosen producer. Direct title zero takes priority. */

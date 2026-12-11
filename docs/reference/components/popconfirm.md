@@ -266,5 +266,6 @@ as well as hover, focus, context menu, and independent action props.
 Hovering, tapping, or selecting from a portaled list opened by its
 content keeps Popconfirm open, including when `unique={true}` uses the
 shared panel. A touch dismissal allowed by the configured actions
-issues one close request.
+issues one close request. Canceling an outside touch suppresses the request.
 [Pointer measurements](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json) · [Touch measurements](../../../tests/reference/ant-design-overlay-touch-portal-observation.json)
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)

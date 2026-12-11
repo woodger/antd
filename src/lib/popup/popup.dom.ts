@@ -131,6 +131,38 @@ export function watchPortaledPopupLeave(surface: HTMLElement, root: Node, onLeav
   return watchPopupMouseLeave(surface, root, ownsTarget, leavePortal, { ignoreTouch: true });
 }
 
+/** Restores outside requests when native range or tooltip handling consumes mousedown. */
+export function isNativeOutsidePress(event: PointerEvent): boolean {
+  if (!event.isTrusted) {
+    return false;
+  }
+
+  const target = event.composedPath()[0];
+  if (!(target instanceof Element)) {
+    return false;
+  }
+
+  const surface = target.closest('[popover], [data-ant-slider-range]');
+  if (surface?.hasAttribute('data-ant-tooltip')) {
+    // A completed touch still clicks the tooltip even though its pointerdown preserves focus.
+    return event.pointerType === 'touch'
+      ? event.type === 'click'
+      : event.type === 'pointerdown' && event.isPrimary;
+  }
+
+  if (!surface?.hasAttribute('data-ant-slider-range')
+    || event.type !== 'pointerdown' || !event.isPrimary) {
+    return false;
+  }
+
+  if (target instanceof HTMLInputElement && target.classList.contains('slider-range-input')) {
+    // Thumb touches use the trigger's own action. The rail has no Tooltip trigger.
+    return event.pointerType !== 'touch' && !target.disabled;
+  }
+
+  return true;
+}
+
 // Starts measurement and returns one handle for popup updates and cleanup.
 export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   trigger?: Element;
@@ -152,7 +184,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   mask?: boolean;
   maskClosable?: boolean;
   outsideEvents?: 'pointer' | 'mouse';
-  /** Replaces a compatibility mousedown suppressed by a native control. */
+  /** Replaces a compatibility mousedown suppressed by the native press surface. */
   outsidePointerPress?: (event: PointerEvent) => boolean;
   /** Takes into account the associated surfaces taken from the DOM popup individual portal. */
   isRelatedTarget?: (target: Node) => boolean;
@@ -524,6 +556,13 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     if (options.outsideEvents === 'mouse') handleOutside(event);
   }
 
+  // A focus-preserving popup can suppress mousedown and still receive a completed touch click.
+  function handleOutsideClick(event: PointerEvent) {
+    if (shown && options.outsideEvents === 'mouse' && options.outsidePointerPress?.(event)) {
+      handleOutside(event);
+    }
+  }
+
   // Allows the editor to save focus when clicking in popup.
   function preserveFocus(event: PointerEvent) {
     if (typeof options.preserveFocus !== 'function' || options.preserveFocus(event))
@@ -536,6 +575,9 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   document.addEventListener('pointerdown', handlePointerdown, true);
   view.addEventListener('mousedown', handleMousedown, true);
   view.addEventListener('contextmenu', handleMousedown, true);
+  if ('outsidePointerPress' in options) {
+    view.addEventListener('click', handleOutsideClick, true);
+  }
   if (options.preserveFocus !== false)
     popup.addEventListener('pointerdown', preserveFocus);
 
@@ -549,6 +591,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     document.removeEventListener('pointerdown', handlePointerdown, true);
     view.removeEventListener('mousedown', handleMousedown, true);
     view.removeEventListener('contextmenu', handleMousedown, true);
+    view.removeEventListener('click', handleOutsideClick, true);
     popup.removeEventListener('pointerdown', preserveFocus);
     releasePopupClick();
     // The surface remains open if a new owner has already joined it.
