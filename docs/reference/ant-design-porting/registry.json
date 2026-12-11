@@ -6588,6 +6588,22 @@
           "note": "The eight Trigger callbacks forwarded by Ant Design 6.6.8 through rc-tabs and rc-dropdown are delivered with the More button as currentTarget. Two UMD captures cover event order, descendant targets, the button and panel boundary, listener replacement, and synchronous removal. Svelte delivers the native blur during removal of a focused button, which React suppresses. The click still reaches the original listener and no visibility request outlives the removed button. Strict hydration retains the server button."
         },
         {
+          "id": "more-keyboard-live-options",
+          "title": "Keyboard selection of current Tabs More options",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tabs/TabsOverflow.svelte",
+            "tests/browser/fixtures/TabsMoreSelectionFixture.svelte",
+            "tests/browser/fixtures/ant-design-tabs-more-selection-capture.mjs",
+            "tests/browser/tabs/tabs-more-selection-driver.ts",
+            "tests/browser/tabs/tabs-more-selection.spec.ts",
+            "tests/reference/ant-design-tabs-more-selection-reference.json",
+            "docs/reference/components/tabs.md"
+          ],
+          "note": "Two matching captures of Ant Design 6.6.8 with rc-tabs 1.13.0 show that Enter or Space can publish the old highlighted key after resize, removal, or disabling. The original highlight also returns after reinsertion, re-enabling, or when More disappears and returns. Svelte clears the highlight and ARIA selection when the option leaves the enabled overflow list. The next arrow key navigates the current list. Valid highlights survive changes to labels and order. The ten profiles include touch opening, native focus when all tabs fit, and keyboard selection without option DOM after popupRender replaces the listbox. Valid selection retains the native MouseEvent and callback order."
+        },
+        {
           "id": "delegated-animation-suffix",
           "title": "Named Dropdown animation suffix and precedence",
           "state": "supported",

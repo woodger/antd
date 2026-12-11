@@ -439,6 +439,15 @@ subtype. Close calls only `onEdit` and keeps the list open.
 The owner updates items. Escape closes a nested surface
 first, then More, then the enclosing Modal.
 
+More clears its keyboard highlight when the tab becomes visible in the header,
+is removed, or is disabled. If the tab returns to More, Enter and Space on the
+More button require a fresh choice with the arrow keys. Renaming or reordering
+an enabled tab that stays in More preserves the highlight by key. This also
+applies when `popupRender` replaces the listbox. Ant Design 6.6.8 retains the old
+key and can publish a selection after the tab becomes ineligible.
+[React traces](../../../tests/reference/ant-design-tabs-more-selection-reference.json) ·
+[Browser tests](../../../tests/browser/tabs/tabs-more-selection.spec.ts)
+
 `more.icon` overrides legacy `moreIcon`, including `null`,
 `false`, 0, and the empty string. When both are omitted,
 the upstream EllipsisOutlined is used. Explicit

@@ -256,8 +256,8 @@
   let initialStyleElement: HTMLDivElement | undefined;
   let matchWidth = $derived(more && Object.hasOwn(more, 'minOverlayWidthMatchTrigger')
     ? Boolean(more.minOverlayWidthMatchTrigger) : !alignPoint);
-  let selectedId = $derived(selectedKey !== null && items.some(item => item.key === selectedKey)
-    ? optionId(selectedKey) : undefined);
+  const keyboardItem = $derived(items.find(item => item.key === selectedKey && !item.disabled));
+  const selectedId = $derived(keyboardItem ? optionId(keyboardItem.key) : undefined);
 
   $effect(() => {
     mobileDevice = isTabsMobileDevice(window.navigator.userAgent);
@@ -434,6 +434,13 @@
   });
 
   $effect.pre(() => {
+    // An option that returns to the enabled overflow list needs a fresh keyboard selection.
+    if (selectedKey !== null && (!open || !keyboardItem)) {
+      selectedKey = null;
+    }
+  });
+
+  $effect.pre(() => {
     const focused = popup ? getPopupActiveElement(popup) : button?.ownerDocument.activeElement;
     const canShow = available;
     const current = items;
@@ -448,7 +455,6 @@
       repairFocus = true;
     }
     if (!open) {
-      selectedKey = null;
       focusAttempted = false;
     }
   });
@@ -688,9 +694,8 @@
   });
 
   $effect(() => {
-    const key = selectedKey;
     const id = selectedId;
-    if (key !== null && id && list) {
+    if (id && list) {
       const item = Array.from(list.querySelectorAll<HTMLElement>('[id]'))
         .find(element => element.id === id);
       if (item) untrack(() => item.scrollIntoView(false));
@@ -1076,9 +1081,10 @@
         focusOption(menuKey ?? getTabsNavigationKey(items, undefined, 'first'));
         event.preventDefault();
       }
-      else if (selectedKey !== null) {
-        const option = Array.from(list?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? [])
-          .find(element => element.dataset.tabsOverflowKey === selectedKey);
+      else if (keyboardItem) {
+        const key = keyboardItem.key;
+        const options = Array.from(list?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? []);
+        const option = options.find(element => element.dataset.tabsOverflowKey === key);
         // Public onTabClick still receives a MouseEvent, as with a normal native tab button.
         if (option) {
           keyboardClick = true;
@@ -1087,7 +1093,7 @@
         }
         else {
           const click = getTabsClickEvent(event, button);
-          if (click) onSelect(selectedKey, click);
+          if (click) onSelect(key, click);
         }
       }
     }
@@ -1159,13 +1165,13 @@
       <li role="presentation" data-ant-tabs-part="dropdown-menu-item" class={[
         `${dropdownPrefix}-menu-item`,
         item.disabled && `${dropdownPrefix}-menu-item-disabled`,
-        selectedKey === item.key && `${dropdownPrefix}-menu-item-selected`
+        keyboardItem?.key === item.key && `${dropdownPrefix}-menu-item-selected`
       ]} onpointerenter={event => {
         if (!item.disabled && event.pointerType !== 'touch') menuKey = item.key;
       }}>
         <button type="button" role="option" id={optionId(item.key)}
           data-tabs-overflow-key={item.key} aria-controls={panelId(item.key)}
-          aria-selected={selectedKey === item.key} aria-disabled={item.disabled || undefined}
+          aria-selected={keyboardItem?.key === item.key} aria-disabled={item.disabled || undefined}
           disabled={item.disabled} tabindex="-1" data-ant-tabs-part="dropdown-menu-option"
           class={`${dropdownPrefix}-menu-option`}
           onfocus={() => menuKey = item.key}
