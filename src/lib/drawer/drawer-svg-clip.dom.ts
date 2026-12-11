@@ -23,6 +23,7 @@ interface ClipTarget {
 interface ClipGeometry {
   node: SVGGeometryElement;
   matrix: DOMMatrix;
+  rectangle?: DrawerClipBox;
   evenOdd: boolean;
   targets: readonly ClipTarget[];
 }
@@ -142,7 +143,7 @@ export function createDrawerSVGClipReader(view: DrawerWindow) {
 
     /** Projects the raw shape and intersects clips on both the source geometry and its use. */
     function readOutline(shape: ClipGeometry): DrawerClipOutline | undefined {
-      const contours = readContours(view, shape.node, point => mapPoint(shape.matrix, point));
+      const contours = readContours(view, shape);
       if (!contours) return;
 
       const projected = projectContours(contours, project);
@@ -153,7 +154,9 @@ export function createDrawerSVGClipReader(view: DrawerWindow) {
         const value = view.getComputedStyle(element).clipPath;
         if (value === 'none') continue;
 
-        const nested = readNestedClip(element, value, { box: geometryBounds(element), matrix });
+        const box = element === shape.node && shape.rectangle
+          ? shape.rectangle : geometryBounds(element);
+        const nested = readNestedClip(element, value, { box, matrix });
         if (nested === undefined) return;
         if (nested) clips.push(nested);
       }
@@ -227,8 +230,9 @@ function projectContours(contours: readonly (readonly PopupPlanePoint[])[], proj
 }
 
 /** Preserves browser clipping for a silhouette contained in the native affine rectangle. */
-function isWithinBorder({ node, matrix }: ClipGeometry, border: DrawerClipBox) {
-  return drawerClipCorners(geometryBounds(node)).map(point => mapPoint(matrix, point)).every(point =>
+function isWithinBorder({ node, matrix, rectangle }: ClipGeometry, border: DrawerClipBox) {
+  const corners = drawerClipCorners(rectangle ?? geometryBounds(node));
+  return corners.map(point => mapPoint(matrix, point)).every(point =>
     point.x >= border.left && point.x <= border.right
     && point.y >= border.top && point.y <= border.bottom);
 }
@@ -374,13 +378,59 @@ function readUseGeometry(
   const y = readSVGLength(style.getPropertyValue('y'), viewport && viewport.bottom - viewport.top);
   if (x === undefined || y === undefined) return;
 
-  const instance = matrix.translate(x, y).multiply(owner.inverse()).multiply(measured);
+  const useOffset = new view.DOMMatrix([1, 0, 0, 1, x, y]);
+  const sourceToUse = useOffset.multiply(owner.inverse()).multiply(measured);
+  const instance = matrix.multiply(sourceToUse);
+  const rectangle = source instanceof view.SVGRectElement
+    ? readInstanceRectangle(use, sourceStyle, sourceToUse) : undefined;
   const rule = instanceStyle(source, sourceStyle, parentStyle, style, 'clip-rule');
   return {
     node: source,
     matrix: instance,
+    rectangle,
     evenOdd: rule === 'evenodd',
     targets: [{ element: source, matrix: instance }, { element: use, matrix }]
+  };
+}
+
+/** Recovers the rectangle's used dimensions from the browser's bounds in the use's coordinate space. */
+function readInstanceRectangle(
+  use: SVGUseElement,
+  sourceStyle: CSSStyleDeclaration,
+  sourceToUse: DOMMatrix
+) {
+  const radii = ['rx', 'ry'].map(name => sourceStyle.getPropertyValue(name));
+  if (radii.some(value => value !== 'auto' && Number.parseFloat(value) !== 0)) {
+    return;
+  }
+
+  // Both rectangle edges contribute to the measured width and height regardless of direction.
+  const a = Math.abs(sourceToUse.a);
+  const b = Math.abs(sourceToUse.b);
+  const c = Math.abs(sourceToUse.c);
+  const d = Math.abs(sourceToUse.d);
+  const determinant = a * d - b * c;
+  // A bounding box cannot distinguish the two sides when their absolute projections coincide.
+  if (Math.abs(determinant) <= Math.max(a * d, b * c) * 1e-7) {
+    return;
+  }
+
+  const bounds = use.getBBox();
+  const width = (d * bounds.width - c * bounds.height) / determinant;
+  const height = (a * bounds.height - b * bounds.width) / determinant;
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width < 0 || height < 0) {
+    return;
+  }
+
+  const center = mapPoint(sourceToUse.inverse(), {
+    x: bounds.x + bounds.width / 2,
+    y: bounds.y + bounds.height / 2
+  });
+  return {
+    left: center.x - width / 2,
+    top: center.y - height / 2,
+    right: center.x + width / 2,
+    bottom: center.y + height / 2
   };
 }
 
@@ -437,11 +487,13 @@ function mapPoint({ a, b, c, d, e, f }: DOMMatrix, { x, y }: PopupPlanePoint) {
 }
 
 /** Retains exact polygon vertices and samples native curves and compound paths. */
-function readContours(
-  view: DrawerWindow,
-  node: SVGGeometryElement,
-  transform: (point: PopupPlanePoint) => PopupPlanePoint
-) {
+function readContours(view: DrawerWindow, { node, matrix, rectangle }: ClipGeometry) {
+  const transform = (point: PopupPlanePoint) => mapPoint(matrix, point);
+  if (rectangle) {
+    if (rectangle.right <= rectangle.left || rectangle.bottom <= rectangle.top) return [];
+    return [drawerClipCorners(rectangle).map(transform)];
+  }
+
   if (node instanceof view.SVGPolygonElement || node instanceof view.SVGPolylineElement) {
     const vertices = node.animatedPoints;
     if (vertices.numberOfItems < 3) return [];

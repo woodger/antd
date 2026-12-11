@@ -361,11 +361,17 @@ its siblings available for the union. The reference box is resolved at
 each link, including nested CSS basic shapes with an SVG fill box. Edits to
 an SVG definition update the mask and panel while the same modal stays open.
 
+For an unrounded rectangle reused through SVG `<use>`, Drawer measures its used
+bounds after the instance's CSS variables resolve. When the transform lets
+Drawer recover both sides from those bounds, the outline and its reference box
+follow changes to the instance as well as to the definition.
+[React measurements of SVG instances](../../../tests/reference/ant-design-drawer-svg-instance-reference.json)
+
 For resources whose outlines are opaque to the Drawer, the browser applies
 the SVG clip when an affine mapping is available. A URL requiring projected
 text outlines or geometry from an external file can still leave the Drawer
-painted outside the author's clip. A reused shape whose geometry changes
-when it inherits the instance's CSS variables can also project differently.
+painted outside the author's clip. Variable corner radii require the instance's
+outline in addition to its bounds.
 [CSS masking and clipping](https://www.w3.org/TR/css-masking-1/#clipping-paths) ·
 [React measurements](../../../tests/reference/ant-design-drawer-ancestor-clip-reference.json) ·
 [Browser comparison](../../../tests/browser/drawer/drawer-ancestor-clip.spec.ts)

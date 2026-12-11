@@ -33045,9 +33045,12 @@
           "evidence": [
             "docs/reference/components/drawer.md",
             "src/lib/drawer/drawer-ancestor-clip.dom.ts",
-            "src/lib/drawer/drawer-svg-clip.dom.ts"
+            "src/lib/drawer/drawer-svg-clip.dom.ts",
+            "tests/browser/fixtures/ant-design-drawer-svg-instance-capture.mjs",
+            "tests/reference/ant-design-drawer-svg-instance-reference.json",
+            "tests/browser/drawer/drawer-ancestor-clip.spec.ts"
           ],
-          "note": "The browser still resolves authored SVG clips in affine planes. Two matching captures reuse the ancestor-svg-perspective layout with a userSpaceOnUse text clip at (97, 210), font size 150px, text Drawer. The React mask excludes (234, 247), where the native mask is still hit. A reused rectangle at y=.14 with height .56 resolves its x and width from CSS variables. The SVG use overrides those variables from .10px and .40px to .40px and .30px. The React mask excludes (315, 233) and covers (480, 238); native hit testing is reversed at those points. SVG text, instance-specific geometry and external outlines remain opaque to the projection."
+          "note": "The browser still resolves authored SVG clips in affine planes. Two matching captures reuse the ancestor-svg-perspective layout with a userSpaceOnUse text clip at (97, 210), font size 150px, text Drawer. The React mask excludes (234, 247), where the native mask is still hit. Two matching captures verify unrounded rectangles whose SVG use changes x and width through CSS variables, including a rotated referenced rectangle with an instance offset. Svelte reads the used bounds and recovers the outline in the referenced coordinate space. Both clips match the reference at seven points each before and after a live variable update. Paint and pointer dismissal follow the updated mask while the editor retains its node, draft, selection, and focus. SVG text, instance outlines that cannot be inferred from rectangular bounds, and external outlines remain opaque to the projection."
         },
         {
           "id": "component-theme",

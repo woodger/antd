@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Honor the measured geometry of reused SVG rectangles in projected Drawer clips.
 - Describe focused Rate stars with custom tooltip styles and honor controlled
   `open` for direct bodies without a title.
 - Clear Tooltip's stored local visibility when a trigger tries to open it without content.

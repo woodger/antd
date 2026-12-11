@@ -2,8 +2,11 @@ import type { Page } from '@playwright/test';
 import reference from '../../reference/ant-design-drawer-ancestor-clip-reference.json' with {
   type: 'json'
 };
+import svgInstanceReference from '../../reference/ant-design-drawer-svg-instance-reference.json' with {
+  type: 'json'
+};
 import { readDrawerPortalGeometry } from '../drawer-portal-metrics';
-import { drawerAncestorClipCases } from '../fixtures/drawer-ancestor-clip-cases';
+import { drawerAncestorClipCases, updateDrawerSVGInstance } from '../fixtures/drawer-ancestor-clip-cases';
 import { drawerPortalViewport } from '../fixtures/drawer-portal-cases';
 import { expect, test } from '../test';
 
@@ -62,7 +65,8 @@ test.use({ viewport: drawerPortalViewport, locale: 'en-US' });
 
 for (const sample of drawerAncestorClipCases) {
   test(`Drawer matches the React clip-path for ${sample.name}`, async ({ page }) => {
-    const expected = reference.cases.find(entry => entry.name === sample.name);
+    const expected = reference.cases.find(entry => entry.name === sample.name)
+      ?? svgInstanceReference.cases.find(entry => entry.name === sample.name);
     if (!expected) throw new Error(`Missing Drawer clip-path measurements for ${sample.name}`);
     await open(page, sample.name);
 
@@ -78,6 +82,40 @@ for (const sample of drawerAncestorClipCases) {
     await page.keyboard.press('Escape');
 
     await expect(page.locator(dialog)).toHaveCount(0);
+    await expect(page.getByRole('button', { name: opener })).toBeFocused();
+  });
+}
+
+for (const expected of svgInstanceReference.cases) {
+  test(`Drawer repaints a changed SVG instance while open for ${expected.name}`, async ({ page }) => {
+    const sample = drawerAncestorClipCases.find(entry => entry.name === expected.name);
+    if (!sample) throw new Error(`Missing Drawer fixture for ${expected.name}`);
+    await open(page, sample.name);
+    await page.addStyleTag({ content: solidDrawerPaint });
+    await expectHits(page, sample.points, expected.hits);
+
+    const modal = page.locator(dialog);
+    const original = await modal.elementHandle();
+    const draft = page.getByRole('textbox', { name: 'Drawer draft' });
+    await draft.fill('Draft through the SVG instance update');
+    await draft.evaluate((node: HTMLInputElement) => node.setSelectionRange(0, 5));
+    const paintPoint = sample.points[0];
+    expect(await sampleColors(page, [paintPoint])).toEqual([backgroundPaint]);
+
+    await page.locator('#drawer-portal-use').evaluate(updateDrawerSVGInstance);
+
+    await expectHits(page, sample.points, expected.updatedHits);
+    expect(await sampleColors(page, [paintPoint])).toEqual([maskPaint]);
+    expect(await modal.evaluate((node, old) => node === old, original)).toBe(true);
+    await expect(draft).toBeFocused();
+    await expect(draft).toHaveValue('Draft through the SVG instance update');
+    expect(await draft.evaluate((node: HTMLInputElement) => [
+      node.selectionStart, node.selectionEnd
+    ])).toEqual([0, 5]);
+
+    await page.mouse.click(...paintPoint);
+
+    await expect(modal).toHaveCount(0);
     await expect(page.getByRole('button', { name: opener })).toBeFocused();
   });
 }

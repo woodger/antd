@@ -47,6 +47,23 @@ const reusedWindingDefinition = '<svg width="180" height="80" viewBox="0 0 2 1" 
   + '<use href="#drawer-portal-shape" x="7%" y="10%"/>'
   + '</clipPath></defs></svg>';
 
+/** Uses the same rectangular definition with different CSS geometry on its instance. */
+function instanceRectDefinition(transform: string, translation = '') {
+  return '<svg width="180" height="80" viewBox="0 0 2 1" aria-hidden="true" '
+    + 'style="position:absolute;pointer-events:none;--rect-x:.10px;--rect-width:.40px"><defs>'
+    + '<rect id="drawer-portal-shape" y=".14" height=".56" '
+    + `transform="${transform}" style="x:var(--rect-x);width:var(--rect-width)"/>`
+    + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox">'
+    + `<use href="#drawer-portal-shape" id="drawer-portal-use" ${translation} `
+    + 'style="--rect-x:.40px;--rect-width:.30px"/></clipPath></defs></svg>';
+}
+
+/** Changes the instance without editing or replacing its referenced rectangle. */
+export function updateDrawerSVGInstance(node: SVGUseElement) {
+  node.style.setProperty('--rect-x', '.17px');
+  node.style.setProperty('--rect-width', '.31px');
+}
+
 const nestedChildDefinition = '<svg width="0" height="0" aria-hidden="true"><defs>'
   + '<clipPath id="drawer-portal-child" clipPathUnits="objectBoundingBox">'
   + '<rect x=".28" y=".10" width=".42" height=".63"/></clipPath>'
@@ -266,6 +283,26 @@ export const drawerAncestorClipCases: readonly DrawerAncestorClipCase[] = [
     svgClip: clippedUseDefinition,
     size: 238,
     points: [[305, 230], [378, 253], [520, 240], [543, 253], [545, 313], [595, 305], [636, 245]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('translate(0 0)'),
+    size: 238,
+    points: [[315, 233], [370, 240], [420, 243], [480, 238], [535, 245], [550, 310], [615, 265]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect-rotated',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('rotate(18 .50 .42)', 'x=".05" y=".02"'),
+    size: 238,
+    points: [[315, 233], [370, 240], [420, 243], [480, 238], [535, 245], [550, 310], [615, 265]]
   },
   {
     name: 'ancestor-perspective-inset',
