@@ -1,12 +1,12 @@
 // Measures an ancestor's border coordinate space without changing how it positions descendants.
 import { getPopupBoxEdges } from '../popup/popup-geometry.dom';
 import { getPopupPlaneProjection } from '../popup/popup-plane.engine';
-import { drawerClipArea, fitDrawerClipBox } from './drawer-overflow.engine';
+import { dialogClipArea, fitDialogClipBox } from './dialog-overflow.engine';
 
-export type DrawerWindow = NonNullable<Document['defaultView']>;
+export type DialogWindow = NonNullable<Document['defaultView']>;
 
 /** Reads the used border size without rounding fractional edges to offsetWidth. */
-export function getDrawerBorderBox(node: HTMLElement, css: CSSStyleDeclaration) {
+export function getDialogBorderBox(node: HTMLElement, css: CSSStyleDeclaration) {
   const width = Number.parseFloat(css.width);
   const height = Number.parseFloat(css.height);
   const borderBox = css.boxSizing === 'border-box';
@@ -21,7 +21,7 @@ export function getDrawerBorderBox(node: HTMLElement, css: CSSStyleDeclaration) 
 }
 
 /** Follows slots and shadow hosts so clips apply to rendered descendants. */
-export function drawerLayoutParent(node: Element, view: DrawerWindow) {
+export function dialogLayoutParent(node: Element, view: DialogWindow) {
   if (node.assignedSlot || node.parentElement) return node.assignedSlot ?? node.parentElement;
 
   const root = node.getRootNode();
@@ -29,18 +29,18 @@ export function drawerLayoutParent(node: Element, view: DrawerWindow) {
 }
 
 /** Marks boxes that need a projected plane rather than an axis-aligned bounding box. */
-export function drawerHasTransform(css: CSSStyleDeclaration) {
+export function dialogHasTransform(css: CSSStyleDeclaration) {
   return [css.transform, css.rotate, css.scale, css.perspective, css.offsetPath]
     .some(value => value && value !== 'none');
 }
 
 /** Converts CSS coordinates of the viewport-sized top-layer surface to screen pixels. */
-export function drawerScreenPlane(plane: readonly number[], zoom: number) {
+export function dialogScreenPlane(plane: readonly number[], zoom: number) {
   return plane.map((value, index) => index % 4 < 2 ? value * zoom : value);
 }
 
 /** Measures the origin, axes and perspective of CSS boxes using a shared set of probes. */
-export function createDrawerClipPlaneReader(document: Document) {
+export function createDialogClipPlaneReader(document: Document) {
   const markers = [
     createMarker(0, 0),
     createMarker(1, 0),
@@ -61,7 +61,7 @@ export function createDrawerClipPlaneReader(document: Document) {
 
   /** Reads an axis-aligned box directly and samples other boxes in their local axes. */
   function read(node: HTMLElement, css: CSSStyleDeclaration, transformed: boolean) {
-    const { width, height } = getDrawerBorderBox(node, css);
+    const { width, height } = getDialogBorderBox(node, css);
     if (!(width > 0 && height > 0)) return { width, height };
 
     const bounds = node.getBoundingClientRect();
@@ -76,7 +76,7 @@ export function createDrawerClipPlaneReader(document: Document) {
     }
 
     const sampled = sample(node);
-    const origin = sampled && fitDrawerClipBox(sampled, bounds, width, height);
+    const origin = sampled && fitDialogClipBox(sampled, bounds, width, height);
     if (!sampled || !origin) return { width, height };
 
     const { x, y } = origin;
@@ -100,7 +100,7 @@ export function createDrawerClipPlaneReader(document: Document) {
         const { x, y } = marker.getBoundingClientRect();
         return { x, y };
       });
-      if (!drawerClipArea([a, b, c, d])) return;
+      if (!dialogClipArea([a, b, c, d])) return;
 
       return getPopupPlaneProjection([a, b, c, d], unit);
     }

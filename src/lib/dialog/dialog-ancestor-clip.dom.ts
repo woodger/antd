@@ -1,25 +1,25 @@
 // Reconstructs explicit clips on the CSS ancestors that the native top layer bypasses.
 import type { PopupPlanePoint } from '../popup/popup-plane.engine';
 import {
-  drawerHasTransform,
-  drawerLayoutParent,
-  type createDrawerClipPlaneReader,
-  type DrawerWindow
-} from './drawer-clip-plane.dom';
-import { createDrawerClipShapeReader } from './drawer-clip-shape.dom';
+  dialogHasTransform,
+  dialogLayoutParent,
+  type createDialogClipPlaneReader,
+  type DialogWindow
+} from './dialog-clip-plane.dom';
+import { createDialogClipShapeReader } from './dialog-clip-shape.dom';
 import {
-  drawerCSSClipLayer,
-  readDrawerAuthoredClip,
-  type DrawerClipLayer
-} from './drawer-clip-style.dom';
+  dialogCSSClipLayer,
+  readDialogAuthoredClip,
+  type DialogClipLayer
+} from './dialog-clip-style.dom';
 import {
-  drawerClipBounds,
-  drawerClipCorners,
-  projectDrawerClipPoint,
-  unprojectDrawerClipPoint,
-  type DrawerClipBox
-} from './drawer-overflow.engine';
-import { createDrawerSVGClipReader, findDrawerSVGClip } from './drawer-svg-clip.dom';
+  dialogClipBounds,
+  dialogClipCorners,
+  projectDialogClipPoint,
+  unprojectDialogClipPoint,
+  type DialogClipBox
+} from './dialog-overflow.engine';
+import { createDialogSVGClipReader, findDialogSVGClip } from './dialog-svg-clip.dom';
 
 interface AncestorClip {
   node: HTMLElement;
@@ -28,9 +28,9 @@ interface AncestorClip {
 }
 
 /** Finds clips on actual ancestors, including boxes outside the positioning chain. */
-export function findDrawerAncestorClips(dialog: HTMLElement, view: DrawerWindow): AncestorClip[] {
+export function findDialogAncestorClips(dialog: HTMLElement, view: DialogWindow): AncestorClip[] {
   const parents: { node: Element; style: CSSStyleDeclaration; }[] = [];
-  for (let node = drawerLayoutParent(dialog, view); node; node = drawerLayoutParent(node, view)) {
+  for (let node = dialogLayoutParent(dialog, view); node; node = dialogLayoutParent(node, view)) {
     const style = view.getComputedStyle(node);
     if (style.display !== 'contents') parents.push({ node, style });
     if (node.matches(':modal')) break;
@@ -39,7 +39,7 @@ export function findDrawerAncestorClips(dialog: HTMLElement, view: DrawerWindow)
   const clips: AncestorClip[] = [];
   let transformed = false;
   for (const { node, style } of parents.reverse()) {
-    transformed ||= drawerHasTransform(style);
+    transformed ||= dialogHasTransform(style);
     if (node instanceof view.HTMLElement && style.clipPath && style.clipPath !== 'none') {
       clips.push({ node, style, transformed });
     }
@@ -48,21 +48,21 @@ export function findDrawerAncestorClips(dialog: HTMLElement, view: DrawerWindow)
 }
 
 /** Composes positioning planes while letting the browser resolve affine CSS and SVG shapes. */
-export function createDrawerAncestorClipReader(
-  view: DrawerWindow,
-  readPlane: ReturnType<typeof createDrawerClipPlaneReader>
+export function createDialogAncestorClipReader(
+  view: DialogWindow,
+  readPlane: ReturnType<typeof createDialogClipPlaneReader>
 ) {
-  const readSVGClip = createDrawerSVGClipReader(view);
-  let readShape: ReturnType<typeof createDrawerClipShapeReader> | undefined;
+  const readSVGClip = createDialogSVGClipReader(view);
+  let readShape: ReturnType<typeof createDialogClipShapeReader> | undefined;
   const outlines = new WeakMap<HTMLElement, {
     key: string;
-    outline: ReturnType<ReturnType<typeof createDrawerClipShapeReader>>;
+    outline: ReturnType<ReturnType<typeof createDialogClipShapeReader>>;
   }>();
   return read;
 
   /** Returns each ancestor clip in dialog coordinates for intersection at paint time. */
   function read(ancestors: readonly AncestorClip[], dialogPlane: readonly number[]) {
-    const layers: DrawerClipLayer[] = [];
+    const layers: DialogClipLayer[] = [];
     for (const ancestor of ancestors) {
       const layer = readLayer(ancestor, dialogPlane);
       if (layer) layers.push(layer);
@@ -74,12 +74,12 @@ export function createDrawerAncestorClipReader(
   function readLayer(
     { node, style, transformed }: AncestorClip,
     dialogPlane: readonly number[]
-  ): DrawerClipLayer | undefined {
+  ): DialogClipLayer | undefined {
     const { width, height, plane } = readPlane(node, style, transformed);
     if (!plane) return;
     const sourcePlane = plane;
 
-    const clip = readDrawerAuthoredClip(view, style, width, height);
+    const clip = readDialogAuthoredClip(view, style, width, height);
     if (!clip) return;
 
     if ('points' in clip) {
@@ -93,8 +93,8 @@ export function createDrawerAncestorClipReader(
     if ('url' in clip) return readSVG(clip);
 
     if (affine) {
-      const extent = getDrawerClipCoverage(node.ownerDocument, sourcePlane) ?? border;
-      return drawerCSSClipLayer(clip, border, extent, affine);
+      const extent = getDialogClipCoverage(node.ownerDocument, sourcePlane) ?? border;
+      return dialogCSSClipLayer(clip, border, extent, affine);
     }
 
     const { reference, shape } = clip;
@@ -115,36 +115,36 @@ export function createDrawerAncestorClipReader(
 
     /** Maps a point from the ancestor's border through the screen into the dialog. */
     function project(point: PopupPlanePoint) {
-      const screen = projectDrawerClipPoint(sourcePlane, point);
-      if (screen) return unprojectDrawerClipPoint(dialogPlane, screen);
+      const screen = projectDialogClipPoint(sourcePlane, point);
+      if (screen) return unprojectDialogClipPoint(dialogPlane, screen);
     }
 
     /** Keeps native SVG clipping where possible and maps local outlines across CSS planes. */
-    function readSVG(clip: { url: string; }): DrawerClipLayer | undefined {
-      const resource = findDrawerSVGClip(node, view, clip.url);
+    function readSVG(clip: { url: string; }): DialogClipLayer | undefined {
+      const resource = findDialogSVGClip(node, view, clip.url);
       if (affine && resource
         && resource.clipPathUnits.baseVal === view.SVGUnitTypes.SVG_UNIT_TYPE_USERSPACEONUSE) {
-        const extent = getDrawerClipCoverage(node.ownerDocument, sourcePlane) ?? border;
-        return drawerCSSClipLayer(clip, extent, extent, affine);
+        const extent = getDialogClipCoverage(node.ownerDocument, sourcePlane) ?? border;
+        return dialogCSSClipLayer(clip, extent, extent, affine);
       }
 
       const geometry = resource && readSVGClip(resource, border, project, Boolean(affine));
       if (geometry) return geometry;
 
       // An opaque URL can be delegated to an affine SVG element in the browser.
-      if (affine) return drawerCSSClipLayer(clip, border, border, affine);
+      if (affine) return dialogCSSClipLayer(clip, border, border, affine);
     }
   }
 
   /** Reuses contours across container movements that do not change a shape's used size. */
-  function readOutline(node: HTMLElement, shape: string, reference: DrawerClipBox) {
+  function readOutline(node: HTMLElement, shape: string, reference: DialogClipBox) {
     const width = reference.right - reference.left;
     const height = reference.bottom - reference.top;
     const key = `${width}:${height}:${shape}`;
     const previous = outlines.get(node);
     if (previous?.key === key) return previous.outline;
 
-    readShape ??= createDrawerClipShapeReader(node.ownerDocument);
+    readShape ??= createDialogClipShapeReader(node.ownerDocument);
     const outline = readShape(shape, width, height);
     outlines.set(node, { key, outline });
     return outline;
@@ -153,10 +153,10 @@ export function createDrawerAncestorClipReader(
 
 /** Tests whether both CSS planes share an affine mapping across the original reference box. */
 function readAffine(
-  box: DrawerClipBox,
+  box: DialogClipBox,
   project: (point: PopupPlanePoint) => PopupPlanePoint | undefined
 ) {
-  const [a, b, c, d] = drawerClipCorners(box).map(project);
+  const [a, b, c, d] = dialogClipCorners(box).map(project);
   if (!a || !b || !c || !d) return;
 
   // Ignore the fractional-pixel noise of CSS layout markers on the same plane.
@@ -174,13 +174,13 @@ function readAffine(
 }
 
 /** Bounds the viewport in the source plane so native shapes can extend beyond their box. */
-export function getDrawerClipCoverage(document: Document, plane: readonly number[]) {
-  const corners = drawerClipCorners({
+export function getDialogClipCoverage(document: Document, plane: readonly number[]) {
+  const corners = dialogClipCorners({
     left: 0,
     top: 0,
     right: document.documentElement.clientWidth,
     bottom: document.documentElement.clientHeight
   });
-  const local = corners.map(point => unprojectDrawerClipPoint(plane, point));
-  if (local.every(point => point !== undefined)) return drawerClipBounds(local);
+  const local = corners.map(point => unprojectDialogClipPoint(plane, point));
+  if (local.every(point => point !== undefined)) return dialogClipBounds(local);
 }

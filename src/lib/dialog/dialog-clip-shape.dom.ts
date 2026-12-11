@@ -1,11 +1,11 @@
 // Reads basic-shape contours from the browser when perspective prevents using an SVG affine clip.
-import { sampleDrawerClipContours } from './drawer-overflow.engine';
+import { sampleDialogClipContours } from './dialog-overflow.engine';
 
 // A closed offset-path wraps at 100%, including paths with several contours.
 const pathEnd = 1 - 2 ** -24;
 
 /** Resolves percentages, curves and rounded corners using CSS motion path in an isolated box. */
-export function createDrawerClipShapeReader(document: Document) {
+export function createDialogClipShapeReader(document: Document) {
   const frame = document.createElement('div');
   frame.inert = true;
   frame.setAttribute('aria-hidden', 'true');
@@ -32,7 +32,7 @@ export function createDrawerClipShapeReader(document: Document) {
     document.documentElement.append(frame);
     try {
       const bounds = frame.getBoundingClientRect();
-      const contours = sampleDrawerClipContours(readAt, pathEnd);
+      const contours = sampleDialogClipContours(readAt, pathEnd);
       return {
         contours: scale === 1 ? contours : contours.map(points =>
           points.map(({ x, y }) => ({ x: x / scale, y: y / scale }))),

@@ -32985,9 +32985,9 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/drawer/drawer-layout.dom.ts",
-            "src/lib/drawer/drawer-overflow.dom.ts",
-            "src/lib/drawer/drawer-overflow.engine.test.ts",
-            "src/lib/drawer/drawer-clip-style.dom.ts",
+            "src/lib/dialog/dialog-overflow.dom.ts",
+            "src/lib/dialog/dialog-overflow.engine.test.ts",
+            "src/lib/dialog/dialog-clip-style.dom.ts",
             "docs/reference/components/drawer.md",
             "tests/reference/ant-design-drawer-overflow-reference.json",
             "tests/browser/drawer/drawer-overflow.spec.ts"
@@ -33001,9 +33001,9 @@
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/drawer.md",
-            "src/lib/drawer/drawer-ancestor-clip.dom.ts",
-            "src/lib/drawer/drawer-clip-shape.dom.ts",
-            "src/lib/drawer/drawer-clip-style.dom.ts",
+            "src/lib/dialog/dialog-ancestor-clip.dom.ts",
+            "src/lib/dialog/dialog-clip-shape.dom.ts",
+            "src/lib/dialog/dialog-clip-style.dom.ts",
             "tests/reference/ant-design-drawer-ancestor-clip-reference.json",
             "tests/browser/drawer/drawer-ancestor-clip.spec.ts"
           ],
@@ -33016,8 +33016,8 @@
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/drawer.md",
-            "src/lib/drawer/drawer-ancestor-clip.dom.ts",
-            "src/lib/drawer/drawer-svg-clip.dom.ts",
+            "src/lib/dialog/dialog-ancestor-clip.dom.ts",
+            "src/lib/dialog/dialog-svg-clip.dom.ts",
             "tests/reference/ant-design-drawer-ancestor-clip-reference.json",
             "tests/browser/drawer/drawer-ancestor-clip.spec.ts"
           ],
@@ -33030,8 +33030,8 @@
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/drawer.md",
-            "src/lib/drawer/drawer-svg-clip.dom.ts",
-            "src/lib/drawer/drawer-clip-style.dom.ts",
+            "src/lib/dialog/dialog-svg-clip.dom.ts",
+            "src/lib/dialog/dialog-clip-style.dom.ts",
             "tests/reference/ant-design-drawer-ancestor-clip-reference.json",
             "tests/browser/drawer/drawer-ancestor-clip.spec.ts"
           ],
@@ -33044,8 +33044,8 @@
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/drawer.md",
-            "src/lib/drawer/drawer-ancestor-clip.dom.ts",
-            "src/lib/drawer/drawer-svg-clip.dom.ts",
+            "src/lib/dialog/dialog-ancestor-clip.dom.ts",
+            "src/lib/dialog/dialog-svg-clip.dom.ts",
             "tests/browser/fixtures/ant-design-drawer-svg-instance-capture.mjs",
             "tests/reference/ant-design-drawer-svg-instance-reference.json",
             "tests/browser/drawer/drawer-ancestor-clip.spec.ts"

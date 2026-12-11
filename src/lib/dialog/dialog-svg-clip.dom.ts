@@ -1,17 +1,17 @@
 // Resolves local SVG clipping trees in their target coordinate spaces before projection.
 import type { PopupPlanePoint } from '../popup/popup-plane.engine';
-import type { DrawerWindow } from './drawer-clip-plane.dom';
-import { createDrawerClipShapeReader } from './drawer-clip-shape.dom';
+import type { DialogWindow } from './dialog-clip-plane.dom';
+import { createDialogClipShapeReader } from './dialog-clip-shape.dom';
 import {
-  drawerClipCorners,
-  sampleDrawerClipContours,
-  type DrawerClipBox,
-  type DrawerClipOutline,
-  type DrawerClipOutlineGroup
-} from './drawer-overflow.engine';
+  dialogClipCorners,
+  sampleDialogClipContours,
+  type DialogClipBox,
+  type DialogClipOutline,
+  type DialogClipOutlineGroup
+} from './dialog-overflow.engine';
 
 interface ClipSpace {
-  box: DrawerClipBox;
+  box: DialogClipBox;
   matrix: DOMMatrix;
 }
 
@@ -23,7 +23,7 @@ interface ClipTarget {
 interface ClipGeometry {
   node: SVGGeometryElement;
   matrix: DOMMatrix;
-  rectangle?: DrawerClipBox;
+  rectangle?: DialogClipBox;
   evenOdd: boolean;
   targets: readonly ClipTarget[];
 }
@@ -32,7 +32,7 @@ type ProjectPoint = (point: PopupPlanePoint) => PopupPlanePoint | undefined;
 const geometryBox = /\b(?:border|padding|content|margin|fill|stroke|view)-box\b/;
 
 /** Resolves a computed SVG clip URL in the element's tree. */
-export function findDrawerSVGClip(node: Element, view: DrawerWindow, value: string) {
+export function findDialogSVGClip(node: Element, view: DialogWindow, value: string) {
   const reference = findFragment(node, view, clipURL(value));
   if (reference instanceof view.SVGClipPathElement) return reference;
   return reference === undefined ? undefined : null;
@@ -46,7 +46,7 @@ function clipURL(value: string) {
 }
 
 /** Keeps missing local references distinct from resources that require browser resolution. */
-function findFragment(node: Element, view: DrawerWindow, reference: string | undefined) {
+function findFragment(node: Element, view: DialogWindow, reference: string | undefined) {
   if (!reference) return;
   const id = readFragment(node, view, reference);
   if (id === undefined) return;
@@ -58,7 +58,7 @@ function findFragment(node: Element, view: DrawerWindow, reference: string | und
 }
 
 /** Resolves SVG href values under the applicable base without loading a resource. */
-function readFragment(node: Element, view: DrawerWindow, reference: string) {
+function readFragment(node: Element, view: DialogWindow, reference: string) {
   let fragment = reference;
   if (!fragment.startsWith('#')) {
     const source = parseURL(view, reference, node.baseURI);
@@ -79,7 +79,7 @@ function readFragment(node: Element, view: DrawerWindow, reference: string) {
 }
 
 /** Handles invalid or opaque SVG URL values at the reference boundary. */
-function parseURL(view: DrawerWindow, reference: string, base: string) {
+function parseURL(view: DialogWindow, reference: string, base: string) {
   try {
     const url = new view.URL(reference, base);
     return url;
@@ -90,19 +90,19 @@ function parseURL(view: DrawerWindow, reference: string, base: string) {
 }
 
 /** Projects local geometry while retaining each nested clip's reference box and scope. */
-export function createDrawerSVGClipReader(view: DrawerWindow) {
+export function createDialogSVGClipReader(view: DialogWindow) {
   const identity = new view.DOMMatrix();
-  let readShape: ReturnType<typeof createDrawerClipShapeReader> | undefined;
+  let readShape: ReturnType<typeof createDialogClipShapeReader> | undefined;
   const measuredShapes = new WeakMap<Element, {
     key: string;
-    outline: ReturnType<ReturnType<typeof createDrawerClipShapeReader>>;
+    outline: ReturnType<ReturnType<typeof createDialogClipShapeReader>>;
   }>();
   return read;
 
   /** Keeps native affine clipping when every SVG silhouette fits the ancestor's border box. */
   function read(
     resource: SVGClipPathElement,
-    border: DrawerClipBox,
+    border: DialogClipBox,
     project: ProjectPoint,
     affine: boolean
   ) {
@@ -114,7 +114,7 @@ export function createDrawerSVGClipReader(view: DrawerWindow) {
       clip: SVGClipPathElement,
       space: ClipSpace,
       keepNative = false
-    ): DrawerClipOutlineGroup | null | undefined {
+    ): DialogClipOutlineGroup | null | undefined {
       if (active.has(clip)) return null;
 
       const matrix = definitionMapping(view, clip, space);
@@ -128,7 +128,7 @@ export function createDrawerSVGClipReader(view: DrawerWindow) {
         const nested = readNestedClip(clip, view.getComputedStyle(clip).clipPath, space);
         if (nested === undefined) return;
 
-        const outlines: DrawerClipOutline[] = [];
+        const outlines: DialogClipOutline[] = [];
         for (const shape of shapes) {
           const outline = readOutline(shape);
           if (!outline) return;
@@ -142,14 +142,14 @@ export function createDrawerSVGClipReader(view: DrawerWindow) {
     }
 
     /** Projects the raw shape and intersects clips on both the source geometry and its use. */
-    function readOutline(shape: ClipGeometry): DrawerClipOutline | undefined {
+    function readOutline(shape: ClipGeometry): DialogClipOutline | undefined {
       const contours = readContours(view, shape);
       if (!contours) return;
 
       const projected = projectContours(contours, project);
       if (!projected) return;
 
-      const clips: DrawerClipOutlineGroup[] = [];
+      const clips: DialogClipOutlineGroup[] = [];
       for (const { element, matrix } of shape.targets) {
         const value = view.getComputedStyle(element).clipPath;
         if (value === 'none') continue;
@@ -170,10 +170,10 @@ export function createDrawerSVGClipReader(view: DrawerWindow) {
       owner: SVGElement,
       value: string,
       space: ClipSpace
-    ): DrawerClipOutlineGroup | null | undefined {
+    ): DialogClipOutlineGroup | null | undefined {
       if (value === 'none') return null;
       if (value.startsWith('url(')) {
-        const resource = findDrawerSVGClip(owner, view, value);
+        const resource = findDialogSVGClip(owner, view, value);
         if (!resource) return resource;
         return readGroup(resource, space);
       }
@@ -185,7 +185,7 @@ export function createDrawerSVGClipReader(view: DrawerWindow) {
 
       const outline = shape
         ? measureShape(owner, shape, bounds, space.matrix)
-        : { contours: [drawerClipCorners(bounds)], evenOdd: false };
+        : { contours: [dialogClipCorners(bounds)], evenOdd: false };
       if (!outline) return;
 
       const mapped = outline.contours.map(contour =>
@@ -196,7 +196,7 @@ export function createDrawerSVGClipReader(view: DrawerWindow) {
   }
 
   /** Samples normalized SVG lengths at their CSS pixel scale and reuses the local contour. */
-  function measureShape(owner: SVGElement, shape: string, box: DrawerClipBox, matrix: DOMMatrix) {
+  function measureShape(owner: SVGElement, shape: string, box: DialogClipBox, matrix: DOMMatrix) {
     const { left, top, right, bottom } = box;
     const width = right - left;
     const height = bottom - top;
@@ -205,7 +205,7 @@ export function createDrawerSVGClipReader(view: DrawerWindow) {
     const key = `${width}:${height}:${scale}:${shape}`;
     let measurement = measuredShapes.get(owner);
     if (measurement?.key !== key) {
-      readShape ??= createDrawerClipShapeReader(view.document);
+      readShape ??= createDialogClipShapeReader(view.document);
       measurement = { key, outline: readShape(shape, width, height, scale) };
       measuredShapes.set(owner, measurement);
     }
@@ -230,25 +230,25 @@ function projectContours(contours: readonly (readonly PopupPlanePoint[])[], proj
 }
 
 /** Preserves browser clipping for a silhouette contained in the native affine rectangle. */
-function isWithinBorder({ node, matrix, rectangle }: ClipGeometry, border: DrawerClipBox) {
-  const corners = drawerClipCorners(rectangle ?? geometryBounds(node));
+function isWithinBorder({ node, matrix, rectangle }: ClipGeometry, border: DialogClipBox) {
+  const corners = dialogClipCorners(rectangle ?? geometryBounds(node));
   return corners.map(point => mapPoint(matrix, point)).every(point =>
     point.x >= border.left && point.x <= border.right
     && point.y >= border.top && point.y <= border.bottom);
 }
 
 /** Reads the local fill box that SVG URL clips use for objectBoundingBox. */
-function geometryBounds(node: SVGGraphicsElement): DrawerClipBox {
+function geometryBounds(node: SVGGraphicsElement): DialogClipBox {
   const { x, y, width, height } = node.getBBox();
   return { left: x, top: y, right: x + width, bottom: y + height };
 }
 
 /** Resolves basic-shape boxes that have an available SVG fill or viewport geometry. */
 function cssReferenceBox(
-  view: DrawerWindow,
+  view: DialogWindow,
   owner: SVGElement,
   name: string | undefined,
-  bounds: DrawerClipBox
+  bounds: DialogClipBox
 ) {
   if (name === 'view-box') return viewportBox(view, owner);
   if ((name === 'stroke-box' || name === 'border-box' || name === 'margin-box')
@@ -257,7 +257,7 @@ function cssReferenceBox(
 }
 
 /** Resolves child coordinates in the box before applying the clipPath transform. */
-function definitionMapping(view: DrawerWindow, clip: SVGClipPathElement, space: ClipSpace) {
+function definitionMapping(view: DialogWindow, clip: SVGClipPathElement, space: ClipSpace) {
   const owner = getDefinitionPlane(view, clip);
   if (!owner || !isInvertible(owner)) return;
 
@@ -277,7 +277,7 @@ function definitionMapping(view: DrawerWindow, clip: SVGClipPathElement, space: 
 }
 
 /** Reads the resource transform needed to separate it from the child's measured CTM. */
-function readResourceTransform(view: DrawerWindow, clip: SVGClipPathElement) {
+function readResourceTransform(view: DialogWindow, clip: SVGClipPathElement) {
   const style = view.getComputedStyle(clip);
   if (style.offsetPath && style.offsetPath !== 'none') return;
 
@@ -300,7 +300,7 @@ function readResourceTransform(view: DrawerWindow, clip: SVGClipPathElement) {
 }
 
 /** Composes the CSS individual transforms in their specified translation, rotation, scale order. */
-function readIndividualTransform(view: DrawerWindow, style: CSSStyleDeclaration, box?: DrawerClipBox) {
+function readIndividualTransform(view: DialogWindow, style: CSSStyleDeclaration, box?: DialogClipBox) {
   const [tx = '0px', ty = '0px', tz = '0px'] = transformValues(style.translate);
   const x = readSVGLength(tx, box && box.right - box.left);
   const y = readSVGLength(ty, box && box.bottom - box.top);
@@ -326,7 +326,7 @@ function transformValues(value: string) {
 }
 
 /** Reads all visible shapes; opaque SVG children leave the resource to the native fallback. */
-function readClipGeometry(view: DrawerWindow, resource: SVGClipPathElement, map: DOMMatrix) {
+function readClipGeometry(view: DialogWindow, resource: SVGClipPathElement, map: DOMMatrix) {
   const shapes: ClipGeometry[] = [];
   for (const element of resource.children) {
     if (!(element instanceof view.SVGGraphicsElement)) continue;
@@ -355,7 +355,7 @@ function readClipGeometry(view: DrawerWindow, resource: SVGClipPathElement, map:
 
 /** Resolves a directly reused shape without inheriting the original definition's placement. */
 function readUseGeometry(
-  view: DrawerWindow,
+  view: DialogWindow,
   use: SVGUseElement,
   style: CSSStyleDeclaration,
   matrix: DOMMatrix
@@ -449,7 +449,7 @@ function instanceStyle(
 }
 
 /** Returns the nearest SVG viewport's lengths in its user coordinate system. */
-function viewportBox(view: DrawerWindow, node: SVGElement) {
+function viewportBox(view: DialogWindow, node: SVGElement) {
   const svg = node.ownerSVGElement;
   if (!svg) return;
   const { x, y, width, height } = svg.viewBox.animVal;
@@ -469,7 +469,7 @@ function readSVGLength(value: string, basis?: number) {
 }
 
 /** Finds the preceding SVG plane for a clip definition or a reused shape. */
-function getDefinitionPlane(view: DrawerWindow, node: SVGElement) {
+function getDefinitionPlane(view: DialogWindow, node: SVGElement) {
   for (let parent = node.parentElement; parent; parent = parent.parentElement) {
     if (parent instanceof view.SVGGraphicsElement) return parent.getCTM();
   }
@@ -487,11 +487,11 @@ function mapPoint({ a, b, c, d, e, f }: DOMMatrix, { x, y }: PopupPlanePoint) {
 }
 
 /** Retains exact polygon vertices and samples native curves and compound paths. */
-function readContours(view: DrawerWindow, { node, matrix, rectangle }: ClipGeometry) {
+function readContours(view: DialogWindow, { node, matrix, rectangle }: ClipGeometry) {
   const transform = (point: PopupPlanePoint) => mapPoint(matrix, point);
   if (rectangle) {
     if (rectangle.right <= rectangle.left || rectangle.bottom <= rectangle.top) return [];
-    return [drawerClipCorners(rectangle).map(transform)];
+    return [dialogClipCorners(rectangle).map(transform)];
   }
 
   if (node instanceof view.SVGPolygonElement || node instanceof view.SVGPolylineElement) {
@@ -507,7 +507,7 @@ function readContours(view: DrawerWindow, { node, matrix, rectangle }: ClipGeome
     const length = node.getTotalLength();
     if (!(length > 0)) return [];
 
-    return sampleDrawerClipContours(progress => {
+    return sampleDialogClipContours(progress => {
       const point = node.getPointAtLength(length * progress);
       return transform(point);
     });

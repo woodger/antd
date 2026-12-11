@@ -1,25 +1,25 @@
-// Maps and intersects the shapes that clip a projected Drawer.
+// Maps and intersects the shapes that clip a projected Dialog.
 import type { PopupPlanePoint } from '../popup/popup-plane.engine';
 
-export interface DrawerClipBox {
+export interface DialogClipBox {
   left: number;
   top: number;
   right: number;
   bottom: number;
 }
 
-export type DrawerClipAxes = 'x' | 'y' | 'both';
-export type DrawerClipRadii = readonly [PopupPlanePoint, PopupPlanePoint, PopupPlanePoint, PopupPlanePoint];
+export type DialogClipAxes = 'x' | 'y' | 'both';
+export type DialogClipRadii = readonly [PopupPlanePoint, PopupPlanePoint, PopupPlanePoint, PopupPlanePoint];
 
-export interface DrawerClipOutline {
+export interface DialogClipOutline {
   contours: readonly (readonly PopupPlanePoint[])[];
   evenOdd: boolean;
-  clips?: readonly DrawerClipOutlineGroup[];
+  clips?: readonly DialogClipOutlineGroup[];
 }
 
-export interface DrawerClipOutlineGroup {
-  outlines: readonly DrawerClipOutline[];
-  clips?: readonly DrawerClipOutlineGroup[];
+export interface DialogClipOutlineGroup {
+  outlines: readonly DialogClipOutline[];
+  clips?: readonly DialogClipOutlineGroup[];
 }
 
 interface Line {
@@ -29,7 +29,7 @@ interface Line {
 }
 
 /** Returns the corners of a box in CSS border order. */
-export function drawerClipCorners(box: DrawerClipBox) {
+export function dialogClipCorners(box: DialogClipBox) {
   const { left, top, right, bottom } = box;
   return [
     { x: left, y: top }, { x: right, y: top },
@@ -38,7 +38,7 @@ export function drawerClipCorners(box: DrawerClipBox) {
 }
 
 /** Bounds a visible polygon when an SVG shape needs a covering rectangle. */
-export function drawerClipBounds(points: readonly PopupPlanePoint[]): DrawerClipBox | undefined {
+export function dialogClipBounds(points: readonly PopupPlanePoint[]): DialogClipBox | undefined {
   const [first] = points;
   if (!first) return;
 
@@ -53,7 +53,7 @@ export function drawerClipBounds(points: readonly PopupPlanePoint[]): DrawerClip
 }
 
 /** Refines curved segments and retains separate contours at discontinuous move commands. */
-export function sampleDrawerClipContours(readAt: (progress: number) => PopupPlanePoint, end = 1) {
+export function sampleDialogClipContours(readAt: (progress: number) => PopupPlanePoint, end = 1) {
   const sampleIntervals = 16;
   const maxRefinements = 10;
   const curveTolerance = 0.15;
@@ -103,7 +103,7 @@ export function sampleDrawerClipContours(readAt: (progress: number) => PopupPlan
 }
 
 /** Projects a point that lies in front of the plane's perspective horizon. */
-export function projectDrawerClipPoint(matrix: readonly number[], point: PopupPlanePoint) {
+export function projectDialogClipPoint(matrix: readonly number[], point: PopupPlanePoint) {
   const { x, y } = point;
   const w = matrix[3] * x + matrix[7] * y + matrix[15];
   if (!(w > 0)) return;
@@ -116,17 +116,17 @@ export function projectDrawerClipPoint(matrix: readonly number[], point: PopupPl
 }
 
 /** Brings the measured viewport polygon back into the dialog's local CSS coordinates. */
-export function unprojectDrawerClipPoint(matrix: readonly number[], point: PopupPlanePoint) {
+export function unprojectDialogClipPoint(matrix: readonly number[], point: PopupPlanePoint) {
   const horizontal = projectionLine(matrix, 0, point.x, 1);
   const vertical = projectionLine(matrix, 1, point.y, 1);
   const result = intersectLines(horizontal, vertical);
-  if (result && projectDrawerClipPoint(matrix, result)) return result;
+  if (result && projectDialogClipPoint(matrix, result)) return result;
 }
 
 /** Finds the border origin from its screen bounds, even inside an unpositioned ancestor. */
-export function fitDrawerClipBox(
+export function fitDialogClipBox(
   matrix: readonly number[],
-  bounds: DrawerClipBox,
+  bounds: DialogClipBox,
   width: number,
   height: number
 ) {
@@ -183,8 +183,8 @@ function intersectLines(first: Line, second: Line) {
 }
 
 /** Samples the four elliptical corners of the overflow edge in border order. */
-export function roundedDrawerClipCorners(box: DrawerClipBox, radii: DrawerClipRadii) {
-  const corners = drawerClipCorners(box);
+export function roundedDialogClipCorners(box: DialogClipBox, radii: DialogClipRadii) {
+  const corners = dialogClipCorners(box);
   const points: PopupPlanePoint[] = [];
   const quarter = Math.PI / 2;
   for (const [index, corner] of corners.entries()) {
@@ -212,7 +212,7 @@ export function roundedDrawerClipCorners(box: DrawerClipBox, radii: DrawerClipRa
 }
 
 /** Returns the signed area so reflected portals retain the correct inside edge. */
-export function drawerClipArea(points: readonly PopupPlanePoint[]) {
+export function dialogClipArea(points: readonly PopupPlanePoint[]) {
   let area = 0;
   for (const [index, point] of points.entries()) {
     const next = points[(index + 1) % points.length];
@@ -222,12 +222,12 @@ export function drawerClipArea(points: readonly PopupPlanePoint[]) {
 }
 
 /** Intersects a polygon with the overflow edge in one or both axes. */
-export function clipDrawerPolygon(
+export function clipDialogPolygon(
   subject: readonly PopupPlanePoint[],
   boundary: readonly PopupPlanePoint[],
-  axes: DrawerClipAxes = 'both'
+  axes: DialogClipAxes = 'both'
 ): readonly PopupPlanePoint[] {
-  const direction = Math.sign(drawerClipArea(boundary));
+  const direction = Math.sign(dialogClipArea(boundary));
   if (!direction) return [];
 
   let clipped = subject;

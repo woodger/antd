@@ -1,57 +1,57 @@
 // Intersects clips in the dialog's coordinate space without adding wrappers around public content.
 import type { PopupPlanePoint } from '../popup/popup-plane.engine';
-import type { DrawerWindow } from './drawer-clip-plane.dom';
-import { drawerReferenceBox, overflowRadii } from './drawer-overflow.dom';
+import type { DialogWindow } from './dialog-clip-plane.dom';
+import { dialogReferenceBox, overflowRadii } from './dialog-overflow.dom';
 import {
-  roundedDrawerClipCorners,
-  type DrawerClipBox,
-  type DrawerClipOutlineGroup
-} from './drawer-overflow.engine';
+  roundedDialogClipCorners,
+  type DialogClipBox,
+  type DialogClipOutlineGroup
+} from './dialog-overflow.engine';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const geometryBox = /\b(?:border|padding|content|margin|fill|stroke|view)-box\b/;
 let clipId = 0;
 
 type Affine = readonly [number, number, number, number, number, number];
-export type DrawerAuthoredClip = { url: string; } | { points: PopupPlanePoint[]; }
-  | { shape: string; reference: DrawerClipBox; };
+export type DialogAuthoredClip = { url: string; } | { points: PopupPlanePoint[]; }
+  | { shape: string; reference: DialogClipBox; };
 
-export type DrawerClipLayer = { points: readonly PopupPlanePoint[]; }
-  | DrawerClipOutlineGroup
-  | { value: string; extent: DrawerClipBox; viewBox?: string; transform?: string; };
+export type DialogClipLayer = { points: readonly PopupPlanePoint[]; }
+  | DialogClipOutlineGroup
+  | { value: string; extent: DialogClipBox; viewBox?: string; transform?: string; };
 
-export interface DrawerClipping {
+export interface DialogClipping {
   overflow?: readonly PopupPlanePoint[];
-  layers: readonly DrawerClipLayer[];
+  layers: readonly DialogClipLayer[];
 }
 
 /** Resolves a CSS clip in the source element's border coordinates. */
-export function readDrawerAuthoredClip(
-  view: DrawerWindow,
+export function readDialogAuthoredClip(
+  view: DialogWindow,
   css: CSSStyleDeclaration,
   width: number,
   height: number
-): DrawerAuthoredClip | undefined {
+): DialogAuthoredClip | undefined {
   const value = css.clipPath;
   if (!value || value === 'none') return;
   if (value.startsWith('url(')) return { url: value };
 
   const box = value.match(geometryBox)?.[0] ?? 'border-box';
-  const reference = drawerReferenceBox(css, width, height, box);
+  const reference = dialogReferenceBox(css, width, height, box);
   const shape = value.replace(geometryBox, '').trim();
   if (shape) return { shape, reference };
 
   const radii = overflowRadii(view, css, reference, width, height);
-  return { points: roundedDrawerClipCorners(reference, radii) };
+  return { points: roundedDialogClipCorners(reference, radii) };
 }
 
 /** Lets the browser resolve native shapes in their original reference box. */
-export function drawerCSSClipLayer(
-  clip: DrawerAuthoredClip,
-  border: DrawerClipBox,
-  coverage: DrawerClipBox,
+export function dialogCSSClipLayer(
+  clip: DialogAuthoredClip,
+  border: DialogClipBox,
+  coverage: DialogClipBox,
   affine?: Affine
-): DrawerClipLayer {
+): DialogClipLayer {
   if ('points' in clip) return clip;
   if ('url' in clip) {
     return {
@@ -81,12 +81,12 @@ function svgMatrix([a, b, c, d, e, f]: Affine, left: number, top: number) {
 }
 
 /** Creates SVG clip definitions only when CSS on a single element cannot express the clip. */
-export function createDrawerClipStyle(dialog: HTMLDialogElement) {
+export function createDialogClipStyle(dialog: HTMLDialogElement) {
   const definitions: ReturnType<typeof createDefinition>[] = [];
   return { paint, clear };
 
   /** Sends a single polygon to CSS and intersects general shapes through chained clip paths. */
-  function paint({ overflow, layers }: DrawerClipping) {
+  function paint({ overflow, layers }: DialogClipping) {
     const stack = overflow ? [{ points: overflow }, ...layers] : layers;
     const [first] = stack;
     if (!first || stack.length === 1 && 'points' in first) {
@@ -108,7 +108,7 @@ export function createDrawerClipStyle(dialog: HTMLDialogElement) {
     return previous;
   }
 
-  /** Removes definitions when the Drawer is closed or returns to native CSS. */
+  /** Removes definitions when the Dialog is closed or returns to native CSS. */
   function clear() {
     releaseAfter(0);
   }
@@ -122,7 +122,7 @@ export function createDrawerClipStyle(dialog: HTMLDialogElement) {
 /** Preserves each basic shape's reference viewport while intersecting it with previous layers. */
 function paintDefinition(
   definition: ReturnType<typeof createDefinition>,
-  layer: DrawerClipLayer,
+  layer: DialogClipLayer,
   previous: string | undefined
 ) {
   const { svg, root, rect, defs, nested } = definition;
@@ -152,7 +152,7 @@ function paintDefinition(
   /** Chains group intersections and clips each shape before the browser unions the paths. */
   function paintGroup(
     { clip, paths }: ReturnType<typeof createClipResource>,
-    { outlines, clips }: DrawerClipOutlineGroup,
+    { outlines, clips }: DialogClipOutlineGroup,
     previousClip?: string
   ) {
     setClipReference(clip, paintIntersections(clips, previousClip));
@@ -170,7 +170,7 @@ function paintDefinition(
   }
 
   /** Retains definitions across geometry updates while preserving each intersection's scope. */
-  function paintIntersections(clips: readonly DrawerClipOutlineGroup[] | undefined, url?: string) {
+  function paintIntersections(clips: readonly DialogClipOutlineGroup[] | undefined, url?: string) {
     for (const group of clips ?? []) {
       const resource = nested[used] ?? createClipResource(svg.ownerDocument);
       nested[used++] = resource;
@@ -195,7 +195,7 @@ function setClipReference(element: SVGElement, url: string | undefined) {
 }
 
 /** Sets the rectangle in the source reference box's units. */
-function setRect(rect: SVGRectElement, box: DrawerClipBox) {
+function setRect(rect: SVGRectElement, box: DialogClipBox) {
   rect.setAttribute('x', String(box.left));
   rect.setAttribute('y', String(box.top));
   rect.setAttribute('width', String(box.right - box.left));
@@ -223,7 +223,7 @@ function createDefinition(document: Document) {
 /** Creates a separately addressable SVG union used by the dialog or by another clipping path. */
 function createClipResource(document: Document) {
   const clip = document.createElementNS(svgNamespace, 'clipPath');
-  clip.id = `ant-drawer-clip-${++clipId}`;
+  clip.id = `ant-dialog-clip-${++clipId}`;
   const paths: SVGPathElement[] = [];
   return { clip, paths, url: `url(#${clip.id})` };
 }

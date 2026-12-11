@@ -1,29 +1,29 @@
 // Reads the normal-flow clipping that a modal bypasses when it enters the browser's top layer.
 import type { PopupPlanePoint } from '../popup/popup-plane.engine';
 import {
-  createDrawerClipPlaneReader,
-  drawerHasTransform,
-  drawerLayoutParent,
-  type DrawerWindow
-} from './drawer-clip-plane.dom';
+  createDialogClipPlaneReader,
+  dialogHasTransform,
+  dialogLayoutParent,
+  type DialogWindow
+} from './dialog-clip-plane.dom';
 import {
-  clipDrawerPolygon,
-  drawerClipArea,
-  drawerClipCorners,
-  projectDrawerClipPoint,
-  roundedDrawerClipCorners,
-  unprojectDrawerClipPoint,
-  type DrawerClipAxes,
-  type DrawerClipBox,
-  type DrawerClipRadii
-} from './drawer-overflow.engine';
+  clipDialogPolygon,
+  dialogClipArea,
+  dialogClipCorners,
+  projectDialogClipPoint,
+  roundedDialogClipCorners,
+  unprojectDialogClipPoint,
+  type DialogClipAxes,
+  type DialogClipBox,
+  type DialogClipRadii
+} from './dialog-overflow.engine';
 
 const numericLength = /^(-?[\d.]+)(px|%)$/;
 
 /** Reads clipping planes in viewport coordinates and maps the intersection to the dialog. */
-export function createDrawerOverflowReader(
-  view: DrawerWindow,
-  readPlane: ReturnType<typeof createDrawerClipPlaneReader>
+export function createDialogOverflowReader(
+  view: DialogWindow,
+  readPlane: ReturnType<typeof createDialogClipPlaneReader>
 ) {
   return read;
 
@@ -40,9 +40,9 @@ export function createDrawerOverflowReader(
     if (box.left >= box.right || box.top >= box.bottom) return { points: [], axes };
 
     const corners = axes === 'both'
-      ? roundedDrawerClipCorners(box, overflowRadii(view, css, box, width, height))
-      : drawerClipCorners(box);
-    const points = corners.map(point => projectDrawerClipPoint(plane, point));
+      ? roundedDialogClipCorners(box, overflowRadii(view, css, box, width, height))
+      : dialogClipCorners(box);
+    const points = corners.map(point => projectDialogClipPoint(plane, point));
     if (points.every(point => point !== undefined)) return { points, axes };
   }
 
@@ -57,11 +57,11 @@ export function createDrawerOverflowReader(
     const clips = clipAncestors(view, probe, css.position === 'fixed');
     if (!clips.length) return;
 
-    const border = drawerClipCorners({ left: 0, top: 0, right: width, bottom: height });
-    const screen = border.map(point => projectDrawerClipPoint(screenPlane, point));
+    const border = dialogClipCorners({ left: 0, top: 0, right: width, bottom: height });
+    const screen = border.map(point => projectDialogClipPoint(screenPlane, point));
     if (!screen.every(point => point !== undefined)) return;
 
-    const viewport = drawerClipCorners({
+    const viewport = dialogClipCorners({
       left: 0,
       top: 0,
       right: probe.ownerDocument.documentElement.clientWidth,
@@ -75,20 +75,20 @@ export function createDrawerOverflowReader(
       if (!boundary) continue;
 
       hasClip = true;
-      shape = clipDrawerPolygon(shape, boundary.points, boundary.axes);
-      visible = clipDrawerPolygon(visible, boundary.points, boundary.axes);
+      shape = clipDialogPolygon(shape, boundary.points, boundary.axes);
+      visible = clipDialogPolygon(visible, boundary.points, boundary.axes);
       if (!visible.length) return [];
     }
     if (!hasClip || visible === screen && !drawsOutsideBorder(css)) return;
 
-    const visibleOnScreen = clipDrawerPolygon(visible, viewport);
-    if (Math.abs(drawerClipArea(visibleOnScreen)) < 0.001) return [];
+    const visibleOnScreen = clipDialogPolygon(visible, viewport);
+    if (Math.abs(dialogClipArea(visibleOnScreen)) < 0.001) return [];
 
-    // A perspective horizon can pass through the viewport outside the visible drawer.
-    const extended = shape.map(point => unprojectDrawerClipPoint(screenPlane, point));
+    // A perspective horizon can pass through the viewport outside the visible dialog.
+    const extended = shape.map(point => unprojectDialogClipPoint(screenPlane, point));
     if (extended.every(point => point !== undefined)) return extended;
 
-    const withinBox = visibleOnScreen.map(point => unprojectDrawerClipPoint(screenPlane, point));
+    const withinBox = visibleOnScreen.map(point => unprojectDialogClipPoint(screenPlane, point));
     if (withinBox.every(point => point !== undefined)) return withinBox;
   }
 }
@@ -104,7 +104,7 @@ function containsPositionedBox(style: CSSStyleDeclaration, fixed: boolean) {
   if (!fixed && style.position !== 'static') return true;
   const containment = style.contain.split(' ');
   const pending = style.willChange.split(',').map(value => value.trim());
-  return drawerHasTransform(style) || style.translate !== 'none' || style.filter !== 'none'
+  return dialogHasTransform(style) || style.translate !== 'none' || style.filter !== 'none'
     || style.backdropFilter !== 'none' || style.contentVisibility !== 'visible'
     || style.transformStyle === 'preserve-3d' || style.containerType !== 'normal'
     || containment.some(value => ['paint', 'layout', 'strict', 'content'].includes(value))
@@ -115,11 +115,11 @@ function containsPositionedBox(style: CSSStyleDeclaration, fixed: boolean) {
 }
 
 /** Includes overflow at and above the containing block. The viewport handles the page overflow. */
-function clipAncestors(view: DrawerWindow, probe: HTMLElement, fixed: boolean) {
+function clipAncestors(view: DialogWindow, probe: HTMLElement, fixed: boolean) {
   const document = probe.ownerDocument;
   const ancestors: { node: HTMLElement; style: CSSStyleDeclaration; }[] = [];
   let reachesBlock = false;
-  for (let node = probe.offsetParent; node; node = drawerLayoutParent(node, view)) {
+  for (let node = probe.offsetParent; node; node = dialogLayoutParent(node, view)) {
     const style = view.getComputedStyle(node);
     if (style.display === 'contents') continue;
     // offsetParent can stop early at a zoom boundary even when the CSS containing block is farther.
@@ -130,7 +130,7 @@ function clipAncestors(view: DrawerWindow, probe: HTMLElement, fixed: boolean) {
 
   let transformed = false;
   return ancestors.reverse().flatMap(({ node, style }) => {
-    transformed ||= drawerHasTransform(style);
+    transformed ||= dialogHasTransform(style);
     if (node !== document.body && node !== document.documentElement && activeAxes(style)) {
       return [{ node, style, transformed }];
     }
@@ -139,7 +139,7 @@ function clipAncestors(view: DrawerWindow, probe: HTMLElement, fixed: boolean) {
 }
 
 /** Treats paint containment as a clip on both axes even when overflow computes to visible. */
-function activeAxes(css: CSSStyleDeclaration): DrawerClipAxes | undefined {
+function activeAxes(css: CSSStyleDeclaration): DialogClipAxes | undefined {
   const paint = css.contain.split(' ').some(value => ['paint', 'strict', 'content'].includes(value));
   const x = paint || css.overflowX !== 'visible';
   const y = paint || css.overflowY !== 'visible';
@@ -154,8 +154,8 @@ function overflowBox(
   css: CSSStyleDeclaration,
   width: number,
   height: number
-): DrawerClipBox {
-  const padding = drawerReferenceBox(css, width, height, 'padding-box');
+): DialogClipBox {
+  const padding = dialogReferenceBox(css, width, height, 'padding-box');
   const leftGutter = Math.max(0, node.clientLeft - Math.round(padding.left));
   const topGutter = Math.max(0, node.clientTop - Math.round(padding.top));
   const widthGutter = Math.max(0, node.offsetWidth - node.clientWidth
@@ -172,7 +172,7 @@ function overflowBox(
   const margin = css.overflowClipMargin;
   const offset = Number.parseFloat(margin.match(/-?[\d.]+px/)?.[0] ?? '0');
   const reference = margin.match(/(?:content|padding|border)-box/)?.[0] ?? 'padding-box';
-  const from = reference === 'padding-box' ? padding : drawerReferenceBox(css, width, height, reference);
+  const from = reference === 'padding-box' ? padding : dialogReferenceBox(css, width, height, reference);
   return {
     left: css.overflowX === 'clip' ? from.left - offset : Math.max(scrollport.left, from.left - offset),
     top: css.overflowY === 'clip' ? from.top - offset : Math.max(scrollport.top, from.top - offset),
@@ -182,12 +182,12 @@ function overflowBox(
 }
 
 /** Resolves a CSS reference box in the untransformed dialog or scrollport. */
-export function drawerReferenceBox(
+export function dialogReferenceBox(
   css: CSSStyleDeclaration,
   width: number,
   height: number,
   reference: string
-): DrawerClipBox {
+): DialogClipBox {
   const pixels = (value: string) => Number.parseFloat(value) || 0;
   if (reference === 'margin-box') {
     return {
@@ -227,7 +227,7 @@ function radiusParts(value: string) {
 }
 
 /** Resolves percentage and calculated radii against the used border-box dimension. */
-function radiusLength(view: DrawerWindow, value: string, dimension: number) {
+function radiusLength(view: DialogWindow, value: string, dimension: number) {
   const length = numericLength.exec(value);
   if (length) {
     const number = Number(length[1]);
@@ -251,7 +251,7 @@ function radiusLength(view: DrawerWindow, value: string, dimension: number) {
 }
 
 /** Normalizes overlapping radii using the dimensions of the box they round. */
-function fitRadii(radii: DrawerClipRadii, width: number, height: number): DrawerClipRadii {
+function fitRadii(radii: DialogClipRadii, width: number, height: number): DialogClipRadii {
   const [a, b, c, d] = radii;
   const factor = Math.min(
     1,
@@ -265,12 +265,12 @@ function fitRadii(radii: DrawerClipRadii, width: number, height: number): Drawer
 
 /** Shapes the overflow edge using the rounded border and its inward or outward offset. */
 export function overflowRadii(
-  view: DrawerWindow,
+  view: DialogWindow,
   css: CSSStyleDeclaration,
-  box: DrawerClipBox,
+  box: DialogClipBox,
   width: number,
   height: number
-): DrawerClipRadii {
+): DialogClipRadii {
   const radii = fitRadii([
     read(css.borderTopLeftRadius), read(css.borderTopRightRadius),
     read(css.borderBottomRightRadius), read(css.borderBottomLeftRadius)

@@ -5,23 +5,23 @@ import { getPopupPlaneProjection } from '../popup/popup-plane.engine';
 import { connectInlineStyle } from '../style/inline-style.dom';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import {
-  createDrawerAncestorClipReader,
-  findDrawerAncestorClips,
-  getDrawerClipCoverage
-} from './drawer-ancestor-clip.dom';
+  createDialogAncestorClipReader,
+  findDialogAncestorClips,
+  getDialogClipCoverage
+} from '../dialog/dialog-ancestor-clip.dom';
 import {
-  createDrawerClipPlaneReader,
-  drawerScreenPlane,
-  getDrawerBorderBox
-} from './drawer-clip-plane.dom';
+  createDialogClipPlaneReader,
+  dialogScreenPlane,
+  getDialogBorderBox
+} from '../dialog/dialog-clip-plane.dom';
 import {
-  createDrawerClipStyle,
-  drawerCSSClipLayer,
-  readDrawerAuthoredClip,
-  type DrawerClipping
-} from './drawer-clip-style.dom';
-import { createDrawerOverflowReader } from './drawer-overflow.dom';
-import { drawerClipBounds } from './drawer-overflow.engine';
+  createDialogClipStyle,
+  dialogCSSClipLayer,
+  readDialogAuthoredClip,
+  type DialogClipping
+} from '../dialog/dialog-clip-style.dom';
+import { createDialogOverflowReader } from '../dialog/dialog-overflow.dom';
+import { dialogClipBounds } from '../dialog/dialog-overflow.engine';
 
 const sampleUnit = 100;
 
@@ -32,7 +32,7 @@ export function connectDrawerLayout(
   getAuthoredStyle: () => string | undefined
 ) {
   const write = connectInlineStyle(dialog, true);
-  const clipStyle = createDrawerClipStyle(dialog);
+  const clipStyle = createDialogClipStyle(dialog);
   let measure: ReturnType<typeof createDrawerLayoutProbe> | undefined;
   let frame = 0;
   let painted: { key: string; authoredStyle: string | undefined; } | undefined;
@@ -133,9 +133,9 @@ function createDrawerLayoutProbe(
   view: NonNullable<Document['defaultView']>
 ) {
   const document = dialog.ownerDocument;
-  const readClipPlane = createDrawerClipPlaneReader(document);
-  const readOverflow = createDrawerOverflowReader(view, readClipPlane);
-  const readAncestorClips = createDrawerAncestorClipReader(view, readClipPlane);
+  const readClipPlane = createDialogClipPlaneReader(document);
+  const readOverflow = createDialogOverflowReader(view, readClipPlane);
+  const readAncestorClips = createDialogAncestorClipReader(view, readClipPlane);
   const fixedMarker = document.createElement('i');
   fixedMarker.inert = true;
   fixedMarker.style.cssText = 'all:initial!important;position:fixed!important;'
@@ -207,7 +207,7 @@ function createDrawerLayoutProbe(
 
   /** Reads the CSS box and projects its local axes into the top-layer viewport. */
   function read(authoredStyle: string | undefined, projected: boolean) {
-    const ancestors = findDrawerAncestorClips(dialog, view);
+    const ancestors = findDialogAncestorClips(dialog, view);
     if (!ancestors.length && usesViewport(projected)) {
       return;
     }
@@ -245,8 +245,8 @@ function createDrawerLayoutProbe(
       const matrix = getPopupPlaneProjection([a, b, c, d], sampleUnit);
       if (!matrix.every(Number.isFinite)) return;
 
-      const { width, height } = getDrawerBorderBox(probe, css);
-      const screen = drawerScreenPlane(matrix, zoom);
+      const { width, height } = getDialogBorderBox(probe, css);
+      const screen = dialogScreenPlane(matrix, zoom);
       const overflow = viewportFixed ? undefined : readOverflow(probe, css, screen, width, height);
       // A modal outside its entire scrollport uses the viewport so its controls remain reachable.
       if (overflow?.length === 0) return;
@@ -268,22 +268,22 @@ function createDrawerLayoutProbe(
 
   /** Includes the root clip when an ancestor clip replaces the authored CSS declaration. */
   function collectClipping(
-    overflow: DrawerClipping['overflow'],
+    overflow: DialogClipping['overflow'],
     layers: ReturnType<typeof readAncestorClips>,
     css: CSSStyleDeclaration,
     screen: readonly number[],
     width: number,
     height: number
-  ): DrawerClipping {
+  ): DialogClipping {
     if (!overflow && !layers.length) return { layers };
 
-    const authored = readDrawerAuthoredClip(view, css, width, height);
+    const authored = readDialogAuthoredClip(view, css, width, height);
     if (authored) {
       const border = { left: 0, top: 0, right: width, bottom: height };
       const extent = overflow
-        ? drawerClipBounds(overflow)
-        : getDrawerClipCoverage(document, screen);
-      layers.push(drawerCSSClipLayer(authored, border, extent ?? border));
+        ? dialogClipBounds(overflow)
+        : getDialogClipCoverage(document, screen);
+      layers.push(dialogCSSClipLayer(authored, border, extent ?? border));
     }
     return { overflow, layers };
   }

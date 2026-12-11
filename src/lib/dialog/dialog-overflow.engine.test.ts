@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { clipDrawerPolygon, drawerClipCorners, fitDrawerClipBox } from './drawer-overflow.engine';
+import { clipDialogPolygon, dialogClipCorners, fitDialogClipBox } from './dialog-overflow.engine';
 
-describe('Drawer overflow geometry', () => {
+describe('Dialog overflow geometry', () => {
   it('finds a local box origin from its perspective-transformed bounds', () => {
     const matrix = [
       1.09, -0.12, 0, 0.00031,
@@ -16,19 +16,19 @@ describe('Drawer overflow geometry', () => {
       bottom: 238.05022399408162
     };
 
-    const origin = fitDrawerClipBox(matrix, bounds, 450, 150);
+    const origin = fitDialogClipBox(matrix, bounds, 450, 150);
 
     expect(origin?.x).toBeCloseTo(87, 8);
     expect(origin?.y).toBeCloseTo(49, 8);
   });
 
   it('clips a reflected scrollport only on the selected axis', () => {
-    const window = drawerClipCorners({ left: 0, top: 0, right: 800, bottom: 600 });
+    const window = dialogClipCorners({ left: 0, top: 0, right: 800, bottom: 600 });
     const reflected = [
       { x: 310, y: 75 }, { x: 40, y: 75 }, { x: 40, y: 360 }, { x: 310, y: 360 }
     ];
 
-    const points = clipDrawerPolygon(window, reflected, 'y');
+    const points = clipDialogPolygon(window, reflected, 'y');
 
     expect(points).toHaveLength(4);
     expect(new Set(points.map(point => point.x))).toEqual(new Set([0, 800]));
@@ -36,9 +36,9 @@ describe('Drawer overflow geometry', () => {
   });
 
   it('returns an empty intersection for disjoint overflow boundaries', () => {
-    const drawer = drawerClipCorners({ left: 30, top: 340, right: 520, bottom: 610 });
-    const scrollport = drawerClipCorners({ left: 0, top: 115, right: 705, bottom: 285 });
+    const dialog = dialogClipCorners({ left: 30, top: 340, right: 520, bottom: 610 });
+    const scrollport = dialogClipCorners({ left: 0, top: 115, right: 705, bottom: 285 });
 
-    expect(clipDrawerPolygon(drawer, scrollport)).toEqual([]);
+    expect(clipDialogPolygon(dialog, scrollport)).toEqual([]);
   });
 });
