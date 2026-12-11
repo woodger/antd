@@ -25,6 +25,7 @@
     CascaderStyleSlots
   } from './cascader.types';
   import {
+    cascaderActiveRow,
     cascaderChecks,
     cascaderClearIcon,
     cascaderColumns,
@@ -484,18 +485,7 @@
   const popupPortalAttributes = portal.prepareAttributes();
   let controlId = $derived(id ?? (!panel ? field?.id : undefined) ?? `ant-cascader-${generated}`);
   let listId = $derived(`${controlId}-list`);
-  let activeKey = $derived(search ? searchKey : active.length ? cascaderPathKey(active) : null);
-  let activeRow = $derived.by(() => {
-    if (activeKey === null) {
-      return;
-    }
-    for (const column of columns) {
-      const row = column.find(row => row.key === activeKey);
-      if (row) {
-        return row;
-      }
-    }
-  });
+  let activeRow = $derived(cascaderActiveRow(columns, active, search ? searchKey : undefined));
   let popupMenuId = $derived(!popupRender || menuElement ? listId : undefined);
   let activeId = $derived(activeRow && popupMenuId ? optionId(activeRow) : undefined);
   let expand = $derived(expandIcon ?? context?.expandIcon);

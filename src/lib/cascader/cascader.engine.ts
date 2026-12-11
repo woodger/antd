@@ -366,6 +366,25 @@ export function cascaderColumns<OptionType extends CascaderOptionData>(
   return columns;
 }
 
+/** Resolves the deepest available segment while keeping the active path through option updates. */
+export function cascaderActiveRow<OptionType extends CascaderOptionData>(
+  columns: readonly (readonly CascaderRow<OptionType>[])[],
+  active: CascaderInternalPath,
+  searchKey?: string | null
+): CascaderRow<OptionType> | undefined {
+  if (searchKey !== undefined) {
+    return columns[0]?.find(row => row.key === searchKey);
+  }
+
+  for (let length = Math.min(active.length, columns.length); length > 0; length--) {
+    const key = cascaderPathKey(active.slice(0, length));
+    const row = columns[length - 1]?.find(item => item.key === key);
+    if (row) {
+      return row;
+    }
+  }
+}
+
 /** rc-cascader keyboard handling uses one search column. Arrow keys skip disabled items. */
 export function navigateCascader(
   columns: readonly (readonly CascaderRow[])[],
@@ -375,19 +394,8 @@ export function navigateCascader(
   searchKey?: string | null
 ): { path?: CascaderPathSegment[]; searchRow?: CascaderRow; close?: boolean; } {
   const searching = searchKey !== undefined;
-  let depth = 0;
-  let selected: CascaderRow | undefined;
-  if (searching) {
-    selected = columns[0]?.find(row => row.key === searchKey);
-  }
-  else {
-    for (let position = 0; position < active.length; position++) {
-      const row = columns[position]?.find(row => row.path[position] === active[position]);
-      if (!row) break;
-      selected = row;
-      depth = position;
-    }
-  }
+  const selected = cascaderActiveRow(columns, active, searchKey);
+  const depth = searching || !selected ? 0 : selected.path.length - 1;
   const rows = columns[depth] ?? [];
   if (key === 'ArrowDown' || key === 'ArrowUp') {
     const offset = key === 'ArrowDown' ? 1 : -1;

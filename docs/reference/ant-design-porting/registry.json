@@ -8445,6 +8445,21 @@
           "note": "Ant Design 6.6.8, rc-cascader 1.22.0 and rc-select 1.10.1 keep the original opening state and selector key listener for an editor key. An open list uses current option records. Backspace targets the original path using the current selection callbacks. Escape reaches the window when the closed editor's input hook opens the list. Removal completes the original selector key at its DOM target, including connected Native blur. The standard Native editor lets the input hook veto arrows before navigation. Native retains the close request before the selector keydown on Enter selection and blocks fresh opening requests after a synchronous disable."
         },
         {
+          "id": "live-option-path",
+          "title": "Keyboard confirmation and active descendants after option updates",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.engine.ts",
+            "src/lib/cascader/CascaderCore.svelte",
+            "tests/browser/fixtures/ant-design-cascader-live-options-capture.mjs",
+            "tests/browser/cascader/cascader-live-options.spec.ts",
+            "tests/reference/ant-design-cascader-live-options-reference.json",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Thirteen repeated React 6.6.8 scenarios use the deepest live option on the active path for navigation and confirmation. They cover removing a child or whole path, restoring a child, replacing options inside Enter, selectable and disabled ancestors, a controlled missing value, and updates to flat search results. Measures include numeric zero, multiple mode, RTL, and a replacement editor. Svelte points aria-activedescendant at the deepest highlighted option when it exists. Restoring the child's key before further navigation returns the target to that child."
+        },
+        {
           "id": "selection-owner-close",
           "title": "Selection and close during synchronous owner updates",
           "state": "supported",

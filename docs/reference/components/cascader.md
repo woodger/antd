@@ -176,6 +176,12 @@ When custom popup content replaces the menu, navigation and selection
 wait for the original menu to mount. The built-in editor exposes menu
 relationships while their targets exist.
 
+When an option update removes the active child, keyboard navigation and
+the editor's active descendant follow the deepest remaining node on the
+path. Enter uses the usual selection rules for that node. Restoring the
+child before further navigation restores its highlight. In search, a
+removed result clears the active target. [Live option comparison](../../../tests/reference/ant-design-cascader-live-options-reference.json)
+
 `popupRender` accepts a Snippet receiving the original menu or a descriptor
 with `render(menu)`. The producer can return the original menu, a Snippet
 receiving it, a scalar, or a nested array. A return of `0` is visible.

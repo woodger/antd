@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep Cascader keyboard navigation and confirmation in sync with live option updates.
 - Keep TreeSelect open when Tab is canceled or focus enters the popup, and reset multiple search on blur.
 - Preserve TreeSelect editor focus on disabled checkbox presses.
 - Follow keys through data updates during virtual scrolling in Table, Tree, and Select.
