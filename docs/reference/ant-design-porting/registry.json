@@ -3661,10 +3661,13 @@
             "src/lib/breadcrumb/BreadcrumbEntry.svelte",
             "tests/reference/ant-design-breadcrumb-menu-reference.json",
             "tests/browser/breadcrumb/breadcrumb-menu.spec.ts",
+            "tests/browser/breadcrumb/breadcrumb-menu-options.spec.ts",
+            "tests/browser/fixtures/ant-design-breadcrumb-menu-options-capture.mjs",
+            "tests/reference/ant-design-breadcrumb-menu-options-reference.json",
             "tests/package/breadcrumb/breadcrumb-menu.ssr.test.ts",
             "docs/reference/components/breadcrumb.md"
           ],
-          "note": "Breadcrumb forwards supported native Dropdown menu options and command fields. The pinned UMD comparison covers groups, dividers, submenus, command content, top-level route resolution, multiple selection, and event order. The existing native link and cancellation contracts remain in force. React-only options follow the coverage of Menu and Dropdown."
+          "note": "Breadcrumb forwards supported native Dropdown menu options and command fields. The pinned UMD comparison covers groups, dividers, submenus, command content, top-level route resolution, multiple selection, and event order. Two matching 6.6.8 captures distinguish omitted and undefined items from an explicit empty list. They verify an open renderer's retained draft and focus, nullish title fallback, index keys, and boolean and numeric selection labels. The native submenu keeps its string title as a hint, and the native link stores its href separately from the command label. The existing cancellation contract remains in force. React-only options follow the coverage of Menu and Dropdown."
         },
         {
           "id": "source-theme-tokens",
@@ -4189,9 +4192,11 @@
             "tests/reference/ant-design-popup-render-producer-reference.json",
             "tests/browser/popup/popup-render-producer.spec.ts",
             "tests/package/popup/popup-render-producer.types.ts",
+            "tests/browser/breadcrumb/breadcrumb-menu-options.spec.ts",
+            "tests/reference/ant-design-breadcrumb-menu-options-reference.json",
             "docs/reference/components/dropdown.md"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d. Повторены 10 профилей жизненного цикла, два профиля переключения флагов, четыре профиля внедрённого Menu, Form.Item и 14 SSR-сериализаций. Snippet получает origin при наличии menu.items, включая пустой массив. Пользовательская панель монтируется на клиенте, сохраняет DOM и черновик между открытиями; destroyOnHidden удаляет её после leave, forceRender монтирует заранее и сохраняет при обоих флагах. Отмена forceRender до первого открытия удаляет скрытый DOM. Переоткрытие принимает замену renderer; реактивные captures сохранённого Snippet остаются живыми. Вложенные Menu получают префикс Dropdown и ConfigProvider.menu, закрытие зависит от selectable/multiple внешнего menu. Контролы панели наследуют оформление Form.Item и сохраняют независимое поле. Встроенное меню без флагов сохраняет прежнюю SSR-оболочку. Strict hydration проверяет исходную закрытую и открытую принудительную панель, reuse trigger, состояние редактора и удаление DOM. Native focus, bind:open и контракт событий выбора сохранены. Два одинаковых прогона render(origin) дают семь состояний. Проверены исходное меню, undefined аргумента при его отсутствии, результат 0, пустая панель, закрытие по выбору и восстановление черновика после открытия."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d. Повторены 10 профилей жизненного цикла, два профиля переключения флагов, четыре профиля внедрённого Menu, Form.Item и 14 SSR-сериализаций. Snippet получает origin при наличии menu.items, включая пустой массив. Пользовательская панель монтируется на клиенте, сохраняет DOM и черновик между открытиями; destroyOnHidden удаляет её после leave, forceRender монтирует заранее и сохраняет при обоих флагах. Отмена forceRender до первого открытия удаляет скрытый DOM. Переоткрытие принимает замену renderer; реактивные captures сохранённого Snippet остаются живыми. Вложенные Menu получают префикс Dropdown и ConfigProvider.menu, закрытие зависит от selectable/multiple внешнего menu. Контролы панели наследуют оформление Form.Item и сохраняют независимое поле. Встроенное меню без флагов сохраняет прежнюю SSR-оболочку. Strict hydration проверяет исходную закрытую и открытую принудительную панель, reuse trigger, состояние редактора и удаление DOM. Native focus, bind:open и контракт событий выбора сохранены. Два одинаковых прогона render(origin) дают семь состояний. Проверены исходное меню, undefined аргумента при его отсутствии, результат 0, пустая панель, закрытие по выбору и восстановление черновика после открытия. Two matching captures also add and remove menu.items while the custom panel is open, preserving the draft, selection, focus, and input node in both standalone Dropdown and Breadcrumb."
         },
         {
           "id": "popup-motion",

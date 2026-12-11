@@ -38,11 +38,14 @@ export interface BreadcrumbMenuItem extends Omit<
 
 type BreadcrumbSubmenu = Omit<
   Extract<DropdownMenuEntry, { type?: 'submenu'; }>,
-  'onClick'
-> & Pick<BreadcrumbMenuItem, 'onClick'>;
+  'key' | 'title' | 'onClick'
+> & Pick<BreadcrumbMenuItem, 'key' | 'title' | 'onClick'>;
 
-export type BreadcrumbMenuEntry = BreadcrumbMenuItem | BreadcrumbSubmenu
-  | Extract<DropdownMenuEntry, { type: 'group' | 'divider'; }>;
+type BreadcrumbGroup = Extract<DropdownMenuEntry, { type: 'group'; }>
+  & Pick<BreadcrumbMenuItem, 'title'>;
+
+export type BreadcrumbMenuEntry = BreadcrumbMenuItem | BreadcrumbSubmenu | BreadcrumbGroup
+  | Extract<DropdownMenuEntry, { type: 'divider'; }>;
 
 /** Dropdown menu settings and commands relative to a breadcrumb item. */
 export interface BreadcrumbMenuProps extends Omit<DropdownMenuProps, 'items' | 'onClick'> {

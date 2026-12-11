@@ -80,37 +80,41 @@ export function breadcrumbAttributes(item: BreadcrumbItem): Record<string, unkno
   );
 }
 
-/** Delegates menu configuration to Dropdown and resolves the breadcrumb's top-level commands. */
+/** Preserves the presence of the original list that Dropdown supplies to popupRender. */
 export function breadcrumbDropdownMenu(
   menu: BreadcrumbMenuProps | undefined,
   href: string | undefined
 ): DropdownMenuProps {
-  const { items = [], ...options } = menu ?? {};
-  const entries = items.map((item, index) => breadcrumbDropdownEntry(item, index, href));
+  const { items, ...options } = menu ?? {};
+  const entries = items?.map((item, index) => breadcrumbDropdownEntry(item, index, href));
 
   return { ...options, items: entries };
 }
 
-/** Keeps nested entries in the Dropdown menu tree and resolves the path of a top-level command. */
+/** Adapts top-level captions and hrefs while preserving Dropdown's nested entries. */
 function breadcrumbDropdownEntry(
   item: BreadcrumbMenuEntry,
   index: number,
   parentHref: string | undefined
 ): DropdownMenuEntry {
   const key = String(item.key ?? index);
-  if (item.type === 'divider' || item.type === 'group' || 'children' in item) {
+  if (item.type === 'divider') {
     return { ...item, key };
   }
 
-  const { title, label, path, ...command } = item;
+  const { title, label, ...entry } = item;
   const content = label ?? title;
-  const text = typeof content === 'boolean' ? '' : content ?? '';
+  if (entry.type === 'group') {
+    return { ...entry, key, label: content };
+  }
+  if ('children' in entry) {
+    // Breadcrumb also accepts authored strings as native submenu hints.
+    const nativeTitle = typeof title === 'string' ? { title } : undefined;
+    return { ...entry, key, label: content, ...nativeTitle };
+  }
+
+  const { path, ...command } = entry;
   const href = path ? `${parentHref ?? ''}${path}` : undefined;
 
-  return {
-    ...command,
-    key,
-    label: typeof text === 'function' || Array.isArray(text) ? text : String(text),
-    href
-  };
+  return { ...command, key, label: content, href };
 }

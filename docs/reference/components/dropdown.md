@@ -336,7 +336,10 @@ menu by rendering `{@render origin?.()}` in a Snippet or including
 `origin` in the method's result. The result can contain nested arrays,
 Snippets, scalars, or empty content. When `menu.items` is supplied,
 including an empty array, `origin` contains the menu. A custom panel
-can omit `menu`. A `Menu` added through `popupRender` uses the Dropdown
+can omit `menu`. Adding or removing `menu.items` while the panel is
+open updates `origin`. Controls that the renderer keeps mounted
+retain their draft and focus across the update.
+A `Menu` added through `popupRender` uses the Dropdown
 prefix and `ConfigProvider.menu` settings. Dropdown's item slots
 apply to the built-in menu. Panel controls receive the
 `Form.Item` status and icon and keep their own values and field
@@ -363,6 +366,7 @@ content while it is hidden, including when `forceRender` prepared it.
 Changing `fresh` back to `false` holds the latest content until the next
 open. Captures inside mounted Svelte Snippets are reactive.
 [Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json) ·
+[Optional menu comparison](../../../tests/reference/ant-design-breadcrumb-menu-options-reference.json) ·
 [Cache and mounting comparison](../../../tests/browser/fixtures/ant-design-popup-content-cache-reference.json)
 
 `mask` adds a sibling with the default class `ant-dropdown-mask` in the

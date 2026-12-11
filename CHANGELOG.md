@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Preserve Breadcrumb menu title fallbacks, command label values, and optional popup origins.
+- Keep Dropdown panel content mounted when its original menu is removed.
 - Close Menu submenus on outside mouse presses and keep their branches open across owned portals.
 - Honor canceled outside touches and keep ColorPicker open while hovering a popup it owns.
 - Close date and time pickers on presses in neighboring calendars, tooltips, and sliders.

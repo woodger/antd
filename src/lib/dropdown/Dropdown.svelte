@@ -1389,10 +1389,10 @@
 </style>
 
 {#snippet originMenu()}
-  {#if content.menu}<DropdownMenu menu={content.menu} semantics={content.semantics}
+  <DropdownMenu menu={content.menu} semantics={content.semantics}
     context={menuContext} id={content.menuId} label={content.label}
     labelReference={content.labelReference} labelledby={triggerId}
-    bind:nativeElement={list} />{/if}
+    bind:nativeElement={list} />
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss}

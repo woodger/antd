@@ -90,11 +90,19 @@ menu settings, including selected keys, `selectable`, `multiple`,
 submenus, groups, and dividers. Commands support the Menu row options,
 including `icon`, `extra`, `class`, and `onClick`.
 
-For top-level commands, `label` takes precedence over `title`. Both accept
-structured content. A truthy
-`path` is appended to the resolved parent href without adding a slash.
+Top-level commands, submenus, and groups use `title` when `label` is
+nullish. Both accept structured content. A string submenu `title` also
+sets its native hint. An omitted key uses the entry's index.
+Selection callbacks receive the resolved command label value in
+`itemData.label`, including `0` and `false`.
+
+A truthy command `path` is appended to the resolved parent href without
+adding a slash. The native link carries that href and its label stays in
+`itemData.label`.
 A top-level `href` without a `path` keeps the command unlinked, as in
 upstream. Nested items use the Dropdown menu entry contract.
+Omitted or undefined `menu.items` gives `dropdownProps.popupRender` an
+undefined origin. An explicit empty array supplies an empty menu.
 `dropdownProps` passes to Svelte Dropdown with `placement=bottom` by
 default. `dropdownIcon` resolves from the local prop, then
 `ConfigProvider.breadcrumb.dropdownIcon`, then the standard arrow.
@@ -110,6 +118,7 @@ Dropdown. Theme, compact mode, and RTL come from ConfigProvider.
 [Structured content tests](../../../tests/browser/breadcrumb/breadcrumb-content.spec.ts)
 [Dropdown menu](dropdown.md) ·
 [React reference](../../../tests/reference/ant-design-breadcrumb-menu-reference.json) ·
+[Menu option traces](../../../tests/reference/ant-design-breadcrumb-menu-options-reference.json) ·
 [React trigger traces](../../../tests/reference/ant-design-breadcrumb-trigger-reference.json) ·
 [Browser checks](../../../tests/browser/breadcrumb/breadcrumb-menu.spec.ts)
 
