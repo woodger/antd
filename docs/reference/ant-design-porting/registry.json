@@ -9458,6 +9458,21 @@
           "note": "Nine profiles recorded twice in the pinned React 6.6.8 UMD verify real taps, inside and outside presses, declined controlled requests, pending hover, and click and disabled controls. Svelte separates touch from pointer hover so each tap toggles once, including with zero hover delay. The raw zero-delay profile opens and closes on the first tap in React. The raw mixed-input profile also ignores a later physical mouse entry. Svelte retains physical mouse hover and native button focus."
         },
         {
+          "id": "outside-press-and-owned-hover",
+          "title": "ColorPicker outside presses and hover across owned popups",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/ColorPicker.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/color-picker/color-picker-outside-press.spec.ts",
+            "tests/browser/fixtures/ant-design-color-picker-outside-press-capture.mjs",
+            "tests/reference/ant-design-color-picker-outside-press-reference.json",
+            "docs/reference/components/color-picker.md"
+          ],
+          "note": "Twelve profiles recorded twice in the pinned Ant Design React 6.6.8 bundle cover canceled touches, stopped mousedown, contextmenu, neighboring Tooltip and calendar controls, and native range slider presses for a pinned palette. Owned Popover content stays interactive in a separate portal during clicks, taps and hover transitions. Leaving the owned portal starts the close delay. An outside request replaces a pending hover action for both accepting and rejecting owners. Native Tooltip and calendar navigation retain focus."
+        },
+        {
           "id": "popup-portal-geometry",
           "title": "ColorPicker portal clipping, scroll, and CSS transforms",
           "state": "supported",

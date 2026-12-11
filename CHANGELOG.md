@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Honor canceled outside touches and keep ColorPicker open while hovering a popup it owns.
 - Close date and time pickers on presses in neighboring calendars, tooltips, and sliders.
   Keep the panel open while focus moves through a popup it owns.
 - Align outside dismissal in Select, AutoComplete, TreeSelect, and Cascader with mouse

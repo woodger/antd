@@ -134,6 +134,14 @@ with zero hover delay sends open and close requests. Subsequent mouse hover
 after touch also stays suppressed. The native button keeps normal focus on tap.
 [Touch comparison](../../../tests/reference/ant-design-color-picker-touch-reference.json)
 
+Outside `mousedown` and `contextmenu` request dismissal in the capture phase.
+A canceled touch keeps the palette open. Presses inside a popup owned by the
+palette keep it open, including when that popup uses a separate portal.
+With `trigger="hover"`, moving into an owned popup keeps the palette open
+and leaving the owned surfaces starts the hover delay. An outside dismissal
+cancels a pending hover request.
+[Outside press and hover comparison](../../../tests/reference/ant-design-color-picker-outside-press-reference.json)
+
 Placement uses `visibleFirst` to account for the document's scrollable area.
 As in React 6.6.8, a tall panel can extend past the viewport. Scroll the page to
 reach the bottom palette group. The open panel extends the scrollable area even

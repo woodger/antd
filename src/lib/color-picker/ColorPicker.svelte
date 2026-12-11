@@ -11,7 +11,10 @@
   import { useForm, useFormField } from '../form/form-context';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
-  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import {
+    connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin,
+    watchPortaledPopupLeave
+  } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
@@ -371,9 +374,13 @@
       allowOffscreenAnchor: true,
       maxWidth: '100vw',
       ...alignment,
+      outsideEvents: 'mouse',
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => isPopupFocusWithin(surface, target),
       preserveFocus: false,
       onPlacement: () => {},
       onDismiss: reason => {
+        cancelHover();
         requestOpen(false);
         if (reason === 'escape' && !open) source.focus({ preventScroll: true });
       }
@@ -382,6 +389,15 @@
       disconnect();
       clearProjection();
     };
+  });
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !open || props.trigger !== 'hover') {
+      return;
+    }
+
+    const root = portalTarget?.getRootNode() ?? surface.getRootNode();
+    return watchPortaledPopupLeave(surface, root, () => hover(false));
   });
   onDestroy(() => {
     mounted = false;
@@ -533,6 +549,16 @@
   /** Routes touch through its own action so a tap does not also start or end hover. */
   function hoverFromPointer(event: PointerEvent, next: boolean) {
     if (event.pointerType !== 'touch') hover(next);
+  }
+
+  /** Includes separately mounted popup controls in the palette's hover surface. */
+  function leavePalette(event: PointerEvent & { currentTarget: HTMLDivElement }) {
+    const { currentTarget, relatedTarget } = event;
+    if (event.pointerType === 'touch' || isPopupFocusWithin(currentTarget, relatedTarget)) {
+      return;
+    }
+
+    hover(false);
   }
 
   function toggleFromTouch(event: TouchEvent) {
@@ -690,7 +716,7 @@
     {@attach popupStyle.attach}
     data-ant-color-theme={config.theme.mode} data-ant-color-primary={config.theme.primary}
     onanimationend={motion.end} ontransitionend={motion.end}
-    onpointerenter={cancelHover} onpointerleave={event => hoverFromPointer(event, false)}>
+    onpointerenter={cancelHover} onpointerleave={leavePalette}>
     {#if arrow.show}
       <div class={[`${popoverPrefix}-arrow`, popupSlots.classNames.arrow]}
         style={inlineStyleText(arrowStyle, popupSlots.styles.arrow) || undefined}
