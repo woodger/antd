@@ -14293,6 +14293,20 @@
           "note": "Строковый parser для stringMode, formatter(value,{userTyping,input}), raw drafts, caret restoration только при изменении текста, динамический formatter, decimalSeparator и fullwidth dot normalization."
         },
         {
+          "id": "live-formatting-settings",
+          "title": "InputNumber drafts through precision and formatter changes",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input-number/InputNumberControl.svelte",
+            "tests/browser/fixtures/ant-design-input-number-format-settings-capture.mjs",
+            "tests/browser/input-number/input-number-format-settings.spec.ts",
+            "tests/reference/ant-design-input-number-format-settings-reference.json",
+            "docs/reference/components/input-number.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures at 984592267de88fbf9cdaecc96a56629e721c709d with rc-input-number 1.6.2 cover eight profiles. Precision and formatter changes preserve an unfinished minus or decimal point with no committed number. Continuing to type, blurring with changeOnBlur=false, and pressing Enter retain the draft and apply the new settings. A valid committed number is reformatted, including exact stringMode decimals. An owner can set a new value and precision together. In React, fill a controlled 6 with a lone minus and then set value=null and precision=2 in one event. The editor displays 6.00 while the accessible value is empty. Svelte clears the editor. Native FormData continues to carry the committed number."
+        },
+        {
           "id": "stepping-controls",
           "title": "Spinner, custom controls, Shift, wheel/hold и callbacks",
           "state": "supported",

@@ -1,0 +1,696 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 900,
+      "height": 600
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "empty-precision": {
+      "frames": [
+        {
+          "action": "initial",
+          "text": "",
+          "committed": null,
+          "submitted": "",
+          "focused": false,
+          "caret": null,
+          "events": []
+        },
+        {
+          "action": "fill:-",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "caret-start",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "precision",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            0,
+            0
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "append:4",
+          "text": "-4",
+          "committed": "-4",
+          "submitted": "-4",
+          "focused": true,
+          "caret": [
+            2,
+            2
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ],
+            [
+              "change",
+              -4
+            ],
+            [
+              "input",
+              "-4"
+            ]
+          ]
+        },
+        {
+          "action": "press:Enter",
+          "text": "-4.00",
+          "committed": "-4",
+          "submitted": "-4.00",
+          "focused": true,
+          "caret": [
+            5,
+            5
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ],
+            [
+              "change",
+              -4
+            ],
+            [
+              "input",
+              "-4"
+            ],
+            [
+              "enter"
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    "empty-formatter": {
+      "frames": [
+        {
+          "action": "initial",
+          "text": "",
+          "committed": null,
+          "submitted": "",
+          "focused": false,
+          "caret": null,
+          "events": []
+        },
+        {
+          "action": "fill:.",
+          "text": ".",
+          "committed": null,
+          "submitted": ".",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "."
+            ]
+          ]
+        },
+        {
+          "action": "formatter",
+          "text": ".",
+          "committed": null,
+          "submitted": ".",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "."
+            ]
+          ]
+        },
+        {
+          "action": "append:5",
+          "text": ".5",
+          "committed": "0.5",
+          "submitted": ".5",
+          "focused": true,
+          "caret": [
+            2,
+            2
+          ],
+          "events": [
+            [
+              "input",
+              "."
+            ],
+            [
+              "change",
+              "0.5"
+            ],
+            [
+              "input",
+              ".5"
+            ]
+          ]
+        },
+        {
+          "action": "press:Enter",
+          "text": "$0.5",
+          "committed": "0.5",
+          "submitted": "$0.5",
+          "focused": true,
+          "caret": [
+            4,
+            4
+          ],
+          "events": [
+            [
+              "input",
+              "."
+            ],
+            [
+              "change",
+              "0.5"
+            ],
+            [
+              "input",
+              ".5"
+            ],
+            [
+              "enter"
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    "formatter-removal": {
+      "frames": [
+        {
+          "action": "initial",
+          "text": "",
+          "committed": null,
+          "submitted": "",
+          "focused": false,
+          "caret": null,
+          "events": []
+        },
+        {
+          "action": "fill:-",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "formatter",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "remove-formatter",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "text": "",
+          "committed": null,
+          "submitted": "",
+          "focused": false,
+          "caret": null,
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    "valid-default": {
+      "frames": [
+        {
+          "action": "initial",
+          "text": "12.5",
+          "committed": "12.5",
+          "submitted": "12.5",
+          "focused": false,
+          "caret": null,
+          "events": []
+        },
+        {
+          "action": "fill:-",
+          "text": "-",
+          "committed": "12.5",
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "precision",
+          "text": "12.50",
+          "committed": "12.5",
+          "submitted": "12.50",
+          "focused": true,
+          "caret": [
+            5,
+            5
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "formatter",
+          "text": "$12.5",
+          "committed": "12.5",
+          "submitted": "$12.5",
+          "focused": true,
+          "caret": [
+            5,
+            5
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "remove-formatter",
+          "text": "12.50",
+          "committed": "12.5",
+          "submitted": "12.50",
+          "focused": true,
+          "caret": [
+            5,
+            5
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    "exact-decimal": {
+      "frames": [
+        {
+          "action": "initial",
+          "text": "9007199254740993.001",
+          "committed": "9007199254740993.001",
+          "submitted": "9007199254740993.001",
+          "focused": false,
+          "caret": null,
+          "events": []
+        },
+        {
+          "action": "fill:-",
+          "text": "-",
+          "committed": "9007199254740993.001",
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "precision",
+          "text": "9007199254740993.00",
+          "committed": "9007199254740993.001",
+          "submitted": "9007199254740993.00",
+          "focused": true,
+          "caret": [
+            19,
+            19
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "formatter",
+          "text": "$9007199254740993.001",
+          "committed": "9007199254740993.001",
+          "submitted": "$9007199254740993.001",
+          "focused": true,
+          "caret": [
+            21,
+            21
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    "assign-and-format": {
+      "frames": [
+        {
+          "action": "initial",
+          "text": "",
+          "committed": null,
+          "submitted": "",
+          "focused": false,
+          "caret": null,
+          "events": []
+        },
+        {
+          "action": "fill:-",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "assign",
+          "text": "7.25",
+          "committed": "7.25",
+          "submitted": "7.25",
+          "focused": true,
+          "caret": [
+            4,
+            4
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    "clear-and-format": {
+      "frames": [
+        {
+          "action": "initial",
+          "text": "6",
+          "committed": "6",
+          "submitted": "6",
+          "focused": false,
+          "caret": null,
+          "events": []
+        },
+        {
+          "action": "fill:-",
+          "text": "-",
+          "committed": "6",
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "clear",
+          "text": "6.00",
+          "committed": null,
+          "submitted": "6.00",
+          "focused": true,
+          "caret": [
+            4,
+            4
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    },
+    "preserved-on-blur": {
+      "frames": [
+        {
+          "action": "initial",
+          "text": "",
+          "committed": null,
+          "submitted": "",
+          "focused": false,
+          "caret": null,
+          "events": []
+        },
+        {
+          "action": "fill:-",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "precision",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": true,
+          "caret": [
+            1,
+            1
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "blur",
+          "text": "-",
+          "committed": null,
+          "submitted": "-",
+          "focused": false,
+          "caret": null,
+          "events": [
+            [
+              "input",
+              "-"
+            ]
+          ]
+        },
+        {
+          "action": "append:2",
+          "text": "-2",
+          "committed": "-2",
+          "submitted": "-2",
+          "focused": true,
+          "caret": [
+            2,
+            2
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ],
+            [
+              "change",
+              -2
+            ],
+            [
+              "input",
+              "-2"
+            ]
+          ]
+        },
+        {
+          "action": "press:Enter",
+          "text": "-2.00",
+          "committed": "-2",
+          "submitted": "-2.00",
+          "focused": true,
+          "caret": [
+            5,
+            5
+          ],
+          "events": [
+            [
+              "input",
+              "-"
+            ],
+            [
+              "change",
+              -2
+            ],
+            [
+              "input",
+              "-2"
+            ],
+            [
+              "enter"
+            ]
+          ]
+        }
+      ],
+      "sameEditor": true
+    }
+  }
+}
