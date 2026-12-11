@@ -152,6 +152,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   mask?: boolean;
   maskClosable?: boolean;
   outsideEvents?: 'pointer' | 'mouse';
+  /** Replaces a compatibility mousedown suppressed by a native control. */
+  outsidePointerPress?: (event: PointerEvent) => boolean;
   /** Takes into account the associated surfaces taken from the DOM popup individual portal. */
   isRelatedTarget?: (target: Node) => boolean;
   onKeydown?: (event: KeyboardEvent) => void;
@@ -512,7 +514,9 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
 
   // The default outside is the pointerdown, including touch and pen.
   function handlePointerdown(event: PointerEvent) {
-    if (options.outsideEvents !== 'mouse') handleOutside(event);
+    if (options.outsideEvents !== 'mouse' || options.outsidePointerPress?.(event)) {
+      handleOutside(event);
+    }
   }
 
   // Mode uses mouse events and a context menu.

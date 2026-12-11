@@ -218,6 +218,7 @@
       maxWidth: selected.kind === 'dialog' ? '100vw' : undefined,
       get interactive() { return visible && group.owner === current; },
       get outsideEvents() { return selected.outsideEvents; },
+      get outsidePointerPress() { return selected.outsidePointerPress; },
       get mask() { return Boolean(activeMask); },
       // The shared Trigger has no outside-press handler for its mask.
       maskClosable: false,

@@ -691,6 +691,7 @@
   locked && `${prefixCls}-lock`, props.class, config.slider?.class, props.rootClassName, classNames.root]}
   style={inlineStyleText(componentTheme.style, styles.root) || undefined}
   data-ant-slider-source={Boolean(componentTheme.className) || customPrefix || undefined}
+  data-ant-slider-range=""
   data-ant-slider-prefix={customPrefix ? prefixCls : undefined}
   data-ant-slider-native={customPrefix && !componentTheme.className || undefined}
   data-ant-slider-theme={config.theme.mode}

@@ -30,6 +30,31 @@ export function createSliderTooltipHosts(observeInputs: () => void) {
 
 export type SliderTooltipHosts = ReturnType<typeof createSliderTooltipHosts>;
 
+/** Restores the outside press for a native range gesture that replaces mousedown. */
+export function isSliderRangeOutsidePress(event: PointerEvent): boolean {
+  if (!event.isTrusted || !event.isPrimary) {
+    return false;
+  }
+
+  const target = event.composedPath()[0];
+  if (!(target instanceof Element)) {
+    return false;
+  }
+
+  const range = target.closest('[data-ant-slider-range]');
+  const popup = target.closest('[popover]');
+  if (!range || popup && range.contains(popup)) {
+    return false;
+  }
+
+  if (target instanceof HTMLInputElement && target.classList.contains('slider-range-input')) {
+    // A thumb tap already has its own touch action. A rail press has no Tooltip trigger.
+    return event.pointerType !== 'touch' && !target.disabled;
+  }
+
+  return true;
+}
+
 /** Tracks compatibility mouse events independently of the Slider's open and drag state. */
 export function createSliderTooltipEvents(
   input: HTMLInputElement,
@@ -112,12 +137,16 @@ export function createSliderTooltipEvents(
     return prepareHover(event, measured ?? hitsHandle(event));
   }
 
-  /** Runs the existing Tooltip action before delivering its captured observer. */
+  /** Routes a press to the originating thumb before running its action and observer. */
   function forward<T extends Event>(
     select: SelectCallback<T>, action?: (event: T) => void, matches?: (event: T) => boolean
   ) {
     return (event: T) => {
-      const notify = !matches || matches(event) ? prepare(event, select) : undefined;
+      if (matches && !matches(event)) {
+        return;
+      }
+
+      const notify = prepare(event, select);
       action?.(event);
       notify?.();
     };

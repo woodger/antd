@@ -14,7 +14,9 @@
   import type { SliderTooltipConfig, TooltipContent, TooltipPlacement } from '../tooltip/tooltip.types';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
   import { observeSliderHandle, sliderHandleContains } from './slider-handle.dom';
-  import { createSliderTooltipEvents, type SliderTooltipHosts } from './slider-tooltip-events.dom';
+  import {
+    createSliderTooltipEvents, isSliderRangeOutsidePress, type SliderTooltipHosts
+  } from './slider-tooltip-events.dom';
 
   let {
     options,
@@ -67,7 +69,7 @@
   const popupContainer = $derived(tooltip?.getPopupContainer || config.getPopupContainer);
   const tooltipPrefix = $derived(config.getPrefixCls('tooltip', tooltip?.prefixCls));
   const tooltipTrigger = $derived(tooltip?.trigger ?? config.tooltip?.trigger ?? 'hover');
-  const { actions, direct: directAction, overrides: actionOverrides } = $derived(
+  const { actions, overrides: actionOverrides } = $derived(
     resolveTooltipActions(tooltipTrigger, tooltip)
   );
   const enterDelay = $derived(tooltip?.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1);
@@ -373,7 +375,7 @@
   observeContainerInputs={hosts.observeInputs} registerContainerRefresh={hosts.register}
   {anchor} describe={formatterEnabled ? trigger : undefined} {trigger} {placement}
   {ownerClassName} alignPoint={tooltip?.alignPoint} {anchorPoint}
-  outsideEvents={directAction ? 'mouse' : undefined}
+  outsideEvents={delegated ? 'mouse' : undefined} outsidePointerPress={isSliderRangeOutsidePress}
   arrow={options === false ? false : tooltip?.arrow}
   color={tooltip?.color} prefixCls={tooltip?.prefixCls} openClassName={tooltip?.openClassName}
   fresh={tooltip?.fresh} id={tooltip?.id} disabled={tooltip?.disabled}

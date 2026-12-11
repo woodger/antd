@@ -47,6 +47,7 @@ export interface TooltipUniqueView extends Pick<PopupMaskOptions, 'mask' | 'mask
   readonly ariaDescribedby?: string;
   readonly ariaBusy?: boolean;
   readonly outsideEvents?: 'pointer' | 'mouse';
+  readonly outsidePointerPress?: (event: PointerEvent) => boolean;
   readonly onPopupClick?: (event: MouseEvent) => void;
   onDismiss: (reason: 'escape' | 'outside') => void;
   onHoverChange?: (next: boolean) => void;

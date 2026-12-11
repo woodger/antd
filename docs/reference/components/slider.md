@@ -237,6 +237,15 @@ request reads the current `open` and `tooltip.onOpenChange` when its
 timer fires. The owner can install the listener during the delay.
 [Delayed listener comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
 
+Outside `mousedown` and `contextmenu` run the configured close actions.
+Canceling a touch suppresses its outside request. A pinned thumb tap
+runs that thumb's touch action. A rail press retains its target if it moves a
+thumb underneath the pointer. Native range gestures preserve the applicable
+outside requests when they consume the browser's mouse event. The Svelte
+shared panel applies enabled outside close actions. The React shared
+capture keeps the request log empty.
+[Press comparison](../../../tests/reference/ant-design-slider-tooltip-outside-reference.json)
+
 `tooltip.onPopupClick` receives clicks that reach a separate tooltip panel
 in single, active range, and pinned range modes. [Popup click rules](./tooltip.md#popup-clicks)
 

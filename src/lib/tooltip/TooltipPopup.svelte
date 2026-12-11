@@ -89,6 +89,7 @@
     sourcePortalGeometry = false,
     unique,
     outsideEvents,
+    outsidePointerPress,
     onDismiss,
     onHoverChange
   } = $derived(props);
@@ -314,6 +315,7 @@
       get defaultMotionName() { return `${config.getPrefixCls()}-zoom-big-fast`; },
       get motionName() { return semanticProps?.motion?.motionName; },
       get outsideEvents() { return outsideEvents; },
+      get outsidePointerPress() { return outsidePointerPress; },
       get mask() { return semanticProps?.mask; },
       get maskMotion() { return semanticProps?.maskMotion; },
       get zIndex() { return layer.zIndex; },
@@ -480,6 +482,7 @@
         ? (arrowConfig.show ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
       get outsideEvents() { return semanticProps?.mask ? 'mouse' : outsideEvents; },
+      get outsidePointerPress() { return semanticProps?.mask ? undefined : outsidePointerPress; },
       get mask() { return semanticProps?.mask; },
       get maskClosable() { return semanticProps?.maskClosable; },
       onDismiss: reason => onDismiss(reason),
