@@ -134,7 +134,6 @@
   let mousePoint = $state<{ left: number; top: number; }>();
   let focusAttempted = false;
   let focusSession = false;
-  let keyboardClick = false;
   let pending: ReturnType<typeof setTimeout> | undefined;
   let focusFrame = 0;
   let focusView: Window | undefined;
@@ -152,8 +151,7 @@
 
     const options = more;
     const notify = options?.onOverlayClick;
-    // Синтетический click стандартной вкладки здесь переносит выбор с клавиатуры.
-    const updatesRequest = captured && visible && !keyboardClick;
+    const updatesRequest = captured && visible;
     const refreshHost = updatesRequest
       ? untrack(() => captureRequestHost(false, popupVisibilityRequest !== false))
       : undefined;
@@ -1083,19 +1081,9 @@
         event.preventDefault();
       }
       else if (keyboardItem) {
-        const key = keyboardItem.key;
-        const options = Array.from(list?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? []);
-        const option = options.find(element => element.dataset.tabsOverflowKey === key);
-        // Public onTabClick still receives a MouseEvent, as with a normal native tab button.
-        if (option) {
-          keyboardClick = true;
-          option.click();
-          keyboardClick = false;
-        }
-        else {
-          const click = getTabsClickEvent(event, button);
-          if (click) onSelect(key, click);
-        }
+        // Confirmation on More belongs to the trigger even when the option exists in the popup.
+        const click = getTabsClickEvent(event, button);
+        if (click) onSelect(keyboardItem.key, click);
       }
     }
   }
@@ -1105,7 +1093,7 @@
       return;
     }
     onSelect(item.key, event);
-    if (active && !keyboardClick) open = false;
+    if (active) open = false;
   }
 </script>
 

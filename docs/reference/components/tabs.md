@@ -431,14 +431,14 @@ skipping disabled items. The first Up retains the upstream
 choice of the second-to-last enabled item. Tab moves focus
 into the list, where arrows, Home, and End move among native
 options. Selection from the More button with hover keeps
-the list open. Clicking an option closes it. `onOverlayClick` follows
-the selection callbacks and uses the listener from the start of the
-click, including when the selection removes Tabs. It also receives clicks
-from nested popup portals. The event's `currentTarget` is the DOM surface
-where the click bubbles. Keyboard selection uses a native click, so
-public `onTabClick`
-continues to receive a MouseEvent, including its PointerEvent
-subtype. Close calls only `onEdit` and keeps the list open.
+the list open. Enter and Space on More pass a MouseEvent for the More
+button to `onTabClick`. Canceling it also cancels the underlying
+keyboard activation. Clicking an option closes the list.
+`onOverlayClick` follows the selection callbacks for popup option clicks,
+including the native click from a focused option. It uses the listener from the start of
+the click, including when the selection removes Tabs. It also receives
+clicks from nested popup portals. The event's `currentTarget` is the DOM
+surface where the click bubbles. Close calls only `onEdit` and keeps the list open.
 The owner updates items. Escape closes a nested surface
 first, then More, then the enclosing Modal.
 
@@ -449,7 +449,8 @@ an enabled tab that stays in More preserves the highlight by key. This also
 applies when `popupRender` replaces the listbox. Ant Design 6.6.8 retains the old
 key and can publish a selection after the tab becomes ineligible.
 [React traces](../../../tests/reference/ant-design-tabs-more-selection-reference.json) ·
-[Browser tests](../../../tests/browser/tabs/tabs-more-selection.spec.ts)
+[Browser tests](../../../tests/browser/tabs/tabs-more-selection.spec.ts) ·
+[Confirmation and popup click traces](../../../tests/reference/ant-design-tabs-more-confirmation-reference.json)
 
 `more.icon` overrides legacy `moreIcon`, including `null`,
 `false`, 0, and the empty string. When both are omitted,

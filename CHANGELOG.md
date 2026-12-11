@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep Tabs More keyboard confirmation on its trigger and preserve popup click callbacks.
 - Preserve Breadcrumb menu title fallbacks, command label values, and optional popup origins.
 - Keep Dropdown panel content mounted when its original menu is removed.
 - Close Menu submenus on outside mouse presses and keep their branches open across owned portals.
