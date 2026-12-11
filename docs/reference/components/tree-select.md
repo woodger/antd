@@ -489,8 +489,18 @@ matches and all children of a matching parent. `filterTreeNode=false`
 keeps the whole tree. A callback supplies a predicate. Checking a
 filtered parent still uses the full tree. `autoClearSearchValue=true`
 clears local search after selection, and the owner clears controlled
-search. Automatic clearing does not call `onSearch`. Node loading is
-disabled during search. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
+search. Automatic clearing after selection skips `onSearch`. A blur
+in multiple or checkable mode clears local search and calls
+`onSearch('')`, including with `autoClearSearchValue=false`. When focus
+moves to another element, the search callback precedes `onBlur`.
+Without a focus destination, the default editor emits `onBlur` and
+checks that the field is still mounted before resetting search.
+A controlled owner can keep the query. With automatic clearing enabled,
+the closed multiple editor hides that query until reopening. An initially open Svelte
+editor includes the query in server markup with the hidden panel.
+React applies its initial open state at mount. Node loading is disabled
+during search. [Search measurements](../../../tests/reference/ant-design-option-content-search.json) ·
+[Server measurements](../../../tests/reference/ant-design-tree-select-tab-focus-reference.json)
 
 Removing `searchValue` resumes local search with an empty query.
 When the handoff discards an edit, TreeSelect updates the keyboard target.
@@ -586,7 +596,11 @@ open shell. [28 UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-s
 
 The native combobox retains focus during panel actions. Arrow
 keys navigate and expand through Tree's keyboard engine. Enter
-selects the active node. Escape and Tab close the popup.
+selects the active node. Escape closes the popup. Tab and Shift+Tab
+follow the browser's focus order. The popup stays open if a key
+handler cancels Tab or directs focus into the popup. It closes after
+focus leaves both the selector and its popup.
+[Tab and blur comparison](../../../tests/reference/ant-design-tree-select-tab-focus-reference.json)
 Backspace removes the last available tag in empty search.
 After a keydown with a nonempty query, tag removal waits for
 250 ms without keydowns. This also applies to a custom editor.

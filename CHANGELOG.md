@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep TreeSelect open when Tab is canceled or focus enters the popup, and reset multiple search on blur.
 - Follow keys through data updates during virtual scrolling in Table, Tree, and Select.
 - Follow Listy item and group keys through data changes during virtual scrolling.
 - Keep pending Form validation and submission when `setFieldsValue` leaves values unchanged.

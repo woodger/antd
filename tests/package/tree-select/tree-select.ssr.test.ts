@@ -2,6 +2,7 @@ import { render } from 'svelte/server';
 import { describe, it, expect, vi } from 'vitest';
 import { TreeSelect } from '@woodger/antd';
 import TreeSelectFixtures from '../../browser/fixtures/TreeSelectFixtures.svelte';
+import tabFocusReference from '../../reference/ant-design-tree-select-tab-focus-reference.json';
 
 describe('TreeSelect SSR', () => {
   it(
@@ -63,6 +64,25 @@ describe('TreeSelect SSR', () => {
       expect(load).not.toHaveBeenCalled();
     }
   );
+
+  it.each(tabFocusReference.server)(
+    'renders the multiple query with open=$open and autoClearSearchValue=$autoClearSearchValue',
+    settings => {
+      const onSearch = vi.fn();
+      const searchValue = 'beta';
+      const { body } = render(TreeSelect, { props: {
+        id: 'multiple-query', multiple: true, open: settings.open,
+        showSearch: { searchValue, autoClearSearchValue: settings.autoClearSearchValue, onSearch }
+      } });
+
+      // The native SSR shell prepares the query of an initially open panel before hydration.
+      const query = settings.open ? searchValue : settings.query;
+      const editor = body.match(/<input\b[^>]*\bid="multiple-query"[^>]*>/)?.[0];
+      expect(editor).toContain(`value="${query}"`);
+      expect(onSearch).toHaveBeenCalledTimes(settings.searchCalls);
+    }
+  );
+
   it(
     'renders fixture state without browser APIs or timers',
     () => {

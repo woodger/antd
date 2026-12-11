@@ -390,8 +390,9 @@
   let internalOpen = $state(untrack(() => defaultOpen));
   let rawOpen = $derived(Boolean(open ?? internalOpen));
   let visible = $derived(rawOpen && !blocked);
+  let editorQuery = $derived(canSearch && (!isMultiple || rawOpen || !autoClear) ? search : '');
   let inputValue = $derived(
-    isMultiple || visible && canSearch ? search
+    isMultiple || visible && canSearch ? editorQuery
       : titleSnippet || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
   );
   let mounted = $state(untrack(() => defaultOpen || open === true));
@@ -468,8 +469,7 @@
     ? customInput.registration.nativeElement ?? editor : editor);
   let rootContext = $derived.by(componentRootContext);
   let inputContext = $derived.by(componentInputContext);
-  let componentInputValue = $derived(canSearch && !(isMultiple && !rawOpen && autoClear) ? search : '');
-  let placeholderQuery = $derived(componentResponsive ? componentInputValue : inputValue);
+  let placeholderQuery = $derived(componentResponsive ? editorQuery : inputValue);
   let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !clientMounted
     || componentResponsive && !componentOverflow?.restReady);
   let popup = $state<HTMLDivElement>();
@@ -650,7 +650,7 @@
   });
   $effect(() => {
     const input = editor;
-    void componentInputValue;
+    void editorQuery;
     if (!inputSlot || !isMultiple || !input) {
       componentInputWidth = undefined;
       return;
@@ -1041,14 +1041,35 @@
     if (state.customSelector || enteredPopup) {
       focused = false;
     }
-    if ((state.customSelector || enteredPopup) && state.multiple && state.query && !clearingSelection) {
-      internalSearch = '';
-      if (state.customSelector) state.searchConfig.onSearch?.('');
-    }
+    resetSearchOnBlur(state, target);
 
     const notify = state.onBlur;
     if (!disabled) notify?.(event);
     blurWithin(event, disabled);
+  }
+  function resetSearchOnBlur(state: ReturnType<typeof readControlState>, target: EventTarget | null) {
+    if (!state.multiple || !state.query || clearingSelection) {
+      return;
+    }
+
+    const notify = state.searchConfig.onSearch;
+    function reset() {
+      internalSearch = '';
+      notify?.call(state.searchConfig, '');
+    }
+
+    if (state.customSelector || target !== null && !componentDestroyed) {
+      reset();
+    }
+    else if (!componentDestroyed) {
+      // A blur with no destination also occurs while the native editor is being detached.
+      const owner = state.root;
+      queueMicrotask(() => {
+        if (!componentDestroyed && owner?.isConnected && root === owner && search === state.query) {
+          reset();
+        }
+      });
+    }
   }
   function customRootClick(event: MouseEvent & { currentTarget: EventTarget & RootElement; }) {
     if (isPopupEvent(event)) {
@@ -1157,7 +1178,7 @@
       type: 'text', role: 'combobox', tabindex: attributes.tabindex ?? tabIndex,
       autofocus: attributes.autofocus ?? undefined, ...selectEditorAutofocusAttributes(editorAutoFocus),
       autocomplete: attributes.autocomplete || 'new-password',
-      disabled: blocked, readonly: !canSearch, value: componentInputValue,
+      disabled: blocked, readonly: !canSearch, value: editorQuery,
       'aria-haspopup': 'tree', 'aria-controls': !popupRender || menuElement ? `${controlId}-list` : undefined,
       'aria-expanded': visible, 'aria-autocomplete': canSearch ? 'list' : 'none',
       'aria-activedescendant': visible && shown && treeElement ? activeDescendant : undefined,
@@ -1631,9 +1652,6 @@
     }
 
     requestOpen(false);
-    if (!componentDestroyed && autoClear && isMultiple && !rootSlot && !inputSlot) {
-      internalSearch = '';
-    }
   }
   function blurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
     if (componentDestroyed) {
@@ -1755,10 +1773,6 @@
         event.stopPropagation();
         scheduleClose();
       }
-      return;
-    }
-    if (event.key === 'Tab') {
-      if (wasOpen) requestOpen(false);
       return;
     }
     if (event.key === 'Backspace' && !searchLocked) {

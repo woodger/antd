@@ -21595,6 +21595,22 @@
           "note": "Ant Design 6.6.8, rc-select 1.10.1 and rc-tree-select 1.16.1 keep the original root key listener and opening state while using the current tree for navigation and selection. Replacing the active node key ends its pending confirmation. Backspace captures the last enabled tag at keydown and applies its removal through the latest TreeSelect selection callbacks. Unmount stops selection while allowing native blur and the original root key. Escape on a closed editor reaches the window even if the hook opens the popup. Svelte blocks a renewed open request after a synchronous disable and keeps its native Backspace default prevention."
         },
         {
+          "id": "tab-focus-search-reset",
+          "title": "TreeSelect Tab focus and multiple query reset on blur",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/browser/fixtures/ant-design-tree-select-tab-focus-capture.mjs",
+            "tests/reference/ant-design-tree-select-tab-focus-reference.json",
+            "tests/browser/tree-select/tree-select-tab-focus.spec.ts",
+            "tests/browser/tree-select/tree-select-checkable-hydration.spec.ts",
+            "tests/package/tree-select/tree-select.ssr.test.ts",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Two matching React 6.6.8 captures verify native Tab and Shift+Tab focus, cancellation at the editor, selector and window, and focus moving into and out of authored popup content. Multiple and checkable selectors report an empty query even with autoClearSearchValue=false. The search callback precedes onBlur when focus moves to another element. A native blur without a destination can also happen during DOM detachment. The default editor delivers onBlur synchronously and queues the search reset for the connected field and current query. Strict hydration and disposal verify that detachment delivers blur alone. A controlled owner can retain its query or keep the popup open. The closed multiple editor follows autoClearSearchValue when displaying a retained query. Three paired server renders check query text and zero search events. Initially open Svelte editors include the query with the hidden panel. React applies the client open state and query after mount."
+        },
+        {
           "id": "held-keys",
           "title": "Backspace recovery after editing the TreeSelect search",
           "state": "supported",
