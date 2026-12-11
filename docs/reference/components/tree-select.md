@@ -250,6 +250,9 @@ A set above a nonzero limit is withheld. As upstream, `onSelect`
 or `onDeselect` can report the attempt without `onChange`. Clear
 stays available for an over-limit initial set. Limit and data
 updates preserve query, caret, refs, focus, active IDs, and FormData.
+Clicking a disabled checkbox keeps the editor focused and the popup
+open. The tree row receives the press and the checkbox keeps its
+disabled state. [Checkable comparison](../../../tests/browser/tree-select/tree-select-checkable.spec.ts)
 
 UMD scenarios cover wrapper and rc-tree-select rules and
 browser callback order. SSR renders without callbacks, timers,

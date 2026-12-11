@@ -2001,6 +2001,10 @@
     border:0;
     overflow:visible;
   }
+  /* Let the tree's mouse press handler retain editor focus over a disabled checkbox. */
+  .popup-body > :global([data-ant-tree-root]) :global(button[data-ant-tree-checkbox]:disabled) {
+    pointer-events:none;
+  }
   [data-ant-tree-choice-selection-item-disabled] { color:var(--ant-select-multiple-item-color-disabled); }
   [data-ant-tree-choice-source-theme] [data-ant-tree-choice-selection-item-disabled] { color:inherit; }
   [data-ant-tree-choice-selection-item-remove]:focus-visible,.clear:focus-visible { outline:2px solid var(--ant-color-primary); }
