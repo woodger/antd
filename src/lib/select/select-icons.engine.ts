@@ -1,6 +1,8 @@
 /** Ant Design 6.6.8 / rc-select 1.10.1; MIT, vendor/LICENSE.ant-design and vendor/LICENSE.rc-select. */
 import type { RenderEmptyContent } from '../types';
-import type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from './select-icons.types';
+import type {
+  SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo, SelectTagRemoveIcon
+} from './select-icons.types';
 
 type SearchIconConfig = boolean | { searchIcon?: RenderEmptyContent };
 type IconDefinition<Info> = { producer: true; value: (info: Info) => RenderEmptyContent }
@@ -94,6 +96,11 @@ export function resolveSelectSuffixOverride(
     showSearch: info.showSearch,
     loading: info.loading
   }) : suffix;
+  return resolveSelectSuffixContent(content);
+}
+
+/** BaseSelect adds show-arrow for any nonnullish result, while Affix needs truthy content. */
+export function resolveSelectSuffixContent(content: RenderEmptyContent): SelectSuffixResolution {
   return {
     content,
     appendFeedback: false,
@@ -166,14 +173,40 @@ export function resolveSelectMenuIcon<Value extends string | number>(
     fallback: content === undefined };
 }
 
+/** Resolves the Select remove icon after applying local and provider precedence. */
 export function resolveSelectRemoveIcon(
   own: SelectRenderNode<undefined>,
   context: SelectRenderNode<undefined>,
   fallbackContent: RenderEmptyContent
 ): SelectIconResolution {
-  const { producer, value: render } = iconDefinition(own, context, fallbackContent);
+  return resolveRemoveIconDefinition(iconDefinition(own, context, fallbackContent));
+}
+
+/** Resolves path and tree tag icons while treating direct snippets as static content. */
+export function resolveSelectTagRemoveIcon(
+  icon: SelectTagRemoveIcon,
+  fallbackContent: RenderEmptyContent
+): SelectIconResolution {
+  if (icon && typeof icon === 'object' && 'render' in icon) {
+    return resolveRemoveIconDefinition({ producer: true, value: info => icon.render(info) });
+  }
+
+  const content = icon === undefined ? fallbackContent : icon;
+  return resolveRemoveIconDefinition({ producer: false, value: content });
+}
+
+/** Keeps the TransBtn fallback wrapper specific to an undefined producer result. */
+function resolveRemoveIconDefinition(
+  { producer, value: render }: IconDefinition<undefined>
+): SelectIconResolution {
   const content = producer ? render(undefined) : render ?? '×';
   return { content: content === undefined ? '×' : content, fallback: content === undefined };
+}
+
+/** TransBtn derives the fallback glyph classes from every class of the remove control. */
+export function selectRemoveFallbackClass(prefix: string, className?: string): string {
+  const buttonClasses = [`${prefix}-selection-item-remove`, className].filter(Boolean).join(' ');
+  return buttonClasses.split(/\s+/).map(name => name + '-icon').join(' ');
 }
 
 export function resolveSelectClear(

@@ -2,7 +2,6 @@
 // the lines, the usual results lengthen the scroll after them.
 import { untrack } from 'svelte';
 import { scrollFrame } from '../scroll.engine';
-import { alignTableRow } from './table-layout.dom';
 import { tableVirtualAlign, tableVirtualColumns, tableVirtualDimension } from './table-virtual.engine';
 import type { TableKey, TableScrollConfig, TableScrollOptions } from './table.types';
 import { measureVirtualListRow } from '../virtual-list/virtual-list.dom';
@@ -228,6 +227,14 @@ export function createTableViewport<Entry extends { row: { key: TableKey; }; }>(
       return;
     }
 
+    const inset = Number.isFinite(offset) ? offset : 0;
+    if (active && key !== undefined) {
+      // Keep the key pending until the owner commits inserted or expanded rows.
+      cancelReset();
+      list.scrollTo({ key, align: tableVirtualAlign(align, inset), offset: inset });
+      return;
+    }
+
     const rows = options.rows();
     const position = key === undefined ? index : rows.findIndex(entry => entry.row.key === key);
     if (position === undefined || position < 0 || !Number.isInteger(position) || !rows.length) {
@@ -235,23 +242,23 @@ export function createTableViewport<Entry extends { row: { key: TableKey; }; }>(
     }
 
     cancelReset();
-    const inset = Number.isFinite(offset) ? offset : 0;
     if (active) {
       list.scrollTo({ index: position, align: tableVirtualAlign(align, inset), offset: inset });
       return;
     }
 
-    const table = options.table();
     const body = options.body();
     const rowsInDom = body?.querySelectorAll<HTMLTableRowElement>(
       ':scope > [data-ant-table-part="row"]'
     );
     const item = rowsInDom?.[position];
-    if (item) {
-      const head = scroll?.y !== undefined ? table?.tHead?.offsetHeight ?? 0 : 0;
-      const insets = fixedSummary && scroll?.y !== undefined
-        ? { top: topInset, bottom: bottomInset } : { top: head, bottom: 0 };
-      alignTableRow(element, item, insets, align ?? 'nearest', inset);
+    if (!item) {
+      return;
+    }
+
+    item.scrollIntoView({ block: align ?? 'nearest', inline: 'nearest' });
+    if (inset) {
+      element.scrollTop += inset;
     }
   }
 

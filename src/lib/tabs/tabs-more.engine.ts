@@ -1,4 +1,5 @@
-import type { TabsMorePlacements, TabsMoreProps, TabsMoreTrigger } from './tabs.types';
+import { getDropdownActions } from '../dropdown/dropdown.engine';
+import type { TabsMorePlacements, TabsMoreProps } from './tabs.types';
 
 // Table placements rc-dropdown 1.0.3; MIT, vendor/LICENSE.rc-dropdown.
 const targetOffset = [0, 0] as const;
@@ -49,13 +50,5 @@ export function getTabsMorePlacements(more: TabsMoreProps | undefined) {
 
 /** Dropdown/useAction: Independent actions, contextMenu hide fallback and touch for hover. */
 export function getTabsMoreActions(more: Pick<TabsMoreProps, 'trigger' | 'showAction' | 'hideAction'>) {
-  const trigger = more.trigger ?? 'hover';
-  const defaults = typeof trigger === 'string' ? [trigger] : trigger;
-  const show = new Set<TabsMoreTrigger | 'touch'>(more.showAction ?? defaults);
-  const hide = new Set<TabsMoreTrigger | 'touch'>(more.hideAction
-    ?? (defaults.includes('contextMenu') ? ['click'] : defaults));
-  if (show.has('hover') && !show.has('click')) show.add('touch');
-  if (hide.has('hover') && !hide.has('click')) hide.add('touch');
-
-  return { show, hide };
+  return getDropdownActions(more.trigger ?? 'hover', more.showAction, more.hideAction);
 }

@@ -1,0 +1,4052 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "viewport": {
+      "width": 1040,
+      "height": 710
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "tooltip": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "width-min",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "",
+              "",
+              "54.75px"
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "height-min",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "54.75px",
+              "98.25px",
+              ""
+            ],
+            "used": [
+              104,
+              54.75
+            ],
+            "size": [
+              104,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "170px",
+              "386px",
+              ""
+            ],
+            "used": [
+              386,
+              170
+            ],
+            "size": [
+              386,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [
+              386,
+              170
+            ],
+            "size": [
+              386,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "exact",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "386px",
+              "170px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "remove",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      }
+    ],
+    "tooltip-late": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "exact",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "remove",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "98.25px",
+              "54.75px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [
+              386,
+              170
+            ],
+            "size": [
+              386,
+              170
+            ]
+          }
+        ]
+      }
+    ],
+    "tooltip-layers": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "override",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "122px",
+              "74px",
+              "96px",
+              "0px"
+            ],
+            "used": [
+              122,
+              74
+            ],
+            "size": [
+              122,
+              74
+            ]
+          }
+        ]
+      },
+      {
+        "step": "clear-styles",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "default-styles",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "content-box",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "120.208px",
+              "42.6009px",
+              "",
+              ""
+            ],
+            "used": [
+              120.203,
+              42.5938
+            ],
+            "size": [
+              144.203125,
+              66.59375
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "74.263px",
+              "30.8104px",
+              "",
+              ""
+            ],
+            "used": [
+              74.25,
+              30.7969
+            ],
+            "size": [
+              98.25,
+              54.796875
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "79.8132px",
+              "35.9724px"
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              128,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "step": "remove",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              128,
+              70
+            ]
+          }
+        ]
+      }
+    ],
+    "tooltip-relative": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "percent",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "50%",
+              "25%",
+              "96px",
+              "0px"
+            ],
+            "used": [
+              261,
+              116.25
+            ],
+            "size": [
+              261,
+              116.25
+            ]
+          }
+        ]
+      },
+      {
+        "step": "clear-styles",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "default-styles",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "remove",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      }
+    ],
+    "tooltip-scaled": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "38px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              38
+            ],
+            "size": [
+              144.25,
+              66.49996948242188
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "31.2857px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              31.275
+            ],
+            "size": [
+              98.25,
+              54.731231689453125
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "98.25px",
+              "31.2857px"
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              80.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "percent",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "50%",
+              "25%",
+              "96px",
+              "0px"
+            ],
+            "used": [
+              261,
+              116.25
+            ],
+            "size": [
+              261,
+              203.4375
+            ]
+          }
+        ]
+      },
+      {
+        "step": "default-styles",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "98.25px",
+              "31.2857px"
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              80.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "rescale",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "70.1786px",
+              "48.6667px"
+            ],
+            "used": [
+              104,
+              48.6625
+            ],
+            "size": [
+              145.60000610351562,
+              54.745330810546875
+            ]
+          }
+        ]
+      },
+      {
+        "step": "exact",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "70.1786px",
+              "48.6667px",
+              "",
+              ""
+            ],
+            "used": [
+              70.175,
+              48.6625
+            ],
+            "size": [
+              98.24502563476562,
+              54.745330810546875
+            ]
+          }
+        ]
+      }
+    ],
+    "tooltip-rotated": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "141.839px",
+              "43.3507px",
+              "",
+              ""
+            ],
+            "used": [
+              141.828,
+              43.3438
+            ],
+            "size": [
+              144.2744140625,
+              66.55799865722656
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "95.2035px",
+              "38.2867px",
+              "",
+              ""
+            ],
+            "used": [
+              95.2031,
+              38.2812
+            ],
+            "size": [
+              98.2515869140625,
+              54.68428039550781
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "94.6532px",
+              "39.1631px"
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              107.97027587890625,
+              64.29208374023438
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "94.6532px",
+              "39.1631px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      }
+    ],
+    "tooltip-point": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ],
+            "point": [
+              314,
+              180
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ],
+            "point": [
+              314,
+              180
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "98.25px",
+              "54.75px"
+            ],
+            "used": [
+              104,
+              54.75
+            ],
+            "size": [
+              104,
+              54.75
+            ],
+            "point": [
+              314,
+              180
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "98.25px",
+              "54.75px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      }
+    ],
+    "tooltip-shared": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": []
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "exact",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      }
+    ],
+    "tooltip-motion": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "finish-enter",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "finish-leave",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "386px",
+              "170px",
+              "",
+              ""
+            ],
+            "used": [
+              250,
+              170
+            ],
+            "size": [
+              250,
+              170
+            ]
+          }
+        ]
+      }
+    ],
+    "popover": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "98.25px",
+              "54.75px"
+            ],
+            "used": [
+              112,
+              58
+            ],
+            "size": [
+              112,
+              58
+            ]
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [
+              386,
+              170
+            ],
+            "size": [
+              386,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      }
+    ],
+    "popconfirm": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "roomy",
+        "anchor": [
+          [
+            269.5,
+            145
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "269.5px",
+              "145px",
+              "",
+              ""
+            ],
+            "used": [
+              269.5,
+              145
+            ],
+            "size": [
+              269.5,
+              145
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            269.5,
+            145
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "269.5px",
+              "145px"
+            ],
+            "used": [
+              269.5,
+              145
+            ],
+            "size": [
+              269.5,
+              145
+            ]
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [
+              386,
+              170
+            ],
+            "size": [
+              386,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      }
+    ],
+    "typography": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "144.25px",
+              "66.5px",
+              "",
+              ""
+            ],
+            "used": [
+              144.25,
+              66.5
+            ],
+            "size": [
+              144.25,
+              66.5
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "98.25px",
+              "54.75px",
+              "",
+              ""
+            ],
+            "used": [
+              98.25,
+              54.75
+            ],
+            "size": [
+              98.25,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "98.25px",
+              "54.75px"
+            ],
+            "used": [
+              104,
+              54.75
+            ],
+            "size": [
+              104,
+              54.75
+            ]
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [
+              386,
+              170
+            ],
+            "size": [
+              386,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              "170px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      }
+    ],
+    "avatar": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            32,
+            32
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            32,
+            32
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "32px",
+              "32px",
+              "",
+              ""
+            ],
+            "used": [
+              32,
+              32
+            ],
+            "size": [
+              32,
+              32
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            24,
+            24
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "24px",
+              "24px",
+              "",
+              ""
+            ],
+            "used": [
+              24,
+              24
+            ],
+            "size": [
+              24,
+              24
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            24,
+            24
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "24px",
+              "24px"
+            ],
+            "used": [
+              112,
+              58
+            ],
+            "size": [
+              112,
+              58
+            ]
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            160,
+            160
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "160px",
+              "160px"
+            ],
+            "used": [
+              160,
+              160
+            ],
+            "size": [
+              160,
+              160
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            160,
+            160
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "160px",
+              "160px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      }
+    ],
+    "slider": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "10px",
+              "10px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              10
+            ],
+            "size": [
+              34,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "10px",
+              "10px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              10
+            ],
+            "size": [
+              34,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "10px",
+              "10px"
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "10px",
+              "10px"
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "10px",
+              "10px"
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      }
+    ],
+    "slider-range": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": []
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "10px",
+              "10px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              10
+            ],
+            "size": [
+              34,
+              10
+            ]
+          },
+          {
+            "visible": true,
+            "dimensions": [
+              "10px",
+              "10px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              10
+            ],
+            "size": [
+              34,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "10px",
+              "10px"
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          },
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "10px",
+              "10px"
+            ],
+            "used": [
+              104,
+              46
+            ],
+            "size": [
+              104,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": []
+      },
+      {
+        "step": "remove",
+        "anchor": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            10
+          ]
+        ],
+        "boxes": []
+      }
+    ],
+    "dropdown": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            144.25,
+            66.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "144.25px",
+              ""
+            ],
+            "used": [
+              144.25,
+              34
+            ],
+            "size": [
+              144.25,
+              34
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "98.25px",
+              ""
+            ],
+            "used": [
+              98.25,
+              34
+            ],
+            "size": [
+              98.25,
+              34
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            98.25,
+            54.75
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "98.25px",
+              ""
+            ],
+            "used": [
+              98.25,
+              34
+            ],
+            "size": [
+              98.25,
+              34
+            ]
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              ""
+            ],
+            "used": [
+              386,
+              34
+            ],
+            "size": [
+              386,
+              34
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            386,
+            170
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "386px",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      }
+    ],
+    "tabs": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            45.328125,
+            46
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            45.328125,
+            46
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "45.3281px",
+              ""
+            ],
+            "used": [
+              88,
+              34
+            ],
+            "size": [
+              88,
+              34
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            45.328125,
+            46
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "45.3281px",
+              ""
+            ],
+            "used": [
+              88,
+              34
+            ],
+            "size": [
+              88,
+              34
+            ]
+          }
+        ]
+      },
+      {
+        "step": "minimum",
+        "anchor": [
+          [
+            45.328125,
+            46
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "45.3281px",
+              ""
+            ],
+            "used": [
+              88,
+              34
+            ],
+            "size": [
+              88,
+              34
+            ]
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            45.328125,
+            46
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "",
+              "",
+              "45.3281px",
+              ""
+            ],
+            "used": [
+              88,
+              34
+            ],
+            "size": [
+              88,
+              34
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            45.328125,
+            46
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "45.3281px",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      }
+    ],
+    "form": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            14,
+            14
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            14,
+            14
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "14px",
+              "14px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              14
+            ],
+            "size": [
+              34,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            14,
+            14
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "14px",
+              "14px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              14
+            ],
+            "size": [
+              34,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            14,
+            14
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "14px",
+              "14px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            14,
+            14
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "14px",
+              "14px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            14,
+            14
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "14px",
+              "14px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              14
+            ],
+            "size": [
+              34,
+              14
+            ]
+          }
+        ]
+      }
+    ],
+    "segmented": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            67.34375,
+            28
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            67.34375,
+            28
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "67.3438px",
+              "28px",
+              "",
+              ""
+            ],
+            "used": [
+              67.3438,
+              28
+            ],
+            "size": [
+              67.34375,
+              28
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            67.34375,
+            28
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "67.3438px",
+              "28px",
+              "",
+              ""
+            ],
+            "used": [
+              67.3438,
+              28
+            ],
+            "size": [
+              67.34375,
+              28
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            67.34375,
+            28
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "67.3438px",
+              "28px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            67.34375,
+            28
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "67.3438px",
+              "28px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            67.34375,
+            28
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "67.3438px",
+              "28px",
+              "",
+              ""
+            ],
+            "used": [
+              67.3438,
+              28
+            ],
+            "size": [
+              67.34375,
+              28
+            ]
+          }
+        ]
+      }
+    ],
+    "rate": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            36.0625,
+            36.0625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            36.0625,
+            36.0625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "36.0625px",
+              "36.0625px",
+              "",
+              ""
+            ],
+            "used": [
+              36.0625,
+              36.0625
+            ],
+            "size": [
+              36.0625,
+              36.0625
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            24.5625,
+            24.5625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "24.5625px",
+              "24.5625px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              24.5625
+            ],
+            "size": [
+              34,
+              24.5625
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            24.5625,
+            24.5625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "24.5625px",
+              "24.5625px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            96.5,
+            96.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "24.5625px",
+              "24.5625px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            96.5,
+            96.5
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "96.5px",
+              "96.5px",
+              "",
+              ""
+            ],
+            "used": [
+              96.5,
+              96.5
+            ],
+            "size": [
+              96.5,
+              96.5
+            ]
+          }
+        ]
+      }
+    ],
+    "float": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            40,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            40,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "40px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [
+              40,
+              40
+            ],
+            "size": [
+              40,
+              40
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            40,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "40px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [
+              40,
+              40
+            ],
+            "size": [
+              40,
+              40
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            40,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "40px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            40,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "40px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            40,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "40px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [
+              40,
+              40
+            ],
+            "size": [
+              40,
+              40
+            ]
+          }
+        ]
+      }
+    ],
+    "menu": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            71,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            71,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "71px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [
+              71,
+              40
+            ],
+            "size": [
+              71,
+              40
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            71,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "71px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [
+              71,
+              40
+            ],
+            "size": [
+              71,
+              40
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            71,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "71px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            71,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "71px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            71,
+            40
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "71px",
+              "40px",
+              "",
+              ""
+            ],
+            "used": [
+              71,
+              40
+            ],
+            "size": [
+              71,
+              40
+            ]
+          }
+        ]
+      }
+    ],
+    "table": [
+      {
+        "step": "initial",
+        "anchor": [
+          [
+            12,
+            20.40625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            12,
+            20.40625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "12px",
+              "20.4062px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              20.4062
+            ],
+            "size": [
+              34,
+              20.40625
+            ]
+          }
+        ]
+      },
+      {
+        "step": "small",
+        "anchor": [
+          [
+            12,
+            20.40625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "12px",
+              "20.4062px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              20.4062
+            ],
+            "size": [
+              34,
+              20.40625
+            ]
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "anchor": [
+          [
+            12,
+            20.40625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "12px",
+              "20.4062px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "wide",
+        "anchor": [
+          [
+            12,
+            20.40625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": false,
+            "dimensions": [
+              "12px",
+              "20.4062px",
+              "",
+              ""
+            ],
+            "used": [],
+            "size": []
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "anchor": [
+          [
+            12,
+            20.40625
+          ]
+        ],
+        "boxes": [
+          {
+            "visible": true,
+            "dimensions": [
+              "12px",
+              "20.4062px",
+              "",
+              ""
+            ],
+            "used": [
+              34,
+              20.4062
+            ],
+            "size": [
+              34,
+              20.40625
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

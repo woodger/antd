@@ -1,0 +1,3183 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1100,
+      "height": 760
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "id": "trigger-same",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "trigger-passive",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "trigger-mount",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "trigger-replace",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "outside-same",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "outside-passive",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "outside-mount",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "outside-replace",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "escape-same",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "escape-passive",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "escape-mount",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "escape-replace",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "outside-provider-sync",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "outside",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "leave-same",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "leave-passive",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "leave-mount",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "leave-replace",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "leave-provider-sync",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "format-same",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb",
+              "rgb"
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "format-passive",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb",
+              "rgb"
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "format-mount",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb",
+              "rgb"
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "format-replace",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb",
+              "rgb"
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "format-provider-sync",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb",
+              "rgb"
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "format-default-rgb",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              "rgb",
+              "rgb"
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "trigger-after-opening",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "escape-after-opening",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited again",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "enter-passive",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "enter-same",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "retained-opening-passive",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": false,
+              "same": true
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "retained-repeat-opening",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": false,
+              "same": true
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": false,
+              "same": true
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": false,
+              "same": true
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "retained-opening-mount",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": false,
+              "same": true
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "unvisited-opening",
+      "requests": [
+        {
+          "before": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": false,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": false,
+            "events": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": false,
+            "events": [
+              true
+            ]
+          },
+          "after": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": false,
+            "events": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "trigger-accepted",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "trigger",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "format-accepted",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "format",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": {
+              "host": "palette-request-second",
+              "visible": true,
+              "same": false
+            },
+            "draft": {
+              "value": "Initial draft",
+              "selection": [
+                13,
+                13
+              ],
+              "same": false
+            },
+            "format": "rgb",
+            "focus": "other",
+            "sameTrigger": true,
+            "firstHost": false,
+            "lookedUp": true,
+            "events": [
+              "rgb"
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "outside-unmounted",
+      "requests": [
+        {
+          "before": {
+            "panel": {
+              "host": "palette-request-first",
+              "visible": true,
+              "same": true
+            },
+            "draft": {
+              "value": "Edited draft",
+              "selection": [
+                1,
+                4
+              ],
+              "same": true
+            },
+            "format": "hex",
+            "focus": "draft",
+            "sameTrigger": true,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": []
+          },
+          "after": {
+            "panel": null,
+            "draft": null,
+            "format": null,
+            "focus": "outside",
+            "sameTrigger": false,
+            "firstHost": true,
+            "lookedUp": true,
+            "events": [
+              false
+            ]
+          }
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}

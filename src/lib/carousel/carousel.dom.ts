@@ -4,6 +4,15 @@ import type { CarouselState } from './carousel.types';
 import type { CarouselSettings } from './carousel-settings.engine';
 import type { CarouselSlideMetrics } from './carousel.engine';
 
+const voidElementTags = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'
+]);
+
+/** Recognizes native elements that need a childless template for SSR and hydration. */
+export function isCarouselVoidElement(tag: string) {
+  return voidElementTags.has(tag);
+}
+
 // Reads list and track dimensions. Horizontal slide measurement accounts for centerPadding.
 export function carouselMeasure(
   list: HTMLDivElement,
@@ -97,11 +106,10 @@ export function connectCarouselDOM(
     }
   }
 
-  // Notifies the model when focus leaves the slide if it handles pauseOnFocus.
+  // Releases a pause acquired on focus even when pauseOnFocus changes before blur.
   function handleBlur(event: FocusEvent) {
     const target = event.target;
-    if (read().props.pauseOnFocus && target instanceof HTMLElement
-      && target.classList.contains('slick-slide')) {
+    if (target instanceof HTMLElement && target.classList.contains('slick-slide')) {
       callbacks.blur();
     }
   }

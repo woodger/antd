@@ -6,6 +6,7 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useForm, useFormField } from '../form/form-context';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { provideRadioGroup } from './radio-context';
   import { getRadioOptions } from './radio.engine';
   import { spaceOrientation } from '../space/space.engine';
@@ -18,6 +19,7 @@
     options,
     children,
     value = $bindable<Value | undefined>(),
+    value: providedValue,
     defaultValue,
     disabled,
     required,
@@ -59,14 +61,20 @@
   const initialDefault = untrack(() => defaultValue);
   const resets = new Set<ReturnType<typeof setTimeout>>();
   const members = new Map<HTMLInputElement, Value>();
-  let useDefault = $state(true);
   let container = $derived(nativeElement);
   let alive = true;
+  const selection = createBoundValue<Value | undefined>({
+    initialValue: initialDefault,
+    readProvided: () => providedValue ?? undefined,
+    readBinding: () => value,
+    writeBinding: next => { value = next; },
+    isActive: () => alive
+  });
   let resolvedOrientation = $derived(spaceOrientation(orientation, vertical));
   let controlId = $derived(id ?? field?.id ?? `ant-radio-group-${generatedId}`);
   let nativeName = $derived(name ?? field?.name ?? `ant-radio-name-${generatedId}`);
   let previousName = untrack(() => nativeName);
-  let selected = $derived(value ?? (useDefault ? initialDefault : undefined));
+  const selected = $derived(selection.value);
   let items = $derived(getRadioOptions(options ?? []));
   let resolvedSize = $derived(size ?? config.componentSize);
   let resolvedDisabled = $derived(
@@ -148,10 +156,7 @@
     const notifyValue = onValueChange;
 
     return () => {
-      if (alive) {
-        useDefault = false;
-        value = next;
-      }
+      if (alive) selection.set(next);
 
       notify?.(event);
       if (!alive) return;
@@ -197,8 +202,8 @@
         return;
       }
 
-      useDefault = false;
-      value = initialDefault;
+      selection.set(initialDefault);
+      if (alive) syncMembers(selected);
     }, 0);
     resets.add(reset);
   }

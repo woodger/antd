@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { HTMLImgAttributes } from 'svelte/elements';
+import type { HTMLAttributes, HTMLImgAttributes } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { GetContainer, RenderEmptyContent } from '../types';
 import type { ImagePreviewGroupSemanticProps } from './image-preview-group.types';
@@ -75,6 +75,53 @@ export interface ImagePreviewRenderInfo {
   actions: ImagePreviewActions;
 }
 
+export interface ImagePreviewImageRenderInfo {
+  transform: ImageTransform;
+  image: ImageInfo;
+  current?: number;
+}
+
+/** Атрибуты исходного изображения и fallback, применяемый к его копии. */
+export interface ImagePreviewImageNodeProps extends Omit<HTMLImgAttributes, 'children' | 'style'> {
+  fallback?: string;
+  style?: CSSStyle;
+}
+
+/** Атрибуты панели. Переданный children заменяет стандартные кнопки. */
+export interface ImagePreviewActionsNodeProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'style'> {
+  children?: RenderEmptyContent;
+  style?: CSSStyle;
+}
+
+type PreviewRenderResult<Override> = Exclude<RenderEmptyContent, readonly RenderEmptyContent[]>
+  | Override | readonly PreviewRenderResult<Override>[];
+
+export type ImagePreviewImageRenderResult = PreviewRenderResult<{
+  imageNode: ImagePreviewImageNodeProps;
+}>;
+export type ImagePreviewActionsRenderResult = PreviewRenderResult<{
+  actionsNode: ImagePreviewActionsNodeProps;
+}>;
+
+export interface ImagePreviewImageRenderer {
+  /** Получает снимок атрибутов изображения до выбора fallback. */
+  render: (
+    original: Snippet,
+    info: ImagePreviewImageRenderInfo,
+    props: Readonly<ImagePreviewImageNodeProps>
+  ) => ImagePreviewImageRenderResult;
+}
+
+export interface ImagePreviewActionsRenderer {
+  /** Передаёт исходную панель, кнопки и действия активного viewer. */
+  render: (
+    original: Snippet,
+    info: ImagePreviewRenderInfo,
+    props: Readonly<ImagePreviewActionsNodeProps>
+  ) => ImagePreviewActionsRenderResult;
+}
+
 /** Positions authored content on the thumbnail's preview cover. */
 export interface ImageCoverConfig {
   coverNode?: RenderEmptyContent;
@@ -112,19 +159,44 @@ export interface ImagePreviewConfig {
   /** Passive thumbnail content or placement options. False hides the cover. */
   cover?: RenderEmptyContent | ImageCoverConfig;
   zIndex?: number;
-  /** Snippet receives the original action bar and viewer context. */
-  actionsRender?: Snippet<[Snippet, ImagePreviewRenderInfo]>;
-  /** Snippet receives the original image and current transform. */
-  imageRender?: Snippet<
-    [Snippet, { transform: ImageTransform; image: ImageInfo; current?: number; }]
-  >;
+  /** Receives the original action bar and viewer context. */
+  actionsRender?: Snippet<[Snippet, ImagePreviewRenderInfo]> | ImagePreviewActionsRenderer;
+  /** Receives the original image and current transform. */
+  imageRender?: Snippet<[Snippet, ImagePreviewImageRenderInfo]> | ImagePreviewImageRenderer;
+}
+
+/** Атрибуты стандартной полосы и содержимое её копии. */
+export interface ImageProgressRailProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'style'> {
+  style?: CSSStyle;
+  children?: RenderEmptyContent;
+}
+
+/** Выводит стандартную полосу с заменой указанных свойств. */
+export interface ImageProgressRailOverride {
+  rail: ImageProgressRailProps;
+}
+
+export type ImageProgressRenderResult = Exclude<RenderEmptyContent, readonly RenderEmptyContent[]>
+  | ImageProgressRailOverride | readonly ImageProgressRenderResult[];
+
+export interface ImageProgressRenderer {
+  /**
+   * Вычисляет содержимое по округлённому проценту. При неопределённом прогрессе
+   * передаёт null вместо полосы и её свойств, а также нулевой процент.
+   */
+  render: (
+    rail: Snippet | null,
+    percent: number,
+    railProps: Readonly<ImageProgressRailProps> | null
+  ) => ImageProgressRenderResult;
 }
 
 /** The owner supplies progress independently of the image request. */
 export interface ImageProgressConfig {
   percent?: number;
   /** Receives the default rail and the current rounded percentage. */
-  render?: Snippet<[Snippet, number]>;
+  render?: Snippet<[Snippet, number]> | ImageProgressRenderer;
 }
 
 /** Owner-managed loading progress with the standard or custom progress markup. */

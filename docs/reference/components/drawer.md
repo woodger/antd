@@ -105,7 +105,11 @@ and popups. Drawer accepts explicit zero. [Nested popup layers](../theme-context
 A user close first writes `open=false` to the binding, then calls
 `onClose(Event)` once with `click` for the button, `cancel` for
 Escape, or `pointerup` for the backdrop. The callback reports the
-request and cannot cancel it. Owner-driven `open`, native
+request and cannot cancel it. The initiating `onClose` runs even if
+the binding setter replaces the props or removes the Drawer.
+[React comparison](../../../tests/reference/ant-design-dialog-close-owner-reference.json)
+
+Owner-driven `open`, native
 `dialog.close()`, and unmount leave `onClose` uncalled. A native
 close synchronizes the binding. A delayed event from an old close
 leaves a reopened dialog visible.
@@ -161,12 +165,17 @@ The Drawer boundary clears the outer `Form.Item` status and
 validation indicator. A local `Form.Item` and an explicit field
 `status` set styling within the panel. [Ant Design 6.6.8 comparison](../../../tests/browser/dialog/dialog-form-style.spec.ts)
 
-`drawerRender` receives a section Snippet to wrap or replace.
-Drawer still owns the mask, sliding wrapper, and resize handle.
+`drawerRender` accepts a section Snippet or an object with
+`render(original, props)`. The method receives the original section
+Snippet and its attributes. Return nested content or `{ panel: attributes }`
+to patch a copy. A supplied `style` or `children` replaces that field.
+The generated section class stays when a copy supplies its own class.
+The renderer applies updates while the section stays mounted after closing.
+Drawer owns the mask, sliding wrapper, and resize handle.
 If the replacement removes the title, name the dialog with
 `aria-label` or `aria-labelledby`. `bind:panelRef` receives the
 section `HTMLDivElement` at mount and clears to `undefined` when
-the section is removed.
+the section is removed. [React measurements](../../../tests/reference/ant-design-dialog-panel-render-reference.json)
 
 ```svelte
 {#snippet decorate(section)}
@@ -209,13 +218,15 @@ changes opacity. Explicit `styles.wrapper` with `transform` and
 `afterOpenChange` keeps its completion timing. When a close
 is requested, the dialog retains its mode until the animation
 ends. Updates to `mask` and `focusable` apply to the same open
-dialog. Reopening interrupts exit and preserves drafts. Reduced
-motion disables animation. Toggling it finishes a running
-animation. `afterOpenChange(open)` runs after show or hide
+dialog. Reopening interrupts exit and preserves drafts. Reduced motion
+or `theme.token.motion=false` skips new panel and mask transitions,
+even with a positive local duration. Enabling reduced motion also
+finishes a running animation. `afterOpenChange(open)` runs after show or hide
 completes. At `afterOpenChange(false)`, the dialog is already
 closed and its content remains available until the next Svelte
 update. An interrupted exit produces no hide notification.
 Hydrating initial `open={true}` produces one show completion.
+[React motion comparison](../../../tests/reference/ant-design-drawer-motion-theme-reference.json)
 
 ### Custom transitions
 
@@ -286,12 +297,26 @@ content is unneeded. [Modal](modal.md#modal)
 
 When `open` changes, Drawer resolves the container again after the
 DOM update. The node may appear before opening or in the same
-update, on either side of Drawer in the template.
+update, on either side of Drawer in the template. Selectors and
+getters also resolve again when other Drawer props change, such as
+`title`. Changing which node the selector matches or the getter
+returns leaves the panel in its current container until resolution
+runs again. When `open` stays true after a close request, Drawer follows
+a host mounted or replaced by `onClose` in that update.
 `afterOpenChange(true)` runs once when the panel opens in the
-resolved node. [Ant Design 6.6.8 comparison](../../../tests/browser/drawer/drawer-container-timing.spec.ts)
+resolved node. Client content mounts in its first selected host.
+If the owner creates a new destination with `open`, Drawer can
+replace a provisional panel before presenting the native dialog.
+Hydration moves the existing server panel and keeps its fields.
+[Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
+[First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json) ·
+[Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts) ·
+[Visibility request comparison](../../../tests/browser/dialog/dialog-request-host.spec.ts)
 
 A different container recreates the panel and cancels the old
-animation. Replacing the getter with one returning the same
+animation. An accepted close without an animation completes on its current
+panel and reports `afterOpenChange(false)` before the new attachment.
+Replacing the getter with one returning the same
 container preserves DOM, state, and focus. In controlled mode,
 the default portal moves the same dialog to the nearest dialog
 or `body`. With `getContainer={false}`, the panel and mask use

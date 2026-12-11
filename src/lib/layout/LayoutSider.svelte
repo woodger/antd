@@ -131,6 +131,8 @@
     // rc-util resets its internal value when the owner releases control.
     if (previousProvidedCollapsed !== undefined && next === undefined) {
       internalCollapsed = undefined;
+      // A trigger or breakpoint can immediately request a previously cached value again.
+      untrack(() => collapsed);
     }
     previousProvidedCollapsed = next;
   });

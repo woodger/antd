@@ -4,6 +4,7 @@
   import { scrollRawListy } from './listy.dom';
   import type { ListyKey, ListyViewProps } from './listy.types';
   import ListyGroupHeader from './ListyGroupHeader.svelte';
+  import ListyItem from './ListyItem.svelte';
 
   let {
     items,
@@ -49,8 +50,8 @@
 </script>
 
 {#snippet renderItem(row: import('./listy.engine').ListyItem<T>)}
-  <div data-ant-listy-item class={[`${prefixCls}-item`, classNames.item]} style={itemStyle}
-    data-key={row.taggedKey}>{@render itemRender(row.item, row.index)}</div>
+  <ListyItem {row} {itemRender} {prefixCls} class={classNames.item} style={itemStyle}
+    scrollKey={row.taggedKey} />
 {/snippet}
 
 <div {...attributes} bind:this={nativeElement} dir={direction}

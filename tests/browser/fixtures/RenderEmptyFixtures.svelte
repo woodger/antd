@@ -9,6 +9,7 @@
   let suppressLocal = $state(false);
   let alternate = $state(false);
   let suffix = $state('');
+  let prefixCls = $state('');
   let observedText = $state('[]');
   const observed: (RenderEmptyComponent | undefined)[] = [];
   let sample = $derived.by((): RenderEmptySample => {
@@ -32,6 +33,7 @@
   <label>Render empty case<select bind:value={selected} onchange={reset}>
     {#each reference.cases as item}<option value={item.name}>{item.name}</option>{/each}
   </select></label>
+  <label>Shared empty prefix <input bind:value={prefixCls} /></label>
   <button type="button" onclick={() => renderer = 'snippet'}>Use empty snippet</button>
   <button type="button" onclick={() => alternate = !alternate}>Replace empty producer</button>
   <button type="button" onclick={() => suffix += '!'}>Change empty producer value</button>
@@ -39,7 +41,7 @@
   <button type="button" onclick={() => suppressLocal = !suppressLocal}>Toggle local empty content</button>
   <button type="button" onclick={() => observedText = JSON.stringify(observed)}>Read empty calls</button>
   <button type="button">Before render empty</button>
-  {#key selected}<RenderEmptyCase {sample} {alternate} {suffix} {observed} />{/key}
+  {#key selected}<RenderEmptyCase {sample} {alternate} {suffix} {observed} {prefixCls} />{/key}
   <button type="button">After render empty</button>
   <output aria-label="Render empty calls">{observedText}</output>
 </section>

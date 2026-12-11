@@ -9,7 +9,10 @@
   let loading = $derived<ButtonLoading>(active && (profile === 'custom-loading-icon'
     ? { icon: customIcon }
     : true));
-  const off: ThemeConfig = { token: { motion: false } };
+  const motionThemes: Record<string, ThemeConfig | undefined> = {
+    'motion-off': { token: { motion: false } },
+    'undefined-token': { token: { motion: undefined } }
+  };
 
   /** Publishes DOM in the same action to remove the state of the beginning of the transition. */
   function setLoading(next: boolean) {
@@ -26,7 +29,7 @@
 <button type="button" id="stop-loading" onclick={() => setLoading(false)}>Stop loading</button>
 <button type="button" onclick={() => ordinary = false}>Remove ordinary icon</button>
 <ConfigProvider
-  theme={profile === 'motion-off' ? off : undefined}
+  theme={motionThemes[profile]}
   prefixCls={alternate ? 'sample' : undefined}
   direction={alternate ? 'rtl' : undefined}
 >

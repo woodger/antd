@@ -1,0 +1,52 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1000,
+      "height": 720
+    },
+    "repeat": 2
+  },
+  "cases": {
+    "dropdown-animation-only": {"initial":null,"opened":{"motion":{"animation":"observe-ant-dropdown-probe-appear","phase":"ant-dropdown-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-ant-dropdown-probe-leave","phase":"ant-dropdown-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-ant-dropdown-probe-enter","phase":"ant-dropdown-probe-enter-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true},
+    "dropdown-priority": {"initial":null,"opened":{"motion":{"animation":"observe-ant-dropdown-probe-appear","phase":"ant-dropdown-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-ant-dropdown-probe-leave","phase":"ant-dropdown-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-ant-dropdown-probe-enter","phase":"ant-dropdown-probe-enter-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true},
+    "dropdown-local-prefix": {"initial":null,"opened":{"motion":{"animation":"observe-local-dropdown-probe-appear","phase":"local-dropdown-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-local-dropdown-probe-leave","phase":"local-dropdown-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-local-dropdown-probe-enter","phase":"local-dropdown-probe-enter-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true},
+    "dropdown-provider-prefix": {"initial":null,"opened":{"motion":{"animation":"observe-suite-dropdown-probe-appear","phase":"suite-dropdown-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-suite-dropdown-probe-leave","phase":"suite-dropdown-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-suite-dropdown-probe-enter","phase":"suite-dropdown-probe-enter-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true},
+    "dropdown-fallback": {"initial":null,"opened":{"motion":{"animation":"observe-transition-probe-appear","phase":"transition-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-transition-probe-leave","phase":"transition-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-transition-probe-enter","phase":"transition-probe-enter-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true},
+    "dropdown-disabled": {"initial":null,"opened":{"motion":null,"before":[true],"after":[true]},"closed":{"motion":null,"before":[true,false],"after":[true,false]},"hidden":"Edited","reopened":{"motion":null,"before":[true,false,true],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true},
+    "dropdown-default": {"initial":null,"opened":{"motion":{"animation":"stock slide","phase":"ant-slide-up-appear-active","duration":200},"before":[],"after":[true]},"closed":{"motion":{"animation":"stock slide","phase":"ant-slide-up-leave-active","duration":200},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"stock slide","phase":"ant-slide-up-enter-active","duration":200},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true},
+    "dropdown-live": {"initial":null,"opened":{"motion":{"animation":"observe-local-dropdown-probe-appear","phase":"local-dropdown-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-updated-dropdown-next-leave","phase":"updated-dropdown-next-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-updated-dropdown-next-enter","phase":"updated-dropdown-next-enter-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true,"changed":{"draft":"Edited","sameEditor":true,"animations":0}},
+    "dropdown-destroy": {"initial":null,"opened":{"motion":{"animation":"observe-ant-dropdown-probe-appear","phase":"ant-dropdown-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-ant-dropdown-probe-leave","phase":"ant-dropdown-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":null,"reopened":{"motion":{"animation":"observe-ant-dropdown-probe-appear","phase":"ant-dropdown-probe-appear-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Initial","sameEditor":false},
+    "dropdown-portal": {"initial":null,"opened":{"motion":{"animation":"observe-portal-dropdown-probe-appear","phase":"portal-dropdown-probe-appear-active","duration":60000},"before":[],"after":[true],"position":{"activeOffset":12,"transform":"matrix(1, 0, 0, 1, 12, 0)","settledOffset":0}},"closed":{"motion":{"animation":"observe-portal-dropdown-probe-leave","phase":"portal-dropdown-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-portal-dropdown-probe-enter","phase":"portal-dropdown-probe-enter-active","duration":60000},"before":[true,false],"after":[true,false,true],"position":{"activeOffset":12,"transform":"matrix(1, 0, 0, 1, 12, 0)","settledOffset":0}},"finalDraft":"Edited","sameEditor":true},
+    "table-filter": {"initial":null,"opened":{"motion":{"animation":"observe-filter-dropdown-probe-appear","phase":"filter-dropdown-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-filter-dropdown-probe-leave","phase":"filter-dropdown-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-filter-dropdown-probe-enter","phase":"filter-dropdown-probe-enter-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true},
+    "tabs-more": {"initial":null,"opened":{"motion":{"animation":"observe-more-popup-probe-appear","phase":"more-popup-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-more-popup-probe-leave","phase":"more-popup-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-more-popup-probe-enter","phase":"more-popup-probe-enter-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true},
+    "tabs-default-prefix": {"initial":null,"opened":{"motion":{"animation":"observe-ant-tabs-dropdown-probe-appear","phase":"ant-tabs-dropdown-probe-appear-active","duration":60000},"before":[],"after":[true]},"closed":{"motion":{"animation":"observe-ant-tabs-dropdown-probe-leave","phase":"ant-tabs-dropdown-probe-leave-active","duration":60000},"before":[true],"after":[true,false]},"hidden":"Edited","reopened":{"motion":{"animation":"observe-ant-tabs-dropdown-probe-enter","phase":"ant-tabs-dropdown-probe-enter-active","duration":60000},"before":[true,false],"after":[true,false,true]},"finalDraft":"Edited","sameEditor":true}
+  }
+}

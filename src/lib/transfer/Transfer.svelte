@@ -311,7 +311,7 @@
     feedback.hasFeedback && `${prefix}-has-feedback`,
     status && `${prefix}-status-${status}`, config.transfer?.class, props.class,
     props.rootClassName, classes.root]} style={rootStyle}>
-  <TransferSection section={source} children={props.children} footer={props.footer} />
+  <TransferSection section={source} />
   <TransferOperation
     class={join([`${prefix}-actions`, classes.actions], ' ')}
     style={actionsStyle}
@@ -324,7 +324,7 @@
     {moveToRight}
     {moveToLeft}
   />
-  <TransferSection section={target} children={props.children} footer={props.footer} />
+  <TransferSection section={target} />
 </div>
 
 {#snippet defaultEmpty()}

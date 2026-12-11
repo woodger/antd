@@ -3,7 +3,7 @@ import { render } from 'svelte/server';
 import { expect, expectTypeOf, it, vi } from 'vitest';
 import {
   Modal, ModalHolder, createModal, type ModalClosableConfig, type ModalConfig,
-  type ModalConfirmConfig, type ModalContent, type ModalFooter, type ModalFuncProps,
+  type ModalConfirmConfig, type ModalContent, type ModalFooter, type ModalFooterRenderer, type ModalFuncProps,
   type ModalProps
 } from '@woodger/antd';
 import registry from '../../porting-registry';
@@ -19,7 +19,7 @@ function html(body: string) {
 
 it('accepts the same nested readonly content on every public Modal entry point', () => {
   type Props = ComponentProps<typeof Modal>;
-  type Footers = ModalFooter | Exclude<ModalContent, Snippet> | undefined;
+  type Footers = ModalFooter | ModalFooterRenderer | Exclude<ModalContent, Snippet> | undefined;
 
   expectTypeOf<typeof content>().toExtend<ModalContent>();
   expectTypeOf<Props['children']>().toEqualTypeOf<ModalContent | undefined>();

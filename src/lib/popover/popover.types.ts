@@ -1,4 +1,7 @@
 import type { Snippet } from 'svelte';
+import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupSurfaceOverrides } from '../popup/popup-surface.types';
+import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { ContentRenderer, RenderEmptyContent } from '../types';
 import type {
@@ -59,7 +62,7 @@ export interface PopoverConfig {
 }
 
 /** Interactive Surface at trigger snippet with bind:open and focus control. */
-export interface PopoverProps {
+export interface PopoverProps extends PopupMaskOptions, PopupTriggerEvents, PopupSurfaceOverrides {
   children: Snippet;
   /** ID native popup; an empty string uses a stable fallback. Hidden ID follows fresh. */
   id?: string;
@@ -95,9 +98,11 @@ export interface PopoverProps {
   fresh?: boolean;
   /** Clear z-index; semantic root styles take precedence. */
   zIndex?: number;
+  stretch?: TooltipProps['stretch'];
   /** Basic events; [] disables them without separate showAction/hideAction. */
   trigger?: PopoverTrigger | readonly PopoverTrigger[];
-  /** Replacing opening events; undefined uses trigger, [] disables them. */
+  action?: TooltipProps['action'];
+  /** Replacing opening events; undefined uses the base actions, [] disables them. */
   showAction?: readonly PopoverTrigger[];
   /** Replacing closing events; [] only preserves Escape and content actions. */
   hideAction?: readonly PopoverTrigger[];
@@ -115,6 +120,7 @@ export interface PopoverProps {
   builtinPlacements?: TooltipProps['builtinPlacements'];
   /** Receives DOM popup and final align after flip, before new coordinates are applied. */
   onPopupAlign?: TooltipProps['onPopupAlign'];
+  getPopupClassNameFromAlign?: TooltipProps['getPopupClassNameFromAlign'];
   /** @defaultValue true */
   arrow?: TooltipArrow;
   /** @defaultValue true */

@@ -7,7 +7,7 @@
   <link rel="icon" href="data:,">
   <script>
     const profile = new URLSearchParams(location.search).get('profile');
-    if (profile === 'strict' || profile === 'shadow') {
+    if (profile === 'strict' || profile === 'shadow' || profile === 'tour') {
       const policy = document.createElement('meta');
       policy.httpEquiv = 'Content-Security-Policy';
       policy.content = "style-src-elem 'self' 'nonce-Y3NwLWZpeHR1cmU='" +

@@ -1,20 +1,30 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import type { UploadListContent, UploadListOptions } from '@woodger/antd';
+import type { UploadActionIcon, UploadActionIconContent, UploadListContent, UploadListOptions } from '@woodger/antd';
 import reference from '../../reference/ant-design-upload-list-content-reference.json' with { type: 'json' };
 import registry from '../../porting-registry';
 import { renderUploadListContent } from '../../browser/fixtures/upload-list-content.server';
 import { uploadListContentProfiles } from '../../browser/upload/upload-list-content-driver';
 
 describe('Upload list content in the public package', () => {
-  it('exposes readonly nested values and typed file renderers in all four slots', () => {
+  it('exposes typed file renderers and limits button events to the action slots', () => {
     type Response = { caption: string; };
-    type Slots = Pick<UploadListOptions<Response>, 'extra' | 'previewIcon' | 'downloadIcon' | 'removeIcon'>;
+    type Options = UploadListOptions<Response>;
+    type ListContent = UploadListContent<Response>;
+    type ActionContent = UploadActionIconContent<Response>;
     const composed = [0, ['details', false, null]] as const;
 
-    expectTypeOf(composed).toExtend<UploadListContent<Response>>();
-    expectTypeOf<Slots[keyof Slots]>().toEqualTypeOf<UploadListContent<Response>>();
-    expectTypeOf<Extract<UploadListContent<Response>, { render: unknown; }>['render']>()
+    expectTypeOf(composed).toExtend<ListContent>();
+    expectTypeOf<ListContent>().toExtend<ActionContent>();
+    expectTypeOf<Options['extra']>().toEqualTypeOf<ListContent>();
+    expectTypeOf<Options['previewIcon']>().toEqualTypeOf<ListContent>();
+    expectTypeOf<Options['downloadIcon']>().toEqualTypeOf<ActionContent>();
+    expectTypeOf<Options['removeIcon']>().toEqualTypeOf<ActionContent>();
+    expectTypeOf<Extract<ListContent, { render: unknown; }>['render']>()
       .parameter(0).toHaveProperty('response').toEqualTypeOf<Response | undefined>();
+    expectTypeOf<Extract<ActionContent, { render: unknown; }>['render']>()
+      .parameter(0).toHaveProperty('response').toEqualTypeOf<Response | undefined>();
+    expectTypeOf<NonNullable<UploadActionIcon['onClick']>>()
+      .parameter(0).toHaveProperty('currentTarget').toExtend<HTMLButtonElement>();
     expect(reference.reference).toMatchObject({
       version: registry.upstream.version,
       revision: registry.upstream.revision

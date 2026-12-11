@@ -1,0 +1,435 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 720
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "ssr": [
+    {
+      "id": "omitted",
+      "icon": null
+    },
+    {
+      "id": "provider",
+      "icon": {
+        "text": "0provider!",
+        "parts": [
+          "provider"
+        ],
+        "glyph": false
+      }
+    },
+    {
+      "id": "form",
+      "icon": {
+        "text": "0form!",
+        "parts": [
+          "form"
+        ],
+        "glyph": false
+      }
+    },
+    {
+      "id": "field",
+      "icon": {
+        "text": "0field!",
+        "parts": [
+          "field"
+        ],
+        "glyph": false
+      }
+    },
+    {
+      "id": "own-undefined",
+      "icon": {
+        "text": "0child!",
+        "parts": [
+          "child"
+        ],
+        "glyph": false
+      }
+    },
+    {
+      "id": "null",
+      "icon": {
+        "text": "0child!",
+        "parts": [
+          "child"
+        ],
+        "glyph": false
+      }
+    },
+    {
+      "id": "false",
+      "icon": {
+        "text": "0child!",
+        "parts": [
+          "child"
+        ],
+        "glyph": false
+      }
+    },
+    {
+      "id": "zero",
+      "icon": {
+        "text": "0child!",
+        "parts": [
+          "child"
+        ],
+        "glyph": false
+      }
+    },
+    {
+      "id": "empty-text",
+      "icon": {
+        "text": "0child!",
+        "parts": [
+          "child"
+        ],
+        "glyph": false
+      }
+    },
+    {
+      "id": "truthy-text",
+      "icon": {
+        "text": "Text",
+        "parts": [],
+        "glyph": false
+      }
+    },
+    {
+      "id": "truthy-number",
+      "icon": {
+        "text": "5",
+        "parts": [],
+        "glyph": false
+      }
+    },
+    {
+      "id": "true",
+      "icon": {
+        "text": "",
+        "parts": [],
+        "glyph": false
+      }
+    },
+    {
+      "id": "empty-fragment",
+      "icon": {
+        "text": "",
+        "parts": [],
+        "glyph": false
+      }
+    },
+    {
+      "id": "empty-array",
+      "icon": {
+        "text": "",
+        "parts": [],
+        "glyph": false
+      }
+    },
+    {
+      "id": "default",
+      "icon": {
+        "text": "",
+        "parts": [],
+        "glyph": true
+      }
+    }
+  ],
+  "browser": {
+    "frames": [
+      {
+        "phase": "provider",
+        "icon": {
+          "text": "0provider!",
+          "parts": [
+            "provider"
+          ],
+          "glyph": false,
+          "tabIndex": -1,
+          "inLabel": true
+        },
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": []
+      },
+      {
+        "phase": "opened",
+        "icon": {
+          "text": "0provider!",
+          "parts": [
+            "provider"
+          ],
+          "glyph": false,
+          "tabIndex": -1,
+          "inLabel": true
+        },
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": [
+          {
+            "text": "Provider details",
+            "inPortal": true,
+            "inLabel": false
+          }
+        ]
+      },
+      {
+        "phase": "form",
+        "icon": {
+          "text": "0form!",
+          "parts": [
+            "form"
+          ],
+          "glyph": false,
+          "tabIndex": -1,
+          "inLabel": true
+        },
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": [
+          {
+            "text": "Form details",
+            "inPortal": true,
+            "inLabel": false
+          }
+        ]
+      },
+      {
+        "phase": "field",
+        "icon": {
+          "text": "0shared!",
+          "parts": [
+            "shared"
+          ],
+          "glyph": false,
+          "tabIndex": -1,
+          "inLabel": true
+        },
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": [
+          {
+            "text": "Field details",
+            "inPortal": true,
+            "inLabel": false
+          }
+        ]
+      },
+      {
+        "phase": "fallback",
+        "icon": {
+          "text": "0shared!",
+          "parts": [
+            "shared"
+          ],
+          "glyph": false,
+          "tabIndex": -1,
+          "inLabel": true
+        },
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": [
+          {
+            "text": "Fallback details",
+            "inPortal": true,
+            "inLabel": false
+          }
+        ]
+      },
+      {
+        "phase": "empty",
+        "icon": {
+          "text": "",
+          "parts": [],
+          "glyph": false,
+          "tabIndex": -1,
+          "inLabel": true
+        },
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": [
+          {
+            "text": "Empty icon details",
+            "inPortal": true,
+            "inLabel": false
+          }
+        ]
+      },
+      {
+        "phase": "standard",
+        "icon": {
+          "text": "",
+          "parts": [],
+          "glyph": true,
+          "tabIndex": -1,
+          "inLabel": true
+        },
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": [
+          {
+            "text": "Standard details",
+            "inPortal": true,
+            "inLabel": false
+          }
+        ]
+      },
+      {
+        "phase": "hidden",
+        "icon": null,
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": []
+      },
+      {
+        "phase": "restore",
+        "icon": {
+          "text": "0provider!",
+          "parts": [
+            "provider"
+          ],
+          "glyph": false,
+          "tabIndex": -1,
+          "inLabel": true
+        },
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": []
+      },
+      {
+        "phase": "reopened",
+        "icon": {
+          "text": "0provider!",
+          "parts": [
+            "provider"
+          ],
+          "glyph": false,
+          "tabIndex": -1,
+          "inLabel": true
+        },
+        "editor": {
+          "value": "Held name",
+          "focused": true,
+          "selection": [
+            1,
+            5
+          ],
+          "labelled": true
+        },
+        "visibleTips": [
+          {
+            "text": "Provider details",
+            "inPortal": true,
+            "inLabel": false
+          }
+        ]
+      }
+    ],
+    "canceled": [
+      true,
+      true
+    ],
+    "tabFocusedEditor": true,
+    "sameEditor": true,
+    "sameIcon": true,
+    "sameShared": true,
+    "restoredIcon": false
+  }
+}

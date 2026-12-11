@@ -1,12 +1,15 @@
 <script lang="ts">
   import type { RenderEmptyComponent } from '../types';
+  import { useConfig } from '../config-provider/config-context';
   import Empty from './Empty.svelte';
 
   let { componentName }: { componentName?: RenderEmptyComponent; } = $props();
-  let simple = $derived(componentName !== undefined);
-  let small = $derived(componentName !== 'Table');
+  const config = useConfig();
+  const simple = $derived(componentName !== undefined);
+  const compactClass = $derived(simple && componentName !== 'Table'
+    ? `${config.getPrefixCls('empty')}-small` : undefined);
 </script>
 
 {#if componentName !== 'Table.filter'}<Empty
-  image={simple ? 'simple' : 'default'} class={simple && small ? 'ant-empty-small' : undefined}
+  image={simple ? 'simple' : 'default'} class={compactClass}
 />{/if}

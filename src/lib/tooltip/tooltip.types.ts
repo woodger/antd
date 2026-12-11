@@ -1,4 +1,7 @@
 import type { Snippet } from 'svelte';
+import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupSurfaceOverrides } from '../popup/popup-surface.types';
+import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { PresetColorKey } from '../theme/theme-token.types';
@@ -78,7 +81,7 @@ export interface TooltipConfig {
 }
 
 /** Hint with configurable events, bind:open and an accessible description trigger. */
-export interface TooltipProps {
+export interface TooltipProps extends PopupMaskOptions, PopupTriggerEvents, PopupSurfaceOverrides {
   /** A producer is evaluated with the owner. Its output follows the normal popup cache. */
   title?: TooltipContent | ContentRenderer;
   /** A truthy overlay takes precedence unless the title is the direct value zero. */
@@ -122,6 +125,8 @@ export interface TooltipProps {
   forceRender?: boolean;
   /** Clear z-index popup; semantic root styles take precedence. */
   zIndex?: number;
+  /** Matches width, height, minWidth or minHeight to the standalone popup's trigger. */
+  stretch?: string;
   /** @defaultValue 'top' */
   placement?: TooltipPlacement;
   /** Positions a separate popup at the click, context menu, or pointer-entry coordinates. */
@@ -132,20 +137,23 @@ export interface TooltipProps {
   builtinPlacements?: Readonly<Record<string, TooltipAlignConfig>>;
   /** Receives DOM popup and final align after flip, before new coordinates are applied. */
   onPopupAlign?: (popup: HTMLElement, align: TooltipAlignConfig) => void;
+  /** Returns popup classes from the initial or most recent resolved alignment. */
+  getPopupClassNameFromAlign?: (align: TooltipAlignConfig) => string;
   /** @defaultValue true */
   arrow?: TooltipArrow;
   /** @defaultValue true */
   autoAdjustOverflow?: boolean | AdjustOverflow;
   /** Basic events; [] disables them if showAction/hideAction is not specified separately. */
   trigger?: TooltipTrigger | readonly TooltipTrigger[];
+  /** Replaces the base Trigger actions. An explicit undefined uses hover. */
+  action?: TooltipProps['trigger'];
   /**
-   * Replacing only opening events; undefined uses trigger, [] disables them. Hover without click
-   * also includes touch.
+   * Replaces opening events. undefined follows the base actions and [] disables them.
+   * Hover without click also includes touch.
    */
   showAction?: readonly TooltipTrigger[];
   /**
-   * Replaces only closing events; undefined uses trigger. [] disables trigger and outside-closing,
-   * saving Escape.
+   * Replaces closing events. undefined follows the base actions. [] leaves only Escape dismissal.
    */
   hideAction?: readonly TooltipTrigger[];
   /** Focus delay in seconds; default 0, does not inherit mouseEnterDelay. */
@@ -169,7 +177,8 @@ export interface TooltipProps {
 }
 
 /** Tooltip options for Slider handles. A null formatter disables the tooltip. */
-export interface SliderTooltipConfig {
+export interface SliderTooltipConfig
+  extends PopupMaskOptions, PopupTriggerEvents, PopupSurfaceOverrides {
   open?: boolean;
   /** Requests a change to the Tooltip. Slider or its owner supplies the displayed state. */
   onOpenChange?: TooltipProps['onOpenChange'];
@@ -178,6 +187,7 @@ export interface SliderTooltipConfig {
   afterOpenChange?: TooltipProps['afterOpenChange'];
   motion?: TooltipProps['motion'];
   trigger?: TooltipProps['trigger'];
+  action?: TooltipProps['action'];
   showAction?: TooltipProps['showAction'];
   hideAction?: TooltipProps['hideAction'];
   mouseEnterDelay?: TooltipProps['mouseEnterDelay'];
@@ -203,6 +213,10 @@ export interface SliderTooltipConfig {
   prefixCls?: string;
   /** Adds a class to the popup surface alongside the Slider's tooltip class. */
   rootClassName?: TooltipProps['rootClassName'];
+  /** Uses the dimensions of the handle's tooltip anchor. */
+  stretch?: TooltipProps['stretch'];
+  /** Styles the root, container, and arrow of each handle's tooltip. */
+  styles?: TooltipProps['styles'];
   /** DOM-class open handle after hydration; default - `${prefixCls}-open`. */
   openClassName?: string;
   placement?: TooltipPlacement;
@@ -211,11 +225,14 @@ export interface SliderTooltipConfig {
   align?: TooltipAlignConfig;
   builtinPlacements?: Readonly<Record<string, TooltipAlignConfig>>;
   onPopupAlign?: TooltipProps['onPopupAlign'];
+  getPopupClassNameFromAlign?: TooltipProps['getPopupClassNameFromAlign'];
   arrow?: TooltipArrow;
   /** Matches Tooltip. Boolean defaults retain native viewport behavior. */
   autoAdjustOverflow?: boolean | AdjustOverflow;
   /** Receives the handle value and returns the same content as a Tooltip title. */
   formatter?: ((value: number) => TooltipContent) | null;
+  /** A truthy overlay overrides the formatted title unless that title is the number zero. */
+  overlay?: TooltipProps['overlay'];
   /** Has priority over ConfigProvider; Slider does not have root getPopupContainer. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   /** Used when neither tooltip.getPopupContainer nor ConfigProvider supplies a getter. */

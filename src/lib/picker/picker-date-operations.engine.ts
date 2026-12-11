@@ -188,8 +188,8 @@ export const dayjsPickerDates: PickerDateOperations<Dayjs> = {
   isAfter: (value, reference, period) => value.isAfter(reference, period),
   // For navigation, Dayjs compares the calendar interval of the first value.
   samePeriod: (value, reference, period) => value.isSame(reference, period),
-  // Choosing the default date is compared as timestamp and takes into account zone displacement.
-  sameValue: (value, reference) => value?.valueOf() === reference?.valueOf(),
+  // The same adapter value stays equal even when its timestamp is invalid.
+  sameValue: (value, reference) => value === reference || value?.valueOf() === reference?.valueOf(),
   // Sorts Dayjs tags at the same numerical timestamp.
   compare: (value, reference) => value.valueOf() - reference.valueOf(),
   // Dayjs tags use the original timestamp as part of the key.

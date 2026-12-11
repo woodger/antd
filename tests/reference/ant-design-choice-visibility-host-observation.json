@@ -1,0 +1,4326 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1100,
+      "height": 760
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "name": "escape-initial-passive",
+        "phase": "initial",
+        "mode": "passive",
+        "action": "escape",
+        "family": "Select",
+        "id": "select-escape-initial-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-initial-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "escape",
+        "family": "Select",
+        "id": "select-escape-initial-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-opened-passive",
+        "phase": "opened",
+        "mode": "passive",
+        "action": "escape",
+        "family": "Select",
+        "id": "select-escape-opened-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-opened-mount",
+        "phase": "opened",
+        "mode": "mount",
+        "action": "escape",
+        "family": "Select",
+        "id": "select-escape-opened-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-replace-provider",
+        "phase": "initial",
+        "mode": "replace",
+        "action": "escape",
+        "provider": true,
+        "family": "Select",
+        "id": "select-escape-replace-provider"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "outside-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "outside",
+        "family": "Select",
+        "id": "select-outside-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "outside-passive",
+        "phase": "opened",
+        "mode": "passive",
+        "action": "outside",
+        "family": "Select",
+        "id": "select-outside-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "blur-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "blur",
+        "family": "Select",
+        "id": "select-blur-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "trigger-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "trigger",
+        "family": "Select",
+        "id": "select-trigger-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "accept-close",
+        "phase": "initial",
+        "mode": "accept",
+        "action": "escape",
+        "family": "Select",
+        "id": "select-accept-close"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "unmount",
+        "phase": "initial",
+        "mode": "unmount",
+        "action": "escape",
+        "family": "Select",
+        "id": "select-unmount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": null,
+            "value": null,
+            "focused": false,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "retained-passive",
+        "phase": "retained",
+        "mode": "passive",
+        "action": "arrow-down",
+        "family": "Select",
+        "id": "select-retained-passive"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "retained-mount",
+        "phase": "retained",
+        "mode": "mount",
+        "action": "arrow-down",
+        "family": "Select",
+        "id": "select-retained-mount"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "lazy-passive",
+        "phase": "lazy",
+        "mode": "passive",
+        "action": "arrow-down",
+        "family": "Select",
+        "id": "select-lazy-passive"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": null,
+        "resolvedHosts": [],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "lazy-mount",
+        "phase": "lazy",
+        "mode": "mount",
+        "action": "arrow-down",
+        "family": "Select",
+        "id": "select-lazy-mount"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": null,
+        "resolvedHosts": [],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-initial-passive",
+        "phase": "initial",
+        "mode": "passive",
+        "action": "escape",
+        "family": "AutoComplete",
+        "id": "autocomplete-escape-initial-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-initial-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "escape",
+        "family": "AutoComplete",
+        "id": "autocomplete-escape-initial-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-opened-passive",
+        "phase": "opened",
+        "mode": "passive",
+        "action": "escape",
+        "family": "AutoComplete",
+        "id": "autocomplete-escape-opened-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-opened-mount",
+        "phase": "opened",
+        "mode": "mount",
+        "action": "escape",
+        "family": "AutoComplete",
+        "id": "autocomplete-escape-opened-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-replace-provider",
+        "phase": "initial",
+        "mode": "replace",
+        "action": "escape",
+        "provider": true,
+        "family": "AutoComplete",
+        "id": "autocomplete-escape-replace-provider"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "outside-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "outside",
+        "family": "AutoComplete",
+        "id": "autocomplete-outside-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "outside-passive",
+        "phase": "opened",
+        "mode": "passive",
+        "action": "outside",
+        "family": "AutoComplete",
+        "id": "autocomplete-outside-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "blur-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "blur",
+        "family": "AutoComplete",
+        "id": "autocomplete-blur-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "trigger-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "trigger",
+        "family": "AutoComplete",
+        "id": "autocomplete-trigger-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "accept-close",
+        "phase": "initial",
+        "mode": "accept",
+        "action": "escape",
+        "family": "AutoComplete",
+        "id": "autocomplete-accept-close"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "unmount",
+        "phase": "initial",
+        "mode": "unmount",
+        "action": "escape",
+        "family": "AutoComplete",
+        "id": "autocomplete-unmount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": null,
+            "value": null,
+            "focused": false,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "retained-passive",
+        "phase": "retained",
+        "mode": "passive",
+        "action": "arrow-down",
+        "family": "AutoComplete",
+        "id": "autocomplete-retained-passive"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "retained-mount",
+        "phase": "retained",
+        "mode": "mount",
+        "action": "arrow-down",
+        "family": "AutoComplete",
+        "id": "autocomplete-retained-mount"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "lazy-passive",
+        "phase": "lazy",
+        "mode": "passive",
+        "action": "arrow-down",
+        "family": "AutoComplete",
+        "id": "autocomplete-lazy-passive"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": null,
+        "resolvedHosts": [],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "lazy-mount",
+        "phase": "lazy",
+        "mode": "mount",
+        "action": "arrow-down",
+        "family": "AutoComplete",
+        "id": "autocomplete-lazy-mount"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": null,
+        "resolvedHosts": [],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-initial-passive",
+        "phase": "initial",
+        "mode": "passive",
+        "action": "escape",
+        "family": "TreeSelect",
+        "id": "treeselect-escape-initial-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-initial-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "escape",
+        "family": "TreeSelect",
+        "id": "treeselect-escape-initial-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-opened-passive",
+        "phase": "opened",
+        "mode": "passive",
+        "action": "escape",
+        "family": "TreeSelect",
+        "id": "treeselect-escape-opened-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-opened-mount",
+        "phase": "opened",
+        "mode": "mount",
+        "action": "escape",
+        "family": "TreeSelect",
+        "id": "treeselect-escape-opened-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-replace-provider",
+        "phase": "initial",
+        "mode": "replace",
+        "action": "escape",
+        "provider": true,
+        "family": "TreeSelect",
+        "id": "treeselect-escape-replace-provider"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "outside-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "outside",
+        "family": "TreeSelect",
+        "id": "treeselect-outside-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "outside-passive",
+        "phase": "opened",
+        "mode": "passive",
+        "action": "outside",
+        "family": "TreeSelect",
+        "id": "treeselect-outside-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "blur-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "blur",
+        "family": "TreeSelect",
+        "id": "treeselect-blur-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "trigger-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "trigger",
+        "family": "TreeSelect",
+        "id": "treeselect-trigger-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "accept-close",
+        "phase": "initial",
+        "mode": "accept",
+        "action": "escape",
+        "family": "TreeSelect",
+        "id": "treeselect-accept-close"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "unmount",
+        "phase": "initial",
+        "mode": "unmount",
+        "action": "escape",
+        "family": "TreeSelect",
+        "id": "treeselect-unmount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": null,
+            "value": null,
+            "focused": false,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "retained-passive",
+        "phase": "retained",
+        "mode": "passive",
+        "action": "arrow-down",
+        "family": "TreeSelect",
+        "id": "treeselect-retained-passive"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "retained-mount",
+        "phase": "retained",
+        "mode": "mount",
+        "action": "arrow-down",
+        "family": "TreeSelect",
+        "id": "treeselect-retained-mount"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "lazy-passive",
+        "phase": "lazy",
+        "mode": "passive",
+        "action": "arrow-down",
+        "family": "TreeSelect",
+        "id": "treeselect-lazy-passive"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": null,
+        "resolvedHosts": [],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "lazy-mount",
+        "phase": "lazy",
+        "mode": "mount",
+        "action": "arrow-down",
+        "family": "TreeSelect",
+        "id": "treeselect-lazy-mount"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": null,
+        "resolvedHosts": [],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-initial-passive",
+        "phase": "initial",
+        "mode": "passive",
+        "action": "escape",
+        "family": "Cascader",
+        "id": "cascader-escape-initial-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-initial-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "escape",
+        "family": "Cascader",
+        "id": "cascader-escape-initial-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-opened-passive",
+        "phase": "opened",
+        "mode": "passive",
+        "action": "escape",
+        "family": "Cascader",
+        "id": "cascader-escape-opened-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-opened-mount",
+        "phase": "opened",
+        "mode": "mount",
+        "action": "escape",
+        "family": "Cascader",
+        "id": "cascader-escape-opened-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "escape-replace-provider",
+        "phase": "initial",
+        "mode": "replace",
+        "action": "escape",
+        "provider": true,
+        "family": "Cascader",
+        "id": "cascader-escape-replace-provider"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "outside-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "outside",
+        "family": "Cascader",
+        "id": "cascader-outside-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "outside-passive",
+        "phase": "opened",
+        "mode": "passive",
+        "action": "outside",
+        "family": "Cascader",
+        "id": "cascader-outside-passive"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "blur-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "blur",
+        "family": "Cascader",
+        "id": "cascader-blur-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": false,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "trigger-mount",
+        "phase": "initial",
+        "mode": "mount",
+        "action": "trigger",
+        "family": "Cascader",
+        "id": "cascader-trigger-mount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-two",
+            "resolvedHosts": [],
+            "requests": [
+              false
+            ]
+          },
+          "after": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [
+              "choice-visibility-two",
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false,
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "accept-close",
+        "phase": "initial",
+        "mode": "accept",
+        "action": "escape",
+        "family": "Cascader",
+        "id": "cascader-accept-close"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one",
+              "choice-visibility-two"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "unmount",
+        "phase": "initial",
+        "mode": "unmount",
+        "action": "escape",
+        "family": "Cascader",
+        "id": "cascader-unmount"
+      },
+      "initial": {
+        "expanded": "true",
+        "value": "",
+        "focused": false,
+        "popupVisible": true,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "true",
+            "value": "",
+            "focused": true,
+            "popupVisible": true,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": null,
+            "value": null,
+            "focused": false,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "retained-passive",
+        "phase": "retained",
+        "mode": "passive",
+        "action": "arrow-down",
+        "family": "Cascader",
+        "id": "cascader-retained-passive"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "retained-mount",
+        "phase": "retained",
+        "mode": "mount",
+        "action": "arrow-down",
+        "family": "Cascader",
+        "id": "cascader-retained-mount"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "lazy-passive",
+        "phase": "lazy",
+        "mode": "passive",
+        "action": "arrow-down",
+        "family": "Cascader",
+        "id": "cascader-lazy-passive"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": null,
+        "resolvedHosts": [],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "lazy-mount",
+        "phase": "lazy",
+        "mode": "mount",
+        "action": "arrow-down",
+        "family": "Cascader",
+        "id": "cascader-lazy-mount"
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": null,
+        "resolvedHosts": [],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "select-retained-custom-mount",
+        "name": "retained-custom-mount",
+        "family": "Select",
+        "phase": "retained",
+        "mode": "mount",
+        "action": "arrow-down",
+        "custom": true
+      },
+      "initial": {
+        "expanded": "false",
+        "value": "",
+        "focused": false,
+        "popupVisible": false,
+        "host": "choice-visibility-one",
+        "resolvedHosts": [
+          "choice-visibility-one"
+        ],
+        "requests": []
+      },
+      "requests": [
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": "choice-visibility-one",
+            "resolvedHosts": [],
+            "requests": []
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-two"
+            ],
+            "requests": [
+              true
+            ]
+          }
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [],
+            "requests": [
+              true
+            ]
+          },
+          "after": {
+            "expanded": "false",
+            "value": "",
+            "focused": true,
+            "popupVisible": false,
+            "host": null,
+            "resolvedHosts": [
+              "choice-visibility-one"
+            ],
+            "requests": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

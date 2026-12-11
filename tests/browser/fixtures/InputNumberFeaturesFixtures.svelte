@@ -46,6 +46,7 @@
   let root = $state<HTMLDivElement>();
   let generation = $state(0);
   let keyedEvents = $state<string[]>([]);
+  let rejectedEvents = $state<string[]>([]);
   let mouseEvents = $state<string[]>([]);
   let instance = $state<{
     focus(options?: InputNumberFocusOptions): void;
@@ -208,8 +209,16 @@
       onChange={value => { keyedEvents = [...keyedEvents, `change:${value}`]; }}
       onBlur={() => { keyedEvents = [...keyedEvents, 'blur']; }} />
   {/key}
+  {#key generation}
+    {@const owner = { ...keyedProps(generation), value: undefined }}
+    <InputNumber defaultValue={owner.defaultValue} precision={owner.precision}
+      bind:value={() => owner.value, () => {}} aria-label="Keyed rejected number"
+      onChange={value => { rejectedEvents = [...rejectedEvents, `change:${value}`]; }}
+      onBlur={() => { rejectedEvents = [...rejectedEvents, 'blur']; }} />
+  {/key}
   <button type="button" onpointerdown={event => event.preventDefault()}
     onclick={() => { generation++; }}>Replace keyed source number</button>
   <output aria-label="Keyed source events">{keyedEvents.join('|')}</output>
+  <output aria-label="Keyed rejected events">{rejectedEvents.join('|')}</output>
   <output aria-label="Source number mouse events">{mouseEvents.join('|')}</output>
 </section>

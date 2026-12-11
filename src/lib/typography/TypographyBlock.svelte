@@ -81,6 +81,7 @@
   let editing = $derived(Boolean(edit.editing !== undefined ? edit.editing : innerEditing));
   let expanded = $derived(Boolean(clip.expanded !== undefined ? clip.expanded : innerExpanded));
   let triggers = $derived(edit.triggerType ?? ['icon']);
+  const showEditIcon = $derived(Boolean(editable && triggers.includes('icon')));
   let enabled = $derived(Boolean(ellipsis) && (!expanded || clip.expandable === 'collapsible'));
   let measure = $derived(typographyMeasureNeeded(
     enabled,
@@ -282,7 +283,7 @@
 </script>
 
 {#snippet operations(canEllipsis: boolean, measuring: boolean)}
-  {#if canEllipsis && clip.expandable || editable && triggers.includes('icon') || copyable}
+  {#if canEllipsis && clip.expandable || showEditIcon || copyable}
     <span class={[`${prefixCls}-actions`, placement === 'start' && `${prefixCls}-actions-start`,
       semantic.classNames.actions]} style={semantic.styles.actions} role="presentation"
       onmouseenter={() => {
@@ -295,7 +296,7 @@
           class={[`${prefixCls}-${expanded ? 'collapse' : 'expand'}`, semantic.classNames.action]}
           style={semantic.styles.action} aria-label={expanded ? strings.collapse : strings.expand}><TypographyContent value={typeof clip.symbol === 'function' ? clip.symbol(expanded)
             : clip.symbol === undefined ? expanded ? strings.collapse : strings.expand : clip.symbol} /></button>
-      {/if}{#if editable && triggers.includes('icon')}
+      {/if}{#if showEditIcon}
         <button type="button" onclick={handleEditClick} class={[`${prefixCls}-edit`, semantic.classNames.action]}
           style={semantic.styles.action} aria-label={typeof editTitle === 'string' ? editTitle : ''}
           tabindex={edit.tabIndex} {@attach element => {
@@ -369,8 +370,8 @@
     <TypographyEllipsis {text} {width} rows={clip.rows ?? 1} enableMeasure={enabled && !css}
       {expanded} {placement} onEllipsis={onJsEllipsis} children={renderContent} />{#if hasEllipsisTooltip}<TypographyTooltip
       target={nativeElement} title={tooltip.title} options={tooltip.options}
-      enabled={truncated && !hoverActions} />{/if}<TypographyTooltip target={editButton}
-      title={edit.tooltip === false ? undefined : editTitle} />
-    <TypographyTooltip target={copyButton} title={copyTitle} />
+      enabled={truncated && !hoverActions} />{/if}{#if showEditIcon}<TypographyTooltip
+      target={editButton} title={edit.tooltip === false ? '' : editTitle} />{/if}{#if copyable}<TypographyTooltip
+      target={copyButton} title={copyTitle} />{/if}
   </TypographyElement>
 {/if}

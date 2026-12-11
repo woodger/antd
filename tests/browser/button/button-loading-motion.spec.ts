@@ -85,7 +85,11 @@ async function openProfile(page: Page, id: string) {
   return { action, start: page.getByRole('button', { name: 'Start loading' }) };
 }
 
-for (const scenario of reference.cases) {
+// An explicit undefined follows the same loading lifecycle as the recorded default provider.
+const scenarios = reference.cases.flatMap(scenario => scenario.id === 'default'
+  ? [scenario, { ...scenario, id: 'undefined-token' }] : [scenario]);
+
+for (const scenario of scenarios) {
   test(`Button follows the loading indicator lifecycle for ${scenario.id}`, async ({ page }) => {
     const reduced = scenario.id === 'reduced';
     if (reduced) {

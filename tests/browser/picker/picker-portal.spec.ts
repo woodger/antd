@@ -239,11 +239,18 @@ for (const [name, fromBottom] of [['date-scale', false], ['time-scale', true]] a
   });
 }
 
-test('a custom picker transition owns the viewport transform while motion is enabled',
-  async ({ page }) => {
+for (const { effect, selector } of [
+  { effect: 'class', selector: '.ant-picker-dropdown' },
+  { effect: 'top-layer', selector: '.ant-picker-dropdown:popover-open' }
+]) {
+  test(`a custom ${effect} picker animation owns the viewport transform`, async ({ page }) => {
     await page.addInitScript(installTreeSelectMotionClock);
     await page.goto('/?fixture=picker-portal&sample=date-scale&motion&transition=picker-author-slide');
     await page.addStyleTag({ content: `
+      @keyframes picker-author-paint {
+        from { opacity: .25; }
+        to { opacity: 1; }
+      }
       @keyframes picker-author-move {
         from {
           transform: translateX(24px);
@@ -253,6 +260,9 @@ test('a custom picker transition owns the viewport transform while motion is ena
         }
       }
       .ant-picker-dropdown.picker-author-slide-appear-active {
+        animation: picker-author-paint 200ms both;
+      }
+      ${selector}.picker-author-slide-appear-active {
         animation: picker-author-move 200ms both;
       }
     ` });
@@ -267,3 +277,35 @@ test('a custom picker transition owns the viewport transform while motion is ena
     await page.evaluate(advanceTreeSelectMotionFrames, 4);
     await expect(popup).toHaveCSS('transform', 'none');
   });
+}
+
+for (const { effect, selector } of [
+  { effect: 'class', selector: '.ant-picker-dropdown' },
+  { effect: 'top-layer', selector: '.ant-picker-dropdown:popover-open' }
+]) {
+  test(`a custom ${effect} transform transition keeps its authored geometry`, async ({ page }) => {
+    await page.addInitScript(installTreeSelectMotionClock);
+    await page.goto('/?fixture=picker-portal&sample=date-scale&motion&transition=picker-author-transform');
+    await page.addStyleTag({ content: `
+      ${selector}.picker-author-transform-appear-start {
+        transform: translateX(50%);
+      }
+      ${selector}.picker-author-transform-appear-active {
+        transform: translateX(0);
+        transition: transform 240ms linear;
+      }
+    ` });
+    const popup = page.locator(panel);
+    await editor(page, { name: 'date-scale' }).click();
+    await page.evaluate(advanceTreeSelectMotionFrames, 8);
+    await expect(popup).toHaveClass(/picker-author-transform-appear-active/);
+    await page.evaluate(setTreeSelectMotionTime, 120);
+
+    const result = await popup.evaluate((node: HTMLElement) => {
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(node).transform);
+      return { scale: [matrix.a, matrix.d], distance: matrix.e, width: node.offsetWidth };
+    });
+    expect(result.scale).toEqual([1, 1]);
+    expect(Math.abs(result.distance - result.width / 4)).toBeLessThanOrEqual(1);
+  });
+}

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { useForm } from './form-context';
   import { useConfig } from '../config-provider/config-context';
   import { provideFormPrefix } from './form-prefix-context';
@@ -153,5 +154,9 @@
 </script>
 
 {#key resetKey}
-  {@render children(fields, operation, meta)}
+  {#if typeof children === 'function'}
+    {@render children(fields, operation, meta)}
+  {:else}
+    <RenderContent value={children.render(fields, operation, meta)} />
+  {/if}
 {/key}

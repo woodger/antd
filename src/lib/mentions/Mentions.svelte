@@ -39,6 +39,7 @@
   import { useCompact } from '../space/space-compact-context';
   import Spin from '../spin/Spin.svelte';
   import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import MentionsListbox, {
@@ -234,7 +235,7 @@
   let popup = $state<HTMLDivElement>();
   let listboxes = $state.raw<readonly MentionsListboxRef[]>([]);
   let baseMenuIdClaimed = false;
-  let popupContainer = $state<HTMLElement | ShadowRoot>();
+  let retainedPopupContainer = $state<HTMLElement | ShadowRoot>();
   let popupConnection: PopupConnection | undefined;
   let alignedPlacement = $state<string>();
   const popupShown = $derived(visible && shown);
@@ -249,7 +250,7 @@
     present: popupShown,
     visible: popupShown,
     inactive: !popupShown,
-    enabled: designTheme.state.token.motion
+    enabled: designTheme.state.token.motion !== false
   }));
   const menuInfo = $derived<MentionsPopupRenderInfo>({
     prefixCls: `${componentPrefix}-dropdown`,
@@ -332,29 +333,48 @@
   ]);
   const popupStyle = createOverlayStyle(() => popupLayers);
   let containerOpen = false;
-  function resolvePopupContainer(trigger?: HTMLElement) {
-    const getter: (trigger?: HTMLElement) => HTMLElement | ShadowRoot = getPopupContainer!;
-    const target = getter(trigger);
-    popupContainer = target;
-
-    return target;
-  }
-  $effect.pre(() => {
-    const open = visible;
-    // As in rc-trigger, a getter with a parameter waits for the prefix ref. A zero-arity getter can receive undefined.
-    if (!getPopupContainer) {
-      popupContainer = undefined;
-    }
-    else if (open && !containerOpen && !getPopupContainer.length) resolvePopupContainer(undefined);
-    containerOpen = open;
+  const readPopupContainer = $derived.by(() => {
+    const getter: ((trigger?: HTMLElement) => HTMLElement | ShadowRoot) | undefined =
+      getPopupContainer;
+    return getter ? (trigger?: HTMLElement) => getter(trigger) : undefined;
   });
   const portal = createPopupContainer(() => ({
     open: visible,
     rendered: renderPopup,
     reference: prefixElement,
-    getPopupContainer: visible && getPopupContainer ? resolvePopupContainer : undefined,
+    getPopupContainer: visible ? readPopupContainer : undefined,
+    onContainerResolved(target) {
+      // Ключ меняется после подтверждения хоста. Скрытая оболочка сохраняет прежний ключ.
+      if (target !== undefined) retainedPopupContainer = target;
+    },
     get themeStyle() { return serializeInlineStyleLayers(popupLayers); }
-  }));
+  }), () => {
+    void semanticProps;
+    // Отклонённая правка тоже обновляет внутреннее значение, пока владелец задаёт value.
+    void internalValue;
+    void query;
+    void token;
+    void location;
+    void active;
+  });
+  const popupPortalAttributes = portal.prepareAttributes();
+  const popupContainer = $derived(portal.getTarget() ?? retainedPopupContainer);
+  const popupContentReady = $derived(!visible || !readPopupContainer || portal.getTarget() !== undefined);
+
+  $effect.pre(() => {
+    const open = visible;
+    const getter = readPopupContainer;
+    if (!open || !getter) {
+      portal.setInitialTarget();
+      if (!getter) retainedPopupContainer = undefined;
+    }
+    else if (!containerOpen && getPopupContainer?.length === 0) {
+      // Getter нулевой арности получает undefined до появления элемента префикса.
+      const fallback = untrack(() => root?.ownerDocument.body);
+      portal.setInitialTarget(getter() ?? fallback);
+    }
+    containerOpen = open;
+  });
   let measure: ReturnType<typeof connectMentionsMeasure> | undefined;
   let blurTimer: ReturnType<typeof setTimeout> | undefined;
   let previousValue = untrack(() => value);
@@ -474,7 +494,7 @@
         getTarget: portal.getTarget,
         getAuthoredStyle: popupStyle.initialStyle,
         fitPopup: createPopupPortalFit(surface, view),
-        canProject: () => !transitionName || !designTheme.state.token.motion,
+        canProject: () => !transitionName || designTheme.state.token.motion === false,
         hideUnmeasurable: true,
         getAlignment: getKeywordAlignment
       },
@@ -560,9 +580,9 @@
     }
     return -1;
   }
-  function change(next: string) {
-    internalValue = next;
-    onChange?.(next);
+  function change(next: string, notifyChange: MentionsProps['onChange']) {
+    if (alive) internalValue = next;
+    notifyChange?.(next);
   }
 
   function handleBeforeInput(event: EditorEvent<InputEvent>) {
@@ -590,15 +610,17 @@
     const selection = raw !== next ? { start: element.selectionStart, end: element.selectionEnd }
       : undefined;
 
-    if (reportChange) {
-      if (trusted) {
-        nativeEdit = { element, raw, value: next };
+    portal.notifyOwner(() => {
+      if (reportChange) {
+        if (trusted) {
+          nativeEdit = { element, raw, value: next };
+        }
+        change(next, onChange);
       }
-      change(next);
-    }
-    if (input) {
-      oninput?.(event);
-    }
+      if (input) {
+        oninput?.(event);
+      }
+    });
 
     void tick().then(() => {
       if (!alive || editor !== element || !element.isConnected) {
@@ -630,46 +652,89 @@
     oncompositionend?.(event);
   }
 
-  async function choose(option: MentionsOption) {
+  function prepareChoice(option: MentionsOption) {
     // Loading replaces the editor's options while leaving selection through the custom menu available.
     if (blocked || readonly || option.disabled || !editor) {
       return;
     }
     const selectedEditor = editor;
-    const selectedPrefix = token;
-    // Publishing the new text can synchronously replace the owner's selection handler.
+    const selectedText = text;
+    const selectedOption = { ...option };
+    const match = { location, prefix: token, target: selectedOption.value ?? '', split };
+    const previousCaret = selectedEditor.selectionStart;
+    // Keyboard and change callbacks can replace props or remove the editor during selection.
+    const notifyChange = onChange;
     const notifySelection = onSelect;
-    const result = replaceMention(
-      text,
-      {
-        location,
-        prefix: selectedPrefix,
-        target: option.value ?? '',
-        selectionStart: selectedEditor.selectionStart,
-        split
+
+    return async () => {
+      const selectionStart = selectedEditor.isConnected
+        ? selectedEditor.selectionStart : previousCaret;
+      const result = replaceMention(selectedText, { ...match, selectionStart });
+
+      change(result.text, notifyChange);
+      if (alive) {
+        measuring = false;
+        query = '';
+        location = 0;
       }
-    );
-    change(result.text);
-    measuring = false;
-    query = '';
-    location = 0;
-    notifySelection?.({ ...option }, selectedPrefix);
-    await tick();
-    if (alive && editor === selectedEditor && selectedEditor.isConnected) {
-      editor.focus({ preventScroll: true });
-      editor.setSelectionRange(result.selection, result.selection);
-    }
+      notifySelection?.(selectedOption, match.prefix);
+
+      await tick();
+      if (alive && editor === selectedEditor && selectedEditor.isConnected) {
+        selectedEditor.focus({ preventScroll: true });
+        selectedEditor.setSelectionRange(result.selection, result.selection);
+      }
+    };
   }
+
+  function choose(option: MentionsOption) {
+    const commit = prepareChoice(option);
+    return commit ? commit() : Promise.resolve();
+  }
+
+  function prepareEnterChoice() {
+    if (silent ?? loading) {
+      return;
+    }
+
+    const highlighted = filtered[active];
+    const index = highlighted && !highlighted.disabled ? active : enabled(0);
+    if (index < 0) {
+      return () => {
+        if (alive) measuring = false;
+      };
+    }
+
+    return prepareChoice(filtered[index]);
+  }
+
   function handleKeydown(event: EditorEvent<KeyboardEvent>) {
     const { key, isComposing } = event;
-    // RcInput calls onPressEnter before onKeyDown when the list is closed.
-    if (key === 'Enter' && !isComposing && !visible && !blocked) {
-      onPressEnter?.(event);
-    }
-    onKeyDown?.(event);
-    onkeydown?.(event);
+    const entering = key === 'Enter' && !isComposing;
+    const selectOnEnter = entering && visible;
+    const select = selectOnEnter && !event.defaultPrevented ? prepareEnterChoice() : undefined;
+    const notifyPressEnter = entering && !selectOnEnter && !blocked ? onPressEnter : undefined;
+    const notifyKeyDown = onKeyDown;
+    const notifyNativeKeyDown = onkeydown;
 
-    if (!visible || event.defaultPrevented || isComposing) {
+    // RcInput calls onPressEnter before onKeyDown when the list is closed.
+    portal.notifyOwner(() => {
+      notifyPressEnter?.(event);
+      notifyKeyDown?.(event);
+      notifyNativeKeyDown?.(event);
+    });
+
+    if (event.defaultPrevented || isComposing) {
+      return;
+    }
+    if (key === 'Enter') {
+      if (selectOnEnter) {
+        event.preventDefault();
+        void select?.();
+      }
+      return;
+    }
+    if (!alive || !visible) {
       return;
     }
 
@@ -684,61 +749,74 @@
       event.stopPropagation();
       measuring = false;
     }
-    else if (key === 'Enter') {
-      event.preventDefault();
-      if (silent ?? loading) {
-        return;
-      }
-      const index = filtered[active] && !filtered[active].disabled ? active : enabled(0);
-      if (index < 0) {
-        measuring = false;
-      }
-      else {
-        void choose(filtered[index]);
-      }
-    }
   }
-  function handleKeyup(event: EditorEvent<KeyboardEvent>) {
+  function prepareKeyupSearch(event: EditorEvent<KeyboardEvent>) {
     const { currentTarget, key } = event;
-    // Search uses the caret position at keyup even if the consumer handler moves it.
-    const beforeCaret = currentTarget.value.slice(0, currentTarget.selectionStart);
-    const found = getMentionMeasure(beforeCaret, prefixes);
-
-    onKeyUp?.(event);
-    onkeyup?.(event);
-
     if (blocked || readonly || ['Escape', 'ArrowUp', 'ArrowDown', 'Enter'].includes(key)) {
       return;
     }
+
+    const beforeCaret = currentTarget.value.slice(0, currentTarget.selectionStart);
+    const found = getMentionMeasure(beforeCaret, prefixes);
+    const canUpdate = () => alive && editor === currentTarget && !blocked && !readonly;
     if (found.location < 0) {
-      measuring = false;
-      return;
+      return () => { if (canUpdate()) measuring = false; };
     }
 
     const next = beforeCaret.slice(found.location + found.prefix.length);
-    const valid = validateSearch(next, split);
-    const matches = loading
-      || options.some(
-        option => filterOption === false || filterOption(next, option)
+    const validate = validateSearch;
+    const separator = split;
+    const notifySearch = onSearch;
+    const searchOptions = options;
+    const matchOption = filterOption;
+    const pendingOptions = loading;
+    const queryAtKeyup = query;
+    const openOnKey = key === found.prefix || ['Shift', 'Alt', 'AltGraph'].includes(key) || measuring;
+
+    return () => {
+      const valid = validate(next, separator);
+      const matches = pendingOptions || searchOptions.some(
+        option => matchOption === false || matchOption(next, option)
       );
-    if (valid) {
-      if (key === found.prefix
-        || ['Shift', 'Alt', 'AltGraph'].includes(key)
-        || measuring
-        || next !== query
-        && matches) {
-        query = next;
-        token = found.prefix;
-        location = found.location;
-        active = 0;
-        measuring = true;
+
+      if (canUpdate()) {
+        if (!valid) {
+          measuring = false;
+        }
+        else if (openOnKey || next !== queryAtKeyup && matches) {
+          query = next;
+          token = found.prefix;
+          location = found.location;
+          active = 0;
+          measuring = true;
+        }
       }
-      onSearch?.(next, found.prefix);
-    }
-    else {
-      measuring = false;
-    }
+      if (valid) notifySearch?.(next, found.prefix);
+    };
   }
+
+  function handleKeyup(event: EditorEvent<KeyboardEvent>) {
+    // Keyup and validation can synchronously update or unmount the owner.
+    const search = prepareKeyupSearch(event);
+    const notifyKeyUp = onKeyUp;
+    const notifyNativeKeyUp = onkeyup;
+
+    portal.notifyOwner(() => {
+      notifyKeyUp?.(event);
+      notifyNativeKeyUp?.(event);
+      search?.();
+    });
+  }
+
+  /** Перепроверяет хост после прокрутки, сохраняя receiver обработчика. */
+  function handlePopupScroll(
+    this: HTMLDivElement,
+    event: UIEvent & { currentTarget: HTMLDivElement; }
+  ) {
+    const notify = onPopupScroll;
+    if (notify) portal.notifyOwner(() => notify.call(this, event));
+  }
+
   function handleFocus(event: FocusEvent) {
     editorFocused = true;
     if (blurTimer !== undefined)
@@ -786,7 +864,7 @@
     if (!clearConfig || blocked || readonly || clearConfig.disabled) {
       return;
     }
-    change('');
+    change('', onChange);
     measuring = false;
     editor?.focus();
     onClear?.();
@@ -870,7 +948,7 @@
     label={attributes['aria-label'] ?? config.locale.searchText}
     {loading}
     opened={overrides.opened ?? menuInfo.opened}
-    onScroll={onPopupScroll}
+    onScroll={onPopupScroll ? handlePopupScroll : undefined}
     loadingIndicator={searching}
   >
     {#snippet empty()}
@@ -946,7 +1024,8 @@
   {#key popupContainer}
     {#if renderPopup}
       {@const initialPopupStyle = untrack(popupStyle.initialStyle)}
-      <div {...prefixAttributes} bind:this={popup} popover="manual" hidden={!popupShown}
+      <div {...prefixAttributes} {...popupPortalAttributes} bind:this={popup} popover="manual" hidden={!popupShown}
+        onclick={notifyPopupClick}
         class={['popup', `${componentPrefix}-dropdown ant-mentions-css-var`,
           componentTheme.className, semantics.classes.popup, popupClassName, rootClassName,
           alignedPlacement && `${componentPrefix}-dropdown-placement-${alignedPlacement}`,
@@ -954,9 +1033,11 @@
         style={initialPopupStyle} {@attach popupStyle.attach}
         dir={config.direction} {@attach portal}
         onanimationend={popupMotion.end} ontransitionend={popupMotion.end}>
-        {#if popupRender}
-          {#if visible}<MentionsPopupContent {popupRender} {menu} info={menuInfo} />{/if}
-        {:else}{@render menu()}{/if}
+        {#if popupContentReady}
+          {#if popupRender}
+            {#if visible}<MentionsPopupContent {popupRender} {menu} info={menuInfo} />{/if}
+          {:else}{@render menu()}{/if}
+        {/if}
       </div>
     {/if}
   {/key}

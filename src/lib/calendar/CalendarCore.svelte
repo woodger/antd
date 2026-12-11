@@ -2,6 +2,7 @@
   // Connects Calendar modes to the calendar adapter and selection state. The grid preserves the
   // cell order used by keyboard navigation and tabIndex.
   import { onDestroy, untrack, type Snippet } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import CalendarHeader from './CalendarHeader.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -21,6 +22,7 @@
   } from './calendar.engine';
   import type {
     CalendarCellRenderInfo,
+    CalendarHeaderRenderInfo,
     CalendarMode,
     CalendarProps,
     CalendarSelectInfo,
@@ -320,6 +322,15 @@
     };
   }
 
+  function headerInfo(): CalendarHeaderRenderInfo<DateType> {
+    return {
+      value: actualValue!,
+      type: actualMode!,
+      onChange: date => select(date, 'customize'),
+      onTypeChange: changeMode
+    };
+  }
+
   function originText(date: DateType) {
     return panelType === 'date'
       ? generateConfig.locale.format(filledLocale.locale, date, filledLocale.cellDateFormat!)
@@ -360,13 +371,10 @@
   ]}
   style={rootStyle}
 >
-  {#if headerRender}
-    {@render headerRender({
-      value: actualValue!,
-      type: actualMode!,
-      onChange: date => select(date, 'customize'),
-      onTypeChange: changeMode
-    })}
+  {#if typeof headerRender === 'function'}
+    {@render headerRender(headerInfo())}
+  {:else if headerRender}
+    <RenderContent value={headerRender.render(headerInfo())} />
   {:else}
     <CalendarHeader
       prefixCls={calendarPrefix}
@@ -433,8 +441,10 @@
                       {:else}
                         {#snippet originNode()}<div class={`${prefix}-cell-inner`}>{originText(cell.date)}</div>{/snippet}
                         {@const renderInfo = cellInfo(cell.date, originNode)}
-                        {#if fullCellRender}
+                        {#if typeof fullCellRender === 'function'}
                           {@render fullCellRender(cell.date, renderInfo)}
+                        {:else if fullCellRender}
+                          <RenderContent value={fullCellRender.render(cell.date, renderInfo)} />
                         {:else}
                           <div class={[
                             `${prefix}-cell-inner ${calendarPrefix}-date`,
@@ -445,7 +455,8 @@
                               : months[generateConfig.getMonth(cell.date)]}</div>
                             <div class={[`${calendarPrefix}-date-content`, slotClass('itemContent')]}
                               style={itemContentStyle}>
-                              {#if cellRender}{@render cellRender(cell.date, renderInfo)}
+                              {#if typeof cellRender === 'function'}{@render cellRender(cell.date, renderInfo)}
+                              {:else if cellRender}<RenderContent value={cellRender.render(cell.date, renderInfo)} />
                               {/if}
                             </div>
                           </div>

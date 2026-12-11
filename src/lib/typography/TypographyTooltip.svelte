@@ -1,17 +1,22 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
+  import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { isContentRenderer } from '../render-content.engine';
-  import { getTooltipActions, getTooltipDelay } from '../tooltip/tooltip.engine';
+  import {
+    canDismissTooltipOnOutsidePress, getTooltipDelay, getTooltipOutsidePressEvents,
+    resolveTooltipActions
+  } from '../tooltip/tooltip.engine';
+  import { hasTooltipSemanticCallbacks, prepareTooltipSemantics } from '../tooltip/tooltip-semantic.engine';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
   import type { TypographyContent as Content } from './typography.types';
   import type { TooltipContent, TooltipProps, TooltipTrigger } from '../tooltip/tooltip.types';
   import type { ContentRenderer } from '../types';
 
-  let { target, title, enabled = true, options = {} }: {
+  let { target, title, enabled, options = {} }: {
     target?: HTMLElement;
     title?: Content | ContentRenderer;
     enabled?: boolean;
@@ -19,6 +24,8 @@
   } = $props();
 
   const config = useConfig();
+  const triggerEvents = usePopupTriggerEvents(() => target, () => options, false);
+  const designTokens = useDesignTokenContext();
   const runtimeStyles = useRuntimeStyles();
   let contentSource = $derived(title === 0 ? title : options.overlay || title);
   let resolvedTitle = $derived(isContentRenderer(contentSource)
@@ -28,20 +35,53 @@
   );
   let enterDelay = $derived(options.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1);
   let leaveDelay = $derived(options.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1);
-  let actionOverrides = $derived(options.showAction !== undefined || options.hideAction !== undefined);
-  let actions = $derived(getTooltipActions(resolvedTrigger, options.showAction, options.hideAction));
+  const { actions, direct: directAction, overrides: actionOverrides } = $derived(
+    resolveTooltipActions(resolvedTrigger, options)
+  );
+  const outsideEvents = $derived(getTooltipOutsidePressEvents(actions.hide, actionOverrides));
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
-  let sourceTouch = $derived(actionOverrides || Boolean(config.tooltip));
-  let sourceTrigger = $derived(Boolean(config.tooltip) || resolvedTrigger.length === 0
-    || supports('click') || supports('contextMenu') || actionOverrides);
-  let open = $state(untrack(() => options.defaultOpen ?? false));
+  // Typography defaults to hover. Configured focus uses independent Trigger actions.
+  let sourceTouch = $derived(actionOverrides || Boolean(config.tooltip) || supports('focus'));
+  let sourceTrigger = $derived(sourceTouch || resolvedTrigger.length === 0
+    || supports('click') || supports('contextMenu'));
+  const controlledOpen = $derived(options.open);
+  let lastControlledOpen = untrack(() => controlledOpen);
+  let innerOpen = $state(untrack(() => options.defaultOpen ?? false));
+  const rawOpen = $derived(controlledOpen ?? innerOpen);
   let anchorPoint = $state.raw<PopupPoint>();
   let available = $derived(isContentRenderer(contentSource)
     || Boolean(resolvedTitle) || resolvedTitle === 0);
-  let visible = $derived(enabled && available && (options.open ?? open));
+  let visible = $derived(enabled !== false && available && rawOpen);
   let mounted = $state(false);
-  // Read the producer before mounting the tooltip, including while the text fits and in SSR.
-  let panel = $derived({ mounted, title: resolvedTitle });
+  let refreshContainer: (() => void) | undefined;
+  const authoredTitle = $derived(isContentRenderer(title) || isTooltipContent(title)
+    ? title : toTooltipContent(title));
+  const semanticProps = $derived({
+    ...options,
+    ...(enabled === undefined ? {} : { disabled: !enabled }),
+    title: authoredTitle,
+    trigger: resolvedTrigger,
+    mouseEnterDelay: enterDelay,
+    mouseLeaveDelay: leaveDelay
+  });
+  const preparedSemantics = $derived(hasTooltipSemanticCallbacks(options, config.tooltip)
+    ? prepareTooltipSemantics(semanticProps, config, designTokens.state.token) : undefined);
+  // Prepare the producer and semantic slots before any popup DOM, including during SSR.
+  let panel = $derived({ mounted, title: resolvedTitle, semantics: preparedSemantics });
+
+  $effect.pre(() => {
+    const next = controlledOpen;
+    if (next === lastControlledOpen) {
+      return;
+    }
+
+    // Retain content prepared from the open fallback without showing it during release.
+    if (next === undefined && untrack(() => visible)) {
+      mounted = true;
+    }
+    innerOpen = next ?? false;
+    lastControlledOpen = next;
+  });
 
   $effect(() => {
     if (visible || options.forceRender && available) mounted = true;
@@ -57,7 +97,12 @@
 
   let dismiss: (reason?: 'escape' | 'outside') => void = () => {};
 
-  // Typography already supports bigint. Tooltip retains its text representation.
+  // Keep authored values intact when they already fit the Tooltip content type.
+  function isTooltipContent(value: Content): value is TooltipContent {
+    return Array.isArray(value) ? value.every(isTooltipContent) : typeof value !== 'bigint';
+  }
+
+  // Typography also has bigint children. Tooltip takes their string representation.
   function toTooltipContent(value: Content): TooltipContent {
     if (typeof value === 'object' && value !== null) {
       return value.map(toTooltipContent);
@@ -68,6 +113,30 @@
   function supports(trigger: TooltipTrigger) {
     return typeof resolvedTrigger === 'string'
       ? resolvedTrigger === trigger : resolvedTrigger.includes(trigger);
+  }
+
+  /** Учитывает внутреннее состояние запроса при управляемом open. */
+  function observeContainerInputs() {
+    void innerOpen;
+  }
+
+  /** Привязывает обновление контейнера ко времени жизни текущей панели. */
+  function registerContainerRefresh(refresh: () => void) {
+    refreshContainer = refresh;
+    return () => {
+      if (refreshContainer === refresh) refreshContainer = undefined;
+    };
+  }
+
+  /** Планирует сверку контейнера после обработки запроса владельцем. */
+  function publishOpen(next: boolean) {
+    try {
+      refreshContainer?.();
+    }
+    finally {
+      innerOpen = next;
+      options.onOpenChange?.(next);
+    }
   }
 
   function connect(element: HTMLElement) {
@@ -114,12 +183,11 @@
         // As in rc-trigger, when text does not truncate, the popup stays hidden and raw onOpenChange still applies.
         if (!available
           || !independentActions && !actionOverrides && next && !wanted()
-          || next === (options.open ?? open)) {
+          || next === rawOpen) {
           return;
         }
 
-        open = next;
-        options.onOpenChange?.(next);
+        publishOpen(next);
       };
       if (delay !== 0) {
         timer = setTimeout(apply, delay);
@@ -197,8 +265,8 @@
     }
 
     dismiss = reason => {
-      if (reason === 'outside' && actionOverrides && !actions.hide.has('click')
-        && !actions.hide.has('contextMenu') && !actions.hide.has('touch')) {
+      if (reason === 'outside'
+        && !canDismissTooltipOnOutsidePress(actions.hide, options.mask || actionOverrides)) {
         return;
       }
 
@@ -210,9 +278,12 @@
     function showByClick(event?: MouseEvent) {
       if (event) anchorPoint = getPopupEventPoint(event);
       dismissed = false;
-      clicked = true;
+      clicked = !directAction;
       request(true);
-      if (!visible) clicked = false;
+      // The open callback can remove ellipsis or unmount the text during this event.
+      if (active && !visible) {
+        clicked = false;
+      }
     }
 
     function handleClick(event: MouseEvent) {
@@ -226,7 +297,9 @@
         dismiss();
       }
       else if (!visible && show) showByClick(event);
-      if (sourceTouch) touched = false;
+      if (active && sourceTouch) {
+        touched = false;
+      }
     }
 
     function handleContextMenu(event: MouseEvent) {
@@ -279,23 +352,36 @@
       else if (sourceTrigger ? supports('hover') : !wanted())
         request(false, getTooltipDelay(leaveDelay));
     };
+    const focus = triggerEvents.forward(handleFocus);
+    const blur = triggerEvents.forward(handleBlur);
+    const click = triggerEvents.forward(handleClick);
+    const contextMenu = triggerEvents.forward(handleContextMenu);
+    const touchStart = triggerEvents.forward(handleTouchStart);
+    const { deliver } = triggerEvents;
+
     element.addEventListener('pointerenter', handleEnter);
     element.addEventListener('pointerleave', handleLeave);
-    element.addEventListener('focusin', handleFocus);
-    element.addEventListener('focusout', handleBlur);
-    element.addEventListener('click', handleClick);
-    element.addEventListener('contextmenu', handleContextMenu);
-    element.addEventListener('touchstart', handleTouchStart);
+    element.addEventListener('focusin', focus);
+    element.addEventListener('focusout', blur);
+    element.addEventListener('click', click);
+    element.addEventListener('contextmenu', contextMenu);
+    element.addEventListener('touchstart', touchStart);
+    element.addEventListener('mouseover', deliver);
+    element.addEventListener('mouseout', deliver);
+    element.addEventListener('mousedown', deliver);
     return () => {
       active = false;
       cancelPending();
       element.removeEventListener('pointerenter', handleEnter);
       element.removeEventListener('pointerleave', handleLeave);
-      element.removeEventListener('focusin', handleFocus);
-      element.removeEventListener('focusout', handleBlur);
-      element.removeEventListener('click', handleClick);
-      element.removeEventListener('contextmenu', handleContextMenu);
-      element.removeEventListener('touchstart', handleTouchStart);
+      element.removeEventListener('focusin', focus);
+      element.removeEventListener('focusout', blur);
+      element.removeEventListener('click', click);
+      element.removeEventListener('contextmenu', contextMenu);
+      element.removeEventListener('touchstart', touchStart);
+      element.removeEventListener('mouseover', deliver);
+      element.removeEventListener('mouseout', deliver);
+      element.removeEventListener('mousedown', deliver);
     };
   }
   let hoverPopup: (value: boolean) => void = () => {};
@@ -304,19 +390,13 @@
 {#if panel.mounted}
   <NoCompactStyle>
     <TooltipPopup title={panel.title} contentAvailable={available} {runtimeStyles}
-      open={visible} anchor={target} describe={target} trigger={target}
+      {observeContainerInputs} {registerContainerRefresh}
+      sourcePortalGeometry open={visible} anchor={target} describe={target} trigger={target}
       {anchorPoint} onViewportChange={clickToHide ? () => dismiss() : undefined}
       color={options.color} prefixCls={options.prefixCls} openClassName={options.openClassName}
-      semanticProps={{
-        ...options,
-        disabled: !enabled,
-        title: isContentRenderer(title) ? title : panel.title,
-        trigger: resolvedTrigger,
-        mouseEnterDelay: enterDelay,
-        mouseLeaveDelay: leaveDelay
-      }}
+      {semanticProps} preparedSemantics={panel.semantics}
       placement={options.placement} arrow={options.arrow} autoAdjustOverflow={options.autoAdjustOverflow}
-      outsideEvents={actionOverrides ? 'mouse' : undefined}
+      {outsideEvents}
       getPopupContainer={options.getPopupContainer}
       onDismiss={reason => dismiss(reason)} onHoverChange={value => hoverPopup(value)} />
   </NoCompactStyle>

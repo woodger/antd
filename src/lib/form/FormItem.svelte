@@ -27,7 +27,7 @@
   import type { ColProps, RowProps } from '../grid/grid.types';
   import { resolveFormWrapperCol } from './form-columns.engine';
   import type {
-    FormFeedbackIcons, FormItemControl, FormItemRenderContext, FormItemShouldUpdate,
+    FormFeedbackIcons, FormItemControl, FormItemRenderContext, FormItemRenderer, FormItemShouldUpdate,
     FormItemTooltip as FormItemTooltipContent, FormItemValueAdapter, FormStyle, FormValidateTrigger
   } from './form.types';
   import type { FormValidateStatus } from './form-error-list.types';
@@ -134,7 +134,7 @@
     children?: Snippet;
     control?: never;
     /** Receives the accepted full store snapshot, including unregistered values. */
-    render: Snippet<[FormItemRenderContext]>;
+    render: Snippet<[FormItemRenderContext]> | FormItemRenderer;
   }
 
   // Share the attributes once so the emitted Svelte Component type can check the snippet union.
@@ -256,6 +256,7 @@
     && typeof label !== 'string' && typeof label !== 'number'
     ? `${id}_label` : undefined);
   let requiredMark = $derived(form?.requiredMark ?? true);
+  const customMark = $derived(typeof requiredMark === 'function' || typeof requiredMark === 'object');
   let tooltipOptions = $derived(resolveFormTooltip(tooltip, form?.tooltip));
   let optionalText = $derived(config.locale.Form?.optional || enUS.Form.optional);
   const errorContent = $derived(hasName ? form?.getFieldMessages(path, 'errors') ?? [] : []);
@@ -650,13 +651,23 @@
       }
     };
   }
+
+  /** Чтение живой модели не должно обходить shouldUpdate и dependencies. */
+  function renderSelectedContent(renderer: FormItemRenderer, snapshot: FormItemRenderContext) {
+    return untrack(() => renderer.render(snapshot));
+  }
 </script>
 
 {#snippet renderControl()}
   {#if control}
     <FormItemControlBinding {control} valueProps={editorProps} onEvent={dispatchControlEvent} />
-  {:else if render}{@render render(renderSnapshot)}
-  {:else}{@render children?.()}{/if}
+  {:else if typeof render === 'function'}
+    {@render render(renderSnapshot)}
+  {:else if render}
+    <RenderContent value={renderSelectedContent(render, renderSnapshot)} />
+  {:else}
+    {@render children?.()}
+  {/if}
 {/snippet}
 
 {#snippet captionWithTooltip()}
@@ -694,15 +705,17 @@
               form?.classNames?.label,
               isRequired && `${componentPrefix}-item-required`,
               requiredMark === false && `${componentPrefix}-item-required-mark-hidden`,
-              (requiredMark === 'optional' || typeof requiredMark === 'function')
+              (requiredMark === 'optional' || customMark)
                 && `${componentPrefix}-item-required-mark-optional`,
               !computedColon && `${componentPrefix}-item-no-colon`
             ]} style={form?.styles?.label}
             title={typeof label === 'string' ? label : undefined} use:focusGroupLabel>
             {#key resetKey}
+              {@const caption = tooltipOptions ? captionWithTooltip : labelContent}
               {#if typeof requiredMark === 'function'}
-                {@render requiredMark(tooltipOptions ? captionWithTooltip : labelContent,
-                  { required: isRequired })}
+                {@render requiredMark(caption, { required: isRequired })}
+              {:else if typeof requiredMark === 'object'}
+                <RenderContent value={requiredMark.render(caption, { required: isRequired })} />
               {:else}
                 {@render captionWithTooltip()}{#if requiredMark === 'optional' && !isRequired}<span {...prefixAttributes} class={`${componentPrefix}-item-optional`}>{optionalText}</span>{/if}
               {/if}

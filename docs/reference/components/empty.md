@@ -90,7 +90,8 @@ undefined on unmount. SSR leaves them unset.
 
 Empty has no component tokens of its own. Theme.components.Empty supports shared
 aliases and algorithms, variable prefix and key, hash, dark, and compact.
-The 15 upstream CSS rules include small, available through class="ant-empty-small".
+The compact class uses the resolved Empty prefix. With the default prefix,
+it is `ant-empty-small`.
 The 55 UMD cases cover classes, slot styles, images, and original colors under
 an explicit upstream theme. Native image=false, inert and ARIA, responsive
 guards, footer wrapping, earlier paint patterns, and focus restoration are

@@ -70,6 +70,11 @@ for (const picker of ['week', 'date'] as const) for (const kind of ['single', 'r
     }
     await input.press('Escape');
 
+    await expect(popup).toHaveCount(0);
+    await expect(input).toHaveValue(malformedText);
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+
+    await page.locator('[data-week-validation-read]').focus();
     await expect(input).toHaveValue(text);
     await expect(input).not.toHaveAttribute('aria-invalid', 'true');
     const after = await read();

@@ -33,9 +33,13 @@ for (const field of ['input', 'textarea', 'password', 'search']) {
     const rejected = page.getByLabel('Rejected draft', { exact: true });
     await expect(bound).toHaveValue('owner draft');
 
-    await bound.fill('accepted');
-    await page.getByRole('button', { name: 'Reset bound draft', exact: true }).click();
+    const reset = page.getByRole('button', { name: 'Reset bound draft', exact: true });
+    await reset.click();
+    await expect(bound).toHaveValue('');
 
+    await bound.fill('accepted');
+    await expect(bound).toHaveValue('accepted');
+    await reset.click();
     await expect(bound).toHaveValue('');
 
     await rejected.fill('rejected');

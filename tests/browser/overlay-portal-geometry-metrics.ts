@@ -1,7 +1,7 @@
 import type { TooltipAlignConfig } from '@woodger/antd';
 
-/** Reads physical boxes and the documented alignment payload from either framework. */
-export function readOverlayPortalGeometry() {
+/** Reads physical boxes and, when requested, the alignment payload from either framework. */
+export function readOverlayPortalGeometry(requireAlignment = true) {
   const anchor = document.querySelector('#geometry-anchor');
   const frame = document.querySelector('#geometry-frame');
   const portal = document.querySelector('#geometry-portal');
@@ -9,7 +9,9 @@ export function readOverlayPortalGeometry() {
   const arrow = popup?.querySelector('.ant-tooltip-arrow, .ant-popover-arrow, .ant-popconfirm-arrow');
   const output = document.querySelector('[aria-label="Overlay alignment"]');
   const placement = popup?.className.match(/\bant-\w+-placement-([a-zA-Z]+)\b/)?.[1] ?? null;
-  if (!anchor || !frame || !portal || !popup || !arrow || !output?.textContent || !popup.offsetWidth) {
+  const alignText = output?.textContent;
+  if (!anchor || !frame || !portal || !popup || !arrow || !popup.offsetWidth
+    || requireAlignment && !alignText) {
     return null;
   }
 
@@ -19,14 +21,15 @@ export function readOverlayPortalGeometry() {
     return [x, y, width, height].map(value => Math.round(value * 100) / 100);
   }
 
-  const alignment: TooltipAlignConfig = JSON.parse(output.textContent);
+  const alignment: TooltipAlignConfig | undefined = alignText ? JSON.parse(alignText) : undefined;
+  const alignmentDetails = alignment && { alignment: {
+    points: alignment.points,
+    offset: alignment.offset,
+    htmlRegion: alignment.htmlRegion
+  } };
   return {
     anchor: measure(anchor), popup: measure(popup), arrow: measure(arrow), placement,
     portaled: portal.contains(popup), scroll: [scrollY, frame.scrollTop],
-    alignment: {
-      points: alignment.points,
-      offset: alignment.offset,
-      htmlRegion: alignment.htmlRegion
-    }
+    ...alignmentDetails
   };
 }

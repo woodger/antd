@@ -161,6 +161,23 @@ test('Dropdown accepts a different renderer on reopening and maintains a connect
   await expect(panel.getByRole('menuitem', { name: 'Next command' })).toBeFocused();
 });
 
+test('Dropdown recreates destroyed content in its custom portal on reopening', async ({ page }) => {
+  await page.goto(fixture + 'portal-destroy');
+  const trigger = page.locator('#trigger');
+  const popup = page.locator('#portal .subject-popup');
+  const editor = popup.getByRole('textbox', { name: 'Editor' });
+
+  await trigger.click();
+  await editor.fill('Old draft');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.subject-popup')).toHaveCount(0);
+
+  await trigger.click();
+
+  await expect(popup).toBeVisible();
+  await expect(editor).toHaveValue('Initial');
+});
+
 test('Dropdown gives a custom editor keyboard focus and closes when Tab leaves the panel', async ({ page }) => {
   await page.goto(fixture + 'standalone');
   const trigger = page.locator('#trigger');

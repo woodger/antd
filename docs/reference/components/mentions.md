@@ -99,6 +99,18 @@ closes. When suggestions are closed, Enter calls `onPressEnter`, then
 field and when the key is canceled in capture. Handlers receive the
 same `KeyboardEvent` with current `defaultPrevented`. Search uses the
 text and caret at `keyup` before calling `onKeyUp` and `onkeyup`.
+Validation uses the initiating `split` and `validateSearch`, and a valid
+query reaches the original `onSearch` even if a key or validation callback
+synchronously replaces the listeners or removes the field. A field that
+stays mounted uses its current options to render the suggestions.
+[Query callback measurements](../../../tests/reference/ant-design-mentions-query-owner-reference.json)
+
+Enter completes the highlighted choice and calls the original listeners
+when `onKeyDown` replaces the suggestions or removes the editor. If the
+editor is removed, Svelte uses the caret position at the start of the key
+event. The React 6.6.8 removal trace repeats the typed `@` at the end of
+the inserted text.
+[React measurements](../../../tests/reference/ant-design-mentions-key-owner-reference.json)
 
 If Enter is canceled by a handler or pressed during IME composition,
 Svelte keeps the list open without selecting. Ant Design 6.6.8 selects
@@ -139,6 +151,18 @@ with a parameter waits for that DOM ref, as in rc-trigger. Without a
 getter, native placement applies. SSR does not call it. The consumer
 provides ShadowRoot styles.
 
+Popup attachments run in the resolved container. A parameterless
+getter can return `body` before the owner mounts the custom host during
+search. When the prefix resolves the custom host, the content is
+mounted there again. A getter that waits for the prefix mounts directly
+in the custom host. [First mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts)
+
+Updating options while suggestions are open resolves their container again.
+If the target changes, the popup is recreated and the textarea keeps its
+value, caret and focus.
+[React 6.6.8 measurements](../../../tests/reference/ant-design-popup-owner-update-observation.json) ·
+[Browser comparison](../../../tests/browser/popup/popup-owner-update.spec.ts)
+
 Custom portals align the menu to the full prefix rectangle. A nearby
 container edge can flip the menu to the opposite side or the other
 edge of the prefix. Container clipping, transforms, zoom and relative
@@ -153,6 +177,15 @@ viewport positioning so the consumer's CSS can control its transform.
 options with their original keys. During loading it contains one
 disabled spinner option. The existing one-argument Snippet calling
 `menu()` remains supported.
+
+Use `{ render(menu, info) { ... } }` to compute the popup contents.
+Return the original `menu` to retain its behavior, or include it among
+strings, numbers, Snippets, and nested arrays. `0` renders as text.
+Returning `null`, `undefined`, a boolean, or an empty string or array
+leaves the popup empty. The textarea still uses the original filtered
+options for keyboard selection. The renderer runs while the popup is
+open, including when the options update, and is deferred during SSR.
+[React measurements](../../../tests/reference/ant-design-mentions-computed-popup-reference.json)
 
 Calling `menu({ options, prefixCls, opened })` overrides the built-in
 list's parameters. `prefixCls` sets the list and item class prefixes.
@@ -185,6 +218,16 @@ open. Moving into an outside field closes them on blur. Closing and
 changing the DOM container recreate `popupRender`. Replacing a getter
 with one returning the same container preserves DOM, state, text,
 focus, and textarea selection.
+
+Mentions resolves the container again when the internal text, measured
+query, or active suggestion changes. An initial rejected edit can update
+the container while the controlled value stays fixed. A repeated edit or
+query follows a host change made by the owner's callback. Keyboard and
+scroll callbacks also resolve any host changes after the owner updates its
+DOM. A stable container preserves the popup draft and scroll position.
+Moving to a different host recreates the list and keeps the textarea,
+its focus, and its selection. [React measurements](../../../tests/reference/ant-design-mentions-request-host-observation.json) ·
+[Browser comparison](../../../tests/browser/mentions/mentions-request-host.spec.ts)
 
 ```svelte
 <script lang="ts">

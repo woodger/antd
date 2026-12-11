@@ -1,0 +1,216 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.js",
+    "repeat": 2,
+    "viewport": {
+      "width": 960,
+      "height": 640
+    },
+    "locale": "en-US",
+    "timeZone": "UTC"
+  },
+  "server": [
+    {
+      "id": "controlled-null",
+      "editor": "input",
+      "value": "",
+      "expanded": "false"
+    },
+    {
+      "id": "uncontrolled-seed",
+      "editor": "input",
+      "value": "stored default",
+      "expanded": "false"
+    },
+    {
+      "id": "uncontrolled-null",
+      "editor": "input",
+      "value": "",
+      "expanded": "false"
+    },
+    {
+      "id": "controlled-text",
+      "editor": "input",
+      "value": "seed",
+      "expanded": "false"
+    },
+    {
+      "id": "controlled-null",
+      "editor": "textarea",
+      "value": "",
+      "expanded": "false"
+    },
+    {
+      "id": "uncontrolled-seed",
+      "editor": "textarea",
+      "value": "stored default",
+      "expanded": "false"
+    },
+    {
+      "id": "uncontrolled-null",
+      "editor": "textarea",
+      "value": "",
+      "expanded": "false"
+    },
+    {
+      "id": "controlled-text",
+      "editor": "textarea",
+      "value": "seed",
+      "expanded": "false"
+    }
+  ],
+  "browser": [
+    {
+      "step": "initial",
+      "sameEditor": true,
+      "value": "",
+      "selection": [
+        0,
+        0
+      ],
+      "focused": false,
+      "expanded": "false",
+      "events": []
+    },
+    {
+      "step": "type al",
+      "sameEditor": true,
+      "value": "",
+      "selection": [
+        0,
+        0
+      ],
+      "focused": true,
+      "expanded": "true",
+      "events": [
+        [
+          "change",
+          "al",
+          null
+        ],
+        [
+          "search",
+          "al"
+        ],
+        [
+          "open",
+          true
+        ]
+      ]
+    },
+    {
+      "step": "owner seed",
+      "sameEditor": true,
+      "value": "seed",
+      "selection": [
+        4,
+        4
+      ],
+      "focused": true,
+      "expanded": "true",
+      "events": []
+    },
+    {
+      "step": "owner null",
+      "sameEditor": true,
+      "value": "",
+      "selection": [
+        0,
+        0
+      ],
+      "focused": true,
+      "expanded": "true",
+      "events": []
+    },
+    {
+      "step": "type beta",
+      "sameEditor": true,
+      "value": "",
+      "selection": [
+        0,
+        0
+      ],
+      "focused": true,
+      "expanded": "true",
+      "events": [
+        [
+          "change",
+          "beta",
+          "beta"
+        ],
+        [
+          "search",
+          "beta"
+        ]
+      ]
+    },
+    {
+      "step": "select beta",
+      "sameEditor": true,
+      "value": "",
+      "selection": [
+        0,
+        0
+      ],
+      "focused": true,
+      "expanded": "false",
+      "events": [
+        [
+          "change",
+          "beta",
+          "beta"
+        ],
+        [
+          "select",
+          "beta",
+          "beta"
+        ],
+        [
+          "open",
+          false
+        ]
+      ]
+    },
+    {
+      "step": "release",
+      "sameEditor": true,
+      "value": "",
+      "selection": [
+        0,
+        0
+      ],
+      "focused": true,
+      "expanded": "false",
+      "events": []
+    },
+    {
+      "step": "type new",
+      "sameEditor": true,
+      "value": "new",
+      "selection": [
+        3,
+        3
+      ],
+      "focused": true,
+      "expanded": "true",
+      "events": [
+        [
+          "change",
+          "new",
+          null
+        ],
+        [
+          "search",
+          "new"
+        ],
+        [
+          "open",
+          true
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 900,
+      "height": 700
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "hover-cycle": [
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "trigger",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "inside",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "outside",
+        "requests": [
+          true,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "trigger",
+        "requests": [
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "trigger",
+        "requests": [
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    ],
+    "hover-native-button": [
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "body",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": [
+          true,
+          false
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "outside",
+        "requests": [
+          true,
+          false
+        ]
+      }
+    ],
+    "hover-rejected-open": [
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": false,
+        "focus": "trigger",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "trigger",
+        "requests": [
+          true,
+          true
+        ]
+      }
+    ],
+    "hover-rejected-close": [
+      {
+        "visible": true,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "trigger",
+        "requests": [
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "inside",
+        "requests": [
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "outside",
+        "requests": [
+          false,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "trigger",
+        "requests": [
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "hover-pending": [
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "trigger",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "trigger",
+        "requests": [
+          true
+        ]
+      }
+    ],
+    "hover-zero-delay": [
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": false,
+        "focus": "trigger",
+        "requests": [
+          true,
+          false
+        ]
+      }
+    ],
+    "hover-real-mouse": [
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "trigger",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "trigger",
+        "requests": [
+          true,
+          false
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "trigger",
+        "requests": [
+          true,
+          false
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "trigger",
+        "requests": [
+          true,
+          false
+        ]
+      }
+    ],
+    "hover-disabled": [
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": false,
+        "focus": "outside",
+        "requests": []
+      }
+    ],
+    "click-cycle": [
+      {
+        "visible": false,
+        "focus": "body",
+        "requests": []
+      },
+      {
+        "visible": true,
+        "focus": "trigger",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "inside",
+        "requests": [
+          true
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "outside",
+        "requests": [
+          true,
+          false
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "trigger",
+        "requests": [
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "trigger",
+        "requests": [
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    ]
+  }
+}

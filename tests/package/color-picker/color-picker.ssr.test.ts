@@ -1,6 +1,10 @@
 import { render } from 'svelte/server';
-import { describe, it, expect, vi } from 'vitest';
-import { ColorPicker, InputNumber, type ColorPickerProps, type Color } from '@woodger/antd';
+import type { Snippet } from 'svelte';
+import { describe, it, expect, expectTypeOf, vi } from 'vitest';
+import {
+  ColorPicker, InputNumber, type ColorPickerPanelRender, type ColorPickerProps,
+  type ColorPickerTextRender, type Color
+} from '@woodger/antd';
 import ColorPickerFixture from './ColorPickerFixture.svelte';
 
 describe('ColorPicker public package', () => {
@@ -12,6 +16,35 @@ describe('ColorPicker public package', () => {
     expect(body).toContain('#1677FF');
     expect(body).toContain('background:rgb(22,119,255)');
     expect(body).not.toContain('type="hidden"');
+  });
+
+  it('renders value-producing descriptions and reordered controls in SSR', () => {
+    const showText: ColorPickerTextRender = {
+      render(color) {
+        expectTypeOf(color).toEqualTypeOf<Color>();
+        return ['Shade ', [color.toHexString(), ' / ', 0, false]];
+      }
+    };
+    const panelRender: ColorPickerPanelRender = {
+      render(original, { components: { Picker, Presets } }) {
+        expectTypeOf(original).toEqualTypeOf<Snippet>();
+        return ['Custom palette ', [Presets, Picker], 0];
+      }
+    };
+
+    const body = render(ColorPicker, {
+      props: {
+        open: true, defaultValue: '#ff5500', showText, panelRender,
+        presets: [{ label: 'Author colors', colors: ['#ff5500'] }]
+      }
+    }).body.replace(/<!--.*?-->/g, '');
+
+    expect(body).toContain('Shade #ff5500 / 0');
+    expect(body).toContain('Custom palette ');
+    expect(body).toContain('Author colors');
+    expect(body).toContain('aria-label="Hex color"');
+    expect(body.indexOf('Author colors')).toBeLessThan(body.indexOf('aria-label="Hex color"'));
+    expect(body).not.toContain('ant-color-picker-inner-content');
   });
 
   it.each([null, '', []])('renders a cleared value without a numeric input adapter (%j)', value => {

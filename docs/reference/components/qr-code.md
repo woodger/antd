@@ -1,7 +1,7 @@
 # QRCode
 
 QRCode renders a code on canvas or in SVG and supports loading and error states.
-[Props, status snippet, and semantic configuration](../../../src/lib/qr-code/qrcode.types.ts)
+[Props, status renderers, and semantic configuration](../../../src/lib/qr-code/qrcode.types.ts)
 
 ```svelte
 <script lang="ts">
@@ -47,9 +47,13 @@ Status active shows the drawing without a cover. Expired shows a message and
 refresh, loading uses Spin, and scanned shows confirmation text. The owner
 updates status after onRefresh. The button uses current Button, configuration,
 and disabled rules, keeps native type=button, and bubbles its click to the
-root. StatusRender receives status, locale, and onRefresh and replaces the
-entire cover contents, including an empty result. Locale.qrcode merges field
-by field. Russian and English labels come from the pinned Ant Design dictionaries.
+root. `statusRender` accepts a Snippet or `{ render(info) { ... } }`.
+Both receive the inactive status, resolved locale, and current `onRefresh`.
+The computed renderer can return strings, numbers, Snippets, and nested
+arrays. `0` renders as text and an empty result leaves an empty cover.
+`Locale.qrcode` merges field by field. Russian and English labels come
+from the pinned Ant Design dictionaries.
+[React measurements](../../../tests/reference/ant-design-qrcode-computed-status-reference.json)
 
 The default refresh glyph uses the nearest `ConfigProvider.iconPrefixCls`.
 Changing the namespace keeps the focused button and the canvas or SVG drawing

@@ -1,0 +1,257 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 940,
+      "height": 640
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "ssr": [
+    {"mode":"undefined","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":0,"arrows":0,"authoredTag":null,"hasOriginalClass":false,"hasArrowClass":false,"hasPlainContent":false}},
+    {"mode":"null","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":0,"arrows":0,"authoredTag":null,"hasOriginalClass":false,"hasArrowClass":false,"hasPlainContent":false}},
+    {"mode":"false","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":0,"arrows":0,"authoredTag":null,"hasOriginalClass":false,"hasArrowClass":false,"hasPlainContent":false}},
+    {"mode":"zero","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":0,"arrows":0,"authoredTag":null,"hasOriginalClass":false,"hasArrowClass":false,"hasPlainContent":false}},
+    {"mode":"empty-text","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":0,"arrows":0,"authoredTag":null,"hasOriginalClass":false,"hasArrowClass":false,"hasPlainContent":false}},
+    {"mode":"true","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":1,"arrows":0,"authoredTag":null,"hasOriginalClass":false,"hasArrowClass":false,"hasPlainContent":false}},
+    {"mode":"empty-array","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":1,"arrows":0,"authoredTag":null,"hasOriginalClass":false,"hasArrowClass":false,"hasPlainContent":false}},
+    {"mode":"text","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":1,"arrows":0,"authoredTag":null,"hasOriginalClass":false,"hasArrowClass":false,"hasPlainContent":true}},
+    {"mode":"nested","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":1,"arrows":0,"authoredTag":null,"hasOriginalClass":false,"hasArrowClass":false,"hasPlainContent":true}},
+    {"mode":"em","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":1,"arrows":1,"authoredTag":"em","hasOriginalClass":true,"hasArrowClass":true,"hasPlainContent":false}},
+    {"mode":"svg","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":1,"arrows":1,"authoredTag":"svg","hasOriginalClass":true,"hasArrowClass":true,"hasPlainContent":false}},
+    {"mode":"img","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":1,"arrows":1,"authoredTag":"img","hasOriginalClass":true,"hasArrowClass":true,"hasPlainContent":false}},
+    {"mode":"button","calls":[["a","Alpha",true,"icon",null,"sample-collapse","function"],["b","Beta",false,null,false,"sample-collapse","function"]],"view":{"wrappers":1,"arrows":1,"authoredTag":"button","hasOriginalClass":true,"hasArrowClass":true,"hasPlainContent":false}}
+  ],
+  "browser": {
+    "frames": [
+      {
+        "phase": "inherited",
+        "prefix": "sample-collapse",
+        "wrapper": true,
+        "hiddenWrapper": false,
+        "glyph": {
+          "tag": "em",
+          "namespace": "http://www.w3.org/1999/xhtml",
+          "marker": "context",
+          "name": null,
+          "styled": true,
+          "text": "Closed",
+          "viewBox": null,
+          "disabled": null
+        },
+        "open": false,
+        "events": []
+      },
+      {
+        "phase": "expanded",
+        "prefix": "sample-collapse",
+        "wrapper": true,
+        "hiddenWrapper": false,
+        "glyph": {
+          "tag": "em",
+          "namespace": "http://www.w3.org/1999/xhtml",
+          "marker": "context",
+          "name": null,
+          "styled": true,
+          "text": "Open",
+          "viewBox": null,
+          "disabled": null
+        },
+        "open": true,
+        "events": [
+          "change:details",
+          "item:details"
+        ]
+      },
+      {
+        "phase": "svg",
+        "prefix": "sample-collapse",
+        "wrapper": true,
+        "hiddenWrapper": false,
+        "glyph": {
+          "tag": "svg",
+          "namespace": "http://www.w3.org/2000/svg",
+          "marker": "svg",
+          "name": "Open",
+          "styled": true,
+          "text": "",
+          "viewBox": "0 0 12 12",
+          "disabled": null
+        },
+        "open": true,
+        "events": [
+          "change:details",
+          "item:details"
+        ]
+      },
+      {
+        "phase": "prefix",
+        "prefix": "changed-collapse",
+        "wrapper": true,
+        "hiddenWrapper": false,
+        "glyph": {
+          "tag": "svg",
+          "namespace": "http://www.w3.org/2000/svg",
+          "marker": "svg",
+          "name": "Open",
+          "styled": true,
+          "text": "",
+          "viewBox": "0 0 12 12",
+          "disabled": null
+        },
+        "open": true,
+        "events": [
+          "change:details",
+          "item:details"
+        ]
+      },
+      {
+        "phase": "authored-click",
+        "prefix": "changed-collapse",
+        "wrapper": true,
+        "hiddenWrapper": false,
+        "glyph": {
+          "tag": "button",
+          "namespace": "http://www.w3.org/1999/xhtml",
+          "marker": "button",
+          "name": "Authored arrow",
+          "styled": true,
+          "text": "Closed",
+          "viewBox": null,
+          "disabled": false
+        },
+        "open": false,
+        "events": [
+          "change:details",
+          "item:details",
+          "author:BUTTON",
+          "change:",
+          "item:details"
+        ]
+      },
+      {
+        "phase": "stopped-click",
+        "prefix": "changed-collapse",
+        "wrapper": true,
+        "hiddenWrapper": false,
+        "glyph": {
+          "tag": "button",
+          "namespace": "http://www.w3.org/1999/xhtml",
+          "marker": "button",
+          "name": "Authored arrow",
+          "styled": true,
+          "text": "Closed",
+          "viewBox": null,
+          "disabled": false
+        },
+        "open": false,
+        "events": [
+          "change:details",
+          "item:details",
+          "author:BUTTON",
+          "change:",
+          "item:details",
+          "author:BUTTON"
+        ]
+      },
+      {
+        "phase": "disabled-icon",
+        "prefix": "changed-collapse",
+        "wrapper": true,
+        "hiddenWrapper": false,
+        "glyph": {
+          "tag": "button",
+          "namespace": "http://www.w3.org/1999/xhtml",
+          "marker": "button",
+          "name": "Authored arrow",
+          "styled": true,
+          "text": "Open",
+          "viewBox": null,
+          "disabled": true
+        },
+        "open": true,
+        "events": [
+          "change:details",
+          "item:details",
+          "author:BUTTON",
+          "change:",
+          "item:details",
+          "author:BUTTON",
+          "change:details",
+          "item:details"
+        ]
+      },
+      {
+        "phase": "zero",
+        "prefix": "changed-collapse",
+        "wrapper": false,
+        "hiddenWrapper": false,
+        "glyph": null,
+        "open": true,
+        "events": [
+          "change:details",
+          "item:details",
+          "author:BUTTON",
+          "change:",
+          "item:details",
+          "author:BUTTON",
+          "change:details",
+          "item:details"
+        ]
+      },
+      {
+        "phase": "empty-array",
+        "prefix": "changed-collapse",
+        "wrapper": true,
+        "hiddenWrapper": false,
+        "glyph": null,
+        "open": true,
+        "events": [
+          "change:details",
+          "item:details",
+          "author:BUTTON",
+          "change:",
+          "item:details",
+          "author:BUTTON",
+          "change:details",
+          "item:details"
+        ]
+      }
+    ],
+    "enterEvents": [
+      "change:",
+      "item:details",
+      "author:BUTTON",
+      "change:details",
+      "item:details"
+    ]
+  }
+}

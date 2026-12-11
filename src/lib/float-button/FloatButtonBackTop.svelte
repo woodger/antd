@@ -7,6 +7,7 @@
   import { createBackTopRuntime } from './float-button-back-top.dom';
   import { createFloatButtonMotion } from './float-button-motion.dom';
   import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
+  import { useDesignTokenContext } from '../theme/theme-context.svelte';
   import type { FloatButtonBackTopProps } from './float-button.types';
   let {
     target,
@@ -23,6 +24,7 @@
     ...rest
   }: FloatButtonBackTopProps = $props();
   const config = useConfig();
+  const designTokens = useDesignTokenContext();
   const group = useFloatButton();
   let prefixCls = $derived(customizePrefixCls === undefined && group?.prefixCls
     ? group.prefixCls : config.getPrefixCls('float-btn', customizePrefixCls));
@@ -51,7 +53,6 @@
     };
   });
   $effect(() => {
-    getTarget();
     runtime?.configure({ getTarget, visibilityHeight, showProgress });
   });
   $effect(() => {
@@ -73,7 +74,7 @@
   });
   $effect(() => {
     if (motion) {
-      motion.sync(visible);
+      motion.sync(visible, designTokens.state.token.motion !== false);
       motionState = visible;
     }
   });

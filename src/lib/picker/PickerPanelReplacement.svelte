@@ -1,5 +1,6 @@
 <script lang="ts" generics="DateType extends object">
   // Gives the custom panel the same cell renderer and navigation icons.
+  import RenderContent from '../RenderContent.svelte';
   import type { DatePickerPanel, DatePickerPanelContext } from './picker-components.types';
   import type { DatePickerProps } from './date-picker.types';
   import type { TimePickerProps } from './time-picker.types';
@@ -17,10 +18,14 @@
   value: Parameters<DatePickerPanelContext<DateType>['cellRender']>[0],
   info: Parameters<DatePickerPanelContext<DateType>['cellRender']>[1]
 )}
-  {#if dateCell}
+  {#if typeof dateCell === 'function'}
     {@render dateCell(value, info)}
+  {:else if dateCell}
+    <RenderContent value={dateCell.render(value, info)} />
   {:else if timeCell && typeof value !== 'object' && info.type === 'time' && info.subType}
-    {@render timeCell(value, { ...info, type: 'time', subType: info.subType })}
+    {@const timeInfo = { ...info, type: 'time' as const, subType: info.subType }}
+    {#if typeof timeCell === 'function'}{@render timeCell(value, timeInfo)}
+    {:else}<RenderContent value={timeCell.render(value, timeInfo)} />{/if}
   {:else}
     {@render info.originNode()}
   {/if}

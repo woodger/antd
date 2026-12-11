@@ -22,7 +22,9 @@
   import type { SelectOptionListItem, SelectOptionListRenderInfo } from './select-option-list.types';
   import { createSelectActive } from './select-active.model.svelte';
   import { dismissSelectEditorEscape, selectPlatformKeyOffset } from './select-keyboard.dom';
-  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
+    from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
@@ -75,20 +77,28 @@
     SelectStyle
   } from './select.types';
   import { getSelectTagText } from './select-tag-text.engine';
-  import { resolveSelectTagView } from './select-tag-render.engine';
+  import {
+    getSelectTagPlaceholderTitle, isSelectTagPlaceholderProducer, resolveSelectTagView
+  } from './select-tag-render.engine';
   import { getSelectTagOptions } from './select-tags.engine';
   import { getSelectTagOverflow } from './select-tag-overflow.engine';
   import { connectSelectTagOverflow, measureSelectInput, measureSelectSourceInput } from './select-tag-overflow.dom';
   import { connectTreeSelectComponentOverflow } from '../tree-select/tree-select-component-overflow.dom';
   import type { TreeSelectComponentOverflowLayout } from '../tree-select/tree-select-component-overflow.engine';
-  import { resolveSelectTokenOptions, splitSelectTokens } from './select-token.engine';
+  import {
+    captureSelectEditorPaste, readSelectEditorText, resolveSelectTokenOptions,
+    selectUsesNewlineTokens, splitSelectTokens, type SelectEditorPaste
+  } from './select-token.engine';
   import SelectComponent from './SelectComponent.svelte';
   import { clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration } from './select-components-hydration.dom';
   import type { SelectRootRegistration, SelectInputRegistration } from './select-components.types';
   import { mergeSelectComponentAttributes, focusSelectComponent, blurSelectComponent, selectComponentNativeElement, selectComponentInputElement } from './select-components.engine';
   import { treeSelectNativeKeyCancelled } from '../tree-select/tree-select-components.engine';
   import SelectIcon from './SelectIcon.svelte';
-  import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectRemoveIcon, resolveSelectClear } from './select-icons.engine';
+  import {
+    resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectRemoveIcon, resolveSelectClear,
+    selectRemoveFallbackClass
+  } from './select-icons.engine';
   import { selectIconAttribute } from './select-icon-attribute.engine';
   import { connectSelectMouseBoundary } from './select-mouse-boundary.dom';
   import { connectSelectPopupPress, hasSelectOwnedFocus } from './select-popup-boundary.dom';
@@ -234,6 +244,7 @@
   const initialDefault = untrack(
     () => Array.isArray(defaultValue) ? [...defaultValue] : defaultValue
   );
+  const initialMultiple = untrack(() => mode === 'multiple' || mode === 'tags');
   let useDefault = $state(true);
   let internalOpen = $state(untrack(() => defaultOpen ?? false));
   let isOpen = $derived(providedOpen ?? internalOpen);
@@ -270,7 +281,7 @@
     labelInValue, optionLabelProp, labelRender,
     selectValueDrafts(
       value !== undefined ? value : initialDefault,
-      mode === 'multiple' || mode === 'tags'
+      initialMultiple
     )
   )));
   let activeIndex = $state(-1);
@@ -360,21 +371,31 @@
   const searchKeyLock = createSelectSearchKeyLock();
   let mouseActivated = false;
   let forwardedSelectorClick: { openBeforeFocus: boolean | undefined; event?: MouseEvent } | undefined;
-  let pastedText: string | undefined;
+  let editorPaste: SelectEditorPaste | undefined;
   let controlId = $derived(id ?? field?.id ?? `ant-select-${generatedId}`);
   let tagMode = $derived(mode === 'tags');
   let multiple = $derived(mode === 'multiple' || tagMode);
-  // A repeated parent spread can reset the local bindable shadow without a new owner value.
-  // Preserve only selected raw keys. Ordinary labels stay live.
-  let selectedValue = $derived(value !== undefined ? value : useDefault ? initialDefault
-    : providedValue === undefined && uncontrolledLabels
-      ? multiple ? uncontrolledLabels.map(item => item.value) : uncontrolledLabels[0]?.value
-      : undefined);
   let canSearch = $derived(tagMode || (typeof mergedShowSearch === 'object' ? true : mergedShowSearch ?? multiple));
   // Readonly excludes the input from native validation. required in multiple mode blocks input through beforeinput.
   let isReadOnly = $derived(!canSearch && (!multiple || !attributes.required));
   let intrinsicWidth = $derived(_autoWidth && !multiple && isReadOnly);
-  let localDrafts = $derived(selectValueDrafts(selectedValue, multiple));
+  // Переданный value определяет выбор. Запись в bindable передаёт запрос владельцу.
+  let effectiveValue = $derived(providedValue === undefined ? value : providedValue);
+  let localDrafts = $derived.by(() => {
+    // Owner values follow the current mode. Local values keep the shape from the last selection.
+    const current = effectiveValue;
+    if (current !== undefined) {
+      const arrayValue = providedValue === undefined ? Array.isArray(current) : multiple;
+      return selectValueDrafts(current, arrayValue);
+    }
+    if (useDefault) {
+      return selectValueDrafts(initialDefault, initialMultiple);
+    }
+
+    // A repeated parent spread can reset the bindable shadow. Keep raw keys so labels stay live.
+    const saved = uncontrolledLabels?.map(item => item.value);
+    return selectValueDrafts(saved, true);
+  });
   let labelFeatures = $derived(hasSelectLabelFeatures(
     labelInValue,
     optionLabelProp,
@@ -382,7 +403,7 @@
     localDrafts,
     internalLabels
   ));
-  let valueDrafts = $derived(value === undefined && providedValue === undefined && uncontrolledLabels
+  let valueDrafts = $derived(effectiveValue === undefined && uncontrolledLabels
     && (labelFeatures || labelFeaturesUsed) ? uncontrolledLabels : localDrafts);
   let selectedRaw = $derived(multiple ? undefined : selectValueRaw<RawValue>(valueDrafts[0]));
   let selectedValues = $derived(multiple ? valueDrafts.map(item => selectValueRaw<RawValue>(item)!) : []);
@@ -424,14 +445,9 @@
   let tagPlaceholder = $derived(maxTagPlaceholder as SelectTagPlaceholder<RawValue> | undefined);
   let renderTag = $derived(tagRender as SelectTagRender<RawValue> | undefined);
   let tagView = $derived(resolveSelectTagView(
-    renderedTags, renderTag,
-    typeof tagPlaceholder === 'function' ? restLabel : tagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`,
-    tags.length > 0
+    renderedTags, renderTag, resolveTagPlaceholder, tags.length > 0
   ));
-  let tagPlaceholderTitle = $derived(tagPlaceholder == null
-    ? `+ ${tagOverflow.omitted.length} ...`
-    : typeof tagPlaceholder === 'string' || typeof tagPlaceholder === 'number'
-      ? String(tagPlaceholder) : undefined);
+  let tagPlaceholderTitle = $derived(getSelectTagPlaceholderTitle(tagView.label));
   let filterConfig = $derived({
     filterOption: filter,
     optionFilterProp: searchConfig.optionFilterProp === '' ? [''] : searchConfig.optionFilterProp
@@ -483,6 +499,24 @@
     const row = selectionData.display.find(display => display.value === item.value);
     displayValue.disabled = row?.disabled;
     return displayValue;
+  }
+
+  /** Uses the initial rc-overflow boundary until the responsive width has been measured. */
+  function resolveTagPlaceholder(): RenderEmptyContent {
+    if (typeof tagPlaceholder === 'function') {
+      return restLabel;
+    }
+    if (!isSelectTagPlaceholderProducer(tagPlaceholder)) {
+      return tagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`;
+    }
+
+    const pendingLayout = responsiveTags && responsiveCount === Number.POSITIVE_INFINITY;
+    const start = componentResponsive ? componentOverflow?.omittedStart ?? 1
+      : pendingLayout ? 1 : tagOverflow.visible.length;
+    const omitted = tags.slice(start).map(({ label, value, disabled, title }) => ({
+      label, value, key: value, disabled, title
+    }));
+    return tagPlaceholder.render(omitted);
   }
 
   function nativeTitle(title: unknown) {
@@ -651,7 +685,7 @@
   const popupMotion = createPopupCssMotion({
     get visible() { return expanded; },
     get name() { return popupName; },
-    get enabled() { return tokens.token.motion; },
+    get enabled() { return tokens.token.motion !== false; },
     get hidden() { return !shown; },
     get alignment() { return popupAlignment; }
   });
@@ -683,9 +717,9 @@
   $effect(() => { committedBlurState = readBlurState(); });
   // Setting disabled can synchronously blur before post-commit snapshots update.
   // Keep this new-input phase current before DOM writes, without reading paused deriveds.
-  let componentInputBlurDisabled = untrack(() => resolvedDisabled);
+  let editorBlurDisabled = untrack(() => resolvedDisabled);
   $effect.pre(() => {
-    if (inputSlot) componentInputBlurDisabled = resolvedDisabled;
+    editorBlurDisabled = resolvedDisabled;
   });
   let popupVisited = $state(false);
   $effect(() => { if (expanded && popupRender && list) popupVisited = true; });
@@ -774,7 +808,17 @@
     getPopupContainer: popupContainerGetter,
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: [anchorWidthVariable]
-  }));
+  }), () => {
+    void providedValue;
+    // Снимок запроса выбора меняется и при фиксированном value.
+    void internalLabels;
+    void search;
+    void internalSearch;
+    if (expanded) void activeIndex;
+    else if (popupPresent) void internalOpen;
+    Object.values(componentProps);
+  });
+  const popupPortalAttributes = portal.prepareAttributes();
 
   $effect(() => {
     if (!popupVisible || !list || !reference) {
@@ -811,8 +855,10 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => expanded); },
-      // With a press listener, cancel native focus on mousedown so the browser still emits it.
-      preserveFocus: event => event.target !== popup && !onMouseDown && preservesPopupFocus(event),
+      get outsideEvents() { return rootSlot ? 'mouse' : 'mousedown'; },
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => Boolean(rootSlot && isPopupFocusWithin(popup, target)),
+      preserveFocus: false,
       anchorWidthVariable,
       getAnchorWidth: () => source.width,
       getPosition: (anchorRect, popupRect, viewport) => {
@@ -827,7 +873,8 @@
       onPlacement: () => {},
       onVisibilityChange: next => { shown = next; },
       onDismiss: reason => {
-        if (reason === 'outside' && customPopup) {
+        if (reason === 'outside') {
+          // Если нажатие переводит фокус, закрытие выполнит путь blur.
           scheduleComponentClose(false, true);
         }
         else if (rootSlot || inputSlot) {
@@ -894,7 +941,7 @@
     () => {
       const callback = onActive as ((value: RawValue | null) => void) | undefined;
       return callback ? value => {
-        if (!customPopup || menuElement?.isConnected) callback(value);
+        if (!customPopup || menuElement?.isConnected) portal.notifyOwner(() => callback(value));
       } : undefined;
     }
   );
@@ -902,6 +949,23 @@
   let lastListLength = -1;
   let lastListSearch: string | undefined;
   let openingKeyboardActivation: { index: number } | undefined;
+  let previousControlledSearch = untrack(() => controlledSearch);
+
+  // Releasing the controlled query discards drafts before the editor and list render.
+  $effect.pre(() => {
+    const next = controlledSearch;
+    if (next === previousControlledSearch) {
+      return;
+    }
+
+    // An empty owner can discard a draft while keeping the same effective query.
+    const releasingEmptyQuery = next === undefined && previousControlledSearch === '';
+    if (releasingEmptyQuery && untrack(() => internalSearch) !== '') {
+      lastListSearch = undefined;
+    }
+    previousControlledSearch = next;
+    internalSearch = next ?? '';
+  });
 
   // Upstream retains OptionList after its first open. Conditional native DOM does not reset activation.
   $effect(() => {
@@ -912,6 +976,8 @@
     }
     const rows = optionList.items;
     const query = search;
+    // A released empty query can invalidate activation with the same text.
+    void controlledSearch;
     if (!listVisited && !visible) {
       return;
     }
@@ -1027,17 +1093,19 @@
     focused = false;
     resetEditorKeyState();
     const state = committedBlurState;
-    const disabled = state.componentInput ? componentInputBlurDisabled : state.disabled;
+    const disabled = editorBlurDisabled;
     finishEditorBlurQuery(state);
     if (state.expanded && !disabled && popupPress?.pressRegion(list) !== 'content'
       && !(event.relatedTarget instanceof Node && list?.contains(event.relatedTarget))) {
       scheduleComponentClose(true);
     }
-    if (!state.componentInput || !disabled) field?.onBlur();
-    if (!disabled) committedPublicBlur?.(event);
+    if (!disabled) {
+      field?.onBlur();
+      committedPublicBlur?.(event);
+    }
   }
   function componentPublicBlur(event: FocusEvent) {
-    if (!componentDestroyed && !committedBlurState.disabled && !isPopupEvent(event)) {
+    if (!componentDestroyed && !editorBlurDisabled && !isPopupEvent(event)) {
       committedPublicBlur?.(event);
     }
   }
@@ -1317,6 +1385,18 @@
     return { attributes: merged, register: registerInput };
   }
 
+  /** Публикует привязку перед обработчиком и сверяет контейнер при отказе владельца. */
+  function publishOpen(next: boolean, requested: boolean, notify: typeof onOpenChange) {
+    function apply() {
+      internalOpen = next;
+      open = next;
+      if (requested) notify?.(next);
+    }
+
+    if (requested && !componentDestroyed) portal.notifyVisibilityOwner(next, apply);
+    else apply();
+  }
+
   function setOpen(next: boolean, fromBlur = false, previousOpen?: boolean) {
     cancelComponentClose();
     if (next) {
@@ -1330,9 +1410,8 @@
       if (next && state.disabled) {
         return;
       }
-      internalOpen = next;
-      open = next;
-      if (state.expanded !== next) committedOpenChange?.(next);
+      const requested = state.expanded !== next;
+      publishOpen(next, requested, committedOpenChange);
       if (!next && state.clearInternalSearch) {
         if (state.componentInput) {
           clearComponentSearchAfterClose();
@@ -1341,7 +1420,7 @@
           internalSearch = '';
         }
       }
-      if (!next && state.expanded !== next && !clearingSelection) state.clearSearch?.('');
+      if (!next && requested && !clearingSelection) state.clearSearch?.('');
       return;
     }
     if (next && resolvedDisabled) {
@@ -1354,9 +1433,7 @@
       ? searchCallback : undefined;
     const clearInternalSearch = !next && !tagMode && (!multiple || autoClearSearch);
     const notifyOpen = notify ? onOpenChange : undefined;
-    internalOpen = next;
-    open = next;
-    notifyOpen?.(next);
+    publishOpen(next, notify, notifyOpen);
     if (componentDestroyed) {
       clearContextSearch?.('');
       return;
@@ -1469,8 +1546,10 @@
       return copySelectData(data);
     }) : undefined;
 
-    useDefault = false;
-    rememberSelection(labeled, state.dataMaps.valueOptions);
+    if (!componentDestroyed) {
+      useDefault = false;
+      rememberSelection(labeled, state.dataMaps.valueOptions);
+    }
     // TypeScript cannot narrow the generic Mode or LabelInValue through a runtime check.
     value = output as typeof value;
     const notifyValue = started ? started.onValueChange : onValueChange as ((value: unknown) => void) | undefined;
@@ -1561,6 +1640,9 @@
     const notifyChange = onChange as
       ((value: typeof cleared, options: typeof cleared) => void) | undefined;
     const notifySearch = clearQuery && search ? searchCallback : undefined;
+    const separators = tokenSeparators;
+    const notifyTokenizer = wasMultiple && clearQuery && typeof separators === 'function'
+      ? separators : undefined;
     const previousCloseRevision = closeRequestRevision;
 
     // An owner can remove the focused editor. Blur can close it without submitting its draft.
@@ -1584,10 +1666,12 @@
       }
 
       if (clearQuery) {
+        // The separator can observe the empty query. Clear discards its returned tokens.
+        notifyTokenizer?.('');
         if (!componentDestroyed) internalSearch = '';
         notifySearch?.('');
       }
-      if (!wasMultiple) finishSingleClear(previousCloseRevision);
+      if (!wasMultiple) finishSelectionClose(previousCloseRevision);
     }
     finally {
       clearingSelection = previousClear;
@@ -1606,7 +1690,7 @@
     }
   }
 
-  function finishSingleClear(previousCloseRevision: number) {
+  function finishSelectionClose(previousCloseRevision: number) {
     if (!componentDestroyed) {
       setOpen(false);
       return;
@@ -1658,7 +1742,7 @@
   }
 
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (onMouseDown && preservesPopupFocus(event)) event.preventDefault();
+    if (preservesPopupFocus(event)) event.preventDefault();
   }
 
   function popupMouseDown(event: MouseEvent) {
@@ -1764,7 +1848,7 @@
     usesCustomComponent,
     restoreEditorFocus
   }: SelectionChoice) {
-    const changed = chosenValue !== selectedRaw;
+    const changed = chosenValue !== selectedRaw || valueDrafts.length > 1;
     const callback = onChange as
       ((value: unknown, option: OptionSnapshot | undefined) => void) | undefined;
     const rawOption = chosenValue === undefined ? undefined : copySelectData(data);
@@ -1784,12 +1868,13 @@
       optionLabelProp
     );
     const output = selectValueOutput(labeled, false, Boolean(labelInValue));
-    const keepSupplied = !changed && keepSelectSuppliedValue(value, providedValue, chosenValue);
+    const currentValue = effectiveValue;
+    const keepSupplied = !changed && keepSelectSuppliedValue(currentValue, providedValue, chosenValue);
     if (!keepSupplied) {
       rememberSelection(labeled);
       value = output as typeof value;
     }
-    (onValueChange as ((value: unknown) => void) | undefined)?.(keepSupplied ? value : output);
+    (onValueChange as ((value: unknown) => void) | undefined)?.(keepSupplied ? currentValue : output);
     if (changed) {
       callback?.(output, rawOption);
     }
@@ -1917,15 +2002,17 @@
         return;
       }
 
+      const initialArray = Array.isArray(initialDefault) ? initialDefault : undefined;
+      const resetValues = initialMultiple ? initialArray ?? [] : selectValueDrafts(initialDefault, false);
       useDefault = false;
-      value = (Array.isArray(initialDefault) ? [...initialDefault] : []) as typeof value;
+      value = [...resetValues] as typeof value;
       internalLabels = undefined;
       uncontrolledLabels = undefined;
       internalSearch = '';
       internalOpen = false;
       open = false;
       composing = false;
-      pastedText = undefined;
+      editorPaste = undefined;
     });
   }
 
@@ -2016,7 +2103,7 @@
   function resetEditorKeyState() {
     enterLocked = false;
     composing = false;
-    pastedText = undefined;
+    editorPaste = undefined;
   }
 
   function opensFromInputKey(event: KeyboardEvent) {
@@ -2056,7 +2143,10 @@
     }
 
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (!wasExpanded && expanded) return;
+      if (!wasExpanded && (expanded || event.ctrlKey || event.altKey || event.metaKey)) {
+        return;
+      }
+
       if (!(event.target instanceof HTMLTextAreaElement)) event.preventDefault();
 
       if (!wasExpanded) {
@@ -2161,12 +2251,13 @@
     }
   }
 
-  function restoreControlledSearch(input: HTMLInputElement) {
+  function restoreControlledSearch(input: HTMLInputElement, wasControlled = false) {
     if (inputSlot) {
       restoreComponentInput(input);
       return;
     }
-    if (controlledSearch === undefined) {
+    // A controlled edit can release its query during the current callback.
+    if (!wasControlled && controlledSearch === undefined) {
       return;
     }
 
@@ -2183,40 +2274,30 @@
       return;
     }
 
-    if (multiple && tokenSeparators !== undefined && !composing) {
-      const cap = maxCount !== undefined && !Number.isNaN(maxCount)
-        ? maxCount - selectedValues.length : undefined;
-      const words = splitSelectTokens(next, tokenSeparators, cap);
-      if (words !== null) {
-        const previousSearch = search;
-        const onSearch = searchCallback;
-        const nextValues = new Set(selectedValues);
-        for (const option of resolveSelectTokenOptions(dataMaps, words, tagMode, fields))
-          nextValues.add(option.value);
-        const rawOptions = new Map([...nextValues].map(value => [value, optionData(value)]));
-        const notify = selectionNotifier(true);
-        if (nextValues.size !== selectedValues.length) changeMultiple([...nextValues], 'raw');
-        for (const value of nextValues) notify?.(value, rawOptions.get(value));
-        if (componentDestroyed) {
+    const previousSearch = search;
+    const wasControlled = controlledSearch !== undefined;
+    const notifySearch = searchCallback;
+    const separators = tokenSeparators;
+    if (multiple && separators !== undefined && !composing) {
+      const previousSubmission = submittingTagQuery;
+      // Removing a focused editor during this input must not submit its preceding draft.
+      if (tagMode) submittingTagQuery = previousSearch;
+      try {
+        const notifyReset = previousSearch !== '' ? notifySearch : undefined;
+        if (commitSearchTokens(next, separators, input, notifyReset)) {
           return;
         }
-
-        internalSearch = '';
-        activeIndex = -1;
-        setOpen(false);
-        if (previousSearch !== '') onSearch?.('');
-        input.value = controlledSearch ?? '';
-        restoreControlledSearch(input);
-        return;
+      }
+      finally {
+        submittingTagQuery = previousSubmission;
       }
     }
-    const previousSearch = search;
     if (compositionEnd && next === previousSearch) {
       return;
     }
 
-    internalSearch = next;
-    if (next !== previousSearch) searchCallback?.(next);
+    if (!componentDestroyed) internalSearch = next;
+    if (next !== previousSearch) notifySearch?.(next);
 
     if (componentDestroyed) {
       // The source can finish the open request after onSearch removes the field.
@@ -2224,34 +2305,73 @@
       return;
     }
 
-    restoreControlledSearch(input);
+    restoreControlledSearch(input, wasControlled);
     if (next) setOpen(true);
+  }
+
+  /** Keeps the original options and listeners if a functional separator updates its owner. */
+  function commitSearchTokens(
+    text: string,
+    separators: NonNullable<typeof tokenSeparators>,
+    input: HTMLInputElement,
+    notifySearch?: typeof searchCallback
+  ) {
+    const selection = readMultipleChangeState();
+    const notifySelection = selectionNotifier(true);
+    const tags = tagMode;
+    const previousCloseRevision = closeRequestRevision;
+    const cap = maxCount !== undefined && !Number.isNaN(maxCount)
+      ? maxCount - selection.selectedValues.length : undefined;
+    const words = splitSelectTokens(text, separators, cap);
+    if (words === null) {
+      return false;
+    }
+
+    const { selectedValues, dataMaps, fields, selectionData } = selection;
+    const values = new Set(selectedValues);
+    for (const option of resolveSelectTokenOptions(dataMaps, words, tags, fields)) {
+      values.add(option.value);
+    }
+    if (values.size !== selectedValues.length) changeMultiple([...values], 'raw', selection);
+    if (notifySelection) {
+      for (const value of values) {
+        const option = dataMaps.valueOptions.get(value) ?? selectionData.options.get(value);
+        notifySelection(value, option);
+      }
+    }
+
+    if (!componentDestroyed) {
+      internalSearch = '';
+      activeIndex = -1;
+    }
+    notifySearch?.('');
+    finishSelectionClose(previousCloseRevision);
+
+    if (!componentDestroyed && input.isConnected) {
+      input.value = controlledSearch ?? '';
+      restoreControlledSearch(input);
+    }
+    return true;
   }
 
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
     const input = event.currentTarget;
     if (multiple && (!canSearch || resolvedDisabled)) {
       input.value = search;
-      pastedText = undefined;
+      editorPaste = undefined;
       return;
     }
 
-    let next = input.value;
-    if (pastedText && /[\r\n]/.test(pastedText)) {
-      const normalized = pastedText.replace(/[\r\n]+$/, '')
-        .replace(/\r\n/g, ' ').replace(/[\r\n]/g, ' ');
-      next = next.replace(normalized, pastedText);
-    }
-    pastedText = undefined;
+    const next = readSelectEditorText(input, event, editorPaste, tokenSeparators);
+    editorPaste = undefined;
     updateSearch(next, input);
   }
 
   function handlePaste(event: ClipboardEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     onpaste?.call(event.currentTarget, event);
-    const tokenWithEnter = typeof tokenSeparators === 'function'
-      || tokenSeparators?.some(token => token === '\n' || token === '\r\n');
-    pastedText = !event.defaultPrevented && multiple && tokenWithEnter
-      ? event.clipboardData?.getData('text') : undefined;
+    const tokenWithEnter = selectUsesNewlineTokens(tokenSeparators);
+    const acceptsPaste = !event.defaultPrevented && multiple && tokenWithEnter;
+    editorPaste = acceptsPaste ? captureSelectEditorPaste(event, event.currentTarget) : undefined;
   }
 
   function handleCompositionStart(
@@ -2264,12 +2384,22 @@
   function handleCompositionEnd(
     event: CompositionEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
+    const input = event.currentTarget;
+    const wasComposing = composing;
     composing = false;
-    oncompositionend?.call(event.currentTarget, event);
-    if (!event.defaultPrevented && multiple && tokenSeparators !== undefined
-      && canSearch && !resolvedDisabled) {
-      updateSearch(event.currentTarget.value, event.currentTarget, true);
+    oncompositionend?.call(input, event);
+    if (!wasComposing || event.defaultPrevented || componentDestroyed
+      || !input.isConnected || !canSearch || resolvedDisabled) {
+      return;
     }
+
+    const next = input.value;
+    // Canceling a composition can leave the displayed label in the closed single editor.
+    if (!multiple && !expanded && event.data === '' && next !== '' && next === selectedText) {
+      return;
+    }
+
+    updateSearch(next, input, true);
   }
 
   function handleClick(event: MouseEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -2318,6 +2448,7 @@
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     focused = false;
     resetEditorKeyState();
+    const disabled = editorBlurDisabled;
     const next = event.relatedTarget;
     const state = committedBlurState;
     const enteredPopup = next instanceof Node && list?.contains(next);
@@ -2326,7 +2457,7 @@
     if (!enteredPopup) {
       closeFromNativeBlur(state.expanded, 'editor');
     }
-    field?.onBlur();
+    if (!disabled) field?.onBlur();
     committedBlur?.(event);
   }
 
@@ -2354,6 +2485,8 @@
   }
 
   function closeFromNativeBlur(wasOpen: boolean, origin: 'editor' | 'popup') {
+    if (portal.hasPendingVisibilityClose()) return;
+
     if (wasOpen && !componentDestroyed) {
       const press = popupPress?.pressRegion(list);
       if (press === 'content') {
@@ -2683,10 +2816,6 @@
           onpointerdown={event => {
               const handler = presentation.physical.onpointerdown;
               if (typeof handler === 'function') handler(event);
-              if (!onMouseDown && typeof presentation.physical.onmousedown !== 'function'
-                && !isMenuIconEvent(event)) {
-                event.preventDefault();
-              }
             }}
           onmousedown={event => {
               const handler = presentation.physical.onmousedown;
@@ -2739,7 +2868,8 @@
 {#snippet restLabel()}
   {#if typeof tagPlaceholder === 'function'}{@render tagPlaceholder(tagOverflow.omitted)}
   {:else if tagPlaceholder == null}+ {tagOverflow.omitted.length} ...
-  {:else if typeof tagPlaceholder !== 'boolean'}{tagPlaceholder}{/if}
+  {:else if typeof tagPlaceholder === 'string' || typeof tagPlaceholder === 'number'}{tagPlaceholder}
+  {:else if typeof tagPlaceholder !== 'boolean'}<RenderContent value={tagView.label} />{/if}
 {/snippet}
 {#snippet customTag(info: Extract<SelectTagInfo<RawValue>, { isMaxTag: false }>, rawLabel: unknown)}
   {#if typeof renderTag === 'function'}{@render renderTag(info)}
@@ -2788,8 +2918,7 @@
     {...{ loadingIcon: selectIconAttribute(loadingIcon) }}
     title={rootTitle}
     role="presentation"
-    onpointerdown={inputSlot || onMouseDown ? undefined : handleSelectorBackground}
-    onmousedown={inputSlot || onMouseDown ? selectorMouseDown : undefined}
+    onmousedown={inputSlot || onMouseDown ? selectorMouseDown : handleSelectorBackground}
     onclick={onClick ? selectorClick : undefined}
     class={[
         `${prefix} ant-select-css-var`,
@@ -2857,7 +2986,7 @@
                     onclick={event => {
                       event.stopPropagation();
                       remove(tag.value, false);
-                    }}>{#if tagIcon.fallback}<span class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove].filter(Boolean).join(' ').split(/\s+/).map(name => name + '-icon').join(' ')}><RenderContent value={tagIcon.content} /></span>{:else}<RenderContent value={tagIcon.content} />{/if}</button>{/if}{/if}</span></div>{/each}{#if tagOverflow.omitted.length || responsiveTags && tags.length}{@const hidden = componentResponsive
+                    }}>{#if tagIcon.fallback}<span class={selectRemoveFallbackClass(prefix, semantics.classes.itemRemove)}><RenderContent value={tagIcon.content} /></span>{:else}<RenderContent value={tagIcon.content} />{/if}</button>{/if}{/if}</span></div>{/each}{#if tagOverflow.omitted.length || responsiveTags && tags.length}{@const hidden = componentResponsive
             ? !componentOverflow?.restReady || !tagOverflow.omitted.length : responsiveTags && !tagOverflow.omitted.length}{@const initialRestStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}<div class={[`${prefix}-content-item`, `${prefix}-content-item-rest`]}
             style:opacity={hidden ? 0 : 1} style:height={hidden ? 0 : undefined}
             style:overflow-y={hidden ? 'hidden' : undefined}
@@ -2924,7 +3053,7 @@
             {:else}
               {@const initialItemContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}
               <span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialItemContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render tagLabel()}</span>{#if !resolvedDisabled && !tag.disabled}{@const initialRemoveStyle = untrack(() => serializeSelectStyle(semantics.styles.itemRemove))}{@const tagIcon = resolveSelectRemoveIcon(removeIcon, config.select?.removeIcon, removeGlyph)}<button type="button" data-ant-select-selection-item-remove class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove]} style={initialRemoveStyle} {...selectStyleAttributes(semantics.styles.itemRemove)} {@attach selectStyle(() => semantics.styles.itemRemove)} aria-label={`${config.locale.removeText
-                ?? ruRU.removeText} ${selectValueText(tag.label) || tag.value}`} onmousedown={(event) => event.preventDefault()} onclick={() => remove(tag.value)}>{#if tagIcon.fallback}<span class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove].filter(Boolean).join(' ').split(/\s+/).map(name => name + '-icon').join(' ')}><RenderContent value={tagIcon.content} /></span>{:else}<RenderContent value={tagIcon.content} />{/if}</button>{/if}
+                ?? ruRU.removeText} ${selectValueText(tag.label) || tag.value}`} onmousedown={(event) => event.preventDefault()} onclick={() => remove(tag.value)}>{#if tagIcon.fallback}<span class={selectRemoveFallbackClass(prefix, semantics.classes.itemRemove)}><RenderContent value={tagIcon.content} /></span>{:else}<RenderContent value={tagIcon.content} />{/if}</button>{/if}
             {/if}
           </span>{/each}{#if tagOverflow.omitted.length || responsiveTags && tags.length}
           {@const initialRestStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}
@@ -3010,12 +3139,13 @@
     {@const initialPopupStyle = untrack(() => popupStyle.initialStyle())}
     <div
       bind:this={list}
+      {...popupPortalAttributes}
       data-ant-select-dropdown data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
       data-ant-select-popup-motion
       data-ant-select-component-popup={rootSlot || inputSlot ? '' : undefined}
       data-ant-select-source-popup={Boolean(componentTheme.className) && filtered.length > 0 || undefined}
       data-ant-select-custom-popup={customPopup || undefined}
-      popover="manual"
+      popover="manual" onclick={notifyPopupClick}
       hidden={!popupVisible || !shown}
       dir={direction}
       class={[`popup ${prefix}-dropdown`, componentTheme.className && 'ant-select-css-var',

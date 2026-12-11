@@ -4,6 +4,7 @@ import type { GetContainer, RenderEmptyContent } from '../types';
 import type { CssMotionName } from '../motion/css-motion.engine';
 import type { CssMotionConfig, CssMotionEvent, CssMotionStyle } from '../motion/css-motion.types';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { DialogPanelRender } from '../dialog/dialog-panel.types';
 
 export type DrawerPlacement = 'top' | 'right' | 'bottom' | 'left';
 export type DrawerSize = 'default' | 'large' | number | (string & {});
@@ -109,7 +110,7 @@ export interface DrawerProps extends AriaAttributes, DrawerPanelEvents {
   /** Replacing the panel body with the animated Skeleton until the children are ready. */
   loading?: boolean;
   /** Receives a section with a header, body and basement for wrapping or replacement. */
-  drawerRender?: Snippet<[section: Snippet]>;
+  drawerRender?: DialogPanelRender;
   /** Bind:panelRef receives the section after mount and is cleaned when it is removed. */
   panelRef?: HTMLDivElement;
   /** @defaultValue 'right' */

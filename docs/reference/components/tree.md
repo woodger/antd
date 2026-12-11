@@ -25,6 +25,14 @@ local `class` and `style`. A node's style accepts CSS text or a CSS object.
 initialize local state. The owner can reject a callback. Assign new
 arrays for keys and `treeData`, following the upstream controlled API.
 
+Pass `undefined` to release control. Releasing `selectedKeys` starts
+local selection empty. Releasing `checkedKeys` clears both checked and
+half-checked keys. Releasing `expandedKeys` preserves the last expanded
+keys with `autoExpandParent=false` and clears them with `autoExpandParent=true`.
+Default keys apply only at initialization.
+[Ant Design React observations](../../../tests/reference/ant-design-tree-key-release-reference.json)
+· [Browser tests](../../../tests/browser/tree/tree-key-release.spec.ts)
+
 `defaultExpandParent=true` expands ancestors of the initial expanded
 keys up to a disabled boundary. `autoExpandParent` defaults to
 `false`. `true` repeats ancestor expansion on controlled key changes.
@@ -84,6 +92,9 @@ branch. `onLoad(keys,{event:'load',node})` runs before local
 request with the original node. The key is appended to the current
 loaded keys, preserving the owner's order and other entries. The
 owner accepts new controlled `loadedKeys`.
+Releasing `loadedKeys` starts an empty loaded list. Expanded branches
+eligible for loading can start again, and pending requests add their
+completed keys to the active list.
 Loading also starts for an initially expanded, visible, unloaded
 branch. A node with children does not load again. `isLeaf=true`
 prevents loading. `isLeaf=false` retains the switcher even on an
@@ -219,10 +230,16 @@ helps declare recursive records with shared flags and Snippets.
 `info.node` includes original fields, with canonical key and
 flags overridden by Tree state. `selectedNodes`, `checkedNodes`,
 and checked positions retain original objects, including raw keys.
-`titleRender` receives the original record. As upstream, a
-Snippet in the title field overrides the shared renderer.
-With `titleRender`, the title field can contain any payload that
-the Snippet reads.
+`titleRender` accepts a Snippet or a `TreeTitleRenderer<Data>`.
+Both receive the original record. A Snippet in the node's title
+field takes precedence. With a shared renderer, the title field
+can contain any payload the renderer reads.
+
+Use `titleRender={{ render: node => node.payload.text }}` to compute
+a title as data. The result can include text, numbers, Snippets,
+and nested arrays. A nullish result leaves the title empty.
+[React measurements](../../../tests/reference/ant-design-tree-computed-title-reference.json) ·
+[Browser tests](../../../tests/browser/tree/tree-computed-titles.spec.ts)
 
 New `treeData` or `fieldNames` references update the index
 without replacing the component. Updating only `fieldNames` also
@@ -589,7 +606,7 @@ expansion, icons, and directory tokens.
 [15 upstream scenarios](../../../tests/browser/fixtures/ant-design-directory-tree-reference.json) · [Browser tests](../../../tests/browser/tree/directory-tree.spec.ts)
 · [SSR tests](../../../tests/package/tree/directory-tree.ssr.test.ts)
 
-Leaving controlled mode preserves the last accepted keys.
+Leaving controlled mode for selection or expansion preserves the last accepted keys.
 Ant Design 6.6.8 with rc-tree 1.4.0 loses safe arrays on this
 transition and the next Shift click fails on
 `undefined.includes`. Both original observations are kept

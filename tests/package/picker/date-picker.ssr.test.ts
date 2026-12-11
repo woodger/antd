@@ -3,6 +3,7 @@ import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { DatePicker } from '@woodger/antd';
 import DatePickerFixtures from '../../browser/fixtures/DatePickerFixtures.svelte';
+import invalidReference from '../../reference/ant-design-picker-invalid-value-reference.json';
 
 describe('DatePicker SSR', () => {
   it('renders Dayjs values and native form names without serializing the object as ISO', () => {
@@ -40,6 +41,16 @@ describe('DatePicker SSR', () => {
 
     expect(custom).toContain('value="Date 2"');
     expect(custom).toContain('readonly');
+  });
+  it('reports invalid dates even when the formatter leaves the read-only field empty', () => {
+    const invalid = dayjs(Number.NaN);
+    const { body } = render(DatePicker, { props: { value: invalid, format: () => '' } });
+    const editors = body.match(/<input\b[^>]*>/g) ?? [];
+
+    expect(editors[0]).toContain('value=""');
+    expect(editors[0]).toContain('readonly');
+    expect(editors.map(editor => editor.includes('aria-invalid="true"')))
+      .toEqual(invalidReference.serverInvalid.single);
   });
   it('renders locale, disabled and datetime defaults without browser APIs or timers', () => {
     vi.useFakeTimers();

@@ -92,11 +92,13 @@
       config.onOpenChange?.(next, { current: index });
   }
   function fromImage(id: string, source: string | undefined, origin: ImagePoint | undefined) {
-    const before = current;
+    const previousIndex = current;
     innerCurrent = getImagePreviewIndex(entries, id, source, items !== undefined);
-    requestOpen(true, before);
     previewOrigin = origin;
+
+    // A controlled owner can commit the open inside onOpenChange.
     keepOpenIndex = true;
+    requestOpen(true, previousIndex);
   }
   function close() {
     requestOpen(false);
@@ -110,7 +112,7 @@
 </script>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`image-prefix:${componentPrefix}`} />{/if}{#if children}{@render children()}{/if}<ImagePreview imagePrefix={componentPrefix}
-  open={opened} image={previewImage} config={viewerConfig}
+  open={opened} localOpen={innerOpen} image={previewImage} config={viewerConfig}
   {motionName} inheritContainer={preview !== false} icons={viewerIcons}
   origin={previewOrigin} {appearance} classNames={semantics.classes.popup} styles={semantics.styles.popup} {fallback}
   imageAttributes={data} onClose={close} {current} count={entries.length} group onChange={change} countRender={config.countRender} />

@@ -21,10 +21,15 @@ when its options produce no entries.
 [React measurements](../../../tests/browser/fixtures/ant-design-selection-control-content-reference.json) · [Browser tests](../../../tests/browser/selection-control-content.spec.ts)
 
 `checked` supports a binding and the `onCheckedChange(checked)` callback.
-Use `defaultChecked` for a standalone control. With a binding, set the initial
-value in the owner. Native form reset restores `defaultChecked` and updates the
-binding. Reset and external prop updates leave `onCheckedChange` untouched.
-The native `onchange` event is available separately.
+An explicit `checked` controls a standalone Checkbox. A declined toggle
+keeps that value while `onChange` receives the attempted state. Removing
+`checked` hands back control with the box unchecked. Local selection survives
+updates to other props. Use `defaultChecked` for the initial local value.
+With a binding, set the initial value in the owner. Native form reset
+restores the captured default in local controls and updates bindings.
+Reset and external prop updates leave `onCheckedChange` untouched.
+[React measurements](../../../tests/reference/ant-design-standalone-checkable-owner.json) ·
+[Browser tests](../../../tests/browser/checkable-owner.spec.ts)
 
 `indeterminate` sets the mixed state, supports binding, and clears on a user
 toggle. It leaves `checked` and FormData intact. A checked checkbox submits

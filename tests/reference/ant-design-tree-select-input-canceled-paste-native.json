@@ -1,0 +1,314 @@
+{
+  "sample": "own-input-callbacks",
+  "baseline": "ec4b4002e439268beef7ab585a9c82822edcf000",
+  "repeat": 2,
+  "frames": [
+    {
+      "index": 7,
+      "action": {
+        "type": "fill",
+        "text": "Alpha Beta"
+      },
+      "view": {
+        "fieldTag": "INPUT",
+        "attrs": {
+          "id": "tree-select-input-control",
+          "type": "text",
+          "role": "combobox",
+          "name": null,
+          "title": null,
+          "tabindex": "3",
+          "placeholder": "Generated placeholder",
+          "autocomplete": "new-password",
+          "maxlength": null,
+          "aria-label": "Generated input",
+          "aria-expanded": "true",
+          "aria-controls": "tree-select-input-control-list",
+          "aria-owns": null,
+          "aria-activedescendant": null,
+          "aria-autocomplete": "list",
+          "aria-haspopup": "tree",
+          "aria-required": "true"
+        },
+        "value": "Alpha Beta",
+        "readonly": false,
+        "disabled": false,
+        "open": true,
+        "focused": true,
+        "classes": [
+          "ant-select-input",
+          "semantic-input"
+        ],
+        "style": {
+          "color": "rgb(20, 70, 90)",
+          "backgroundColor": "rgb(230, 240, 250)"
+        },
+        "label": "",
+        "hasValue": false,
+        "hasSearchValue": true,
+        "inputCount": 1,
+        "events": [
+          [
+            "own",
+            "focus",
+            "",
+            null,
+            false
+          ],
+          [
+            "generated",
+            "focus",
+            "",
+            null,
+            false
+          ],
+          [
+            "own",
+            "keydown",
+            "",
+            "ArrowDown",
+            true
+          ],
+          [
+            "generated",
+            "inputkeydown",
+            "",
+            "ArrowDown",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "generated",
+            "keydown",
+            "",
+            "ArrowDown",
+            true
+          ],
+          [
+            "own",
+            "change",
+            "Beta",
+            null,
+            false
+          ],
+          [
+            "search",
+            "Beta"
+          ],
+          [
+            "own",
+            "compositionstart",
+            "Beta",
+            null,
+            true
+          ],
+          [
+            "own",
+            "change",
+            "Alpha",
+            null,
+            false
+          ],
+          [
+            "search",
+            "Alpha"
+          ],
+          [
+            "own",
+            "compositionend",
+            "Alpha",
+            null,
+            true
+          ],
+          [
+            "own",
+            "paste",
+            "Alpha",
+            null,
+            true
+          ],
+          [
+            "own",
+            "change",
+            "Alpha Beta",
+            null,
+            false
+          ],
+          [
+            "search",
+            "Alpha Beta"
+          ]
+        ],
+        "selected": null,
+        "controlled": ""
+      }
+    },
+    {
+      "index": 8,
+      "action": {
+        "type": "ref-blur"
+      },
+      "view": {
+        "fieldTag": "INPUT",
+        "attrs": {
+          "id": "tree-select-input-control",
+          "type": "text",
+          "role": "combobox",
+          "name": null,
+          "title": null,
+          "tabindex": "3",
+          "placeholder": "Generated placeholder",
+          "autocomplete": "new-password",
+          "maxlength": null,
+          "aria-label": "Generated input",
+          "aria-expanded": "false",
+          "aria-controls": "tree-select-input-control-list",
+          "aria-owns": null,
+          "aria-activedescendant": null,
+          "aria-autocomplete": "list",
+          "aria-haspopup": "tree",
+          "aria-required": "true"
+        },
+        "value": "",
+        "readonly": false,
+        "disabled": false,
+        "open": false,
+        "focused": false,
+        "classes": [
+          "ant-select-input",
+          "semantic-input"
+        ],
+        "style": {
+          "color": "rgb(20, 70, 90)",
+          "backgroundColor": "rgb(230, 240, 250)"
+        },
+        "label": "",
+        "hasValue": false,
+        "hasSearchValue": false,
+        "inputCount": 1,
+        "events": [
+          [
+            "own",
+            "focus",
+            "",
+            null,
+            false
+          ],
+          [
+            "generated",
+            "focus",
+            "",
+            null,
+            false
+          ],
+          [
+            "own",
+            "keydown",
+            "",
+            "ArrowDown",
+            true
+          ],
+          [
+            "generated",
+            "inputkeydown",
+            "",
+            "ArrowDown",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "generated",
+            "keydown",
+            "",
+            "ArrowDown",
+            true
+          ],
+          [
+            "own",
+            "change",
+            "Beta",
+            null,
+            false
+          ],
+          [
+            "search",
+            "Beta"
+          ],
+          [
+            "own",
+            "compositionstart",
+            "Beta",
+            null,
+            true
+          ],
+          [
+            "own",
+            "change",
+            "Alpha",
+            null,
+            false
+          ],
+          [
+            "search",
+            "Alpha"
+          ],
+          [
+            "own",
+            "compositionend",
+            "Alpha",
+            null,
+            true
+          ],
+          [
+            "own",
+            "paste",
+            "Alpha",
+            null,
+            true
+          ],
+          [
+            "own",
+            "change",
+            "Alpha Beta",
+            null,
+            false
+          ],
+          [
+            "search",
+            "Alpha Beta"
+          ],
+          [
+            "own",
+            "blur",
+            "Alpha Beta",
+            null,
+            false
+          ],
+          [
+            "generated",
+            "blur",
+            "Alpha Beta",
+            null,
+            false
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "search",
+            ""
+          ]
+        ],
+        "selected": null,
+        "controlled": ""
+      }
+    }
+  ]
+}

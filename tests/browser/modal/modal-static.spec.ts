@@ -151,6 +151,38 @@ for (const sample of reference.lifecycle) {
   });
 }
 
+test('static Modal reports a completed hide before an immediate reopen', async ({ page }) => {
+  await page.goto('/modal-static.html?id=hide-reopen');
+  const dialog = page.locator('dialog.lifecycle-root');
+  const events = page.locator('#static-events');
+  await page.locator('#static-opener').click();
+  await expect(events).toHaveText('[["initial-visible",true]]');
+  const original = await dialog.elementHandle();
+  try {
+    await dialog.evaluate(node => {
+      const reopen = node.ownerDocument.getElementById('static-reopen-new-callbacks');
+      if (!(reopen instanceof HTMLButtonElement)) throw new Error('Missing static Modal reopen control');
+
+      const observer = new MutationObserver(() => {
+        if (node.hasAttribute('open')) return;
+        observer.disconnect();
+        reopen.click();
+      });
+      observer.observe(node, { attributes: true, attributeFilter: ['open'] });
+    });
+    await page.locator('#static-hide').dispatchEvent('click');
+
+    await expect(events).toHaveText(
+      '[["initial-visible",true],["initial-close"],["initial-visible",false],["reopen-visible",true]]'
+    );
+    await expect(dialog).toBeVisible();
+    expect(await dialog.evaluate((node, before) => node === before, original)).toBe(true);
+  }
+  finally {
+    await original.dispose();
+  }
+});
+
 test('releases a static dialog whose explicit target was never connected', async ({ page }) => {
   await page.goto('/modal-static.html?id=detached');
   const ref = page.locator('#static-ref');

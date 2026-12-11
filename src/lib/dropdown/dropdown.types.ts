@@ -1,9 +1,14 @@
 import type { Snippet } from 'svelte';
+import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type {
   MenuClickInfo, MenuDivider, MenuGroup, MenuItem, MenuProps, MenuSubMenu
 } from '../menu/menu.types';
-import type { AdjustOverflow, TooltipAlignConfig, TooltipPlacement } from '../tooltip/tooltip.types';
+import type {
+  AdjustOverflow, TooltipAlignConfig, TooltipPlacement, TooltipProps
+} from '../tooltip/tooltip.types';
+import type { RenderEmptyContent } from '../types';
 
 /** Physical aspects and angles, including lateral placement. */
 export type DropdownPlacement = TooltipPlacement;
@@ -79,7 +84,7 @@ export interface DropdownConfig extends Pick<DropdownProps, 'classNames' | 'styl
 }
 
 /** The command menu at trigger snippet with mouse, keyboard and focus return. */
-export interface DropdownProps {
+export interface DropdownProps extends PopupMaskOptions, PopupTriggerEvents {
   /** The non-empty local prefix overrides ConfigProvider; the internal menu receives a suffix -menu. */
   prefixCls?: string;
   children: Snippet;
@@ -90,26 +95,51 @@ export interface DropdownProps {
   /** The class of open trigger after hydration. Empty string disables `${prefixCls}-open`. */
   openClassName?: string;
   menu?: DropdownMenuProps;
-  /** Wraps or replaces the panel. Origin is available when transferred menu.items. */
-  popupRender?: Snippet<[origin?: Snippet]>;
+  /** Wraps or replaces the panel. Origin is available when menu.items is supplied. */
+  popupRender?: Snippet<[origin?: Snippet]> | {
+    render: (origin?: Snippet) => RenderEmptyContent;
+  };
   /** Removes the panel after the animation is closed and completed. @defaultValue false */
   destroyOnHidden?: boolean;
   /** Mount the hidden panel on the client before the first opening. @defaultValue false */
   forceRender?: boolean;
+  /** Refreshes retained popup content while hidden. @defaultValue false */
+  fresh?: boolean;
   /** CSSMotion class. An empty string disables the transition. */
   transitionName?: string;
+  /** A nonempty suffix uses the resolved Dropdown prefix and takes precedence over transitionName. */
+  animation?: string;
   /** Maintenances bind:open. */
   open?: boolean | undefined;
   /** @defaultValue false */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean, info: DropdownOpenChangeInfo) => void;
+  /** Reports the committed visibility after popup motion and before hidden content is removed. */
+  afterOpenChange?: (open: boolean) => void;
+  /** Receives a native click after the popup content handles it. */
+  onOverlayClick?: (event: MouseEvent) => void;
   trigger?: DropdownTrigger | readonly DropdownTrigger[];
+  /** Replaces the opening actions. An empty list leaves opening to the owner. */
+  showAction?: TooltipProps['showAction'];
+  /** Replaces the closing actions. A context-menu trigger defaults to closing on click. */
+  hideAction?: TooltipProps['hideAction'];
+  /** Opening delay for a focus action in seconds. @defaultValue 0 */
+  focusDelay?: TooltipProps['focusDelay'];
+  /** Closing delay when a focus action loses focus, in seconds. @defaultValue 0 */
+  blurDelay?: TooltipProps['blurDelay'];
   /** It also focuses the menu when opened by guidance or by an external owner. */
   autoFocus?: boolean;
   disabled?: boolean;
   placement?: DropdownPlacement;
+  /** Uses the pointer position when available. Defaults to true for the contextMenu trigger. */
+  alignPoint?: boolean;
+  /** Uses the trigger width as the minimum. Defaults to false for point alignment. */
+  minOverlayWidthMatchTrigger?: boolean;
   /** Overrides the points, displacements and correction rules of the selected placement. */
   align?: TooltipAlignConfig;
+  /** Receives the current popup and resolved alignment, including any overflow flip. */
+  onPopupAlign?: TooltipProps['onPopupAlign'];
+  getPopupClassNameFromAlign?: TooltipProps['getPopupClassNameFromAlign'];
   /** @defaultValue false */
   arrow?: boolean | DropdownArrowOptions;
   /** @defaultValue true */

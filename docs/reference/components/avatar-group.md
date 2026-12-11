@@ -95,6 +95,17 @@ getters, ARIA, classes and styles, trigger, placement, arrow,
 `autoAdjustOverflow`, `mouseEnterDelay`, and `mouseLeaveDelay`.
 `class` and `style` apply to the Popover wrapper. `popupClass` joins
 the group popover class. The defaults are hover and click at `top`.
+`getPopupClassNameFromAlign` adds a class from the overflow panel's
+resolved placement. [Alignment classes](tooltip.md#classes-from-alignment)
+`max.popover.stretch` measures the overflow trigger.
+[Sizing rules](tooltip.md#size-from-the-trigger)
+`max.popover.popupPlacement` and `popupAlign` override the overflow panel's
+placement and alignment. [Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
+
+Use `max.popover.unique` to opt in to `Tooltip.UniqueProvider`.
+Its background accepts `uniqueContainerClassName` and `uniqueContainerStyle`.
+[Shared background overrides](tooltip.md#direct-shared-background-overrides)
+
 The native button opens on click, Enter, Space, or hover. Use
 `click` or `focus` in custom triggers for keyboard access. With `items`, Popover
 shows a named list of hidden members with full labels. Its avatars

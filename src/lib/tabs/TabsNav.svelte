@@ -7,6 +7,7 @@
   import { getTabsIndicatorStyle, isTabsIndicatorStyleEqual } from './tabs-indicator.engine';
   import type { TabsIndicatorOffset, TabsIndicatorStyle } from './tabs-indicator.engine';
   import { connectTabsOverflow } from './tabs-overflow.dom';
+  import { getPopupActiveElement } from '../popup/popup.dom';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
   import {
@@ -30,6 +31,7 @@
   let addButton = $state<HTMLButtonElement>();
   let hiddenKeys = $state<string[]>([]);
   let focusKey = $state<string | undefined>();
+  let announcedKey = $state<string>();
   let repairFocus = $state(false);
   let retainedFocus: HTMLElement | undefined;
   let wheelAxis: 'x' | 'y' = 'y';
@@ -38,6 +40,15 @@
   let items = $derived(context.items);
   let selectedKey = $derived(bar.activeKey);
   let tabStop = $derived(getTabsActiveKey(items, focusKey ?? selectedKey));
+  let announcement = $derived.by(() => {
+    if (announcedKey === undefined) {
+      return '';
+    }
+
+    const enabled = items.filter(item => !item.disabled);
+    const index = enabled.findIndex(item => item.key === announcedKey);
+    return index < 0 ? '' : `Tab ${index + 1} of ${enabled.length}`;
+  });
   let vertical = $derived(bar.tabPosition === 'left' || bar.tabPosition === 'right');
   let rtl = $derived(bar.rtl);
   let editable = $derived(Boolean(bar.editable));
@@ -267,16 +278,22 @@
     return getTabsItemId(bar.id, key, kind);
   }
 
-  function focusTab(key: string | undefined) {
-    if (!list) {
+  function focusTab(key: string | undefined, announce = false) {
+    const nav = list;
+    if (!nav) {
       return;
     }
 
-    const tab = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]')).find(
+    const tab = Array.from(nav.querySelectorAll<HTMLButtonElement>('[role="tab"]')).find(
       (element) => element.dataset.tabsKey === key && !element.disabled
     );
     focusKey = tab?.dataset.tabsKey;
-    (tab ?? list).focus({ preventScroll: true });
+    (tab ?? nav).focus({ preventScroll: true });
+
+    // Home and End can switch modality while leaving the same header focused.
+    if (announce && tab && getPopupActiveElement(nav) === tab) {
+      announcedKey = tab.dataset.tabsKey;
+    }
     if (tab && viewport)
       revealTab(viewport, tab, vertical);
   }
@@ -320,21 +337,38 @@
     }
 
     event.preventDefault();
-    focusTab(getTabsNavigationKey(items, tabStop, direction));
+    const key = getTabsNavigationKey(items, tabStop, direction);
+    focusTab(key, true);
   }
 
   function handleFocusout(event: FocusEvent) {
-    if (event.relatedTarget instanceof Node && !list?.contains(event.relatedTarget)) {
-      focusKey = undefined;
+    const nav = list;
+    if (!nav) {
+      return;
     }
-    else if (event.relatedTarget instanceof Element
-      && !event.relatedTarget.closest('[role="tab"]')) {
+
+    const resetFocus = (target: EventTarget | null) => {
+      if (target instanceof Element && nav.contains(target) && target.closest('[role="tab"]')) {
+        return;
+      }
       focusKey = undefined;
+      announcedKey = undefined;
+    };
+
+    if (event.relatedTarget !== null) {
+      resetFocus(event.relatedTarget);
+      return;
     }
+
+    // A keyed update can briefly drop focus before the layout effect restores it.
+    queueMicrotask(() => {
+      if (active && list === nav) resetFocus(getPopupActiveElement(nav));
+    });
   }
 
   function handleTabFocus(key: string, element: HTMLElement) {
     focusKey = key;
+    announcedKey = element.matches(':focus-visible') ? key : undefined;
     if (viewport)
       revealTab(viewport, element.closest<HTMLElement>('[data-tabs-cell]') ?? element, vertical);
   }
@@ -485,6 +519,17 @@
     outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
     outline-offset: -3px;
   }
+  [data-tabs-focus-status] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
   [data-ant-tabs-part="ink-bar"][hidden] { display: none; }
   @media (prefers-reduced-motion: reduce) {
     :global([data-ant-tabs-root]) [data-ant-tabs-part="nav"] [data-ant-tabs-part="nav-list"], :global([data-ant-tabs-root]) [data-ant-tabs-part="nav"] [data-ant-tabs-part="tab"], :global([data-ant-tabs-root]) [data-ant-tabs-part="nav"] [data-ant-tabs-part="tab-btn"], :global([data-ant-tabs-root]) [data-ant-tabs-part="nav"] [data-ant-tabs-part="ink-bar"] {
@@ -575,4 +620,5 @@
     onRemove={(item, event) => { void removeTab(item, event); }}
     onUnavailable={() => focusTab(tabStop)} />
   {#if extraRight}<div data-ant-tabs-part="extra-content" class={`${prefixCls}-extra-content`}>{@render value(extraRight)}</div>{/if}
+  <span data-tabs-focus-status role="status" aria-live="polite" aria-atomic="true">{announcement}</span>
 </div>

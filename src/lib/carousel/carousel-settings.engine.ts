@@ -1,6 +1,6 @@
 // Prepares Carousel settings and slide groups. Root settings come from the base mode, while track
 // settings also use the responsive override.
-import type { CarouselContent, CarouselItem, CarouselProps } from './carousel.types';
+import type { CarouselContent, CarouselProps, CarouselSlideItem } from './carousel.types';
 
 export const carouselDefaults = {
   accessibility: true,
@@ -96,11 +96,11 @@ export function getCarouselSettings(
 export type CarouselSettings = ReturnType<typeof getCarouselSettings>;
 
 // Explicit items overrides children, including when it is an empty array.
-export function getCarouselItems(props: Pick<CarouselProps, 'items' | 'children'>): CarouselItem[] {
+export function getCarouselItems(props: Pick<CarouselProps, 'items' | 'children'>): CarouselSlideItem[] {
   if (props.items !== undefined) {
     return [...props.items];
   }
-  const items: CarouselItem[] = [];
+  const items: CarouselSlideItem[] = [];
   // Flattens nested children in visual order.
   function visit(value: CarouselContent) {
     if (Array.isArray(value)) {
@@ -115,14 +115,14 @@ export function getCarouselItems(props: Pick<CarouselProps, 'items' | 'children'
 }
 
 // Builds groups of rows × perRow. Width uses the last matching element in traversal order.
-export function getCarouselRows(items: readonly CarouselItem[], rows: number, perRow: number) {
-  const groups: { rows: CarouselItem[][]; width?: number | string; }[] = [];
+export function getCarouselRows(items: readonly CarouselSlideItem[], rows: number, perRow: number) {
+  const groups: { rows: CarouselSlideItem[][]; width?: number | string; }[] = [];
   if (!(rows > 0) || !(perRow > 0)) {
     return groups;
   }
   let width: number | string | undefined;
   for (let index = 0; index < items.length; index += rows * perRow) {
-    const group: CarouselItem[][] = [];
+    const group: CarouselSlideItem[][] = [];
     for (let row = index; row < index + rows * perRow; row += perRow) {
       const children = items.slice(row, row + perRow);
       for (const child of children) {

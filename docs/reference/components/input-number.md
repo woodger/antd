@@ -6,6 +6,14 @@ number. `defaultValue` is captured when a standalone control is
 created. With a binding, set an initial number or `null` in the
 owner and omit `defaultValue`.
 
+When the owner leaves `value` unset, replacing a props spread preserves the
+local number. This includes an `onChange` update during a blur that clamps the
+draft to `min` or `max`.
+
+Removing a previously supplied `value` clears the committed number
+and formats the editor from the empty value.
+[React measurements](../../../tests/reference/ant-design-input-number-release-reference.json)
+
 ```svelte
 <script lang="ts">
   import { InputNumber } from '@woodger/antd';
@@ -34,7 +42,8 @@ places. Ties round away from zero, so `1.005` at `precision=2`
 becomes `1.01`. Rounding stays within the bounds, and the display
 is padded with zeros to `precision`. When no number at that
 precision fits the range, the value stays intact. The value is a
-JavaScript number, with the same limits on numerical precision.
+JavaScript number, with the same limits on numerical precision. The Svelte
+control publishes value changes before it calls `onBlur`.
 
 `min` and `max` default to `Number.MIN_SAFE_INTEGER` and
 `Number.MAX_SAFE_INTEGER`, and `step` defaults to 1. Positive
@@ -140,6 +149,12 @@ accept nested arrays of text, numbers, and Snippets. An affix displays
 zero as text. An icon set to `0`, `false`, or an empty string uses the
 standard icon. An empty array keeps the action without a visible icon.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-input-number-content-reference.json)
+
+`upHandler` and `downHandler` replace the corresponding step icons in both modes.
+An explicitly supplied falsy value, including `undefined`, leaves an empty
+placeholder. Omit the prop to use the icon from `controls` or the default glyph.
+The native buttons retain their labels and step behavior.
+[Direct handler measurements](../../../tests/browser/fixtures/ant-design-input-number-handlers-reference.json)
 
 `rootClassName` and `nativeElement` apply to the control. Use
 SpaceCompact or SpaceAddon for surrounding composition.

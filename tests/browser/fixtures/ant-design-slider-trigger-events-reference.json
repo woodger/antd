@@ -1,0 +1,873 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 680
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "single": {
+      "hover-track": {
+        "values": [
+          35
+        ],
+        "events": []
+      },
+      "enter-thumb": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "enter",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "leave-to-track": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "leave",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "focus": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "focus",
+            "listener": "initial",
+            "type": "focusin",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "keyboard": {
+        "values": [
+          36
+        ],
+        "events": []
+      },
+      "blur": {
+        "values": [
+          36
+        ],
+        "events": [
+          {
+            "event": "blur",
+            "listener": "initial",
+            "type": "focusout",
+            "value": 36,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "activate": {
+        "values": [
+          36
+        ],
+        "events": [
+          {
+            "event": "click",
+            "listener": "initial",
+            "type": "click",
+            "value": 36,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "context": {
+        "values": [
+          36
+        ],
+        "events": [
+          {
+            "event": "context",
+            "listener": "initial",
+            "type": "contextmenu",
+            "value": 36,
+            "handle": true,
+            "native": true,
+            "prevented": true,
+            "connected": true
+          }
+        ]
+      },
+      "enter-before-press": {
+        "values": [
+          36
+        ],
+        "events": [
+          {
+            "event": "enter",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 36,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "press-thumb": {
+        "values": [
+          36
+        ],
+        "events": [
+          {
+            "event": "down",
+            "listener": "initial",
+            "type": "mousedown",
+            "value": 36,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          },
+          {
+            "event": "focus",
+            "listener": "initial",
+            "type": "focusin",
+            "value": 36,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          },
+          {
+            "event": "click",
+            "listener": "initial",
+            "type": "click",
+            "value": 36,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "drag-thumb": {
+        "values": [
+          51
+        ],
+        "events": [
+          {
+            "event": "down",
+            "listener": "initial",
+            "type": "mousedown",
+            "value": 36,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "press-track": {
+        "values": [
+          85
+        ],
+        "events": []
+      }
+    },
+    "pinned-range": {
+      "hover-track": {
+        "values": [
+          30,
+          70
+        ],
+        "events": []
+      },
+      "enter-thumb": {
+        "values": [
+          30,
+          70
+        ],
+        "events": [
+          {
+            "event": "enter",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 30,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "leave-to-track": {
+        "values": [
+          30,
+          70
+        ],
+        "events": [
+          {
+            "event": "leave",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 30,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "focus": {
+        "values": [
+          30,
+          70
+        ],
+        "events": [
+          {
+            "event": "focus",
+            "listener": "initial",
+            "type": "focusin",
+            "value": 30,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "keyboard": {
+        "values": [
+          31,
+          70
+        ],
+        "events": []
+      },
+      "blur": {
+        "values": [
+          31,
+          70
+        ],
+        "events": [
+          {
+            "event": "blur",
+            "listener": "initial",
+            "type": "focusout",
+            "value": 31,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "activate": {
+        "values": [
+          31,
+          70
+        ],
+        "events": [
+          {
+            "event": "click",
+            "listener": "initial",
+            "type": "click",
+            "value": 31,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "context": {
+        "values": [
+          31,
+          70
+        ],
+        "events": [
+          {
+            "event": "context",
+            "listener": "initial",
+            "type": "contextmenu",
+            "value": 31,
+            "handle": true,
+            "native": true,
+            "prevented": true,
+            "connected": true
+          }
+        ]
+      },
+      "enter-before-press": {
+        "values": [
+          31,
+          70
+        ],
+        "events": [
+          {
+            "event": "enter",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 31,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "press-thumb": {
+        "values": [
+          31,
+          70
+        ],
+        "events": [
+          {
+            "event": "down",
+            "listener": "initial",
+            "type": "mousedown",
+            "value": 31,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          },
+          {
+            "event": "focus",
+            "listener": "initial",
+            "type": "focusin",
+            "value": 31,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          },
+          {
+            "event": "click",
+            "listener": "initial",
+            "type": "click",
+            "value": 31,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "drag-thumb": {
+        "values": [
+          46,
+          70
+        ],
+        "events": [
+          {
+            "event": "down",
+            "listener": "initial",
+            "type": "mousedown",
+            "value": 31,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "press-track": {
+        "values": [
+          46,
+          85
+        ],
+        "events": []
+      }
+    },
+    "active-range": {
+      "hover-track": {
+        "values": [
+          30,
+          70
+        ],
+        "events": []
+      },
+      "enter-thumb": {
+        "values": [
+          30,
+          70
+        ],
+        "events": []
+      },
+      "leave-to-track": {
+        "values": [
+          30,
+          70
+        ],
+        "events": []
+      },
+      "focus": {
+        "values": [
+          30,
+          70
+        ],
+        "events": []
+      },
+      "keyboard": {
+        "values": [
+          31,
+          70
+        ],
+        "events": []
+      },
+      "blur": {
+        "values": [
+          31,
+          70
+        ],
+        "events": []
+      },
+      "activate": {
+        "values": [
+          31,
+          70
+        ],
+        "events": []
+      },
+      "context": {
+        "values": [
+          31,
+          70
+        ],
+        "events": []
+      },
+      "enter-before-press": {
+        "values": [
+          31,
+          70
+        ],
+        "events": []
+      },
+      "press-thumb": {
+        "values": [
+          31,
+          70
+        ],
+        "events": []
+      },
+      "drag-thumb": {
+        "values": [
+          46,
+          70
+        ],
+        "events": []
+      },
+      "press-track": {
+        "values": [
+          46,
+          85
+        ],
+        "events": []
+      }
+    },
+    "empty": {
+      "hover-track": {
+        "values": [
+          35
+        ],
+        "events": []
+      },
+      "enter-thumb": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "enter",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "leave-to-track": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "leave",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "focus": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "focus",
+            "listener": "initial",
+            "type": "focusin",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "blur": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "blur",
+            "listener": "initial",
+            "type": "focusout",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "activate": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "click",
+            "listener": "initial",
+            "type": "click",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "context": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "context",
+            "listener": "initial",
+            "type": "contextmenu",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": true,
+            "connected": true
+          }
+        ]
+      }
+    },
+    "disabled": {
+      "hover-track": {
+        "values": [
+          35
+        ],
+        "events": []
+      },
+      "enter-thumb": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "enter",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "leave-to-track": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "leave",
+            "listener": "initial",
+            "type": "mouseout",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "focus": {
+        "values": [
+          35
+        ],
+        "events": []
+      },
+      "blur": {
+        "values": [
+          35
+        ],
+        "events": []
+      },
+      "activate": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "click",
+            "listener": "initial",
+            "type": "click",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "context": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "context",
+            "listener": "initial",
+            "type": "contextmenu",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": true,
+            "connected": true
+          }
+        ]
+      }
+    },
+    "touch-single": {
+      "tap-thumb": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "touch",
+            "listener": "initial",
+            "type": "touchstart",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "tap-track": {
+        "values": [
+          85
+        ],
+        "events": []
+      }
+    },
+    "touch-range": {
+      "tap-thumb": {
+        "values": [
+          30,
+          70
+        ],
+        "events": [
+          {
+            "event": "touch",
+            "listener": "initial",
+            "type": "touchstart",
+            "value": 30,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "tap-track": {
+        "values": [
+          30,
+          85
+        ],
+        "events": []
+      }
+    },
+    "replace": {
+      "during-request": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "request",
+            "open": true
+          },
+          {
+            "event": "click",
+            "listener": "initial",
+            "type": "click",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "after-replacement": {
+        "values": [
+          35
+        ],
+        "events": [
+          {
+            "event": "request",
+            "open": true
+          },
+          {
+            "event": "click",
+            "listener": "replacement",
+            "type": "click",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      }
+    },
+    "remove": {
+      "during-request": {
+        "values": [],
+        "events": [
+          {
+            "event": "request",
+            "open": true
+          },
+          {
+            "event": "click",
+            "listener": "initial",
+            "type": "click",
+            "value": 35,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": false
+          }
+        ]
+      }
+    },
+    "unpin": {
+      "pinned-click": {
+        "values": [
+          30,
+          70
+        ],
+        "events": [
+          {
+            "event": "click",
+            "listener": "initial",
+            "type": "click",
+            "value": 30,
+            "handle": true,
+            "native": true,
+            "prevented": false,
+            "connected": true
+          }
+        ]
+      },
+      "unpin": {
+        "values": [
+          30,
+          70
+        ],
+        "events": []
+      },
+      "unpinned-click": {
+        "values": [
+          30,
+          70
+        ],
+        "events": []
+      }
+    }
+  }
+}

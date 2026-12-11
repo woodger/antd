@@ -5,7 +5,7 @@
   import type { MenuItem } from './menu.types';
   import RenderContent from '../RenderContent.svelte';
   import Tooltip, { provideTooltipAnchor } from '../tooltip/Tooltip.svelte';
-  import type { TooltipSemanticProps } from '../tooltip/tooltip.types';
+  import type { TooltipSemanticProps, TooltipSlots } from '../tooltip/tooltip.types';
 
   let { element, item, firstLevel, connectClick }: {
     element?: HTMLElement;
@@ -21,25 +21,32 @@
   const placement = $derived(config?.placement ?? (context.direction === 'rtl' ? 'left' : 'right'));
   const title = $derived.by(() => {
     if (!collapsed) {
-      return undefined;
+      return null;
     }
     if (config?.title !== undefined) {
       return config.title;
     }
     if (item.title !== undefined) {
-      return item.title;
+      return item.title === false ? '' : item.title;
     }
     if (firstLevel) {
       return hasMenuExtra(item.extra) ? fullLabel : item.label;
     }
 
-    return undefined;
+    return '';
+  });
+  const classNames = $derived.by(() => {
+    const value = config?.classNames;
+    return typeof value === 'function'
+      ? (info: { props: TooltipSemanticProps; }) => withMenuClass(value(info))
+      : withMenuClass(value);
   });
 
   provideTooltipAnchor({
     element: () => element,
     enabled: () => collapsed,
-    connectClick: handler => connectClick(handler)
+    connectClick: handler => connectClick(handler),
+    getSemanticProps: () => ({ overlay: config?.overlay })
   });
 
   $effect.pre(() => {
@@ -57,9 +64,7 @@
   }
 
   // Adds the Menu class to the resolved custom Tooltip slots.
-  function tooltipClasses(info: { props: TooltipSemanticProps; }) {
-    const value = config?.classNames;
-    const slots = typeof value === 'function' ? value(info) : value;
+  function withMenuClass(slots?: TooltipSlots) {
     const root = [`${context.prefixCls}-inline-collapsed-tooltip`, slots?.root];
 
     return { ...slots, root: root.filter(Boolean).join(' ') };
@@ -73,4 +78,4 @@
 
 {#snippet noWrapper()}{/snippet}
 <Tooltip {...config} {open} {placement} {title} overlay={collapsed ? config?.overlay : undefined}
-  onOpenChange={requestOpen} classNames={tooltipClasses} children={noWrapper} />
+  onOpenChange={requestOpen} {classNames} children={noWrapper} />

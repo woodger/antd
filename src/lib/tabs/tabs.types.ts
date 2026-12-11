@@ -2,8 +2,10 @@ import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
 import type { TabsAnimatedConfig } from './tabs-motion.types';
-import type { TabsRenderTabBar } from './tabs-nav.types';
+import type { TabsRenderTabBar, TabsTabBarRenderer } from './tabs-nav.types';
 import type { PopupOffset, PopupSourceAlign } from '../popup/popup-position.engine';
+import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type TabsType = 'line' | 'card' | 'editable-card';
@@ -40,9 +42,11 @@ export interface TabsMoreRenderInfo {
 }
 
 /** Hidden tab menu settings; popupRender gets the original listbox as snippet. */
-export interface TabsMoreProps {
+export interface TabsMoreProps extends PopupMaskOptions, PopupTriggerEvents<HTMLButtonElement> {
   icon?: TabsContent;
-  popupRender?: Snippet<[Snippet, TabsMoreRenderInfo]>;
+  popupRender?: Snippet<[origin: Snippet, info: TabsMoreRenderInfo]> | {
+    render: (origin: Snippet, info: TabsMoreRenderInfo) => TabsContent;
+  };
   /** Names the popup shell and its states. Omitted uses the Tabs prefix, own undefined uses rc-dropdown. */
   prefixCls?: string;
   /** @defaultValue 'hover' */
@@ -57,6 +61,10 @@ export interface TabsMoreProps {
   overlay?: Snippet;
   /** Removes the popup and its state after the end of leave. @defaultValue false */
   autoDestroy?: boolean;
+  /** Mounts the hidden popup on the client before it opens. @defaultValue false */
+  forceRender?: boolean;
+  /** Refreshes retained popup content while hidden. @defaultValue false */
+  fresh?: boolean;
   /** Motion class prefix; default - total ConfigProvider prefix + slide-up; '' disables CSS motion. */
   transitionName?: string;
   /** A nonempty animation uses the popup shell prefix and takes precedence over transitionName. */
@@ -73,20 +81,32 @@ export interface TabsMoreProps {
   alignPoint?: boolean;
   /** Receives popup and actual points after flip, before recording offsets in DOM. */
   onPopupAlign?: (popup: HTMLDivElement, align: TabsMoreAlign) => void;
+  /** Returns popup classes from the initial or most recent resolved alignment. */
+  getPopupClassNameFromAlign?: (align: TabsMoreAlign) => string;
   /** The original rc-dropdown adds div-arrow and show-arrow class without its own Tabs styles. */
   arrow?: boolean;
   /** Delays in seconds, as in the original Dropdown. @defaultValue 0.1 */
   mouseEnterDelay?: number;
   mouseLeaveDelay?: number;
+  /** Delays the opening request after focus, in seconds. @defaultValue 0 */
+  focusDelay?: number;
+  /** Delays the closing request after blur, in seconds. @defaultValue 0 */
+  blurDelay?: number;
   /**
    * Boolean overlaps the internal state, including onClose. The explicit undefined includes a
    * separate Trigger state: keyboard/onClose only changes open Tabs.
    */
   visible?: boolean;
+  /** Initial Trigger visibility when visible is explicitly undefined. Ignored after mount. */
+  defaultPopupVisible?: boolean;
   /** Like more in rc-tabs, replaces the internal pointer or dismiss callback. Supply visible for controlled operation. */
   onVisibleChange?: (visible: boolean) => void;
+  /** Reports completed visibility changes, before removing content on close. */
+  afterOpenChange?: (open: boolean) => void;
   overlayClassName?: string;
   overlayStyle?: CSSStyle;
+  /** Inline layer for the popup and its mask. overlayStyle has priority on the popup. */
+  zIndex?: number;
   /** Overrides the root or provider function, including with an own undefined value. */
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   autoFocus?: boolean;
@@ -214,8 +234,8 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   /** @defaultValue false */
   destroyOnHidden?: boolean;
   tabBarExtraContent?: TabsExtraContent;
-  /** Snippet receives allowed props and standard navigation with replaceable props. */
-  renderTabBar?: TabsRenderTabBar;
+  /** Renders or replaces the navigation with resolved props and the default bar. */
+  renderTabBar?: TabsRenderTabBar | TabsTabBarRenderer;
   id?: string;
   'aria-label'?: string;
   'aria-labelledby'?: string;

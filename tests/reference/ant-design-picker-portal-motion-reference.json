@@ -1,0 +1,454 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1360,
+      "height": 1000
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "date-scale": {
+      "opening": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            490,
+            401,
+            288,
+            153.6
+          ],
+          "size": [
+            384,
+            128
+          ],
+          "minWidth": 384,
+          "placement": "bottomLeft",
+          "range": null
+        },
+        "opacity": 0.625,
+        "phase": "author-fade-appear-active",
+        "samePanel": true
+      },
+      "settled": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            490,
+            401,
+            288,
+            153.6
+          ],
+          "size": [
+            384,
+            128
+          ],
+          "minWidth": 384,
+          "placement": "bottomLeft",
+          "range": null
+        },
+        "opacity": 1,
+        "phase": null,
+        "samePanel": true
+      },
+      "leaving": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            490,
+            401,
+            288,
+            153.6
+          ],
+          "size": [
+            384,
+            128
+          ],
+          "minWidth": 384,
+          "placement": "bottomLeft",
+          "range": null
+        },
+        "opacity": 0.625,
+        "phase": "author-fade-leave-active",
+        "samePanel": true
+      },
+      "hidden": {
+        "samePanel": true,
+        "hidden": true
+      }
+    },
+    "range-rotation": {
+      "opening": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            531.7,
+            240.24,
+            289.31,
+            185.6
+          ],
+          "size": [
+            271.172,
+            149.312
+          ],
+          "minWidth": 271.186,
+          "placement": "topRight",
+          "range": {
+            "arrow": [
+              500.09,
+              373.2,
+              50.75,
+              22.66
+            ],
+            "panel": [
+              533.18,
+              250.79,
+              205.97,
+              153.2
+            ]
+          }
+        },
+        "opacity": 0.625,
+        "phase": "author-fade-appear-active",
+        "samePanel": true
+      },
+      "settled": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            532.84,
+            236.66,
+            288.06,
+            185.42
+          ],
+          "size": [
+            269.906,
+            149.312
+          ],
+          "minWidth": 269.916,
+          "placement": "topRight",
+          "range": {
+            "arrow": [
+              501.22,
+              369.62,
+              50.75,
+              22.66
+            ],
+            "panel": [
+              534.32,
+              247.21,
+              205.97,
+              153.2
+            ]
+          }
+        },
+        "opacity": 1,
+        "phase": null,
+        "samePanel": true
+      },
+      "leaving": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            532.84,
+            236.66,
+            288.06,
+            185.42
+          ],
+          "size": [
+            269.906,
+            149.312
+          ],
+          "minWidth": 269.916,
+          "placement": "topRight",
+          "range": {
+            "arrow": [
+              501.22,
+              369.62,
+              50.75,
+              22.66
+            ],
+            "panel": [
+              534.32,
+              247.21,
+              205.97,
+              153.2
+            ]
+          }
+        },
+        "opacity": 0.625,
+        "phase": "author-fade-leave-active",
+        "samePanel": true
+      },
+      "hidden": {
+        "samePanel": true,
+        "hidden": true
+      }
+    },
+    "time-scale": {
+      "opening": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            489.99,
+            258.6,
+            287.99,
+            102.4
+          ],
+          "size": [
+            250.422,
+            128
+          ],
+          "minWidth": 250.435,
+          "placement": "topLeft",
+          "range": null
+        },
+        "opacity": 0.625,
+        "phase": "author-dissolve-appear-active",
+        "samePanel": true
+      },
+      "settled": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            489.99,
+            258.6,
+            287.99,
+            102.4
+          ],
+          "size": [
+            250.422,
+            128
+          ],
+          "minWidth": 250.435,
+          "placement": "topLeft",
+          "range": null
+        },
+        "opacity": 0.999687,
+        "phase": null,
+        "samePanel": true
+      },
+      "leaving": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            489.99,
+            258.6,
+            287.99,
+            102.4
+          ],
+          "size": [
+            250.422,
+            128
+          ],
+          "minWidth": 250.435,
+          "placement": "topLeft",
+          "range": null
+        },
+        "opacity": 0.625,
+        "phase": "author-dissolve-leave-active",
+        "samePanel": true
+      },
+      "hidden": {
+        "samePanel": true,
+        "hidden": true
+      }
+    },
+    "time-range-rtl": {
+      "opening": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            541.83,
+            400.98,
+            288,
+            167.23
+          ],
+          "size": [
+            351.219,
+            149.312
+          ],
+          "minWidth": 351.22,
+          "placement": "bottomRight",
+          "range": {
+            "arrow": [
+              571.48,
+              395,
+              40.18,
+              17.92
+            ],
+            "panel": [
+              594.63,
+              412.92,
+              155.8,
+              143.36
+            ]
+          }
+        },
+        "opacity": 0.625,
+        "phase": "author-dissolve-appear-active",
+        "samePanel": true
+      },
+      "settled": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            489.99,
+            400.98,
+            288,
+            167.23
+          ],
+          "size": [
+            351.219,
+            149.312
+          ],
+          "minWidth": 351.22,
+          "placement": "bottomRight",
+          "range": {
+            "arrow": [
+              519.64,
+              395,
+              40.18,
+              17.92
+            ],
+            "panel": [
+              542.79,
+              412.92,
+              155.8,
+              143.36
+            ]
+          }
+        },
+        "opacity": 0.999687,
+        "phase": null,
+        "samePanel": true
+      },
+      "leaving": {
+        "geometry": {
+          "anchor": [
+            490,
+            365,
+            288,
+            32
+          ],
+          "popup": [
+            489.99,
+            400.98,
+            288,
+            167.23
+          ],
+          "size": [
+            351.219,
+            149.312
+          ],
+          "minWidth": 351.22,
+          "placement": "bottomRight",
+          "range": {
+            "arrow": [
+              519.64,
+              395,
+              40.18,
+              17.92
+            ],
+            "panel": [
+              542.79,
+              412.92,
+              155.8,
+              143.36
+            ]
+          }
+        },
+        "opacity": 0.625,
+        "phase": "author-dissolve-leave-active",
+        "samePanel": true
+      },
+      "hidden": {
+        "samePanel": true,
+        "hidden": true
+      }
+    }
+  }
+}

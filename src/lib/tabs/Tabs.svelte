@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy, untrack } from 'svelte';
+  import { onDestroy, untrack, type Snippet } from 'svelte';
   import TabsPanel from './TabsPanel.svelte';
   import TabsEditIcon from './TabsEditIcon.svelte';
   import TabsNav from './TabsNav.svelte';
@@ -16,7 +16,9 @@
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getTabsClickEvent } from './tabs.dom';
   import { isTabsMobileDevice } from './tabs-overflow.engine';
-  import type { TabsNavApi, TabsNavContext, TabsTabBarProps } from './tabs-nav.types';
+  import type {
+    TabsDefaultTabBarContent, TabsNavApi, TabsNavContext, TabsTabBarContent, TabsTabBarProps
+  } from './tabs-nav.types';
   import {
     getTabsActiveKey,
     getTabsItemId,
@@ -91,6 +93,7 @@
   const designTokens = useToken();
   const generatedId = $props.id();
   const initialDefault = untrack(() => defaultActiveKey);
+  let fallbackKey = $state(initialDefault);
   let root = $derived(nativeElement);
   let body = $state<HTMLDivElement>();
   let mobileDevice = $state(false);
@@ -102,9 +105,11 @@
   let rootId = $derived(id ?? `ant-tabs-${generatedId}`);
   let items = $derived(normalizeTabsItems(sourceItems));
   let uncontrolledKey = $state<string>();
+  let controlledIndex: number | undefined;
+  let acceptedBindingWrite = false;
   // Writing a bindable prop requests a key. Its owner still controls the displayed selection.
   const currentKey = $derived(providedActiveKey ?? uncontrolledKey);
-  let selectedKey = $derived(getTabsActiveKey(items, currentKey ?? initialDefault));
+  let selectedKey = $derived(getTabsActiveKey(items, currentKey ?? fallbackKey));
   let resolvedSize = $derived(size ?? config.componentSize);
   let rootDestroy = $derived(destroyOnHidden ?? false);
   // Ant Design maps logical placement before applying the local rc-tabs direction.
@@ -231,7 +236,27 @@
   let bar = $derived(tabsBarStyleText(authoredBar));
 
   $effect.pre(() => {
-    if (providedActiveKey !== undefined) uncontrolledKey = undefined;
+    if (providedActiveKey !== undefined) {
+      const selected = selectedKey;
+      controlledIndex = items.findIndex(item => item.key === selected);
+      uncontrolledKey = undefined;
+    }
+    else if (controlledIndex !== undefined) {
+      // Refresh the bindable value before another activation can assign a previously cached key.
+      untrack(() => activeKey);
+
+      if (acceptedBindingWrite) {
+        fallbackKey = initialDefault;
+      }
+      else {
+        // rc-tabs recovers the last selected position in the current list on release.
+        const current = items;
+        const index = Math.max(0, Math.min(controlledIndex, current.length - 1));
+        const key = current[index]?.key;
+        fallbackKey = getTabsActiveKey(current, key);
+      }
+      controlledIndex = undefined;
+    }
   });
 
   $effect.pre(() => {
@@ -311,6 +336,13 @@
     return getTabsItemId(rootId, key, kind);
   }
 
+  /** Captures props without mounting a bar until the returned content uses it. */
+  function createDefaultTabBar(
+    props: TabsTabBarProps, wrap?: Snippet<[bar: Snippet]>
+  ): TabsDefaultTabBarContent {
+    return { defaultTabBar: props, wrap };
+  }
+
   function activate(key: string, sourceEvent: MouseEvent | KeyboardEvent) {
     if (!active) return;
 
@@ -335,10 +367,17 @@
     }
 
     if (key !== selectedKey) {
+      const previousOwnerKey = providedActiveKey;
       activeKey = key;
-      // The unbound choice survives prop spreads. A binding can reject the assignment or unmount.
-      if (active && providedActiveKey === undefined && activeKey === key) {
-        uncontrolledKey = key;
+
+      if (active) {
+        const ownerKey = providedActiveKey;
+        // A binding can update the owner during assignment. A plain prop updates via callbacks.
+        acceptedBindingWrite ||= ownerKey !== previousOwnerKey;
+
+        if (ownerKey === undefined && activeKey === key) {
+          uncontrolledKey = key;
+        }
       }
     }
     notify?.(key);
@@ -362,6 +401,18 @@
 {#snippet defaultTabBar(props: TabsTabBarProps)}
   <TabsNav bar={tabsBarStyleLayers(props, authoredBar)} context={navContext} />
 {/snippet}
+{#snippet producedTabBar(content: TabsTabBarContent)}
+  {#if Array.isArray(content)}
+    {#each content as entry}{@render producedTabBar(entry)}{/each}
+  {:else if content && typeof content === 'object' && 'defaultTabBar' in content}
+    {@const { defaultTabBar: props, wrap } = content}
+    {#if wrap}
+      {#snippet barToWrap()}{@render defaultTabBar(props)}{/snippet}
+      {@render wrap(barToWrap)}
+    {:else}{@render defaultTabBar(props)}{/if}
+  {:else if typeof content === 'function'}{@render content()}
+  {:else if typeof content !== 'boolean'}{content}{/if}
+{/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<div {...attributes} bind:this={nativeElement} id={rootId} onwheel={handleWheel}
   dir={navigationDirection} data-ant-tabs-root
@@ -383,7 +434,10 @@
     rootClassName,
     classes.root
   ]} style={inlineStyleText(componentTheme.style, slots.root) || undefined}>
-  {#if renderTabBar}{@render renderTabBar(bar, defaultTabBar)}
+  {#if typeof renderTabBar === 'function'}{@render renderTabBar(bar, defaultTabBar)}
+  {:else if renderTabBar}
+    {@const content = renderTabBar.render(bar, createDefaultTabBar)}
+    {@render producedTabBar(content)}
   {:else}<TabsNav bar={authoredBar} context={navContext} />{/if}
   <div class={`${prefixCls}-body-holder`}><div bind:this={body} class={[
     `${prefixCls}-body`,

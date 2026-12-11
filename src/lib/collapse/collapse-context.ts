@@ -1,9 +1,9 @@
 import { getContext, setContext } from 'svelte';
-import type { Snippet } from 'svelte';
 import type { CssMotionConfig } from '../motion/css-motion.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type {
-  CollapseExpandIconInfo, CollapseItem, CollapseProps, CollapseSemanticSlots, CollapseTrigger
+  CollapseExpandIcon, CollapseExpandIconInfo, CollapseItem, CollapseProps, CollapseSemanticSlots,
+  CollapseTrigger
 } from './collapse.types';
 
 export interface CollapseContext {
@@ -18,7 +18,7 @@ export interface CollapseContext {
   readonly classes: CollapseSemanticSlots;
   readonly styles: CollapseSemanticSlots<CSSStyle>;
   readonly openKeys: readonly string[];
-  readonly expandIcon?: Snippet<[CollapseExpandIconInfo]>;
+  readonly expandIcon?: CollapseExpandIcon;
   itemId(key: string, kind: 'header' | 'panel' | 'label'): string;
   toggle(key: string, event?: MouseEvent, item?: CollapseItem): void;
   iconInfo(

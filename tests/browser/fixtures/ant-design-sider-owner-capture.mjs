@@ -18,7 +18,11 @@ const profiles = [
   { id: 'accept-in-breakpoint', control: 'reject', duringBreakpoint: 'accept', steps: ['narrow', 'wide', 'click'] },
   { id: 'unmount-in-breakpoint', duringBreakpoint: 'unmount', steps: ['narrow', 'wide', 'narrow'] },
   { id: 'replace-breakpoint', duringBreakpoint: 'change-query',
-    steps: ['narrow', 'smaller', 'disable-query', 'wide', 'smaller'] }
+    steps: ['narrow', 'smaller', 'disable-query', 'wide', 'smaller'] },
+  { id: 'release-and-toggle', start: 'narrow', control: 'reject', initialCollapsed: true,
+    steps: ['release', 'click', 'refresh', 'click'] },
+  { id: 'release-and-repeat-rejected-toggle', control: 'reject',
+    steps: ['click', 'release', 'click', 'click'] }
 ];
 
 /** Mounts a real Sider whose callbacks retain the revision of their owner render. */
@@ -137,10 +141,7 @@ const output = process.argv[2];
 assert.ok(output, 'Pass the reference output path');
 const { version, revision, archives, locale, timeZone } = antDesignReactReference;
 const scripts = loadAntDesignReactScripts();
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
-  args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']
-});
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 try {
   const cases = await capture(browser, scripts);
   assert.deepEqual(await capture(browser, scripts), cases);

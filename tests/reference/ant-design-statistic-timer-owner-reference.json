@@ -1,0 +1,488 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": "plain",
+      "initial": {
+        "revision": 0,
+        "value": "048",
+        "events": []
+      },
+      "expired": {
+        "revision": 0,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ]
+        ]
+      },
+      "settled": {
+        "revision": 0,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "replace-at-finish",
+      "initial": {
+        "revision": 0,
+        "value": "048",
+        "events": []
+      },
+      "expired": {
+        "revision": 1,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ]
+        ]
+      },
+      "settled": {
+        "revision": 1,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "remove-handler-at-finish",
+      "initial": {
+        "revision": 0,
+        "value": "048",
+        "events": []
+      },
+      "expired": {
+        "revision": 1,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ]
+        ]
+      },
+      "settled": {
+        "revision": 1,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "add-handler-at-finish",
+      "initial": {
+        "revision": 0,
+        "value": "048",
+        "events": []
+      },
+      "expired": {
+        "revision": 1,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ]
+        ]
+      },
+      "settled": {
+        "revision": 1,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "replace-before-finish",
+      "initial": {
+        "revision": 0,
+        "value": "048",
+        "events": []
+      },
+      "expired": {
+        "revision": 1,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            1,
+            14.666748046875
+          ],
+          [
+            "change",
+            1,
+            -2
+          ],
+          [
+            "finish",
+            1
+          ]
+        ]
+      },
+      "settled": {
+        "revision": 1,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            1,
+            14.666748046875
+          ],
+          [
+            "change",
+            1,
+            -2
+          ],
+          [
+            "finish",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "retarget",
+      "initial": {
+        "revision": 0,
+        "value": "048",
+        "events": []
+      },
+      "expired": {
+        "revision": 1,
+        "value": "092",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ],
+          [
+            "change",
+            1,
+            109.333251953125
+          ],
+          [
+            "change",
+            1,
+            92.666748046875
+          ]
+        ]
+      },
+      "settled": {
+        "revision": 1,
+        "value": "000",
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ],
+          [
+            "change",
+            1,
+            109.333251953125
+          ],
+          [
+            "change",
+            1,
+            92.666748046875
+          ],
+          [
+            "change",
+            1,
+            76
+          ],
+          [
+            "change",
+            1,
+            59.333251953125
+          ],
+          [
+            "change",
+            1,
+            42.666748046875
+          ],
+          [
+            "change",
+            1,
+            26
+          ],
+          [
+            "change",
+            1,
+            9.333251953125
+          ],
+          [
+            "change",
+            1,
+            -7.333251953125
+          ],
+          [
+            "finish",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "unmount",
+      "initial": {
+        "revision": 0,
+        "value": "048",
+        "events": []
+      },
+      "expired": {
+        "revision": 1,
+        "value": null,
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ]
+        ]
+      },
+      "settled": {
+        "revision": 1,
+        "value": null,
+        "events": [
+          [
+            "change",
+            0,
+            31.333251953125
+          ],
+          [
+            "change",
+            0,
+            14.666748046875
+          ],
+          [
+            "change",
+            0,
+            -2
+          ],
+          [
+            "finish",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

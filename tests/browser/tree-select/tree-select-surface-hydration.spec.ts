@@ -22,6 +22,36 @@ test.afterAll(async () => {
   if (cache) await rm(cache, { recursive: true, force: true });
 });
 
+test('TreeSelect adds an open-only computed suffix after strict hydration', async ({ page }) => {
+  const module = await server.ssrLoadModule(fileURLToPath(new URL(
+    '../fixtures/tree-select-suffix-producer-hydration.server.ts', import.meta.url
+  )));
+  const { head, body } = module.renderTreeSelectSuffixProducer();
+  await page.goto('/tree-select-surface-hydration.html');
+  const root = page.locator('#root');
+  await root.evaluate((node, markup) => {
+    document.head.insertAdjacentHTML('beforeend', markup.head);
+    node.innerHTML = markup.body;
+  }, { head, body });
+  const editor = root.getByRole('combobox');
+  const original = await editor.elementHandle();
+  const outside = root.getByRole('button', { name: 'Outside', exact: true });
+  const suffix = root.locator('.ant-select-suffix');
+
+  await expect(editor).toHaveAttribute('aria-expanded', 'true');
+  await expect(suffix).toHaveCount(0);
+  await outside.focus();
+  await page.addScriptTag({ type: 'module', url: '/tree-select-suffix-producer-hydration.client.ts' });
+
+  await expect(suffix).toHaveText('Open suffix');
+  await expect(outside).toBeFocused();
+  expect(await editor.evaluate((node, previous) => node === previous, original)).toBe(true);
+  await expect(root.locator('[data-suffix-events]')).toHaveText('[]');
+
+  await root.dispatchEvent('dispose-suffix-probe');
+  await expect(root.locator('[popover]')).toHaveCount(0);
+});
+
 test('TreeSelect hydrates the initial custom popup in place before moving it to its container', async ({ page }) => {
   const module = await server.ssrLoadModule(fileURLToPath(new URL(
     '../fixtures/tree-select-surface-hydration.server.ts', import.meta.url

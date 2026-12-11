@@ -9,8 +9,9 @@
   import { useForm, useFormField } from '../form/form-context';
   import { useFormFeedback } from '../form/form-feedback-context';
   import { useRadioGroup, useRadioOptionType } from './radio-context';
-  import { connectRadio, syncRadioPeers } from './radio.dom';
+  import { connectRadio, restoreRadioPeers, syncRadioPeers } from './radio.dom';
   import { createCheckableClickLock } from '../checkable.dom';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { getRadioPrefixCss } from './radio-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -19,6 +20,7 @@
   import type { RadioChangeEvent, RadioProps, RadioRef } from './radio.types';
 
   let {
+    checked: providedChecked,
     checked = $bindable<boolean | undefined>(),
     nativeElement = $bindable(),
     inputElement = $bindable(),
@@ -41,6 +43,13 @@
   const resets = new Set<ReturnType<typeof setTimeout>>();
   const clickLock = createCheckableClickLock();
   let alive = true;
+  const checkedState = createBoundValue({
+    initialValue: initialDefault,
+    readProvided: () => providedChecked ?? undefined,
+    readBinding: () => checked,
+    writeBinding: next => { checked = next; },
+    isActive: () => alive
+  });
   let value = $derived(props.value ?? 'on');
   let button = $derived((group?.optionType || optionType) === 'button');
   let radioPrefix = $derived(config.getPrefixCls('radio', props.prefixCls));
@@ -49,7 +58,7 @@
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(radioPrefix !== 'ant-radio' || rootPrefix !== 'ant');
   let prefixCss = $derived(runtimeStyles && getRadioPrefixCss(radioPrefix, rootPrefix));
-  let resolvedChecked = $derived(group ? group.value === value : checked ?? initialDefault);
+  let resolvedChecked = $derived(group ? group.value === value : checkedState.value ?? false);
   let resolvedDefault = $derived(group ? group.defaultValue === value : initialDefault);
   let resolvedDisabled = $derived(
     group
@@ -96,8 +105,9 @@
       return;
     }
 
-    return connectRadio(control, (next) => {
-      checked = next;
+    return connectRadio(control, {
+      update: checkedState.set,
+      readChecked: () => resolvedChecked
     });
   });
 
@@ -176,7 +186,8 @@
       return;
     }
 
-    const next = event.currentTarget.checked;
+    const input = event.currentTarget;
+    const next = input.checked;
     const { onCheckedChange, onChange, onchange } = props;
     const change: RadioChangeEvent = {
       target: { ...info.props, type: 'radio', checked: next },
@@ -187,7 +198,7 @@
     const completeSelection = next ? group?.prepareSelection(value, change) : undefined;
 
     if (!group) {
-      checked = next;
+      checkedState.set(next);
       onCheckedChange?.call(props, next);
     }
 
@@ -195,6 +206,20 @@
     completeSelection?.();
 
     if (alive) onchange?.call(props, event);
+
+    if (!alive || group || control !== input) {
+      return;
+    }
+
+    const accepted = resolvedChecked;
+    if (input.checked !== accepted) {
+      input.checked = accepted;
+    }
+
+    if (next && !accepted) {
+      // The browser has already deselected the peer. Restore it before its binding observes that.
+      restoreRadioPeers(input);
+    }
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -221,7 +246,10 @@
         return;
       }
 
-      checked = input.checked;
+      checkedState.set(input.checked);
+      if (alive && control === input) {
+        input.checked = resolvedChecked;
+      }
     }, 0);
     resets.add(reset);
   }

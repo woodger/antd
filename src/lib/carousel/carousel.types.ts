@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes, HTMLButtonAttributes, SvelteHTMLElements } from 'svelte/elements';
 import type { CSSStyle } from '../style/inline-style.types';
 
 export type CarouselContent = string | number | bigint | boolean | null | undefined | Snippet
@@ -11,7 +11,7 @@ export type CarouselSwipeDirection = 'left' | 'right' | 'up' | 'down' | 'vertica
 export type CarouselAutoplayState = 'playing' | 'paused' | 'hovered' | 'focused' | null;
 export type CarouselPlayType = 'update' | 'leave' | 'blur' | 'play' | 'playing';
 
-/** One original child. The snippet renders in its div, and width replaces React style.width. */
+/** One original div. The width property supplies the authored width for variableWidth. */
 export interface CarouselItem {
   children?: CarouselContent;
   width?: number | string;
@@ -19,6 +19,34 @@ export interface CarouselItem {
   style?: CSSStyle;
   attributes?: Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class' | 'style'>;
 }
+
+type CarouselElementTag = keyof HTMLElementTagNameMap | 'svg';
+
+/** An authored native child. Slick preserves its tag and applies the layout for each clone. */
+export type CarouselItemElement = {
+  [Tag in CarouselElementTag]: Pick<CarouselItem, 'children' | 'width' | 'class' | 'style'> & {
+    tag: Tag;
+    root?: never;
+    attributes?: Omit<SvelteHTMLElements[Tag], 'children' | 'class' | 'style'>;
+  };
+}[CarouselElementTag];
+
+export interface CarouselItemRootProps {
+  class?: string;
+  style: string;
+  /** Override supplied when Slick groups the slide. Responsive unslick leaves it undefined. */
+  tabindex?: number;
+}
+
+/** A custom child component can apply Slick's resolved props to its own root. */
+export interface CarouselItemRoot extends Omit<CarouselItem, 'attributes'> {
+  root: Snippet<[props: CarouselItemRootProps, children: Snippet]>;
+  tag?: never;
+  attributes?: never;
+}
+
+export type CarouselSlideItem = (CarouselItem & { tag?: never; root?: never; })
+  | CarouselItemElement | CarouselItemRoot;
 
 /** Root props for a custom arrow. onClick is omitted for a disabled direction. */
 export interface CarouselArrowProps {
@@ -31,13 +59,71 @@ export interface CarouselArrowProps {
   'data-role': 'none';
 }
 
-/** appendDots applies these props to its root. customPaging applies onClick to the button. */
+/** Authored arrow element. Slick supplies class, style, data-role, and onclick. */
+export type CarouselArrowElement = {
+  [Tag in CarouselElementTag]: {
+    children?: CarouselContent;
+    attributes?: Omit<SvelteHTMLElements[Tag], 'children' | 'style'> & { style?: CSSStyle; };
+  } & (Tag extends 'button' ? { tag?: Tag; } : { tag: Tag; });
+}[CarouselElementTag];
+
+export interface CarouselArrowRenderer {
+  /** Produces an element from the current arrow props, or leaves the slot empty. */
+  render(props: CarouselArrowProps): CarouselArrowElement | false | null | undefined;
+}
+
+export type CarouselArrow = CarouselArrowElement | CarouselArrowRenderer
+  | Snippet<[props: CarouselArrowProps]>;
+
+/** Props for the root element of the dots list. */
 export interface CarouselDotsProps {
   class: string;
   className: string;
   onMouseEnter?: () => void;
   onMouseOver?: () => void;
   onMouseLeave?: () => void;
+}
+
+/** Navigation command for the original dot index. */
+export interface CarouselPagingProps {
+  onClick: (event: MouseEvent) => void;
+}
+
+/** Native paging button. Slick supplies its click handler. */
+export interface CarouselPagingButton {
+  children?: CarouselContent;
+  style?: CSSStyle;
+  attributes?: Omit<HTMLButtonAttributes, 'children' | 'style'>;
+}
+
+export interface CarouselPagingRenderer {
+  /** Returns a native button description or a snippet that applies the navigation command. */
+  render(index: number, props: CarouselPagingProps): CarouselPagingButton | Snippet;
+}
+
+/** A dot and its active state before the list renderer selects and orders the dots. */
+export interface CarouselDot {
+  readonly index: number;
+  readonly active: boolean;
+  /** Value returned by the object's customPaging renderer, when supplied. */
+  readonly paging?: CarouselPagingButton | Snippet;
+}
+
+/** Root element for the dots. Slick supplies its class and hover handlers. */
+export interface CarouselDotsElement {
+  /** Defaults to ul. */
+  tag?: keyof HTMLElementTagNameMap;
+  /** Selects and orders the original dots. Defaults to all dots in their original order. */
+  items?: readonly CarouselDot[];
+  /** Wraps or replaces the selected dots inside the custom root. */
+  children?: Snippet<[dots: Snippet]>;
+  style?: CSSStyle;
+  attributes?: Omit<HTMLAttributes<HTMLElement>, 'children' | 'style'>;
+}
+
+export interface CarouselDotsRenderer {
+  /** Receives the original dots after customPaging has run for each dot. */
+  render(dots: readonly CarouselDot[], props: CarouselDotsProps): CarouselDotsElement;
 }
 
 /** Delegated react-slick 2.0.0 Settings. Defaults are defined in the implementation. */
@@ -48,7 +134,8 @@ export interface CarouselSlickSettings {
   adaptiveHeight?: boolean;
   /** Called after speed elapses. An interrupted transition reports the previous index. */
   afterChange?: (currentSlide: number) => void;
-  appendDots?: Snippet<[dots: Snippet, props: CarouselDotsProps]>;
+  /** A snippet applies root props explicitly. A renderer returns the root and its dot order. */
+  appendDots?: Snippet<[dots: Snippet, props: CarouselDotsProps]> | CarouselDotsRenderer;
   /** @defaultValue false */
   arrows?: boolean;
   asNavFor?: CarouselRef | null;
@@ -62,8 +149,8 @@ export interface CarouselSlickSettings {
   children?: CarouselContent;
   class?: string;
   cssEase?: string;
-  /** A custom renderer explicitly applies onClick to its own native button. */
-  customPaging?: Snippet<[index: number, props: { onClick: (event: MouseEvent) => void; }]>;
+  /** A snippet applies onClick explicitly. A renderer can return a button with onClick applied. */
+  customPaging?: Snippet<[index: number, props: CarouselPagingProps]> | CarouselPagingRenderer;
   dots?: boolean;
   dotsClass?: string;
   /** Mouse drag. Touch separately uses swipe and touchMove. @defaultValue false */
@@ -77,7 +164,7 @@ export interface CarouselSlickSettings {
   /** Reapplied when the prop or root RTL setting changes. @defaultValue 0 */
   initialSlide?: number;
   lazyLoad?: CarouselLazyLoad;
-  nextArrow?: Snippet<[props: CarouselArrowProps]>;
+  nextArrow?: CarouselArrow;
   onEdge?: (direction: CarouselSwipeDirection) => void;
   onInit?: () => void;
   /** Indexes include upstream Slick's leading and trailing clones. */
@@ -88,7 +175,7 @@ export interface CarouselSlickSettings {
   pauseOnDotsHover?: boolean;
   pauseOnFocus?: boolean;
   pauseOnHover?: boolean;
-  prevArrow?: Snippet<[props: CarouselArrowProps]>;
+  prevArrow?: CarouselArrow;
   /** Registered on mount. The breakpoint is applied on the matchMedia event. */
   responsive?: readonly CarouselResponsiveObject[];
   /** Positive integer. Rows are grouped into logical slides. @defaultValue 1 */
@@ -128,7 +215,7 @@ export interface CarouselProps extends Omit<
   'dots' | 'dotsClass' | 'autoplay' | 'verticalSwiping'
 > {
   /** Takes precedence over children. Snippets are not inspected as a React virtual tree. */
-  items?: readonly CarouselItem[];
+  items?: readonly CarouselSlideItem[];
   effect?: CarouselEffect;
   style?: CSSStyle;
   /** A nonempty local prefix takes precedence. Otherwise uses ConfigProvider.prefixCls. */

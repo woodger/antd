@@ -9,10 +9,15 @@
   import { provideMenu, useMenu, type MenuContext } from './menu-context';
   import { getMenuPopupAlignment } from './menu-popup-align.engine';
   import { createMenuPopupPosition } from './menu-popup-align.dom';
-  import { connectPopup, type PopupConnection } from '../popup/popup.dom';
+  import {
+    connectPopup, isPopupFocusWithin, watchPopupMouseLeave, type PopupConnection
+  } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import { getPopupPlacement, type PopupSourceAlign } from '../popup/popup-position.engine';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
-  import { getMenuHoverRelatedTarget, withMenuCurrentTarget } from './menu-event.dom';
+  import { findMenuPopupOwner, getMenuHoverRelatedTarget } from './menu-event.dom';
+  import { withEventCurrentTarget } from '../event-target.dom';
   import { connectInlineStyle } from '../style/inline-style.dom';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import {
@@ -54,6 +59,7 @@
   const layer = useZIndex('popup');
   let overflowRest = $derived(entry.overflow === true);
   let popupPath = $derived(entry.path.map(context.id).join(' '));
+  const popupDepth = $derived(entry.path.length);
   let item = $derived(menuSubMenu(entry));
   // Descendants inherit the branch overrides, including their copies in the More popup.
   const itemContext: MenuContext = Object.create(context, {
@@ -112,7 +118,12 @@
   let title = $state<HTMLButtonElement>();
   let popup = $state<HTMLDivElement>();
   let positionConnection: PopupConnection | undefined;
-  let popupContainer = $state<HTMLElement | ShadowRoot>();
+  const firstPopupKey = Symbol();
+  let firstPopupHost = $state<HTMLElement | ShadowRoot>();
+  let inlinePopup: HTMLElement | undefined;
+  let disclosureRevision = $state(0);
+  let requestedAtResolution = false;
+  let titlePoint = $state.raw<PopupPoint>();
   let client = $state(false);
   let shown = $state(false);
   let popupPlacement = $state<TooltipPlacement>();
@@ -221,27 +232,58 @@
   }
 
   function resolveContainer(trigger?: HTMLElement) {
-    const target = context.getPopupContainer!(trigger!);
-    popupContainer = target;
-    return target;
+    return context.getPopupContainer!(trigger!);
   }
-  $effect.pre(() => {
-    const getter = context.getPopupContainer;
-    if (!getter || inactive) {
-      popupContainer = undefined;
-    }
-    // A regular Menu opens Trigger after RAF. forceRender allows the first value to be undefined.
-    else if (ownerVisible && context.forceRender && !title && !getter.length) {
-      resolveContainer(undefined);
-    }
-  });
   const portal = createPopupContainer(() => ({
     open: ownerVisible && !inactive && (popupPresented || context.forceRender),
     rendered: popupRendered,
     reference: title,
     getPopupContainer: context.getPopupContainer ? resolveContainer : undefined,
+    // #key пересоздаёт подменю при смене хоста, прежняя панель удаляется целиком.
+    restoreOnDestroy: false,
+    onContainerResolved: reconcilePopupCache,
     themeStyle: popupStyle
-  }));
+  }), () => {
+    void entry;
+    if (popupRendered) void context.open;
+    if (popupRequested) {
+      void context.active;
+      void context.selected;
+      void childrenActive;
+      void disclosureRevision;
+    }
+  }, () => titlePoint);
+  const popupPortalAttributes = portal.prepareAttributes();
+  const popupContainer = $derived(portal.getTarget());
+  const popupKey = $derived(popupContainer === firstPopupHost ? firstPopupKey : popupContainer);
+
+  $effect.pre(() => {
+    const getter = context.getPopupContainer;
+    if (!getter || inactive) {
+      portal.setInitialTarget();
+    }
+    // A regular Menu opens Trigger after RAF. forceRender allows the first value to be undefined.
+    else if (ownerVisible && context.forceRender && !title && !getter.length) {
+      portal.setInitialTarget(resolveContainer(undefined));
+    }
+  });
+
+  /** Сбрасывает кеш закрытой панели, когда портал пересоздаёт содержимое в другом хосте. */
+  function reconcilePopupCache(target: typeof popupContainer, previous: typeof popupContainer) {
+    // Первая готовая цель принимает уже созданную оболочку, в том числе при гидратации.
+    if (target && !previous && !firstPopupHost && !inlinePopup && !portal.hasInitialTarget()) {
+      firstPopupHost = target;
+    }
+
+    const wasRequested = requestedAtResolution;
+    requestedAtResolution = popupRequested;
+
+    // Только что закрытая панель сохраняет текущий переход при переносе хоста.
+    if (previous && target !== previous && !popupPresented && !forcePopup && !wasRequested) {
+      popupVisited = false;
+      popupForced = false;
+    }
+  }
 
   let popupPaint: {
     node: HTMLDivElement;
@@ -330,6 +372,34 @@
     return path?.split(' ').includes(context.id(entry.key)) ?? false;
   }
 
+  function ownsPopupTarget(target: Node) {
+    return containsPopupTarget(target) || Boolean(popup && isPopupFocusWithin(popup, target));
+  }
+
+  function ownsHoverTarget(target: Node) {
+    return row?.contains(target) === true || ownsPopupTarget(target);
+  }
+
+  function dismissOutside(target: Node) {
+    const surface = popup;
+    const anchor = title;
+    if (!surface || !anchor || !shown || !popupRequested || blocked || surface.inert
+      || anchor.closest('[inert]')) {
+      return;
+    }
+
+    const popupRoot = surface.getRootNode();
+    const anchorRoot = anchor.getRootNode();
+    if (anchor.contains(target) || ownsPopupTarget(target)
+      || popupRoot instanceof ShadowRoot && popupRoot.host === target
+      || anchorRoot instanceof ShadowRoot && anchorRoot.host === target) {
+      return;
+    }
+
+    cancel();
+    context.setOpen(entry, false);
+  }
+
   // The branch has one boundary for all its surfaces, including those with different DOM parents.
   function notifyBranchHover(event: MouseEvent, entering: boolean, surface?: HTMLElement) {
     if ((!item.onMouseEnter && !item.onMouseLeave) || !row || inactive || context.locked
@@ -344,7 +414,7 @@
     shadowTransfer = undefined;
 
     const related = getMenuHoverRelatedTarget(event, entering);
-    if (related && (row.contains(related) || containsPopupTarget(related))) {
+    if (related && ownsHoverTarget(related)) {
       const root = surface?.getRootNode();
       if (!entering && root instanceof ShadowRoot) {
         // For the mouseenter from the same movement, relatedTarget is the previous surface's host.
@@ -355,37 +425,86 @@
 
     const handler = entering ? item.onMouseEnter : item.onMouseLeave;
     if (handler) {
-      withMenuCurrentTarget(event, row, domEvent => handler({ key: entry.key, domEvent }));
+      withEventCurrentTarget(event, row, domEvent => handler({ key: entry.key, domEvent }));
+      context.refreshSubmenuContainers();
     }
   }
 
   function branchEnter(event: MouseEvent) {
     if (!blocked) context.activate(entry.key);
-    context.hover(entry, true);
     notifyBranchHover(event, true);
   }
 
   function branchLeave(event: MouseEvent) {
     if (context.active === entry.key) context.activate(null);
-    context.hover(entry, false);
     notifyBranchHover(event, false);
+  }
+
+  /** Uses physical hover for disclosure and leaves compatibility mouse events to public callbacks. */
+  function pointerHover(event: PointerEvent, entering: boolean) {
+    if (event.pointerType === 'touch' || event.currentTarget === popup && !popupRequested) {
+      return;
+    }
+
+    const related = entering ? null : getMenuHoverRelatedTarget(event, false);
+    context.hover(entry, entering, related);
   }
 
   function titleHover(event: MouseEvent, entering: boolean) {
     if (blocked || context.locked || title?.closest('[inert]')) return;
 
+    if (entering && context.mode !== 'inline' && context.trigger === 'hover') {
+      titlePoint = getPopupEventPoint(event);
+    }
     const handler = entering ? item.onTitleMouseEnter : item.onTitleMouseLeave;
-    handler?.({ key: entry.key, domEvent: event });
+    if (handler) {
+      handler({ key: entry.key, domEvent: event });
+      context.refreshSubmenuContainers();
+    }
+  }
+
+  function titleClick(event: MouseEvent) {
+    if (context.locked) return;
+
+    cancel();
+    context.titleClick(entry, event);
+  }
+
+  /** Requests the toggle before the tap delivers its native title click. */
+  function titleTouch(event: TouchEvent) {
+    if (context.mode === 'inline' || context.trigger !== 'hover' || blocked || context.locked
+      || !ownerVisible || event.defaultPrevented || title?.closest('[inert]')) {
+      return;
+    }
+
+    cancel();
+    context.setOpen(entry, !opened);
   }
 
   function popupHover(event: MouseEvent, entering: boolean) {
-    if (popupRequested) context.hover(entry, entering);
     if (popup && !popup.inert && !popup.hidden) {
       context.notifyPopupHover(entry, event, entering, popup);
     }
   }
 
+  /** The nearest Menu surface forwards a nested portal's departure to its logical ancestors. */
+  function ownedPortalLeave(event: MouseEvent, origin: Node) {
+    const surface = popup;
+    if (!surface || row?.contains(origin) || surface.contains(origin)
+      || findMenuPopupOwner(origin, containsPopupTarget) !== surface) {
+      return;
+    }
+
+    const related = getMenuHoverRelatedTarget(event, false);
+    if (related && ownsHoverTarget(related)) return;
+
+    const source = origin instanceof HTMLElement ? origin : origin.parentElement;
+    context.hover(entry, false, related);
+    context.notifyPopupHover(entry, event, false, source ?? surface);
+  }
+
   function connectEvents(element: HTMLElement) {
+    if (untrack(() => !context.getPopupContainer || !ownerVisible)) inlinePopup = element;
     const disconnectOwner = dropdown?.registerPopup(element) ?? context.registerPopup?.(element);
     const keyboard = on(element, 'keydown', event => {
       const root = context.nativeElement;
@@ -395,11 +514,12 @@
 
       // The portal preserves the root callback's currentTarget and the original event target. Enter
       // can close the popup before that event bubbles to this surface.
-      withMenuCurrentTarget(event, root, context.keydown);
+      withEventCurrentTarget(event, root, context.keydown);
     });
     // Svelte calls delegated child handlers inside the ShadowRoot first and preserves domEvent.target.
     const click = on(element, 'click', () => {});
     return () => {
+      if (inlinePopup === element) inlinePopup = undefined;
       disconnectOwner?.();
       keyboard();
       click();
@@ -410,7 +530,20 @@
     if (context.getPopupContainer) containerUsed = true;
   });
   $effect(() => inactive || overflowHidden || context.locked
-    ? undefined : context.registerHover(entry.key, { schedule: hover, notify: notifyBranchHover }));
+    ? undefined : context.registerBranch(entry.key, {
+      schedule: hover,
+      notify: notifyBranchHover,
+      // Повторный запрос тоже обновляет хост, даже если контролируемые openKeys те же.
+      refreshContainer,
+      refreshAfterOwnerUpdate: () => {
+        if (ownerVisible && popupRendered) portal.refreshAfterOwnerUpdate();
+      }
+    }));
+  $effect(() => {
+    if (popupRendered && !inlineCopy && !overflowHidden && !context.locked) {
+      return context.registerPopupDismissal(popupDepth, dismissOutside);
+    }
+  });
   $effect(() => {
     if (!popupPresented || !popup || !title) {
       return;
@@ -445,7 +578,7 @@
         || popupMotion.state.step === 'start' || popupMotion.state.step === 'active',
       get interactive() { return popupRequested; },
       preserveFocus: false,
-      isRelatedTarget: containsPopupTarget,
+      dismissOnOutside: false,
       getPosition,
       portalAlignment: {
         // A consumer-defined motion can animate its own transform on the live surface.
@@ -461,10 +594,10 @@
       onVisibilityChange: next => {
         shown = next;
       },
-      onDismiss: reason => {
+      onDismiss: () => {
+        cancel();
         context.setOpen(entry, false);
-        if (reason === 'escape')
-          context.focusItem(entry.key);
+        context.focusItem(entry.key);
       }
     }));
     positionConnection = connection;
@@ -472,6 +605,23 @@
       if (positionConnection === connection) positionConnection = undefined;
       connection();
     };
+  });
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !popupRequested || !shown) return;
+
+    const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
+    return watchPopupMouseLeave(surface, root, ownsHoverTarget, ownedPortalLeave, {
+      ignoreTouch: true
+    });
+  });
+  $effect(() => {
+    if (context.parentPopupShown) {
+      // Панель, измеренная до открытия родителя, должна стать доступной до восстановления фокуса.
+      untrack(() => {
+        if (!shown) positionConnection?.align();
+      });
+    }
   });
   $effect(() => {
     if (!ownerVisible || blocked || context.locked || context.mode === 'inline'
@@ -484,7 +634,16 @@
       clearTimeout(timer);
     timer = undefined;
   }
-  function hover(next: boolean) {
+
+  function refreshContainer() {
+    disclosureRevision += 1;
+  }
+
+  function hover(next: boolean, related: Node | null) {
+    if (!next && related && ownsHoverTarget(related)) {
+      return;
+    }
+
     childrenActive = next;
     cancel();
     if (!ownerVisible || blocked || context.locked || context.mode === 'inline'
@@ -494,7 +653,12 @@
 
     timer = setTimeout(() => {
       timer = undefined;
-      context.setOpen(entry, next);
+      if (opened === next) {
+        refreshContainer();
+      }
+      else {
+        context.setOpen(entry, next);
+      }
     }, Math.max(0, next ? context.openDelay : context.closeDelay) * 1000);
   }
   onDestroy(cancel);
@@ -575,6 +739,8 @@
   data-menu-overflow-hidden={overflowHidden || undefined}
   inert={overflowHidden || undefined} aria-hidden={overflowHidden || undefined}
   style={inlineStyleText(item.style) || undefined}
+  onpointerenter={event => pointerHover(event, true)}
+  onpointerleave={event => pointerHover(event, false)}
   onmouseenter={branchEnter} onmouseleave={branchLeave}>
   <button data-ant-menu-submenu-title type="button" disabled={blocked} bind:this={title}
     {@attach node => inactive || overflowHidden || context.locked
@@ -601,14 +767,10 @@
         context.mode === 'inline' && `padding-${context.direction === 'rtl'
           ? 'right' : 'left'}:${entry.level * context.inlineIndent}px`
       ].filter(Boolean).join(';') || undefined}
-    onclick={event => {
-        if (context.locked) return;
-        cancel();
-        context.titleClick(entry, event);
-      }} onkeydown={event => {
-          if (event.key === ' ')
-            event.preventDefault();
-        }}
+    ontouchstart={titleTouch} onclick={titleClick} onkeydown={event => {
+      if (event.key === ' ')
+        event.preventDefault();
+    }}
     onmouseenter={event => titleHover(event, true)}
     onmouseleave={event => titleHover(event, false)}
     onfocus={() => {
@@ -649,7 +811,7 @@
     <MenuInlineSubMenu {entry} {theme} id={popupId} style={nestedStyle} open={opened} />
   {/if}
   {#if popupRendered}
-    {#key popupContainer}
+    {#key popupKey}
       <div data-ant-menu-prefix={dropdown ? undefined : context.prefixCls}
         data-ant-menu-root-prefix={dropdown ? undefined : context.rootPrefixCls}
         data-ant-menu-icon-prefix={dropdown ? undefined : context.iconPrefixCls}
@@ -659,7 +821,8 @@
         data-ant-dropdown-source-theme={dropdown?.sourceTheme || undefined}
         data-menu-popup-path={popupPath} id={popupRender && !context.exiting ? surfaceId : undefined}
         data-ant-menu-motion={context.rootPrefixCls}
-        bind:this={popup} role="presentation" popover="manual"
+        {...popupPortalAttributes} bind:this={popup} role="presentation" popover="manual"
+        onclick={notifyPopupClick}
         hidden={!popupPresented || !shown}
         inert={popupLeaving || context.locked || undefined}
         aria-hidden={popupLeaving || context.locked || undefined}
@@ -680,13 +843,15 @@
             popupMotion.state.className
           ]}
         style={untrack(() => popupStyle)}
+        onpointerenter={event => pointerHover(event, true)}
+        onpointerleave={event => pointerHover(event, false)}
         onmouseenter={event => popupHover(event, true)}
         onmouseleave={event => popupHover(event, false)}
         onanimationend={popupMotion.end} ontransitionend={popupMotion.end}
         {@attach portal}
         {@attach connectPopupStyle}
         {@attach connectEvents}>
-        <MenuPopupContent {entry} {theme} {popupRender} isInlineCopy={inlineCopy}
+        <MenuPopupContent {entry} {theme} {popupRender} {shown} isInlineCopy={inlineCopy}
           mode={inlineCopy ? 'inline' : effectivePopupMode} leaving={popupLeaving}
           id={popupLeaving && popupMode === 'inline' ? undefined
             : inlineCopy && popupRender ? `${surfaceId}-list` : popupId}

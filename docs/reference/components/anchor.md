@@ -34,6 +34,13 @@ OnChange receives raw href. Repeated scroll with the same mapped highlight
 avoids a duplicate callback. Selecting a different raw link still reports
 it when the highlight is unchanged.
 
+When `onClick` or `onChange` retargets the link, the history write uses the
+`href` and `replace` from the start of the activation. The next activation
+uses the updated props. Removing Anchor inside `onClick` still completes the
+history write. In the React 6.6.8 removal trace, `onChange` and scrolling also
+run after removal. Svelte stops the scroll work when the owner unmounts.
+[React measurements](../../../tests/reference/ant-design-anchor-navigation-owner-reference.json)
+
 Scrolling uses the upstream cubic easing over 450ms. Scroll tracking pauses
 during animation. Re-selecting the same link leaves the animation in place,
 and another link cancels it. Unmount removes the scroll listener and cancels

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { readOverlayPortalGeometry } from '../overlay-portal-geometry-metrics';
 import {
-  overlayPortalCases, overlayPortalOwners, overlayPortalViewport
+  overlayPortalCases, overlayPortalOwners, overlayPortalViewport, typographyPortalCases
 } from '../fixtures/overlay-portal-geometry-cases';
 import { expect, test } from '../test';
 import {
@@ -22,11 +22,17 @@ interface PortalReference {
 const referencePath = '../../reference/ant-design-overlay-portal-geometry-reference.json';
 const capture = new URL(referencePath, import.meta.url);
 const reference: { cases: PortalReference[]; } = JSON.parse(readFileSync(capture, 'utf8'));
+const typographyCapture = new URL(
+  '../../reference/ant-design-typography-portal-geometry-reference.json', import.meta.url
+);
+const typographyReference: { cases: Omit<PortalReference, 'owner'>[]; } = JSON.parse(
+  readFileSync(typographyCapture, 'utf8')
+);
 
 /** Compares all box coordinates within a physical CSS pixel and keeps metadata exact. */
-async function expectGeometry(page: Page, expected: Geometry) {
+async function expectGeometry(page: Page, expected: Geometry, requireAlignment = true) {
   await expect.poll(async () => {
-    const actual = await page.evaluate(readOverlayPortalGeometry);
+    const actual = await page.evaluate(readOverlayPortalGeometry, requireAlignment);
     if (!actual) return actual;
 
     for (const key of ['anchor', 'popup', 'arrow'] as const) {
@@ -37,6 +43,39 @@ async function expectGeometry(page: Page, expected: Geometry) {
 
     return actual;
   }).toEqual(expected);
+}
+
+for (const sample of typographyPortalCases) {
+  test(`Typography matches React portal geometry in ${sample.name}`, async ({ page }) => {
+    const expected = typographyReference.cases.find(row => row.name === sample.name);
+    if (!expected) throw new Error(`Missing Typography React reference for ${sample.name}`);
+
+    await page.goto(`/?fixture=overlay-portal-geometry&owner=typography&sample=${sample.name}`);
+    const anchor = page.locator('#geometry-anchor');
+    await anchor.click();
+    const popup = page.locator('.geometry-overlay:popover-open');
+    const original = await popup.elementHandle();
+    await expectGeometry(page, expected.initial, false);
+
+    if (expected.changed && sample.scroll !== undefined) {
+      const editor = popup.getByRole('textbox', { name: 'Overlay draft' });
+      await editor.fill('Keep this draft');
+      await editor.evaluate((node: HTMLInputElement) => node.setSelectionRange(1, 6));
+      await page.locator('#geometry-frame').evaluate((frame, update) => {
+        if (update.transform) frame.style.transform = update.transform;
+        frame.scrollTop = update.scroll;
+      }, { transform: sample.transform, scroll: sample.scroll });
+
+      await expectGeometry(page, expected.changed, false);
+      await expect(editor).toBeFocused();
+      await expect(editor).toHaveValue('Keep this draft');
+      expect(await editor.evaluate((node: HTMLInputElement) => [
+        node.selectionStart, node.selectionEnd
+      ])).toEqual([1, 6]);
+    }
+
+    expect(await popup.evaluate((node, previous) => node === previous, original)).toBe(true);
+  });
 }
 
 test.use({ viewport: overlayPortalViewport, locale: 'en-US' });

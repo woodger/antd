@@ -1,11 +1,18 @@
 <script module lang="ts">
   import { getContext, setContext } from 'svelte';
+  import type { TooltipProps } from './tooltip.types';
 
   interface TooltipAnchor {
     element: () => HTMLElement | undefined;
     enabled: () => boolean;
     connectClick: (handler: (event: MouseEvent) => void) => () => void;
     connectDescription?: (id: string) => () => void;
+    /** Retains standalone focus, hover, and eager content when a wrapper is replaced. */
+    useWrapperDefaults?: boolean;
+    /** Mounts retained content while an owner releases to closed local state. */
+    prepareHiddenPopup?: boolean;
+    /** Supplies authored values when the anchor owner passes effective visibility or content. */
+    getSemanticProps?: () => Pick<TooltipProps, 'open' | 'overlay'>;
   }
 
   const anchorKey = Symbol('tooltip-anchor');
@@ -22,17 +29,23 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { isContentRenderer } from '../render-content.engine';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
+  import { hasPopupBodyOverride } from '../popup/popup-surface.engine';
+  import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import {
-    getTooltipActions,
+    canDismissTooltipOnOutsidePress,
     getTooltipContent,
     getTooltipDelay,
-    hasTooltipContent
+    getTooltipOutsidePressEvents,
+    hasTooltipContent,
+    resolveTooltipActions
   } from './tooltip.engine';
-  import type { TooltipProps, TooltipRef, TooltipTrigger } from './tooltip.types';
+  import { hasTooltipSemanticCallbacks, prepareTooltipSemantics } from './tooltip-semantic.engine';
+  import type { TooltipRef, TooltipTrigger } from './tooltip.types';
   import TooltipPopup from './TooltipPopup.svelte';
 
   let {
@@ -59,6 +72,7 @@
   } = $derived(props);
 
   const config = useConfig();
+  const designTokens = useDesignTokenContext();
   const runtimeStyles = useRuntimeStyles();
   const layer = useZIndex('container', () => props.zIndex);
   provideZIndex(() => layer.contextZIndex);
@@ -67,31 +81,45 @@
     // A Tooltip inside custom content gets its own trigger.
     setContext(anchorKey, undefined);
   }
+  const wrapperDefaults = !external || external.useWrapperDefaults === true;
+  const sourceEvents = $derived(!wrapperDefaults || Boolean(config.tooltip));
   // Upstream configuration uses hover. Without it, the existing native hover and focus behavior stays in use.
   let resolvedTrigger = $derived<TooltipTrigger | readonly TooltipTrigger[]>(
-    trigger || config.tooltip?.trigger || (external || config.tooltip ? 'hover' : ['hover', 'focus'])
+    trigger || config.tooltip?.trigger || (sourceEvents ? 'hover' : ['hover', 'focus'])
   );
   let enterDelay = $derived(mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1);
   let leaveDelay = $derived(mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1);
-  let actionOverrides = $derived(props.showAction !== undefined || props.hideAction !== undefined);
-  let actions = $derived(getTooltipActions(resolvedTrigger, props.showAction, props.hideAction));
-  const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
-  let sourceTouch = $derived(actionOverrides || Boolean(external || config.tooltip));
-  let sourceTrigger = $derived(Boolean(external || config.tooltip) || resolvedTrigger.length === 0
-    || supports('click') || supports('contextMenu') || actionOverrides);
-  const initialDefault = untrack(() => defaultOpen);
-  // Separate raw state survives spread prop updates without an open prop.
-  let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(
-    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
+  const { actions, direct: directAction, overrides: actionOverrides } = $derived(
+    resolveTooltipActions(resolvedTrigger, props)
   );
+  const outsideEvents = $derived(getTooltipOutsidePressEvents(actions.hide, actionOverrides));
+  const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
+  // A local focus trigger uses independent actions. The native default combines hover and focus.
+  const localFocus = $derived(Boolean(trigger) && supports('focus'));
+  const sourceTouch = $derived(actionOverrides || sourceEvents || localFocus);
+  const sourceTrigger = $derived(sourceTouch || resolvedTrigger.length === 0
+    || supports('click') || supports('contextMenu'));
+  const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
+  const rawOpen = $derived(openState.value);
   let wrapper = $state<HTMLSpanElement>();
   let childAnchor = $state<Element>();
   let host = $derived(external ? external.element() : wrapper);
   let anchor = $derived(external ? host : childAnchor);
+  // При первом монтаже портал получает триггер до обновления наблюдателя.
+  const portalAnchor = $derived(external || anchor?.isConnected
+    ? anchor : wrapper?.firstElementChild ?? wrapper);
+  const triggerEvents = usePopupTriggerEvents(
+    () => external && !external.enabled() ? undefined : host, () => props, !external
+  );
+  const triggerClick = triggerEvents.forward(handleClick);
+  const triggerContextMenu = triggerEvents.forward(handleContextMenu);
+  const triggerTouch = triggerEvents.forward(handleTouchStart);
+  const triggerFocus = triggerEvents.forward(handleFocus);
+  const triggerBlur = triggerEvents.forward(handleBlur);
   let popupController = $state<{
     getPopupElement: () => HTMLSpanElement | undefined;
     forceAlign: () => void;
+    notifyContainerOwner: (callback: () => void, includeRetained?: boolean) => void;
   }>();
   let pending: ReturnType<typeof setTimeout> | undefined;
   let hovered = false;
@@ -106,19 +134,33 @@
   let content = $derived(isContentRenderer(contentSource)
     ? contentSource.render() : contentSource);
   let available = $derived(hasTooltipContent(contentSource));
-  let visible = $derived(!props.disabled && available && rawOpen);
+  const popupAvailable = $derived(available || providedOpen !== undefined && hasPopupBodyOverride(props));
+  let visible = $derived(!props.disabled && popupAvailable && rawOpen);
   const describe = $derived(anchor && (!external || visible)
     ? external?.connectDescription ?? anchor : undefined);
   let popupVisited = $state(false);
+  const semanticProps = $derived({
+    ...props,
+    open: providedOpen,
+    ...external?.getSemanticProps?.(),
+    trigger: resolvedTrigger,
+    mouseEnterDelay: enterDelay,
+    mouseLeaveDelay: leaveDelay
+  });
+  const preparedSemantics = $derived(external && hasTooltipSemanticCallbacks(props, config.tooltip)
+    ? prepareTooltipSemantics(semanticProps, config, designTokens.state.token) : undefined);
   const popupContent = $derived.by(() => {
-    // React prepares the data while closed. The popup controls when to display the result.
+    // Prepare external content and slots even when the owner keeps its popup unmounted.
     const title = content;
-    const shouldMount = !external || props.forceRender || visible || popupVisited;
-    return shouldMount ? { title } : undefined;
+    const semantics = preparedSemantics;
+    const shouldMount = wrapperDefaults || props.forceRender || visible || popupVisited;
+    return shouldMount ? { title, semantics } : undefined;
   });
 
   $effect.pre(() => {
-    if (external && (visible || props.forceRender)) popupVisited = true;
+    if (external && (visible || props.forceRender || available && external.prepareHiddenPopup)) {
+      popupVisited = true;
+    }
   });
 
   onMount(() => {
@@ -158,11 +200,14 @@
     const disconnect = [
       on(element, 'pointerenter', handleEnter),
       on(element, 'pointerleave', handleLeave),
-      on(element, 'focusin', handleFocus),
-      on(element, 'focusout', event => handleBlur(event, element)),
-      external.connectClick(handleClick),
-      on(element, 'contextmenu', handleContextMenu),
-      on(element, 'touchstart', handleTouchStart)
+      on(element, 'focusin', triggerFocus),
+      on(element, 'focusout', triggerEvents.forward(event => handleBlur(event, element))),
+      external.connectClick(triggerEvents.forward(handleClick, element)),
+      on(element, 'contextmenu', triggerContextMenu),
+      on(element, 'touchstart', triggerTouch),
+      on(element, 'mouseover', triggerEvents.deliver),
+      on(element, 'mouseout', triggerEvents.deliver),
+      on(element, 'mousedown', triggerEvents.deliver)
     ];
 
     return () => {
@@ -203,6 +248,24 @@
         || popupHovered);
   }
 
+  /** Сверяет контейнер после обновления разметки из привязки или обработчика видимости. */
+  function publishOpen(next: boolean) {
+    const notifyOpen = onOpenChange;
+
+    function publish() {
+      // When attached to an existing node, state belongs to its owner.
+      if (!external) {
+        openState.setLocal(next);
+        open = next;
+      }
+      notifyOpen?.(next);
+    }
+
+    const popup = popupController;
+    if (!popup) publish();
+    else popup.notifyContainerOwner(publish, next);
+  }
+
   function request(next: boolean, delay = 0) {
     cancelPending();
     const target = anchor;
@@ -222,13 +285,7 @@
         return;
       }
 
-      const notifyOpen = onOpenChange;
-      // When attached to an existing node, state belongs to its owner.
-      if (!external) {
-        uncontrolledOpen = next;
-        open = next;
-      }
-      notifyOpen?.(next);
+      publishOpen(next);
     }
 
     if (delay !== 0) {
@@ -319,7 +376,8 @@
 
     if (event) anchorPoint = getPopupEventPoint(event);
     dismissed = false;
-    clicked = true;
+    // The native hover and focus fallback remembers openings by click.
+    clicked = !directAction;
     request(true);
     // onOpenChange can remove the trigger before request returns.
     if (active && !visible) {
@@ -371,8 +429,8 @@
   }
 
   function dismiss(reason?: 'escape' | 'outside') {
-    if (reason === 'outside' && actionOverrides && !actions.hide.has('click')
-      && !actions.hide.has('contextMenu') && !actions.hide.has('touch')) {
+    if (reason === 'outside'
+      && !canDismissTooltipOnOutsidePress(actions.hide, props.mask || actionOverrides)) {
       return;
     }
 
@@ -390,15 +448,21 @@
   }
 </style>
 
-{#if !external}<span bind:this={wrapper} role="presentation" class={['ant-tooltip-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>{/if}{#if popupContent}<TooltipPopup bind:this={popupController}
-  title={popupContent.title} contentAvailable={available} color={props.color}
+{#if !external}<span bind:this={wrapper} role="presentation"
+  class={['ant-tooltip-trigger', className]} {style}
+  onpointerenter={handleEnter} onpointerleave={handleLeave}
+  onmouseover={triggerEvents.deliver} onmouseout={triggerEvents.deliver}
+  onmousedown={triggerEvents.deliver} onfocusin={triggerFocus} onfocusout={triggerBlur}
+  onclick={triggerClick} oncontextmenu={triggerContextMenu} ontouchstart={triggerTouch}
+>{@render children()}</span>{/if}{#if popupContent}<TooltipPopup bind:this={popupController}
+  observeContainerInputs={() => { void openState.localOpen; }}
+  title={popupContent.title} contentAvailable={popupAvailable} color={props.color} {portalAnchor}
   prefixCls={props.prefixCls} open={visible} {anchor} {describe} trigger={host}
   {placement} {arrow} {autoAdjustOverflow} {getPopupContainer}
   {anchorPoint} onViewportChange={clickToHide ? dismiss : undefined}
   sourceAnchor={Boolean(external)}
-  outsideEvents={actionOverrides ? 'mouse' : undefined}
+  {outsideEvents}
   zIndexLayer={layer}
   {runtimeStyles}
-  semanticProps={{ ...props, open: providedOpen, trigger: resolvedTrigger,
-    mouseEnterDelay: enterDelay, mouseLeaveDelay: leaveDelay }}
+  {semanticProps} preparedSemantics={popupContent.semantics}
   onDismiss={dismiss} onHoverChange={handlePopupHover} />{/if}

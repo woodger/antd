@@ -86,6 +86,8 @@ export function createNoticeQueue<Config extends NoticeConfig>(
   const entries = new Map<number, Entry<Config>>();
   let notices = $state.raw<readonly QueueNotice<Config>[]>([]);
   let visible = $state(false);
+  let commandRevision = $state(0);
+  let nextCommandRevision = 0;
   const hoveredLists = new Set<string | undefined>();
   let timerRevision = $state(0);
   let nextTimerRevision = 0;
@@ -95,6 +97,11 @@ export function createNoticeQueue<Config extends NoticeConfig>(
 
   function publish() {
     notices = [...entries.values()].map((entry) => entry.notice);
+  }
+
+  /** Lets the holder re-read an external container when its public queue receives a command. */
+  function recordCommand() {
+    commandRevision = ++nextCommandRevision;
   }
 
   function stop(entry: Entry<Config>) {
@@ -202,8 +209,10 @@ export function createNoticeQueue<Config extends NoticeConfig>(
     const completion = entry.completion;
     return noticeHandle(() => {
       const current = entries.get(id);
-      if (current)
+      if (current) {
+        recordCommand();
         closeEntries([current]);
+      }
     }, completion);
   }
 
@@ -212,6 +221,7 @@ export function createNoticeQueue<Config extends NoticeConfig>(
       return noticeHandle(() => { }, Promise.resolve(false));
     }
 
+    recordCommand();
     let entry = config.key !== undefined
       ? [...entries.values()].find(
         (item) => !item.notice.closing && item.notice.key === config.key
@@ -265,6 +275,7 @@ export function createNoticeQueue<Config extends NoticeConfig>(
   return {
     open,
     destroy(key?: NoticeKey) {
+      recordCommand();
       closeEntries(
         [...entries.values()].filter((entry) => key === undefined || entry.notice.key === key)
       );
@@ -276,6 +287,9 @@ export function createNoticeQueue<Config extends NoticeConfig>(
       },
       get notices() {
         return notices;
+      },
+      get commandRevision() {
+        return commandRevision;
       },
       get visible() {
         return visible;

@@ -60,6 +60,12 @@ paths remain visible using raw values. Selecting the same single path
 again also calls `onChange`. Application-specific serialization of
 paths in `FormData` is left to the owner.
 
+Returning to single mode restores the columns and keyboard target for the
+first selected path present in the options. With an empty selection,
+the current branch stays open. Changing the mode alone leaves the selection intact.
+[Mode change measurements](../../../tests/reference/ant-design-cascader-mode-observation.json) ·
+[Browser tests](../../../tests/browser/cascader/cascader-mode.spec.ts)
+
 In multiple mode, selection propagates through enabled checkboxes only.
 `disabled` and `disableCheckbox` stop propagation. Display and
 `onChange` use `SHOW_PARENT` by default or `SHOW_CHILD`. The constants
@@ -128,6 +134,10 @@ normalized by the editor. In single mode, a splitter also receives
 the empty query during the initial client search pass and when the
 popup closes. [React and Svelte measurements](../../../tests/reference/ant-design-cascader-token-search-observation.json)
 
+Clipboard text is restored at the insertion range. Canceling paste or
+its `beforeinput` leaves the next edit independent.
+[Select clipboard handling](select.md#input-separators) · [React measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
+
 In `multiple` mode, `maxCount` blocks new editor input at the count of
 selected paths after `showCheckedStrategy`, including missing paths.
 Column selection and keyboard opening remain available at the limit. An explicit clear
@@ -146,12 +156,14 @@ semantic callbacks. `styles.popup.root` sets the actual popup style.
 
 `loadData` receives the original options of the active path when its
 last node is not a leaf. Its Promise is neither awaited nor used to
-clear loading. The indicator disappears when `children` changes,
-`isLeaf` becomes `true`, or the node is removed from `options`.
-Empty `children=[]` also clears it. Search does not trigger loading.
+clear loading. The indicator disappears when the option has a
+`children` array, is a leaf, or is removed from `options`.
+An empty `children=[]` also clears it. Removing `isLeaf: false` from
+a node without children makes it a leaf. Search does not trigger loading.
 Explicit `isLeaf=false` stays in search results. Single mode without
 `changeOnSelect` skips selection of such a node. The consumer owns
 requests, errors, and option updates, as upstream.
+[Loading settlement measurements](../../../tests/reference/ant-design-cascader-load-settle-reference.json)
 
 The popup supports controlled `open` or `defaultOpen`,
 `changeOnSelect`, click and hover, placement, width, and
@@ -209,6 +221,12 @@ requests close. The default editor retains native key cancellation,
 including prevention of caret movement on the handled opening arrow.
 The lowercase key hooks continue to receive editor events.
 
+When the list is closed, Left, Right, and Up keep their native editor
+behavior. Down opens a single-line editor unless Ctrl, Alt, or Meta
+is held. Typing an opening key can also open a read-only selector.
+A closed textarea handles arrows as ordinary editing keys.
+[Closed editor measurements](../../../tests/reference/ant-design-cascader-closed-editor-reference.json)
+
 An in-flight key keeps its original opening state and selector callback
 through synchronous updates in `onInputKeyDown`. When the hook opens the
 list, navigation starts with the next key. Escape follows normal bubbling
@@ -241,6 +259,13 @@ selector and popup.
 [Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json) ·
 [Authored popup measurements](../../../tests/reference/ant-design-choice-popup-content-observation.json)
 
+The standard selector and `components.input` request outside dismissal on
+`mousedown` in the window's bubble phase. A canceled touch leaves the list
+open while focus stays within the field. A custom `children` trigger uses
+capture for `mousedown` and `contextmenu` and treats a popup owned by its list
+as part of that list even in a separate portal.
+[Outside press comparison](../../../tests/reference/ant-design-choice-outside-press-reference.json)
+
 For custom `children`, bind the snippet's key and click handlers to
 the native trigger to forward those events. `info.onClick()` can
 also toggle the list programmatically without a DOM event. The
@@ -254,6 +279,12 @@ stays mounted, a close request uses the current `onOpenChange`. When the
 owner removes the field during selection, it uses the callback captured
 at the start. [Selection measurements](../../../tests/reference/ant-design-cascader-selection-owner-observation.json)
 
+A click on an option decides whether to select and close before
+`loadData` runs. A synchronous option or mode update can change the
+data and handler for `onChange`. If loading removes the field, the
+selection uses the last committed option data and handler.
+[Load callback measurements](../../../tests/reference/ant-design-cascader-load-owner-reference.json)
+
 `ConfigProvider.cascader` supplies `variant`, `class`, `style`,
 semantic slots, and icons. Local fields refine the configuration.
 The field accepts CSS text and CSS objects in `style` and `styles`.
@@ -264,6 +295,13 @@ CSS object for `styles.popup.root`, `list`, or `listItem` replaces that
 slot's inherited object. Omitted slots still inherit their styles.
 CSS text retains its declaration order.
 [Measured CSS objects](../../../tests/browser/cascader/cascader-style.spec.ts)
+
+An open searchable field takes `showSearch.searchIcon` before the provider's
+search icon. `undefined` inherits the icon, `null` and `false` leave an empty
+suffix, and `0` renders as text. A local `suffixIcon: null` removes the suffix
+when Form feedback is absent. `suffixIcon: false` reserves the suffix space.
+For the loading icon, `null` inherits the provider or default spinner, and
+`false` keeps an empty loading suffix. [React browser and server measurements](../../../tests/reference/ant-design-cascader-suffix-icons-reference.json)
 
 `suffix` accepts content or a pure function receiving `searchValue`,
 `open`, `focused`, `showSearch`, and `loading`. The function can return
@@ -337,7 +375,26 @@ body. A `displayRender` Snippet supplies a bound label Snippet.
 The `maxTagCount` summary has `isMaxTag=true` and leaves `value`, `index`,
 and `onClose` undefined. It calls the producer before ordinary tags.
 The `maxTagPlaceholder` Snippet receives the untruncated labels and the
-original labels and options for hidden paths. [React tag measurements](../../../tests/reference/ant-design-tag-producer-reference.json)
+original labels and options for hidden paths. A descriptor with
+`render(omitted)` receives `CascaderOmittedValue` records. Each has the
+untruncated display label, joined path in `value` and `key`, original
+path segments in `valueCells`, and the last option's disabled state.
+With a `displayRender` Snippet, the label is a bound Snippet.
+
+The callback runs before `tagRender` for a nonempty multiple selection,
+including when all tags fit. Responsive mode starts with the entries
+after the first path until measurement. A string or number result sets
+the stock summary title. A boolean or nullish result leaves it empty.
+[React tag measurements](../../../tests/reference/ant-design-tag-producer-reference.json) ·
+[React overflow measurements](../../../tests/reference/ant-design-tag-placeholder-reference.json)
+
+`removeIcon` accepts content, a Snippet, or a descriptor with `render(info)`.
+A defined local value overrides `ConfigProvider.cascader.removeIcon`.
+The producer receives `undefined` for each removable standard tag. Returning
+`undefined` renders `×` in the fallback span. Returning `null` or `false`
+leaves the glyph empty. A literal `removeIcon={null}` renders `×` directly.
+The native button keeps its localized accessible name.
+[React browser and server measurements](../../../tests/reference/ant-design-path-remove-icons-reference.json)
 
 Svelte renders rows on the server for Panel and an initially open popup.
 React renders popup rows after mount.
@@ -383,10 +440,25 @@ Cascader.
 to refer to the wrapper `div`. The local getter overrides
 `ConfigProvider.getPopupContainer`, and `undefined` inherits the
 provider. The getter runs in the browser after the first open.
-ShadowRoot requires its own styles. Replacing the getter with one
+On first mount or hydration, `popupRender` attachments see the custom
+host when the getter can return it from the committed DOM.
+Typing, updating options, or toggling a choice while the popup is open resolves
+the getter again after any new container has mounted in the same update.
+The lookup also runs when the owner keeps the search or selection value fixed
+after the corresponding action.
+A declined close resolves the current container, including a host mounted by
+`onOpenChange`. A declined opening can move a previously opened list while it
+stays hidden. An outside press that moves focus produces one close request.
+The live panel moves to the resolved container and the editor keeps
+focus. ShadowRoot requires its own styles. Replacing the getter with one
 returning the same container preserves panel state, search, focus, and
 selection. The default gap to the trigger is 4px. CascaderPanel stays
 inline and bypasses the shared getter.
+[Authored mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
+[Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts) ·
+[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
+[Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts) ·
+[Visibility comparison](../../../tests/browser/popup/choice-visibility-host.spec.ts)
 
 `builtinPlacements` replaces the default placement map, including when
 supplied as `{}`. `popupAlign` shallowly overrides the selected entry.

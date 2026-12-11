@@ -6,10 +6,11 @@ interface Row { key: number; name: string; }
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends
   (<T>() => T extends B ? 1 : 2) ? true : false;
 type Assert<T extends true> = T;
+type EmptyProducer = { render: () => RenderEmptyContent; };
 
 export type TableLocaleContracts = [
   Assert<Equal<TableProps<Row>['locale'], TableLocaleOverrides | undefined>>,
-  Assert<Equal<TableLocaleOverrides['emptyText'], RenderEmptyContent>>,
+  Assert<Equal<TableLocaleOverrides['emptyText'], RenderEmptyContent | EmptyProducer>>,
   Assert<Equal<TableLocaleOverrides['filterConfirm'], RenderEmptyContent>>,
   Assert<Equal<TableLocaleOverrides['filterCheckAll'], RenderEmptyContent>>,
   Assert<Equal<TableLocaleOverrides['selectInvert'], RenderEmptyContent>>,

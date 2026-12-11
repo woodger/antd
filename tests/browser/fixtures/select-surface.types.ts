@@ -30,7 +30,7 @@ export type SelectSurfaceContracts = [
     SelectLabelValue<number>[] | null | undefined>>,
   Assert<Equal<SelectSemanticInfo<number>['props']['disabled'], boolean>>,
   Assert<Equal<SelectSemanticInfo<number>['props']['size'], 'small' | 'medium' | 'large' | undefined>>,
-  Assert<Equal<AutoCompleteSemanticInfo<Option>['props']['value'], string | undefined>>,
+  Assert<Equal<AutoCompleteSemanticInfo<Option>['props']['value'], string | null | undefined>>,
   Assert<Equal<AutoCompleteSemanticInfo<Option>['props']['popupRender'], SelectPopupRender | undefined>>,
   Assert<Equal<NonNullable<AutoCompleteProps<Option>['children']>, Snippet<[import('@woodger/antd').AutoCompleteInput]>>>
 ];

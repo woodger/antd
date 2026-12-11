@@ -52,9 +52,25 @@ Labels can combine text, numbers, and snippets in nested arrays. The heading
 remains focusable, and updating a keyed label preserves its expanded state.
 [React measurements](../../../tests/browser/fixtures/ant-design-color-picker-preset-content-reference.json) · [Browser test](../../../tests/browser/color-picker/preset-content.spec.ts)
 
-ShowText can be a snippet receiving Color. Children replaces the
-trigger. PanelRender receives the original panel snippet and
-`extra.components.Picker/Presets` for custom composition. ConfigProvider.colorPicker
+`showText` accepts a boolean, a Snippet receiving the current `Color`, or an
+object with a `render(color)` method. `panelRender` accepts a Snippet or a
+`render(panel, extra)` method. The original panel and
+`extra.components.Picker` and `extra.components.Presets` are Snippets.
+Both methods can return text, numbers, Snippets, and nested arrays. An empty
+result retains the description or popup shell with empty custom content.
+
+```svelte
+<ColorPicker
+  presets={[{ label: 'Brand', colors: ['#1677ff', '#ff5500'] }]}
+  showText={{ render: color => color.toHexString() }}
+  panelRender={{ render: (_panel, { components }) => [components.Presets, components.Picker] }}
+/>
+```
+
+[React measurements](../../../tests/reference/ant-design-color-picker-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/color-picker/color-picker-render-producer.spec.ts)
+
+`children` replaces the trigger. `ConfigProvider.colorPicker`
 sets class, style, semantic slots, and arrow. Local style takes precedence.
 Direct and semantic styles accept CSS text or CSS objects. An object
 property set to `null` clears its inline declaration. This includes the
@@ -67,10 +83,30 @@ with 12 placements, click and hover, arrow and pointAtCenter, and
 getPopupContainer. The default portal goes in body or stays in the dialog
 inside a native modal. Theme CSS variables use the mechanism shared with Tour.
 Local getPopupContainer takes precedence over ConfigProvider.getPopupContainer.
-Undefined uses the provider. The getter runs at the first opening or later.
+Undefined uses the provider. The getter first runs when the palette opens.
+On a client opening, palette attachments run in the resolved container, including
+when the owner mounts and binds the host in the same update.
+Color and prop updates resolve the container after the corresponding DOM
+changes. A lookup that returns the same container preserves the palette DOM,
+along with the draft, selection, and focus of an unchanged authored field.
+A different container recreates an open palette. If the palette is closed when
+its container changes, its contents are released until it reopens.
 Escape restores focus, and an outside interaction closes the popup.
 The panel isolates FormItem and Compact. As upstream does, ColorPicker reports
 the value through callbacks without adding a hidden FormData field.
+[First mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
+[React measurements](../../../tests/reference/ant-design-color-picker-container-update-observation.json) ·
+[Browser comparison](../../../tests/browser/color-picker/color-picker-container-update.spec.ts)
+
+Visibility and format requests can recheck the destination while a controlled
+value stays fixed. The first close request after the owner opens the palette
+can pick up a changed host. A repeated close or format request also follows a
+host change made by its owner callback. Entering an open hover trigger
+rechecks the destination. A declined opening can release a retained palette
+if its host changes. A never-opened palette waits for the first actual opening
+before resolving its host.
+[React measurements](../../../tests/reference/ant-design-color-picker-request-host-observation.json) ·
+[Browser comparison](../../../tests/browser/color-picker/color-picker-request-host.spec.ts)
 
 `ConfigProvider.popover` supplies the palette's root, container, content, and
 arrow classes and styles. Root styles apply in order from Popover's
@@ -89,6 +125,22 @@ ColorPicker resolves arrow visibility and can set `pointAtCenter` locally or
 through `ConfigProvider.colorPicker`. Popover supplies the `pointAtCenter`
 fallback. Alignment uses the theme's arrow size, corner radius, and gap.
 [Provider comparison](../../../tests/browser/color-picker/color-picker-popover.spec.ts)
+
+With `trigger="hover"`, a tap on the trigger cancels the pending hover delay
+and toggles the palette immediately. A tap inside keeps it open. A tap outside
+requests dismissal once, even if the owner keeps `open={true}`. A mouse can
+still open the palette after a touch. In the React 6.6.8 capture, a first tap
+with zero hover delay sends open and close requests. Subsequent mouse hover
+after touch also stays suppressed. The native button keeps normal focus on tap.
+[Touch comparison](../../../tests/reference/ant-design-color-picker-touch-reference.json)
+
+Outside `mousedown` and `contextmenu` request dismissal in the capture phase.
+A canceled touch keeps the palette open. Presses inside a popup owned by the
+palette keep it open, including when that popup uses a separate portal.
+With `trigger="hover"`, moving into an owned popup keeps the palette open
+and leaving the owned surfaces starts the hover delay. An outside dismissal
+cancels a pending hover request.
+[Outside press and hover comparison](../../../tests/reference/ant-design-color-picker-outside-press-reference.json)
 
 Placement uses `visibleFirst` to account for the document's scrollable area.
 As in React 6.6.8, a tall panel can extend past the viewport. Scroll the page to
@@ -117,7 +169,8 @@ the browser's reduced-motion preference skip animation. The closing palette
 becomes inert while it paints `leave`. `destroyOnHidden` removes its contents
 after that phase. Reopening during `leave` keeps the panel and draft. A new
 panel runs `appear` after destruction. The native popover keeps its hidden
-shell for SSR and hydration. [Motion comparison](../../../tests/browser/color-picker/color-picker-motion.spec.ts) · [Strict hydration](../../../tests/browser/color-picker/color-picker-motion-hydration.spec.ts)
+shell for SSR and hydration. The first custom portal keeps the server-rendered
+palette and its draft while the destination resolves. [Motion comparison](../../../tests/browser/color-picker/color-picker-motion.spec.ts) · [Strict hydration](../../../tests/browser/color-picker/color-picker-motion-hydration.spec.ts)
 
 `ConfigProvider.theme.components.ColorPicker` supports alias overrides, component
 algorithms, dark and compact modes, cssVar prefix, and nested themes. ColorPicker

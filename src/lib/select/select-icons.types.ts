@@ -5,6 +5,11 @@ import type { RenderEmptyContent } from '../types';
 export type SelectRenderNode<Info> = Exclude<RenderEmptyContent, Snippet>
   | ((info: Info) => RenderEmptyContent);
 
+/** Tag remove content or a producer; direct functions remain Svelte snippets. */
+export type SelectTagRemoveIcon = RenderEmptyContent | {
+  render: (info: undefined) => RenderEmptyContent;
+};
+
 /** Five own fields BaseSelect; loading keeps an apparent undefined. */
 export interface SelectSuffixInfo {
   searchValue: string;

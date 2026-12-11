@@ -1,9 +1,12 @@
-import type { Page } from '@playwright/test';
 import { expect, test } from '../test';
 import source from '../../reference/ant-design-segmented-owner-reference.json' with { type: 'json' };
+import reselect from '../../reference/ant-design-segmented-reselect-reference.json'
+  with { type: 'json' };
+import {
+  activateSegmentedOwner, readSegmentedOwner, type SegmentedOwnerScenario
+} from './segmented-owner-driver';
 
 type Frame = (typeof source.profiles)[number]['frames'][number];
-const controls = new Map(Object.entries(source.controls));
 
 // Svelte preserves single arrow requests, focus recovery, checked state after reset,
 // and function-binding rejection with an undefined value.
@@ -27,55 +30,14 @@ const svelteFrames = new Map<string, Partial<Frame>>([
 
 test.use({ viewport: source.reference.viewport, locale: 'en-US', reducedMotion: 'reduce' });
 
-/** Keeps focus when applying external changes and uses actual pointer and key events on radios. */
-async function activate(page: Page, action: string) {
-  const control = controls.get(action);
-  if (control) {
-    await page.locator(control).dispatchEvent('click');
-    return;
-  }
-
-  const root = page.locator('#owner-segmented');
-  const [key, name] = action.split(' ');
-  if (name) await root.getByRole('radio', { name, exact: true }).press(key);
-  else await root.getByText(action, { exact: true }).click();
-}
-
-/** Checks styled selection, native radio state, focus, form data, and the original prop. */
-function snapshot(page: Page) {
-  return page.evaluate(() => {
-    const root = document.getElementById('owner-segmented');
-    const labels = root?.querySelectorAll('label');
-    const selected: string[] = [];
-    const checked: string[] = [];
-    let focus: string | null = null;
-
-    for (const label of labels ?? []) {
-      const title = label.textContent.trim();
-      const radio = label.querySelector('input');
-      if (label.classList.contains('ant-segmented-item-selected-text')) selected.push(title);
-      if (radio?.checked) checked.push(title);
-      if (radio === document.activeElement) focus = title;
-    }
-
-    const prefix = 'owner-value-';
-    const ownerClass = root && [...root.classList].find(name => name.startsWith(prefix));
-    const value = ownerClass ? decodeURIComponent(ownerClass.slice(prefix.length)) : null;
-    const form = document.querySelector<HTMLFormElement>('#segmented-owner-form');
-    const data = new FormData(form ?? undefined);
-    const report = document.getElementById('segmented-owner-events');
-
-    return { mounted: Boolean(root), value, selected, checked, focus, form: data.getAll('period'),
-      events: JSON.parse(report?.textContent ?? '[]') };
-  });
-}
-
-for (const { scenario, initial, frames, errors } of source.profiles) {
+const profiles = [...source.profiles, ...reselect.profiles];
+for (const { scenario: input, initial, frames, errors } of profiles) {
+  const scenario: SegmentedOwnerScenario = input;
   test('Segmented preserves native selection and its callbacks during ' + scenario.id, async ({ page }) => {
     expect(errors).toEqual([]);
     await page.goto('/?fixture=segmented-owner&profile=' + scenario.id);
     await expect(page.locator('#segmented-owner-form')).toBeVisible();
-    await expect.poll(() => snapshot(page)).toEqual(initial);
+    await expect.poll(() => readSegmentedOwner(page)).toEqual(initial);
 
     const events: Frame['events'][number][] = [...initial.events];
     let ownerValue = scenario.initial;
@@ -87,10 +49,10 @@ for (const { scenario, initial, frames, errors } of source.profiles) {
         ...svelteFrames.get(scenario.id + '/' + frame.action)
       };
       await test.step(action, async () => {
-        await activate(page, action);
+        await activateSegmentedOwner(page, action);
         events.push(...next);
 
-        await expect.poll(() => snapshot(page)).toEqual({ ...state, events });
+        await expect.poll(() => readSegmentedOwner(page)).toEqual({ ...state, events });
         if (scenario.owner === 'binding') {
           if (action === 'Release') ownerValue = undefined;
           for (const [, , requested] of next) {

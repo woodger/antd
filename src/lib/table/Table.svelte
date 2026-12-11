@@ -56,6 +56,7 @@
   import type {
     TableChange,
     TableColumn,
+    TableColumnTitle,
     TableColumnTitleProps,
     TableElement,
     TableElementAttributes,
@@ -273,8 +274,13 @@
   );
   let panelData = $derived(pageRows.map(row => row.record));
   const summaryRender = $derived(typeof summary === 'function' ? summary : summary?.render);
+  const summaryContent = $derived(
+    summary && typeof summary === 'object' && !summaryRender && 'renderContent' in summary
+      ? summary.renderContent(panelData) : undefined
+  );
+  const hasSummary = $derived(Boolean(summaryRender || summaryContent));
   const summaryPlacement = $derived.by(() => {
-    if (!summaryRender) {
+    if (!hasSummary) {
       return undefined;
     }
 
@@ -318,7 +324,9 @@
     index: number;
     render: TableColumn<Row>['render'];
     value: unknown;
-    display: ReturnType<typeof resolveTableCellDisplay<Row>>;
+    produced: RenderEmptyContent;
+    text?: string;
+    title?: string;
   }
 
   const treeControlColumn = $derived(rowSelection ? 1 : 0);
@@ -556,7 +564,7 @@
   });
   // Custom summary rows keep their native semantics and their own attributes.
   const virtualRowIndices = $derived(
-    scrollport.active && !expandedRowRender && !mergedRows.length && !summaryRender
+    scrollport.active && !expandedRowRender && !mergedRows.length && !hasSummary
   );
   const inlineHeaderCount = $derived(splitBands ? 0 : headerCount);
   const emptyCell = resolveTableCell();
@@ -642,12 +650,21 @@
         return previous;
       }
 
+      const value = render ? readTableCellValue(record, dataIndex) : undefined;
+      const produced = render && typeof render !== 'function'
+        ? render.render(value, record, index) : undefined;
+      const display = render ? undefined : resolveTableCellDisplay(record, dataIndex);
+      const title = typeof produced === 'string' || typeof produced === 'number'
+        ? String(produced) : display?.title;
+
       accepted = {
         record,
         index,
         render,
-        value: render ? readTableCellValue(record, dataIndex) : undefined,
-        display: render ? undefined : resolveTableCellDisplay(record, dataIndex)
+        value,
+        produced,
+        text: display?.text,
+        title
       };
       return accepted;
     };
@@ -701,7 +718,8 @@
   function getContentStyle() {
     const dimensions = {
       'max-height': cssSize(scrollport.maxHeight ?? scroll?.y),
-      'scroll-padding-top': cssSize(scrollport.topInset),
+      // Without a band inset, the scroll container uses its measured header padding in CSS.
+      'scroll-padding-top': cssSize(scrollport.topInset || undefined),
       'scroll-padding-bottom': cssSize(scrollport.bottomInset),
       '--ant-table-virtual-caption-height': cssSize(scrollport.captionHeight)
     };
@@ -897,7 +915,7 @@
     const disconnect = observeTableLayout({
       table: element, viewport, fixed, stickyHeader,
       hasBodyRows: (!showHeader || separate) && scrollport.rows.length > 0,
-      measureColumns: separate || (showHeader ? hasHeaderProps : hasCellProps || Boolean(summaryRender)),
+      measureColumns: separate || (showHeader ? hasHeaderProps : hasCellProps || hasSummary),
       onMeasure: separate ? readBodyLayout : undefined
     });
     return () => {
@@ -1203,6 +1221,18 @@
     return formatTableChange('filter', page, data, context.multipleSort, context.includeFilters);
   }
 
+  /** Keeps the sort button mounted when a producer switches between text and interactive content. */
+  function resolveHeadingTitle(title: TableColumnTitle<Row> | undefined) {
+    if (title && typeof title === 'object' && 'render' in title) {
+      return { value: title.render(columnTitleInfo), separate: true };
+    }
+    if (typeof title === 'function') {
+      return { snippet: title, separate: true };
+    }
+
+    return { value: title, separate: Array.isArray(title) };
+  }
+
   /** Finds the name source in the array and lets the browser determine the snippet's accessible name. */
   function hasHeadingLabel(content: RenderEmptyContent): boolean {
     if (typeof content === 'function' || typeof content === 'number') {
@@ -1397,7 +1427,14 @@
     pointer-events: none;
     z-index: 5;
   }
-  .table-virtual-bars > :global(div) { pointer-events: auto; }
+  /* The scrollbars overlay the native table and resolve their track color in the Table scope. */
+  .table-virtual-bars > :global(div) {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .table-virtual-bars > :global(div:hover) {
+    background-color: var(--ant-color-fill-quaternary);
+  }
   :global([data-ant-table-part="body"].table-span-body) { position: relative; }
   :global([data-ant-table-part="span-row"].table-span-row) {
     position: absolute;
@@ -1613,7 +1650,9 @@
     {/if}
   {/snippet}
   {#if expandIcon}
-    {@render expandIcon(expandIconInfo(row, canExpand, expanded, controls), origin)}
+    {@const info = expandIconInfo(row, canExpand, expanded, controls)}
+    {#if typeof expandIcon === 'function'}{@render expandIcon(info, origin)}
+    {:else}<RenderContent value={expandIcon.render(info, origin)} />{/if}
   {:else}
     {@render origin()}
   {/if}
@@ -1632,24 +1671,21 @@
     ? showSorterTooltip : column.showSorterTooltip}
   {@const filterOptions = getTableFilterOptions(column, mode)}
   {@const hasColumnFilter = Boolean(filterOptions || column.filterDropdown)}
-  {@const title = column.title}
-  {@const titleSnippet = typeof title === 'function' ? title : undefined}
-  {@const titleParts = Array.isArray(title) ? title : undefined}
-  {@const hasTitleContent = titleSnippet !== undefined || titleParts !== undefined}
-  {@const titleText = typeof title === 'string' || typeof title === 'number'
-    ? String(title) : undefined}
-  {@const titleId = titleSnippet || hasHeadingLabel(titleParts)
-    ? `ant-table-column-title-${id}-${columnIndices.get(column.key)}` : undefined}
-  {@const headingLabel = props.attributes['aria-label']}
-  {@const titleLabel = titleText ?? headingLabel ?? column.key}
-  {@const titleReference = titleText === undefined
-    ? props.attributes['aria-labelledby'] ?? (headingLabel === undefined ? titleId : undefined)
-    : undefined}
-  {#snippet renderTitle()}
-    {#if titleSnippet}{@render titleSnippet(columnTitleInfo)}
-    {:else}<RenderContent value={titleParts} />{/if}
-  {/snippet}
   {#if props.colSpan !== 0 && props.rowSpan !== 0}
+    {@const title = resolveHeadingTitle(column.title)}
+    {@const titleText = typeof title.value === 'string' || typeof title.value === 'number'
+      ? String(title.value) : undefined}
+    {@const titleId = title.separate && (title.snippet || hasHeadingLabel(title.value))
+      ? `ant-table-column-title-${id}-${columnIndices.get(column.key)}` : undefined}
+    {@const headingLabel = props.attributes['aria-label']}
+    {@const titleLabel = titleText ?? headingLabel ?? column.key}
+    {@const titleReference = titleText === undefined
+      ? props.attributes['aria-labelledby'] ?? (headingLabel === undefined ? titleId : undefined)
+      : undefined}
+    {#snippet renderTitle()}
+      {#if title.snippet}{@render title.snippet(columnTitleInfo)}
+      {:else}<RenderContent value={title.value} />{/if}
+    {/snippet}
     {@const align = column.align ?? (props.colSpan > 1 ? 'center' : undefined)}
     {@const attributes: TableElementAttributes<'th'> = {
       ...props.attributes,
@@ -1680,10 +1716,10 @@
           <TableSortButton
             {prefix}
             label={titleText}
-            accessibleLabel={titleText === undefined ? titleLabel : undefined}
+            accessibleLabel={title.separate || titleText === undefined ? titleLabel : undefined}
             {titleId}
             labelledby={titleReference}
-            titleContent={hasTitleContent ? renderTitle : undefined}
+            titleContent={title.separate ? renderTitle : undefined}
             {order}
             {directions}
             sortIcon={column.sortIcon}
@@ -1693,7 +1729,7 @@
             disabled={resolvedDisabled}
             prepareSort={() => prepareSortChange(column, nextSort)}
           />
-        {:else if hasTitleContent}
+        {:else if title.separate}
           <div id={titleId} class={`${prefix}-column-title`}>{@render renderTitle()}</div>
         {:else}<span class={column.ellipsis ? `${prefix}-column-title` : undefined}>{titleText ?? ''}</span>{/if}
         {#if hasColumnFilter}
@@ -1747,14 +1783,14 @@
   {@const readContent = createCellContentReader()}
   {@const content = readContent(leaf, entry)}
   {@const showTitle = column.ellipsis === true || (column.ellipsis && column.ellipsis.showTitle)}
-  {@const wrapText = Boolean(column.ellipsis) && !content?.render
+  {@const wrapText = Boolean(column.ellipsis) && typeof content?.render !== 'function'
     && isFixedBoundary(columnIndex, cell.colSpan)}
   {@const attributes = {
     ...cell.attributes,
     ...cellHoverEvents(cell, key, columnIndex, index),
     'data-ant-table-part': 'cell',
     'data-ant-table-sorted': sorted || undefined,
-    title: cell.attributes.title ?? (showTitle ? content?.display?.title : undefined),
+    title: cell.attributes.title ?? (showTitle ? content?.title : undefined),
     class: [
       `${prefix}-cell`, service ? serviceCellClass(service) : column.className,
       column.ellipsis && `${prefix}-cell-ellipsis`,
@@ -1788,7 +1824,7 @@
   wrapText: boolean
 )}
   {@const { row, depth, index } = entry}
-  {@const text = content?.display?.text ?? ''}
+  {@const text = content?.text ?? ''}
   {#if showTreeControls && columnIndex === treeControlColumn}
     {@render expansionControl(row, canExpand, expanded, depth)}
   {/if}{#if leaf.service === 'selection'}
@@ -1806,20 +1842,24 @@
         prepareToggle={event => selection.prepareRowToggle(row, event)}
       />
     {/snippet}
-    {#if renderCell}
+    {#if typeof renderCell === 'function'}
       {@render renderCell(checked, row.record, index, origin)}
+    {:else if renderCell}
+      <RenderContent value={renderCell.render(checked, row.record, index, origin)} />
     {:else}
       {@render origin()}
     {/if}
   {:else if leaf.service === 'expand'}
     {@render expansionControl(row, canExpand, expanded)}
-  {:else if content?.render}{@render content.render(
+  {:else if typeof content?.render === 'function'}{@render content.render(
     content.record,
     content.index,
     content.value
   )}{:else if wrapText}<span
     class={`${prefix}-cell-content table-ellipsis-content`}
-  >{text}</span>{:else}{text}{/if}
+  >{#if content?.render}<RenderContent value={content.produced} />{:else}{text}{/if}</span>
+  {:else if content?.render}<RenderContent value={content.produced} />
+  {:else}{text}{/if}
 {/snippet}
 
 {#snippet virtualSpacer(height: number)}
@@ -1844,8 +1884,11 @@
 
 {#snippet selectionHeading()}
   {@const title = selectionOptions?.columnTitle}
+  {@const checkbox = selection.radio ? undefined : selectPageControl}
   {#if typeof title === 'function'}
-    {@render title(selection.radio ? undefined : selectPageControl)}
+    {@render title(checkbox)}
+  {:else if title && typeof title === 'object' && 'render' in title}
+    <RenderContent value={title.render(checkbox)} />
   {:else if title}
     <RenderContent value={title} />
   {:else if !selection.hideHeader}
@@ -1991,9 +2034,10 @@
 {/snippet}
 
 {#snippet tableSummary(fixed: 'top' | 'bottom' | undefined)}
-  {#if summaryRender}
+  {#if hasSummary}
     <tfoot data-ant-table-part="summary" data-fixed={fixed} class={`${prefix}-summary`}>
-      {@render summaryRender(panelData)}
+      {#if summaryRender}{@render summaryRender(panelData)}
+      {:else}<RenderContent value={summaryContent} />{/if}
     </tfoot>
   {/if}
 {/snippet}
@@ -2046,9 +2090,14 @@
 {#snippet expandedDetails(
   row: TableRow<Row>, index: number, depth: number, expanded: boolean, expansionClass?: string
 )}
+  {@const indent = depth + 1}
   {#snippet detail()}
     <div class="expanded-content" id={expansionId(row.key)}>
-      {@render expandedRowRender?.(row.record, index, depth + 1, expanded)}
+      {#if typeof expandedRowRender === 'function'}
+        {@render expandedRowRender(row.record, index, indent, expanded)}
+      {:else if expandedRowRender}
+        <RenderContent value={expandedRowRender.render(row.record, index, indent, expanded)} />
+      {/if}
     </div>
   {/snippet}
   {#snippet cells()}
@@ -2059,7 +2108,7 @@
   {@render dataRow({
     'data-ant-table-part': 'expanded-row',
     hidden: !expanded,
-    class: [`${prefix}-expanded-row`, `${prefix}-expanded-row-level-${depth + 1}`, expansionClass]
+    class: [`${prefix}-expanded-row`, `${prefix}-expanded-row-level-${indent}`, expansionClass]
   }, cells, scrollport.active && expanded ? scrollport.attachDetails : undefined)}
 {/snippet}
 
@@ -2248,8 +2297,10 @@
       showHeader === false && !title && `${prefix}-no-header`,
       !visibleRows.length && `${prefix}-empty`
     ]}>
-    {#if title}<div class={[`${prefix}-title`, classes.title]}
-      style={slots.title}>{@render title(panelData)}</div>{/if}
+    {#if title}<div class={[`${prefix}-title`, classes.title]} style={slots.title}>
+      {#if typeof title === 'function'}{@render title(panelData)}
+      {:else}<RenderContent value={title.render(panelData)} />{/if}
+    </div>{/if}
     <div bind:this={tableSection} class={[
       `${prefix}-container`,
       scrollport.active && 'table-virtual-container',
@@ -2314,8 +2365,10 @@
           onScroll={dragStickyScrollbar} onMoving={scrollport.dragScrollbar} />
       {/if}
     </div>
-    {#if footer}<div class={[`${prefix}-footer`, classes.footer]}
-      style={slots.footer}>{@render footer(panelData)}</div>{/if}
+    {#if footer}<div class={[`${prefix}-footer`, classes.footer]} style={slots.footer}>
+      {#if typeof footer === 'function'}{@render footer(panelData)}
+      {:else}<RenderContent value={footer.render(panelData)} />{/if}
+    </div>{/if}
   </div>
   {#if pagerPlacements.bottom}{@render tablePager(pagerPlacements.bottom)}{/if}
 {/snippet}

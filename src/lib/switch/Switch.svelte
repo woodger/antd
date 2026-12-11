@@ -12,6 +12,7 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { useWave } from '../wave/wave.svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { getSwitchPrefixCss } from './switch-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -20,6 +21,8 @@
   import type { SwitchEvent, SwitchProps } from './switch.types';
 
   let {
+    checked: providedChecked,
+    value: providedValue,
     checked = $bindable<boolean | undefined>(),
     value = $bindable<boolean | undefined>(),
     nativeElement = $bindable(),
@@ -36,6 +39,13 @@
   const initialDefault = untrack(() => props.defaultChecked ?? props.defaultValue ?? false);
   const resets = new Set<ReturnType<typeof setTimeout>>();
   let alive = true;
+  const checkedState = createBoundValue({
+    initialValue: initialDefault,
+    readProvided: () => providedChecked ?? providedValue ?? undefined,
+    readBinding: () => checked,
+    writeBinding: writeCheckedBinding,
+    isActive: () => alive
+  });
   let prefix = $derived(config.getPrefixCls('switch', props.prefixCls));
   const iconPrefix = $derived(config.iconPrefixCls);
   const customIconPrefix = $derived(iconPrefix === defaultIconPrefix ? undefined : iconPrefix);
@@ -45,7 +55,7 @@
   const prefixCss = $derived(runtimeStyles && getSwitchPrefixCss(prefix, iconPrefix));
   const prefixScope = $derived(`switch-prefix:${prefix}`
     + (customIconPrefix === undefined ? '' : `:${customIconPrefix}`));
-  let resolvedChecked = $derived(checked ?? value ?? initialDefault);
+  let resolvedChecked = $derived(checkedState.value ?? false);
   let resolvedDisabled = $derived(
     Boolean(props.loading || (props.disabled ?? field?.disabled ?? form?.disabled
       ?? config.componentDisabled))
@@ -54,7 +64,13 @@
   let isSmall = $derived(resolvedSize === 'small');
   let fieldName = $derived(props.name ?? field?.name);
   let info = $derived({
-    props: { ...props, checked, value, size: resolvedSize, disabled: resolvedDisabled }
+    props: {
+      ...props,
+      checked: providedChecked,
+      value: providedValue,
+      size: resolvedSize,
+      disabled: resolvedDisabled
+    }
   });
   let contextClasses = $derived(typeof config.switch?.classNames === 'function'
     ? config.switch.classNames(info) : config.switch?.classNames);
@@ -126,19 +142,20 @@
     if (alive) control?.blur();
   }
 
-  function setChecked(next: boolean) {
-    if (checked !== undefined || value === undefined) {
-      checked = next;
-    }
-    else {
+  function writeCheckedBinding(next: boolean) {
+    // A supplied value owns the binding write when checked is absent.
+    if ((providedChecked ?? undefined) === undefined && (providedValue ?? undefined) !== undefined) {
       value = next;
+      return;
     }
+
+    checked = next;
   }
 
   function change(next: boolean, event: SwitchEvent) {
     // A function binding or callback can synchronously replace or remove the control.
     const { onCheckedChange, onChange } = props;
-    setChecked(next);
+    checkedState.set(next);
     onCheckedChange?.call(props, next);
     onChange?.call(props, next, event);
   }
@@ -206,7 +223,7 @@
         return;
       }
 
-      setChecked(initialDefault);
+      checkedState.set(initialDefault);
     }, 0);
     resets.add(reset);
   }

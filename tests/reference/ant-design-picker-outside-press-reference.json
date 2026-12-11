@@ -1,0 +1,1702 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1100,
+      "height": 735
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "date-base": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "editor-0",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-focus",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "date-peer": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "Last",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      }
+    ],
+    "date-owned": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-0",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-focus",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "date-accept": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-0",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "editor-0",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "picker-press-focus",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "date-range-base": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "editor-1",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-focus",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "date-range-peer": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "Last",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      }
+    ],
+    "date-range-owned": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-1",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-focus",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "date-range-accept": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-1",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "editor-1",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "picker-press-focus",
+        "values": [
+          "2025-06-18",
+          "2025-06-24"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "time-base": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "editor-0",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-focus",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "time-peer": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "Last",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      }
+    ],
+    "time-owned": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-0",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-focus",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "time-accept": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-0",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "editor-0",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "picker-press-focus",
+        "values": [
+          "10:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "time-range-base": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "editor-1",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-focus",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close",
+          "close",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "time-range-peer": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "First",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "Last",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "close",
+          "close",
+          "close",
+          "close"
+        ]
+      }
+    ],
+    "time-range-owned": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-1",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-focus",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "time-range-accept": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-1",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "editor-1",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "picker-press-focus",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "date-owned-accept": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-0",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "picker-press-focus",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "time-range-owned-accept": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "editor-1",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "picker-press-peer",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus"
+        ]
+      },
+      {
+        "visible": false,
+        "focus": "picker-press-focus",
+        "values": [
+          "10:15",
+          "11:15"
+        ],
+        "events": [
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "focus",
+          "blur",
+          "close"
+        ]
+      }
+    ],
+    "date-picker-peer": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "Next month",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "Next month",
+        "values": [
+          "2025-06-18"
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      }
+    ],
+    "select-picker-peer": [
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          ""
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "",
+        "values": [
+          ""
+        ],
+        "events": []
+      },
+      {
+        "visible": true,
+        "focus": "Next month",
+        "values": [
+          ""
+        ],
+        "events": [
+          "close"
+        ]
+      },
+      {
+        "visible": true,
+        "focus": "Next month",
+        "values": [
+          ""
+        ],
+        "events": [
+          "close",
+          "close"
+        ]
+      }
+    ]
+  }
+}

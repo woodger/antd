@@ -35,6 +35,11 @@ export type MentionsPopupMenu = Snippet<[overrides?: Partial<MentionsPopupRender
 /** Wraps, configures or replaces the contents of the pop-up panel. */
 export type MentionsPopupRender = Snippet<[menu: MentionsPopupMenu, info: MentionsPopupRenderInfo]>;
 
+/** Computes content for the open popup. Return the supplied menu to keep its standard behavior. */
+export interface MentionsPopupRenderer {
+  render: (menu: MentionsPopupMenu, info: MentionsPopupRenderInfo) => RenderEmptyContent;
+}
+
 /** Extract mentions on prefix and literal divider split. */
 export interface MentionsConfig {
   prefix?: string | readonly string[];
@@ -132,7 +137,7 @@ export interface MentionsProps extends Omit<
   /** Local Container; ConfigProvider.getPopupContainer is not used as upstream. */
   getPopupContainer?: () => HTMLElement | ShadowRoot;
   /** Receives the default list and its options. Content is created each time the popup opens. */
-  popupRender?: MentionsPopupRender;
+  popupRender?: MentionsPopupRender | MentionsPopupRenderer;
   classNames?: MentionsSemantic;
   /** CSS-declarations on slots. */
   styles?: MentionsSemantic<MentionsStyle>;

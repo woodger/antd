@@ -10,6 +10,16 @@ component infers value and callback types from `options` and
 `Value | string`. Free text creates strings and original numeric
 keys are preserved.
 
+Changing `mode` on a mounted, uncontrolled Select keeps its choices
+and the current popup state. Single mode displays the first choice
+and marks only that option selected. React 6.6.8 marks all saved
+options selected in the single-mode list. Switching back to
+`multiple` or `tags` restores the full selection. Selecting an option
+in single mode replaces the saved choices and emits a single value,
+including when the first choice stays the same and other choices are removed.
+[Mode change measurements](../../../tests/reference/ant-design-select-mode-observation.json) ·
+[Browser tests](../../../tests/browser/select/select-mode.spec.ts)
+
 ## Option data and fieldNames
 
 `SelectProps<Value, Mode, OptionType>` adds the source record type
@@ -60,7 +70,7 @@ objects. An option's own CSS properties take precedence over
 inline declaration. Use `class` as a native alias for `className`.
 [Option style measurements](../../../tests/browser/fixtures/ant-design-select-option-css-object-reference.json)
 
-`onChange` runs when the sequence of values changes. `onSelect`
+`onChange` runs when an action requests a different selection. `onSelect`
 runs on every selection, including repeated single selection.
 `onDeselect` runs on removal in multiple and tags modes.
 `onClear` precedes `onChange` and fires no `onDeselect`. The
@@ -75,6 +85,13 @@ lets TypeScript narrow to the full option type. `bind:value`
 and `onValueChange` are preserved. A removed selected option
 stays cached until deselection. Without `labelInValue`, the selected
 value is a string or number, or an array of those values.
+
+An explicit `value` controls the selection and the keys submitted with the
+form. If the owner keeps `value` fixed, later requests start from that
+selection. Pass `null` for a controlled empty selection. Setting `value` to
+`undefined` releases control. Use `defaultValue` for local selection and
+`bind:value` to synchronize a Svelte model.
+[Controlled value comparison](../../../tests/browser/select/select-controlled-value.spec.ts)
 
 Each selection or removal uses the option record, label mapping,
 and callback from the start of the action. Synchronous owner
@@ -246,13 +263,32 @@ getter it keeps the existing DOM parent. `placement` accepts
 `bottomLeft`, `bottomRight`, `topLeft`, and `topRight`. The
 default is `bottomLeft` or `bottomRight` in RTL. A local
 `direction` overrides the provider for the field and list. The getter
-is skipped during SSR and before first opening. ShadowRoot
-requires its own styles. Replacing the getter with the same
-container preserves list DOM, search, and selection. The default
-Select list unmounts after its leave phase. AutoComplete retains a
+is skipped during SSR and before first opening. Authored `popupRender`
+attachments see the custom host on first mount when the getter can return
+it from the committed DOM, including with `components.root`. ShadowRoot
+requires its own styles. Typing, option updates, and selection requests while
+the list is open resolve the getter after any new container has mounted in the
+same update. The lookup also runs when the owner keeps a controlled search
+or selection fixed after the corresponding request.
+Moving the active option with the keyboard or pointer resolves the getter.
+A host mounted or replaced by `onActive` in the same update becomes available
+even when the option stays active. The live list keeps its DOM, active option
+and scroll position. The editor keeps focus and text selection.
+Replacing the getter with one that returns the same container preserves
+the list and search. Removing the getter restores the standard mount.
+When the owner declines a close request, the open list follows the current
+container after `onOpenChange`. A previously opened `popupRender` list can
+also move during a declined opening while it stays hidden.
+The default Select list unmounts after its leave phase. AutoComplete retains a
 visited list. `?fixture=select-container` compares 32
 official Ant Design 6.6.8 UMD scenarios for both components.
-[Container tests](../../../tests/browser/select/select-container.spec.ts)
+[Container tests](../../../tests/browser/select/select-container.spec.ts) ·
+[Authored mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
+[Option update comparison](../../../tests/browser/popup/choice-container-update.spec.ts) ·
+[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
+[Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts) ·
+[Active option comparison](../../../tests/browser/popup/select-activation-container.spec.ts) ·
+[Visibility comparison](../../../tests/browser/popup/choice-visibility-host.spec.ts)
 
 ### Popup styles
 
@@ -306,9 +342,24 @@ rows, including AutoComplete groups, are measured individually.
 A zero estimate disables the window and retains the original
 accessible listbox.
 
-`showScrollBar` accepts `true`, `false`, or `'optional'`.
-Optional shows the bar during scroll and calls to `scrollTo`
-and hides it after three seconds. `onPopupScroll` receives
+### Scrollbar visibility
+
+`showScrollBar` accepts `true`, `false`, or `'optional'` in Select
+and AutoComplete. The boolean settings control an overflowing virtual
+list's scrollbar while the list stays open. Switching
+from a boolean to `'optional'` or the default shows the bar for
+three seconds. Scrolling and `scrollTo` restart that period.
+Hidden scrollbars still allow list navigation and scrolling.
+
+In Ant Design React 6.6.8, an open list retains its first boolean
+setting when that setting changes. The optional mode's previous
+timer can also hide the scrollbar after changing to `true`.
+Svelte applies the current boolean immediately and clears the
+optional timer when the setting changes to a boolean.
+[React measurements](../../../tests/reference/ant-design-select-scrollbar-visibility-reference.json) ·
+[Browser tests](../../../tests/browser/select/select-scrollbar-visibility.spec.ts)
+
+`onPopupScroll` receives
 the inner holder's native scroll event, with its `div` as
 `currentTarget` and `this`. With `virtual=true`, the accessible
 listbox includes neighbors of the active option and the
@@ -377,9 +428,10 @@ only current selections and clears entries on deselection.
 For a standalone control, `defaultValue` accepts a readonly
 array copied once. With binding, set the initial value in
 the owner and omit `defaultValue`. Pass `[]` to clear.
-In multiple mode, native form reset restores `defaultValue`
-or an empty array, updates the binding, and closes without
-callbacks. The `form` attribute associates an external form.
+In multiple and tags modes, native form reset closes the list and restores the
+initial `defaultValue` or an empty array for a local selection. It writes that
+array to a binding without callbacks. With an explicit `value`, the owner's
+selection governs the reset. The `form` attribute associates an external form.
 A canceled reset leaves Select intact. Form's model resets
 via `resetFields`. Single mode retains its owner-managed reset.
 
@@ -423,7 +475,20 @@ and through the press. A replacement root keeps its click toggle, which
 can close a popup just opened by focus. For ordinary native blur, the default
 editor reports the close before `onBlur`. Presses on the
 [popup padding](#mouse-boundary) defer the close until focus settles.
+An outside press that moves focus produces one close request. Blur caused by
+removing the field in that request's handler belongs to the same request.
 [React focus action measurements](../../../tests/reference/ant-design-choice-focus-action-reference.json)
+
+The standard selector and `components.input` request outside dismissal when
+`mousedown` bubbles to the window. An authored outside control can stop that
+event. A canceled touch leaves the list open while the editor keeps focus.
+Pressing an option or a selected tag in a neighboring Select reaches this
+boundary even when that field keeps its own editor focused.
+`components.root` handles outside `mousedown` and `contextmenu` in capture and
+includes popups owned by the list, even in separate portals. A native range can
+move focus on `pointerdown`, before a touch is canceled. The ordinary blur
+rules still apply when it moves focus away from the editor.
+[Outside press comparison](../../../tests/reference/ant-design-choice-outside-press-reference.json)
 
 ```svelte
 <script lang="ts">
@@ -450,6 +515,10 @@ focus remain. External opening accounts for the selected
 single value when choosing the active option. ArrowUp on
 user opening keeps the existing native behavior of moving
 to the last enabled option.
+
+Up and Down with Ctrl, Alt, or Meta stay with the closed
+editor. They move the active option while the list is open.
+[Closed editor comparison](../../../tests/reference/ant-design-select-closed-editor-reference.json)
 
 With empty results, `notFoundContent=null`, `false`, or the empty
 string hides the popup and retains raw `open` and input. The
@@ -751,6 +820,13 @@ for that selection. `bind:value` receives the cleared value even when
 `onClear` removes the field. The search callback keeps its original listener.
 If the owner removes the focused editor, native blur can close the list
 during removal. The clear action discards the draft in tags mode.
+
+In multiple and tags modes below `maxCount`, clearing calls the original
+`tokenSeparators` function with `''` after the value change and before any
+search notification. This also runs when the query is already empty.
+Clear discards the returned tokens so the selection stays empty. The
+React 6.6.8 reference can select values again when the splitter returns tokens.
+[React clear measurements](../../../tests/reference/ant-design-select-token-owner-reference.json)
 
 `onInputKeyDown` receives the input event after upstream
 default prevention for arrow keys. Its `preventDefault`
@@ -1092,6 +1168,11 @@ updates to the open state and first-option selection in uncontrolled mode. Both 
 observations are retained in the manifest and tags tests alongside
 the earlier raw reference.
 
+Disabling the focused editor keeps the pending tag in the query. The next
+ordinary blur after re-enabling the editor submits it. Ant Design 6.6.8
+submits the tag during the disabling blur.
+[React comparison](../../../tests/reference/ant-design-choice-disabled-focus-reference.json)
+
 `showSearch.autoClearSearchValue=false` preserves search on selection
 and Escape in multiple and tags modes. Multiple blur clears local
 search without a callback. Tags blur finishes input. Other selection,
@@ -1127,8 +1208,22 @@ The owner controls controlled search. `onValueChange` precedes
 was nonempty. Split input skips intermediate `onSearch` with the
 whole original string.
 
+The current edit retains its options and change, selection, and search
+listeners when a splitter synchronously updates its owner. Search reset is
+reported before the close request, which uses the current `onOpenChange`.
+Removing a focused editor can report close and blur during removal. The
+edit completes with its original listeners, and that blur discards the
+preceding draft.
+[React callback measurements](../../../tests/reference/ant-design-select-token-owner-reference.json)
+
 Native paste and composition handlers retain the input receiver and
-`preventDefault`. Svelte corrects two recorded upstream cases:
+`preventDefault`. A multiline paste restores literal text and line breaks at
+the browser's insertion range. Textareas use the browser's LF-normalized value.
+When `maxlength` truncates a paste, the query uses the text accepted by the
+browser. Canceling paste or its `beforeinput` leaves the next edit independent.
+[React clipboard measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
+
+Svelte corrects two recorded upstream cases:
 multiple skips disabled options and tags skips implicit
 whitespace-only values. Existing disabled selections are preserved,
 and explicit whitespace options are valid. The upstream defects
@@ -1152,12 +1247,13 @@ callbacks. [Shared Select and Cascader references](../../../tests/browser/fixtur
 `maxTagCount` limits visible tags in multiple and tags modes to a
 number or `responsive`. Other selections remain in FormData, reset,
 cache, and Backspace. The summary tag defaults to `+ N ...` without
-a remove button. `maxTagPlaceholder` replaces it with a string,
-number, boolean, or Snippet receiving omitted `SelectOmittedTag`
-records in source order. Records preserve typed value and key,
-full label, and disabled state. `null` and `undefined` use the default.
-`false` leaves an empty summary. Scalar content sets a title, and
-a Snippet owns its content. Single ignores both settings.
+a remove button. `maxTagPlaceholder` accepts literal content, nested
+arrays, a Snippet, or a descriptor with `render(omitted)`. The Snippet
+and descriptor receive `SelectOmittedTag` records in selection order
+with typed value and key, full label, disabled state, and title.
+`null` and `undefined` props use the default. Returning either value
+or a boolean from `render` leaves the summary empty. Strings and
+numbers set the stock summary title. Single ignores both settings.
 
 ```svelte
 <script lang="ts">
@@ -1172,6 +1268,12 @@ a Snippet owns its content. Single ignores both settings.
   maxTagPlaceholder={omittedTags} />
 ```
 
+Use `` maxTagPlaceholder={{ render: omitted => `Hidden (${omitted.length})` }} ``
+to return content as a value. The callback runs before `tagRender` for a
+nonempty selection and receives an empty list when all tags fit. Its
+result can include Snippets, nested arrays, and `0`.
+[React measurements](../../../tests/reference/ant-design-tag-placeholder-reference.json)
+
 Numeric limits follow upstream `Array.slice`, including fractional
 and negative counts. `NaN` retains all tags where upstream hides
 them. A native remove button being hidden moves focus to the input
@@ -1182,9 +1284,11 @@ upstream NaN and responsive observations. [References](../../../tests/browser/fi
 and current input through the ResizeObserver and frame mechanism
 shared with Cascader. Hidden tags remain measurable out of flow
 with `aria-hidden` and `inert`. Before browser measurement, SSR shows
-all selections. Width, text, and search changes preserve values and
-input DOM. Resources are released on leaving responsive mode or
-unmounting. Measurement uses only the content's own elements.
+all selections. The overflow producer receives the entries after the
+first tag until measurement establishes how many fit. Width, text,
+and search changes preserve values and input DOM. Resources are
+released on leaving responsive mode or unmounting. Measurement
+uses only the content's own elements.
 Controls inside `maxTagPlaceholder` do not replace the search field
 in width calculation. The full list is checked first. A long custom
 summary leaves tags visible when they all fit. The raw reference
@@ -1282,12 +1386,15 @@ markup-associated text. [Search measurements](../../../tests/reference/ant-desig
 
 `searchValue` controls the query, and `onSearch` receives user
 input. The owner can reject an update by keeping `searchValue`
-unchanged. External text changes skip `onSearch`. Without
-`searchValue`, text is local. Selection, closing, and reset clear
-local search by default without `onSearch`, subject to the tags
-and `autoClearSearchValue` rules above. The owner clears controlled
-search when needed. Search text is excluded from FormData and
-leaves selected values intact. `onSearch` has no built-in debounce.
+unchanged. External text changes skip `onSearch`. Removing
+`searchValue` starts local search with an empty query, including
+when control comes from `ConfigProvider`. An explicit empty string
+keeps the query controlled. Selection, closing, and reset clear local
+search by default without `onSearch`, subject to the tags and
+`autoClearSearchValue` rules above. The owner clears controlled search
+when needed. Search text is excluded from FormData and leaves selected
+values intact. `onSearch` has no built-in debounce.
+[Query release measurements](../../../tests/reference/ant-design-select-search-release-reference.json)
 
 An editing key that opens the list requests opening before the input
 event. Inserting text into a closed single editor starts a query in
@@ -1295,6 +1402,14 @@ place of the displayed selection label. An input event without a keydown
 reports the query before requesting opening. Erasing the query reports
 the empty string and respects the resulting popup state.
 [Query and clear measurements](../../../tests/reference/ant-design-select-query-owner-observation.json)
+
+When IME composition ends, Select reads the final text from the editor,
+including a textarea supplied through `components.input`. The final query
+updates the options and is reported once when accepted, even if a following
+`input` event repeats it. Dismissing an unchanged composition keeps the
+selected label in a closed single field. Native `compositionend` handlers
+can cancel the query before Select applies it.
+[React composition traces](../../../tests/reference/ant-design-select-composition-reference.json)
 
 Loading shows a spinner and `aria-busy` while existing options
 remain available. Empty results default to localized loading or

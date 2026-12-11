@@ -3,9 +3,11 @@ import { render } from 'svelte/server';
 import type { Snippet } from 'svelte';
 import {
   Mentions, type MentionsOption, type MentionsPopupMenu, type MentionsPopupRender,
-  type MentionsPopupRenderInfo, type MentionsProps
+  type MentionsPopupRenderer, type MentionsPopupRenderInfo, type MentionsProps,
+  type RenderEmptyContent
 } from '@woodger/antd';
 import registry from '../../porting-registry';
+import computedPopup from '../../reference/ant-design-mentions-computed-popup-reference.json';
 import reference from '../../browser/fixtures/ant-design-mentions-popup-reference.json';
 import menuReference from '../../browser/fixtures/ant-design-mentions-menu-reference.json';
 import focusReference from '../../browser/fixtures/ant-design-mentions-menu-focus-reference.json';
@@ -54,7 +56,8 @@ describe('Mentions popup source contract SSR', () => {
   });
 
   it('publishes a configurable menu while accepting existing one-argument snippets', () => {
-    expectTypeOf<NonNullable<MentionsProps['popupRender']>>().toEqualTypeOf<MentionsPopupRender>();
+    expectTypeOf<NonNullable<MentionsProps['popupRender']>>()
+      .toEqualTypeOf<MentionsPopupRender | MentionsPopupRenderer>();
     expectTypeOf<Snippet<[Snippet]>>().toExtend<MentionsPopupRender>();
     expectTypeOf<MentionsPopupMenu>().toExtend<Snippet>();
     expectTypeOf<MentionsPopupRenderInfo['options']>().toEqualTypeOf<readonly MentionsOption[]>();
@@ -70,6 +73,34 @@ describe('Mentions popup source contract SSR', () => {
         repeat: 2
       });
     }
+  });
+
+  it('defers the typed computed popup renderer until a client opens the popup', () => {
+    expectTypeOf<MentionsPopupRenderer['render']>().toEqualTypeOf<(
+      menu: MentionsPopupMenu, info: MentionsPopupRenderInfo
+    ) => RenderEmptyContent>();
+    expect(computedPopup.reference).toMatchObject({
+      version: registry.upstream.version,
+      revision: registry.upstream.revision,
+      archiveSha256: registry.upstream.archiveSha256,
+      repeat: 2
+    });
+
+    let calls = 0;
+    const { body } = render(Mentions, {
+      props: {
+        defaultValue: '@beta',
+        popupRender: { render: () => { calls++; return 'Computed popup'; } }
+      }
+    });
+
+    expect({
+      calls,
+      textarea: body.includes('<textarea'),
+      value: body.includes('@beta'),
+      popup: body.includes('Computed popup')
+    }).toEqual(computedPopup.server);
+    expect(body).toContain('aria-expanded="false"');
   });
 
   it.each(['motion', 'copies-live'])('defers the configurable menu until client opening for %s', profile => {

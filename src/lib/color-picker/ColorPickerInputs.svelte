@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import Input from '../input/Input.svelte';
-  import InputNumber from '../input-number/InputNumber.svelte';
+  import InputNumber from '../input-number/input-number.component';
   import Select from '../select/Select.svelte';
   import { toHexFormat, type AggregationColor } from '../color/color';
   import { generateColor, getColorAlpha, type ColorFormat } from './color-picker.engine';

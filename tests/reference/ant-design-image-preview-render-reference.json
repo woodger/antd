@@ -1,0 +1,744 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 720
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "ssr": [
+    {
+      "open": false,
+      "calls": [],
+      "viewer": false,
+      "authored": false
+    },
+    {
+      "open": true,
+      "calls": [],
+      "viewer": false,
+      "authored": false
+    }
+  ],
+  "single": {
+    "initial": {
+      "order": [],
+      "events": []
+    },
+    "frames": [
+      {
+        "mode": "empty",
+        "view": {
+          "picture": null,
+          "images": 0,
+          "imageText": "0",
+          "imageInfo": {
+            "index": null,
+            "url": "original.svg",
+            "alt": "Single viewer",
+            "scale": 1,
+            "rotate": 0
+          },
+          "actionInfo": {
+            "index": 0,
+            "total": 1,
+            "actions": [
+              "onActive",
+              "onFlipY",
+              "onFlipX",
+              "onRotateLeft",
+              "onRotateRight",
+              "onZoomOut",
+              "onZoomIn",
+              "onReset",
+              "onClose"
+            ],
+            "scale": 1,
+            "imageAlt": "Single viewer"
+          },
+          "count": null,
+          "toolbar": {
+            "classes": true,
+            "outline": "6px",
+            "buttons": [
+              [
+                "flipY",
+                false
+              ],
+              [
+                "flipX",
+                false
+              ],
+              [
+                "rotateLeft",
+                false
+              ],
+              [
+                "rotateRight",
+                false
+              ],
+              [
+                "zoomOut",
+                true
+              ],
+              [
+                "zoomIn",
+                false
+              ]
+            ]
+          },
+          "draft": {
+            "value": "Image draft",
+            "selection": [
+              1,
+              5,
+              "backward"
+            ],
+            "focused": true
+          }
+        },
+        "requested": []
+      },
+      {
+        "mode": "copy",
+        "view": {
+          "picture": {
+            "path": "copy.svg",
+            "alt": "Authored image",
+            "outline": "4px",
+            "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)",
+            "classes": true
+          },
+          "images": 1,
+          "imageText": "",
+          "imageInfo": {
+            "index": null,
+            "url": "original.svg",
+            "alt": "Single viewer",
+            "scale": 1,
+            "rotate": 0
+          },
+          "actionInfo": {
+            "index": 0,
+            "total": 1,
+            "actions": [
+              "onActive",
+              "onFlipY",
+              "onFlipX",
+              "onRotateLeft",
+              "onRotateRight",
+              "onZoomOut",
+              "onZoomIn",
+              "onReset",
+              "onClose"
+            ],
+            "scale": 1,
+            "imageAlt": "Single viewer"
+          },
+          "count": null,
+          "toolbar": {
+            "classes": true,
+            "outline": "6px",
+            "buttons": [
+              [
+                "flipY",
+                false
+              ],
+              [
+                "flipX",
+                false
+              ],
+              [
+                "rotateLeft",
+                false
+              ],
+              [
+                "rotateRight",
+                false
+              ],
+              [
+                "zoomOut",
+                true
+              ],
+              [
+                "zoomIn",
+                false
+              ]
+            ]
+          },
+          "draft": {
+            "value": "Image draft",
+            "selection": [
+              1,
+              5,
+              "backward"
+            ],
+            "focused": true
+          }
+        },
+        "requested": [
+          "/copy.svg"
+        ]
+      },
+      {
+        "mode": "fallback",
+        "view": {
+          "picture": {
+            "path": "fallback",
+            "alt": "Authored image",
+            "outline": "4px",
+            "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)",
+            "classes": true
+          },
+          "images": 1,
+          "imageText": "",
+          "imageInfo": {
+            "index": null,
+            "url": "original.svg",
+            "alt": "Single viewer",
+            "scale": 1,
+            "rotate": 0
+          },
+          "actionInfo": {
+            "index": 0,
+            "total": 1,
+            "actions": [
+              "onActive",
+              "onFlipY",
+              "onFlipX",
+              "onRotateLeft",
+              "onRotateRight",
+              "onZoomOut",
+              "onZoomIn",
+              "onReset",
+              "onClose"
+            ],
+            "scale": 1,
+            "imageAlt": "Single viewer"
+          },
+          "count": null,
+          "toolbar": {
+            "classes": true,
+            "outline": "6px",
+            "buttons": [
+              [
+                "flipY",
+                false
+              ],
+              [
+                "flipX",
+                false
+              ],
+              [
+                "rotateLeft",
+                false
+              ],
+              [
+                "rotateRight",
+                false
+              ],
+              [
+                "zoomOut",
+                true
+              ],
+              [
+                "zoomIn",
+                false
+              ]
+            ]
+          },
+          "draft": {
+            "value": "Image draft",
+            "selection": [
+              1,
+              5,
+              "backward"
+            ],
+            "focused": true
+          }
+        },
+        "requested": [
+          "/copy.svg"
+        ]
+      },
+      {
+        "mode": "hidden",
+        "view": {
+          "picture": null,
+          "images": 0,
+          "imageText": "",
+          "imageInfo": null,
+          "actionInfo": null,
+          "count": null,
+          "toolbar": null,
+          "draft": null
+        },
+        "requested": [
+          "/copy.svg"
+        ]
+      }
+    ],
+    "opened": {
+      "order": [
+        "image",
+        "actions"
+      ],
+      "events": [
+        [
+          "open",
+          true,
+          -1
+        ]
+      ]
+    },
+    "closed": {
+      "order": [
+        "image",
+        "actions"
+      ],
+      "events": [
+        [
+          "open",
+          false,
+          -1
+        ]
+      ]
+    }
+  },
+  "group": {
+    "initial": {
+      "order": [],
+      "events": []
+    },
+    "frames": [
+      {
+        "phase": "opened",
+        "view": {
+          "picture": {
+            "path": "first",
+            "alt": "Authored image",
+            "outline": "4px",
+            "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)",
+            "classes": true
+          },
+          "images": 1,
+          "imageText": "",
+          "imageInfo": {
+            "index": 0,
+            "url": "first",
+            "alt": "Group viewer",
+            "scale": 1,
+            "rotate": 0
+          },
+          "actionInfo": {
+            "index": 0,
+            "total": 2,
+            "actions": [
+              "onActive",
+              "onFlipY",
+              "onFlipX",
+              "onRotateLeft",
+              "onRotateRight",
+              "onZoomOut",
+              "onZoomIn",
+              "onReset",
+              "onClose"
+            ],
+            "scale": 1,
+            "imageAlt": "Group viewer"
+          },
+          "count": "Photo 1 of 2 0",
+          "toolbar": {
+            "classes": true,
+            "outline": "6px",
+            "buttons": [
+              [
+                "flipY",
+                false
+              ],
+              [
+                "flipX",
+                false
+              ],
+              [
+                "rotateLeft",
+                false
+              ],
+              [
+                "rotateRight",
+                false
+              ],
+              [
+                "zoomOut",
+                true
+              ],
+              [
+                "zoomIn",
+                false
+              ]
+            ]
+          },
+          "draft": {
+            "value": "Viewer draft",
+            "selection": [
+              1,
+              6,
+              "backward"
+            ],
+            "focused": true
+          }
+        },
+        "trace": {
+          "order": [
+            "image",
+            "count",
+            "actions"
+          ],
+          "events": [
+            [
+              "open",
+              true,
+              0
+            ]
+          ]
+        },
+        "sameEditor": true
+      },
+      {
+        "phase": "zoomed",
+        "view": {
+          "picture": {
+            "path": "first",
+            "alt": "Authored image",
+            "outline": "4px",
+            "transform": "translate3d(0px, 0px, 0px) scale3d(1.5, 1.5, 1) rotate(0deg)",
+            "classes": true
+          },
+          "images": 1,
+          "imageText": "",
+          "imageInfo": {
+            "index": 0,
+            "url": "first",
+            "alt": "Group viewer",
+            "scale": 1.5,
+            "rotate": 0
+          },
+          "actionInfo": {
+            "index": 0,
+            "total": 2,
+            "actions": [
+              "onActive",
+              "onFlipY",
+              "onFlipX",
+              "onRotateLeft",
+              "onRotateRight",
+              "onZoomOut",
+              "onZoomIn",
+              "onReset",
+              "onClose"
+            ],
+            "scale": 1.5,
+            "imageAlt": "Group viewer"
+          },
+          "count": "Photo 1 of 2 0",
+          "toolbar": {
+            "classes": true,
+            "outline": "6px",
+            "buttons": [
+              [
+                "flipY",
+                false
+              ],
+              [
+                "flipX",
+                false
+              ],
+              [
+                "rotateLeft",
+                false
+              ],
+              [
+                "rotateRight",
+                false
+              ],
+              [
+                "zoomOut",
+                false
+              ],
+              [
+                "zoomIn",
+                true
+              ]
+            ]
+          },
+          "draft": {
+            "value": "Viewer draft",
+            "selection": [
+              1,
+              6,
+              "backward"
+            ],
+            "focused": true
+          }
+        },
+        "trace": {
+          "order": [
+            "image",
+            "count",
+            "actions"
+          ],
+          "events": [
+            [
+              "zoomIn",
+              1.5
+            ]
+          ]
+        },
+        "sameEditor": true
+      },
+      {
+        "phase": "next",
+        "view": {
+          "picture": {
+            "path": "second",
+            "alt": "Authored image",
+            "outline": "4px",
+            "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)",
+            "classes": true
+          },
+          "images": 1,
+          "imageText": "",
+          "imageInfo": {
+            "index": 1,
+            "url": "second",
+            "alt": "Group viewer",
+            "scale": 1,
+            "rotate": 0
+          },
+          "actionInfo": {
+            "index": 1,
+            "total": 2,
+            "actions": [
+              "onActive",
+              "onFlipY",
+              "onFlipX",
+              "onRotateLeft",
+              "onRotateRight",
+              "onZoomOut",
+              "onZoomIn",
+              "onReset",
+              "onClose"
+            ],
+            "scale": 1,
+            "imageAlt": "Group viewer"
+          },
+          "count": "Photo 2 of 2 0",
+          "toolbar": {
+            "classes": true,
+            "outline": "6px",
+            "buttons": [
+              [
+                "flipY",
+                false
+              ],
+              [
+                "flipX",
+                false
+              ],
+              [
+                "rotateLeft",
+                false
+              ],
+              [
+                "rotateRight",
+                false
+              ],
+              [
+                "zoomOut",
+                true
+              ],
+              [
+                "zoomIn",
+                false
+              ]
+            ]
+          },
+          "draft": {
+            "value": "Viewer draft",
+            "selection": [
+              1,
+              6,
+              "backward"
+            ],
+            "focused": true
+          }
+        },
+        "trace": {
+          "order": [
+            "image",
+            "count",
+            "actions"
+          ],
+          "events": [
+            [
+              "next",
+              1
+            ],
+            [
+              "change",
+              1,
+              0
+            ]
+          ]
+        },
+        "sameEditor": true
+      },
+      {
+        "phase": "back",
+        "view": {
+          "picture": {
+            "path": "first",
+            "alt": "Authored image",
+            "outline": "4px",
+            "transform": "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)",
+            "classes": true
+          },
+          "images": 1,
+          "imageText": "",
+          "imageInfo": {
+            "index": 0,
+            "url": "first",
+            "alt": "Group viewer",
+            "scale": 1,
+            "rotate": 0
+          },
+          "actionInfo": {
+            "index": 0,
+            "total": 2,
+            "actions": [
+              "onActive",
+              "onFlipY",
+              "onFlipX",
+              "onRotateLeft",
+              "onRotateRight",
+              "onZoomOut",
+              "onZoomIn",
+              "onReset",
+              "onClose"
+            ],
+            "scale": 1,
+            "imageAlt": "Group viewer"
+          },
+          "count": "Photo 1 of 2 0",
+          "toolbar": {
+            "classes": true,
+            "outline": "6px",
+            "buttons": [
+              [
+                "flipY",
+                false
+              ],
+              [
+                "flipX",
+                false
+              ],
+              [
+                "rotateLeft",
+                false
+              ],
+              [
+                "rotateRight",
+                false
+              ],
+              [
+                "zoomOut",
+                true
+              ],
+              [
+                "zoomIn",
+                false
+              ]
+            ]
+          },
+          "draft": {
+            "value": "Viewer draft",
+            "selection": [
+              1,
+              6,
+              "backward"
+            ],
+            "focused": true
+          }
+        },
+        "trace": {
+          "order": [
+            "image",
+            "count",
+            "actions"
+          ],
+          "events": [
+            [
+              "change",
+              0,
+              1
+            ]
+          ]
+        },
+        "sameEditor": true
+      }
+    ],
+    "empty": {
+      "picture": null,
+      "images": 0,
+      "imageText": "",
+      "imageInfo": null,
+      "actionInfo": null,
+      "count": "0",
+      "toolbar": null,
+      "draft": null
+    },
+    "closed": {
+      "order": [
+        "image",
+        "count",
+        "actions"
+      ],
+      "events": [
+        [
+          "open",
+          false,
+          0
+        ]
+      ]
+    }
+  }
+}

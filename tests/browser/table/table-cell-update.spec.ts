@@ -28,41 +28,44 @@ async function act(page: Page, action: string) {
   await expect(page.getByLabel('Compared records')).toHaveAttribute('data-action', action);
 }
 
-for (const { profile, states } of source.cases) {
-  test(`Table updates cell content conditionally in the ${profile.id} layout`, async ({ page }) => {
-    await page.goto(fixture + profile.id);
+for (const form of ['snippet', 'producer']) {
+  const query = form === 'producer' ? '&producer' : '';
+  for (const { profile, states } of source.cases) {
+    test(`Table updates ${form} cell content conditionally in the ${profile.id} layout`, async ({ page }) => {
+      await page.goto(fixture + profile.id + query);
 
-    for (const { action, state } of states) {
-      const message = `${profile.id} ${action ?? 'initial'}`;
+      for (const { action, state } of states) {
+        const message = `${profile.id} ${action ?? 'initial'}`;
+        if (action) {
+          await act(page, action);
+        }
+
+        await expect.poll(() => page.evaluate(snapshot), { message }).toEqual(state.rows);
+        const compared = await page.getByLabel('Compared records').innerText();
+        expect(changedRecords(JSON.parse(compared)), message).toEqual(changedRecords(state.pairs));
+      }
+    });
+  }
+
+  test(`virtual Table reads the latest ${form} content when a row remounts`, async ({ page }) => {
+    await page.goto(fixture + 'virtual-window' + query);
+    const nextWindow = page.locator('[data-row-key="row-32"]');
+
+    for (const { action, row } of source.virtualWindow.snapshots) {
       if (action) {
         await act(page, action);
       }
+      if (action === 'leave') {
+        await expect(nextWindow).toHaveCount(1);
+      }
 
-      await expect.poll(() => page.evaluate(snapshot), { message }).toEqual(state.rows);
-      const compared = await page.getByLabel('Compared records').innerText();
-      expect(changedRecords(JSON.parse(compared)), message).toEqual(changedRecords(state.pairs));
+      await expect.poll(async () => {
+        const rows = await page.evaluate(snapshot);
+        return rows.find(([key]) => key === 'a') ?? null;
+      }, { message: action ?? 'initial' }).toEqual(row);
     }
   });
 }
-
-test('virtual Table reads the latest content when a row remounts', async ({ page }) => {
-  await page.goto(fixture + 'virtual-window');
-  const nextWindow = page.locator('[data-row-key="row-32"]');
-
-  for (const { action, row } of source.virtualWindow.snapshots) {
-    if (action) {
-      await act(page, action);
-    }
-    if (action === 'leave') {
-      await expect(nextWindow).toHaveCount(1);
-    }
-
-    await expect.poll(async () => {
-      const rows = await page.evaluate(snapshot);
-      return rows.find(([key]) => key === 'a') ?? null;
-    }, { message: action ?? 'initial' }).toEqual(row);
-  }
-});
 
 test('Table keeps a rejected editor focused while onCell and snippet state remain live',
   async ({ page }) => {

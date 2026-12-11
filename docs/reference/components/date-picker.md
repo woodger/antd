@@ -26,6 +26,17 @@ navigation screen. `bind:nativeElement` points to the root `div`.
 `bind:this` supplies `focus({preventScroll,cursor:'start'|'end'|'all'})`
 and `blur()`.
 
+Releasing a controlled `value` to `undefined` silently starts an empty local
+selection, including when the owner changes `multiple` in the same update.
+`defaultValue` supplies the initial selection on mount. A subsequent choice
+updates the local selection and emits the usual callbacks.
+[React value measurements](../../../tests/reference/ant-design-picker-value-ownership-reference.json)
+
+Releasing a controlled `open` returns the picker to local visibility with the
+panel closed. The draft settles by the usual `needConfirm` rules, and the next
+trigger can open the panel. `defaultOpen` applies on mount.
+[React open measurements](../../../tests/reference/ant-design-picker-open-ownership-reference.json)
+
 `defaultValue={null}` starts with an empty selection. `defaultPickerValue={null}`
 uses the same starting date as an omitted default. Set `pickerValue={null}`
 or omit it to let the panel use its local date. The open editor stays mounted
@@ -40,8 +51,8 @@ on the editor and within the popup panel, including moves between its
 controls. They receive a native `FocusEvent` with the editor or panel
 container as `currentTarget` and an empty `info` object. This applies to
 `picker="time"` and the accessible editor in multiple mode. If a focused
-control is disabled while the panel is open, focus moves to the panel
-container before the original blur is reported.
+control inside the panel becomes disabled, focus moves to the panel container
+before the original blur is reported.
 
 The native `onfocus` and `onblur` hooks run on the HTML input before the
 composite callbacks when both are supplied. A replacement textarea receives
@@ -59,6 +70,26 @@ submitted value after typing, the editor retains the displayed draft and
 `preserveInvalidOnBlur`, the editor can retain raw text while the picker
 settles the last parsed value.
 [Outside close measurements](../../../tests/reference/ant-design-picker-blur-owner-observation.json)
+
+Outside `mousedown` and `contextmenu` are handled in capture, including a
+`mousedown` stopped by the outside control. A canceled touch leaves the
+panel open while focus remains in the picker. Pressing a neighboring
+Tooltip, range Slider, or picker panel can request closure.
+
+A popup opened by a control in the picker panel belongs to the picker,
+even when it mounts in a separate portal. Pressing inside that popup or
+moving focus to it keeps the panel open. Leaving it requests closure
+after focus settles. Focus callbacks on the selector and panel report
+native events from their own DOM.
+[Outside press and owned focus comparison](../../../tests/reference/ant-design-picker-outside-press-reference.json)
+
+Disabling an open picker settles the draft through the same close rules.
+Without confirmation, it submits the last valid draft. If the owner declines
+the value, the disabled editor keeps the draft until re-enabled with the panel
+closed. A controlled open panel resumes with its draft. Native blur still
+reaches the blur callback. With `preserveInvalidOnBlur`, the editor keeps raw
+input and its validation state. Restoring valid text clears `aria-invalid`.
+[Disabled editor measurements](../../../tests/reference/ant-design-picker-disabled-focus-reference.json)
 
 ## Editor options
 
@@ -86,9 +117,22 @@ before `onKeyDown`. Tab from an untouched editor keeps the panel available in
 the tab order as focus moves inside the picker. Escape rolls back the calendar,
 reports the key with the draft text and its validation still in the editor, and
 requests closure. If rollback leaves the same formatted value, the focused field
-keeps its raw text. A retained empty or invalid draft is ineligible for Enter
-confirmation. On blur, `preserveInvalidOnBlur` controls whether to keep the raw
+keeps empty or unparsed text. After a parsed edit, Escape restores the accepted
+date and its validation even when both dates format to the same text. Enter
+requires parseable field text. Erasing the field or typing an incomplete date
+keeps the calendar draft. Tab can submit that draft if it passes the selection
+rules. When the owner keeps the panel open, Tab can move focus into the calendar.
+After blur, `preserveInvalidOnBlur` controls whether the editor keeps the raw
 text. The editor can confirm typed text while `open={false}` holds the panel closed.
+
+After Enter or Tab submits an edit, the key callback still sees the typed
+draft when a handler changes `value` synchronously. A rejected submission
+stays in the editor while the owner holds the panel open. When the panel
+closes, `onCalendarChange` reports a return to the accepted date if it differs
+from the draft. The field keeps its spelling if the formatted date is the
+same. A synchronous close during the submission delivers one `onChange`.
+React 6.6.8 can reenter the submission and deliver it twice in this case.
+[Keyboard submission measurements](../../../tests/reference/ant-design-picker-editor-submission-reference.json)
 
 `event.preventDefault()` in `onKeyDown` can cancel opening with Enter from a
 closed single picker and moving to the native panel with ArrowDown. The
@@ -119,8 +163,10 @@ with the selector as `currentTarget`. A mouse press on an adornment preserves
 the editor focus. `onclick` is the native HTML input callback and runs before
 the selector's `onClick`. These rules apply to `picker="time"` on DatePicker.
 Panel content owns its own clicks, including when mounted inside the selector.
-Clearing stops the click at the clear button and reports `onClear` after any
-value and close events.
+The clear button is available for a calendar draft, including a typed date
+the owner has yet to accept. Clearing stops the click at the clear button and
+reports `onClear` after the value and the close request. If the owner rejects
+the clear, the calendar returns to the accepted date after the panel closes.
 [Browser and SSR reference](../../../tests/reference/ant-design-picker-selector-reference.json)
 
 In a single picker, a synchronous update from `onChange` can replace the
@@ -263,6 +309,10 @@ and reports `aria-invalid="true"` for as long as it remains invalid.
 clear. As in Ant Design, mask keys can change segments even when
 readonly. `allowClear` defaults to `true`.
 
+A read-only editor reports `aria-invalid="true"` for a date rejected by
+the adapter or picker constraints, including when its formatter returns
+an empty string. [Read-only validation measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
+
 A changed, nonempty draft in a plain editor requests the panel before
 the new value is parsed. Each input event uses its initiating format.
 If opening changes the format, the draft callback and displayed value
@@ -270,6 +320,18 @@ use the current format. An editor removed during opening can still report
 the draft through its last committed handler. When a mask produces a
 valid draft, the calendar callback precedes the open request.
 [Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
+
+A parsed date reaches `onCalendarChange` even when selection rules reject it.
+Only an allowed value can reach `onChange`. When Enter rejects a parsed edit,
+the single picker requests closure and restores the accepted date on close.
+[Typed draft measurements](../../../tests/reference/ant-design-picker-typed-draft-reference.json)
+
+The editor tries each string format in order and takes the first date the
+adapter validates. The first format renders the calendar draft. The editor
+keeps its typed spelling when that rendered text stays the same, including
+edits to hidden time units. Updating the format refreshes any endpoint whose
+draft renders differently, even when the accepted value displays as before.
+[Multiple-format measurements](../../../tests/reference/ant-design-picker-format-draft-reference.json)
 
 The input's intrinsic size reserves room for the first format, with a
 minimum of 10 characters for calendar fields or 8 for time fields. Both
@@ -391,8 +453,11 @@ are confirmed. Calendar OK requires a valid date in the active
 field even with `allowEmpty`. Enter in a single date field or in
 a range field commits valid text without `onOk`. Escape and
 outside click discard an unconfirmed draft. In a single field,
-Now applies a valid current time immediately through the preset
-path.
+Today and Now submit through the preset path without `onOk`.
+The action retains its `onChange` and format if `onCalendarChange`
+updates the owner. Validation uses the latest available restrictions.
+A declined controlled value can stay visible as the calendar draft.
+[Today and Now callback measurements](../../../tests/reference/ant-design-picker-current-time-owner-reference.json)
 
 In single selection, `onOk` can synchronously replace the owner's callbacks
 or remove the field. A mounted picker uses the current callbacks for the
@@ -452,8 +517,25 @@ If the controlled owner rejects a valid preset, `value`
 stays the same while calendar and text retain the submitted
 date until reset.
 
-`cellRender(current, info)` replaces calendar or time cell
-content. Calendar `current` is a Day.js object. Time uses a
+An adapter-invalid value still goes through the configured formatter for
+the field and `onCalendarChange`. With no explicit panel date, the visible
+calendar keeps a valid view so the next selection can replace the draft.
+In Ant Design 6.6.8, the invalid draft can make every cell invalid.
+[Invalid value measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
+
+If `onCalendarChange` synchronously replaces the owner's props, the preset
+keeps its selection, `onChange` handler, and callback format. Validation
+uses the latest date and time restrictions. If the owner removes the picker,
+submission uses the last available restrictions. A successful single or range
+preset requests close through the latest open handler. Multiple selection
+keeps the panel open.
+[Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json)
+
+### Cell rendering
+
+`cellRender` accepts a Snippet or `{ render(current, info) }`
+to replace calendar or time cell content. Calendar `current`
+is a Day.js object or a date from the generated picker's adapter. Time uses a
 number or `am` or `pm`. `info` contains the effective
 `prefixCls`, completed `locale`, `today`, and `originNode`.
 Time also gives `subType`, including `millisecond`. RangePicker
@@ -470,23 +552,44 @@ Only setting `showTime.format='HH:mm'` retains
 `fieldTimeFormat='HH:mm:ss'`.
 
 `originNode` is a Snippet of the complete native default
-button. It can be wrapped to retain selection and keyboard
-navigation, or replaced entirely. A full replacement owns
-its focusable elements. Mouse selection remains on the outer
+button. Render it in a Snippet or include it in the producer's
+result to retain selection and keyboard navigation. A producer
+can return text, numbers, Snippets, or nested arrays. An empty
+result leaves the cell content empty. The number `0` renders
+as text. A full replacement owns its focusable elements.
+Mouse selection remains on the outer
 cell and honors disabled state. A custom control can stop
 click propagation to avoid selecting the date.
+[React cell measurements](../../../tests/reference/ant-design-picker-cell-producer-reference.json)
 
-`panelRender(content)` receives the complete layout Snippet
-for presets, calendar or time, and footer. A wrapper calling
-`{@render content()}` retains the layout. Omitting that render
-skips cells and footer. The library still owns the outer
-popup, panel container, and range arrow.
-`renderExtraFooter(mode)` receives the current panel mode
+### Panel and footer renderers
+
+`panelRender` accepts a Snippet or `{ render(origin) }`.
+Both forms receive the complete layout Snippet for presets,
+calendar or time, and footer. Render the origin in a Snippet
+or include it in the producer's result to retain the layout.
+Replacing the origin skips its cells and footer. The library
+owns the outer popup, panel container, and range arrow.
+
+`renderExtraFooter` accepts a Snippet or `{ render(mode) }`
+and receives the current panel mode
 (`date`, `month`, `year`, or `decade`, including `date`
 with `showTime`). An empty Snippet keeps the extra footer,
-while an omitted prop removes it. Existing zero-argument
-Snippets remain compatible. Today or Now appears in date mode.
-With `needConfirm`, OK is available in other modes as well.
+and a Snippet can omit the mode argument. Both producers
+can return text, numbers, Snippets, and nested arrays.
+A footer result of `0` renders as text. `false`, `null`,
+`undefined`, and the empty string omit the extra footer.
+`true` and arrays keep the footer container, even when they
+render no text. Today or Now appears in date mode. With
+`needConfirm`, OK is available in other modes as well.
+
+The visited popup retains its layout inputs and renderer
+identities while closed. An existing renderer can still
+react to state it reads from the owner. Reopening uses the
+latest renderer and mode. Unchanged inputs and reactive
+reads reuse the derived result. An initially open Svelte picker
+renders the layout during SSR for hydration.
+[React panel and footer measurements](../../../tests/reference/ant-design-picker-panel-producer-reference.json)
 
 Focusable controls authored in `panelRender`, `renderExtraFooter`, and
 `cellRender` receive native pointer focus. Labels can transfer focus to
@@ -627,6 +730,8 @@ uses native buttons and arrows between column entries. The
 surface uses the existing native popover lifecycle, including
 Compact isolation, outside closing, and dialog top layer.
 
+### Popup container
+
 DatePicker, RangePicker, TimePicker, and TimeRangePicker
 support local `getPopupContainer` with fallback to
 `ConfigProvider.getPopupContainer`. `undefined` inherits the
@@ -634,8 +739,45 @@ provider. The getter receives the `div.ant-picker` root and
 returns an `HTMLElement` or `ShadowRoot`. With `defaultOpen`, a
 zero-argument function is called with `undefined` first, then
 with the root. A function declaring a parameter waits for
-the DOM ref, as in rc-trigger. SSR skips the getter. Native
-placement applies when no getter is selected.
+the DOM ref, as in rc-trigger. A host mounted with opening can appear
+before or after the picker in the template. The panel reaches the resolved
+host before `{@attach}` in its content runs. SSR skips the getter. On
+hydration the panel and its footer keep their server nodes during the move.
+Native placement applies when no getter is selected.
+
+If the getter returns `document.body` while a later `bind:this` supplies its
+host, the panel mounts in `body` first. When the reference is assigned, the
+host change mounts a new panel in the bound container.
+
+While open, a change to the rendered panel runs the getter again. This
+includes calendar navigation, a mode or range endpoint change, and time
+draft edits. A host mounted in a panel callback is available to that lookup.
+A different host mounts a new panel. The selector stays mounted and a
+focused editor retains focus. The same host keeps the panel and its
+authored content. [React measurements](../../../tests/reference/ant-design-picker-panel-container-observation.json)
+
+When Escape, an outside press, or OK requests closing and the owner keeps
+`open` true, the picker resolves the host again after the owner callback.
+Each request runs the lookup, even without a callback, and can see a host
+mounted in the same update. The same host keeps the panel and its footer
+draft. A new host mounts a fresh panel while retaining the editor and its
+value. Escape leaves focus on the editor. Native OK retains an already focused
+editor while the panel stays open. [Dismissal comparison](../../../tests/reference/ant-design-picker-dismiss-host-observation.json)
+
+When the picker closes and its resolved host changes, the old panel unmounts.
+The next accepted opening mounts the panel and footer in the new host.
+The footer's attachment cleanup still sees the previous host. Closing in
+the same host keeps the panel and its footer draft through the leave animation.
+[Closing comparison](../../../tests/reference/ant-design-picker-leave-host-observation.json)
+
+After leave, focusing an editor or declining an open request resolves the
+container again for a previously opened picker. The same host keeps the hidden
+panel and its footer draft. A different host releases the hidden panel. The
+next accepted opening mounts a fresh footer in the current host and keeps the
+same editors and values. Replacing the getter with one that resolves to a
+different host or removing the custom container also releases the closed panel.
+A picker that has never opened resolves its first host on accepted opening.
+[Reopening comparison](../../../tests/reference/ant-design-picker-reopen-host-observation.json)
 
 ### Editor and confirmation button
 
@@ -712,8 +854,9 @@ The `datetime` key maps to public mode `date`.
 ```
 
 The replacement owns accessible markup and `onHover` calls
-for previews. The context exposes `cellRender`, which uses
-the passed `originNode` when the owner supplied no renderer.
+for previews. The context exposes `cellRender` as a Snippet,
+including when the owner supplies a producer. It renders the
+passed `originNode` when the owner supplied no renderer.
 `prevIcon`, `nextIcon`, `superPrevIcon`, and `superNextIcon`
 accept text or Snippets and apply to the default header
 as well. Focus stays inside the popup if a focused button
@@ -929,11 +1072,22 @@ DatePicker, RangePicker, TimePicker, and TimeRangePicker accept
 `transitionName`, including controls returned by `generatePicker`.
 The default uses the shared `ConfigProvider.prefixCls`, so the standard
 name is `ant-slide-up`. The built-in animation follows the resolved
-placement inside the portal's CSS plane. An enabled custom transition
-uses viewport positioning so the application's CSS controls the transform.
+placement inside the portal's CSS plane. Custom opacity animations and
+transitions retain that plane when the phase styles can be measured and leave
+the panel's geometry intact. The panel uses viewport positioning for geometric
+effects and for custom styles whose effect cannot be determined in the portal.
+This preserves authored transforms, including animations on `:popover-open`.
 An explicit `undefined` or empty string turns off the named transition.
 `ConfigProvider.theme.token.motion` set to `false` skips the active
 animation after preparing the panel.
+
+The range panels use their remeasured offsets throughout these effects.
+The Ant Design 6.6.8 motion captures record a position change after appearance
+for the rotated and RTL range panels. The separate portal measurements show
+the range offsets after layout.
+[React motion measurements](../../../tests/reference/ant-design-picker-portal-motion-reference.json) ·
+[React portal measurements](../../../tests/reference/ant-design-picker-portal-reference.json) ·
+[Browser tests](../../../tests/browser/picker/picker-portal-motion.spec.ts)
 
 The panel handles `appear`, `enter`, and `leave`. A closed picker mounts its
 panel on the first opening. Closing makes the panel inert. After leave, it

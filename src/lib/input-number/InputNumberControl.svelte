@@ -47,12 +47,15 @@
   import InputNumberAction from './InputNumberAction.svelte';
 
   let {
-    value = $bindable(),
+    value,
+    writeValue,
     inputElement = $bindable(),
     nativeElement = $bindable(),
     ref = $bindable(),
     ...props
-  }: InputNumberProps<Value> = $props();
+  }: InputNumberProps<Value> & {
+    writeValue: (value: Value | null, fromBlur?: boolean) => void;
+  } = $props();
   const config = useConfig();
   const variantContext = useVariant('inputNumber', () => props);
   const componentTheme = useComponentTheme('InputNumber');
@@ -76,10 +79,12 @@
   let cursor: ReturnType<typeof recordInputNumberCursor>;
   let frame: { view: Window; id: number; } | undefined;
   let previousValue = untrack(() => value);
+  // Use the mount default only until value is defined. Native reset reads initialDefault.
+  let defaultValueFallback = $state(previousValue === undefined ? initialDefault : undefined);
   let previousPrecision = untrack(() => props.precision);
   let previousFormatter = untrack(() => props.formatter);
   let previousReset = untrack(() => form?.resetKey);
-  let decimal = $derived(inputNumberDecimal(value === undefined ? initialDefault : value,
+  let decimal = $derived(inputNumberDecimal(value === undefined ? defaultValueFallback : value,
     props.stringMode ?? false));
   let options = $derived(resolveInputNumberValueOptions(props));
   let precision = $derived(options.precision);
@@ -99,6 +104,12 @@
   let mode = $derived(props.mode ?? 'input');
   let controls = $derived(props.controls !== false && !disabled && !readonly);
   let icons = $derived(typeof props.controls === 'object' ? props.controls : {});
+  // The upstream wrapper forwards direct handlers after choosing its icons. An own undefined
+  // therefore clears the icon too. Removing the prop restores the wrapper's choice.
+  let hasUpHandler = $derived(Object.hasOwn(props, 'upHandler'));
+  let hasDownHandler = $derived(Object.hasOwn(props, 'downHandler'));
+  let upIcon = $derived(hasUpHandler ? props.upHandler : icons.upIcon);
+  let downIcon = $derived(hasDownHandler ? props.downHandler : icons.downIcon);
   let controlId = $derived(props.id ?? field?.id ?? `ant-input-number-${generatedId}`);
   let fieldName = $derived(props.name ?? field?.name);
   // Serialize ARIA from the decimal string to preserve stringMode precision.
@@ -146,7 +157,8 @@
   ));
   const owned = new Set([
     'value', 'defaultValue', 'stringMode', 'min', 'max', 'step', 'precision', 'decimalSeparator',
-    'formatter', 'parser', 'controls', 'keyboard', 'changeOnWheel', 'changeOnBlur', 'mode', 'size',
+    'formatter', 'parser', 'controls', 'upHandler', 'downHandler', 'keyboard', 'changeOnWheel',
+    'changeOnBlur', 'mode', 'size',
     'status', 'variant', 'readOnly', 'readonly', 'disabled', 'prefix', 'suffix',
     'rootClassName', 'prefixCls', 'class', 'style', 'classNames',
     'styles', 'name',
@@ -195,6 +207,10 @@
     const resetKey = form?.resetKey;
     const changed = !Object.is(current, previousValue);
     const formatted = nextPrecision !== previousPrecision || formatter !== previousFormatter;
+
+    if (current !== undefined) {
+      defaultValueFallback = undefined;
+    }
 
     if (changed || formatted || resetKey !== previousReset) {
       untrack(() => {
@@ -329,6 +345,7 @@
   function prepareValueChange(receiver = props) {
     const { stringMode, onChange, onValueChange } = receiver;
     const current = resolvedValue;
+    const write = writeValue;
 
     return (next: MiniDecimal, fromBlur = false) => {
       const result = inputNumberValue(next, stringMode ?? false) as Value | null;
@@ -338,8 +355,14 @@
       publishing = true;
       try {
         if (alive) {
-          value = result;
-          if (alive) previousValue = fromBlur ? result : value;
+          write(result, fromBlur);
+          if (alive) {
+            const reflectedValue = fromBlur ? result : value;
+            // Let the value effect update the editor when a binding setter removes value.
+            if (reflectedValue !== undefined) {
+              previousValue = reflectedValue;
+            }
+          }
         }
 
         onChange?.call(receiver, result);
@@ -567,8 +590,9 @@
 
       composing = false;
       userTyping = false;
-      value = inputNumberValue(inputNumberDecimal(initialDefault, props.stringMode ?? false),
+      const next = inputNumberValue(inputNumberDecimal(initialDefault, props.stringMode ?? false),
         props.stringMode ?? false) as Value | null;
+      writeValue(next);
       previousValue = value;
       editor = { text: formatValue(decimal), dirty: false };
     }, 0);
@@ -601,10 +625,12 @@
 </style>
 
 {#snippet action(direction: 'up' | 'down')}
-  <InputNumberAction {prefixCls} action={direction} disabled={direction === 'up' ? !upValue : !downValue}
-    {controlId} content={direction === 'up' ? icons.upIcon : icons.downIcon} spinner={mode === 'spinner'}
+  {@const isUp = direction === 'up'}
+  <InputNumberAction {prefixCls} action={direction} disabled={isUp ? !upValue : !downValue}
+    {controlId} content={isUp ? upIcon : downIcon} spinner={mode === 'spinner'}
+    fallbackToPlaceholder={isUp ? hasUpHandler : hasDownHandler}
     class={classes.action} style={styles.action}
-    onStep={() => changeStep(direction === 'up' ? 1 : -1, 'handler')} />
+    onStep={() => changeStep(isUp ? 1 : -1, 'handler')} />
 {/snippet}
 
 <svelte:document onreset={handleReset} />

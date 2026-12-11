@@ -1,7 +1,9 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../test';
+import producerSource from '../../reference/ant-design-table-empty-producer-reference.json' with { type: 'json' };
 import source from '../fixtures/ant-design-table-locale-reference.json' with { type: 'json' };
 import { expectedTableLocale } from '../fixtures/table-locale-reference';
+import { observeTableEmptyProducer } from '../table-empty-producer-driver';
 
 test.use({ viewport: source.reference.viewport, locale: 'en-US' });
 const fixture = '/?fixture=table-locale&profile=';
@@ -126,6 +128,13 @@ for (const { profile, states } of source.cases) {
     }
   });
 }
+
+test('Table matches computed empty content through loading and filtering', async ({ page }) => {
+  await page.setViewportSize(producerSource.reference.viewport);
+  await page.goto('/?fixture=table-empty-producer');
+
+  expect(await observeTableEmptyProducer(page)).toEqual(producerSource.frames);
+});
 
 test('Table changes labels around an open filter and keeps its draft and focus', async ({ page }) => {
   await page.goto(fixture + 'filter-local');

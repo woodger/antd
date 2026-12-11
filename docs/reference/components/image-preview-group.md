@@ -43,7 +43,7 @@ these effective values, while navigation continues to use the active item
 index. [React measurements](../../../tests/browser/fixtures/ant-design-image-preview-metadata-reference.json)
 
 Preview configuration supports open and onOpenChange, current and onChange,
-countRender, and shared viewer, transform, and render snippet settings. Current
+countRender, and shared viewer, transform, and render settings. Current
 is zero-based and defaults to 0. Prev, next, and the physical Left and Right keys
 change the index within the list. RTL adapts switch icons and logical placement
 and keeps the keyboard index order. OnChange(next, previous) reports navigation.
@@ -59,6 +59,11 @@ starts uncontrolled current at 0. Reopening from a thumbnail uses the selected
 thumbnail index. External controlled current changes preserve the transform.
 User navigation resets it without a scale transition.
 
+The viewer keeps the clicked index when the owner accepts `open` synchronously
+inside `onOpenChange`. React 6.6.8 resets the index to 0 when the owner uses
+`ReactDOM.flushSync` there. Svelte keeps the selection observed with an ordinary
+React update. [React measurements](../../../tests/reference/ant-design-image-open-owner-reference.json)
+
 The default `preview.motionName` uses the group base prefix and `-preview-fade`.
 Thumbnail activation sets the transform origin to the center of the event
 target. A close request from the viewer clears that origin, and the leave phase
@@ -66,13 +71,15 @@ uses the default or `styles.popup.body` origin. A controlled close from the
 owner keeps the last thumbnail origin. `afterOpenChange` follows the settled
 phase. [Preview motion](image.md#preview-motion)
 
-CountRender(current, total) receives one-based current. Render info for
-imageRender and actionsRender contains zero-based current, total, and actions.
+CountRender receives one-based current and total through a snippet or
+`{ render(current, total) { ... } }`. A result of `0` appears as text.
+The image renderer receives zero-based current. The toolbar renderer also
+receives total and actions.
 Info.actions.onActive(offset) takes a relative offset as in rc-image runtime.
 The `info.icons` snippets render the operation buttons. With at least two
 images, `prevIcon` and `nextIcon` navigate the group and follow the RTL artwork.
 Refs, DOM, and focus management belong to the shared viewer. Closing returns
-focus to the thumbnail that opened the group. [Preview action buttons](image.md#preview-action-buttons)
+focus to the thumbnail that opened the group. [Preview renderers](image.md#preview-renderers)
 
 Removing images or items updates the list and leaves the owner responsible for a
 valid current index. The viewer can be closed even with an empty list. In another
@@ -87,8 +94,9 @@ in either direction. Omit the prop to retain the defaults. An explicit
 retain their accessible names and actions. [React measurements](../../../tests/browser/fixtures/ant-design-image-action-icons-reference.json)
 
 `preview.getContainer` uses the same types and local-before-provider resolution as
-the single viewer. Changing the destination while open recreates the panel and
-preserves the current index and transform. [Image preview containers](image.md)
+the single viewer. Selectors and getters resolve again when the displayed image
+changes. Changing the destination while open recreates the panel and preserves
+the current index and transform. [Image preview containers](image.md)
 
 The fixture is `?fixture=image-preview-group`. SSR renders children and leaves
 DOM registration and the viewer inactive. Group viewers share Image's

@@ -1,4 +1,6 @@
-import type { BreadcrumbMenuItem, BreadcrumbMenuProps, DropdownClickInfo } from '@woodger/antd';
+import {
+  Breadcrumb, type BreadcrumbMenuItem, type BreadcrumbMenuProps, type DropdownClickInfo
+} from '@woodger/antd';
 import { render } from 'svelte/server';
 import { expect, expectTypeOf, it } from 'vitest';
 import BreadcrumbMenuFixtures from '../../browser/fixtures/BreadcrumbMenuFixtures.svelte';
@@ -40,4 +42,20 @@ it('renders the closed menu with its initial selection and no callbacks during S
   expect(selected).toContain('ant-dropdown-menu-item-selected');
   expect(body).toContain('role="separator"');
   expect(body).toContain('aria-label="Breadcrumb menu events">[]</output>');
+});
+
+it('renders the hidden list only when menu items are supplied', () => {
+  const omitted = render(Breadcrumb, { props: { items: [{ title: 'Options', menu: {} }] } });
+  const unset = render(Breadcrumb, {
+    props: { items: [{ title: 'Options', menu: { items: undefined } }] }
+  });
+  const empty = render(Breadcrumb, {
+    props: { items: [{ title: 'Options', menu: { items: [] } }] }
+  });
+  const popup = empty.body.match(/<div\b[^>]*data-ant-dropdown-popup="[^"]*"[^>]*>/)?.[0];
+
+  expect(omitted.body).not.toContain('role="menu"');
+  expect(unset.body).not.toContain('role="menu"');
+  expect(empty.body).toContain('role="menu"');
+  expect(popup).toContain('hidden=""');
 });

@@ -10,7 +10,8 @@ import type { PickerLocale } from './picker-locale.types';
 import type { RangePickerProps } from './range-picker.types';
 import type { TimePickerColumnType } from './time-picker.types';
 import type {
-  DatePickerComponents, DatePickerEditorElement, DatePickerPanelNavigation
+  DatePickerComponents, DatePickerEditorElement, DatePickerPanelNavigation,
+  PickerCellRender, PickerExtraFooter, PickerPanelRender
 } from './picker-components.types';
 export type DatePickerLocale = {
   lang: Partial<PickerLocale>;
@@ -206,12 +207,12 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   presets?: readonly DatePickerPreset<DateType>[];
   /** Temporarily displays a date on hover without changing the selected value. @defaultValue 'hover' */
   previewValue?: false | 'hover';
-  cellRender?: Snippet<[DateType | number | 'am' | 'pm', DatePickerCellRenderInfo<DateType>]>;
+  cellRender?: PickerCellRender<DateType | number | 'am' | 'pm', DatePickerCellRenderInfo<DateType>>;
   /** Replaces individual elements while preserving DatePicker selection, validation, and confirmation. */
   components?: DatePickerComponents<DateType>;
   /** Complete panel layout: presets, calendar or time, and footer. */
-  panelRender?: Snippet<[Snippet]>;
-  renderExtraFooter?: Snippet<[DatePickerMode]>;
+  panelRender?: PickerPanelRender;
+  renderExtraFooter?: PickerExtraFooter;
   /** Defaults to bottomLeft in LTR and bottomRight in RTL, matching rc-picker. */
   placement?: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
   /** Defaults to the provider's slide-up. An explicit undefined or empty name disables it. */

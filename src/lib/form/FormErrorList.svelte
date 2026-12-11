@@ -27,6 +27,7 @@
   const form = useForm();
   const config = useConfig();
   const designTokens = useDesignTokenContext();
+  const motionEnabled = $derived(designTokens.state.token.motion !== false);
   const componentTheme = useComponentTheme('Form');
   // The existing native contract gives the List prefix precedence over an intermediate FormItem.
   let prefix = $derived(list?.prefixCls ?? ownerPrefix?.prefixCls ?? config.getPrefixCls('form'));
@@ -54,7 +55,10 @@
     style={[componentTheme.style, form?.styles?.help].filter(Boolean).join(';') || undefined}
     data-ant-form-error-list
     data-visible={messages.visible}
-    use:formErrorMotion={{ visible: messages.visible, kind: 'holder', onFinish: messages.finishHolder }}
+    use:formErrorMotion={{
+      visible: messages.visible, enabled: motionEnabled, kind: 'holder',
+      onFinish: messages.finishHolder
+    }}
   >
     {#each messages.entries as entry (entry.key)}
       <div
@@ -64,6 +68,7 @@
         data-visible={entry.visible}
         use:formErrorMotion={{
           visible: entry.visible,
+          enabled: motionEnabled,
           kind: 'message',
           onFinish: (shown) => messages.finishMessage(entry.key, shown)
         }}

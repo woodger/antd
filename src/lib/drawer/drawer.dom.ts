@@ -2,6 +2,7 @@
 // manages closure, afterOpenChange and focus recovery.
 import type { CssMotionState } from '../motion/css-motion.dom';
 import type { CssMotionEvent } from '../motion/css-motion.types';
+import { resolveMotionDurationExpression } from '../motion/motion-duration.dom';
 import {
   getDrawerMotionDuration, getDrawerTransform, type DrawerInteraction
 } from './drawer.engine';
@@ -59,6 +60,7 @@ export function createDrawerDialog(
   let maskWasVisible = false;
   let requested = false;
   let cssTransition = false;
+  let finishingWithoutMotion = false;
 
   /** The mask can be mounted and hidden regardless of the wrapper. */
   function getMask() {
@@ -109,14 +111,19 @@ export function createDrawerDialog(
   /** Without a timeline, the notification still awaits an update of tied DOM. */
   function finishWithoutMotion(open: boolean) {
     const current = revision;
+    finishingWithoutMotion = !open;
     queueMicrotask(() => finish(current, open));
   }
 
-  /** The duration of regular effects is taken from the current design of Drawer. */
-  function nativeTiming() {
-    const duration = reducedMotion.matches ? 0 : getDrawerMotionDuration(
-      view.getComputedStyle(dialog).getPropertyValue('--ant-motion-duration-slow')
-    );
+  /** Resolves built-in timing after applying provider and reduced-motion settings. */
+  function nativeTiming(enabled: boolean) {
+    if (!enabled || reducedMotion.matches) {
+      return undefined;
+    }
+
+    const style = view.getComputedStyle(dialog);
+    const token = style.getPropertyValue('--ant-motion-duration-slow');
+    const duration = resolveMotionDurationExpression(dialog, token) ?? getDrawerMotionDuration(token);
     if (!duration) {
       return undefined;
     }
@@ -138,6 +145,7 @@ export function createDrawerDialog(
     visited = true;
     phase = open ? 'opening' : 'closing';
     cssTransition = options.motion !== undefined;
+    finishingWithoutMotion = false;
     side = placement;
     panel.cancelNative();
     mask.cancelNative();
@@ -145,7 +153,7 @@ export function createDrawerDialog(
     if (open && !dialog.open) focus.open();
     layout.sync();
 
-    const timing = nativeTiming();
+    const timing = nativeTiming(options.enabled);
     if (!cssTransition) {
       const to = open ? 'translate(0, 0)' : getDrawerTransform(placement);
       const started = panel.animate('transform', from, to, timing, () => {
@@ -254,6 +262,8 @@ export function createDrawerDialog(
   return {
     sync,
     get projected() { return layout.projected; },
+    /** Закрытие без анимации должно завершиться на прежнем узле. */
+    get settlingWithoutMotion() { return phase === 'closing' && finishingWithoutMotion; },
     /** The owner's semantic style takes precedence over the built-in effect. */
     syncStyles() {
       panel.syncStyles();

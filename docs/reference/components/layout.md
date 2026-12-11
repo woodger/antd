@@ -49,7 +49,8 @@ and breakpoint request changes through `onCollapse(next, source)` with
 `clickTrigger` or `responsive`. The controlled value determines the width
 until the owner accepts a request. `defaultCollapsed` sets the initial
 local state. Removing a defined `collapsed` prop returns the Sider to
-its expanded state.
+its expanded state. The next trigger can collapse it locally, including
+when it repeats a previously rejected collapse request.
 
 A breakpoint reports `onBreakpoint` before requesting collapse. Sider
 completes the request with the value and `onCollapse` callback captured

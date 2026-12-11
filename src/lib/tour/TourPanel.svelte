@@ -38,6 +38,12 @@
   } = $derived(info);
   let primary = $derived((info.type ?? type) === 'primary');
   let last = $derived(current === total - 1);
+  // The value renderer runs before the visibility check, even for a single-step tour.
+  const indicators = $derived({
+    content: typeof indicatorsRender === 'object'
+      ? indicatorsRender?.render(current, total) : undefined,
+    visible: total > 1
+  });
 
   function handlePrevious(event: MouseEvent & { currentTarget: HTMLButtonElement; }) {
     const callback = prevButtonProps?.onClick;
@@ -96,9 +102,10 @@
       </div>
     {/if}
     <div class={[`${prefixCls}-footer`, classNames.footer]} style={tourStyleText(styles.footer)}>
-      {#if total > 1}
+      {#if indicators.visible}
         <div class={[`${prefixCls}-indicators`, classNames.indicators]} style={tourStyleText(styles.indicators)}>
-          {#if indicatorsRender}{@render indicatorsRender(current, total)}
+          {#if typeof indicatorsRender === 'function'}{@render indicatorsRender(current, total)}
+          {:else if indicatorsRender}<TourContent value={indicators.content} />
           {:else}{#each Array.from({ length: total }, (_, index) => index) as index}
             <span class={[`${prefixCls}-indicator`, index === current && `${prefixCls}-indicator-active`,
               classNames.indicator]} style={tourStyleText(styles.indicator)}></span>
@@ -106,7 +113,8 @@
         </div>
       {/if}
       <div class={[`${prefixCls}-actions`, classNames.actions]} style={tourStyleText(styles.actions)}>
-        {#if actionsRender}{@render actionsRender(actions, { current, total })}
+        {#if typeof actionsRender === 'function'}{@render actionsRender(actions, { current, total })}
+        {:else if actionsRender}<TourContent value={actionsRender.render(actions, { current, total })} />
         {:else}{@render actions()}{/if}
       </div>
     </div>

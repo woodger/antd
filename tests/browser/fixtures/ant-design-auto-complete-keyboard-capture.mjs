@@ -11,6 +11,7 @@ const viewport = { width: 960, height: 640 };
 const locale = 'en-US';
 const timezoneId = 'UTC';
 const editors = ['default', 'component'];
+const defaultOpenNote = 'Note: `defaultOpen` makes Select open without focus which means it will not close by click outside. You can set `autoFocus` if needed.';
 
 /** Mounts the public React API with the same options, physical keys, and owner reactions as Svelte. */
 async function mountReact(page, scripts, profile, editor) {
@@ -33,6 +34,7 @@ async function mountReact(page, scripts, profile, editor) {
       // The source's absolute replacement editor needs a line box when it has a value.
       const styles = editor === 'component' && profile.defaultValue !== undefined
         ? { content: { minHeight: '1lh' } } : undefined;
+      const disabled = owner.disabled ?? profile.initiallyDisabled;
       window.updateAutoCompleteKeyboardOwner = update => {
         ReactDOM.flushSync(() => setOwner(current => ({ ...current, ...update })));
       };
@@ -55,7 +57,10 @@ async function mountReact(page, scripts, profile, editor) {
         });
       }
 
-      return h(antd.ConfigProvider, { theme: { token: { motion: false } } },
+      return h(antd.ConfigProvider, {
+        theme: { token: { motion: false } },
+        componentDisabled: profile.disableThroughProvider ? disabled : undefined
+      },
         mounted && h(antd.AutoComplete, {
           id: 'keyboard-editor',
           'aria-label': 'Suggestions',
@@ -63,6 +68,8 @@ async function mountReact(page, scripts, profile, editor) {
           styles,
           options,
           open: owner.open ?? profile.controlledOpen,
+          defaultOpen: profile.defaultOpen,
+          disabled: profile.disableThroughProvider ? undefined : disabled,
           backfill: owner.backfill ?? true,
           defaultActiveFirstOption: profile.firstActive,
           defaultValue: profile.defaultValue,
@@ -95,8 +102,7 @@ const output = process.argv[2];
 assert.ok(output, 'Pass the output path');
 const scripts = loadAntDesignReactScripts();
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
-  args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']
+  executablePath: process.env.CHROMIUM_EXECUTABLE_PATH
 });
 
 try {
@@ -113,7 +119,8 @@ try {
 
       await mountReact(page, scripts, profile, editor);
       const frames = await observeAutoCompleteKeyboard(page, profile);
-      assert.deepEqual(diagnostics, [], `${profile.id} / ${editor}`);
+      const expectedDiagnostics = profile.defaultOpen ? [defaultOpenNote] : [];
+      assert.deepEqual(diagnostics, expectedDiagnostics, `${profile.id} / ${editor}`);
       await page.close();
       traces.push(frames);
     }

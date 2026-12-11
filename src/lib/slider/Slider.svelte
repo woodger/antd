@@ -9,6 +9,7 @@
   import type { SliderRangeProps, SliderRangeConfig } from './slider-range.types';
 
   let {
+    value: suppliedValue,
     value = $bindable(),
     ref = $bindable(),
     nativeElement = $bindable(),
@@ -20,12 +21,14 @@
 {#if range}
   <SliderRange {...props as Omit<SliderRangeProps, 'range' | 'value' | 'ref' | 'nativeElement'>}
     range={range as SliderRangeProps['range']}
+    suppliedValue={suppliedValue as SliderRangeProps['value']}
     bind:ref bind:nativeElement
     bind:value={() => value as number[] | null | undefined, next => {
       value = next as SliderValue<Range>;
     }} />
 {:else}
   <SliderSingle {...props as SliderSingleProps} range={range as false | undefined}
+    suppliedValue={suppliedValue as SliderSingleProps['value']}
     bind:ref bind:nativeElement
     bind:value={() => value as number | undefined, next => {
       value = next as SliderValue<Range>;

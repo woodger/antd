@@ -1,0 +1,253 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1024,
+      "height": 680
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "profiles": {
+    "raw": {
+      "initial": {
+        "rows": [
+          "0|0|initial|true|<tag>|0",
+          "1|1|initial|true|<tag>|",
+          "2|2|initial|true|<tag>|",
+          "3|3|initial|true|<tag>|",
+          "4|4|initial|true|<tag>|",
+          "5|5|initial|true|<tag>|",
+          "6|6|initial|true|<tag>|",
+          "7|7|initial|true|<tag>|",
+          "8|8|initial|true|<tag>|",
+          "9|9|initial|true|<tag>|",
+          "10|10|initial|true|<tag>|",
+          "11|11|initial|true|<tag>|",
+          "12|12|initial|true|<tag>|",
+          "13|13|initial|true|<tag>|",
+          "14|14|initial|true|<tag>|",
+          "15|15|initial|true|<tag>|",
+          "16|16|initial|true|<tag>|",
+          "17|17|initial|true|<tag>|"
+        ],
+        "headings": [],
+        "windowed": false,
+        "fixed": null,
+        "escaped": true
+      },
+      "edit": {
+        "rows": [
+          "0|0|updated|true|<tag>|0",
+          "1|1|updated|true|<tag>|",
+          "2|2|updated|true|<tag>|",
+          "3|3|updated|true|<tag>|",
+          "4|4|updated|true|<tag>|",
+          "5|5|updated|true|<tag>|",
+          "7|6|updated|true|<tag>|",
+          "6|7|updated|true|<tag>|",
+          "8|8|updated|true|<tag>|",
+          "9|9|updated|true|<tag>|",
+          "10|10|updated|true|<tag>|",
+          "11|11|updated|true|<tag>|",
+          "12|12|updated|true|<tag>|",
+          "13|13|updated|true|<tag>|",
+          "14|14|updated|true|<tag>|",
+          "15|15|updated|true|<tag>|",
+          "16|16|updated|true|<tag>|",
+          "17|17|updated|true|<tag>|"
+        ],
+        "headings": [],
+        "windowed": false,
+        "fixed": null,
+        "escaped": true,
+        "retained": true,
+        "draft": "Edited row draft",
+        "focused": true
+      }
+    },
+    "raw-grouped": {
+      "initial": {
+        "rows": [
+          "0|0|initial|true|<tag>|0",
+          "3|3|initial|true|<tag>|",
+          "6|6|initial|true|<tag>|",
+          "9|9|initial|true|<tag>|",
+          "12|12|initial|true|<tag>|",
+          "15|15|initial|true|<tag>|",
+          "1|1|initial|true|<tag>|",
+          "4|4|initial|true|<tag>|",
+          "7|7|initial|true|<tag>|",
+          "10|10|initial|true|<tag>|",
+          "13|13|initial|true|<tag>|",
+          "16|16|initial|true|<tag>|",
+          "2|2|initial|true|<tag>|",
+          "5|5|initial|true|<tag>|",
+          "8|8|initial|true|<tag>|",
+          "11|11|initial|true|<tag>|",
+          "14|14|initial|true|<tag>|",
+          "17|17|initial|true|<tag>|"
+        ],
+        "headings": [
+          "0|0,3,6,9,12,15|initial|true|",
+          "\"\"|1,4,7,10,13,16|initial|true|0",
+          "\"last\"|2,5,8,11,14,17|initial|true|"
+        ],
+        "windowed": false,
+        "fixed": null,
+        "escaped": true
+      },
+      "edit": {
+        "rows": [
+          "0|0|updated|true|<tag>|0",
+          "3|3|updated|true|<tag>|",
+          "6|7|updated|true|<tag>|",
+          "9|9|updated|true|<tag>|",
+          "12|12|updated|true|<tag>|",
+          "15|15|updated|true|<tag>|",
+          "1|1|updated|true|<tag>|",
+          "4|4|updated|true|<tag>|",
+          "7|6|updated|true|<tag>|",
+          "10|10|updated|true|<tag>|",
+          "13|13|updated|true|<tag>|",
+          "16|16|updated|true|<tag>|",
+          "2|2|updated|true|<tag>|",
+          "5|5|updated|true|<tag>|",
+          "8|8|updated|true|<tag>|",
+          "11|11|updated|true|<tag>|",
+          "14|14|updated|true|<tag>|",
+          "17|17|updated|true|<tag>|"
+        ],
+        "headings": [
+          "0|0,3,6,9,12,15|updated|true|",
+          "\"\"|1,4,7,10,13,16|updated|true|0",
+          "\"last\"|2,5,8,11,14,17|updated|true|"
+        ],
+        "windowed": false,
+        "fixed": null,
+        "escaped": true,
+        "retained": true,
+        "draft": "Edited row draft",
+        "focused": true
+      }
+    },
+    "virtual": {
+      "initial": {
+        "rows": [
+          "0|0|initial|true|<tag>|0",
+          "1|1|initial|true|<tag>|",
+          null
+        ],
+        "headings": [],
+        "windowed": true,
+        "fixed": null,
+        "escaped": true
+      },
+      "edit": {
+        "rows": [
+          "0|0|updated|true|<tag>|0",
+          "1|1|updated|true|<tag>|",
+          null
+        ],
+        "headings": [],
+        "windowed": true,
+        "fixed": null,
+        "escaped": true,
+        "retained": true,
+        "draft": "Edited row draft",
+        "focused": true
+      },
+      "scrolled": {
+        "rows": [
+          null,
+          null,
+          "16|16|updated|true|<tag>|"
+        ],
+        "headings": [],
+        "windowed": true,
+        "fixed": null,
+        "escaped": true
+      }
+    },
+    "virtual-sticky": {
+      "initial": {
+        "rows": [
+          "0|0|initial|true|<tag>|0",
+          "3|3|initial|true|<tag>|",
+          null
+        ],
+        "headings": [
+          "0|0,3,6,9,12,15|initial|true|"
+        ],
+        "windowed": true,
+        "fixed": "0|0,3,6,9,12,15|initial|true|",
+        "escaped": true
+      },
+      "edit": {
+        "rows": [
+          "0|0|updated|true|<tag>|0",
+          "3|3|updated|true|<tag>|",
+          null
+        ],
+        "headings": [
+          "0|0,3,6,9,12,15|updated|true|"
+        ],
+        "windowed": true,
+        "fixed": "0|0,3,6,9,12,15|updated|true|",
+        "escaped": true,
+        "retained": true,
+        "draft": "Edited row draft",
+        "focused": true
+      },
+      "scrolled": {
+        "rows": [
+          null,
+          null,
+          "2|2|updated|true|<tag>|"
+        ],
+        "headings": [],
+        "windowed": true,
+        "fixed": "\"last\"|2,5,8,11,14,17|updated|true|",
+        "escaped": true
+      },
+      "refreshedWhileSticky": {
+        "rows": [
+          null,
+          null,
+          "2|2|initial|true|<tag>|"
+        ],
+        "headings": [],
+        "windowed": true,
+        "fixed": "\"last\"|2,5,8,11,14,17|initial|true|",
+        "escaped": true
+      }
+    }
+  }
+}

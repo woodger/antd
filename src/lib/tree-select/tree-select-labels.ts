@@ -1,5 +1,9 @@
+// Хранит привязки Snippet к узлам. Вычисленные подписи передаёт как данные.
 import { mount, unmount, type Snippet } from 'svelte';
-import TreeSelectLabelBinding from './TreeSelectLabelBinding.svelte';
+import type { TreeTitleRender } from '../tree/tree.types';
+import SelectLabelBinding, {
+  type SelectLabelBindingProps
+} from '../select/SelectLabelBinding.svelte';
 import type { TreeSelectLabel, TreeSelectLabeledValue, TreeSelectRawValue } from './tree-select.types';
 
 export function createTreeSelectLabelCache<Data extends object>() {
@@ -25,7 +29,11 @@ export function createTreeSelectLabelCache<Data extends object>() {
 
   return {
     original,
-    forChange(renderer: Snippet<[Data]>, data: Data, fallback: TreeSelectLabel): Snippet {
+    forChange(renderer: TreeTitleRender<Data>, data: Data, fallback: TreeSelectLabel): TreeSelectLabel {
+      if (typeof renderer !== 'function') {
+        return renderer.render(data);
+      }
+
       const raw = original(fallback);
       const cached = get(renderer, data, raw);
       if (cached) {
@@ -34,7 +42,7 @@ export function createTreeSelectLabelCache<Data extends object>() {
 
       // Only the handler of the choice: an empty component creates a snippet without a render label.
       let label: Snippet | undefined;
-      const binding = mount(TreeSelectLabelBinding<Data>, {
+      const binding = mount(SelectLabelBinding<Data>, {
         target: document.createElement('div'),
         props: { renderer, data, capture: value => { label = value; } }
       });
@@ -50,11 +58,7 @@ export function createTreeSelectLabelCache<Data extends object>() {
       items: TreeSelectLabeledValue[],
       nodes: ReadonlyMap<TreeSelectRawValue, Data>
     ) {
-      const pending: {
-        renderer: Snippet<[Data]>;
-        data: Data;
-        capture: (label: Snippet) => void;
-      }[] = [];
+      const pending: SelectLabelBindingProps<Data>[] = [];
       const records = items.map(item => {
         const data = nodes.get(item.value);
         if (!data) {

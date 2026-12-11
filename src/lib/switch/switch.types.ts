@@ -25,9 +25,9 @@ export interface SwitchProps extends Omit<
   HTMLButtonAttributes,
   'type' | 'value' | 'children' | 'class' | 'style' | 'onchange'
 > {
-  /** Bindable; a certain checked takes precedence over value. */
+  /** Bindable; a defined checked value takes precedence over value. */
   checked?: boolean | undefined;
-  /** Bindable alias versed; checked is used in joint transmission. */
+  /** Bindable alias for checked. */
   value?: boolean | undefined;
   /** Fixed when created; takes precedence over defaultValue. The default is false. */
   defaultChecked?: boolean;

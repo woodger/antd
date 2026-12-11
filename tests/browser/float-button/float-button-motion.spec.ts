@@ -4,6 +4,11 @@ import registry from '../../porting-registry';
 import reference from '../fixtures/ant-design-float-back-top-motion-reference.json' with {
   type: 'json'
 };
+import themeReference from '../../reference/ant-design-float-button-motion-theme-reference.json'
+  with { type: 'json' };
+import {
+  floatRelativeDuration, observeFloatMotionTheme, type FloatMotionProfile
+} from './float-button-motion-theme-driver';
 
 async function snapshotFrame(node: Locator, time: number) {
   return node.evaluate((element, currentTime) => {
@@ -68,3 +73,23 @@ test('FloatButtonBackTop retains source linear opacity and user transform throug
 
     await expect(back).toHaveCount(0);
   });
+
+test.describe('FloatButton motion theme', () => {
+  const { viewport, locale, timeZone } = themeReference.reference;
+  test.use({ viewport, locale, timezoneId: timeZone, reducedMotion: 'no-preference' });
+
+  for (const [profile, expected] of Object.entries(themeReference.cases)) {
+    test(`uses the source enter and leave durations with ${profile}`, async ({ page }) => {
+      if (profile === 'relative') {
+        const supported = await page.evaluate(value => CSS.supports('transition-duration', value),
+          floatRelativeDuration);
+        test.skip(!supported, 'This CSS expression divides two length units');
+      }
+
+      await page.goto(`/select-components-hydration.html?profile=${profile}`);
+      await page.addScriptTag({ type: 'module', url: '/float-button-motion-theme.client.ts' });
+
+      expect(await observeFloatMotionTheme(page, profile as FloatMotionProfile)).toEqual(expected);
+    });
+  }
+});

@@ -1,6 +1,7 @@
+import type { Snippet } from 'svelte';
 import { render } from 'svelte/server';
-import { expect, it } from 'vitest';
-import { Table } from '@woodger/antd';
+import { expect, it, vi } from 'vitest';
+import { Table, type TableRowSelection } from '@woodger/antd';
 import registry from '../../porting-registry';
 import TableSelectionFixture from '../../browser/fixtures/TableSelectionFixture.svelte';
 import source from '../../browser/fixtures/ant-design-table-selection-reference.json';
@@ -51,6 +52,32 @@ it('uses the verified Ant Design archive and preserves the entire selection matr
 it('exposes the builtin selection commands on the generic Table export', () => {
   expect([Table.SELECTION_ALL, Table.SELECTION_INVERT, Table.SELECTION_NONE])
     .toEqual(['SELECT_ALL', 'SELECT_INVERT', 'SELECT_NONE']);
+});
+
+it.each(['checkbox', 'radio'] as const)('renders %s selection content from objects', type => {
+  interface Row { key: string; }
+  const dataSource = [{ key: 'one' }, { key: 'two' }];
+  const renderTitle = vi.fn((checkbox: Snippet | undefined) => [0, [checkbox]]);
+  const renderCell = vi.fn((_checked: boolean, _record: Row, index: number, origin: Snippet) =>
+    index === 0 ? ['Choice ', [index, origin]] : null);
+  const rowSelection: TableRowSelection<Row> = {
+    type,
+    hideSelectAll: true,
+    columnTitle: { render: renderTitle },
+    renderCell: { render: renderCell }
+  };
+
+  const { body } = render(Table<Row>, {
+    props: { dataSource, rowSelection, columns: [{ key: 'key', dataIndex: 'key' }], pagination: false }
+  });
+  const markup = body.replace(/<!--[\s\S]*?-->/g, '');
+
+  expect(renderTitle).toHaveBeenCalledWith(type === 'checkbox' ? expect.any(Function) : undefined);
+  expect(renderCell).toHaveBeenCalledWith(false, dataSource[0], 0, expect.any(Function));
+  expect(renderCell).toHaveBeenCalledWith(false, dataSource[1], 1, expect.any(Function));
+  expect(markup).toMatch(/<th\b[^>]*ant-table-selection-column[^>]*>0/);
+  expect(markup).toContain('Choice 0');
+  expect(markup.match(/type="checkbox"|type="radio"/g)).toHaveLength(type === 'checkbox' ? 2 : 1);
 });
 
 for (const { profile, server } of source.cases) {

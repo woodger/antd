@@ -170,10 +170,22 @@ provider's `iconPrefixCls`, including in the navigation layout. The status
 classes follow the Steps component prefix independently.
 [React icon measurements](../../../tests/reference/ant-design-navigation-icon-prefix.json)
 
-`iconRender` is a `Snippet<[originalIcon, info]>`. `info` contains
-`index`, `active`, `item`, and `components.Icon`. Render the original
-Snippet or the supplied Svelte Icon component. `bind:nativeElement`
-returns the `ol`. `rootClassName` joins its class.
+`iconRender` accepts `Snippet<[originalIcon, info]>` or an object with
+`render(originalIcon, info)`. Both forms receive `index`, `active`,
+`item`, and `components.Icon`. The index includes `initial` for a real
+step. An ellipsis receives its position in the display list, its own
+key and status, and the ellipsis glyph in `item.icon`.
+
+Inside a Snippet, `components.Icon` is a Svelte component. Inside the
+`render` method, call `components.Icon(props)` to create a standard icon
+with structured children, classes, styles, or a Svelte attachment. It
+uses the current step's icon styling. A renderer can return the original
+Snippet, a created icon, scalar content, or an array of these values.
+An empty result clears the icon slot while the step remains available.
+[React measurements](../../../tests/reference/ant-design-steps-icon-renderer-reference.json) ·
+[Browser and hydration scenarios](../../../tests/browser/steps/steps-icon-renderer.spec.ts)
+
+`bind:nativeElement` returns the `ol`. `rootClassName` joins its class.
 
 The agreed v1 differences from React remain: native buttons in a
 named list, keyed focus recovery, a clamped `current`, the 532px

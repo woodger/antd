@@ -18,6 +18,14 @@ Standalone controls can use `defaultCurrent=1` and
 `defaultPageSize=10`. Initial values are read once. With binding, set
 them in the owner.
 
+Replacing unrelated props through a spread preserves the local page and size.
+This also applies when `onChange` or `onShowSizeChange` replaces the spread
+while the pager commits an interaction.
+[React measurements](../../../tests/reference/ant-design-pagination-local-state-reference.json)
+
+Releasing a supplied Svelte page or size with `undefined` restores its initial
+default until the next accepted change.
+
 Navigating calls `onChange(page, pageSize)`. Clicking the current
 page again emits no event. Changing the size calls
 `onShowSizeChange(previousCurrent, pageSize)` first and then
@@ -44,6 +52,8 @@ overridden by `showSizeChanger`. `pageSizeOptions` defaults to
 `[10, 20, 50, 100]`. Positive safe integers are accepted. Duplicates
 are removed, options are sorted, and the current size is added.
 `showTotal` receives normalized `total` and the 1-based item range.
+Supply a Snippet or `{ render(total, range) { … } }`. A returned `0`
+appears as text. An empty result leaves the total slot in place.
 On a narrow screen, items wrap and the size changer stays available.
 
 `simple=true` shows an editable current/total counter. Enter and blur
@@ -81,11 +91,21 @@ also cover Masonry columns and gutters, and SSR preserves the original
 defaults and checks threshold order. [Browser tests](../../../tests/browser/config-provider/responsive-controls.spec.ts) ·
 [SSR tests](../../../tests/package/config-provider/responsive-controls.ssr.test.ts)
 
-`itemRender` is a Snippet receiving
-`(page, type, originalElement, info)`. `originalElement` renders a ready
-native button. `info` holds `disabled`, `active`, `label`, `title`, and
-`onClick` for a custom native control. This replaces ReactNode and
-`cloneElement` or list item click handling. `prevIcon`, `nextIcon`,
+`itemRender` accepts a Snippet or `{ render(page, type, originalElement, info) { … } }`.
+`originalElement` renders a ready native button. Return it directly or
+include it in an array. `info` holds `disabled`, `active`, `label`, `title`,
+and `onClick` for an authored native control. Wire the handler to that
+control to retain page changes and focus handling.
+
+A falsy value returned by `render`, such as `null`, `false`, `0`, or `''`,
+removes the item. Removing a jump also updates the window of visible
+page numbers and its adjacent item classes. A truthy array or a Snippet
+keeps the item even if it produces no content. The same rules apply to
+the pager in Table.
+[React measurements](../../../tests/reference/ant-design-pagination-producers-reference.json) ·
+[Browser and hydration scenarios](../../../tests/browser/pagination/pagination-producers.spec.ts)
+
+`prevIcon`, `nextIcon`,
 `jumpPrevIcon`, and `jumpNextIcon` accept text, decorative snippets, and nested
 arrays. Numbers inside arrays render as text, including zero.
 The default paging arrows and ellipsis come from `@ant-design/icons-svg`
@@ -115,10 +135,18 @@ unusable string key leaves the page and size in place. Pagination calls
 its main `onChange`, then the Select callbacks. The Svelte
 `onValueChange` also reports a repeated selection and runs before the
 Select `onChange`. Pagination's size takes precedence over size in
-Select props. `components.sizeChanger` receives a Snippet with `value`,
-`disabled`, `class`, `options`, and `onChange`.
+Select props. `components.sizeChanger` accepts a Snippet or `{ render(info) { … } }`.
+`info` has `value`, `disabled`, `class`, `prefixCls`, `options`, and `onChange`.
+An empty result keeps the options row and leaves the selector slot empty.
 [React size changer reference](../../../tests/browser/fixtures/ant-design-pagination-size-changer-reference.json)
 [Size and callback measurements](../../../tests/reference/ant-design-pagination-size-value-reference.json)
+
+With upstream theme tokens, the built-in size selector fits its selected
+label or the supplied `showSizeChanger.style.width`. A label update while
+the popup is open keeps focus and the search draft. With
+`popupMatchSelectWidth={true}`, the popup follows the updated width.
+The legacy theme uses a 90px minimum width.
+[Size selector measurements](../../../tests/reference/ant-design-pagination-size-layout-reference.json)
 
 Each page or size action keeps the callbacks it started with.
 The size and page callbacks complete in order when `onShowSizeChange`

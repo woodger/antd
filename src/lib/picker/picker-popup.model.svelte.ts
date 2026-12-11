@@ -1,15 +1,17 @@
 // Connects the picker portal with the support DOM and transfers the keyboard focus when the panel is changed.
-import { onDestroy, tick, untrack } from 'svelte';
+import { onDestroy, tick, untrack, type Snippet } from 'svelte';
 import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
-import { getPopupActiveElement } from '../popup/popup.dom';
+import { getPopupActiveElement, isPopupFocusWithin } from '../popup/popup.dom';
 import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
 import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
 import { connectPickerPopup } from './picker-popup.dom';
+import { createPickerPaintMotionProbe, getPickerMotionEffect } from './picker-popup-paint-motion.dom';
 import { pickerPopupAnchorWidth, pickerPopupViewportWidth } from './picker-popup-portal.dom';
 import type { DatePickerFocusEvent, DatePickerMode, DatePickerProps } from './date-picker.types';
-import type { DatePickerPanel } from './picker-components.types';
+import type { DatePickerPanel, PickerModeFooter, PickerPanelRender } from './picker-components.types';
 
 interface PickerPopupContainerOptions {
+  popupId: string;
   reference?: HTMLElement;
   getPopupContainer?: (trigger: HTMLElement) => HTMLElement | ShadowRoot;
   themeStyle?: string;
@@ -44,6 +46,47 @@ export function retainPickerRenderValue<Value>(open: () => boolean, read: () => 
     }
 
     return previous.value;
+  };
+}
+
+interface PickerPanelRenderView {
+  mode: DatePickerMode;
+  panelRender?: PickerPanelRender;
+  renderExtraFooter?: PickerModeFooter<DatePickerMode>;
+}
+
+/** Uses retained popup inputs while keeping state read by the authored renderer live. */
+export function createPickerPanelRender(
+  readView: () => PickerPanelRenderView,
+  readOrigin: () => Snippet
+) {
+  const panel = $derived.by(() => {
+    const { panelRender } = readView();
+    if (panelRender && typeof panelRender !== 'function') {
+      return panelRender.render(readOrigin());
+    }
+  });
+  const footer = $derived.by(() => {
+    const { mode, renderExtraFooter } = readView();
+    if (renderExtraFooter && typeof renderExtraFooter !== 'function') {
+      return renderExtraFooter.render(mode);
+    }
+  });
+  const hasFooter = $derived.by(() => {
+    if (typeof readView().renderExtraFooter === 'function') {
+      return true;
+    }
+    const content = footer;
+    return content != null && content !== false && content !== '';
+  });
+
+  return {
+    /** The panel result is read at the panel container, before mounting the origin. */
+    get panel() { return panel; },
+    /** Reuses the value already read to determine whether the extra footer is present. */
+    get footer() { return footer; },
+    /** A Snippet owns its markup. Producer results follow rc-picker's renderability rules. */
+    get hasFooter() { return hasFooter; }
   };
 }
 
@@ -148,15 +191,20 @@ export function preservePickerPanelFocus(read: () => PickerPanelFocusOptions) {
   };
 }
 
-/** Keeps a visited picker mounted and aligns it through the closing animation. */
+/** Хранит панель после закрытия в её контейнере и ведёт выравнивание во время анимации. */
 export function createPickerPopup(
-  getOptions: () => PickerPopupContainerOptions, motionOptions: PickerPopupMotionOptions
+  getOptions: () => PickerPopupContainerOptions,
+  motionOptions: PickerPopupMotionOptions,
+  observePanelView: () => void
 ) {
   let target = $state<HTMLElement | ShadowRoot>();
   let alignment: ReturnType<typeof connectPickerPopup> | undefined;
   let closeFrame: { view: Window; id: number } | undefined;
   let processingOutsideClose = $state(false);
-  let visited = $state(false);
+  let retainPanel = $state(false);
+  let panelKey = $state(0);
+  let targetCommitted = false;
+  let containerRevision = $state(0);
   onDestroy(cancelClose);
   const motion = createPopupCssMotion({
     get visible() { return motionOptions.open; },
@@ -166,8 +214,8 @@ export function createPickerPopup(
     get alignment() { return alignment; }
   });
   const frame = $derived(motion.state);
-  const present = $derived(motionOptions.open || frame.present);
-  const rendered = $derived(visited || present);
+  const present = $derived(motionOptions.open || (retainPanel && frame.present));
+  const rendered = $derived(motionOptions.open || retainPanel);
   const popupStyle = $derived([frame.style, getOptions().themeStyle].filter(Boolean).join(';')
     || undefined);
   const style = createOverlayStyle(() => [popupStyle]);
@@ -175,7 +223,7 @@ export function createPickerPopup(
 
   $effect.pre(() => {
     if (motionOptions.open) {
-      visited = true;
+      retainPanel = true;
       // An owner can reopen before the previous panel's blur finishes on the next frame.
       cancelClose();
     }
@@ -220,18 +268,42 @@ export function createPickerPopup(
     if (name === `${rootPrefix}-slide-down`) return 'down';
   }
 
-  /** Updates the key only when the caller actually resolves a different portal target. */
+  /** Preserves the panel on first placement and releases it if a closed picker changes hosts. */
+  function setTarget(next: HTMLElement | ShadowRoot | undefined, commitsTarget = true) {
+    untrack(() => {
+      const open = motionOptions.open;
+      if (next !== target) {
+        if (!open) retainPanel = false;
+        if (targetCommitted) panelKey += 1;
+      }
+
+      if (open && commitsTarget) targetCommitted = true;
+      target = next;
+    });
+  }
+
+  /** Передаёт getter корень пикера и применяет найденное назначение. */
   function resolve(trigger?: HTMLElement) {
     // Only a zero-argument getter is invoked before the root ref is available, matching rc-trigger.
     const next = getOptions().getPopupContainer!(trigger!);
-    target = next;
+    setTarget(next, trigger !== undefined);
     return next;
+  }
+
+  /** Перечитывает getter, когда фокус или отклонённый запрос оставляет прежнюю фазу. */
+  function refreshAfterInteraction(action: 'focus' | 'open' | 'close') {
+    untrack(() => {
+      const staysInPhase = action === 'close' ? motionOptions.open : !present;
+      if (staysInPhase && getOptions().getPopupContainer) {
+        containerRevision += 1;
+      }
+    });
   }
 
   $effect.pre(() => {
     const { reference, getPopupContainer } = getOptions();
     if (!getPopupContainer) {
-      target = undefined;
+      setTarget(undefined);
     }
     else if (motionOptions.open && !reference && !getPopupContainer.length) resolve(undefined);
   });
@@ -245,7 +317,23 @@ export function createPickerPopup(
       getPopupContainer: options.getPopupContainer ? resolve : undefined,
       preserveVariables: [pickerPopupAnchorWidth, pickerPopupViewportWidth]
     };
+  }, () => {
+    observePanelView();
+    void containerRevision;
   });
+
+  /** The selector's attachment runs before the adjacent panel's authored content. */
+  function preparePortal(reference: HTMLElement) {
+    const { getPopupContainer, popupId } = getOptions();
+    if (!rendered || !getPopupContainer) return;
+
+    void panelKey;
+    const node = reference.nextElementSibling;
+    const view = reference.ownerDocument.defaultView;
+    if (view && node instanceof view.HTMLDivElement && node.id === popupId) {
+      portal.prepareSurface(node, reference);
+    }
+  }
 
   /** Styles only the current keyed panel when a container change replaces its node. */
   function attachStyle(node: HTMLElement) {
@@ -304,21 +392,44 @@ export function createPickerPopup(
     popup: HTMLElement, root: HTMLElement,
     props: Parameters<typeof connectPickerPopup>[2],
     options: Pick<Parameters<typeof connectPickerPopup>[3],
-      'preserveFocus' | 'onDismiss' | 'onVisibilityChange' | 'onPlacement'>
+      'preserveFocus' | 'onOwnedFocus' | 'onOwnedBlur' | 'onDismiss' | 'onVisibilityChange'
+      | 'onPlacement'>
   ) {
+    const getAuthoredStyle = () => getOptions().themeStyle;
+    const usesPaintOnlyMotion = createPickerPaintMotionProbe(popup, getAuthoredStyle);
+    let viewportMotion: string | undefined;
     const current = connectPickerPopup(popup, root, props, {
       ...options,
       get interactive() { return motionOptions.open; },
       getMotion: () => frame,
       getSlide,
-      canProject: () => !motionOptions.enabled || !motionOptions.name || getSlide() !== undefined,
+      canProject() {
+        const name = getCustomMotionName();
+        return !name || (name !== viewportMotion && usesPaintOnlyMotion(name, frame.revision));
+      },
+      releaseProjectionForMotion() {
+        const name = getCustomMotionName();
+        if (!name || getPickerMotionEffect(popup) !== 'geometry') {
+          return false;
+        }
+
+        // Selectors such as :popover-open can start effects only on the actual panel.
+        viewportMotion = name;
+        return true;
+      },
       getTarget: portal.getTarget,
-      getAuthoredStyle: () => getOptions().themeStyle,
+      getAuthoredStyle,
       applyPosition(value, projection) {
         if (styleNode === popup) style.position(value, projection);
       }
     });
     alignment = current;
+
+    /** Built-in slides compose with the portal plane without reading authored CSS. */
+    function getCustomMotionName() {
+      const { enabled, name } = motionOptions;
+      return enabled && name && getSlide() === undefined ? name : undefined;
+    }
 
     /** Disposes geometry after the surface or its portal is released. */
     return () => {
@@ -328,9 +439,10 @@ export function createPickerPopup(
   }
 
   return {
-    portal, connect, attachStyle, attachFormBoundary, attachMotion: motion.attach,
-    scheduleClose, cancelClose,
+    portal, preparePortal, connect, attachStyle, attachFormBoundary, attachMotion: motion.attach,
+    scheduleClose, cancelClose, refreshAfterInteraction,
     get style() { return popupStyle; },
+    get key() { return panelKey; },
     get target() { return target; },
     get processingOutsideClose() { return processingOutsideClose; },
     get frame() { return frame; },
@@ -412,9 +524,10 @@ export function pickerBlurredAuthoredControl(event?: FocusEvent, popup?: HTMLEle
 
   const path = event.composedPath();
   const control = path[0];
-  if (!(control instanceof HTMLElement) || !path.includes(popup)
-    || keepPickerEditorFocus(path, popup, false)) {
-    return undefined;
+  if (!(control instanceof HTMLElement)) return undefined;
+
+  if (!path.includes(popup)) {
+    return isPopupFocusWithin(popup, control) ? control : undefined;
   }
-  return control;
+  return keepPickerEditorFocus(path, popup, false) ? undefined : control;
 }

@@ -32,7 +32,9 @@ a Svelte snippet for markup. [RenderEmptyContent return types](../../src/lib/typ
 In Select, TreeSelect, Cascader, and Mentions, any local value other than `undefined`
 takes precedence without calling the global callback. `notFoundContent` accepts
 `RenderEmptyContent`, including nested readonly arrays with snippets and numbers.
-Table uses its `empty` snippet before `locale.emptyText`. [Table locale](components/table.md#table-locale)
+Table uses its `empty` snippet before `locale.emptyText`. The locale field
+accepts an object with a `render()` method for computed cell contents.
+[Table locale](components/table.md#table-locale)
 
 For most consumers, a global callback result of null, undefined, false, 0, or an
 empty string selects the upstream preset. True and an empty array are truthy and
@@ -52,6 +54,10 @@ A nested ConfigProvider inherits `renderEmpty` when it is undefined. A local fun
 replaces the parent function and uses the preset if it returns a falsy result.
 `ConfigProvider.empty` applies to the resulting Empty. A local preset with
 `image=simple` takes priority over the contextual image.
+
+The compact preset uses the resolved Empty prefix for its `-small` class,
+including when the provider prefix changes while a popup is open.
+[Ant Design 6.6.8 measurements](../../tests/reference/ant-design-render-empty-prefix-reference.json)
 
 ## Native contracts
 
@@ -76,9 +82,7 @@ default pointerdown behavior.
 Keep the callback pure because it can run during SSR and when creating a hidden
 popup. Svelte evaluates it when the empty branch consumes it. Transfer evaluates
 it while calculating the locale. React render counts are outside the Svelte
-contract. AutoComplete uses the local empty state. The shared ConfigProvider
-`prefixCls`, full React DOM, and other unfinished consumer APIs remain outside
-this porting stage.
+contract. AutoComplete uses the local empty state.
 
 ## Checks and sources
 

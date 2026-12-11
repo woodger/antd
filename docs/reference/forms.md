@@ -78,7 +78,10 @@ form.getFieldValue('profile'); // { name: 'Irina', city: 'Omsk' }
 `setFieldsValue` recursively merges plain objects, so updating the city preserves
 the name. It replaces arrays in full. Read values through `values` and `errors`.
 When a value changes, `setFieldValue` clears errors and warnings for that field
-and its descendants. `setFieldsValue` clears messages for affected fields.
+and its descendants. `setFieldsValue` clears messages for paths whose values
+change or are explicitly supplied, including `undefined`. Unchanged object and
+array fields keep their messages when omitted from the update.
+[React observations](../../tests/reference/ant-design-form-merge-metadata-reference.json)
 
 `FormItem.name` accepts a string, number, or array of path segments, such as
 `['users', 0, 'name']`. The string `"user.name"` represents one key. When an
@@ -263,9 +266,10 @@ losing its check during that move while its model value remains selected.
 
 ## Conditional rendering
 
-A `Form` can receive a named `render` snippet. It supplies the live
+A `Form` can receive a named `render` Snippet or an object with a
+`render(context)` method. Both receive the live
 `FormRenderContext` with `values` from the full store, including unregistered
-values, and the active `form` model. The snippet takes precedence when both
+values, and the active `form` model. The renderer takes precedence when both
 `render` and ordinary children are supplied.
 
 ```svelte
@@ -277,13 +281,17 @@ values, and the active `form` model. The snippet takes precedence when both
 </Form>
 ```
 
-The snippet can read defaults during SSR. Its values update after control
+The renderer can read defaults during SSR. Its values update after control
 edits, programmatic writes, reset, and model replacement. Use
 `FormComponentProps` when declaring props for an empty or render-only form.
+Return a scalar, Snippet, or nested array from a computed renderer. For
+example, `render={{ render: ({ values }) => ['Draft: ', values.word] }}` can
+display the current word. A `null` result renders empty content.
 
 A nameless FormItem can render a section from a selected snapshot of the
-form. The `render` snippet receives `values` for that display and `form` for
-actions on the live model.
+form. The `render` Snippet or object receives `values` for that display and
+`form` for actions on the live model. Computed content follows the accepted
+snapshot even when the method reads values from the live model.
 
 ```svelte
 <FormItem noStyle shouldUpdate={(previous, current) => previous.delivery !== current.delivery}>
@@ -316,7 +324,7 @@ mapped properties of a named field's `control` editor.
 The initial snapshot includes all current values during SSR and hydration.
 Ordinary updates preserve the rendered nodes. Full reset recreates the
 section and restores the initial snapshot. Resetting another field keeps the
-section mounted. [React observations](../../tests/browser/fixtures/ant-design-form-item-update-observation.json)
+section mounted. [React observations](../../tests/browser/fixtures/ant-design-form-item-update-observation.json) · [Computed renderers](../../tests/reference/ant-design-form-render-values-reference.json)
 
 ## Watching values
 
@@ -476,6 +484,16 @@ sends change notifications. Blur starts validation without marking an
 untouched field touched. A custom control can pass an event name as the third
 argument to `changeFieldValue`, or call `validateFieldOn(name, event)` for an
 event that does not change the value.
+
+Disabling a focused AutoComplete, Select, Cascader, or TreeSelect can cause
+native blur. These controls skip validation for that event. An ordinary blur
+after re-enabling the control runs the configured validation.
+[React comparison](../../tests/reference/ant-design-choice-disabled-focus-reference.json)
+
+Date and time pickers forward the native blur from a disabled editor to
+Form. When disabling just the focused endpoint of a range, blur validation
+reads the model before the subsequent close can submit the draft.
+[Picker measurements](../../tests/reference/ant-design-picker-disabled-focus-reference.json)
 
 ```svelte
 <Form {form} validateTrigger="onBlur">
@@ -765,6 +783,9 @@ set initialValue for the same path, reset leaves conflicting defaults unresolved
 
 `FormList` works with an array in the nearest form. It renders without a DOM
 wrapper and passes fields, operations, and list errors to children.
+`children` accepts a Snippet or an object with `render(fields, operation, meta)`.
+A computed renderer can return scalars, Snippets, and nested arrays. Snippets
+returned by it still resolve field names through the nearest list.
 
 ```svelte
 <script lang="ts">
@@ -853,8 +874,9 @@ FieldId sets id to `${fieldId}_help`. Class adds a container class. The
 container is omitted when there are no messages.
 
 Clearing errors and warnings waits 10 ms so a brief intermediate empty list
-can keep the messages visible. Enter and exit are animated. Set `theme.token.motion`
-to `false` in ConfigProvider or enable reduced motion to disable animation.
+can keep the messages visible. Enter and exit are animated. Reduced motion or
+`theme.token.motion=false` skips those transitions even with a positive local
+duration.
 OnVisibleChanged runs after entry or exit, excluding the initial empty list
 and unmount. Reinsertion during exit cancels the previous callback. Duplicate
 messages get separate keys, and reordering text messages preserves their DOM.
@@ -1216,6 +1238,11 @@ path supplies null. True with a filter selects registered fields. Validated
 becomes true after regular validation or a value change through setFieldsValue.
 ValidateOnly leaves it intact.
 
+Filter callbacks receive current field metadata in selection order. Once all
+callbacks have finished, the method reads the selected values from the current
+store, including synchronous writes made by the callbacks.
+[React observations](../../tests/reference/ant-design-form-filter-order-reference.json)
+
 For FormList, this returns row fields and supplies an empty array for a missing
 list root. Roots stay out of the filter. For example,
 `getFieldsValue({ filter: () => false })` returns `{ people: [] }` for people.
@@ -1314,8 +1341,10 @@ control get an accessible name from a composite label through aria-labelledby.
 Explicit aria-label and aria-labelledby take precedence.
 
 Form.requiredMark inherits ConfigProvider.form.requiredMark and defaults to
-true. False hides the asterisk. 'optional' marks optional fields. A Svelte
-snippet receives (label, { required }) and renders the entire label contents.
+true. False hides the asterisk. 'optional' marks optional fields. A Snippet or
+an object with `render(label, { required })` renders the entire label contents.
+A computed mark can return `[label, required ? ' *' : '']` to append a marker.
+Returning `0` displays zero. Returning `null` leaves the label contents empty.
 The marker controls appearance. Native required, validation, and FormData
 keep their own contracts. The 'optional' label comes from locale.Form.optional
 and falls back to English when empty or missing.
@@ -1324,11 +1353,20 @@ FormItem.tooltip accepts text, a number, an array, a Svelte snippet, or Tooltip
 settings. Form.tooltip and ConfigProvider.form.tooltip supply defaults and
 leave icon visibility to the field. Settings merge by prop in provider, form,
 and field order. An empty field object enables the inherited title. Undefined,
-null, false, and the empty string hide the icon. Icon takes precedence over
-children, followed by the standard question icon. A custom requiredMark
-snippet receives the label with its tooltip.
+null, false, and the empty string for `FormItem.tooltip` hide the trigger.
+A custom `requiredMark` receives a Snippet for the combined label and tooltip
+when the tooltip is present.
 
-The icon stays out of Tab navigation, and a click leaves field focus alone.
+`tooltip.icon` accepts text, numbers, Snippets, and nested arrays. A truthy icon
+takes precedence over `tooltip.children`, followed by the standard question
+icon. For example, `icon: [0, badge]` renders `0` and the badge. An empty array
+keeps the trigger and can anchor an open tooltip. A standalone `0` falls back to
+`children` or the standard glyph. Using the same content value for `icon` and
+`children` keeps it mounted when the fallback takes over.
+[React measurements](../../tests/reference/ant-design-form-tooltip-icon-reference.json) · [Chromium and hydration](../../tests/browser/form/form-tooltip-icon.spec.ts)
+
+The trigger wrapper stays out of Tab navigation and cancels the label's default
+click action.
 The tooltip goes into `body` by default. It selects a container from
 `getPopupContainer`, `getTooltipContainer`, or
 `ConfigProvider.getPopupContainer`, in that order.

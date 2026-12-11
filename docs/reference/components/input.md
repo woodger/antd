@@ -17,6 +17,10 @@ the same components as the named imports `InputSearch`, `TextArea`,
 The string bind:value and defaultValue, onValueChange, native oninput, onchange,
 and onblur, attributes, and FormItem associations keep their contracts. External
 updates leave change callbacks untouched. DefaultValue is captured on creation.
+Removing a previously supplied `value` clears the editor, including in TextArea,
+Input.Password, and Input.Search.
+[React measurements](../../../tests/reference/ant-design-input-value-release-reference.json)
+
 With an omitted value, the draft survives parent updates to props supplied
 through spreads. Function bindings follow the value accepted by their setter.
 Native name, required, maxlength, and readonly stay on the actual input. Class,

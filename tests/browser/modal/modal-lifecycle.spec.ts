@@ -96,6 +96,48 @@ test('keeps the ordinary closed Svelte Modal mounted before the first open', asy
   await expect(page.locator('dialog')).not.toHaveAttribute('open');
 });
 
+for (const profile of ['default', 'destroy']) {
+  test(`Modal completes a close before an immediate reopen (${profile})`, async ({ page }) => {
+    await page.goto(`/modal-lifecycle.html?profile=${profile}`);
+    const opener = page.getByRole('button', { name: 'Open lifecycle' });
+    const editor = page.getByRole('textbox', { name: 'Lifecycle editor' });
+    const dialog = page.getByRole('dialog', { name: 'Lifecycle probe' });
+    await opener.click();
+    await expect(page.locator('#lifecycle-events')).toHaveText('["mount",["afterOpenChange",true]]');
+    await editor.fill('Draft before reopening');
+    const original = await editor.elementHandle();
+    try {
+      await dialog.evaluate(node => {
+        const trigger = node.ownerDocument.getElementById('lifecycle-opener');
+        if (!(trigger instanceof HTMLButtonElement)) throw new Error('Missing Modal opener');
+
+        // Observe the committed DOM close before the browser dispatches its queued close event.
+        const observer = new MutationObserver(() => {
+          if (node.hasAttribute('open')) return;
+          observer.disconnect();
+          trigger.click();
+        });
+        observer.observe(node, { attributes: true, attributeFilter: ['open'] });
+      });
+      await page.getByRole('button', { name: 'Close lifecycle' }).click();
+
+      const destroy = profile === 'destroy';
+      const events: unknown[] = ['mount', ['afterOpenChange', true]];
+      if (destroy) events.push('destroy');
+      events.push(['afterClose', !destroy, true], ['afterOpenChange', false]);
+      if (destroy) events.push('mount');
+      events.push(['afterOpenChange', true]);
+      await expect.poll(() => observe(page, original)).toEqual({
+        mounted: true, kept: !destroy, value: destroy ? 'Seed' : 'Draft before reopening', events
+      });
+      await expect(dialog).toBeVisible();
+    }
+    finally {
+      await original.dispose();
+    }
+  });
+}
+
 for (const sample of reference.updates) {
   test(`Modal forceRender change and leave reversal ${sample.profile.id}`, async ({ page }) => {
     await page.goto(`/modal-lifecycle.html?profile=${sample.profile.id}`);

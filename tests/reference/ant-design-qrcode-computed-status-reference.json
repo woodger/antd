@@ -1,0 +1,110 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.js",
+    "repeat": 2,
+    "viewport": {
+      "width": 900,
+      "height": 600
+    },
+    "locale": "en-US",
+    "timeZone": "UTC"
+  },
+  "server": [
+    {
+      "value": "source-code",
+      "status": "active",
+      "calls": [],
+      "cover": null,
+      "drawing": true
+    },
+    {
+      "value": "source-code",
+      "status": "expired",
+      "calls": [
+        {
+          "status": "expired",
+          "locale": {
+            "expired": "QR-код устарел",
+            "refresh": "Обновить",
+            "scanned": "Отсканировано"
+          },
+          "sameRefresh": true
+        }
+      ],
+      "cover": "<strong>Refresh marker</strong>0",
+      "drawing": true
+    },
+    {
+      "value": "source-code",
+      "status": "loading",
+      "calls": [
+        {
+          "status": "loading",
+          "locale": {
+            "expired": "QR-код устарел",
+            "refresh": "Обновить",
+            "scanned": "Отсканировано"
+          },
+          "sameRefresh": true
+        }
+      ],
+      "cover": "0",
+      "drawing": true
+    },
+    {
+      "value": "source-code",
+      "status": "scanned",
+      "calls": [
+        {
+          "status": "scanned",
+          "locale": {
+            "expired": "QR-код устарел",
+            "refresh": "Обновить",
+            "scanned": "Отсканировано"
+          },
+          "sameRefresh": true
+        }
+      ],
+      "cover": "",
+      "drawing": true
+    },
+    {
+      "value": "",
+      "status": "expired",
+      "calls": [],
+      "cover": null,
+      "drawing": false
+    }
+  ],
+  "browser": {
+    "canvas": {
+      "expired": "Code expired / 0Renew code",
+      "localized": "Code timed out / 0Renew now",
+      "button": {
+        "focused": true,
+        "retained": true
+      },
+      "active": null,
+      "loading": "0",
+      "scanned": "",
+      "retainedDrawing": true,
+      "events": "[\"renewed\",\"root\"]"
+    },
+    "svg": {
+      "expired": "Code expired / 0Renew code",
+      "localized": "Code timed out / 0Renew now",
+      "button": {
+        "focused": true,
+        "retained": true
+      },
+      "active": null,
+      "loading": "0",
+      "scanned": "",
+      "retainedDrawing": true,
+      "events": "[\"renewed\",\"root\"]"
+    }
+  }
+}

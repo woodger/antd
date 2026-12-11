@@ -86,7 +86,7 @@ export function createModalNamedMotion(
     requested = open;
     current = options;
 
-    const enabled = options.token.motion && !reducedMotion.matches;
+    const enabled = options.token.motion !== false && !reducedMotion.matches;
     const maskName = options.maskTransitionName ?? `${options.rootPrefix}-fade`;
     mask.sync({
       motion: { motionName: maskName },

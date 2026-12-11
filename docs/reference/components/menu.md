@@ -173,19 +173,29 @@ to its submenu preserves branch hover, including with an open
 ShadowRoot. [React 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-hover-portal-reference.json)
 
 `mode` defaults to `vertical` and supports `horizontal` and
-`inline`. Hover opens popup submenus.
+`inline`. Hover opens popup submenus. A tap toggles a hover-triggered
+submenu immediately.
 `triggerSubMenuAction='click'` toggles them by click. Inline
 expands on click regardless of this prop. `subMenuOpenDelay` and
 `subMenuCloseDelay` are in seconds and both default to 0.1 as in
 rc-menu 1.5.0 at runtime. Ant Design's table lists an open delay
-of 0.
+of 0. Mouse and pen hover use those delays after touch as well.
+Moving between a submenu, its descendants, and a popup opened
+from its content keeps the pointer inside the branch. Entering
+an already open branch preserves the order of `openKeys`.
 
-A click-triggered popup requests `openKeys` before calling
-`onTitleClick`, including inside Dropdown. An inline title calls
+A click-triggered popup or a tap on a hover-triggered title requests
+`openKeys` before calling `onTitleClick`, including inside Dropdown.
+An inline title calls
 `onTitleClick` first. Menu captures the toggle direction at the
 start of that click and applies it to the latest `openKeys`. If the
 handler already supplied the requested keys, Menu skips the duplicate
 request. If it removed Menu, the request uses its last rendered settings.
+
+The React 6.6.8 captures show a submenu reopening after a touch selection
+closes its ancestor or Dropdown. Svelte sends one closure request and leaves
+the branch closed. The captures also record React ignoring subsequent mouse
+hover on a title after touch. [Touch comparison](../../../tests/reference/ant-design-menu-touch-reference.json)
 
 ### Keyboard disclosure
 
@@ -200,7 +210,8 @@ a popup removes them.
 
 When a key opens a popup submenu, Menu looks for the first available
 command after five animation frames and moves focus on the following
-frame. The owner can commit controlled `openKeys` during that window.
+frame. It resolves the submenu's container before moving focus.
+The owner can commit controlled `openKeys` during that window.
 If the owner declines the request, focus stays on the title. Later
 navigation with a focus target supersedes the pending move. A parent
 arrow at the root leaves it pending.
@@ -211,7 +222,8 @@ arrow at the root leaves it pending.
 In `horizontal` mode, Menu keeps items that fit in the row. An
 ellipsis button opens the rest in their original order. Changes
 in width, items, or indicator size recalculate the row.
-`disabledOverflow` disables this behavior.
+`disabledOverflow` disables this behavior. Changing it preserves
+`openKeys` without emitting `onOpenChange`.
 
 `overflowedIndicator` accepts text, numbers, Snippets, and nested arrays. An
 omitted prop uses the Ant Design ellipsis in the `ConfigProvider.iconPrefixCls`
@@ -234,6 +246,12 @@ focus returns to the same item in the row. At very small positive
 widths, the submenu keeps all items.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-overflow-reference.json)
 
+Changing `disabledOverflow` uses the same focus rules. When the
+focused ellipsis button is removed, focus moves to the first enabled
+item. In React 6.6.8, disabling overflow with either a command in the
+popup or the ellipsis button focused moves focus to the document body.
+[Runtime toggle measurements](../../../tests/reference/ant-design-menu-overflow-toggle-reference.json)
+
 `inlineIndent` defaults to 24px. `inlineCollapsed` changes inline
 mode to vertical. If omitted, `LayoutSider.collapsed` is used.
 Switching to a popup mode requests `onOpenChange([])` while the
@@ -252,10 +270,19 @@ mode as well. Inline mode hides retained DOM through `hidden`.
 Popups use a native popover and shared positioning. A side submenu
 aligns to the top of its title. A horizontal popup aligns to
 the bottom left, or bottom right in RTL. The surface flips or
-shifts within the viewport. Outside click closes it. Escape
-inside a popup closes the current level and returns focus to
-the parent. Unmount clears timers, listeners, and animation
-frames.
+shifts within the viewport. A mouse press or context menu
+outside the branch requests dismissal. A canceled touch leaves
+it open. Presses in owned popups belong to the branch, and a
+disabled submenu ignores outside dismissal. Outside requests
+follow the order in which popups were first mounted, with
+first-level panels ahead of descendants mounted together. When
+the owner accepts a parent's dismissal, its descendant keys
+close with it. Escape inside a popup closes the current level
+and returns focus to the parent. Unmount clears timers, listeners,
+and animation frames. In React 6.6.8, a closed Dropdown can leave
+controlled submenus visible in external containers. Svelte hides
+those panels when Dropdown closes.
+[Ant Design 6.6.8 press and hover traces](../../../tests/reference/ant-design-menu-outside-press-reference.json)
 
 ### Submenu motion
 
@@ -297,7 +324,12 @@ A `tooltip` object takes Tooltip settings including trigger events,
 `placement`, `open`, slots, `getPopupContainer`, and
 `getTooltipContainer`. The selected getter receives the `li` itself.
 The Menu class is added to the tooltip's semantic
-root. Inside a collapsed LayoutSider, tooltips also work with
+root. Semantic callbacks run during SSR and before the popup
+opens. For an expanded row, they receive `title: null`,
+`open: false`, and the authored `overlay`. Collapsing supplies
+the row's tooltip title. [Semantic callback comparison](../../../tests/reference/ant-design-native-tooltip-semantics.json)
+
+Inside a collapsed LayoutSider, tooltips also work with
 `inlineCollapsed={false}`. [Tooltip](tooltip.md)
 
 Expanding hides the open tooltip and cancels pending hover.
@@ -381,7 +413,9 @@ menus and submenu portals. Authored glyphs supply their own classes.
 ### Submenu popup content
 
 `popupRender` on Menu supplies popup branch content, including
-overflow. A branch's `popupRender` takes precedence for that branch.
+overflow. It accepts a Snippet or an object with a `render(origin, info)`
+method. Include `origin` in the result to retain the original list.
+A branch's `popupRender` takes precedence for that branch.
 Nested branches use their own setting or Menu's setting. Ordinary
 inline expansion keeps the default markup. `inlineCollapsed` uses
 the popup setting.
@@ -408,8 +442,9 @@ the popup setting.
 branch data, its `eventKey`, and immediate rows in `children`. To
 change row order, pass `origin(rows)` a Snippet that renders them
 via `{@render info.renderItem(child)}`. A full replacement can put
-those rows in its own `ul`. An empty Snippet leaves a popup without
-rows.
+those rows in its own `ul`. An empty result leaves a popup without
+rows. A producer can also return text, a number, a Snippet, or a nested
+array of content.
 
 Rows retain roles, selection, event paths, and `findItem`. Submenu
 entry keys, Up and Down, and Home and End follow the rendered row
@@ -417,7 +452,8 @@ order. Fields and buttons beside the list retain normal key
 handling. `aria-controls` points to the custom popup surface.
 Content mounts with that surface and persists after close.
 `forceSubMenuRender` mounts it ahead of time.
-[Upstream measurements](../../../tests/browser/fixtures/ant-design-menu-popup-render-reference.json)
+[Upstream measurements](../../../tests/browser/fixtures/ant-design-menu-popup-render-reference.json) ·
+[Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json)
 
 `getPopupContainer` sets an `HTMLElement` or `ShadowRoot` for each
 submenu popup. Omitting the local prop uses
@@ -428,14 +464,45 @@ passes a `div`. Without a getter, native placement applies.
 Ordinary inline lists skip the getter. With `forceSubMenuRender`
 and a getter, hidden popup copies of inline submenus are also
 created without replacing main list refs. A getter declaring a
-parameter waits for the DOM title. With forced rendering, a
-zero-arity getter can first receive `undefined`. SSR skips the
-getter. A new function returning the same container preserves
-DOM, drafts, selection, and focus. A different container recreates
-popup content as with a React portal. Moved submenus retain
-keyboard behavior, hover delays, callbacks, and theme variables.
+parameter waits for the DOM title. The first popup attachments run
+inside the resolved container. With forced rendering, a zero-arity
+getter can first receive `undefined`. If that call returns `body`
+and the trigger later resolves a different host, content mounts in
+each host in order. SSR skips the getter. A new function returning
+the same container preserves DOM, drafts, selection, and focus.
+An open submenu resolves the container again when its items,
+active item, or branch hover change, and when the branch receives
+a disclosure request. This includes
+requests to close a submenu the owner keeps open through `openKeys`.
+Changing the open keys refreshes every mounted branch, including
+siblings and retained hidden panels. Title and item hover handlers
+can change those hosts in the owner's DOM update. Remounting a row
+under a stationary pointer preserves its logical hover. Moving away
+and returning produces the next `onMouseEnter` event.
+
+Changes to the rendered selection refresh every open branch, including
+updates to controlled `selectedKeys`. A rejected selection keeps the
+existing host when the getter's result has changed independently of
+Menu. Command and `onOpenChange` callbacks can also mount a new host
+through an owner update while both sets of keys stay controlled.
+A different container remounts the popup content as React does.
+Selection stays with Menu, while drafts local to the popup start fresh.
+On host change an already hidden panel drops its cached content.
+`forceSubMenuRender` mounts a fresh hidden panel at the new host.
+If the same update closes and moves a visible panel, Svelte retains
+the newly closed panel at the destination. Ant Design React was seen
+both retaining and removing the newly closed panel in repeated runs.
+Moved submenus retain keyboard behavior, hover delays, callbacks,
+and theme variables.
 The consumer supplies styles in ShadowRoot. Comparisons include
 ordinary and overflow submenus in `?fixture=menu-container`.
+[First mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
+[React 6.6.8 measurements](../../../tests/reference/ant-design-popup-owner-update-observation.json) ·
+[Browser comparison](../../../tests/browser/popup/popup-owner-update.spec.ts) ·
+[Title and focus comparison](../../../tests/browser/menu/submenu-gesture-container.spec.ts) ·
+[Selection and command comparison](../../../tests/browser/menu/submenu-selection-container.spec.ts) ·
+[Open keys and host comparison](../../../tests/browser/menu/submenu-disclosure-container.spec.ts) ·
+[React close timing](../../../tests/reference/ant-design-submenu-disclosure-container-timing.json)
 
 The structure uses `ul` and `li` with `menu`, `menuitem`, `group`,
 and `separator` roles. Submenu titles use native buttons, and

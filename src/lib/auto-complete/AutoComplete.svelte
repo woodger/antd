@@ -6,14 +6,13 @@
   import { on } from 'svelte/events';
   import type {
     AutoCompleteProps,
-    AutoCompleteSearchConfig,
     AutoCompleteInput,
     AutoCompleteItem,
     AutoCompleteSemanticInfo
   } from './auto-complete.types';
   import type {
     SelectScrollConfig, SelectPopupContent as PopupContent, SelectConfigSemanticInfo,
-    SelectClassNames, SelectStyles, SelectFlattenOption, SelectStyle
+    SelectClassNames, SelectStyles, SelectFlattenOption, SelectStyle, SelectSearchConfig
   } from '../select/select.types';
   import type { RenderEmptyContent } from '../types';
   import {
@@ -26,9 +25,13 @@
     selectDataAttributes,
     selectDataContent,
     selectDataTitle,
-    selectFields
+    selectFields,
+    sortSelectData
   } from '../select/select-data.engine';
   import type { SelectDataRow } from '../select/select-data.types';
+  import {
+    captureSelectEditorPaste, readSelectEditorText, type SelectEditorPaste
+  } from '../select/select-token.engine';
   import { selectValueTitle } from '../select/select-value.engine';
   import {
     hasSelectDisplayContent, mergeSelectSemanticMaps, mergeSelectStyle, resolveSelectSemanticValue, serializeSelectStyle
@@ -54,7 +57,8 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
-  import { connectPopup } from '../popup/popup.dom';
+  import { connectPopup, isNativeOutsidePress, isPopupFocusWithin } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
@@ -96,6 +100,11 @@
     fieldNames,
     optionRender,
     labelRender,
+    // Combobox keeps Select's collection settings in semantic props.
+    maxCount: _maxCount,
+    maxTagTextLength: _maxTagTextLength,
+    maxTagCount: _maxTagCount,
+    maxTagPlaceholder: _maxTagPlaceholder,
     tagRender: _tagRender,
     value,
     defaultValue,
@@ -112,6 +121,7 @@
     builtinPlacements,
     direction: localDirection,
     showSearch,
+    tokenSeparators,
     onChange,
     onSelect,
     onDeselect: _onDeselect,
@@ -194,12 +204,15 @@
   const componentTheme = useComponentTheme('Select');
   const layer = useZIndex('popup');
   const generated = $props.id();
-  let innerValue = $state<string | undefined>(untrack(() => value ?? defaultValue));
+  let innerValue = $state<string | undefined>(untrack(() => {
+    const initialValue = value === undefined ? defaultValue : value;
+    return initialValue ?? undefined;
+  }));
   let innerOpen = $state(untrack(() => open ?? defaultOpen));
-  let actualValue = $derived(value ?? innerValue);
+  let actualValue = $derived((value === undefined ? innerValue : value) ?? undefined);
   let openOnFocus = $derived(showAction?.includes('focus') === true);
   let text = $derived(components ? String(actualValue ?? '') : actualValue ?? '');
-  let listSearch = $state(untrack(() => text));
+  let localQuery = $state(untrack(() => text));
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
@@ -210,16 +223,24 @@
   );
   let effectiveShowSearch = $derived(showSearch ?? config.select?.showSearch);
   let controlId = $derived(id ?? field?.id ?? `ant-auto-complete-${generated}`);
-  let searchConfig = $derived<AutoCompleteSearchConfig<OptionType>>(
+  let searchConfig = $derived<SelectSearchConfig<string, OptionType>>(
     { ...(typeof effectiveShowSearch === 'object' ? effectiveShowSearch : {}) }
   );
+  const controlledQuery = $derived(searchConfig.searchValue);
+  const filterFields = $derived(searchConfig.optionFilterProp);
+  // The editor value and the query that drives suggestions have independent owners.
+  const listSearch = $derived(controlledQuery ?? localQuery);
   let fields = $derived(selectFields(fieldNames));
   let maps = $derived(collectSelectData<string, OptionType>(options, fields));
-  let entries = $derived(flattenSelectData<string, OptionType>(
-    filterSelectData(options, listSearch, fields, { filterOption: searchConfig.filterOption ?? false,
-      defaultMatch: autoCompleteMatchesData }),
-    fields
-  ));
+  const querySource = $derived({ text, maps, controlledQuery, filterFields });
+  let synchronizedQuerySource = untrack(() => querySource);
+  const filtered = $derived(filterSelectData(options, listSearch, fields, {
+    filterOption: searchConfig.filterOption ?? false,
+    optionFilterProp: filterFields,
+    defaultMatch: autoCompleteMatchesData
+  }));
+  const ordered = $derived(sortSelectData(filtered, listSearch, searchConfig.filterSort));
+  let entries = $derived(flattenSelectData<string, OptionType>(ordered, fields));
   let previousCache = $state.raw(emptySelectDataCache<string, OptionType>());
   let cache = $derived(resolveSelectDataCache(
     actualValue === undefined ? [] : [actualValue], maps, fields, previousCache
@@ -336,6 +357,8 @@
   let showClear = $derived(clearIcon.visible);
   let defaultRoot = $state<HTMLDivElement>();
   let defaultEditor = $state<HTMLInputElement | HTMLTextAreaElement>();
+  const editorPastes = new WeakMap<EventTarget, SelectEditorPaste>();
+  const composingEditors = new WeakSet<EventTarget>();
   let customRoot = $state.raw<{ registration: SelectRootRegistration<RootElement> }>();
   let customInput = $state.raw<{ registration: SelectInputRegistration<EditorElement> }>();
   let rootSlot = $derived(components?.root);
@@ -346,10 +369,11 @@
   const { commit: commitEditorAutofocus } = createSelectEditorAutofocus();
   const componentInputStyle = createSelectComponentInputStyle();
   let replacingDefaultComponentRoot = false;
-  let componentInputBlurBlocked = untrack(() => blocked);
+  let editorBlurBlocked = untrack(() => blocked);
   $effect.pre(() => {
     replacingDefaultComponentRoot = Boolean(rootSlot);
-    if (inputSlot) componentInputBlurBlocked = blocked;
+    // Writing the native disabled flag can dispatch blur during the DOM update.
+    editorBlurBlocked = blocked;
   });
   let root = $derived(rootSlot ? customRoot && selectComponentNativeElement(customRoot.registration) : defaultRoot);
   let editor = $derived((rootSlot ? customRoot && selectComponentInputElement(customRoot.registration)
@@ -389,7 +413,7 @@
   const popupMotion = createPopupCssMotion({
     get visible() { return visible; },
     get name() { return popupName; },
-    get enabled() { return tokens.token.motion; },
+    get enabled() { return tokens.token.motion !== false; },
     get hidden() { return !shown; },
     get alignment() { return popupAlignment; }
   });
@@ -452,7 +476,13 @@
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: [anchorWidthVariable]
-  }));
+  }), () => {
+    void listSearch;
+    void innerValue;
+    if (visible) void active;
+    else void innerOpen;
+  });
+  const popupPortalAttributes = portal.prepareAttributes();
   let enterLock = false;
   let mouseActivated = false;
   let pendingClearClose = $state.raw<MessageChannel>();
@@ -483,10 +513,15 @@
   });
 
   $effect.pre(() => {
-    const query = text;
-    // React syncs combobox search in a separate effect. A queued continuous pointer task runs it
-    // before close. Otherwise, close arrives first.
-    if (!pendingClearClose || searchBeforeClose) listSearch = query;
+    const source = querySource;
+    if (source === synchronizedQuerySource || pendingClearClose && !searchBeforeClose) {
+      return;
+    }
+
+    // React synchronizes search with the accepted text when the value or option mapping changes.
+    // The pending close can retain the current list until that update finishes.
+    synchronizedQuerySource = source;
+    localQuery = source.text;
   });
 
   // Without bind, a spread-prop update can reset the local ref prop.
@@ -502,12 +537,17 @@
   $effect(() => {
     const next = { value, open };
     if (next.value !== previous.value) {
-      innerValue = next.value;
+      innerValue = next.value ?? undefined;
       keyboardPreview = undefined;
     }
     if (next.open !== previous.open) {
       cancelClearClose();
       innerOpen = Boolean(next.open);
+    }
+    if (blocked) {
+      // Disabling closes a local popup even if there is no editor blur.
+      innerOpen = false;
+      focused = false;
     }
     previous = next;
   });
@@ -542,13 +582,15 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => visible); },
+      get outsideEvents() { return rootSlot ? 'mouse' : 'mousedown'; },
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => Boolean(rootSlot && isPopupFocusWithin(node, target)),
       dismissOnEscape: event => {
         const started = editorKeydowns.get(event);
         editorKeydowns.delete(event);
         return started?.visible !== false && (!customPopup || Boolean(menuElement));
       },
-      // Deliver the native mousedown before canceling its focus action.
-      preserveFocus: event => event.target !== node && !onMouseDown && preservesPopupFocus(event),
+      preserveFocus: false,
       anchorWidthVariable,
       getAnchorWidth: () => source.width,
       getPosition: (anchorRect, popupRect, viewport) => {
@@ -565,7 +607,8 @@
         shown = next;
       },
       onDismiss: reason => {
-        if (rootSlot || inputSlot || reason === 'outside' && customPopup) {
+        if (rootSlot || inputSlot || reason === 'outside') {
+          // Если нажатие переводит фокус, закрытие выполнит путь blur.
           scheduleClose();
         }
         else {
@@ -590,13 +633,16 @@
     // Source srlist text reads literal data.value; selection remains logically mapped.
     ariaValue: entry.data.value as string | number | undefined,
     get ariaSelected() {
-      return !entry.group && String(entry.value).toLowerCase() === text.toLowerCase();
+      return !entry.group && String(entry.value).toLowerCase() === listSearch.toLowerCase();
     },
     ariaDisabled: entry.data.disabled as boolean | undefined,
     disabled: Boolean(entry.data.disabled),
     ariaAttributes: selectDataAttributes(entry, fields).aria as SelectOptionListItem<Entry>['ariaAttributes']
   })));
-  const notifyActive = createSelectActive<string>(() => onActive);
+  const notifyActive = createSelectActive<string>(() => {
+    const callback = onActive;
+    return callback ? value => portal.notifyOwner(() => callback(value)) : undefined;
+  });
   let listVisited = false;
   let lastListLength = -1;
   let lastListSearch: string | undefined;
@@ -674,21 +720,37 @@
   function register(element: HTMLInputElement | HTMLTextAreaElement) {
     if (untrack(() => defaultEditor) !== element) initialInputStyle = untrack(inputStyle.initialStyle);
     defaultEditor = element;
+    const stopCompositionStart = on(element, 'compositionstart', () => composingEditors.add(element));
+    const stopCompositionEnd = on(element, 'compositionend', () => composingEditors.delete(element));
+
     return {
       destroy() {
-        if (untrack(() => defaultEditor) === element)
-          defaultEditor = undefined;
+        stopCompositionStart();
+        stopCompositionEnd();
+        editorPastes.delete(element);
+        composingEditors.delete(element);
+        if (untrack(() => defaultEditor) === element) defaultEditor = undefined;
       }
     };
   }
+  /** Сохраняет порядок callback и локального open, включая снятие поля из callback. */
+  function publishOpen(next: boolean, previousVisible: boolean, notify: typeof onOpenChange) {
+    const requested = next !== previousVisible;
+    function apply() {
+      if (requested) notify?.(next);
+      innerOpen = next;
+    }
+
+    if (requested && !componentDestroyed) portal.notifyVisibilityOwner(next, apply);
+    else apply();
+  }
+
   function requestOpen(next: boolean, previousVisible = visible) {
     cancelClearClose();
     if (next && (blocked || readonly)) {
       return;
     }
-    if (next !== previousVisible)
-      onOpenChange?.(next);
-    innerOpen = next;
+    publishOpen(next, previousVisible, onOpenChange);
   }
   const componentClearMouseDowns = new WeakSet<MouseEvent>();
   function clearMouseDown(event: MouseEvent) {
@@ -736,7 +798,7 @@
   }
 
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (onMouseDown && preservesPopupFocus(event)) event.preventDefault();
+    if (preservesPopupFocus(event)) event.preventDefault();
   }
 
   function popupMouseDown(event: MouseEvent) {
@@ -782,21 +844,40 @@
     pendingClearClose = undefined;
     searchBeforeClose = false;
   }
-  function change(next: string) {
-    const before = actualValue;
-    innerValue = next;
-    if (next !== before) {
-      const option = selectionOption(next);
-      onChange?.(next, copySelectData(option));
-    }
+  function prepareValueChange(next: string) {
+    const notify = next === actualValue ? undefined : onChange;
+    const option = notify ? selectionOption(next) : undefined;
+
+    return () => {
+      if (!componentDestroyed) innerValue = next;
+      notify?.(next, copySelectData(option));
+    };
   }
 
-  function editQuery(next: string, componentInput = false) {
+  function editQuery(
+    input: HTMLInputElement | HTMLTextAreaElement,
+    event: Event,
+    componentInput = false
+  ) {
+    const separators = tokenSeparators;
+    const paste = editorPastes.get(input);
+    editorPastes.delete(input);
+    const next = readSelectEditorText(input, event, paste, separators);
+
     keyboardPreview = undefined;
-    if (next !== text) {
-      const search = searchConfig;
-      const notifySearch = search.onSearch;
-      change(next);
+    const search = searchConfig;
+    const changed = next !== text;
+    const publishChange = changed ? prepareValueChange(next) : undefined;
+    const notifySearch = changed ? search.onSearch : undefined;
+
+    // The tokenizer may synchronously update its owner. Combobox uses only the original query.
+    const composing = composingEditors.has(input)
+      || event instanceof InputEvent && event.isComposing;
+    if (typeof separators === 'function' && !composing) separators(next);
+
+    if (publishChange) {
+      if (!componentDestroyed) localQuery = next;
+      publishChange();
       notifySearch?.call(componentInput ? undefined : search, next);
     }
 
@@ -814,17 +895,19 @@
       requestComponentOpen(true);
     }
     else {
-      requestOpen(true);
+      // Opening is requested against the last committed visibility, before the draft filters it.
+      requestOpen(true, committedComponentState.visible);
     }
   }
 
   function handleInput(event: Event) {
     const control = event.currentTarget as HTMLInputElement | HTMLTextAreaElement;
     if (blocked || readonly) {
+      editorPastes.delete(control);
       return;
     }
 
-    editQuery(control.value);
+    editQuery(control, event);
     if (componentDestroyed) {
       return;
     }
@@ -848,8 +931,9 @@
     // An owner can synchronously replace options, handlers, or the field in onChange.
     const notifySelection = onSelect;
     const selectedOption = notifySelection ? selectionOption(value) : undefined;
+    const publishChange = prepareValueChange(value);
 
-    change(value);
+    publishChange();
     notifySelection?.(value, copySelectData(selectedOption) as OptionType);
 
     if (componentDestroyed) {
@@ -871,6 +955,7 @@
     const notifyChange = onChange;
     const search = searchConfig;
     const notifySearch = search.onSearch;
+    const separators = tokenSeparators;
     const emptyOption = beforeText && notifyChange ? selectionOption('') : undefined;
 
     onClear?.();
@@ -887,6 +972,8 @@
     if (before !== undefined) notifyChange?.(undefined, undefined);
 
     // Rc-select uses a separate search path after clearing the display values.
+    if (typeof separators === 'function') separators('');
+    if (!componentDestroyed) localQuery = '';
     if (beforeText) {
       if (!componentDestroyed) innerValue = '';
       if (before !== '') notifyChange?.('', copySelectData(emptyOption));
@@ -953,8 +1040,7 @@
       || (wasVisible && event.cancelBubble)) {
       return;
     }
-    if (!wasVisible && arrow) {
-      if (!textarea) requestOpen(true);
+    if (!wasVisible && textarea && arrow) {
       return;
     }
     if (wasVisible && customPopup && !menuElement) {
@@ -1001,21 +1087,23 @@
   function handleBlur(event: FocusEvent) {
     // Removal can dispatch native blur after Svelte pauses the rendered branch.
     const state = committedComponentState;
+    const disabled = editorBlurBlocked;
     focused = false;
     enterLock = false;
     const target = event.relatedTarget;
     const press = componentDestroyed ? undefined : popupPress?.pressRegion(state.popup);
-    if (press !== 'content' && (!state.customPopup || !(target instanceof Node && state.popup?.contains(target)))) {
+    if (!portal.hasPendingVisibilityClose() && press !== 'content'
+      && (!state.customPopup || !(target instanceof Node && state.popup?.contains(target)))) {
       if (!state.visible || press !== 'padding' || !scheduleBlurClose()) {
         cancelClearClose();
-        const notifyOpen = state.onOpenChange;
-        if (state.visible) notifyOpen?.(false);
-        innerOpen = false;
+        publishOpen(false, state.visible, state.onOpenChange);
       }
     }
-    field?.onBlur();
-    const notifyBlur = state.onBlur;
-    notifyBlur?.(event);
+    if (!disabled) {
+      field?.onBlur();
+      const notifyBlur = state.onBlur;
+      notifyBlur?.(event);
+    }
   }
   function handlePopupFocusOut(event: FocusEvent & { currentTarget: HTMLDivElement }) {
     if (!customPopup || !event.currentTarget.isConnected) {
@@ -1102,7 +1190,10 @@
     }
     queueMicrotask(() => {
       if (!event.defaultPrevented && editor?.isConnected) {
-        innerValue = defaultValue;
+        editorPastes.delete(editor);
+        composingEditors.delete(editor);
+        innerValue = defaultValue ?? undefined;
+        localQuery = text;
         keyboardPreview = undefined;
         innerOpen = false;
         editor.value = text;
@@ -1139,6 +1230,7 @@
       class: [`${prefix}-input`, semantics.classes.input].filter(Boolean).join(' '),
       style: initialInputStyle,
       oninput: handleInput,
+      ...(tokenSeparators !== undefined ? { onpaste: handleEditorPaste } : {}),
       onkeydown: handleKeydown,
       onkeyup: event => {
         if (event.key === 'Enter')
@@ -1184,21 +1276,23 @@
     }
     untrack(() => componentInputStyle.prepare(control,
       resolveSelectStyleFrame(componentInputRawStyle()), hydrating));
-    componentComposing = false;
+    if (control) composingEditors.delete(control);
     customInput = current;
     componentInputRegistrationToken = current;
     return () => {
       if (componentInputRegistrationToken === current) componentInputRegistrationToken = undefined;
       if (customInput === current) {
         customInput = undefined;
-        componentComposing = false;
+        if (control) {
+          editorPastes.delete(control);
+          composingEditors.delete(control);
+        }
       }
     };
   }
   function requestComponentOpen(next: boolean, wasVisible = committedComponentState.visible) {
     cancelClearClose();
-    if (next !== wasVisible) committedComponentState.onOpenChange?.(next);
-    innerOpen = next;
+    publishOpen(next, wasVisible, committedComponentState.onOpenChange);
   }
   function componentRootFocus(event: FocusEvent) {
     if (isPopupEvent(event)) {
@@ -1219,6 +1313,7 @@
       return;
     }
     const state = committedComponentState;
+    const disabled = editorBlurBlocked;
     // Focusout can reach the native root while its reactive state is being disposed.
     const selector = owner instanceof HTMLElement ? owner : undefined;
     focused = false;
@@ -1228,7 +1323,7 @@
       && !scheduleBlurClose(selector)) {
       scheduleClose();
     }
-    if (!state.blocked) {
+    if (!disabled) {
       field?.onBlur();
       state.onBlur?.(event);
     }
@@ -1237,7 +1332,7 @@
     if (replacingDefaultComponentRoot) {
       return;
     }
-    if (componentInputBlurBlocked) {
+    if (editorBlurBlocked) {
       focused = false;
       enterLock = false;
       return;
@@ -1294,7 +1389,6 @@
     if (event.key === 'Enter') enterLock = false;
     committedComponentState.onKeyUp?.(event);
   }
-  let componentComposing = false;
   const cancelledComponentInputKeys = new WeakSet<KeyboardEvent>();
   function componentInputKeydown(event: KeyboardEvent) {
     if (componentDestroyed) {
@@ -1309,7 +1403,9 @@
     }
     onInputKeyDown?.(event);
     const current = committedComponentState;
-    if (componentDestroyed || event.isComposing || componentComposing || current.blocked || current.readonly) {
+    const target = event.currentTarget;
+    const composing = event.isComposing || Boolean(target && composingEditors.has(target));
+    if (componentDestroyed || composing || current.blocked || current.readonly) {
       cancelledComponentInputKeys.add(event);
       return;
     }
@@ -1320,25 +1416,41 @@
       requestComponentOpen(true);
     }
   }
-  function componentInputPaste(event: ClipboardEvent) {
-    attributes.onpaste?.call(event.currentTarget as HTMLInputElement,
-      event as ClipboardEvent & { currentTarget: EventTarget & HTMLInputElement });
+  function handleEditorPaste(event: ClipboardEvent) {
+    const target = event.currentTarget;
+    attributes.onpaste?.call(
+      target as HTMLInputElement,
+      event as ClipboardEvent & { currentTarget: EventTarget & HTMLInputElement }
+    );
+    if (componentDestroyed || !(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) {
+      return;
+    }
+
+    const paste = captureSelectEditorPaste(event, target);
+    if (paste) editorPastes.set(target, paste);
+    else editorPastes.delete(target);
   }
-  function componentInputCompositionStart(event: CompositionEvent) {
-    componentComposing = true;
-    attributes.oncompositionstart?.call(event.currentTarget as HTMLInputElement,
-      event as CompositionEvent & { currentTarget: EventTarget & HTMLInputElement });
+  function startEditorComposition(event: CompositionEvent) {
+    const target = event.currentTarget;
+    if (target) composingEditors.add(target);
+    attributes.oncompositionstart?.call(
+      target as HTMLInputElement,
+      event as CompositionEvent & { currentTarget: EventTarget & HTMLInputElement }
+    );
   }
-  function componentInputCompositionEnd(event: CompositionEvent) {
-    componentComposing = false;
-    attributes.oncompositionend?.call(event.currentTarget as HTMLInputElement,
-      event as CompositionEvent & { currentTarget: EventTarget & HTMLInputElement });
+  function endEditorComposition(event: CompositionEvent) {
+    const target = event.currentTarget;
+    if (target) composingEditors.delete(target);
+    attributes.oncompositionend?.call(
+      target as HTMLInputElement,
+      event as CompositionEvent & { currentTarget: EventTarget & HTMLInputElement }
+    );
   }
   let componentInputChangeToken = 0;
   function componentInputChange(event: Event) {
     const node = event.currentTarget as HTMLInputElement | HTMLTextAreaElement;
 
-    editQuery(node.value, true);
+    editQuery(node, event, true);
     if (componentDestroyed) {
       return;
     }
@@ -1390,9 +1502,9 @@
       disabled: blocked, value: searchText,
       oninput: componentInputChange, onkeydown: componentInputKeydown,
       onblur: () => { enterLock = false; },
-      onpaste: componentInputPaste,
-      oncompositionstart: componentInputCompositionStart,
-      oncompositionend: componentInputCompositionEnd,
+      onpaste: handleEditorPaste,
+      oncompositionstart: startEditorComposition,
+      oncompositionend: endEditorComposition,
       role: 'combobox', 'aria-expanded': visible, 'aria-haspopup': 'listbox',
       'aria-owns': visible ? `${controlId}_list` : undefined, 'aria-autocomplete': 'list',
       'aria-controls': visible ? `${controlId}_list` : undefined,
@@ -1698,14 +1810,14 @@
       data-ant-select-popup-motion
       data-ant-auto-complete-source-popup={Boolean(componentTheme.className) && entries.length > 0 || undefined}
       data-ant-auto-complete-custom-popup={customPopup || undefined}
-      bind:this={popup} popover="manual" hidden={!popupVisible || !shown}
+      bind:this={popup} popover="manual" hidden={!popupVisible || !shown} onclick={notifyPopupClick}
       class={[`popup ${prefix}-dropdown ant-select-css-var`, componentTheme.className,
           componentTheme.className && entries.length > 0 && `${prefix}-source-popup`,
           componentTheme.className && direction === 'rtl' && `${prefix}-dropdown-rtl`,
           popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
           popupMotionState.className, !popupVisible && `${prefix}-dropdown-hidden`,
           rootClassName, semantics.classes.popup.root]} dir={direction}
-      {...selectStyleAttributes(popupRootStyle)} style={initialPopupStyle}
+      {...selectStyleAttributes(popupRootStyle)} {...popupPortalAttributes} style={initialPopupStyle}
       onfocusout={handlePopupFocusOut}
       onmouseenter={reservePointerUpdate}
       {@attach popupStyle.attach}

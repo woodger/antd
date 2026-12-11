@@ -1,7 +1,10 @@
+import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
-import { physicalSelectOption } from '../select-physical';
+import { physicalSelectOption, physicalSelectPopup } from '../select-physical';
 import reference from '../fixtures/ant-design-calendar-prefix-reference.json' with { type: 'json' };
-import { snapshotCalendarPrefix } from '../calendar-prefix-metrics';
+import layoutReference from '../../reference/ant-design-calendar-header-layout-reference.json'
+  with { type: 'json' };
+import { snapshotCalendarHeaderLayout, snapshotCalendarPrefix } from '../calendar-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 test.beforeEach(async ({ page }) => {
@@ -22,19 +25,82 @@ for (const entry of reference.cases) {
         .selectOption(scope);
       await page.mouse.move(10, 890);
 
-      const expected = structuredClone(entry.result[scope]);
-      if (scope !== 'sibling' && entry.wideHeader) {
-        // Native retains the former nowrap; Source 320px stretches to 48px.
-        const source = entry.wideHeader[scope];
-        expected.mode!['height'] = source.mode!['height'];
-        expected.year!.style!['height'] = source.year!.style!['height'];
-        expected.month!.style!['height'] = source.month!.style!['height'];
-      }
-
-      await expect.poll(() => page.evaluate(snapshotCalendarPrefix)).toEqual(expected);
+      await expect.poll(() => page.evaluate(snapshotCalendarPrefix)).toEqual(entry.result[scope]);
     });
   }
 }
+
+/** Updates the fixture's public Calendar width without taking focus from an open editor. */
+function setCalendarWidth(page: Page, width: number) {
+  return page.getByRole('spinbutton', { name: 'Calendar prefix width', exact: true })
+    .evaluate((input: HTMLInputElement, width) => {
+      input.value = String(width);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }, width);
+}
+
+for (const sample of layoutReference.samples) {
+  test(`Themed Calendar header follows React at ${sample.width}/${sample.viewport} ${sample.direction}`,
+    async ({ page }) => {
+      await page.setViewportSize({ width: sample.viewport, height: layoutReference.reference.height });
+      await page.goto('/?fixture=calendar-prefix');
+      await page.getByRole('combobox', { name: 'Calendar prefix sample', exact: true }).selectOption('aliases');
+      if (sample.direction === 'rtl') {
+        await page.getByRole('checkbox', { name: 'RTL Calendar prefix', exact: true }).check();
+      }
+      await setCalendarWidth(page, sample.width);
+
+      await expect.poll(() => page.evaluate(snapshotCalendarHeaderLayout)).toEqual(sample.layout);
+    });
+}
+
+test('A themed Calendar reflows around an open year selector', async ({ page }) => {
+  const aliases = reference.cases.find(entry => entry.sample.id === 'aliases');
+  const wrapped = layoutReference.samples.find(sample =>
+    sample.width === 320 && sample.viewport === 1280 && sample.direction === 'ltr');
+  if (!aliases?.wideHeader || !wrapped) throw new Error('Missing Calendar header measurements');
+
+  await page.goto('/?fixture=calendar-prefix');
+  await page.getByRole('combobox', { name: 'Calendar prefix sample', exact: true }).selectOption('aliases');
+  await setCalendarWidth(page, 400);
+  await expect.poll(() => page.evaluate(snapshotCalendarPrefix)).toEqual(aliases.wideHeader.normal);
+
+  const header = page.locator('.dates-calendar-header');
+  const year = header.locator('.dates-calendar-year-select').getByRole('combobox');
+  await year.click();
+  const popup = physicalSelectPopup(header);
+  const option = physicalSelectOption(popup, { name: '2025', exact: true });
+  const oldYear = await year.elementHandle();
+  const oldOption = await option.elementHandle();
+  const offset = () => popup.evaluate(element => {
+    const header = element.closest('.dates-calendar-header');
+    const select = header?.querySelector('.dates-calendar-year-select > .suite-select');
+    if (!select) throw new Error('Missing year anchor');
+
+    const anchor = select.getBoundingClientRect();
+    const menu = element.getBoundingClientRect();
+    return { x: menu.left - anchor.left, y: menu.top - anchor.bottom };
+  });
+  const before = await offset();
+
+  await setCalendarWidth(page, 320);
+
+  await expect.poll(() => page.evaluate(snapshotCalendarHeaderLayout)).toEqual(wrapped.layout);
+  await expect.poll(async () => {
+    const current = await offset();
+    return Math.max(Math.abs(current.x - before.x), Math.abs(current.y - before.y));
+  }).toBeLessThanOrEqual(.5);
+  await expect(year).toBeFocused();
+  expect(await year.evaluate((node, previous) => node === previous, oldYear)).toBe(true);
+  expect(await option.evaluate((node, previous) => node === previous, oldOption)).toBe(true);
+
+  await option.click();
+
+  await expect(year).toHaveValue('2025');
+  await expect(page.getByLabel('Calendar prefix events', { exact: true })).toHaveText(
+    'panel:2025-09-15T12:34:56.789Z:month|change:2025-09-15T12:34:56.789Z|select:2025-09-15T12:34:56.789Z:year'
+  );
+});
 
 test('Calendar prefix updates retain year focus, selection, cells, ref and timestamp', async ({ page }) => {
   await page.goto('/?fixture=calendar-prefix');

@@ -10,10 +10,14 @@
   import { useForm, useFormField } from '../form/form-context';
   import { getRateKeyValue, getRatePointerValue, getRateStarClass } from './rate.engine';
   import { getRatePrefixCss } from './rate-prefix.engine';
-  import type { RateCharacterInfo, RateProps } from './rate.types';
+  import type {
+    RateCharacterInfo, RateProps, RateStarNode, RateStarNodeProps, RateStarRenderResult
+  } from './rate.types';
+  import type { RenderEmptyContent } from '../types';
   import RenderContent from '../RenderContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import Tooltip from '../tooltip/Tooltip.svelte';
+  import RateStarTooltip from './RateStarTooltip.svelte';
 
   type ListEvent<E extends Event> = E & { currentTarget: HTMLUListElement; };
 
@@ -63,6 +67,7 @@
   });
   const form = useForm();
   let root = $state<HTMLUListElement>();
+  let starElements = $state<Array<HTMLLIElement | undefined>>([]);
   const controlRef = {
     get nativeElement() {
       return root;
@@ -79,6 +84,14 @@
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
+  const characterRenderer = $derived(
+    character != null && typeof character === 'object' && 'render' in character
+      ? character : undefined
+  );
+  const stars = $derived.by(() => {
+    const slots = Array(count).fill(0);
+    return slots.map((_, index) => prepareStar(index));
+  });
   const blurHandlers = $derived({ blocked, onBlur, native: attributes.onfocusout });
   let renderedBlur = untrack(() => blurHandlers);
   const enterHandlers = new WeakMap<KeyboardEvent, (event: ListEvent<KeyboardEvent>) => void>();
@@ -244,6 +257,30 @@
   function handleStarClick(event: MouseEvent | KeyboardEvent, index: number) {
     handleClick(index, event);
   }
+
+  /** Вычисляет символ и результат звезды подряд до обновления списка DOM. */
+  function prepareStar(index: number) {
+    const info: RateCharacterInfo = {
+      index, count, value: shownValue, allowHalf, disabled: Boolean(blocked), focused,
+      prefixCls: `${componentPrefix}-star`, onHover: handleStarHover, onClick: handleStarClick
+    };
+    const symbol = characterRenderer?.render(info);
+    const tooltip = characterRender ? undefined : (tooltips?.[index] ?? undefined);
+    // Keep the native wrapper where the owner has supplied its CSS class or style.
+    const wrapperTooltip = typeof tooltip === 'object'
+      && (tooltip.class !== undefined || tooltip.style !== undefined) ? tooltip : undefined;
+    const original: RateStarNode = {
+      star: {
+        class: getRateStarClass(index, shownValue, allowHalf, focused, componentPrefix),
+        style: wrapperTooltip && index < count - 1
+          ? 'margin-inline-end:var(--ant-margin-xs);' : undefined
+      }
+    };
+    const result = typeof characterRender === 'object' && characterRender
+      ? characterRender.render(original, info) : original;
+
+    return { info, symbol, original, result, tooltip, wrapperTooltip };
+  }
 </script>
 
 <style>
@@ -273,8 +310,9 @@
   @media (prefers-reduced-motion: reduce) { [data-ant-rate-star] > button, [data-ant-rate-first], [data-ant-rate-second] { transition: none; } }
 </style>
 
-{#snippet symbol(info: RateCharacterInfo)}
-  {#if typeof character === 'function'}{@render character(info)}
+{#snippet symbol(info: RateCharacterInfo, content: RenderEmptyContent)}
+  {#if characterRenderer}<RenderContent value={content} />
+  {:else if typeof character === 'function'}{@render character(info)}
   {:else if Array.isArray(character)}<RenderContent value={character} />
   {:else if character !== undefined}{typeof character === 'boolean' ? null : character}
   {:else}<span data-ant-rate-star-icon class={starIconClass} aria-hidden="true"><svg
@@ -297,28 +335,67 @@
   style={inlineStyleText(componentTheme.style, transformFallback, config.rate?.style, style)}
   onfocusin={handleFocusin} onfocusout={handleFocusout}
   onkeydown={handleKeydown} onmouseleave={handleMouseLeave}>
-  {#each Array(count).fill(0) as _, index (index)}
-    {@const info: RateCharacterInfo = { index, count, value: shownValue, allowHalf, disabled: Boolean(blocked), focused, prefixCls: `${componentPrefix}-star`, onHover: handleStarHover, onClick: handleStarClick }}
-    {#snippet star()}
-      <li data-ant-rate-star class={getRateStarClass(index, shownValue, allowHalf, focused, componentPrefix)} style={tooltips && !characterRender && index < count - 1
-          ? 'margin-inline-end:var(--ant-margin-xs);'
-          : undefined}>
-        <button type="button" role="radio" aria-checked={shownValue !== undefined && shownValue > index} aria-posinset={index + 1} aria-setsize={count} aria-label={String(index + 1)} disabled={blocked} tabindex={blocked ? -1 : 0}
-          onmousemove={event => handleHover(index, event)} onclick={event => handleClick(index, event)}
+  {#each stars as prepared, index (index)}
+    {#snippet starNode({ style, ...nodeProps }: RateStarNodeProps)}
+      <li {...nodeProps} data-ant-rate-star bind:this={starElements[index]}
+        style={typeof style === 'string' ? style : inlineStyleText(style) || undefined}>
+        <button
+          type="button"
+          role="radio"
+          aria-checked={shownValue !== undefined && shownValue > index}
+          aria-posinset={index + 1}
+          aria-setsize={count}
+          aria-label={String(index + 1)}
+          disabled={blocked}
+          tabindex={blocked ? -1 : 0}
+          onmousemove={event => handleHover(index, event)}
+          onclick={event => handleClick(index, event)}
           onkeydown={event => handleStarKeydown(index, event)}>
-          <span data-ant-rate-first class={`${componentPrefix}-star-first`} aria-hidden="true">{@render symbol(info)}</span>
-          <span data-ant-rate-second class={`${componentPrefix}-star-second`} aria-hidden="true">{@render symbol(info)}</span>
+          <span data-ant-rate-first class={`${componentPrefix}-star-first`} aria-hidden="true">
+            {@render symbol(prepared.info, prepared.symbol)}
+          </span>
+          <span data-ant-rate-second class={`${componentPrefix}-star-second`} aria-hidden="true">
+            {@render symbol(prepared.info, prepared.symbol)}
+          </span>
         </button>
       </li>
     {/snippet}
-    {#if characterRender}{@render characterRender(star, info)}
-    {:else if tooltips}
-      {@const tooltip = tooltips[index]}
-      <Tooltip {...typeof tooltip === 'object' ? tooltip : { title: tooltip }} style={`display:contents;${typeof tooltip === 'object'
-          ? tooltip.style ?? ''
-          : ''}`}>
+    {#snippet star()}
+      {@render starNode(prepared.original.star)}
+    {/snippet}
+    {#snippet renderResult(result: RateStarRenderResult)}
+      {#if Array.isArray(result)}
+        {#each result as part}
+          {@render renderResult(part)}
+        {/each}
+      {:else if result && typeof result === 'object' && 'wrap' in result}
+        {@const props = { ...prepared.original.star, ...result.star }}
+        {#snippet wrapped()}
+          {@render starNode(props)}
+        {/snippet}
+        {@render result.wrap(wrapped)}
+      {:else if result && typeof result === 'object' && 'star' in result}
+        {@render starNode({ ...prepared.original.star, ...result.star })}
+      {:else if typeof result === 'function'}
+        {@render result()}
+      {:else if typeof result !== 'boolean'}
+        {result}
+      {/if}
+    {/snippet}
+    {#if typeof characterRender === 'function'}
+      {@render characterRender(star, prepared.info)}
+    {:else if prepared.wrapperTooltip}
+      <Tooltip {...prepared.wrapperTooltip}
+        style={`display:contents;${prepared.wrapperTooltip.style ?? ''}`}>
         {@render star()}
       </Tooltip>
-    {:else}{@render star()}{/if}
+    {:else}
+      {@render renderResult(prepared.result)}
+    {/if}
   {/each}
 </ul>
+{#each stars as prepared, index (index)}
+  {#if prepared.tooltip !== undefined && !prepared.wrapperTooltip}
+    <RateStarTooltip anchor={starElements[index]} options={prepared.tooltip} />
+  {/if}
+{/each}

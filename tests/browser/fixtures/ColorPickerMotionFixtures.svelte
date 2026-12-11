@@ -4,7 +4,10 @@
   import { colorPickerMotionCases } from './color-picker-motion-cases';
 
   const query = new URLSearchParams(globalThis.location?.search);
-  let { caseName = query.get('motion') ?? undefined }: { caseName?: string; } = $props();
+  let { caseName = query.get('motion') ?? undefined, customContainer = false }: {
+    caseName?: string;
+    customContainer?: boolean;
+  } = $props();
   const sample = untrack(() => colorPickerMotionCases.find(entry => entry.name === caseName)
     ?? colorPickerMotionCases[0]);
   const motion = sample.motion ?? true;
@@ -37,7 +40,7 @@
       <ColorPicker {open} onOpenChange={changeOpen} destroyOnHidden={sample.destroy}
         defaultValue="#1677ff" panelRender={draftPanel} placement={sample.placement}
         prefixCls={sample.localPrefix} classNames={{ popup: { root: 'motion-audit-popup' } }}
-        getPopupContainer={sample.portal ? getPopupContainer : undefined}>
+        getPopupContainer={sample.portal || customContainer ? getPopupContainer : undefined}>
         <button type="button" data-color-motion-trigger>Toggle palette</button>
       </ColorPicker>
     </div>

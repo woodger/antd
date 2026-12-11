@@ -48,6 +48,7 @@ export interface PopupMeasuredPosition {
   bounds: DOMRect;
   projection?: InlineStyleLayer;
   scaleX?: number;
+  scaleY?: number;
 }
 
 /** Maintains one surface and releases its projection when the portal stops using it. */
@@ -60,6 +61,7 @@ export function createOverlayPortalAlignment(
   // The viewport connection is only created for a mounted popup.
   const view = document.defaultView!;
   let measurePlane: ReturnType<typeof createPopupPortalProjection> | undefined;
+  let planeFit: PopupPortalFit | undefined;
   let appliedProjection: { position: TooltipPosition; style: InlineStyleLayer; } | undefined;
 
   return { getPosition, applyPosition, clearProjection };
@@ -112,12 +114,19 @@ export function createOverlayPortalAlignment(
       return restoreNativePosition();
     }
 
+    const fit = portal.fitPopup;
+    if (appliedProjection && planeFit && planeFit !== fit) {
+      // The old used dimensions no longer own the box after a relative style is removed.
+      clearProjection();
+      bounds = popup.getBoundingClientRect();
+    }
+
     const style = view.getComputedStyle(popup);
     const zoom = readPopupCSSZoom(popup, style, view);
     const scale = readPopupPortalScale(popup, view);
     const transformed = zoom !== 1 || !scale || scale.some(value => value !== 1);
     // Fit-content and relative dimensions resolve in the custom containing block even at scale 1.
-    const fitContainer = portal.fitPopup && target !== document.body
+    const fitContainer = fit && target !== document.body
       && target !== document.documentElement;
     const needsProjection = transformed || fitContainer;
     const scrollers = getPopupScrollers(popup).filter(node =>
@@ -141,9 +150,10 @@ export function createOverlayPortalAlignment(
     const source = isTooltipCorner(options.placement)
       || usesConfiguredTooltipGeometry(options.autoAdjustOverflow, context);
     if (needsProjection && portal.canProject?.() !== false) {
-      measurePlane ??= createPopupPortalProjection(
-        popup, portal.getAuthoredStyle, 'absolute', portal.fitPopup
-      );
+      if (!measurePlane || planeFit !== fit) {
+        measurePlane = createPopupPortalProjection(popup, portal.getAuthoredStyle, 'absolute', fit);
+        planeFit = fit;
+      }
       const plane = measurePlane(style, zoom, calculate, !transformed);
       if (plane) {
         const coords = { left: plane.bounds.x, top: plane.bounds.y };
@@ -151,7 +161,8 @@ export function createOverlayPortalAlignment(
           position: getTooltipAlignedPosition(plane.alignment, coords, options.placement, context),
           bounds: plane.bounds,
           projection: plane.projection,
-          scaleX: plane.scaleX
+          scaleX: plane.scaleX,
+          scaleY: plane.scaleY
         };
       }
       if (portal.hideUnmeasurable) {

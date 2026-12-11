@@ -7,8 +7,11 @@
   import { dropdownSemantics, isDropdownClick, toDropdownMenuItems } from './dropdown.engine';
   import type { MenuClickInfo } from '../menu/menu.types';
 
-  let { menu, context, semantics, nativeElement = $bindable(), id, label, labelReference, labelledby }: {
-    menu: DropdownMenuProps;
+  // A live renderer can release the origin while its old bindings still read the menu props.
+  let {
+    menu = {}, context, semantics, nativeElement = $bindable(), id, label, labelReference, labelledby
+  }: {
+    menu?: DropdownMenuProps;
     context: DropdownMenuContext;
     semantics: ReturnType<typeof dropdownSemantics>;
     nativeElement?: HTMLUListElement;
@@ -36,7 +39,6 @@
   });
 </script>
 
-<Menu {...menuProps} items={entries} {id} tabindex={menu.tabindex ?? -1} onClick={click}
-  classNames={semantics.classNames} styles={semantics.styles}
-  bind:nativeElement aria-label={accessibleLabel}
-  aria-labelledby={accessibleReference} />
+{#if menu.items}<Menu {...menuProps} items={entries} {id} tabindex={menu.tabindex ?? -1}
+  onClick={click} classNames={semantics.classNames} styles={semantics.styles}
+  bind:nativeElement aria-label={accessibleLabel} aria-labelledby={accessibleReference} />{/if}

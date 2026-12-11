@@ -1,11 +1,14 @@
 import type { Page } from '@playwright/test';
+import type { TooltipProps } from '@woodger/antd';
 
 export const lifecycleProfiles = [
   'expanded-closed', 'expanded-open', 'ellipsis-off', 'title-off', 'fits', 'collapsible',
-  'pending-focus', 'controlled-open'
+  'pending-focus', 'controlled-open', 'release-default', 'release-rejected-request',
+  'release-pending-focus'
 ] as const;
 
 export type LifecycleProfile = (typeof lifecycleProfiles)[number];
+export type LifecycleEvent = [boolean] | ['settled', boolean];
 
 export const lifecycleText = 'The configuration remains available when the description is expanded.';
 
@@ -18,9 +21,27 @@ export function lifecycleExpansion(profile: LifecycleProfile): true | 'collapsib
   return undefined;
 }
 
+/** Supplies identical visibility inputs to the React and Svelte fixtures. */
+export function lifecycleTooltipVisibility(profile: LifecycleProfile, changed: boolean): Pick<
+  TooltipProps, 'open' | 'defaultOpen' | 'trigger' | 'focusDelay'
+> {
+  switch (profile) {
+    case 'release-default':
+      return { trigger: 'click', defaultOpen: true, open: changed ? undefined : true };
+    case 'release-rejected-request':
+      return { trigger: 'click', open: changed ? false : undefined };
+    case 'release-pending-focus':
+      return { trigger: 'focus', focusDelay: 0.18, defaultOpen: true, open: changed ? undefined : false };
+    case 'pending-focus':
+      return { trigger: 'focus', focusDelay: 0.18, open: undefined };
+    default:
+      return { trigger: 'click', open: profile === 'controlled-open' ? true : undefined };
+  }
+}
+
 /** Measures real popup visibility, retained authored content, and the latest callback values. */
-async function snapshot(page: Page) {
-  await page.clock.runFor(250);
+async function snapshot(page: Page, duration: number) {
+  await page.clock.runFor(duration);
   return page.evaluate(() => {
     const popup = document.querySelector('[role="tooltip"]');
     const draft = popup?.querySelector<HTMLInputElement>('#tooltip-draft');
@@ -29,7 +50,7 @@ async function snapshot(page: Page) {
       visible: Boolean(popup?.getClientRects().length),
       retained: Boolean(draft),
       draft: draft?.value ?? null,
-      events: JSON.parse(output?.textContent ?? '[]') as [boolean, ...unknown[]][]
+      events: JSON.parse(output?.textContent ?? '[]') as LifecycleEvent[]
     };
   });
 }
@@ -49,13 +70,43 @@ export async function observeTypographyTooltipLifecycle(page: Page, profile: Lif
   let observedEvents = 0;
 
   /** Reads changes from the current action, after measurement and trigger delays. */
-  async function record(action: string) {
-    const state = await snapshot(page);
+  async function record(action: string, duration = 250) {
+    const state = await snapshot(page, duration);
     frames[action] = { ...state, events: state.events.slice(observedEvents) };
     observedEvents = state.events.length;
   }
 
   await record('initial');
+  if (profile === 'release-pending-focus') {
+    await field.focus();
+    await toggle.dispatchEvent('click');
+    await record('released-before-focus-delay', 60);
+    await record('after-focus-delay');
+    return frames;
+  }
+
+  if (profile === 'release-default' || profile === 'release-rejected-request') {
+    const rejectRequest = profile === 'release-rejected-request';
+    if (rejectRequest) {
+      await field.dispatchEvent('click');
+      await record('open');
+    }
+
+    await draft.fill('Edited popup draft');
+    if (rejectRequest) {
+      await toggle.dispatchEvent('click');
+      await record('controlled-closed');
+      await field.dispatchEvent('click');
+      await record('rejected-open-request');
+    }
+
+    await toggle.dispatchEvent('click');
+    await record('released');
+    await field.dispatchEvent('click');
+    await record('reopened');
+    return frames;
+  }
+
   if (profile === 'pending-focus') {
     await page.evaluate(() => {
       document.getElementById('lifecycle-text')?.focus();

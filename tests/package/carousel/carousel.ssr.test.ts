@@ -2,6 +2,10 @@ import { createRawSnippet } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { Carousel, type CarouselProps, type CarouselItem } from '@woodger/antd';
+import { carouselArrowSlides } from '../../browser/carousel/carousel-arrow-renderer-driver';
+import { carouselDotSlides } from '../../browser/carousel/carousel-dots-renderer-driver';
+import arrowSource from '../../reference/ant-design-carousel-arrow-renderer-reference.json';
+import source from '../../reference/ant-design-carousel-dots-renderer-reference.json';
 import CarouselFixture from './CarouselFixture.svelte';
 
 describe('Carousel public package', () => {
@@ -32,6 +36,72 @@ describe('Carousel public package', () => {
     expect(body).toContain('color:red;color:green');
     expect(body).toContain('Custom next');
     expect(body).toContain('data-custom-dots="yes"');
+  });
+
+  it.each(arrowSource.ssr)('matches source arrow props and presence with mode=$mode', sample => {
+    const calls: unknown[] = [];
+    const children = sample.mode === 'single' ? carouselArrowSlides.slice(0, 1) : carouselArrowSlides;
+    const initialSlide = sample.mode === 'last' || sample.mode === 'omit' ? 2 : 0;
+    const { body } = render(Carousel, { props: {
+      children, initialSlide, arrows: sample.mode !== 'hidden', infinite: false, dots: false,
+      slidesPerRow: 2, slidesToShow: 2, slidesToScroll: 2,
+      prevArrow: { attributes: { id: 'server-arrow-prev', type: 'button' }, children: 'Back' },
+      nextArrow: { render({ currentSlide, slideCount, onClick }) {
+        const navigable = Boolean(onClick);
+        calls.push([currentSlide, slideCount, navigable]);
+        if (sample.mode === 'omit' && !navigable) {
+          return null;
+        }
+
+        return { tag: 'a', attributes: { id: 'server-arrow-next', href: '#next' }, children: 'Forward' };
+      } }
+    } });
+    const arrows = Array.from(body.matchAll(/<(button|a)\b[^>]*id="server-arrow-(prev|next)"/g),
+      match => [match[1], match[2]]);
+
+    expect(calls).toEqual(sample.calls);
+    expect(arrows).toEqual(sample.arrows);
+  });
+
+  it('keeps the authored SVG element and its geometry with Slick navigation props', () => {
+    const path = createRawSnippet(() => ({ render: () => '<path d="M0 0L4 4"></path>' }));
+    const { body } = render(Carousel, { props: {
+      children: carouselArrowSlides, arrows: true, nextArrow: {
+        tag: 'svg', attributes: { viewBox: '0 0 8 8', 'aria-label': 'Next page', class: 'author' },
+        children: path
+      }
+    } });
+
+    expect(body).toMatch(/<svg[^>]+viewBox="0 0 8 8"[^>]+class="slick-arrow slick-next"/);
+    expect(body).toContain('<path d="M0 0L4 4"></path>');
+  });
+
+  it.each(source.ssr)('matches source dot render order and presence with mode=$mode', sample => {
+    const calls: unknown[] = [];
+    const children = sample.mode === 'single' ? carouselDotSlides.slice(0, 1) : carouselDotSlides;
+    const { body } = render(Carousel, { props: {
+      children, dots: sample.mode !== false, infinite: false, slidesToShow: 2, slidesToScroll: 2,
+      customPaging: { render(index) {
+        calls.push(['paging', index]);
+        return { attributes: { 'data-page': index }, children: index + 1 };
+      } },
+      appendDots: { render(dots) {
+        const input = dots.map(dot => {
+          const paging = dot.paging;
+          const label = typeof paging === 'object' ? paging.children : undefined;
+          return [dot.index, dot.active, label];
+        });
+        calls.push(['append', input]);
+        return { tag: 'ol', items: dots.slice().reverse().filter(dot => dot.index !== 1),
+          attributes: { id: 'rendered-carousel-dots', class: 'authored-list' } };
+      } }
+    } });
+    const pages = Array.from(body.matchAll(/data-page="([0-9]+)"/g), match => Number(match[1]));
+
+    expect(calls).toEqual(sample.calls);
+    expect(pages).toEqual(sample.pages);
+    expect(body.includes('id="rendered-carousel-dots"')).toBe(sample.mode === true);
+    expect(body).not.toContain('authored-list');
   });
 
   it('groups rows before creating clones and preserves a short terminal row', () => {

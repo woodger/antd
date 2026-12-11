@@ -1,5 +1,9 @@
 import { test, expect } from '../test';
 import type { Page } from '@playwright/test';
+import interruption from '../../reference/ant-design-carousel-interruption-observation.json'
+  with { type: 'json' };
+import focusRelease from '../../reference/ant-design-carousel-focus-release-observation.json'
+  with { type: 'json' };
 
 const carousel = (page: Page) => page.locator('#carousel-under-test');
 const output = (page: Page, label: string) => page.getByLabel(label, { exact: true });
@@ -314,6 +318,38 @@ test('Carousel publishes interrupted afterChange before accepting a later comple
   await expect(output(page, 'Carousel events')).toHaveText('before:0:1|before:1:2|after:1|after:2');
 });
 
+test('Carousel completes commands issued in the same task in selection order', async ({ page }) => {
+  await pausedFixture(page);
+  await output(page, 'Carousel speed').fill(String(interruption.reference.speed));
+  await page.clock.runFor(800);
+  await button(page, 'Clear Carousel events').click();
+
+  const next = carousel(page).locator('.slick-next');
+  const expected = interruption.separate;
+
+  /** Compares the visible position and notifications for each accepted command. */
+  async function expectFrame(frame: typeof expected.afterTwo) {
+    await expect(output(page, 'Carousel current')).toHaveText(frame.current);
+    await expect(output(page, 'Carousel events')).toHaveText(frame.events.join('|'));
+  }
+
+  await next.evaluate((button: HTMLButtonElement) => {
+    button.click();
+    button.click();
+  });
+  await page.clock.runFor(32);
+  await expectFrame(expected.afterTwo);
+
+  await next.evaluate((button: HTMLButtonElement) => button.click());
+  await page.clock.runFor(32);
+  await expectFrame(expected.afterThree);
+
+  await page.clock.runFor(interruption.reference.speed - 50);
+  await expectFrame(expected.afterThree);
+  await page.clock.runFor(150);
+  await expectFrame(expected.settled);
+});
+
 test('Carousel renders fade on a single overlaid slide and preserves source styles', async ({ page }) => {
   await output(page, 'Carousel fade').check();
   await output(page, 'Carousel show').fill('3');
@@ -483,6 +519,33 @@ test('Carousel pauses on a focused slide and resumes after native blur', async (
   await page.clock.runFor(1050);
 
   await expect(output(page, 'Carousel current')).toHaveText('1');
+});
+
+test('Carousel releases the focus pause on blur after pauseOnFocus is disabled', async ({ page }) => {
+  await pausedFixture(page);
+  await output(page, 'Carousel pause hover').uncheck();
+  const pauseOnFocus = output(page, 'Carousel pause focus');
+  await pauseOnFocus.check();
+  await output(page, 'Carousel autoplay').check();
+
+  const expected = focusRelease.frames;
+  const playing = output(page, 'Carousel playing');
+  const slide = carousel(page).locator('.slick-slide[data-index="0"]');
+  await expect(playing).toHaveText(expected.initial.autoplaying);
+  await slide.focus();
+  await expect(playing).toHaveText(expected.focused.autoplaying);
+
+  await pauseOnFocus.evaluate((input: HTMLInputElement) => input.click());
+  await expect(pauseOnFocus).not.toBeChecked();
+  await expect(slide).toBeFocused();
+  await expect(playing).toHaveText(expected.disabled.autoplaying);
+
+  await button(page, 'Carousel next ref').focus();
+  await expect(playing).toHaveText(expected.blurred.autoplaying);
+  await page.clock.runFor(focusRelease.reference.autoplaySpeed + 50);
+
+  await expect(output(page, 'Carousel current')).toHaveText(String(expected.advanced.currentSlide));
+  await expect(playing).toHaveText(expected.advanced.autoplaying);
 });
 
 test('Carousel can pause autoplay on the dot container independently of track hover', async ({ page }) => {

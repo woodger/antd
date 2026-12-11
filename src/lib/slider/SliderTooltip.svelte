@@ -4,19 +4,28 @@
   import { onDestroy } from 'svelte';
   import { on } from 'svelte/events';
   import { useConfig } from '../config-provider/config-context';
+  import { isContentRenderer } from '../render-content.engine';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
-  import { getTooltipActions, getTooltipDelay, hasTooltipContent } from '../tooltip/tooltip.engine';
+  import { hasPopupBodyOverride } from '../popup/popup-surface.engine';
+  import { usePopupTriggerListeners } from '../popup/popup-trigger-events.model.svelte';
+  import {
+    getTooltipContent, getTooltipDelay, hasTooltipContent, resolveTooltipActions
+  } from '../tooltip/tooltip.engine';
   import type { SliderTooltipConfig, TooltipContent, TooltipPlacement } from '../tooltip/tooltip.types';
   import TooltipPopup from '../tooltip/TooltipPopup.svelte';
   import { observeSliderHandle, sliderHandleContains } from './slider-handle.dom';
+  import { createSliderTooltipEvents, type SliderTooltipHosts } from './slider-tooltip-events.dom';
 
   let {
     options,
+    hosts,
     anchor,
     trigger,
+    sliderRoot,
     ownerClassName,
     title,
     requestTitle = title,
+    ownerDisabled = false,
     open,
     placement,
     listenToInput = false,
@@ -25,11 +34,14 @@
     onAnchorHoverChange
   }: {
     options?: SliderTooltipConfig | false;
+    hosts: SliderTooltipHosts;
     anchor?: HTMLDivElement;
     trigger?: HTMLInputElement;
+    sliderRoot?: HTMLDivElement;
     ownerClassName: string;
     title: TooltipContent;
     requestTitle?: TooltipContent;
+    ownerDisabled?: boolean;
     open: boolean;
     placement: TooltipPlacement;
     listenToInput?: boolean;
@@ -40,16 +52,30 @@
 
   const config = useConfig();
   const tooltip = $derived(options === false ? undefined : options);
+  const overlay = $derived(ownerDisabled ? undefined : tooltip?.overlay);
+  const contentSource = $derived(getTooltipContent(title, overlay));
+  const content = $derived(isContentRenderer(contentSource) ? contentSource.render() : contentSource);
+  const requestSource = $derived(getTooltipContent(requestTitle, overlay));
+  const formatterEnabled = $derived(tooltip?.formatter !== null);
+  const panelOpen = $derived(open && formatterEnabled);
+  const contentAvailable = $derived(hasTooltipContent(contentSource)
+    || panelOpen && hasPopupBodyOverride(tooltip));
+  const readTriggerListeners = usePopupTriggerListeners(() =>
+    listenToInput ? tooltip : undefined
+  );
   // Upstream Slider supplies the provider as the primary Tooltip getter.
   const popupContainer = $derived(tooltip?.getPopupContainer || config.getPopupContainer);
+  const tooltipPrefix = $derived(config.getPrefixCls('tooltip', tooltip?.prefixCls));
   const tooltipTrigger = $derived(tooltip?.trigger ?? config.tooltip?.trigger ?? 'hover');
-  const actions = $derived(getTooltipActions(tooltipTrigger, tooltip?.showAction, tooltip?.hideAction));
+  const { actions, overrides: actionOverrides } = $derived(
+    resolveTooltipActions(tooltipTrigger, tooltip)
+  );
   const enterDelay = $derived(tooltip?.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1);
   const leaveDelay = $derived(tooltip?.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1);
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
   const delegated = $derived(tooltip?.onOpenChange !== undefined || tooltip?.trigger !== undefined
-    || tooltip?.showAction !== undefined || tooltip?.hideAction !== undefined);
-  const visible = $derived(open && !tooltip?.disabled);
+    || actionOverrides);
+  const visible = $derived(panelOpen && !tooltip?.disabled);
   let anchorPoint = $state.raw<PopupPoint>();
   let lastInput: HTMLInputElement | undefined;
   let pending: ReturnType<typeof setTimeout> | undefined;
@@ -70,7 +96,7 @@
     if (!input || !listenToInput) {
       return;
     }
-    return connectInput(input, onAnchorHoverChange);
+    return connectInput(input, onAnchorHoverChange, sliderRoot);
   });
 
   onDestroy(() => {
@@ -89,22 +115,26 @@
       return undefined;
     }
 
-    const current = open;
+    const current = panelOpen;
     const delay = getTooltipDelay(tooltip?.blurDelay, 0);
 
     return { current, delay };
   }
 
   function notify(next: boolean, current: boolean) {
-    if (!active || !trigger?.isConnected || next === current || !hasTooltipContent(requestTitle)) {
+    if (!active || !trigger?.isConnected || next === current || !hasTooltipContent(requestSource)) {
       return;
     }
     const callback = tooltip?.onOpenChange;
-    callback?.(next);
+    if (callback) {
+      const { refreshAfterOwnerUpdate } = hosts;
+      callback(next);
+      refreshAfterOwnerUpdate();
+    }
   }
 
   // A delayed request stays queued across changes to the listener and visibility owner.
-  function request(next: boolean, delay = 0, current = open) {
+  function request(next: boolean, delay = 0, current = panelOpen) {
     cancelRequest();
     if (delay === 0) {
       notify(next, current);
@@ -113,12 +143,19 @@
 
     pending = setTimeout(() => {
       pending = undefined;
-      notify(next, open);
+      notify(next, panelOpen);
     }, delay);
   }
 
   // Active range tooltips belong to the hidden upstream handle, so they skip these listeners.
-  function connectInput(input: HTMLInputElement, anchorHover?: (hovered: boolean) => void) {
+  function connectInput(
+    input: HTMLInputElement,
+    anchorHover: ((hovered: boolean) => void) | undefined,
+    root: HTMLDivElement | undefined
+  ) {
+    const events = createSliderTooltipEvents(
+      input, () => anchor, readTriggerListeners, Boolean(anchorHover), hosts.refreshAfterOwnerUpdate
+    );
     let connected = true;
     let touched = false;
     let hoveredAnchor = false;
@@ -263,27 +300,47 @@
       else if (!visible && actions.show.has('touch')) request(true);
     }
 
+    function trackMouse(event: MouseEvent) {
+      const measured = event.isTrusted && !input.disabled && !touched ? hoveredAnchor : undefined;
+      const notify = events.prepareTrackHover(event, measured);
+      finishMouseHover(event);
+      notify?.();
+    }
+
+    function handleMouse(event: MouseEvent, next: boolean) {
+      const notify = events.prepareHover(event, next);
+      hover(next ? getPopupEventPoint(event) : undefined, next);
+      notify?.();
+    }
+
     const capture = { capture: true };
     const disconnect = anchorHover ? [
       on(input, 'pointerenter', enterAnchorPointer, capture),
       on(input, 'pointermove', moveAnchorPointer, capture),
       on(input, 'pointerleave', leaveAnchorPointer, capture),
       on(input, 'pointercancel', leaveAnchorPointer, capture),
-      on(input, 'mouseenter', finishMouseHover, capture),
-      on(input, 'mousemove', finishMouseHover, capture),
-      on(input, 'mouseleave', finishMouseHover, capture)
+      on(input, 'mouseenter', trackMouse, capture),
+      on(input, 'mousemove', trackMouse, capture),
+      on(input, 'mouseleave', trackMouse, capture)
     ] : [
       on(input, 'pointerenter', event => hover(getPopupEventPoint(event), true), capture),
-      on(input, 'mouseenter', event => hover(getPopupEventPoint(event), true), capture),
+      on(input, 'mouseenter', event => handleMouse(event, true), capture),
       on(input, 'pointerleave', () => hover(undefined, false), capture),
-      on(input, 'mouseleave', () => hover(undefined, false), capture)
+      on(input, 'mouseleave', event => handleMouse(event, false), capture)
     ];
+    const pressScope = root ?? input;
     disconnect.push(
-      on(input, 'focus', focus, capture),
-      on(input, 'blur', blur, capture),
-      on(input, 'click', click, capture),
-      on(input, 'contextmenu', contextMenu, capture),
-      on(input, 'touchstart', touch, { ...capture, passive: true })
+      on(pressScope, 'pointerdown', events.rememberPress, capture),
+      on(pressScope, 'pointercancel', events.cancelPress, capture),
+      on(input, 'focus', events.forward<FocusEvent>(callback => callback.onFocus, focus), capture),
+      on(input, 'blur', events.forward(callback => callback.onBlur, blur), capture),
+      on(input, 'mousedown', events.forward(callback => callback.onMouseDown, undefined, events.fromPress),
+        capture),
+      on(input, 'click', events.forward(callback => callback.onClick, click, events.fromPress), capture),
+      on(input, 'contextmenu', events.forward(callback => callback.onContextMenu, contextMenu,
+        events.fromPress), capture),
+      on(input, 'touchstart', events.forward(callback => callback.onTouchStart, touch, events.fromContact),
+        { ...capture, passive: true })
     );
 
     return () => {
@@ -312,8 +369,11 @@
   }
 </script>
 
-<TooltipPopup {title} {open} {anchor} describe={trigger} {trigger} {placement}
+<TooltipPopup title={content} open={panelOpen} {contentAvailable}
+  observeContainerInputs={hosts.observeInputs} registerContainerRefresh={hosts.register}
+  {anchor} describe={formatterEnabled ? trigger : undefined} {trigger} {placement}
   {ownerClassName} alignPoint={tooltip?.alignPoint} {anchorPoint}
+  outsideEvents={delegated ? 'mouse' : undefined}
   arrow={options === false ? false : tooltip?.arrow}
   color={tooltip?.color} prefixCls={tooltip?.prefixCls} openClassName={tooltip?.openClassName}
   fresh={tooltip?.fresh} id={tooltip?.id} disabled={tooltip?.disabled}
@@ -322,7 +382,8 @@
   onPopupAlign={tooltip?.onPopupAlign} destroyOnHidden={tooltip?.destroyOnHidden}
   autoAdjustOverflow={tooltip?.autoAdjustOverflow}
   getPopupContainer={popupContainer}
-  semanticProps={{ ...tooltip, title, open, placement, trigger: tooltipTrigger,
+  semanticProps={{ ...tooltip, title, open: panelOpen,
+    placement, prefixCls: tooltipPrefix, trigger: tooltipTrigger,
     arrow: options === false ? false : tooltip?.arrow,
     mouseEnterDelay: enterDelay, mouseLeaveDelay: leaveDelay }}
   onViewportChange={clickToHide ? () => request(false) : undefined}

@@ -15,9 +15,11 @@ TimePicker selects a time. A nested panel inherits its owner layer. [Owner layer
 ```
 
 Value, open, and pickerValue are controlled through props and callbacks.
-Without value or open, use defaultValue and defaultOpen. An empty value stays
-empty. The panel starts at the current day with zero time. DefaultOpenValue
-sets the panel and the OK candidate and leaves input and onCalendarChange
+DefaultValue and defaultOpen supply initial state. Releasing a controlled value
+starts an empty local selection in single, range, and multiple modes.
+Releasing `open` closes the panel and settles the draft according to `needConfirm`.
+An empty value stays empty. The panel starts at the current day with zero time.
+DefaultOpenValue sets the panel and the OK candidate and leaves input and onCalendarChange
 untouched until selection. DefaultPickerValue sets panel time on open.
 `pickerValue` is independent of `value`. Passing `null` as `pickerValue` or
 `defaultPickerValue` uses the same panel date as omitting that option.
@@ -84,10 +86,28 @@ an empty info object. Complete clear gives `onChange(null, null)` and
 that initiated clearing, including when `onChange` removes the editor.
 [Clear callback measurements](../../../tests/reference/ant-design-picker-clear-owner-observation.json) · [Double-click measurements](../../../tests/browser/fixtures/ant-design-time-column-double-click-observation.json)
 
-On outside dismissal, `onBlur` precedes the close request. With
+A lazy preset runs without a receiver on hover and again on selection.
+It is evaluated even when `previewValue={false}`.
+[Preset evaluation measurements](../../../tests/reference/ant-design-picker-preset-value-reference.json)
+
+If `onCalendarChange` replaces the format or handlers, Now and presets
+use the original `onChange` and format and check the current time restrictions.
+[Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json) ·
+[Now callback measurements](../../../tests/reference/ant-design-picker-current-time-owner-reference.json)
+
+Invalid adapter values are passed to the formatter for the draft and its
+calendar callback. They do not become a confirmed time.
+[Invalid value measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
+
+When an outside press blurs the editor, `onBlur` precedes the close request. With
 `needConfirm={false}`, closing submits the last parsed draft. Returning
 focus before the next frame or holding `open={true}` keeps the draft open.
-[Outside close behavior](date-picker.md#focus-callbacks)
+The clock panel and its owned popups share the picker's focus boundary.
+[Outside press and focus behavior](date-picker.md#focus-callbacks)
+
+Disabling an open time editor uses the same confirmation and text preservation
+rules. TimeRangePicker shares the range focus and close order.
+[Disabled range endpoints](range-picker.md)
 
 PreviewValue='hover' temporarily displays the hovered time, including
 disabled units, without callbacks. False disables preview. ChangeOnScroll
@@ -131,11 +151,16 @@ Prefix, suffixIcon, and allowClear.clearIcon accept text, numbers, snippets,
 and nested readonly arrays. TimeRangePicker uses the shared RangePicker
 separator settings. [RangePicker separator](range-picker.md)
 
-CellRender, panelRender, and renderExtraFooter accept Svelte snippets.
-`renderExtraFooter(mode)`
-receives the current panel mode, which is `time` for the standard time panel.
+`cellRender`, `panelRender`, and `renderExtraFooter` accept
+Snippets and descriptors with a `render` method. The cell
+renderer receives a number or `am` or `pm` and the unit in
+`info.subType`. The panel receives the full layout Snippet.
+Its footer receives the current
+panel mode, which is `time` for the standard time panel.
 The same argument is passed when the open panel is rendered on the server.
-A snippet may omit the parameter.
+A renderer may omit the parameter. Both forms also work in TimeRangePicker.
+[Cell renderer contract](date-picker.md#cell-rendering) ·
+[Panel and extra footer contract](date-picker.md#panel-and-footer-renderers) ·
 [Footer mode measurements](../../../tests/reference/ant-design-time-picker-footer-observation.json)
 
 Preset labels in TimePicker and TimeRangePicker accept text, numbers,
@@ -223,8 +248,26 @@ and calls `onChange(null, null)`. [Multiple selection](./date-picker.md#multiple
 Date and time pickers share `popupAlign`, `builtinPlacements`, and
 `transitionName`. TimePicker and TimeRangePicker use the custom container for
 sizing, placement, and built-in slides. A panel taller than the viewport can
-scroll with the page in the default document portal.
-[Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion)
+scroll with the page in the default document portal. Changing a time draft in
+the open panel runs the configured container getter again. When the owner
+keeps the picker open after a close request, the getter runs after the owner
+callback. The panel follows the new host and the time editors retain their
+values. Native OK retains an already focused editor.
+[Panel placement](./date-picker.md#panel-placement) · [Popup motion](./date-picker.md#popup-motion) ·
+[Container lookup](./date-picker.md#popup-container) ·
+[Dismissal comparison](../../../tests/reference/ant-design-picker-dismiss-host-observation.json)
+
+The panel reaches the resolved host before footer attachments run. If the
+host changes during closing, the old footer cleans up in its previous host
+and the next opening mounts a new footer. Closing in the same host preserves
+the footer draft.
+[Closing comparison](../../../tests/reference/ant-design-picker-leave-host-observation.json)
+
+Once the panel has closed, editor focus and declined open requests run a new
+lookup. The same host retains the footer draft. A new host discards the hidden
+panel, and the next accepted opening mounts a fresh footer. TimeRangePicker
+keeps focus on the endpoint chosen by the user.
+[Reopening comparison](../../../tests/reference/ant-design-picker-reopen-host-observation.json)
 
 Labels and time formats come from the ConfigProvider.locale dictionary.
 [Locale setup](../themes.md#interface-language)

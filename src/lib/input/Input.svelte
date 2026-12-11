@@ -99,9 +99,12 @@
   const field = useFormField(() => controlRef);
   const itemStatus = useFormItemStatusContext();
   const feedback = useFormFeedback();
-  const initialDefault = untrack(() => defaultValue);
-  const fieldValue = createInputValue(() => value, () => providedValue, next => { value = next; });
-  let useDefault = $state(true);
+  const fieldValue = createInputValue(
+    () => value,
+    () => providedValue,
+    next => { value = next; },
+    untrack(() => defaultValue)
+  );
   let focused = $state(false);
   let composing = false;
   let keyLock = false;
@@ -110,7 +113,7 @@
   let numberResetValue = $state<string>();
   const passwordTimers = new Set<ReturnType<typeof setTimeout>>();
 
-  let text = $derived(String(fieldValue.current ?? (useDefault ? initialDefault : '') ?? ''));
+  let text = $derived(String(fieldValue.current ?? ''));
   let nativeType = $derived(type?.toLowerCase());
   let explicitResetValue = $derived(attributes.defaultvalue);
   let blurState = untrack(captureBlurState);
@@ -298,7 +301,6 @@
       : undefined;
     const change = notifyChange ? inputChangeEvent(event, element, next) : undefined;
 
-    useDefault = false;
     fieldValue.update(next);
 
     notifyValue?.(next);
@@ -326,7 +328,6 @@
     const notifyValue = onValueChange;
     const notifyChange = onChange;
     const notifyClear = onClear;
-    useDefault = false;
     fieldValue.update('');
 
     const wasMounted = alive;

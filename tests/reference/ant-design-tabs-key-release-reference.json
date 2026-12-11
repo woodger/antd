@@ -1,0 +1,310 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "rcTabs": "1.13.0",
+    "viewport": {
+      "width": 1000,
+      "height": 740
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "profiles": {
+    "initial": {
+      "initial": {
+        "tab": "Gamma",
+        "panel": "Panel Gamma",
+        "ownerKey": "gamma",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "release",
+          "tab": "Gamma",
+          "panel": "Panel Gamma",
+          "ownerKey": null,
+          "events": []
+        },
+        {
+          "action": "Gamma",
+          "tab": "Gamma",
+          "panel": "Panel Gamma",
+          "ownerKey": null,
+          "events": []
+        },
+        {
+          "action": "Beta",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": null,
+          "events": [
+            "beta"
+          ]
+        }
+      ]
+    },
+    "initial-default": {
+      "initial": {
+        "tab": "Gamma",
+        "panel": "Panel Gamma",
+        "ownerKey": "gamma",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Alpha",
+          "tab": "Gamma",
+          "panel": "Panel Gamma",
+          "ownerKey": "gamma",
+          "events": [
+            "alpha"
+          ]
+        },
+        {
+          "action": "release",
+          "tab": "Gamma",
+          "panel": "Panel Gamma",
+          "ownerKey": null,
+          "events": [
+            "alpha"
+          ]
+        },
+        {
+          "action": "Gamma",
+          "tab": "Gamma",
+          "panel": "Panel Gamma",
+          "ownerKey": null,
+          "events": [
+            "alpha"
+          ]
+        },
+        {
+          "action": "Beta",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": null,
+          "events": [
+            "alpha",
+            "beta"
+          ]
+        }
+      ]
+    },
+    "updated": {
+      "initial": {
+        "tab": "Gamma",
+        "panel": "Panel Gamma",
+        "ownerKey": "gamma",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "own-beta",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": "beta",
+          "events": []
+        },
+        {
+          "action": "Gamma",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": "beta",
+          "events": [
+            "gamma"
+          ]
+        },
+        {
+          "action": "release",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": null,
+          "events": [
+            "gamma"
+          ]
+        },
+        {
+          "action": "Gamma",
+          "tab": "Gamma",
+          "panel": "Panel Gamma",
+          "ownerKey": null,
+          "events": [
+            "gamma",
+            "gamma"
+          ]
+        }
+      ]
+    },
+    "claim": {
+      "initial": {
+        "tab": "Alpha",
+        "panel": "Panel Alpha",
+        "ownerKey": null,
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "Beta",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": null,
+          "events": [
+            "beta"
+          ]
+        },
+        {
+          "action": "own-gamma",
+          "tab": "Gamma",
+          "panel": "Panel Gamma",
+          "ownerKey": "gamma",
+          "events": [
+            "beta"
+          ]
+        },
+        {
+          "action": "release",
+          "tab": "Gamma",
+          "panel": "Panel Gamma",
+          "ownerKey": null,
+          "events": [
+            "beta"
+          ]
+        },
+        {
+          "action": "Alpha",
+          "tab": "Alpha",
+          "panel": "Panel Alpha",
+          "ownerKey": null,
+          "events": [
+            "beta",
+            "alpha"
+          ]
+        }
+      ]
+    },
+    "settled-reorder": {
+      "initial": {
+        "tab": "Gamma",
+        "panel": "Panel Gamma",
+        "ownerKey": "gamma",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "own-beta",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": "beta",
+          "events": []
+        },
+        {
+          "action": "reorder",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": "beta",
+          "events": []
+        },
+        {
+          "action": "release",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": null,
+          "events": []
+        }
+      ]
+    },
+    "release-with-reorder": {
+      "initial": {
+        "tab": "Gamma",
+        "panel": "Panel Gamma",
+        "ownerKey": "gamma",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "own-beta",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": "beta",
+          "events": []
+        },
+        {
+          "action": "release-reorder",
+          "tab": "Alpha",
+          "panel": "Panel Alpha",
+          "ownerKey": null,
+          "events": []
+        },
+        {
+          "action": "Beta",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": null,
+          "events": [
+            "beta"
+          ]
+        }
+      ]
+    },
+    "release-with-removal": {
+      "initial": {
+        "tab": "Alpha",
+        "panel": "Panel Alpha",
+        "ownerKey": "alpha",
+        "events": []
+      },
+      "frames": [
+        {
+          "action": "own-gamma",
+          "tab": "Gamma",
+          "panel": "Panel Gamma",
+          "ownerKey": "gamma",
+          "events": []
+        },
+        {
+          "action": "release-remove",
+          "tab": "Beta",
+          "panel": "Panel Beta",
+          "ownerKey": null,
+          "events": []
+        },
+        {
+          "action": "Alpha",
+          "tab": "Alpha",
+          "panel": "Panel Alpha",
+          "ownerKey": null,
+          "events": [
+            "alpha"
+          ]
+        }
+      ]
+    }
+  }
+}

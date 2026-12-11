@@ -67,7 +67,8 @@ export function createBackTopRuntime(
         if (!active) {
           return;
         }
-        const state = metrics(options.getTarget());
+        const { getTarget } = options;
+        const state = metrics(getTarget());
         publish(visible, backTopProgress(state.top, state.height, state.client));
       });
     }
@@ -95,7 +96,8 @@ export function createBackTopRuntime(
       target?.removeEventListener('scroll', scheduleScroll);
       view.removeEventListener('resize', scheduleResize);
       options = next;
-      target = options.getTarget();
+      const { getTarget } = next;
+      target = getTarget();
       target?.addEventListener('scroll', scheduleScroll, { passive: true });
       if (options.showProgress)
         view.addEventListener('resize', scheduleResize);
@@ -105,7 +107,8 @@ export function createBackTopRuntime(
       if (!active || !options) {
         return;
       }
-      const container = options.getTarget();
+      const { getTarget } = options;
+      const container = getTarget();
       if (!container) {
         return;
       }

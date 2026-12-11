@@ -48,22 +48,30 @@ function parseTimeRangeFormat(text: string, format: string, boundary: Dayjs): Da
   return timePickerSameValue(value, parsed) ? value : null;
 }
 
-// Introduction only time inherits the date and mode Dayjs edited boundary.
+// Tries each format separately. Clock-only input inherits the edited endpoint's date and mode.
 export function parseTimeRangeInput(
   text: string,
   locale: string,
   formats: readonly DatePickerFormat[],
   currentBoundary: Dayjs | null
 ): Dayjs | null {
-  const stringFormats = formats.filter((format): format is string => typeof format === 'string');
-  if (!currentBoundary?.isValid()) {
-    return parseDayjsInput(locale, text, stringFormats);
+  // Parses time on the endpoint's calendar day to account for local clock transitions.
+  const parseFormat = currentBoundary?.isValid()
+    ? (input: string, format: string) => parseTimeRangeFormat(input, format, currentBoundary)
+    : undefined;
+
+  for (const format of formats) {
+    if (typeof format !== 'string') {
+      continue;
+    }
+
+    const parsed = parseDayjsInput(locale, text, [format], parseFormat);
+    if (parsed) {
+      return parsed;
+    }
   }
 
-  // Uses the original order of formats, setting the date only during the analysis of time.
-  const parseFormat = (input: string, format: string) =>
-    parseTimeRangeFormat(input, format, currentBoundary);
-  return parseDayjsInput(locale, text, stringFormats, parseFormat);
+  return null;
 }
 
 // Sets defaultOpenValue of the selected field in profile TimePicker. The solitary value refers to
@@ -112,7 +120,7 @@ export function createTimeRangePickerEngine<DateType extends object>(
       }
 
       const parsed = adapter.locale.parse(locale, text, [format]);
-      if (!parsed) {
+      if (!parsed || !fields.isValidate(parsed)) {
         continue;
       }
       if (!isTimeOnlyFormat(format)) {

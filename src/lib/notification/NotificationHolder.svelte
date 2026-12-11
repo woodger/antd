@@ -37,6 +37,7 @@
   let anchor = $state<HTMLSpanElement>();
   let surface = $state<HTMLDivElement>();
   let notices = $derived(runtime.notices);
+  let hasNotices = $derived(notices.length > 0);
   const slots: readonly NotificationSemanticName[] = [
     'list', 'listContent', 'root', 'wrapper', 'icon', 'section', 'title',
     'description', 'actions', 'close', 'progress'
@@ -64,7 +65,13 @@
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   const container = createNoticeContainer(
     () => anchor,
-    () => ({ getContainer: options.getContainer, getPopupContainer: config.getPopupContainer }),
+    () => ({
+      owner: runtime,
+      hasNotices,
+      getContainer: options.getContainer,
+      getPopupContainer: config.getPopupContainer,
+      commandRevision: runtime.commandRevision
+    }),
     () => ({ node: surface, onVisible: runtime.setVisible }),
     () => rootLayers
   );
@@ -147,14 +154,15 @@
 
 <span bind:this={anchor} class="ant-notification-anchor" aria-hidden="true" {@attach connectHost}></span>
 {#key notification}
-  {#if notices.length}
+  {@render container.hydrationMarker?.()}
+  {#if hasNotices && container.ready}
     {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`notification-prefix:${componentPrefix}:${rootPrefix}`} />{/if}
     {#key container.key}
       <div bind:this={surface}
         data-ant-notification-prefix={componentPrefix} data-ant-notification-root-prefix={rootPrefix}
         popover="manual" {id} dir={rtl ? 'rtl' : 'ltr'}
         class={['ant-notification-surface ant-notification-css-var', componentTheme.className, className]}
-        style={untrack(() => rootStyle)} {@attach connectRootStyle}>
+        style={untrack(() => rootStyle)} {...container.portalAttributes} {@attach connectRootStyle}>
         {#each notificationPlacements as placement}
           {@const items = notices.filter(notice => notice.placement === placement)}
           {#if items.length}

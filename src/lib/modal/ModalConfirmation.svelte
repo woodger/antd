@@ -4,6 +4,7 @@
   import RenderContent from '../RenderContent.svelte';
   import Modal from './Modal.svelte';
   import ModalActionButton from './ModalActionButton.svelte';
+  import ModalComputedFooter, { isModalFooterRenderer } from './ModalComputedFooter.svelte';
   import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
   import { statusIcons } from '../icon/status-icons';
   import { provideConfig, useConfig, type ConfigContext } from '../config-provider/config-context';
@@ -63,6 +64,8 @@
     return target === undefined ? 'ok' : target;
   });
   const visible = $derived(confirmation.open);
+  // Modal передаёт отмену через onCancel, а видимость обновляет контроллер подтверждения.
+  const keepOwnerVisibility = () => {};
   let body = $state<HTMLDivElement>();
   let panel = $state<HTMLDialogElement>();
   let previousAutofocus = untrack(() => autofocusButton);
@@ -183,9 +186,13 @@
   {/if}
 {/snippet}
 
+{#snippet footerButtons()}
+  {@render CancelBtn()}{@render OkBtn()}
+{/snippet}
+
 {#snippet defaultFooter()}
   <div class={`${componentPrefix}-confirm-btns`}>
-    {@render CancelBtn()}{@render OkBtn()}
+    {@render footerButtons()}
   </div>
 {/snippet}
 
@@ -223,6 +230,11 @@
       {@render defaultFooter()}
     {:else if typeof options.footer === 'function'}
       {@render options.footer(defaultFooter, { OkBtn, CancelBtn })}
+    {:else if isModalFooterRenderer(options.footer)}
+      <div class={`${componentPrefix}-confirm-btns`}>
+        <ModalComputedFooter renderer={options.footer} original={footerButtons}
+          buttons={{ OkBtn, CancelBtn }} retain={!visible && !options.forceRender} />
+      </div>
     {:else}
       <RenderContent value={options.footer} />
     {/if}
@@ -231,7 +243,7 @@
 
 <Modal
   prefixCls={componentPrefix}
-  open={confirmation.open}
+  bind:open={() => confirmation.open, keepOwnerVisibility}
   title={options.title}
   width={options.width || 416}
   height={options.height}
@@ -243,7 +255,7 @@
   {mask}
   focusable={options.focusable}
   scrollLock={options.scrollLock}
-  forceRender={options.forceRender}
+  forceRender={options.forceRender ?? (isModalFooterRenderer(options.footer) ? false : undefined)}
   destroyOnHidden={options.destroyOnHidden}
   transitionName={options.transitionName}
   maskTransitionName={options.maskTransitionName}

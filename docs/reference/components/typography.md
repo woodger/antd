@@ -75,6 +75,20 @@ independently. `focusDelay` and `blurDelay` are independent of the mouse
 delays. The Tooltip reference covers their precedence, touch fallback, and
 outside dismissal. [Tooltip](tooltip.md#tooltip)
 
+Canceling an outside touch suppresses the hint's close request.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
+
+When click is a hide action, pressing the inline mask sends one close
+request for a standalone hint. `maskClosable=false` blocks that dismissal.
+A focus-only hint waits for blur when an outside press leaves focus on the
+text. An inline mask shares the text's native focus boundary.
+[React comparison](../../../tests/reference/ant-design-typography-tooltip-mask-reference.json)
+
+A local `focus` trigger closes when focus moves from the text into its
+tooltip. With `trigger: ['hover', 'focus']`, blur and pointer leave close
+independently, and touchstart toggles the hint through the hover action.
+[Focus and hover comparison](../../../tests/reference/ant-design-typography-tooltip-focus-reference.json)
+
 Copy and edit tooltips inherit the same configuration. Copying, the
 success title, and entering edit mode retain their normal behavior.
 The ellipsis tooltip also accepts `destroyOnHidden`. Closing removes its
@@ -94,6 +108,17 @@ the delay elapses.
 Native CSS ellipsis first needs a hover measurement. JavaScript ellipsis
 is measured independently of the Tooltip trigger.
 [Lifecycle comparison](../../../tests/reference/ant-design-typography-tooltip-lifecycle-observation.json)
+
+Removing `ellipsis.tooltip.open` resets visibility to closed and retains
+prepared content according to `destroyOnHidden`. A pending focus request
+still waits for `focusDelay`. `afterOpenChange` follows actual visibility
+changes. React 6.6.8 also reports `afterOpenChange(false)` when an already
+hidden tooltip returns to uncontrolled mode after a rejected open request
+or before a pending focus request.
+[Visibility and callback traces](../../../tests/reference/ant-design-typography-tooltip-lifecycle-observation.json)
+
+The native trigger callbacks in `ellipsis.tooltip` receive the text
+element as `currentTarget`. [Trigger event rules](./tooltip.md#trigger-events)
 
 `ellipsis.tooltip.onPopupClick` receives clicks that bubble to the separate
 ellipsis tooltip. [Popup click rules](./tooltip.md#popup-clicks)
@@ -147,12 +172,67 @@ React portal to the body. It supports the 12 shared placements,
 `getPopupContainer`, `getTooltipContainer`, color, local popup
 `prefixCls` and `openClassName`, and semantic styles. The container
 getters follow Tooltip precedence. Callbacks receive the resolved trigger,
-delays, and the owner's input `open` value. Configuration updates preserve
-popup DOM, input, selection, and focus. The ellipsis tooltip uses the nearest
+delays, placement table, container, and the owner's input `open` value.
+`classNames` and `styles` receive the authored `title` and `overlay`
+separately and can run before the popup opens, including during SSR.
+Provider callbacks also run for the rendered edit and copy buttons.
+The popup uses the resolved overlay content and keeps its lazy mount.
+[Semantic callback comparison](../../../tests/reference/ant-design-typography-tooltip-semantics.json)
+
+A click or context-menu request can remove the text or disable ellipsis inside
+`onOpenChange`. The initiating event still reaches its authored `onClick` or
+`onContextMenu` afterward. [React measurements](../../../tests/reference/ant-design-typography-tooltip-owner-reference.json)
+
+A prepared ellipsis tooltip follows container changes made in `onOpenChange`
+even when the owner keeps its visibility fixed. A first rejected request can
+also pick up a changed DOM marker when the internal visibility state changes.
+This includes an open popup, a hidden popup prepared by `forceRender` and a
+popup retained after closing. The first container lookup occurs on opening or
+when `forceRender` prepares content.
+
+The popup moves with its draft and selection. A focused field keeps focus
+while its former container stays mounted.
+[React measurements](../../../tests/reference/ant-design-typography-tooltip-request-host-observation.json) ·
+[Browser comparison](../../../tests/browser/typography/typography-tooltip-request-host.spec.ts)
+
+Configuration updates preserve popup DOM, input, selection, and focus.
+The ellipsis tooltip uses the nearest
 `Tooltip.UniqueProvider`. `ellipsis.tooltip.unique=false` keeps its own
 panel. Tooltip also defines the animation and lifecycle, the limits of
 `fresh` for opaque Snippets, and the behavior with CSS transforms and
 scroll containers. [Tooltip contract](tooltip.md#shared-tooltip-for-multiple-triggers)
+
+A separate Typography tooltip with a configured container uses upstream
+placement within that container's scroll and clip bounds, including CSS
+transforms and `zoom`. The placement applies without `onPopupAlign`.
+Position updates preserve the open popup, draft, selection, and focus.
+[React measurements](../../../tests/reference/ant-design-typography-portal-geometry-reference.json)
+· [Browser comparison](../../../tests/browser/popup/overlay-portal-geometry.spec.ts)
+
+`ellipsis.tooltip.getPopupClassNameFromAlign` adds classes using the
+Tooltip alignment result. [Alignment classes](tooltip.md#classes-from-alignment)
+
+`ellipsis.tooltip.stretch` measures the truncated element.
+[Sizing rules](tooltip.md#size-from-the-trigger)
+
+`ellipsis.tooltip.popupPlacement` and `popupAlign` override the ellipsis
+tooltip's placement and alignment. [Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
+
+`ellipsis.tooltip.popupClassName` and `popupStyle` replace the popup root layers.
+[Root override rules](tooltip.md#direct-popup-root-overrides)
+
+`ellipsis.tooltip.popup` supplies a direct replacement for the tooltip body.
+The ellipsis Tooltip still opens according to text truncation. [Direct popup body](tooltip.md#direct-popup-body)
+
+`ellipsis.tooltip.popupMotion` configures the phases of the ellipsis tooltip.
+[Direct popup motion](tooltip.md#direct-popup-motion)
+
+`ellipsis.tooltip.autoDestroy` controls whether the standalone tooltip body
+is released on close. [Direct popup disposal](tooltip.md#direct-popup-disposal)
+
+`ellipsis.tooltip.uniqueContainerClassName` and `uniqueContainerStyle`
+configure the background inside `Tooltip.UniqueProvider`.
+[Shared background overrides](tooltip.md#direct-shared-background-overrides)
 
 Upstream Ellipsis memoization overlooks prefix and semantic style changes.
 Inside a nested provider, copy and edit buttons can retain old classes and lose their

@@ -11,8 +11,8 @@
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
-  import { useOverlayMotion } from '../popup/overlay-motion.svelte';
-  import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements } from '../popup/popup-position.engine';
+  import { getPopupMotionStyle, useOverlayMotion } from '../popup/overlay-motion.svelte';
+  import { getPopupArrowStyle, getPopupPlacement } from '../popup/popup-position.engine';
   import type { TooltipPosition } from './tooltip.engine';
   import { getTooltipColor } from './tooltip-color.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
@@ -28,14 +28,26 @@
   } from './tooltip.dom';
   import {
     getTooltipArrow,
+    getTooltipDefaultPlacements,
     getTooltipDelay,
     getTooltipPlacementConfig,
     hasTooltipContent,
     isTooltipCorner
   } from './tooltip.engine';
   import {
-    connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
+    connectPopup, isNativeOutsidePress, isPopupFocusWithin, watchPortaledPopupLeave,
+    type PopupConnection
   } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import PopupMask from '../popup/PopupMask.svelte';
+  import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
+  import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
+  import {
+    capturePopupBodyOverride, resolvePopupAlignmentOverrides, resolvePopupAutoDestroy
+  } from '../popup/popup-surface.engine';
+  import { usePopupBodyOverride } from '../popup/popup-surface.model.svelte';
+  import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import { watchPopupViewport } from '../popup/popup-geometry.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import type { TooltipPopupProps } from './tooltip-popup.types';
@@ -58,6 +70,7 @@
     zIndex,
     zIndexLayer,
     anchor,
+    portalAnchor,
     describe,
     trigger,
     alignPoint,
@@ -71,8 +84,10 @@
     autoAdjustOverflow = true,
     getPopupContainer,
     semanticProps,
+    preparedSemantics,
     ownerClassName,
     sourceAnchor = false,
+    sourcePortalGeometry = false,
     unique,
     outsideEvents,
     onDismiss,
@@ -100,10 +115,15 @@
   const layer = $derived(zIndexLayer ?? localLayer);
   provideZIndex(() => layer.contextZIndex);
   let popup = $state<HTMLSpanElement>();
+  let mounted = $state(false);
+  usePopupClick(() => popup, () => semanticProps?.onPopupClick);
   let connection: PopupConnection | undefined;
   let actualPlacement = $state(untrack(() => placement));
   let actualPosition = $state.raw<TooltipPosition>();
-  let resolvedAlign = $derived(align ?? semanticProps?.align);
+  const surfaceOptions = $derived(grouped ? group?.surfaceOverrides : semanticProps);
+  const popupAlignment = $derived(resolvePopupAlignmentOverrides(
+    surfaceOptions, align ?? semanticProps?.align
+  ));
   let configuredPlacements = $derived(builtinPlacements ?? semanticProps?.builtinPlacements);
   let configuredContainer = $derived(
     getPopupContainer || semanticProps?.getTooltipContainer || config.getPopupContainer
@@ -112,76 +132,93 @@
   let container = $derived(configuredContainer
     || (sourceAnchor ? defaultTooltipContainer : undefined));
   let alignCallback = $derived(onPopupAlign ?? semanticProps?.onPopupAlign);
+  const classResolver = $derived(semanticProps?.getPopupClassNameFromAlign);
   const pointAlignment = $derived(Boolean((alignPoint ?? semanticProps?.alignPoint) && !grouped));
-  let explicitGeometry = $derived(Boolean(resolvedAlign || configuredPlacements));
-  let customPosition = $derived(pointAlignment || explicitGeometry || Boolean(alignCallback));
+  let explicitGeometry = $derived(Boolean(
+    popupAlignment.direct || popupAlignment.align || configuredPlacements
+  ));
+  const hasAlignmentCallback = $derived(Boolean(alignCallback || classResolver));
+  let customPosition = $derived(pointAlignment || explicitGeometry || hasAlignmentCallback);
   let arrowConfig = $derived(getTooltipArrow(arrow, config.tooltip?.arrow));
-  let sourceGeometry = $derived(sourceAnchor || Boolean(config.tooltip) || typeof arrow === 'object'
-    || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment);
-  let sourcePlacement = $derived(sourceGeometry || Boolean(alignCallback));
-  let destroy = $derived(destroyOnHidden ?? semanticProps?.destroyOnHidden ?? false);
+  const sourcePortal = $derived(sourcePortalGeometry && !grouped && Boolean(configuredContainer));
+  let sourceGeometry = $derived(
+    sourceAnchor || sourcePortal || Boolean(config.tooltip) || typeof arrow === 'object'
+    || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment
+  );
+  const destroyFromOwner = $derived(destroyOnHidden ?? semanticProps?.destroyOnHidden ?? false);
+  const destroy = $derived(grouped
+    ? destroyFromOwner : resolvePopupAutoDestroy(semanticProps, destroyFromOwner));
   let localClassNames = $derived(ownerClassName
     ? { root: ownerClassName } : semanticProps?.classNames);
-  let callbackProps = $derived.by<TooltipSemanticProps>(() => {
-    const source = getTooltipPlacementConfig(arrowConfig, designTokens.state.token);
-    const placements = getPopupPlacements(
-      source.pointAtCenter ?? false,
-      source.arrowWidth,
-      source.offset,
-      source.radius,
-      autoAdjustOverflow
-    );
-    for (const align of Object.values(placements)) align.htmlRegion = 'visibleFirst';
-    return {
-      ...(semanticProps ?? {
-        title,
-        open: rawOpen,
-        placement,
-        arrow,
-        color,
-        prefixCls,
-        openClassName,
-        destroyOnHidden,
-        alignPoint,
-        align,
-        builtinPlacements,
-        onPopupAlign,
-        id: providedId,
-        disabled,
-        forceRender,
-        zIndex
-      }),
-      ...(ownerClassName ? { classNames: localClassNames } : {}),
-      trigger: semanticProps?.trigger || config.tooltip?.trigger
-        || (config.tooltip ? 'hover' : ['hover', 'focus']),
-      mouseEnterDelay: semanticProps?.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1,
-      mouseLeaveDelay: semanticProps?.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1,
-      getPopupContainer: configuredContainer,
-      destroyOnHidden: destroy,
-      builtinPlacements: configuredPlacements || placements
-    };
+  const resolvedPlacements = $derived(preparedSemantics?.builtinPlacements || configuredPlacements
+    || getTooltipDefaultPlacements(
+      getTooltipPlacementConfig(arrowConfig, designTokens.state.token), autoAdjustOverflow
+    ));
+  let callbackProps = $derived<TooltipSemanticProps>({
+    ...(semanticProps ?? {
+      title,
+      open: rawOpen,
+      placement,
+      arrow,
+      color,
+      prefixCls,
+      openClassName,
+      destroyOnHidden,
+      alignPoint,
+      align,
+      builtinPlacements,
+      onPopupAlign,
+      id: providedId,
+      disabled,
+      forceRender,
+      zIndex
+    }),
+    ...(ownerClassName ? { classNames: localClassNames } : {}),
+    trigger: semanticProps?.trigger || config.tooltip?.trigger
+      || (config.tooltip ? 'hover' : ['hover', 'focus']),
+    mouseEnterDelay: semanticProps?.mouseEnterDelay ?? config.tooltip?.mouseEnterDelay ?? 0.1,
+    mouseLeaveDelay: semanticProps?.mouseLeaveDelay ?? config.tooltip?.mouseLeaveDelay ?? 0.1,
+    getPopupContainer: configuredContainer,
+    destroyOnHidden: destroyFromOwner,
+    builtinPlacements: resolvedPlacements
+  });
+  const alignmentClass = usePopupAlignmentClass(() => classResolver, () => {
+    const name = popupAlignment.placementName;
+    return name === null ? undefined : resolvedPlacements[name ?? placement];
   });
   let classPlacement = $derived.by(() => {
+    if (classResolver) {
+      return getPopupPlacement(resolvedPlacements, alignmentClass.alignment, pointAlignment);
+    }
     if (!customPosition) {
       return open ? actualPlacement : placement;
     }
     const align = actualPosition?.sourceAlign;
     return align
-      ? getPopupPlacement(callbackProps.builtinPlacements, align, pointAlignment) : undefined;
+      ? getPopupPlacement(resolvedPlacements, align, pointAlignment) : undefined;
   });
   let arrowPositionStyle = $derived(customPosition && actualPosition ? getPopupArrowStyle({
     align: actualPosition.sourceAlign,
     arrowX: actualPosition.arrowX,
     arrowY: actualPosition.arrowY
   }) : '');
-  let semantics = $derived(getOverlaySemantics(
+  let semantics = $derived(preparedSemantics ?? getOverlaySemantics(
     config.tooltip,
     localClassNames,
     semanticProps?.styles,
     callbackProps
   ));
   let colorInfo = $derived(getTooltipColor(color, prefix));
-  let rootClasses = $derived([
+  // Trigger overrides replace the authored root even when the supplied value is empty.
+  const hasClassOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupClassName'));
+  const hasStyleOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupStyle'));
+  const stretch = usePopupStretch(
+    () => grouped ? undefined : semanticProps?.stretch,
+    () => hasStyleOverride ? surfaceOptions?.popupStyle : semantics.styles.root,
+    () => popupStyle.refresh()
+  );
+  let sourcePlacement = $derived(sourceGeometry || hasAlignmentCallback || stretch.enabled);
+  let rootClasses = $derived(hasClassOverride ? [prefix, surfaceOptions?.popupClassName] : [
     prefix,
     'ant-tooltip-css-var',
     componentTheme.className,
@@ -191,12 +228,12 @@
     config.tooltip?.class,
     semantics.classNames.root
   ]);
-  let rootLayers = $derived([
+  let rootBaseLayers = $derived([
     componentTheme.style,
     layer.style,
-    colorInfo.arrowStyle,
-    inlineStyleText(semantics.styles.root) || undefined
+    hasStyleOverride ? undefined : colorInfo.arrowStyle
   ]);
+  let rootLayers = $derived([...rootBaseLayers, stretch.style]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
     inlineStyleText(semantics.styles.container) || undefined,
@@ -204,21 +241,42 @@
   ]);
   const arrowStyle = $derived(inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined);
   let refresh = $derived(fresh ?? semanticProps?.fresh ?? false);
+  let available = $derived(contentAvailable ?? hasTooltipContent(title));
+  const visible = $derived(open && available);
+  const motion = useOverlayMotion(() => popup, () => ({
+    visible,
+    forceRender: force,
+    enabled: designTokens.state.token.motion !== false,
+    defaultName: semanticProps ? `${config.getPrefixCls()}-zoom-big-fast` : undefined,
+    customName: semanticProps?.motion?.motionName,
+    surface: semanticProps,
+    hiddenClassName: `${prefix}-hidden`,
+    destroyOnHidden: destroy,
+    preparePosition: () => connection?.align(),
+    afterOpenChange: settleVisibility
+  }));
+  const bodyOverride = usePopupBodyOverride(
+    () => grouped ? undefined : surfaceOptions,
+    () => mounted,
+    () => !grouped && (visible || force && motion.renderContent)
+  );
   let payload = $derived({
     id: resolvedId,
     title,
+    body: bodyOverride.current,
     layers: containerLayers,
     classes: [`${prefix}-container`, semantics.classNames.container],
     customColor: colorInfo.overlayStyle.length > 0
   });
-  let cached = $state.raw(untrack(() => ({ ...payload, title: captureRenderContent(title) })));
+  let cached = $state.raw(untrack(capturePayload));
   let rendered = $derived(open || refresh ? payload : cached);
   let id = $derived(rendered.id);
   const initialContainerStyle = untrack(() => serializeInlineStyleLayers(rendered.layers));
   const initialStyle = untrack(() => rootStyle);
-  const popupStyle = createOverlayStyle(() => rootLayers);
-  let available = $derived(contentAvailable ?? hasTooltipContent(title));
-  const visible = $derived(open && available);
+  const popupStyle = createOverlayStyle(() => [
+    ...rootBaseLayers,
+    stretch.withPhase(getPopupMotionStyle(motion.style, layer.zIndex))
+  ]);
   const owner: TooltipUniqueOwner | undefined = context && {
     view: {
       kind: 'tooltip',
@@ -244,40 +302,53 @@
         return sourceGeometry
           ? getTooltipPlacementConfig(arrowConfig, designTokens.state.token) : undefined;
       },
-      get sourceAlign() { return explicitGeometry ? resolvedAlign ?? {} : undefined; },
-      get placements() { return callbackProps.builtinPlacements; },
+      get placementName() { return popupAlignment.placementName; },
+      get sourceAlign() { return explicitGeometry ? popupAlignment.align ?? {} : undefined; },
+      get placements() { return resolvedPlacements; },
+      get classFromAlignment() { return classResolver; },
+      get surfaceOverrides() { return semanticProps; },
       get gap() {
         return designTokens.enabled || isTooltipCorner(placement) || sourceGeometry
           ? designTokens.state.token.marginXXS : undefined;
       },
-      get motion() { return designTokens.state.token.motion; },
+      get motion() { return designTokens.state.token.motion !== false; },
       get defaultMotionName() { return `${config.getPrefixCls()}-zoom-big-fast`; },
       get motionName() { return semanticProps?.motion?.motionName; },
       get outsideEvents() { return outsideEvents; },
+      outsidePointerPress: isNativeOutsidePress,
+      get mask() { return semanticProps?.mask; },
+      get maskMotion() { return semanticProps?.maskMotion; },
+      get zIndex() { return layer.zIndex; },
       onDismiss: reason => onDismiss(reason),
       onHoverChange: next => onHoverChange?.(next)
     },
     context,
     isOpen: () => Boolean(grouped && visible && anchor?.isConnected)
   };
-  const motion = useOverlayMotion(() => popup, () => ({
-    visible,
-    forceRender: force,
-    enabled: designTokens.state.token.motion,
-    defaultName: semanticProps ? `${config.getPrefixCls()}-zoom-big-fast` : undefined,
-    customName: semanticProps?.motion?.motionName,
-    afterOpenChange: settleVisibility
-  }));
   const presented = $derived(visible || motion.leaving);
-  let mounted = $state(false);
-  let renderContent = $derived(!destroy || mounted && (force || visible || motion.retained));
+  let renderContent = $derived(
+    motion.renderContent && (!destroy || mounted && (force || visible || motion.retained))
+  );
   let initialized = false;
   const portal = createPopupContainer(() => ({
     open: !grouped && (force || presented),
-    reference: anchor,
+    reference: portalAnchor ?? anchor,
     getPopupContainer: grouped ? undefined : container,
     themeStyle: rootStyle
-  }));
+  }), () => {
+    for (const key of Object.keys(props) as (keyof TooltipPopupProps)[]) {
+      if (key !== 'anchorPoint') void props[key];
+    }
+    props.observeContainerInputs?.();
+  }, () => anchorPoint);
+  const popupPortalAttributes = portal.prepareAttributes();
+
+  $effect(() => props.registerContainerRefresh?.(refreshContainerAfterOwnerUpdate));
+
+  /** Перепроверяет хост отдельной подсказки после обновления разметки владельца. */
+  function refreshContainerAfterOwnerUpdate() {
+    if (!grouped && configuredContainer) portal.refreshAfterOwnerUpdate();
+  }
 
   onMount(() => { mounted = true; });
   onDestroy(() => { if (owner) group?.release(owner); });
@@ -299,14 +370,26 @@
 
   $effect.pre(() => {
     // The first forced render receives the current payload. Later updates while hidden use fresh.
+    if (!mounted && bodyOverride.current) {
+      return;
+    }
     if (open || refresh || force && !initialized) {
-      cached = { ...payload, title: captureRenderContent(title) };
+      cached = capturePayload();
     }
     if (open || force) {
       initialized = true;
     }
     else if (destroy) initialized = false;
   });
+
+  function capturePayload() {
+    const current = payload;
+    return {
+      ...current,
+      title: captureRenderContent(current.title),
+      body: capturePopupBodyOverride(current.body)
+    };
+  }
 
   function containerStyle(node: HTMLElement) {
     const update = connectInlineStyle(node);
@@ -322,6 +405,12 @@
       if (grouped && owner) group?.surfaceFor(owner)?.forceAlign();
       else if (open && available) connection?.forceAlign();
     });
+  }
+
+  /** Проверяет настроенный хост после обновления владельца отдельной панели. */
+  export function notifyContainerOwner(callback: () => void, includeRetained = false) {
+    if (!grouped && configuredContainer) portal.notifyOwner(callback, includeRetained);
+    else callback();
   }
 
   function settleVisibility(next: boolean) {
@@ -357,9 +446,13 @@
       return;
     }
 
+    const view = surface.ownerDocument.defaultView;
+    const portalFit = view && createPopupPortalFit(surface, view);
     const disconnect = untrack(() => connectPopup(surface, reference, {
       trigger: source,
       get interactive() { return visible; },
+      stretch,
+      get maxWidth() { return stretch.hasAuthorMaxWidth ? false : undefined; },
       pauseAlignment: () => motion.pauseAlignment,
       get placement() { return placement; },
       get alignPoint() { return pointAlignment; },
@@ -369,7 +462,8 @@
         return sourcePlacement
           ? getTooltipPlacementConfig(arrowConfig, designTokens.state.token) : undefined;
       },
-      get sourceAlign() { return customPosition ? resolvedAlign ?? {} : undefined; },
+      get placementName() { return popupAlignment.placementName; },
+      get sourceAlign() { return customPosition ? popupAlignment.align ?? {} : undefined; },
       get builtinPlacements() { return configuredPlacements; },
       get onAlign() {
         return customPosition ? (position: TooltipPosition) => {
@@ -387,16 +481,23 @@
       gap: () => untrack(() => designTokens.enabled || isTooltipCorner(placement) || sourcePlacement
         ? (arrowConfig.show ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
-      get outsideEvents() { return outsideEvents; },
+      get outsideEvents() { return semanticProps?.mask ? 'mouse' : outsideEvents; },
+      get outsidePointerPress() { return semanticProps?.mask ? undefined : isNativeOutsidePress; },
+      get mask() { return semanticProps?.mask; },
+      get maskClosable() { return semanticProps?.maskClosable; },
       onDismiss: reason => onDismiss(reason),
       isRelatedTarget: target => isPopupFocusWithin(surface, target),
       portalAlignment: {
         getTarget: () => configuredContainer ? portal.getTarget() : undefined,
-        getAuthoredStyle: () => rootStyle
+        getAuthoredStyle: () => rootStyle,
+        get fitPopup() { return stretch.fitsPortal ? portalFit ?? undefined : undefined; }
       },
       applyPosition: popupStyle.position,
-      onPlacement: (next) => {
+      onPlacement: (next, position) => {
         actualPlacement = next;
+        alignmentClass.update(position.sourceAlign ?? {
+          ...resolvedPlacements[placement], points: resolvedPlacements[next]?.points
+        });
       }
     }));
     connection = disconnect;
@@ -448,15 +549,21 @@
 </style>
 
 {#if prefixCss && (!grouped || group?.owner === owner)}<ThemeScopeStyle css={prefixCss}
-  scope={`tooltip-prefix:${prefix}`} />{/if}{#if !grouped}<!-- svelte-ignore
+  scope={`tooltip-prefix:${prefix}`} />{/if}{#if !grouped}
+{#if semanticProps?.mask && renderContent}
+  <PopupMask open={visible} {prefix} {popup} container={portal.getTarget()} zIndex={layer.zIndex}
+    forceRender={force} motion={semanticProps.maskMotion} motionEnabled={designTokens.state.token.motion} />
+{/if}<!-- svelte-ignore
   a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions
   (The popup observes clicks bubbling from its content.) --><span
-  bind:this={popup} {id} role="tooltip" popover="manual" hidden dir={config.direction}
+  {...popupPortalAttributes} bind:this={popup} {id} role="tooltip" popover="manual"
+  hidden dir={config.direction}
   inert={motion.leaving || undefined}
   data-ant-tooltip="" data-ant-placement={classPlacement} data-ant-overlay-motion={motion.zoom}
   data-ant-tooltip-inline={!container || undefined} class={[
     rootClasses,
     classPlacement && `${prefix}-placement-${classPlacement}`,
+    alignmentClass.className,
     motion.className
   ]} style={initialStyle}
   {@attach popupStyle.attach} {@attach portal}
@@ -468,14 +575,16 @@
         && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
         onHoverChange?.(false);
       }
-    }} onclick={semanticProps?.onPopupClick}
+    }} onclick={notifyPopupClick}
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={arrowStyle} aria-hidden="true"></span>{/if}
-  <span data-ant-tooltip-container="" class={rendered.classes}
+  {#if rendered.body}{#if bodyOverride.ready && renderContent}<PopupContentContext>
+    <RenderContent value={rendered.body.content} />
+  </PopupContentContext>{/if}{:else}<span data-ant-tooltip-container="" class={rendered.classes}
     data-ant-overlay-color={rendered.customColor || undefined}
     style={initialContainerStyle} {@attach containerStyle}
     tabindex="-1">{#if renderContent}<PopupContentContext>
       <RenderContent value={rendered.title} />
-    </PopupContentContext>{/if}</span>
+    </PopupContentContext>{/if}</span>{/if}
 </span>{/if}

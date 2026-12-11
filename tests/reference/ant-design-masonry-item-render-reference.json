@@ -1,0 +1,776 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 760
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "ssr": {
+    "calls": [],
+    "view": {
+      "zeroHeight": true,
+      "cells": 0,
+      "hasComputedContent": false
+    }
+  },
+  "browser": {
+    "frames": [
+      {
+        "phase": "measured",
+        "cells": [
+          {
+            "text": "base Editor 0:0",
+            "position": [
+              0,
+              0
+            ],
+            "size": [
+              174,
+              64
+            ]
+          },
+          {
+            "text": "base Side 1:1 badge0",
+            "position": [
+              186,
+              0
+            ],
+            "size": [
+              174,
+              20
+            ]
+          },
+          {
+            "text": "base Tail 2:0",
+            "position": [
+              0,
+              72
+            ],
+            "size": [
+              174,
+              20
+            ]
+          },
+          {
+            "text": "0",
+            "position": [
+              186,
+              28
+            ],
+            "size": [
+              174,
+              20
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              186,
+              56
+            ],
+            "size": [
+              174,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              186,
+              64
+            ],
+            "size": [
+              174,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              186,
+              72
+            ],
+            "size": [
+              174,
+              0
+            ]
+          }
+        ],
+        "draft": {
+          "value": "Initial draft",
+          "selection": [
+            13,
+            13,
+            "forward"
+          ],
+          "focused": false
+        },
+        "trace": {
+          "calls": [
+            [
+              "base",
+              "number",
+              "0",
+              "editor",
+              0,
+              0,
+              999,
+              "absent",
+              true
+            ],
+            [
+              "base",
+              "bigint",
+              "9007199254740993",
+              "side",
+              1,
+              0,
+              null,
+              "null",
+              true
+            ],
+            [
+              "base",
+              "string",
+              "tail",
+              "tail",
+              2,
+              0,
+              null,
+              "undefined",
+              true
+            ],
+            [
+              "base",
+              "bigint",
+              "9007199254740993",
+              "side",
+              1,
+              1,
+              null,
+              "null",
+              true
+            ]
+          ],
+          "layouts": [
+            [
+              [
+                "number",
+                "0",
+                0,
+                "editor"
+              ],
+              [
+                "bigint",
+                "9007199254740993",
+                1,
+                "side"
+              ],
+              [
+                "string",
+                "tail",
+                0,
+                "tail"
+              ],
+              [
+                "string",
+                "zero",
+                1,
+                "zero"
+              ],
+              [
+                "string",
+                "false",
+                1,
+                "false"
+              ],
+              [
+                "string",
+                "blank",
+                1,
+                "blank"
+              ],
+              [
+                "string",
+                "empty",
+                1,
+                "empty"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "phase": "resized",
+        "cells": [
+          {
+            "text": "base Editor 0:0",
+            "position": [
+              0,
+              0
+            ],
+            "size": [
+              174,
+              108
+            ]
+          },
+          {
+            "text": "base Side 1:1 badge0",
+            "position": [
+              186,
+              0
+            ],
+            "size": [
+              174,
+              20
+            ]
+          },
+          {
+            "text": "base Tail 2:0",
+            "position": [
+              0,
+              116
+            ],
+            "size": [
+              174,
+              20
+            ]
+          },
+          {
+            "text": "0",
+            "position": [
+              186,
+              28
+            ],
+            "size": [
+              174,
+              20
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              186,
+              56
+            ],
+            "size": [
+              174,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              186,
+              64
+            ],
+            "size": [
+              174,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              186,
+              72
+            ],
+            "size": [
+              174,
+              0
+            ]
+          }
+        ],
+        "draft": {
+          "value": "Kept draft",
+          "selection": [
+            1,
+            5,
+            "backward"
+          ],
+          "focused": true
+        },
+        "trace": {
+          "calls": [],
+          "layouts": []
+        }
+      },
+      {
+        "phase": "one-column",
+        "cells": [
+          {
+            "text": "base Editor 0:0",
+            "position": [
+              0,
+              0
+            ],
+            "size": [
+              360,
+              108
+            ]
+          },
+          {
+            "text": "base Side 1:0 badge0",
+            "position": [
+              0,
+              116
+            ],
+            "size": [
+              360,
+              20
+            ]
+          },
+          {
+            "text": "base Tail 2:0",
+            "position": [
+              0,
+              144
+            ],
+            "size": [
+              360,
+              20
+            ]
+          },
+          {
+            "text": "0",
+            "position": [
+              0,
+              172
+            ],
+            "size": [
+              360,
+              20
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              0,
+              200
+            ],
+            "size": [
+              360,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              0,
+              208
+            ],
+            "size": [
+              360,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              0,
+              216
+            ],
+            "size": [
+              360,
+              0
+            ]
+          }
+        ],
+        "draft": {
+          "value": "Kept draft",
+          "selection": [
+            1,
+            5,
+            "backward"
+          ],
+          "focused": true
+        },
+        "trace": {
+          "calls": [
+            [
+              "base",
+              "bigint",
+              "9007199254740993",
+              "side",
+              1,
+              0,
+              null,
+              "null",
+              true
+            ]
+          ],
+          "layouts": [
+            [
+              [
+                "number",
+                "0",
+                0,
+                "editor"
+              ],
+              [
+                "bigint",
+                "9007199254740993",
+                0,
+                "side"
+              ],
+              [
+                "string",
+                "tail",
+                0,
+                "tail"
+              ],
+              [
+                "string",
+                "zero",
+                0,
+                "zero"
+              ],
+              [
+                "string",
+                "false",
+                0,
+                "false"
+              ],
+              [
+                "string",
+                "blank",
+                0,
+                "blank"
+              ],
+              [
+                "string",
+                "empty",
+                0,
+                "empty"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "phase": "reordered",
+        "cells": [
+          {
+            "text": "base Side 0:0 badge0",
+            "position": [
+              0,
+              0
+            ],
+            "size": [
+              360,
+              20
+            ]
+          },
+          {
+            "text": "base Editor 1:0",
+            "position": [
+              0,
+              28
+            ],
+            "size": [
+              360,
+              108
+            ]
+          },
+          {
+            "text": "base Tail 2:0",
+            "position": [
+              0,
+              144
+            ],
+            "size": [
+              360,
+              20
+            ]
+          },
+          {
+            "text": "0",
+            "position": [
+              0,
+              172
+            ],
+            "size": [
+              360,
+              20
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              0,
+              200
+            ],
+            "size": [
+              360,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              0,
+              208
+            ],
+            "size": [
+              360,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              0,
+              216
+            ],
+            "size": [
+              360,
+              0
+            ]
+          }
+        ],
+        "draft": {
+          "value": "Kept draft",
+          "selection": [
+            1,
+            5,
+            "backward"
+          ],
+          "focused": true
+        },
+        "trace": {
+          "calls": [
+            [
+              "base",
+              "bigint",
+              "9007199254740993",
+              "side",
+              0,
+              0,
+              null,
+              "null",
+              true
+            ],
+            [
+              "base",
+              "number",
+              "0",
+              "editor",
+              1,
+              0,
+              999,
+              "absent",
+              true
+            ]
+          ],
+          "layouts": [
+            [
+              [
+                "bigint",
+                "9007199254740993",
+                0,
+                "side"
+              ],
+              [
+                "number",
+                "0",
+                0,
+                "editor"
+              ],
+              [
+                "string",
+                "tail",
+                0,
+                "tail"
+              ],
+              [
+                "string",
+                "zero",
+                0,
+                "zero"
+              ],
+              [
+                "string",
+                "false",
+                0,
+                "false"
+              ],
+              [
+                "string",
+                "blank",
+                0,
+                "blank"
+              ],
+              [
+                "string",
+                "empty",
+                0,
+                "empty"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "phase": "renderer-changed",
+        "cells": [
+          {
+            "text": "alternate Side 0:0 badge0",
+            "position": [
+              0,
+              0
+            ],
+            "size": [
+              360,
+              20
+            ]
+          },
+          {
+            "text": "alternate Editor 1:0",
+            "position": [
+              0,
+              28
+            ],
+            "size": [
+              360,
+              108
+            ]
+          },
+          {
+            "text": "0",
+            "position": [
+              0,
+              144
+            ],
+            "size": [
+              360,
+              20
+            ]
+          },
+          {
+            "text": "0",
+            "position": [
+              0,
+              172
+            ],
+            "size": [
+              360,
+              20
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              0,
+              200
+            ],
+            "size": [
+              360,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              0,
+              208
+            ],
+            "size": [
+              360,
+              0
+            ]
+          },
+          {
+            "text": "",
+            "position": [
+              0,
+              216
+            ],
+            "size": [
+              360,
+              0
+            ]
+          }
+        ],
+        "draft": {
+          "value": "Kept draft",
+          "selection": [
+            1,
+            5,
+            "backward"
+          ],
+          "focused": true
+        },
+        "trace": {
+          "calls": [
+            [
+              "alternate",
+              "bigint",
+              "9007199254740993",
+              "side",
+              0,
+              0,
+              null,
+              "null",
+              true
+            ],
+            [
+              "alternate",
+              "number",
+              "0",
+              "editor",
+              1,
+              0,
+              999,
+              "absent",
+              true
+            ],
+            [
+              "alternate",
+              "string",
+              "tail",
+              "tail",
+              2,
+              0,
+              null,
+              "undefined",
+              true
+            ]
+          ],
+          "layouts": []
+        }
+      }
+    ],
+    "sameRoot": true,
+    "sameEditor": true
+  }
+}

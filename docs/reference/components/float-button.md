@@ -49,10 +49,23 @@ the BackTop progress background. The reference keeps the fresh Inner measurement
 separate. The native implementation isolates the class and global namespace.
 
 Placement stays physical for top, bottom, left, and right, including in RTL.
-Open with onOpenChange is controlled, so the owner can decline a request.
-Without open, the group owns state. Disabled blocks menu toggling and leaves
-children's disabled state alone. Clicking outside closes the menu. Clicking an
-item keeps it open. `closeIcon` accepts Button content. The icon and the
+A supplied `open` controls visibility. `onOpenChange` reports requests that
+the owner can decline. Removing `open` closes the list and returns control to
+the group. The trigger's `onClick` follows the visibility request and uses the
+listener from the start of the click, even if the request replaces the listener
+or removes the group.
+
+In React 6.6.8, releasing control makes the value undefined. CSSMotion
+defaults to visible, so the list stays visible while the trigger shows the
+closed icon. The next outside click or pointer exit requests closure. In Svelte,
+the list and the icon both follow the closed state on release.
+[React measurements](../../../tests/reference/ant-design-float-group-owner.json) ·
+[Chromium](../../../tests/browser/float-button/float-group-owner.spec.ts)
+
+Disabled blocks menu toggling and leaves children's disabled state alone.
+Click-triggered menus close on an outside click. Hover-triggered menus close
+when the pointer leaves the group. Clicking an item keeps the menu open.
+`closeIcon` accepts Button content. The icon and the
 root, list, item, itemIcon, itemContent, trigger, triggerIcon, and
 triggerContent slots are available locally and through ConfigProvider.floatButtonGroup.
 Group applies provider styles before local styles on the wrapper, list, items,
@@ -60,12 +73,16 @@ and trigger. Within each wrapper layer, `style` follows `styles.root`.
 
 FloatButtonBackTop accepts target={() => window | document | element | null},
 visibilityHeight (400), duration (450ms), and showProgress. SSR displays it only
-with visibilityHeight=0 and defers target until the browser. After mount, scroll
-updates visibility and progress, and resize updates progress alone. Click starts
-a cubic scroll to 0 before the user callback. Reduced motion makes it instant.
+with visibilityHeight=0 and defers target until the browser. Each subscription
+resolves the target once. Scroll events from that target update visibility and
+progress. Resize resolves the current target and updates progress alone.
+Click resolves the current target and starts a cubic scroll to 0 before the user
+callback. Reduced motion makes it instant.
 The local style can override or clear the generated CSS scroll progress variable.
 Unmount cancels its animation frames and listeners. Bind:nativeElement is
 available on FloatButton and FloatButtonBackTop and exposes the group div on Group.
+[React target trace](../../../tests/reference/ant-design-float-back-top-target-reference.json) ·
+[Browser comparison](../../../tests/browser/float-button/float-back-top-target.spec.ts)
 
 ConfigProvider.floatButton.backTopIcon supplies the FloatButtonBackTop icon,
 including nested arrays. As in upstream 6.6.8, FloatButton's global class,
@@ -90,10 +107,13 @@ that slot. [Owner layer](../theme-context.md#layering-nested-panels)
 Button, Badge, and Tooltip keep their existing limitations. The CSS recipe
 reproduces 42 rules. The global fade uses WAAPI with upstream durations and
 reduced motion. FloatButtonBackTop changes only opacity with linear easing and
-preserves local transform during entry and exit. The browser checks compare
-intermediate frames with the official UMD. Wave is inherited through the
-shared Button, including BackTop and the group trigger.
+preserves local transform during entry and exit. The provider's
+`theme.token.motion=false` skips new enter and leave animations in both Group
+and BackTop, including when a local duration is positive. Reenabling motion
+uses the current durations on subsequent visibility changes. Wave is inherited
+through the shared Button, including BackTop and the group trigger.
 [Motion test](../../../tests/browser/float-button/float-button-motion.spec.ts) ·
+[React motion measurements](../../../tests/reference/ant-design-float-button-motion-theme-reference.json) ·
 [CSS object measurements](../../../tests/browser/fixtures/ant-design-float-button-css-object-reference.json)
 
 ```svelte

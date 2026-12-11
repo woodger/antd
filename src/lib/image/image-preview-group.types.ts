@@ -1,9 +1,16 @@
 import type { Snippet } from 'svelte';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 import type {
   ImageElementData, ImagePreviewConfig, ImagePreviewIcons, ImageSemantic
 } from './image.types';
 export type ImagePreviewGroupItem = string | ImageElementData;
+
+export interface ImagePreviewCountRenderer {
+  /** Вычисляет подпись счётчика из номера от единицы и размера группы. */
+  render: (current: number, total: number) => RenderEmptyContent;
+}
+
 /** Setting the total viewer ImagePreviewGroup and the managed image index. */
 export interface ImagePreviewGroupConfig extends Omit<
   ImagePreviewConfig,
@@ -13,8 +20,8 @@ export interface ImagePreviewGroupConfig extends Omit<
   current?: number;
   onChange?: (current: number, previous: number) => void;
   onOpenChange?: (open: boolean, info: { current: number; }) => void;
-  /** Snippet receives one-based number and full number of images. */
-  countRender?: Snippet<[number, number]>;
+  /** Receives a one-based number and the full number of images. */
+  countRender?: Snippet<[number, number]> | ImagePreviewCountRenderer;
 }
 /** General preview for explicit items or registered children Image. */
 export interface ImagePreviewGroupProps {

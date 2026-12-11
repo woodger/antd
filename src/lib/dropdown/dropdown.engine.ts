@@ -1,14 +1,28 @@
 // Prepares Dropdown inputs and slots for Menu and performs command text searches.
 import type {
-  DropdownConfig, DropdownMenuClickInfo, DropdownMenuEntry, DropdownPlacement, DropdownProps,
-  DropdownSemantic, DropdownSlots
+  DropdownConfig, DropdownMenuClickInfo, DropdownMenuEntry, DropdownMenuProps, DropdownPlacement,
+  DropdownProps, DropdownSemantic, DropdownSlots
 } from './dropdown.types';
+import { captureRenderContent } from '../render-content.engine';
 import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { MenuClickInfo, MenuItem, MenuItemType } from '../menu/menu.types';
+import { getTooltipActions } from '../tooltip/tooltip.engine';
+import type { TooltipTrigger } from '../tooltip/tooltip.types';
 
 const menuSlots = ['item', 'itemTitle', 'itemIcon', 'itemContent'] as const;
 const dropdownSlots = ['root', ...menuSlots] as const;
+
+/** rc-dropdown gives context-menu triggers a click-only closing action by default. */
+export function getDropdownActions(
+  trigger: TooltipTrigger | readonly TooltipTrigger[],
+  showAction?: readonly TooltipTrigger[],
+  hideAction?: readonly TooltipTrigger[]
+) {
+  const defaults = typeof trigger === 'string' ? [trigger] : trigger;
+  const hide = hideAction ?? (defaults.includes('contextMenu') ? ['click'] : undefined);
+  return getTooltipActions(defaults, showAction, hide);
+}
 
 // The first item with this key remains in the rendering list.
 export function normalizeDropdownItems<T extends DropdownMenuEntry>(items: readonly T[]): T[] {
@@ -40,6 +54,15 @@ export function isDropdownMenuKey(event: KeyboardEvent) {
     && !event.ctrlKey && !event.altKey && !event.metaKey;
 }
 
+/** Uses the local popup prefix for an animation suffix, as rc-dropdown does. */
+export function resolveDropdownMotionName(
+  prefix: string,
+  options?: Pick<DropdownProps, 'animation' | 'transitionName'>
+) {
+  const { animation, transitionName } = options ?? {};
+  return animation ? `${prefix}-${animation}` : transitionName;
+}
+
 /** Names the phase before CSS accounts for the actual placement. */
 export function getDropdownMotionName(prefix: string, placement: DropdownPlacement) {
   return `${prefix}-slide-${getDropdownSlideDirection(placement)}`;
@@ -56,6 +79,27 @@ export function getDropdownSlideDirection(placement: string) {
 /** Prepares Menu parameters, saving the keys and the initial data of the items. */
 export function toDropdownMenuItems(items: readonly DropdownMenuEntry[]): MenuItemType[] {
   return normalizeDropdownItems(items).map(toMenuItem);
+}
+
+/** Retains menu inputs while preserving the identity of authored Snippets and handlers. */
+export function captureDropdownMenu(menu: DropdownMenuProps): DropdownMenuProps {
+  return { ...menu, items: menu.items?.map(captureMenuEntry) };
+}
+
+/** Copies the visible labels and children before a reactive row can change while hidden. */
+function captureMenuEntry(item: DropdownMenuEntry): DropdownMenuEntry {
+  if (!item) return item;
+  if (item.type === 'divider') return { ...item };
+
+  const label = captureRenderContent(item.label);
+  if (item.type === 'group') {
+    return { ...item, label, children: item.children?.map(captureMenuEntry) };
+  }
+  if ('children' in item) {
+    return { ...item, label, children: item.children.map(captureMenuEntry) };
+  }
+
+  return { ...item, label };
 }
 
 /** Narrows the events of the teams and recursively connects them to the common Menu tree. */

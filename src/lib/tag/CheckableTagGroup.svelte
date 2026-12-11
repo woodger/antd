@@ -35,6 +35,14 @@
   );
   let previous = untrack(() => groupProps.value);
   let selected = $derived(groupProps.value !== undefined ? groupProps.value : innerValue);
+  // Keep the stored selection while preparing the values shown in either mode.
+  const selectedValues = $derived.by<readonly Value[]>(() => {
+    if (Array.isArray(selected)) {
+      return selected;
+    }
+
+    return selected == null ? [] : [selected];
+  });
   let options = $derived<CheckableTagOption<Value>[]>(Array.isArray(groupProps.options)
     ? groupProps.options.map(option => option !== null && typeof option === 'object'
       ? option as CheckableTagOption<Value> : { value: option, label: option })
@@ -72,9 +80,8 @@
 
   function handleChange(checked: boolean, option: CheckableTagOption<Value>) {
     if (groupProps.multiple) {
-      const values = (selected || []) as Value[];
       const next = checked
-        ? [...values, option.value] : values.filter(value => value !== option.value);
+        ? [...selectedValues, option.value] : selectedValues.filter(value => value !== option.value);
       innerValue = next;
       groupProps.onChange?.(next);
     }
@@ -112,7 +119,7 @@
       ].filter(Boolean).join(' ')}
       style={mergeInlineStyleLayers(contextStyles.item, localStyles.item, option.style)}
       checked={groupProps.multiple
-        ? ((selected as Value[]) || []).includes(option.value) : selected === option.value}
+        ? selectedValues.includes(option.value) : selectedValues[0] === option.value}
       disabled={groupProps.disabled}
       onChange={checked => handleChange(checked, option)}
       children={option.label}

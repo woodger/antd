@@ -299,7 +299,7 @@ export function createTimePickerEngine<DateType extends object>(
 
   /** Compares all fields, including milliseconds, to isSameTimestamp rc-picker. */
   function timePickerSameValue(a: DateType | null, b: DateType | null) {
-    return dates.sameWallValue(a, b);
+    return a === b || dates.sameWallValue(a, b);
   }
 
   // Applies disabledDate and then date boundaries, allowing the match of time within a second.

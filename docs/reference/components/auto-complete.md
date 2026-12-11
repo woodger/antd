@@ -14,7 +14,12 @@ AutoComplete accepts free text and offers suggestions from a list.
   showSearch={{ onSearch: next => { search = next; } }} aria-label="Email" />
 ```
 
-Value and defaultValue are arbitrary strings and need no match in options.
+Text in `value` or `defaultValue` can be any string, including one absent
+from `options`. `value={null}` keeps the editor controlled and empty,
+overriding `defaultValue`. Input and selection still notify the owner.
+`defaultValue={null}` initializes an uncontrolled editor with empty text.
+Set `value` to `undefined` to use local state.
+[React measurements](../../../tests/reference/ant-design-auto-complete-null-value-reference.json)
 A selection displays option.value. Label accepts a string, number, or snippet
 and appears only in the list. Options also accepts { label, options } groups.
 Disabled entries are skipped. OnChange(value, option) runs on input or selection
@@ -43,6 +48,22 @@ children. Option and group labels accept `RenderEmptyContent`. A group
 label contributes its scalar parts to the search, including those in nested
 arrays. Snippets contribute an empty field. A custom predicate gets a
 shallow copy of the raw option or group. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
+
+When AutoComplete inherits `ConfigProvider.select.showSearch`, it uses the
+provider's `optionFilterProp` and `filterSort`. A provider `searchValue` controls
+the query used for filtering, sorting, and list navigation. The editor displays
+its own value and reports typed text to `onChange` and `onSearch`. An empty provider
+query includes all options before sorting. A local `showSearch` object or boolean
+replaces the provider record as a whole.
+[Provider search measurements](../../../tests/reference/ant-design-auto-complete-provider-search-reference.json)
+
+When the owner declines an edit to a controlled `value`, the editor shows the
+accepted value and the list uses the edited query. The active option and
+`aria-selected` follow that query. Replacing the value or options synchronizes
+the query with the editor. Clearing resets the query even if the owner declines
+the value change. The provider's explicit query has priority.
+[Controlled query measurements](../../../tests/reference/ant-design-auto-complete-controlled-query-reference.json)
+
 Use classNames.popup.root for the popup class. PopupClassName has been removed.
 A nested panel inherits the owner layer. PopupRender, prefix, semantic classNames
 and styles, and shared ConfigProvider.select follow Select except for the
@@ -60,6 +81,17 @@ AutoComplete uses local content only. SSR leaves the popup closed until mount.
 controlled `open={false}`. Include `'focus'` in `showAction` to request opening
 before `onFocus`. [Empty states](../render-empty.md) · [Focus action](select.md#list-visibility)
 
+Disabling AutoComplete closes its local popup, including when `defaultOpen`
+opened it without editor focus. Re-enabling it leaves the local popup closed
+until another opening request. A controlled `open` applies again when the
+editor is enabled. The editor keeps its text through both changes.
+[React measurements](../../../tests/reference/ant-design-auto-complete-keyboard-observation.json)
+
+When disabling a focused editor causes native blur, AutoComplete skips its
+public `onBlur` callback and Form's blur validation. A subsequent blur while
+enabled reports `onBlur` and runs any configured blur validation.
+[Focused editor measurements](../../../tests/reference/ant-design-choice-disabled-focus-reference.json)
+
 `autoFocus` and `tabIndex` follow Select. They also apply to a textarea
 provided through `components.input` or a registered `children` editor.
 [Editor focus and tab order](select.md#editor-focus-and-tab-order)
@@ -73,6 +105,12 @@ blur. The close request follows `onBlur` if focus stays outside the selector
 and popup. `onClick` reports selector or replacement-root clicks. The popup
 owns its events even when its DOM is inside the selector. Authored native
 listeners follow their physical DOM path.
+
+The standard field and its replacement inputs use the window's bubbling
+`mousedown` for outside dismissal. A canceled tap or stopped mouse event
+leaves the list open while the editor keeps focus. `components.root` uses
+capture for `mousedown` and `contextmenu` and retains the list during presses
+in owned popup portals. [Outside press comparison](../../../tests/reference/ant-design-choice-outside-press-reference.json)
 
 A press on authored popup content keeps the suggestions and search text
 when the editor blurs. Focusable controls in `popupRender` receive native
@@ -95,6 +133,17 @@ the field, native blur can run during removal and the open request can still
 reach the last committed listener.
 [Query callback measurements](../../../tests/reference/ant-design-auto-complete-query-owner-observation.json)
 
+`tokenSeparators` restores clipboard line breaks in the query when the array
+includes `'\n'` or `'\r\n'`, or when given a function. The function receives
+the full query before the change and search callbacks and an empty query on
+clear. AutoComplete skips the function during IME composition and keeps a single
+string. When a custom editor supplies its own paste handler, call
+`control.attributes.onpaste?.(event)` after that handler. Canceling the event
+or its `beforeinput` discards the clipboard text for subsequent edits. A
+single-line editor restores literal text at the insertion range, and a
+textarea uses its LF-normalized value.
+[Clipboard measurements](../../../tests/reference/ant-design-auto-complete-multiline-paste-reference.json) · [Insertion measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
+
 `popupMatchSelectWidth` accepts a boolean or number. Omitted and undefined
 values inherit `ConfigProvider.popupMatchSelectWidth`. ListHeight limits the viewport and
 defaults to 256. Popup padding and border are added outside it. OnPopupScroll
@@ -102,7 +151,8 @@ passes the inner holder's native scroll event. CurrentTarget and this point to
 that div. The surface uses a native popover with input focus preservation,
 outside and Escape dismissal, and cleanup. Virtual, listItemHeight,
 showScrollBar, scrollTo, and onActive follow Select. DefaultActiveFirstOption
-defaults to false. [Select list behavior](select.md#select)
+defaults to false. [Select list behavior](select.md#select) ·
+[Scrollbar visibility](select.md#scrollbar-visibility)
 
 `animation` and `transitionName` follow Select. Closing retains the
 visited panel and the editor keeps its text and caret through the
@@ -112,12 +162,31 @@ leave phase. [Popup motion](select.md#popup-motion)
 callbacks receive the supplied value. The editor consumes the setting
 before forwarding DOM attributes. [Select motion reference](select.md#popup-motion)
 
-GetPopupContainer receives the Select root, including with a custom input
-or textarea. A local function overrides ConfigProvider.getPopupContainer.
-Undefined inherits it. The getter runs in the browser after opening.
-Moving the popup preserves Select tokens, search, focus, and FormData.
-ShadowRoot needs its own styles. Replacing a function with one that returns
-the same container preserves the field and list.
+AutoComplete accepts Select's `maxCount`, `maxTagCount`, `maxTagTextLength`,
+and `maxTagPlaceholder` options. Semantic callbacks receive these settings.
+The editor keeps one complete string throughout typing and selection. In the
+pinned React development build, `maxCount` produces a warning in this mode.
+[Inherited limits measurements](../../../tests/reference/ant-design-auto-complete-limits-reference.json)
+
+`getPopupContainer` receives the Select root, including with a custom input
+or textarea. A local function overrides `ConfigProvider.getPopupContainer`.
+`undefined` inherits it. On first mount, `popupRender` attachments see the
+custom host when the getter can return it from the committed DOM.
+After opening, typing runs the getter again even with a fixed
+`showSearch.searchValue`. A host added or replaced by `onSearch`
+is available to that lookup. Changing the active option also runs the getter.
+A host mounted by `onActive` in the same update becomes available to the getter.
+If `open` stays true after a close request, the popup follows the current
+container. A declined opening can also move a previously opened list while it
+stays hidden. An outside press that moves focus produces one close request.
+Moving the popup preserves its live DOM, active option, Select tokens, text,
+focus, and FormData. ShadowRoot needs its own styles.
+Replacing the getter with one that returns the same container preserves
+the field and list.
+[Authored mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
+[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
+[Active option comparison](../../../tests/browser/popup/select-activation-container.spec.ts) ·
+[Visibility comparison](../../../tests/browser/popup/choice-visibility-host.spec.ts)
 
 `placement`, `direction`, `popupStyle`, `popupAlign`, and `builtinPlacements`
 follow Select. A local direction overrides the provider. An explicit
@@ -135,6 +204,11 @@ false, although the Ant Design table says true. A nonempty query can still
 activate the first prefix match. Home and End remain native input keys.
 ArrowUp from an open list with no active row follows the Select option cycle.
 [Select reference](select.md)
+
+Up, Left, and Right stay in the closed default editor. Down requests opening
+unless Ctrl, Alt, or Meta is held. A replacement textarea keeps native caret
+movement for all four arrows while closed.
+[Closed editor comparison](../../../tests/reference/ant-design-auto-complete-closed-editor-reference.json)
 
 `backfill` previews a keyboard suggestion while the list is open. Closing
 shows the query again. Reopening restores the preview when that option is

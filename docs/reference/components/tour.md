@@ -41,18 +41,31 @@ The types accept animated and builtinPlacements. Ant Design forces placeholder
 animation and supplies its own placements.
 
 Title, description, cover, and button labels accept text, arrays, and snippets.
-ActionsRender receives the original actions as a snippet and current and total.
-IndicatorsRender receives current and total. Step.renderPanel replaces the whole
-panel. An explicit renderPanel=undefined selects the base rc-tour panel with
-native Prev, Next, and Finish. A stable description snippet preserves native
-input drafts when changing steps.
+`indicatorsRender`, `actionsRender`, and `steps[].renderPanel` accept Snippets
+or objects with a `render` method returning `TourContent`.
+
+- `indicatorsRender` receives `(current, total)`. The method receives the
+  arguments for a single step as well, when the indicator section is hidden.
+- `actionsRender` receives `(original, { current, total })`. Return the
+  original Snippet to render the built-in buttons, including inside an array.
+- `steps[].renderPanel` receives `(step, current)`. It replaces the whole
+  panel and receives the merged step data and navigation handlers. Setting
+  `renderPanel: undefined` selects the base rc-tour panel with Prev, Next,
+  and Finish.
+
+A returned `0` appears as text. An empty result keeps the surrounding slot
+or popup and leaves its content empty. `TourContent` also renders `0n` as `0`.
+The pinned React 18.3.1 bundle leaves the bigint indicator empty. An editor
+returned as a stable Snippet preserves its draft, focus, and selection across
+steps that keep it mounted. [React measurements](../../../tests/reference/ant-design-tour-renderers-reference.json) ·
+[Browser and hydration scenarios](../../../tests/browser/tour/tour-renderers.spec.ts)
 
 ConfigProvider.tour sets class, style, closeIcon, and semantic slots or callbacks.
 The callback receives raw props with merged steps and primary classes. Root style
 and styles.root apply to the mask. Step styles and classNames replace panel slots
 in full. The provider, Tour, mask, steps, and navigation buttons accept CSS
 objects as well as CSS text. An empty or null property clears the inherited
-property. Custom renderPanel snippets receive styles as CSS text for native
+property. Custom `renderPanel` renderers receive styles as CSS text for native
 Svelte elements. Local layers take priority. Locale.tour and upstream Tour alias define
 button labels. Local Tour takes precedence over tour. Global.close names the
 close button. The portal retains light, dark, compact, and RTL context. Physical
@@ -84,6 +97,33 @@ As in rc-tour, mask and placeholder call the getter without an argument, and
 popup passes the placeholder. In a native Modal or Drawer, the default portal
 stays in the dialog top layer so it remains interactive. CSS variables update
 when the inherited theme changes.
+Step content mounts in its resolved popup container. Inline content keeps its
+native form owner. [First mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts)
+
+Updating an open Tour or changing its current step resolves each layer's
+container after the owner has mounted any new hosts. A layer keeps its DOM
+while it has the same container. Its content is recreated when the container
+changes. Moving the mask and placeholder independently of the panel preserves
+the panel's draft, selection, and focus. The published React bundle emits a
+transient shadow-root warning when a new getter moves all three layers between
+hosts in the same document.
+[React measurements](../../../tests/reference/ant-design-tour-container-update-observation.json) ·
+[Browser comparison](../../../tests/browser/tour/tour-container-update.spec.ts)
+
+A close or step request can also resolve the containers when the owner
+keeps `open` or `current` at its current value. A new internal request
+runs the lookup after the owner's handlers. A repeated request follows
+a host mounted or replaced by a handler. This includes updates from
+step button callbacks, which run after `onChange` or after `onClose`
+and `onFinish` on the final step.
+[React request comparison](../../../tests/reference/ant-design-tour-request-host-observation.json)
+
+Default portals and explicit `document.body` containers use the nearest
+`ConfigProvider` CSP nonce for the body scroll lock. Changing the nonce replaces
+the lock styles and preserves the active panel and focus. Ant Design React 6.6.8
+omits the nonce on these styles, so a nonce-based `style-src-elem` policy blocks
+the scroll lock. [React measurements](../../../tests/reference/ant-design-tour-csp-scroll-reference.json) ·
+[Chromium checks](../../../tests/browser/tour/tour-csp.spec.ts)
 
 Tour leaves autofocus, focus trapping, and focus restoration to its owner.
 Physical Left and Right move between steps, excluding events from editable

@@ -13,6 +13,7 @@
     controlId,
     content,
     spinner,
+    fallbackToPlaceholder,
     class: className,
     style,
     onStep
@@ -23,6 +24,7 @@
     controlId: string;
     content?: InputNumberContent;
     spinner: boolean;
+    fallbackToPlaceholder: boolean;
     class?: string;
     style?: string;
     onStep: () => void;
@@ -60,6 +62,8 @@
     if (event.detail === 0) onStep();
   }}>
   {#if content}<RenderContent value={content} />
+  {:else if fallbackToPlaceholder}
+    <span class={`${prefixCls}-action-${action}-inner`}></span>
   {:else}
     <span class={['action-icon', !spinner && action === 'up' && 'up-icon']}>
       <Icon name={glyph === 'up' ? 'down' : glyph} iconName={glyph} />

@@ -216,8 +216,8 @@ for (const source of [false, true]) {
       await page.getByLabel('Popover ref case', { exact: true })
         .selectOption('popconfirm-button-destroy-false');
       const root = page.locator('#popover-ref-case');
-      await root.getByRole('button', { name: 'Next ref step', exact: true })
-        .evaluate(node => (node as HTMLButtonElement).click());
+      const nextStep = root.getByRole('button', { name: 'Next ref step', exact: true });
+      await nextStep.evaluate(node => (node as HTMLButtonElement).click());
       const popup = page.locator('[data-ant-popover]');
       const previous = await popup.elementHandle();
       const draft = page.getByLabel('Lifecycle draft', { exact: true });
@@ -246,8 +246,12 @@ for (const source of [false, true]) {
       await page.getByRole('button', { name: 'Resolve ref confirmation', exact: true })
         .evaluate(node => (node as HTMLButtonElement).click());
 
-      await expect(popup).toBeHidden();
       await expect(page.getByLabel('Ref events', { exact: true })).toHaveText('[false]');
+      await expect(popup).toBeVisible();
+
+      await nextStep.evaluate(node => (node as HTMLButtonElement).click());
+
+      await expect(popup).toBeHidden();
       await expect(page.locator('[data-ref-trigger]')).toBeFocused();
     });
 }

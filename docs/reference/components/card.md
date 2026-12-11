@@ -130,10 +130,13 @@ requests a change through `onTabChange`. A controlled selection follows the
 key accepted by the owner. When the remaining controlled key is released,
 the mounted Tabs retains its last accepted selection. Removing `tabList`
 discards that local selection. On remount, Tabs reads the current key or
-default again. A top-level `bind:activeTabKey` runs before `onTabChange`.
+default again. The next local activation can repeat a previously rejected
+request, including after remount. A top-level `bind:activeTabKey` runs before
+`onTabChange`.
 Card semantic callbacks receive the top-level key supplied by the owner.
 [Nested key measurements](../../../tests/reference/ant-design-card-tab-owner-reference.json) ·
-[Top-level key measurements](../../../tests/reference/ant-design-card-top-tab-owner-reference.json)
+[Top-level key measurements](../../../tests/reference/ant-design-card-top-tab-owner-reference.json) ·
+[Repeated tab requests](../../../tests/reference/ant-design-card-tab-reselect-reference.json)
 TabBarExtraContent accepts a right slot or { left, right }. Keyboard behavior
 and fallback keys follow the agreed Svelte Tabs. The rest of the React Tabs
 API remains in the broader porting scope.

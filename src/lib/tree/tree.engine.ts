@@ -3,7 +3,8 @@ import type {
   TreeDataNode,
   TreeFieldNames,
   TreeKey,
-  TreeTitleContent
+  TreeTitleContent,
+  TreeTitleRender
 } from './tree.types';
 import type { Snippet } from 'svelte';
 
@@ -23,15 +24,18 @@ export function getTreeChildren<Data extends object>(
 export function getTreeNodeTitle<Data extends object>(
   node: Data,
   fieldNames?: TreeFieldNames,
-  titleRender?: Snippet<[Data]>
+  titleRender?: TreeTitleRender<Data>
 ): TreeTitleContent<Data> {
   const value: unknown = Reflect.get(node, fieldNames?.title || 'title');
-  // Source selects node renderer to general; arbitrary payload does not render like literal.
+  // Сниппет в поле узла имеет приоритет над общим рендерером.
   if (typeof value === 'function') {
     return value as Snippet<[Data]>;
   }
-  if (titleRender) {
+  if (typeof titleRender === 'function') {
     return titleRender;
+  }
+  if (titleRender) {
+    return titleRender.render(node);
   }
 
   function content(value: unknown): TreeTitleContent<Data> {

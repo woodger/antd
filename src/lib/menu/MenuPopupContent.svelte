@@ -1,6 +1,7 @@
 <script lang="ts">
   // Owns the original popup list and retains its row context when it is restyled.
   import type { Snippet } from 'svelte';
+  import RenderContent from '../RenderContent.svelte';
   import { menuSubMenu, type MenuEntry } from './menu.engine';
   import type {
     MenuItemType, MenuPopupRender, MenuPopupRenderInfo, MenuTheme
@@ -16,7 +17,8 @@
     popupRender,
     isInlineCopy,
     mode,
-    leaving
+    leaving,
+    shown
   }: {
     entry: MenuEntry;
     theme: MenuTheme;
@@ -26,6 +28,7 @@
     isInlineCopy: boolean;
     mode: MenuContext['mode'];
     leaving: boolean;
+    shown: boolean;
   } = $props();
   const parent = useMenu();
   // The hidden inline portal leaves the main list's native refs in place. The getters stay reactive.
@@ -38,6 +41,9 @@
     },
     exiting: {
       get: () => leaving || parent.exiting
+    },
+    parentPopupShown: {
+      get: () => shown
     },
     open: {
       get: () => context.locked ? [] : parent.open
@@ -83,5 +89,6 @@
   </ul>
 {/snippet}
 
-{#if popupRender}{@render popupRender(originMenu, info)}
+{#if typeof popupRender === 'function'}{@render popupRender(originMenu, info)}
+{:else if popupRender}<RenderContent value={popupRender.render(originMenu, info)} />
 {:else}{@render originMenu()}{/if}

@@ -1,9 +1,13 @@
 <script lang="ts">
+  // Forwards the checked value and binding while providing Radio's button option type.
+  import { onDestroy } from 'svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import Radio from './Radio.svelte';
   import { provideRadioOptionType } from './radio-context';
   import type { RadioProps } from './radio.types';
 
   let {
+    checked: providedChecked,
     checked = $bindable(),
     nativeElement = $bindable(),
     inputElement = $bindable(),
@@ -12,8 +16,18 @@
   }: RadioProps = $props();
 
   let control = $state.raw<ReturnType<typeof Radio>>();
+  let alive = true;
+  const checkedState = createBoundValue<boolean | undefined>({
+    initialValue: undefined,
+    readProvided: () => providedChecked ?? undefined,
+    readBinding: () => checked,
+    writeBinding: next => { checked = next; },
+    isActive: () => alive
+  });
 
   provideRadioOptionType('button');
+
+  onDestroy(() => { alive = false; });
 
   export function focus(options?: FocusOptions) {
     control?.focus(options);
@@ -24,4 +38,5 @@
   }
 </script>
 
-<Radio {...props} bind:this={control} bind:checked bind:nativeElement bind:inputElement bind:ref />
+<Radio {...props} bind:this={control} bind:checked={() => checkedState.value, checkedState.set}
+  bind:nativeElement bind:inputElement bind:ref />

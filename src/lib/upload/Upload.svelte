@@ -19,8 +19,8 @@
   import UploadList from './UploadList.svelte';
   import UploadSelectTrigger from './UploadSelectTrigger.svelte';
   let {
-    nativeElement = $bindable(),
-    inputElement = $bindable(),
+    nativeElement: boundNativeElement = $bindable(),
+    inputElement: boundInputElement = $bindable(),
     ...suppliedProps
   }: UploadProps<T> = $props();
   let {
@@ -90,9 +90,22 @@
   const componentTheme = useComponentTheme('Upload');
   const form = useForm();
   const generatedId = $props.id();
+  let nativeElement = $state<HTMLSpanElement>();
+  let inputElement = $state<HTMLInputElement>();
   let counter = 0;
-  let internalList = $state.raw<UploadFile<T>[]>(untrack(() => [...defaultFileList]));
+  const controlledList = $derived(fileList !== undefined);
+  let internalList = $state.raw<UploadFile<T>[]>(
+    untrack(() => controlledList ? [] : [...defaultFileList])
+  );
   let files = $derived(fileList ?? internalList);
+
+  $effect.pre(() => {
+    // A later local upload starts from an empty list once the owner has taken control.
+    if (controlledList) {
+      internalList = [];
+    }
+  });
+
   let blocked = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
   let dragState = $state(false);
   let strings = $derived(
@@ -174,8 +187,9 @@
     }),
     files: () => files,
     setFiles: next => {
-      if (fileList === undefined)
+      if (!controlledList) {
         internalList = next;
+      }
     },
     defaultRequest: uploadRequest,
     uid: () => `rc-upload-${generatedId}-${++counter}`
@@ -220,6 +234,17 @@
 
     return fieldDescription ?? local;
   });
+
+  // Own the mounted nodes across prop spreads and notify consumers through their bindings.
+  function setNativeElement(node: HTMLSpanElement | undefined) {
+    nativeElement = node;
+    boundNativeElement = node;
+  }
+
+  function setInputElement(node: HTMLInputElement | undefined) {
+    inputElement = node;
+    boundInputElement = node;
+  }
 
   function openDialog(event: MouseEvent | KeyboardEvent) {
     if (blocked || !openFileDialogOnClick || event.defaultPrevented) {
@@ -306,7 +331,7 @@
     <input
       {...attributes}
       {...directoryAttributes}
-      bind:this={inputElement}
+      bind:this={() => inputElement, setInputElement}
       id={hasTriggerChildren && !blocked ? id ?? field?.id : undefined}
       type="file"
       {name}
@@ -346,7 +371,7 @@
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<span data-ant-upload-root
   data-ant-upload-prefix={componentPrefix} data-ant-upload-icon-prefix={iconPrefix}
-  bind:this={nativeElement} dir={config.direction} style={rootStyle} class={[
+  bind:this={() => nativeElement, setNativeElement} dir={config.direction} style={rootStyle} class={[
     `${componentPrefix}-wrapper ant-upload-css-var`,
     componentTheme.className,
     config.direction === 'rtl' && `${componentPrefix}-rtl`,

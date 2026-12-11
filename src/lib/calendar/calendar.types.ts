@@ -2,8 +2,10 @@ import type { Dayjs } from 'dayjs';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { GenerateConfig } from '../picker/date-generate.types';
+import type { PickerCellRender } from '../picker/picker-components.types';
 import type { PickerLocale } from '../picker/picker-locale.types';
 import type { CSSStyle } from '../style/inline-style.types';
+import type { RenderEmptyContent } from '../types';
 
 export type CalendarMode = 'year' | 'month';
 export type CalendarSelectInfo = { source: 'year' | 'month' | 'date' | 'customize'; };
@@ -40,6 +42,11 @@ export interface CalendarHeaderRenderInfo<DateType = Dayjs> {
   onChange: (value: DateType) => void;
   onTypeChange: (mode: CalendarMode) => void;
 }
+
+/** Replaces the header while Calendar retains control of the panel and callbacks. */
+export type CalendarHeaderRender<DateType = Dayjs> = Snippet<[CalendarHeaderRenderInfo<DateType>]> | {
+  render: (info: CalendarHeaderRenderInfo<DateType>) => RenderEmptyContent;
+};
 
 export type CalendarSlots<SlotValue = string> = Partial<Record<
   'root' | 'header' | 'body' | 'content' | 'item' | 'itemContent',
@@ -82,9 +89,9 @@ export interface CalendarProps<DateType = Dayjs> extends Omit<
   /** Also called on reselect, after onPanelChange and onChange if needed. */
   onSelect?: (date: DateType, info: CalendarSelectInfo) => void;
   locale?: CalendarLocale;
-  headerRender?: Snippet<[CalendarHeaderRenderInfo<DateType>]>;
-  cellRender?: Snippet<[DateType, CalendarCellRenderInfo<DateType>]>;
-  fullCellRender?: Snippet<[DateType, CalendarCellRenderInfo<DateType>]>;
+  headerRender?: CalendarHeaderRender<DateType>;
+  cellRender?: PickerCellRender<DateType, CalendarCellRenderInfo<DateType>>;
+  fullCellRender?: PickerCellRender<DateType, CalendarCellRenderInfo<DateType>>;
   class?: string;
   rootClassName?: string;
   /** The local picker prefix overrides ConfigProvider. Calendar appends -calendar. */

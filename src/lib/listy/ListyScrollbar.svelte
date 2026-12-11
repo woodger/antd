@@ -28,21 +28,29 @@
 
   let bar = $state<HTMLDivElement>();
   let thumb = $state<HTMLDivElement>();
-  let visible = $state(untrack(() => showScrollBar !== false));
+  let temporaryVisible = $state(true);
+  const forcedVisibility = $derived(typeof showScrollBar === 'boolean' ? showScrollBar : undefined);
+  const visible = $derived(forcedVisibility ?? temporaryVisible);
   let moving = $state(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
   let geometry = $derived(listyScrollbar(size, range, offset));
 
   function show() {
-    if (showScrollBar === true || showScrollBar === false) {
+    if (forcedVisibility !== undefined) {
       return;
     }
+
     clearTimeout(timer);
-    visible = true;
-    timer = setTimeout(() => { visible = false; }, 3000);
+    temporaryVisible = true;
+    timer = setTimeout(() => { temporaryVisible = false; }, 3000);
   }
 
   $effect(() => {
+    // A forced setting releases the optional mode's hide timer.
+    if (forcedVisibility !== undefined) {
+      return;
+    }
+
     void flash;
     void offset;
     untrack(show);

@@ -4,6 +4,9 @@ import type { CSSStyle } from '../style/inline-style.types';
 
 export type TourContent = string | number | bigint | boolean | null | undefined
   | Snippet | readonly TourContent[];
+type TourRenderer<Args extends unknown[]> = Snippet<Args>
+  | { render(...args: Args): TourContent; };
+
 export type TourPlacement = 'center' | 'top' | 'bottom' | 'left' | 'right'
   | 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight'
   | 'leftTop' | 'leftBottom' | 'rightTop' | 'rightBottom';
@@ -67,7 +70,7 @@ export interface TourStepProps<Style = CSSStyle> {
   onPrev?: () => void;
   onNext?: () => void;
   onFinish?: () => void;
-  renderPanel?: Snippet<[step: TourPanelInfo, current: number]>;
+  renderPanel?: TourRenderer<[step: TourPanelInfo, current: number]>;
 }
 
 /** Panel snippet data after merging Tour and step options. Styles default to CSS text. */
@@ -131,8 +134,8 @@ export interface TourProps {
    */
   getPopupContainer?: false | ((target?: HTMLElement) => HTMLElement);
   onPopupAlign?: (popup: HTMLElement, align: TourAlign) => void;
-  indicatorsRender?: Snippet<[current: number, total: number]>;
-  actionsRender?: Snippet<[original: Snippet, info: { current: number; total: number; }]>;
+  indicatorsRender?: TourRenderer<[current: number, total: number]>;
+  actionsRender?: TourRenderer<[original: Snippet, info: { current: number; total: number; }]>;
   classNames?: TourSemantic;
   styles?: TourSemantic<CSSStyle>;
   class?: string;

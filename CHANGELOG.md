@@ -7,6 +7,244 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.7]
+
+### Added
+
+- Apply inherited Select search fields, sorting, and list queries in AutoComplete.
+- Accept inherited Select collection limits in AutoComplete semantic props.
+- Support AutoComplete `tokenSeparators` and preserve pasted line breaks in a single query.
+- Support the `animation` suffix for Dropdown and Table filter panels.
+- Support direct `action` overrides for Tooltip, Popover, Popconfirm, and their delegates.
+- Support direct `autoDestroy` overrides for Tooltip, Popover, Popconfirm, and their delegates.
+- Support direct `popupPlacement` and `popupAlign` overrides for Tooltip, Popover, Popconfirm, and their delegates.
+- Support direct class and style overrides on the background of `Tooltip.UniqueProvider`.
+- Support direct `popupMotion` phase callbacks, styles, and visibility completion in Tooltip, Popover, Popconfirm, and their delegates.
+- Support direct `popup` bodies for Tooltip, Popover, Popconfirm, and their delegates.
+- Support `Slider.tooltip.overlay` and direct `popupClassName` and `popupStyle` overrides for Tooltip, Popover, Popconfirm, and their delegates.
+- Forward native Tooltip trigger callbacks for single and pinned range Slider thumbs.
+- Forward native trigger callbacks in Tooltip, Popover, Popconfirm, Dropdown, and Typography ellipsis.
+- Forward native mouse, focus, and touch callbacks from the Tabs More button.
+- Support Tabs More completion callbacks, focus delays, and initial trigger visibility.
+- Support trigger-based popup width and height through `stretch` in Tooltip, Popover, Popconfirm, and their delegates.
+- Resolve popup classes from placement with `getPopupClassNameFromAlign`.
+- Support `mask`, `maskClosable`, and `maskMotion` in Dropdown, Tabs More, Tooltip, Popover, and Popconfirm.
+- Support `fresh` in Dropdown and Tabs More, and `forceRender` in Tabs More.
+- Forward clicks from owned portals to Tooltip, Popover, Popconfirm, and Tabs More callbacks.
+- Report clicks in Dropdown content and its owned popup portals through `onOverlayClick`.
+- Report completed Dropdown visibility changes through `afterOpenChange`.
+- Support independent Dropdown opening and closing actions and focus delays.
+- Support Dropdown point alignment, trigger-width matching, and alignment callbacks.
+- Expose `Slider.tooltip.styles` for the tooltip root, container, and arrow.
+- Support computed `maxTagPlaceholder` content in Select, Cascader, and TreeSelect with full omitted tag labels and metadata.
+- Support computed `removeIcon` content in Cascader and TreeSelect.
+- Support computed TreeSelect node, branch, and leaf icons.
+- Support computed TreeSelect suffixes with the current field state.
+- Support value-producing panel and footer renderers in DatePicker, TimePicker, and both range pickers.
+- Support value-producing calendar and time cells in DatePicker, TimePicker, and both range pickers.
+- Support value-producing renderers for Calendar headers and cells.
+- Support value-producing trigger text and panel composition in ColorPicker.
+- Support value-producing Table column renderers with raw values and conditional updates.
+- Support value-producing Table selection headers and cells.
+- Support value-producing Table title and footer panels and summary rows.
+- Support value-producing Table expansion controls and detail rows.
+- Support value-producing Table column titles, sort and filter icons, and filter panels.
+- Support computed empty-cell content in `Table.locale.emptyText`.
+- Support value-producing `popupRender` in Dropdown, Menu, and the Tabs overflow menu.
+- Support value-producing `Tabs.renderTabBar` with a configurable default bar.
+- Support value-producing pagination items, totals, and size changers, including Table pagers.
+- Support value-producing Tour indicators, actions, and step panels.
+- Support value-producing Steps icons with a configurable standard icon.
+- Support value-producing Breadcrumb items and native menu triggers for passive content.
+- Support computed Carousel paging buttons and dot lists with the original navigation commands.
+- Support native elements and value-producing renderers for Carousel arrows.
+- Preserve authored Carousel item tags and support custom roots with Slick layout props.
+- Support computed Upload item and file icon renderers and forward action graphic clicks.
+- Support computed list bodies and footers in Transfer and Transfer.List.
+- Support computed Collapse arrows and authored icon buttons.
+- Support computed Statistic values and overrides of the standard number span.
+- Support computed Masonry item renderers and bigint keys.
+- Support computed Image progress and overrides of the default loading rail.
+- Support computed Image preview content, toolbar copies, and group counters.
+- Support computed Modal and Drawer renderers with copies of the default panel.
+- Support computed Modal footers with the original confirmation and cancellation buttons.
+- Support computed Form content, conditional items, list bodies, and required marks.
+- Support nested separator content in Input.OTP, including indexed Snippets.
+- Support composed FormItem tooltip icons and retain shared content when falling back to `children`.
+- Support computed static Modal holders with provider wrappers and conditional content.
+- Support computed Rate characters, star copies, and wrapper content.
+- Support computed Tree and TreeSelect titles, selected labels, and tag content.
+- Support computed Mentions suggestion popups with optional use of the original list.
+- Support computed QRCode status covers with localized labels and the current refresh callback.
+- Support computed Listy rows and group headers in raw and virtual lists.
+
+### Fixed
+
+- Announce the keyboard-focused tab's position among enabled tabs and restore
+  the selected tab's Tab stop on blur.
+- Keep Tabs More keyboard confirmation on its trigger and preserve popup click callbacks.
+- Preserve Breadcrumb menu title fallbacks, command label values, and optional popup origins.
+- Keep Dropdown panel content mounted when its original menu is removed.
+- Close Menu submenus on outside mouse presses and keep their branches open across owned portals.
+- Honor canceled outside touches and keep ColorPicker open while hovering a popup it owns.
+- Close date and time pickers on presses in neighboring calendars, tooltips, and sliders.
+  Keep the panel open while focus moves through a popup it owns.
+- Align outside dismissal in Select, AutoComplete, TreeSelect, and Cascader with mouse
+  event propagation, touch cancellation, and popups owned by a replacement trigger.
+- Honor canceled outside touches in Dropdown and report outside presses on native ranges
+  and neighboring tooltips in Dropdown and Tabs More.
+- Clear the Tabs More keyboard highlight when its option becomes visible in the header,
+  is removed, or is disabled.
+- Honor canceled outside touches in Tooltip, Popover, Popconfirm, and Typography hints.
+- Avoid duplicate Slider tooltip close requests and honor canceled outside touches.
+- Toggle hover-triggered Menu submenus on touch, including inside Dropdown.
+- Handle taps on hover-triggered ColorPicker palettes and preserve mouse hover.
+- Honor local Tooltip focus actions and touch with combined hover and focus triggers in Tooltip
+  and Popconfirm.
+- Honor locally configured focus, hover, and touch actions in Typography ellipsis tooltips.
+- Keep modified arrow keys in the closed Select editor.
+- Preserve caret navigation and opening keys in the closed AutoComplete editor.
+- Preserve caret navigation and opening keys in the closed TreeSelect editor.
+- Preserve caret navigation and opening keys in the closed Cascader editor.
+- Restore the TreeSelect keyboard target when releasing a controlled search discards an edit.
+- Reset the local Select query when `showSearch.searchValue` is released.
+- Filter AutoComplete suggestions using the edit when a controlled value declines it.
+- Keep focus-triggered tooltips and cards open when an outside press leaves the trigger focused.
+- Dismiss click-triggered Typography ellipsis tooltips on their inline mask and honor focus-driven dismissal.
+- Settle picker drafts and preserve raw editor text when disabling a focused date or time field.
+- Skip AutoComplete blur notifications and choice-field Form validation when disabling a focused editor.
+- Close AutoComplete's local popup when disabled so enabling the editor waits for a new opening request.
+- Keep theme-controlled transitions enabled when the provider motion token is explicitly undefined.
+- Honor CSS duration units, exponent notation, and comments in built-in transitions.
+- Resolve CSS time expressions in built-in motion and apply component-scoped Modal durations.
+- Honor the provider motion setting in the default Drawer panel and mask transitions.
+- Honor the provider motion setting in Alert, FormErrorList, Message, Notification, and Segmented.
+- Resolve the FloatButton BackTop scroll target once per subscription.
+- Honor the provider's disabled motion setting in FloatButton Group and BackTop.
+- Report a completed Modal close before an immediate reopen of the same dialog.
+- Place Modal, Drawer, and Image preview content in their portal hosts before attachments run.
+- Place Message and Notification content in the resolved host before its first client mount.
+- Place ColorPicker, Tour, and Tabs More content in the resolved host before attachments run.
+- Place Menu and Mentions content in its resolved container before attachments run.
+- Place newly mounted AutoComplete, TreeSelect, Cascader, and Tooltip content in the resolved portal before attachments run.
+- Place newly mounted Popover, Dropdown, and Select content in its custom host before attachments run.
+- Place date and time picker panels in the resolved host before footer attachments run.
+- Preserve the date and time picker panel on first placement and mount a fresh panel on
+  reopening after a host change during closing.
+- Refresh closed date and time picker containers on focus and declined open requests.
+- Refresh Modal, Drawer, and Image preview containers after controlled visibility requests.
+- Publish one close request in Modal and complete immediate Drawer closes before retargeting.
+- Refresh Select, AutoComplete, TreeSelect, and Cascader containers after controlled visibility requests.
+- Send a single close request when an outside press also moves focus from Select, AutoComplete, or Cascader.
+- Refresh Tooltip, Popover, and Popconfirm containers after controlled visibility requests.
+- Refresh Typography ellipsis tooltip containers after visibility requests.
+- Refresh Mentions containers after input, option navigation, and popup callbacks.
+- Refresh ColorPicker palette containers after visibility and format requests.
+- Refresh Tour containers after declined dismissal and step changes.
+- Refresh Tabs More containers after visibility requests and clicks inside the menu.
+- Refresh date and time picker containers when the owner keeps the panel open after dismissal.
+- Refresh Dropdown containers after visibility requests and clicks inside the popup.
+- Move controlled Tooltip, Popover, and Popconfirm panels after owner callbacks change the host.
+- Refresh Slider tooltip hosts after value requests and owner callbacks.
+- Refresh mounted Menu submenu hosts after changes to open keys and owner interaction callbacks.
+- Refresh open Menu submenu containers after selection and menu command callbacks.
+- Refresh open Menu submenu containers when hover, focus, or disclosure changes.
+- Remove obsolete Menu submenu surfaces when a container change remounts the branch.
+- Refresh open Dropdown containers after menu commands and retain the menu selection.
+- Resolve Dropdown, Tooltip, Popover, and Popconfirm hosts after hover handlers and pointer re-entry.
+- Refresh Dropdown, Popover, and Popconfirm containers after repeated context-menu gestures.
+- Refresh Select and AutoComplete popup containers after keyboard and pointer activation.
+- Keep Select's displayed and submitted selection in sync with its controlled value.
+- Refresh choice popup containers after selecting or deselecting options.
+- Refresh choice popup containers after search and restore their default mount after host replacement.
+- Resolve picker popup containers again after calendar navigation and time edits.
+- Resolve Tabs More containers again after menu updates and host replacements.
+- Resolve ColorPicker containers on color updates and after mounting hosts.
+- Refresh Tour containers on step and prop updates, preserving focus while the panel stays in its host.
+- Resolve popup containers after hosts mount or are replaced alongside opening or content updates.
+- Refresh open submenu and Mentions containers when their items or suggestions change.
+- Refresh Select and Cascader containers when their options change while open.
+- Refresh Tooltip, Popover, Popconfirm, and Dropdown containers when their popup props change.
+- Resolve Image and ImagePreviewGroup container selectors and getters again when the displayed image changes.
+- Resolve Modal and Drawer container selectors and getters again when their props change.
+- Resolve contextual Message and Notification containers again when their queue receives a command.
+- Keep Carousel completion callbacks in order when rapid navigation interrupts a slide transition.
+- Resume Carousel autoplay on blur after `pauseOnFocus` is disabled during a focus pause.
+- Preserve uncontrolled Select choices when switching between single, multiple, and tags modes.
+- Preserve CheckableTagGroup selection when switching between single and multiple modes.
+- Bring ordinary Table rows into view through the body and surrounding scroll containers.
+- Restore the selected Cascader branch and keyboard target when returning to single mode.
+- Resolve virtual Table scroll keys requested before a row is inserted or revealed by expansion.
+- Apply the ConfigProvider prefix to compact Empty fallbacks.
+- Preserve keyboard focus when toggling horizontal Menu overflow.
+- Apply live `showScrollBar` changes in Select and AutoComplete.
+- Apply the current Table theme to both virtual scrollbar tracks on hover.
+- Apply the provider's `prefixCls` to Wave animations and custom effect callbacks.
+- Restore multiline clipboard text at the insertion range in Select, Cascader, TreeSelect, and AutoComplete.
+- Notify the Select separator function when clearing multiple values or tags.
+- Keep the current Select edit's options and listeners when `tokenSeparators` updates its owner.
+- Discard canceled clipboard text before the next Select, Cascader, or TreeSelect edit.
+- Keep the countdown tick's original `onFinish` when its `onChange` replaces callbacks.
+- Keep the initiating Mentions validation and search callbacks through synchronous owner updates.
+- Keep the activated Anchor link's destination and history method through synchronous callbacks.
+- Preserve the highlighted Mentions option when a key handler replaces the suggestions during Enter.
+- Avoid Svelte warnings when a Typography tooltip's open request removes it during a pointer event.
+- Preserve the clicked image in a synchronously opened PreviewGroup and call the thumbnail's initiating `onClick` listener.
+- Keep the current search query when IME composition is canceled over a selected TreeSelect label.
+- Commit the final IME query in searchable Select editors when composition ends.
+- Keep the initiating Drawer and Modal close listeners when the open binding updates their owner.
+- Preserve the local Pagination page and page size when the owner replaces unrelated props.
+- Keep popup mask markup from adding whitespace to trigger text and form labels.
+- Reopen Dropdown content in a custom portal after `destroyOnHidden` removes it.
+- Anchor Rate tooltips to the original stars and describe the focusable rating controls.
+- Keep the formatted value current in closed single Slider tooltips with `fresh` enabled.
+- Clear Input, TextArea, Input.Password, and Input.Search when the owner releases `value`.
+- Clear Upload and Dragger when the owner releases `fileList` and retain their DOM refs through prop updates.
+- Clear InputNumber when the owner removes `value` after providing it, including in stringMode.
+- Treat AutoComplete `value={null}` as controlled empty text, including with an initial default.
+- Report TextArea resize callbacks for observed layout changes and use the bounding dimensions at observation time.
+- Match Typography tooltip placement in clipped and transformed popup containers.
+- Close Typography ellipsis tooltips when the owner releases the controlled `open` value.
+- Prepare Typography tooltip semantics before opening and pass the authored `title` and `overlay` to callbacks.
+- Prepare Table and Menu tooltip semantics before opening and support `overlay` on sort hints.
+- Close Tooltip, Popover, Popconfirm, and Table sort hints when a controlled `open` value is released.
+- Close FloatButtonGroup when control is released and deliver trigger clicks to the initiating listener.
+- Preserve CheckboxGroup and RadioGroup selection through prop updates and clear it when control is released.
+- Keep standalone Checkbox, Radio, and RadioButton selection consistent with the supplied `checked` value and preserve local choices through prop updates.
+- Honor Switch `checked` and `value` through rejected changes, alias handoff, and native reset.
+- Honor supplied Slider values during rejected key and drag requests, native input, and form reset.
+- Keep Picker placement in transformed portals during custom opacity animations and transitions.
+- Start DatePicker and TimePicker selections empty when the owner releases `value` in single, range, or multiple mode.
+- Close Picker panels and settle the draft when the owner releases `open`.
+- Align the datetime RangePicker’s Now action with the active endpoint’s `disabledTime` and time steps.
+- Evaluate lazy picker presets without a receiver and preserve the current range preview when preview updates are disabled.
+- Complete date and time preset submissions when `onCalendarChange` replaces props or removes the picker.
+- Complete Today and Now submissions across synchronous picker owner updates.
+- Format invalid picker drafts through the adapter and keep calendars usable while rejecting invalid enabled range endpoints.
+- Report invalid dates in read-only picker fields, including when custom formatting displays an empty string.
+- Report typed calendar drafts before selection validation and restore the accepted date when Escape cancels a parsed edit.
+- Try picker input formats in order and update each editor when its formatted draft changes.
+- Restore the accepted date after a rejected keyboard submission when the picker actually closes.
+- Keep the DatePicker selection when Enter is pressed on erased text and submit the calendar draft on Tab.
+- Expose the clear button for a typed calendar draft and report rollback after a rejected clear.
+- Confirm the last parsed range draft on Tab and keep the initiating editor text through synchronous keyboard callbacks.
+- Retain unfinished range text through rejected focus moves and request each date range focus move once.
+- Wrap the mode buttons and align the selectors in constrained themed Calendar headers.
+- Size the themed Pagination selector from its selected label or configured width.
+- Keep a range preview visible when the owner keeps a controlled picker open after a close request.
+- Apply the ConfigProvider CSP nonce to Tour scroll locks and update it during an open tour.
+- Keep Upload error tooltips next to their file rows, including custom `itemRender` wrappers.
+- Honor empty Cascader icon overrides and preserve the suffix space used by Ant Design.
+- Match Tree key handling when releasing controlled selection, checks, expansion, or loaded state.
+- Restore TreeSelect expansion and reload eligible branches when controlled keys are released.
+- Clear Cascader loading when a lazy option becomes an inferred leaf.
+- Preserve the initiating Cascader row action through synchronous `loadData` updates.
+- Preserve Form errors and warnings on unchanged fields during partial value merges.
+- Include synchronous filter writes in the values returned by `Form.getFieldsValue`.
+- Preserve the selected tab when the owner releases the controlled `Tabs.activeKey` prop.
+- Apply repeated Segmented selections and Sider collapse requests after the owner releases control.
+- Apply repeated Card tab selections after the owner releases control or the tab list remounts.
+
 ## [0.1.6]
 
 ### Added

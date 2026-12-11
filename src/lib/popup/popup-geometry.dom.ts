@@ -4,6 +4,17 @@ import type { PopupArea } from './popup-position.engine';
 
 type BrowserWindow = NonNullable<Document['defaultView']>;
 
+/** Converts a measured border box to the CSS units used for Trigger alignment. */
+export function getPopupBoxScale(
+  box: Pick<DOMRectReadOnly, 'width' | 'height'>,
+  style: Pick<CSSStyleDeclaration, 'width' | 'height'>
+) {
+  return {
+    scaleX: Math.round(box.width / Number.parseFloat(style.width) * 1000) / 1000,
+    scaleY: Math.round(box.height / Number.parseFloat(style.height) * 1000) / 1000
+  };
+}
+
 export interface PopupPoint {
   readonly x: number;
   readonly y: number;

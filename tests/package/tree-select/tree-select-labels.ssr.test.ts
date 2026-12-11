@@ -1,7 +1,7 @@
 import { render } from 'svelte/server';
 import type { Snippet } from 'svelte';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-import type { TreeSelectProps, TreeSelectValue } from '@woodger/antd';
+import type { TreeSelectProps, TreeSelectValue, TreeTitleRenderer } from '@woodger/antd';
 import registry from '../../porting-registry';
 import source from '../../browser/fixtures/ant-design-tree-select-labels-reference.json';
 import reference from '../../browser/fixtures/ant-design-tree-select-labels-ssr-reference.json';
@@ -30,7 +30,7 @@ describe('TreeSelect renderer labels on the server', () => {
   it('preserves generic Data and pins both independent React references', () => {
     type Data = { code: number; caption: string; payload: { id: number; }; };
     expectTypeOf<TreeSelectProps<TreeSelectValue, Data>['treeTitleRender']>()
-      .toEqualTypeOf<Snippet<[Data]> | undefined>();
+      .toEqualTypeOf<Snippet<[Data]> | TreeTitleRenderer<Data> | undefined>();
     for (const metadata of [source.reference, reference.reference]) {
       expect(metadata).toMatchObject({ version: registry.upstream.version,
         revision: registry.upstream.revision, archiveSha256: registry.upstream.archiveSha256,

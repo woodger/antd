@@ -1,7 +1,9 @@
 <script lang="ts">
   // Manages the color value, format, and panel visibility. Editing and completing a selection emit
   // separate events.
-  import { onDestroy, untrack } from 'svelte';
+  import { createRawSnippet, onDestroy, tick, untrack } from 'svelte';
+  import { createAttachmentKey } from 'svelte/attachments';
+  import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
@@ -9,7 +11,11 @@
   import { useForm, useFormField } from '../form/form-context';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
-  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import {
+    connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin,
+    watchPortaledPopupLeave
+  } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
@@ -75,15 +81,38 @@
     () => ({
       visible: open,
       forceRender: false,
-      enabled: designTheme.state.token.motion,
+      enabled: designTheme.state.token.motion !== false,
       defaultName: `${config.getPrefixCls()}-zoom-big`
     })
   );
   const presented = $derived(open || motion.leaving);
   const rendered = $derived(open || visited && !props.destroyOnHidden || motion.retained);
   let portalTarget = $state<HTMLElement | ShadowRoot>();
-  let containerGetter = $derived(props.getPopupContainer || config.getPopupContainer);
-  let customContainer = $derived(rendered && containerGetter !== undefined);
+  let usesModalPortal = $state(false);
+  let previousPaletteTarget: HTMLElement | ShadowRoot | undefined;
+  let paletteRevision = $state(0);
+  let paletteRequestRevision = $state(0);
+  const containerGetter = $derived(props.getPopupContainer || config.getPopupContainer);
+  let paletteHostReady = $state(false);
+  let resumedServerPalette = $state(typeof document === 'undefined');
+  let recognizeServerPalette = $state(untrack(() => open && Boolean(containerGetter)));
+  const paletteContentReady = $derived(
+    rendered && (!containerGetter || paletteHostReady || resumedServerPalette)
+  );
+  // Маркер отличает уже отрисованную серверную палитру от нового клиентского содержимого.
+  const serverPaletteMarker = createRawSnippet(() => {
+    let created = false;
+    return {
+      render() {
+        created = true;
+        return '<template></template>';
+      },
+      setup() {
+        if (!created) resumedServerPalette = true;
+      }
+    };
+  });
+  const portalAttributes = { [createAttachmentKey()]: attachPortal };
   let actualPlacement = $state('bottom');
   let arrowStyle = $state('');
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -213,25 +242,97 @@
       untrack(() => anchor?.focus({ preventScroll: true }));
     }
   });
-  $effect.pre(() => {
-    const getter = containerGetter;
-    const source = anchor;
-    // A new getter for the same DOM container does not require reconnecting the portal.
-    portalTarget = rendered && source ? getter?.(source) : undefined;
+  $effect(() => {
+    if (!rendered) {
+      paletteHostReady = false;
+      resumedServerPalette = false;
+      recognizeServerPalette = false;
+      return;
+    }
+    if (paletteHostReady) {
+      resumedServerPalette = false;
+      recognizeServerPalette = false;
+      return;
+    }
+    if (!containerGetter) {
+      paletteHostReady = true;
+      return;
+    }
+
+    // Соседний контейнер может получить bind:this уже после создания оболочки палитры.
+    let current = true;
+    void tick().then(() => {
+      if (current) paletteHostReady = true;
+    });
+    return () => { current = false; };
   });
+  $effect(() => {
+    const source = anchor;
+    if (!source) {
+      return;
+    }
+
+    const hasContent = rendered;
+    const getter = hasContent ? containerGetter : undefined;
+    if (getter) {
+      if (!paletteHostReady) return;
+
+      // Resolve stable getters after the owner's new host and palette state are committed.
+      void mergedProps;
+      void open;
+      void color;
+      void mode;
+      void format;
+      void activeIndex;
+      void dragging;
+      void paletteRequestRevision;
+    }
+    updatePaletteTarget(source, hasContent, getter);
+  });
+
+  /** Синхронизирует контейнер и пересоздаёт палитру при его замене. */
+  function updatePaletteTarget(
+    source: HTMLElement, hasContent: boolean, getter: typeof containerGetter
+  ) {
+    const { destination, modal } = resolvePaletteTarget(source, getter);
+
+    if (hasContent && previousPaletteTarget && previousPaletteTarget !== destination) {
+      paletteRevision = untrack(() => paletteRevision + 1);
+      // The old palette owns the gesture being disposed with its controls.
+      dragging = false;
+      // A replacement host mounts its palette only when the owner opens it.
+      if (!open) {
+        visited = false;
+      }
+    }
+    previousPaletteTarget = hasContent ? destination : undefined;
+    portalTarget = destination;
+    usesModalPortal = Boolean(modal);
+  }
+
+  /** Разрешает пользовательский хост или стандартную цель внутри открытого диалога. */
+  function resolvePaletteTarget(source: HTMLElement, getter: typeof containerGetter) {
+    const modal = getter ? null : host?.closest<HTMLDialogElement>('dialog:modal');
+    return { destination: getter?.(source) ?? modal ?? source.ownerDocument.body, modal };
+  }
+
+  /** Возвращает корневой узел пользовательского триггера, если он уже отрисован. */
+  function readAnchor(element: HTMLSpanElement) {
+    return element.firstElementChild as HTMLElement ?? element;
+  }
   $effect(() => { innerMode = color.isGradient() ? 'gradient' : 'single'; });
   $effect(() => {
     mounted = true;
-    const element = host;
-    if (!element) {
+    const trigger = host;
+    if (!trigger) {
       return;
     }
-    function update() {
-      anchor = element!.firstElementChild as HTMLElement ?? element;
-    }
+    const update = () => {
+      anchor = readAnchor(trigger);
+    };
     update();
     const observer = new MutationObserver(update);
-    observer.observe(element, { childList: true });
+    observer.observe(trigger, { childList: true });
     return () => observer.disconnect();
   });
   $effect(() => {
@@ -240,7 +341,7 @@
   $effect(() => {
     const surface = popup;
     const source = anchor;
-    if (!presented || !surface || !source) {
+    if (!presented || !paletteContentReady || !surface || !source || !portalTarget) {
       return;
     }
     const { clearProjection, ...alignment } = createColorPickerAlignment(surface, {
@@ -273,9 +374,13 @@
       allowOffscreenAnchor: true,
       maxWidth: '100vw',
       ...alignment,
+      outsideEvents: 'mouse',
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => isPopupFocusWithin(surface, target),
       preserveFocus: false,
       onPlacement: () => {},
       onDismiss: reason => {
+        cancelHover();
         requestOpen(false);
         if (reason === 'escape' && !open) source.focus({ preventScroll: true });
       }
@@ -285,11 +390,54 @@
       clearProjection();
     };
   });
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !open || props.trigger !== 'hover') {
+      return;
+    }
+
+    const root = portalTarget?.getRootNode() ?? surface.getRootNode();
+    return watchPortaledPopupLeave(surface, root, () => hover(false));
+  });
   onDestroy(() => {
     mounted = false;
     cancelHover();
     portalMarker?.remove();
   });
+
+  /** Переносит оболочку до запуска эффектов палитры, сохраняя исходную тему. */
+  function attachPortal(element: HTMLElement) {
+    const trigger = host;
+    const canMountContent = paletteContentReady;
+    const target = portalTarget;
+
+    return untrack(() => {
+      const source = trigger ? readAnchor(trigger) : undefined;
+      // Временное размещение серверной оболочки не меняет ключ первого подтверждённого хоста.
+      const destination = source && canMountContent && !previousPaletteTarget
+        ? resolvePaletteTarget(source, containerGetter).destination : target;
+      if (!destination) return;
+
+      portalOrigin ??= element.parentElement ?? undefined;
+      if (!portalOrigin) {
+        return;
+      }
+
+      if (!portalMarker) {
+        portalMarker = element.ownerDocument.createComment('color-picker-portal');
+        portalOrigin.insertBefore(portalMarker, element);
+      }
+
+      return connectPopupPortal(element, {
+        getPopupContainer: () => destination,
+        reference: source,
+        autoLock: false,
+        origin: portalOrigin,
+        marker: portalMarker,
+        preservePointerEvents: true
+      });
+    });
+  }
 
   // An action can synchronously update the owner before its completion is sent.
   function prepareComplete(opaque = props.disabledAlpha && getColorAlpha(color) < 100) {
@@ -330,10 +478,52 @@
     }
   }
 
+  /** Запоминает назначение до запроса и перепроверяет его после обновления DOM владельцем. */
+  function capturePaletteRequest(recheck: boolean) {
+    const source = anchor;
+    const getter = containerGetter;
+    if (!source || !getter || !rendered) {
+      return;
+    }
+
+    const previousOpen = open;
+    const previousFormat = format;
+    const previousTarget = recheck ? undefined : getter(source) ?? source.ownerDocument.body;
+
+    return () => {
+      void tick().then(() => {
+        if (!mounted || !rendered || !source.isConnected || anchor !== source
+          || containerGetter !== getter || open !== previousOpen || format !== previousFormat) {
+          return;
+        }
+
+        // Повторный запрос учитывает изменения владельца после начала обработчика.
+        if (previousTarget === undefined
+          || (getter(source) ?? source.ownerDocument.body) !== previousTarget) {
+          paletteRequestRevision += 1;
+        }
+      });
+    };
+  }
+
+  /** Сохраняет порядок записи внутреннего состояния и вызова обработчика владельца. */
+  function publishPaletteRequest(recheck: boolean, apply: () => void) {
+    let refresh: (() => void) | undefined;
+    try {
+      refresh = untrack(() => capturePaletteRequest(recheck));
+    }
+    finally {
+      apply();
+    }
+    refresh?.();
+  }
+
   function changeFormat(next: ColorFormat) {
     const previous = format;
-    innerFormat = next;
-    if (previous !== next) props.onFormatChange?.(next);
+    publishPaletteRequest(innerFormat !== next, () => {
+      innerFormat = next;
+      if (previous !== next) props.onFormatChange?.(next);
+    });
   }
 
   function requestOpen(next: boolean) {
@@ -343,8 +533,11 @@
     if (next === (props.open ?? innerOpen)) {
       return;
     }
-    innerOpen = next;
-    props.onOpenChange?.(next);
+    // При открытии rc-trigger заново определяет положение указателя над триггером.
+    publishPaletteRequest(next || innerOpen !== next, () => {
+      innerOpen = next;
+      props.onOpenChange?.(next);
+    });
   }
 
   /** Discards the pending pointer action when the pointer changes surface or the owner unmounts. */
@@ -353,10 +546,39 @@
     timer = undefined;
   }
 
+  /** Routes touch through its own action so a tap does not also start or end hover. */
+  function hoverFromPointer(event: PointerEvent, next: boolean) {
+    if (event.pointerType !== 'touch') hover(next);
+  }
+
+  /** Includes separately mounted popup controls in the palette's hover surface. */
+  function leavePalette(event: PointerEvent & { currentTarget: HTMLDivElement }) {
+    const { currentTarget, relatedTarget } = event;
+    if (event.pointerType === 'touch' || isPopupFocusWithin(currentTarget, relatedTarget)) {
+      return;
+    }
+
+    hover(false);
+  }
+
+  function toggleFromTouch(event: TouchEvent) {
+    if (!mounted || props.trigger !== 'hover' || disabled || event.defaultPrevented) {
+      return;
+    }
+
+    cancelHover();
+    requestOpen(!open);
+  }
+
   function hover(next: boolean) {
     cancelHover();
     if (!mounted || props.trigger !== 'hover') {
       return;
+    }
+
+    // Вход указателя обновляет назначение даже при уже открытой палитре.
+    if (next && open && containerGetter) {
+      paletteRequestRevision += 1;
     }
 
     const delay = getTooltipDelay(next ? enterDelay : leaveDelay);
@@ -451,6 +673,7 @@
       {#if props.showText}
         <span class={[`${prefixCls}-trigger-text`, classes.description]} style={styles.description}>
           {#if typeof props.showText === 'function'}{@render props.showText(color)}
+          {:else if typeof props.showText === 'object'}<RenderContent value={props.showText.render(color)} />
           {:else if color.cleared}{locale.transparent}
           {:else if color.isGradient()}
             {#each color.getColors() as stop, index}
@@ -469,38 +692,21 @@
     onMode={changeMode} onFormat={changeFormat} />
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`color-picker-prefix:${prefixCls}:${rootPrefix}`} />{/if}{#if popoverCss}<ThemeScopeStyle css={popoverCss} scope={`popover-prefix:${popoverPrefix}`} />{/if}<span bind:this={host} class="ant-popover-trigger" role="presentation"
-  onpointerenter={event => {
-    if (event.pointerType !== 'touch') hover(true);
-  }}
-  onpointerleave={() => hover(false)} onclick={event => {
+  onpointerenter={event => hoverFromPointer(event, true)}
+  onpointerleave={event => hoverFromPointer(event, false)} ontouchstart={toggleFromTouch}
+  onclick={event => {
     if (!event.defaultPrevented && (props.trigger ?? 'click') === 'click') requestOpen(!open);
   }}>{@render triggerContent()}</span>
-<div class="ant-svelte-theme" data-ant-theme={config.theme.mode} data-ant-primary={config.theme.primary}
+{#key paletteRevision}<div class="ant-svelte-theme" data-ant-theme={config.theme.mode}
+  data-ant-primary={config.theme.primary}
   data-ant-compact={config.theme.compact || undefined}
   style={`display:contents;${config.themeStyle ?? ''}`}
-  {@attach element => {
-    const source = anchor;
-    const container = portalTarget;
-    const custom = customContainer;
-    if (!source) return;
-    return untrack(() => {
-      portalOrigin ??= element.parentElement ?? undefined;
-      if (!portalOrigin) return;
-      if (!portalMarker) {
-        portalMarker = element.ownerDocument.createComment('color-picker-portal');
-        portalOrigin.insertBefore(portalMarker, element);
-      }
-      return connectPopupPortal(element, {
-        getPopupContainer: custom ? () => container ?? element.ownerDocument.body : undefined,
-        reference: source,
-        autoLock: false,
-        origin: portalOrigin,
-        marker: portalMarker
-      });
-    });
-  }}>
+  style:pointer-events={usesModalPortal ? 'auto' : undefined}
+  {...portalAttributes}>
+  {#if recognizeServerPalette}{@render serverPaletteMarker()}{/if}
+  <!-- svelte-ignore a11y_click_events_have_key_events (The panel observes clicks from its controls, which own activation and keyboard handling.) -->
   <div bind:this={popup} id={`ant-color-picker-${id}`} role="dialog" aria-label="Color picker"
-    popover="manual" hidden tabindex="-1" dir={config.direction}
+    popover="manual" hidden tabindex="-1" dir={config.direction} onclick={notifyPopupClick}
     inert={motion.leaving || undefined} data-ant-overlay-motion={motion.zoom}
     data-ant-color-picker-prefix={prefixCls} data-ant-color-picker-root-prefix={rootPrefix}
     class={[popoverPrefix, 'ant-color-picker-css-var', 'color-picker-popup',
@@ -510,7 +716,7 @@
     {@attach popupStyle.attach}
     data-ant-color-theme={config.theme.mode} data-ant-color-primary={config.theme.primary}
     onanimationend={motion.end} ontransitionend={motion.end}
-    onpointerenter={cancelHover} onpointerleave={() => hover(false)}>
+    onpointerenter={cancelHover} onpointerleave={leavePalette}>
     {#if arrow.show}
       <div class={[`${popoverPrefix}-arrow`, popupSlots.classNames.arrow]}
         style={inlineStyleText(arrowStyle, popupSlots.styles.arrow) || undefined}
@@ -518,10 +724,10 @@
     {/if}
     <div class={[`${popoverPrefix}-container`, 'color-picker-surface', popupSlots.classNames.container]}
       style={inlineStyleText(popupSlots.styles.container) || undefined}>
-      {#if rendered}
+      {#if paletteContentReady}
         <div class={[`${popoverPrefix}-content`, popupSlots.classNames.content]}
           style={inlineStyleText(popupSlots.styles.content) || undefined}>{@render paletteContent()}</div>
       {/if}
     </div>
   </div>
-</div>
+</div>{/key}

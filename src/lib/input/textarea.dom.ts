@@ -135,41 +135,40 @@ export function createTextAreaMeasure(
     }
   }
 
-  // Publishes the stable geometry outside the effects that apply autosize styles.
-  function reportSize() {
-    if (!active || !element.isConnected) return;
+  // Only a layout observation can publish geometry. Capture it before the next autosize pass.
+  function reportObservedSize() {
+    if (!active || !element.isConnected) {
+      return;
+    }
 
     const bounds = element.getBoundingClientRect();
-    const dimensions = [
-      Math.floor(bounds.width),
-      Math.floor(bounds.height),
-      element.offsetWidth,
-      element.offsetHeight
-    ];
-    if (dimensions.some((value, index) => value !== previous[index])) {
-      previous = dimensions;
-      notify({ width: dimensions[0], height: dimensions[1] });
+    const width = Math.floor(bounds.width);
+    const height = Math.floor(bounds.height);
+    const dimensions = [width, height, element.offsetWidth, element.offsetHeight];
+    if (dimensions.every((value, index) => value === previous[index])) {
+      return;
     }
+
+    previous = dimensions;
+    view.queueMicrotask(() => {
+      if (active && element.isConnected) notify({ width, height });
+    });
   }
 
-  // Coalesces style changes and ResizeObserver events into one notification per frame.
-  function schedule() {
-    if (active && !frame) {
+  // Coalesces follow-up autosize measurements after observed layout changes.
+  function scheduleAutoSize() {
+    if (active && autoSize && !frame) {
       frame = view.requestAnimationFrame(() => {
         frame = 0;
         applyAutoSize();
-        reportSize();
       });
     }
   }
-  const observer = new view.ResizeObserver(schedule);
+  const observer = new view.ResizeObserver(() => {
+    reportObservedSize();
+    scheduleAutoSize();
+  });
   observer.observe(element);
-
-  // Updates the editor synchronously and observes its final size after rendering.
-  function sync() {
-    applyAutoSize();
-    schedule();
-  }
 
   return {
     // Reproduces the authored style and changes the subscription to the general meter when
@@ -199,9 +198,9 @@ export function createTextAreaMeasure(
         }
         shadow.users++;
       }
-      sync();
+      applyAutoSize();
     },
-    sync,
+    sync: applyAutoSize,
     // Cancels the observation and the frame, restores the author's styles and releases the common meter.
     destroy() {
       active = false;

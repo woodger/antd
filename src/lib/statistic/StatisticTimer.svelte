@@ -2,7 +2,9 @@
   import { untrack } from 'svelte';
   import Statistic from './Statistic.svelte';
   import { formatStatisticTime } from './statistic-timer.engine';
-  import { createStatisticTimerModel } from './statistic-timer.model.svelte.js';
+  import {
+    createStatisticTimerModel, type StatisticTimerRequest
+  } from './statistic-timer.model.svelte.js';
   import type { StatisticTimerProps } from './statistic-timer.types';
   import type { StatisticValue } from './statistic.types';
 
@@ -17,7 +19,17 @@
     nativeElement = $bindable(),
     ...rest
   }: StatisticTimerProps = $props();
-  let request = $derived({ value, type });
+  let previousRequest: StatisticTimerRequest | undefined;
+  const request = $derived.by(() => {
+    const target = value;
+    const mode = type;
+    // A prop spread can be replaced when only the listeners change.
+    if (!previousRequest || !Object.is(previousRequest.value, target)
+      || previousRequest.type !== mode) {
+      previousRequest = { value: target, type: mode };
+    }
+    return previousRequest;
+  });
   const model = createStatisticTimerModel(() => request, () => ({ onChange, onFinish }));
 
   function formatValue(formatValue: StatisticValue) {

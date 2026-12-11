@@ -18,8 +18,9 @@ img. RootClassName and styles.root apply to the wrapper. Bind:nativeElement and
 bind:imageElement expose native refs. Preview defaults to true. False gives a
 passive image. The interactive wrapper uses a native non-submit button.
 Enter and Space open preview, and onKeyDown is available. Pointer opening occurs
-before onClick as in upstream. Image is independent of Form and ConfigProvider
-control disabled.
+before onClick as in upstream. The click uses the same listener throughout the
+event, including when the open request replaces that listener or removes the
+thumbnail. Image is independent of Form and ConfigProvider control disabled.
 
 PrefixCls sets the local Image base prefix. An empty string inherits the shared
 ConfigProvider.prefixCls. Thumbnail, placeholder and cover, and preview classes
@@ -53,10 +54,34 @@ Authored placeholder content can cover the resumed request until the image loads
 value gives the surface a progressbar role and a percentage label. An omitted
 or non-finite value sets `aria-busy` and announces `Loading` in a polite status.
 
-`progress.render` takes a snippet with the default rail and the rounded
-percentage. The rail snippet renders when a finite percentage is available.
-For indeterminate progress, the render snippet receives `0`. The `root`,
-`content`, `rail`, and `indicator` slots accept
+`progress.render` accepts a snippet with the default rail and rounded
+percentage, or an object with a value-producing `render` method. During
+indeterminate progress both receive `0` as the percentage. The snippet gets
+an empty rail snippet, and the method gets `null` for the rail and its
+attributes.
+
+```svelte
+<script lang="ts">
+  import { Image, type ImageProgressRenderer } from '@woodger/antd';
+
+  const progress: ImageProgressRenderer = {
+    render(rail, percent) {
+      return rail === null ? 'Preparing photo' : [rail, `Generating ${percent}%`];
+    }
+  };
+</script>
+
+<Image src="/photo.jpg" width={240}
+  placeholder={{ progress: { percent: 48, render: progress } }} />
+```
+
+The method can return text, numbers, snippets, or nested content. A result
+with `{ rail: { ...attributes } }` renders a copy of the default rail with
+the supplied attributes. A supplied `style` replaces that copy's style.
+An empty result leaves the loading surface active with empty content.
+[React renderer measurements](../../../tests/reference/ant-design-image-progress-render-reference.json)
+
+The `root`, `content`, `rail`, and `indicator` slots accept
 `classNames.placeholder.progress` and CSS text or objects in
 `styles.placeholder.progress`.
 The progress root takes `width`, `height`, `styles.root`, and `style`, followed
@@ -106,6 +131,20 @@ to the document, including when the owner inserts a detached target or fragment.
 For a nested preview with `focusTrap: false`, use a target within its host dialog
 to keep the preview interactive.
 
+Image and ImagePreviewGroup mount `imageRender` in the initially selected host.
+A host that appears with opening can replace the provisional viewer before it is
+shown. The native viewer receives focus and reports `afterOpenChange(true)` in
+the resolved host. [First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json)
+
+Selectors and getters resolve again after `Image.src` changes or ImagePreviewGroup
+displays a new active image. Changing which node the selector matches or the
+getter returns takes effect on the next resolution.
+The first declined close request also resolves the container. If a later
+`onOpenChange` mounts or replaces the host while the viewer stays open,
+the viewer follows that host in the same update.
+[Prop update comparison](../../../tests/browser/image/image-container-update.spec.ts) ·
+[Visibility request comparison](../../../tests/browser/dialog/dialog-request-host.spec.ts)
+
 Changing the resolved container recreates the viewer panel while preserving the
 transform and opener. The new panel reports `afterOpenChange(true)` after its
 opening phase. A different getter that returns the same target preserves the
@@ -149,11 +188,23 @@ release. Mouse rebound preserves the upstream check for changes on both axes.
 OnTransform({ transform, action }) reports changes through an animation frame
 queue. Close resets a changed transform. Actions include zoomIn, zoomOut,
 rotateLeft, rotateRight, flipX, flipY, wheel, doubleClick, move, dragRebound,
-touchZoom, and reset or close. ActionsRender(original, info) and
-imageRender(original, info) are snippets. Render original with @render. Info
-contains transform and image, and toolbar info also has current, total, and
-actions. Call info.actions.onReset to reset. Native Pointer Events and capture
-handle mouse and touch interaction and clean up on unmount.
+touchZoom, and reset or close. Native Pointer Events and capture handle mouse
+and touch interaction and clean up on unmount.
+
+## Preview renderers
+
+`imageRender` and `actionsRender` accept snippets or objects with a
+value-producing `render(original, info, props)` method. Both forms receive
+the configured image and transform. The group image renderer also receives
+the zero-based index. The toolbar renderer receives the index, total, icons,
+and actions. Call `info.actions.onReset` to reset the transform.
+
+The method can return the original snippet, custom content, or a nested list
+combining them. Return `{ imageNode: attributes }` to render a copy of the
+standard image with patched attributes. Return `{ actionsNode: attributes }`
+to patch the toolbar. A supplied `style` replaces the copy's style. The image
+loads the returned node's source and uses that node's fallback. The renderer
+info continues to describe the configured image. [React renderer measurements](../../../tests/reference/ant-design-image-preview-render-reference.json)
 
 ## Preview action buttons
 
@@ -235,8 +286,9 @@ applies its resolved `z-index` after `styles.popup.root`.
 Preview mask fields inherit individually. An undefined close icon inherits from
 the provider. In the Svelte API, `closeIcon: null` hides the close button.
 The pinned React example with a provider icon renders that icon for a local
-`null`. React also flattens nested progress classes in the test case. Svelte
-applies the progress classes from both layers.
+`null`. The React progress render omits nested classes for `root`, `content`,
+and `rail`. Svelte applies the progress classes from both layers.
+[React renderer measurements](../../../tests/reference/ant-design-image-progress-render-reference.json)
 
 An Image semantic resolver receives the effective `preview`, including its
 container and a boolean `mask`. The resolver receives `preview: null` when

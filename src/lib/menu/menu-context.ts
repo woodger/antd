@@ -4,9 +4,11 @@ import type { menuSemantics } from './menu-semantic.engine';
 import type { MenuMode, MenuProps, MenuTheme } from './menu.types';
 import type { DropdownMenuContext } from '../dropdown/dropdown-menu-context';
 
-export interface MenuBranchHover {
-  schedule: (entering: boolean) => void;
+export interface MenuBranchHandlers {
+  schedule: (entering: boolean, related: Node | null) => void;
   notify: (event: MouseEvent, entering: boolean, surface: HTMLElement) => void;
+  refreshContainer: () => void;
+  refreshAfterOwnerUpdate: () => void;
 }
 
 export interface MenuContext {
@@ -28,6 +30,7 @@ export interface MenuContext {
   readonly motionReady: boolean;
   readonly motionEnabled: boolean;
   readonly locked: boolean;
+  readonly parentPopupShown?: boolean;
   /** The outgoing surface gives DOM-ID a new copy of the same lines. */
   readonly exiting: boolean;
   readonly componentTheme: {
@@ -53,8 +56,11 @@ export interface MenuContext {
   readonly getPopupContainer: MenuProps['getPopupContainer'];
   id: (key: string) => string;
   register: (key: string, element: HTMLElement) => () => void;
-  registerHover: (key: string, handler: MenuBranchHover) => () => void;
-  hover: (entry: MenuEntry, open: boolean) => void;
+  registerBranch: (key: string, handler: MenuBranchHandlers) => () => void;
+  registerPopupDismissal: (depth: number, dismiss: (target: Node) => void) => () => void;
+  refreshSubmenuContainers: () => void;
+  shouldNotifyItemEnter: (key: string, event: MouseEvent) => boolean;
+  hover: (entry: MenuEntry, open: boolean, related: Node | null) => void;
   notifyPopupHover: (entry: MenuEntry, event: MouseEvent, entering: boolean,
     surface: HTMLElement) => void;
   keydown: NonNullable<MenuProps['onkeydown']>;

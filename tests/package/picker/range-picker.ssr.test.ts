@@ -1,8 +1,9 @@
 import dayjs from 'dayjs';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import { RangePicker } from '@woodger/antd';
+import { RangePicker, type RangePickerValue } from '@woodger/antd';
 import RangePickerFixtures from '../../browser/fixtures/RangePickerFixtures.svelte';
+import invalidReference from '../../reference/ant-design-picker-invalid-value-reference.json';
 
 describe('RangePicker SSR', () => {
   it('renders two formatted Dayjs boundaries with native names and separate ids', () => {
@@ -42,6 +43,17 @@ describe('RangePicker SSR', () => {
     expect(body.match(/value=""/g)).toHaveLength(2);
     expect(body.match(/ disabled/g)).toHaveLength(1);
     expect(body).not.toContain('value="2026-01-01"');
+  });
+  it('reports an invalid read-only date separately from an empty boundary', () => {
+    const invalid = dayjs(Number.NaN);
+    const value: RangePickerValue = [null, invalid];
+    const { body } = render(RangePicker, { props: { value, allowEmpty: true, inputReadOnly: true } });
+    const editors = body.match(/<input\b[^>]*>/g) ?? [];
+    const fields = editors.map(editor => editor.match(/ value="([^"]*)"/)?.[1]);
+
+    expect(fields).toEqual(invalidReference.serverFields);
+    expect(editors.map(editor => editor.includes('aria-invalid="true"')))
+      .toEqual(invalidReference.serverInvalid.range);
   });
   it('renders initially open twin panels hidden until browser positioning', () => {
     const body = render(

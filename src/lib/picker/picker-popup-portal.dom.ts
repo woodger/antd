@@ -26,7 +26,8 @@ function requiresDocumentPlane(
 export function createPickerPopupPortal(
   popup: HTMLElement,
   getTarget: () => HTMLElement | ShadowRoot | undefined,
-  getAuthoredStyle: () => string | undefined
+  getAuthoredStyle: () => string | undefined,
+  canProject: () => boolean
 ) {
   const { body, documentElement, defaultView: view } = popup.ownerDocument;
   let measurePlane: ReturnType<typeof createPopupPortalProjection> | undefined;
@@ -68,6 +69,8 @@ export function createPickerPopupPortal(
       const scale = readPopupPortalScale(popup, view);
       transformed = zoom !== 1 || !scale || scale.some(value => value !== 1);
     }
+
+    if (!canProject()) return;
 
     if (!measurePlane) {
       const fit = createPopupPortalFit(

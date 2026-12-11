@@ -1,15 +1,28 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Button, ConfigProvider, Modal, type ThemeConfig } from '@woodger/antd';
+  import { Button, ConfigProvider, Modal, Tour, type ThemeConfig } from '@woodger/antd';
   import reference from './ant-design-config-provider-csp-reference.json';
 
-  let { profile = 'nested' }: { profile?: 'nested' | 'strict' | 'shadow' } = $props();
+  let { profile = 'nested', portal = 'default' }: {
+    profile?: 'nested' | 'strict' | 'shadow' | 'tour';
+    portal?: 'default' | 'body' | 'custom' | 'inline';
+  } = $props();
   const [firstNonce, nextNonce] = reference.nonces;
   const theme: ThemeConfig = { token: { colorPrimary: '#237804', motion: false } };
-  let nonce = $state(firstNonce);
+  let nonce = $state<string | undefined>(firstNonce);
   let host = $state<HTMLDivElement>();
   let shadow = $state<ShadowRoot>();
   let open = $state(false);
+  let tourTarget = $state<HTMLButtonElement>();
+  let tourHost = $state<HTMLDivElement>();
+  let tourMounted = $state(true);
+  const tourSteps = [{ title: 'CSP Tour', target: () => tourTarget ?? null }];
+  const tourContainers = {
+    default: undefined,
+    body: () => document.body,
+    custom: () => tourHost ?? document.body,
+    inline: false
+  } as const;
 
   onMount(() => {
     if (host) shadow = host.attachShadow({ mode: 'open' });
@@ -36,5 +49,19 @@
       <button type="button" onclick={() => { open = true; }}>Open CSP dialog</button>
       <Modal bind:open title="CSP dialog" getContainer={shadow}>Shadow content</Modal>
     {/if}
+  {/if}
+  {#if profile === 'tour'}
+    <ConfigProvider prefixCls="nonce-tour">
+      <button type="button" bind:this={tourTarget}>Tour target</button>
+      <button type="button" onclick={() => { open = true; }}>Open CSP Tour</button>
+      <button type="button" onclick={() => { tourMounted = false; }}>Remove CSP Tour</button>
+      <button type="button" onclick={() => { nonce = undefined; }}>Reset nonce</button>
+      <div id="custom-tour-portal" bind:this={tourHost} style:position="relative"></div>
+      {#if tourMounted}
+        <Tour {open} onClose={() => { open = false; }} steps={tourSteps}
+          getPopupContainer={tourContainers[portal]} />
+      {/if}
+      <div style:height="150vh"></div>
+    </ConfigProvider>
   {/if}
 </ConfigProvider>

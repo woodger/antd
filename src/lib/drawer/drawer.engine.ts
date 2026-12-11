@@ -4,6 +4,7 @@ import type {
   DrawerPlacement, DrawerPushConfig, DrawerSize
 } from './drawer.types';
 import { resolveDialogFocusable, resolveDialogMask } from '../dialog/dialog-interaction.engine';
+import { parseCssDuration } from '../motion/motion-duration.engine';
 
 export const DEFAULT_DRAWER_SIZE = 378;
 export const DEFAULT_DRAWER_PUSH_DISTANCE = 180;
@@ -118,11 +119,5 @@ export function getDrawerTransform(placement: DrawerPlacement): string {
 
 /** Returns the duration in milliseconds, including the zero value of the theme. */
 export function getDrawerMotionDuration(value: string): number {
-  const match = value.trim().match(/^(\d*\.?\d+)(ms|s)$/);
-  if (!match) {
-    return 300;
-  }
-
-  const duration = Number(match[1]) * (match[2] === 's' ? 1000 : 1);
-  return Number.isFinite(duration) ? duration : 300;
+  return parseCssDuration(value) ?? 300;
 }

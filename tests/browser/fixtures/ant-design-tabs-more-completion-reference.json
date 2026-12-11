@@ -1,0 +1,1156 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "viewport": {
+      "width": 1040,
+      "height": 720
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "owner": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": false,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "internal": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "declined": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "trigger",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": false,
+            "painted": false
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": false,
+            "painted": false
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "initially-open": [
+      {
+        "step": "initial",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      }
+    ],
+    "trigger-default": [
+      {
+        "step": "initial",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "default-off",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "default-overridden": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "release",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "released-request": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "trigger",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": false,
+            "painted": false
+          }
+        ]
+      },
+      {
+        "step": "release",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "default-motion": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "leave-ready",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "end",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "force-render": [
+      {
+        "step": "initial",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "destroy": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": false,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      },
+      {
+        "step": "open",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "trigger",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "force-destroy": [
+      {
+        "step": "initial",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "trigger",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "motion": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "enter-ready",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "child-end",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "replace",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "end",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "replacement",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "leave-ready",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "end",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "replacement",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "interrupted": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "enter-ready",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "leave-ready",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "enter-ready",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "end",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "leave-ready",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "end",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "unmounted": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "enter-ready",
+        "mounted": true,
+        "painted": true,
+        "motion": true,
+        "events": []
+      },
+      {
+        "step": "unmount",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      }
+    ],
+    "focus-delay": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "focus",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "replace",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "after-delay",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "replacement",
+            "open": true,
+            "mounted": false,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "replacement",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "blur",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "after-delay",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "replacement",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          },
+          {
+            "event": "after",
+            "listener": "replacement",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "focus-cancelled": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "focus-cancel",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "after-delay",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "focus",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "after-delay",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": false,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "blur-cancel",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "after-delay",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "blur",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "after-delay",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": true
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "focus-open-only": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "focus-cancel",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "after-delay",
+        "mounted": true,
+        "painted": true,
+        "motion": false,
+        "events": [
+          {
+            "event": "request",
+            "listener": "initial",
+            "open": true,
+            "mounted": false,
+            "painted": false
+          },
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": true,
+            "mounted": true,
+            "painted": true
+          }
+        ]
+      },
+      {
+        "step": "close",
+        "mounted": true,
+        "painted": false,
+        "motion": false,
+        "events": [
+          {
+            "event": "after",
+            "listener": "initial",
+            "open": false,
+            "mounted": true,
+            "painted": false
+          }
+        ]
+      }
+    ],
+    "focus-unmounted": [
+      {
+        "step": "initial",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "focus",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "unmount",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      },
+      {
+        "step": "after-delay",
+        "mounted": false,
+        "painted": false,
+        "motion": false,
+        "events": []
+      }
+    ]
+  }
+}

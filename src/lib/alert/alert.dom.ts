@@ -1,16 +1,17 @@
 // Manages completion of Alert dismissal. Coordinates WAAPI, reduced motion, and node removal by the
 // calling component.
+import { readMotionDuration } from '../motion/motion-duration.dom';
+
 export { focusAfterNotice as focusAfterAlert } from '../notice/notice.dom';
 
 // Captures geometry and styles before changing height. Returns a dismissal cancellation callback
 // for the component lifecycle.
-export function closeAlert(root: HTMLElement, onHidden: () => void) {
+export function closeAlert(root: HTMLElement, enabled: boolean, onHidden: () => void) {
   const view = root.ownerDocument.defaultView!;
   const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)');
   const style = view.getComputedStyle(root);
-  const token = style.getPropertyValue('--ant-motion-duration-slow').trim();
-  const parsed = Number.parseFloat(token) * (token.endsWith('ms') ? 1 : 1000);
-  const duration = Number.isFinite(parsed) && parsed >= 0 ? parsed : 300;
+  const duration = enabled && !reducedMotion.matches
+    ? readMotionDuration(root, style.getPropertyValue('--ant-motion-duration-slow'), 300) : 0;
   let motion: Animation | undefined;
   let disposed = false;
 
@@ -38,7 +39,7 @@ export function closeAlert(root: HTMLElement, onHidden: () => void) {
       motion?.finish();
   }
 
-  if (reducedMotion.matches || duration === 0) {
+  if (duration === 0) {
     finish();
   }
   else {

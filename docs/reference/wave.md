@@ -33,6 +33,12 @@ target. The info contains the current full GlobalToken, component, className and
 hashId, colorSource, and a native MouseEvent or PointerEvent. `currentTarget` follows
 native event semantics after the deferred call. Custom effects own their cleanup.
 
+`className` combines the nearest provider's `prefixCls` with the `-wave` suffix
+and the current theme hash. For example, `prefixCls="suite"` gives `suite-wave`
+when hashing is disabled. An empty provider prefix inherits. Local Button classes
+and `theme.cssVar.prefix` have their own namespaces. Checkbox and Radio effects
+attach to the internal `ant-wave-target` element.
+
 ## Component rules
 
 | Component | Target and conditions |
@@ -72,6 +78,12 @@ when none of those values is suitable. The effect reads the border radius,
 border offsets, and dimensions after the action. A ResizeObserver tracks
 target size changes.
 
+Custom effects can set the provider-specific color property, for example
+`--suite-wave-color`. In React 6.6.8, the default effect writes its sampled color
+to `--ant-wave-color` even under a custom prefix. The rule then uses the theme's
+primary color. The reference button sampled `rgb(18, 85, 170)` and displayed
+`rgb(197, 42, 145)`. Svelte includes the sampled color in the custom rule's fallback.
+
 The regular wave uses box-shadow at 0.4s and opacity at 2s. The quick Checkbox
 and Radio waves use motionDurationSlow. As in the official UMD, `token.motion=false`
 sets the quick duration to zero and leaves the regular fixed durations in effect.
@@ -84,18 +96,31 @@ leave it in place. The upstream 5000ms deadline removes the effect if transition
 never arrives. On unmount, pending animation frames, timers, observers, and the
 holder DOM are cleaned up. Each repeated effect has its own lifecycle.
 
+Changing `prefixCls` updates the next scheduled effect. Running default effects
+keep their original class and stylesheet until they finish. Runtime rules for a
+custom prefix share a stylesheet per DOM root, prefix, and CSP nonce. Unmounting
+the last control removes those rules once its effects are gone. Canonical Wave
+styles come from `styles.css`. With `theme.zeroRuntime`, matching custom styles
+come from the application's precompiled CSS.
+
 ## Sources and checks
 
 The port includes the wave module, integration points for six upstream families,
 and timing from @rc-component/motion 1.3.3. Colors and behavior were also compared
-with the official antd.min.js. The port is independent of React and its runtime
-dependencies. The wave recipe extracts eight CSS rules without keyframes from the
-verified npm archive. [Upstream wave module](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/_util/wave) ·
-[vendor/wave.css](../../src/lib/vendor/wave.css)
+with the official UMD build. The port is independent of React and its runtime
+dependencies. The default stylesheet and custom prefix template use the same
+eight CSS rules from the verified npm archive. [Upstream wave module](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/_util/wave) ·
+[Default stylesheet](../../src/lib/vendor/wave.css) ·
+[Prefix template](../../src/lib/vendor/wave-prefix.css.js)
 
 - [Color selection](../../src/lib/wave/wave.engine.test.ts)
 - [Public package SSR](../../tests/package/wave/wave.ssr.test.ts)
 - Events, geometry, and lifecycle on Chromium at `?fixture=wave`. [Browser tests](../../tests/browser/wave/wave.spec.ts)
+- Nested and changing prefixes, retained transitions, and authored styles at
+  `?fixture=wave-prefix`. The React reference repeats the same measurements twice.
+  [Browser tests](../../tests/browser/wave/wave-prefix.spec.ts) ·
+  [React capture](../../tests/browser/fixtures/ant-design-wave-prefix-capture.mjs) ·
+  [Measurements](../../tests/reference/ant-design-wave-prefix-reference.json)
 - The pinned current AliasToken reference supplies the public keys. The checks
   include component entries and exclude the private cache key. [Token key reference](../../tests/browser/fixtures/ant-design-wave-token-keys-reference.json)
 

@@ -61,7 +61,7 @@
   $effect.pre(() => {
     const controller = motion;
     const showing = visible;
-    const enabled = theme.state.token.motion && !reduced;
+    const enabled = theme.state.token.motion !== false && !reduced;
     const motionName = `${prefixCls}-loading-icon-motion`;
     if (showing || !enabled) {
       retained = showing;

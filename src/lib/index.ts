@@ -55,6 +55,7 @@ export { getPaginationState } from './pagination/pagination.engine';
 export type {
   ImagePreviewGroupProps,
   ImagePreviewGroupConfig,
+  ImagePreviewCountRenderer,
   ImagePreviewGroupItem,
   ImagePreviewGroupSemanticProps
 } from './image/image-preview-group.types';
@@ -63,6 +64,10 @@ export type {
   ImageProps,
   PlaceholderType,
   ImageProgressConfig,
+  ImageProgressRenderer,
+  ImageProgressRenderResult,
+  ImageProgressRailProps,
+  ImageProgressRailOverride,
   ImageProgressClassNames,
   ImageProgressStyles,
   ImageConfig,
@@ -77,7 +82,14 @@ export type {
   ImageTransformAction,
   ImageInfo,
   ImagePreviewActions,
-  ImagePreviewRenderInfo
+  ImagePreviewRenderInfo,
+  ImagePreviewImageRenderInfo,
+  ImagePreviewImageRenderer,
+  ImagePreviewActionsRenderer,
+  ImagePreviewImageRenderResult,
+  ImagePreviewActionsRenderResult,
+  ImagePreviewImageNodeProps,
+  ImagePreviewActionsNodeProps
 } from './image/image.types';
 export { default as Mentions } from './mentions/mentions.component';
 export { getMentions } from './mentions/mentions.engine';
@@ -93,6 +105,7 @@ export type {
   MentionsEntity,
   MentionsPopupMenu,
   MentionsPopupRender,
+  MentionsPopupRenderer,
   MentionsPopupRenderInfo
 } from './mentions/mentions.types';
 export { default as AutoComplete } from './auto-complete/AutoComplete.svelte';
@@ -200,6 +213,8 @@ export type {
   TreeBasicDataNode,
   TreeFieldDataNode,
   TreeTitleContent,
+  TreeTitleRender,
+  TreeTitleRenderer,
   TreeIconContent,
   TreeSemanticName,
   TreeClassNames,
@@ -250,7 +265,11 @@ export type {
   UploadLocale,
   UploadListContent,
   UploadListOptions,
+  UploadActionIcon,
+  UploadActionIconContent,
+  UploadIconRenderer,
   UploadItemRenderActions,
+  UploadItemRenderer,
   UploadListProgressProps,
   UploadSemanticSlots,
   UploadSemanticInfo,
@@ -310,7 +329,10 @@ export type {
   DatePickerPanelContext,
   DatePickerPanelMode,
   DatePickerPanelNavigation,
-  DatePickerPanelTimeConfig
+  DatePickerPanelTimeConfig,
+  PickerCellRender,
+  PickerPanelRender,
+  PickerExtraFooter
 } from './picker/picker-components.types';
 export { default as TextArea } from './input/TextArea.svelte';
 export type {
@@ -386,6 +408,7 @@ export { default as Breadcrumb } from './breadcrumb/Breadcrumb.svelte';
 export type {
   BreadcrumbProps,
   BreadcrumbItem,
+  BreadcrumbItemRenderer,
   BreadcrumbMenuItem,
   BreadcrumbMenuEntry,
   BreadcrumbMenuProps,
@@ -460,7 +483,7 @@ export type {
   InputPasswordIconRender,
   InputPasswordSemantic
 } from './input/input-password.types';
-export { default as InputNumber } from './input-number/InputNumber.svelte';
+export { default as InputNumber } from './input-number/input-number.component';
 export { default as Slider } from './slider/Slider.svelte';
 export { default as ColorPicker } from './color-picker/ColorPicker.svelte';
 export type { AggregationColor as Color } from './color/color';
@@ -469,7 +492,7 @@ export type { ColorMode, ColorFormat, ColorValue } from './color-picker/color-pi
 export type {
   ColorPickerProps, ColorPickerPreset, ColorPickerConfig, ColorPickerLocale,
   ColorPickerContent, ColorPickerPlacement, ColorPickerSlots, ColorPickerStyles,
-  ColorPickerSemantic
+  ColorPickerSemantic, ColorPickerTextRender, ColorPickerPanelRender, ColorPickerPanelRenderInfo
 } from './color-picker/color-picker.types';
 export { default as Tooltip } from './tooltip/tooltip.component';
 export { default as Popover } from './popover/Popover.svelte';
@@ -557,6 +580,10 @@ export type {
   StatisticConfig,
   StatisticValue,
   StatisticContent,
+  StatisticValueNodeProps,
+  StatisticValueOverride,
+  StatisticValueRenderResult,
+  StatisticValueRenderer,
   StatisticSemanticSlots,
   StatisticSemanticInfo
 } from './statistic/statistic.types';
@@ -719,7 +746,10 @@ export type {
   TabsTabNode,
   TabsTabBarProps,
   TabsDefaultTabBar,
-  TabsRenderTabBar
+  TabsDefaultTabBarContent,
+  TabsRenderTabBar,
+  TabsTabBarContent,
+  TabsTabBarRenderer
 } from './tabs/tabs-nav.types';
 export type {
   TabsAnimatedConfig,
@@ -739,7 +769,10 @@ export type {
   CollapseSemanticSlots,
   CollapseItemSemanticSlots,
   CollapseSemanticInfo,
-  CollapseExpandIconInfo
+  CollapseExpandIconInfo,
+  CollapseExpandIcon,
+  CollapseExpandIconRenderer,
+  CollapseExpandIconElement
 } from './collapse/collapse.types';
 export type {
   DrawerProps, DrawerPlacement, DrawerSize, DrawerResizableConfig, DrawerPushConfig,
@@ -867,7 +900,12 @@ export type {
   StepsSemanticSlots,
   StepsType,
   StepsIconInfo,
-  StepsIconRender
+  StepsIconRender,
+  StepsIconRenderer,
+  StepsIconRendererInfo,
+  StepsIconProps,
+  StepsIconNode,
+  StepsIconContent
 } from './steps/steps-expanded.types';
 export type { StepsLocale } from './types';
 export type {
@@ -1004,6 +1042,7 @@ export type {
   TableColumnGroupType,
   TableColumnsType,
   TableColumnDefaults,
+  TableColumnRender,
   TableColumnTitle,
   TableColumnTitleProps,
   TableKey,
@@ -1017,9 +1056,11 @@ export type {
   TableRowSelection,
   TableRowSelectionType,
   TableRowSelectMethod,
+  TableSelectionCellRender,
   TableSelectionControlProps,
   TableSelectionItem,
   TableSelectionPreset,
+  TableSelectionTitleRender,
   TablePaginationConfig,
   TablePaginationPlacement,
   TableChange,
@@ -1038,7 +1079,9 @@ export type {
   TableAlign,
   TableDataIndex,
   TableExpandIconInfo,
+  TableExpandIconRender,
   TableExpandable,
+  TableExpandedRowRender,
   TableConfig,
   TableConfigSemantic,
   TableClassNameSlots,
@@ -1059,7 +1102,10 @@ export type {
   TableScrollOptions,
   TableScrollConfig,
   TableSticky,
+  TablePanelRender,
   TableSummaryConfig,
+  TableSummaryContent,
+  TableSummaryContentConfig,
   TableSummaryProps,
   TableSummaryRowProps,
   TableSummaryCellProps,
@@ -1102,20 +1148,26 @@ export type {
 export type { SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo } from './select/select-icons.types';
 export type { SelectComponents, SelectRootAttributes, SelectInputAttributes, SelectInputOwnProps, SelectRootRegistration, SelectInputRegistration, SelectRootContext, SelectInputContext, SelectRootComponent, SelectInputComponent } from './select/select-components.types';
 export type {
-  FormProps, FormComponentProps, FormRootProps, FormRef, FormRenderContext, FormConfig, FormScrollOptions,
-  FormRequiredMark, FormRequiredMarkInfo, FormLocale,
+  FormProps, FormComponentProps, FormRootProps, FormRef, FormRenderContext, FormContentRenderer,
+  FormConfig, FormScrollOptions, FormRequiredMark, FormRequiredMarkInfo, FormRequiredMarkRenderer, FormLocale,
   FormProviderProps, FormProviderForms, FormProviderChangeInfo, FormProviderFinishInfo, FormValidateTrigger,
   FormSemanticSlots, FormSemantic, FormStyle, FormTooltipProps,
   FormItemTooltip, FormFeedbackIcons, FormFeedbackInfo
 } from './form/form.types';
 export type {
   ModalProps, ModalContent, ModalConfig, ModalMask, ModalMaskConfig, ModalFocusableConfig, ModalWidth,
-  ModalMousePosition, ModalButtonProps, ModalOkType, ModalFooterButtons, ModalFooter,
+  ModalMousePosition, ModalButtonProps, ModalOkType, ModalFooterButtons, ModalFooter, ModalFooterRenderer,
   ModalClosableConfig, ModalClosable, ModalSemanticName, ModalSemanticSlots, ModalSemantic,
   ModalWrapProps, ModalPartProps, ModalSurfaceProps, ModalLocale
 } from './modal/modal.types';
 export type { ConfigProviderProps } from './config-provider/ConfigProvider.svelte';
-export type { GlobalConfigProps } from './config-provider/config-provider-global';
+export type {
+  DialogPanelRender, DialogPanelRenderer, DialogPanelRenderResult, DialogPanelOverride,
+  DialogPanelNodeProps
+} from './dialog/dialog-panel.types';
+export type {
+  GlobalConfigProps, GlobalHolderRenderer, GlobalHolderRenderResult
+} from './config-provider/config-provider-global';
 export type {
   WaveConfig,
   WaveTriggerType,
@@ -1126,7 +1178,7 @@ export type {
 } from './wave/wave.types';
 export type { FormItemProps, FormItemControlProps, FormItemRenderProps } from './form/FormItem.svelte';
 export type {
-  FormItemControl, FormItemValueAdapter, FormItemRenderContext, FormItemShouldUpdate,
+  FormItemControl, FormItemValueAdapter, FormItemRenderContext, FormItemRenderer, FormItemShouldUpdate,
   FormItemUpdateInfo
 } from './form/form.types';
 export type { ValidateMessage, ValidateMessages } from './form/validation-messages.types';
@@ -1143,6 +1195,7 @@ export type {
   FormListFieldData,
   FormListOperation,
   FormListMeta,
+  FormListRenderer,
   FormListRule
 } from './form/form-list.types';
 export type {
@@ -1179,7 +1232,10 @@ export {
   type SelectOption
 } from './types';
 export { default as Rate } from './rate/Rate.svelte';
-export type { RateProps, RateConfig, RateCharacterInfo } from './rate/rate.types';
+export type {
+  RateProps, RateConfig, RateCharacterInfo, RateCharacterRenderer,
+  RateStarNode, RateStarNodeProps, RateStarRenderer, RateStarRenderResult
+} from './rate/rate.types';
 export { default as Watermark } from './watermark/Watermark.svelte';
 export type {
   WatermarkProps,
@@ -1200,6 +1256,7 @@ export type {
   MasonryProps,
   MasonryItemType,
   MasonryRenderInfo,
+  MasonryItemRenderer,
   MasonryKey,
   MasonryContent,
   MasonryConfig,
@@ -1242,6 +1299,7 @@ export type {
   CascaderRenderInfo,
   CascaderTagInfo,
   CascaderOmittedTag,
+  CascaderOmittedValue,
   CascaderTriggerInfo,
   CascaderPopupAlign,
   CascaderSlots,
@@ -1274,6 +1332,8 @@ export type {
   TransferListProps,
   TransferListComponentProps,
   TransferListBodyProps,
+  TransferListRenderer,
+  TransferFooterRenderer,
   TransferSlots,
   TransferSectionSlots,
   TransferSemantic,
@@ -1285,6 +1345,8 @@ export type {
   ListyRef,
   ListyKey,
   ListyGroup,
+  ListyItemRenderer,
+  ListyGroupTitleRenderer,
   ListyConfig,
   ListyScrollAlign,
   ScrollAlign,
@@ -1302,9 +1364,22 @@ export type {
   CarouselInnerSlider,
   CarouselState,
   CarouselItem,
+  CarouselItemElement,
+  CarouselItemRoot,
+  CarouselItemRootProps,
+  CarouselSlideItem,
   CarouselContent,
+  CarouselArrow,
+  CarouselArrowElement,
   CarouselArrowProps,
+  CarouselArrowRenderer,
   CarouselDotsProps,
+  CarouselDot,
+  CarouselDotsElement,
+  CarouselDotsRenderer,
+  CarouselPagingProps,
+  CarouselPagingButton,
+  CarouselPagingRenderer,
   CarouselSlickSettings,
   CarouselResponsiveObject,
   CarouselEffect,
@@ -1391,6 +1466,7 @@ export type {
   CalendarMode,
   CalendarSelectInfo,
   CalendarGenerateConfig,
+  CalendarHeaderRender,
   CalendarHeaderRenderInfo,
   CalendarCellRenderInfo,
   CalendarLang,
@@ -1408,6 +1484,7 @@ export type {
   QRCodeErrorLevel,
   QRStatus,
   StatusRenderInfo,
+  QRCodeStatusRenderer,
   ImageSettings,
   QRProps,
   QRPropsCanvas,

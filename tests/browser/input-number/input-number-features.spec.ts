@@ -300,6 +300,18 @@ test(
   }
 );
 
+test('InputNumber completes a keyed blur when its binding rejects the committed value', async ({ page }) => {
+  const input = page.getByRole('spinbutton', { name: 'Keyed rejected number', exact: true });
+  const events = page.getByLabel('Keyed rejected events', { exact: true });
+  await input.fill('1.005');
+  await expect(input).toHaveAttribute('aria-valuenow', '1');
+
+  await page.getByRole('button', { name: 'Replace keyed source number', exact: true }).click();
+
+  await expect(input).toHaveValue('2.00');
+  await expect(events).toHaveText('change:1.005|change:1.01|blur');
+});
+
 test(
   'InputNumber pointer hold follows the source 600ms delay and 200ms interval and stops on release',
   async ({ page }) => {

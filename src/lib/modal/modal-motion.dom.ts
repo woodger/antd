@@ -2,6 +2,8 @@
 // determines the end of opening and closing Modal. The mask can finish its phase on its own.
 import type { CssMotionState } from '../motion/css-motion.dom';
 import type { CssMotionEvent } from '../motion/css-motion.types';
+import { resolveMotionDurationExpression } from '../motion/motion-duration.dom';
+import { parseCssDuration } from '../motion/motion-duration.engine';
 import { createModalNamedMotion } from './modal-named-motion.dom';
 import { getModalMousePoint, getModalTransformOrigin } from './modal-origin.dom';
 import type { ModalMousePosition } from './modal.types';
@@ -32,15 +34,17 @@ export interface ModalMotionCallbacks {
 const hiddenPanel = { transform: 'scale(0.2)', opacity: '0' };
 const shownPanel = { transform: 'scale(1)', opacity: '1' };
 
-/** Converting canonical tokens into milliseconds for Web Animations. */
-function getDurationMs(value: string, fallback: number): number {
-  const match = value.trim().match(/^(\d*\.?\d+)(ms|s)$/);
-  if (!match) {
-    return fallback;
-  }
-
-  const milliseconds = Number(match[1]) * (match[2] === 's' ? 1000 : 1);
-  return Number.isFinite(milliseconds) ? milliseconds : fallback;
+/** Resolves a stock duration from the dialog's effective component and provider styles. */
+function readStockDuration(
+  dialog: HTMLDialogElement,
+  style: CSSStyleDeclaration,
+  token: ModalMotionToken,
+  speed: 'mid' | 'slow'
+): number {
+  const configured = style.getPropertyValue(`--ant-motion-duration-${speed}`).trim();
+  const value = configured || (speed === 'slow' ? token.motionDurationSlow : token.motionDurationMid);
+  const fallback = speed === 'slow' ? 300 : 200;
+  return parseCssDuration(value) ?? resolveMotionDurationExpression(dialog, value) ?? fallback;
 }
 
 /** The built-in effects use WAAPI for the panel and the current mask surface. */
@@ -134,14 +138,16 @@ function createModalStockMotion(
   /** Schedules only the most recently requested transition. The mask does not delay the panel callback. */
   function sync(open: boolean, options: ModalMotionSettings) {
     const { token, masked, mousePosition } = options;
-    const enabled = token.motion && !reducedMotion.matches;
+    const enabled = token.motion !== false && !reducedMotion.matches;
     if (requested === open) {
       if (!enabled) finish();
       return;
     }
 
-    const maskDuration = getDurationMs(token.motionDurationMid, 200);
-    const panelDuration = open ? getDurationMs(token.motionDurationSlow, 300) : maskDuration;
+    const style = view.getComputedStyle(dialog);
+    const maskDuration = enabled ? readStockDuration(dialog, style, token, 'mid') : 0;
+    const panelDuration = enabled && open
+      ? readStockDuration(dialog, style, token, 'slow') : maskDuration;
     const from = enabled && panelDuration > 0 ? panelStart(open) : undefined;
     const mask = enabled && maskDuration > 0 ? maskStart(open, masked) : undefined;
     cancel();
@@ -209,13 +215,14 @@ export function createModalMotion(dialog: HTMLDialogElement, callbacks: ModalMot
 
   /** Identifies closes that can leave the panel animating under its current attachment. */
   function canAnimateClose(options: ModalMotionSettings) {
-    if (!options.token.motion || reducedMotion.matches) {
+    if (options.token.motion === false || reducedMotion.matches) {
       return false;
     }
     if (options.named) {
       return options.transitionName !== '';
     }
-    return getDurationMs(options.token.motionDurationMid, 200) > 0;
+    const style = view.getComputedStyle(dialog);
+    return readStockDuration(dialog, style, options.token, 'mid') > 0;
   }
 
   /** A new set of names in open Modal applies to the next change of visibility. */

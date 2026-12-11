@@ -3,11 +3,15 @@
   import { ConfigProvider, Segmented, enUS } from '@woodger/antd';
   import type { SegmentedProps, SegmentedValue } from '@woodger/antd';
   import source from '../../reference/ant-design-segmented-owner-reference.json' with { type: 'json' };
+  import reselect from '../../reference/ant-design-segmented-reselect-reference.json'
+    with { type: 'json' };
+  import type { SegmentedOwnerScenario } from '../segmented/segmented-owner-driver';
 
   const query = new URLSearchParams(globalThis.location?.search);
   const profile = query.get('profile');
-  const entry = source.profiles.find(entry => entry.scenario.id === profile);
-  const { scenario } = entry ?? source.profiles[0];
+  const entry = source.profiles.find(entry => entry.scenario.id === profile)
+    ?? reselect.profiles.find(entry => entry.scenario.id === profile);
+  const scenario: SegmentedOwnerScenario = entry?.scenario ?? source.profiles[0].scenario;
   const options = [
     { label: 'Zero', value: 0 },
     { label: 'Weekly', value: 'week', disabled: Boolean(scenario.weeklyDisabled) },

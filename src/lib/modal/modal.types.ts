@@ -2,6 +2,7 @@ import type { Snippet } from 'svelte';
 import type { AriaAttributes, AriaRole, HTMLAttributes } from 'svelte/elements';
 import type { ButtonElementProps, ButtonType } from '../button/button.types';
 import type { DrawerFocusableConfig, DrawerMask, DrawerMaskConfig } from '../drawer/drawer.types';
+import type { DialogPanelRender } from '../dialog/dialog-panel.types';
 import type { GridResponsive } from '../grid/grid.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { GetContainer, Locale, RenderEmptyContent } from '../types';
@@ -48,7 +49,7 @@ export interface ModalSurfaceProps {
   bodyProps?: ModalPartProps;
   maskProps?: ModalPartProps;
   /** Receives the default container to wrap or replace it. */
-  modalRender?: Snippet<[content: Snippet]>;
+  modalRender?: DialogPanelRender;
 }
 
 /** Configured footer buttons with the same actions as with standard drawing. */
@@ -59,6 +60,11 @@ export interface ModalFooterButtons {
 
 /** The footer can use the built-in group or place buttons individually. */
 export type ModalFooter = Snippet<[defaultFooter: Snippet, buttons: ModalFooterButtons]>;
+
+export interface ModalFooterRenderer {
+  /** Вычисляет футер из исходной группы и отдельных кнопок с действиями текущего окна. */
+  render: (defaultFooter: Snippet, buttons: ModalFooterButtons) => RenderEmptyContent;
+}
 
 /** Close button settings. Callbacks come from local closable. */
 export interface ModalClosableConfig extends AriaAttributes {
@@ -112,8 +118,8 @@ export interface ModalProps extends ModalSurfaceProps {
   'aria-label'?: string;
   /** Explicit id overlaps the automatically linked title. */
   'aria-labelledby'?: string;
-  /** Undefined selects the default actions. A Snippet receives the default group and buttons. */
-  footer?: ModalFooter | Exclude<ModalContent, Snippet>;
+  /** Undefined selects the default actions. Custom renderers receive the group and buttons. */
+  footer?: ModalFooter | ModalFooterRenderer | Exclude<ModalContent, Snippet>;
   /** Pixels, CSS-length or breakpoint Grid values. @defaultValue 520 */
   width?: ModalWidth;
   /** Panel Height in pixels or CSS-Length. */

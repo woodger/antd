@@ -1,9 +1,10 @@
 import {
   ConfigProvider, Modal, ModalHolder, createModal,
-  type GlobalConfigProps, type ModalStaticConfig, type ModalStaticHandle
+  type GlobalConfigProps, type GlobalHolderRenderResult, type GlobalHolderRenderer,
+  type ModalStaticConfig, type ModalStaticHandle
 } from '@woodger/antd';
 import registry from '../../porting-registry';
-import type { ComponentProps } from 'svelte';
+import type { ComponentProps, Snippet } from 'svelte';
 import { render } from 'svelte/server';
 import { expect, expectTypeOf, it, vi } from 'vitest';
 import reference from '../../browser/fixtures/ant-design-modal-static-reference.json';
@@ -13,6 +14,10 @@ it('publishes non-thenable static handles alongside the ordinary Modal component
   expectTypeOf<ReturnType<typeof Modal.confirm>>().toEqualTypeOf<ModalStaticHandle>();
   expectTypeOf<Extract<'then', keyof ModalStaticHandle>>().toEqualTypeOf<never>();
   expectTypeOf<typeof ConfigProvider.config>().toEqualTypeOf<(options: GlobalConfigProps) => void>();
+  expectTypeOf<GlobalConfigProps['holderRender']>()
+    .toEqualTypeOf<Snippet<[Snippet]> | GlobalHolderRenderer | undefined>();
+  expectTypeOf<GlobalHolderRenderer['render']>()
+    .toEqualTypeOf<(content: Snippet, config: Readonly<ModalStaticConfig>) => GlobalHolderRenderResult>();
   expectTypeOf<ComponentProps<typeof Modal>['panelRef']>().toEqualTypeOf<HTMLDialogElement | undefined>();
   expect(Modal).not.toHaveProperty('warn');
   expect(Modal).not.toHaveProperty('config');
@@ -29,6 +34,7 @@ it('publishes non-thenable static handles alongside the ordinary Modal component
 });
 
 it('leaves no global render or timer in SSR and keeps request-owned confirmations', () => {
+  const holderRender = vi.fn<GlobalHolderRenderer['render']>();
   const afterClose = vi.fn();
   const update = vi.fn();
   const modal = createModal();
@@ -36,7 +42,7 @@ it('leaves no global render or timer in SSR and keeps request-owned confirmation
 
   vi.useFakeTimers();
   try {
-    ConfigProvider.config({ prefixCls: 'server-global' });
+    ConfigProvider.config({ prefixCls: 'server-global', holderRender: { render: holderRender } });
     const handle = Modal.confirm({ title: 'Browser only', afterClose });
     handle.update(update);
     handle.destroy();
@@ -46,6 +52,7 @@ it('leaves no global render or timer in SSR and keeps request-owned confirmation
     expect(body).toContain('Request modal');
     expect(body).not.toContain('Browser only');
     expect(body).not.toContain('server-global');
+    expect(holderRender).not.toHaveBeenCalled();
     expect(update).not.toHaveBeenCalled();
     expect(afterClose).not.toHaveBeenCalled();
     expect(vi.getTimerCount()).toBe(0);

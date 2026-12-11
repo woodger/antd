@@ -1,0 +1,530 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "reactSlickRange": "~2.0.0",
+    "repeat": 2,
+    "viewport": {
+      "width": 960,
+      "height": 680
+    },
+    "browser": "158.0.8127.107"
+  },
+  "ssr": [
+    {
+      "variableWidth": false,
+      "track": "width:400%;left:-100%",
+      "nodes": [
+        "svg",
+        "a",
+        "input",
+        "svg",
+        "a",
+        "input"
+      ]
+    },
+    {
+      "variableWidth": true,
+      "track": "width:1164px;left:-388px",
+      "nodes": [
+        "a",
+        "input",
+        "svg",
+        "a",
+        "input",
+        "svg",
+        "a",
+        "input",
+        "svg"
+      ]
+    }
+  ],
+  "frames": {
+    "grouped": {
+      "items": [
+        {
+          "key": "link",
+          "tag": "a",
+          "className": "authored-link",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": "#native-slide-link",
+          "viewBox": null,
+          "value": null
+        },
+        {
+          "key": "field",
+          "tag": "input",
+          "className": "authored-field",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": "Field seed"
+        },
+        {
+          "key": "custom",
+          "tag": "section",
+          "className": "authored-custom",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": null
+        },
+        {
+          "key": "glyph",
+          "tag": "svg",
+          "className": "authored-glyph",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": "0 0 10 10",
+          "value": null
+        },
+        {
+          "key": "note",
+          "tag": "textarea",
+          "className": "authored-note",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": "\nNote seed"
+        },
+        {
+          "key": "choice",
+          "tag": "select",
+          "className": "authored-choice",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": "second"
+        }
+      ],
+      "groups": [
+        {
+          "index": "-1",
+          "items": [
+            "note",
+            "choice"
+          ]
+        },
+        {
+          "index": "0",
+          "items": [
+            "link",
+            "field"
+          ]
+        },
+        {
+          "index": "1",
+          "items": [
+            "custom",
+            "glyph"
+          ]
+        },
+        {
+          "index": "2",
+          "items": [
+            "note",
+            "choice"
+          ]
+        },
+        {
+          "index": "3",
+          "items": [
+            "link",
+            "field"
+          ]
+        }
+      ],
+      "events": [
+        "before:0:0",
+        "after:0"
+      ],
+      "attachments": 2
+    },
+    "edited": {
+      "items": [
+        {
+          "key": "link",
+          "tag": "a",
+          "className": "authored-link",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": "#native-slide-link",
+          "viewBox": null,
+          "value": null
+        },
+        {
+          "key": "field",
+          "tag": "input",
+          "className": "authored-field",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": "Edited field"
+        },
+        {
+          "key": "custom",
+          "tag": "section",
+          "className": "authored-custom",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": null
+        },
+        {
+          "key": "glyph",
+          "tag": "svg",
+          "className": "authored-glyph",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": "0 0 10 10",
+          "value": null
+        },
+        {
+          "key": "note",
+          "tag": "textarea",
+          "className": "authored-note",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": "Edited note"
+        },
+        {
+          "key": "choice",
+          "tag": "select",
+          "className": "authored-choice",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": "first"
+        }
+      ],
+      "groups": [
+        {
+          "index": "-1",
+          "items": [
+            "note",
+            "choice"
+          ]
+        },
+        {
+          "index": "0",
+          "items": [
+            "link",
+            "field"
+          ]
+        },
+        {
+          "index": "1",
+          "items": [
+            "custom",
+            "glyph"
+          ]
+        },
+        {
+          "index": "2",
+          "items": [
+            "note",
+            "choice"
+          ]
+        },
+        {
+          "index": "3",
+          "items": [
+            "link",
+            "field"
+          ]
+        }
+      ],
+      "events": [
+        "before:0:0",
+        "after:0",
+        "link",
+        "before:0:1",
+        "after:1",
+        "custom",
+        "before:1:2",
+        "after:2",
+        "before:2:0",
+        "after:0"
+      ],
+      "attachments": 2
+    },
+    "unslick": {
+      "items": [
+        {
+          "key": "link",
+          "tag": "a",
+          "className": "authored-link",
+          "tabindex": "2",
+          "width": "132px",
+          "display": "",
+          "padding": "5px",
+          "href": "#native-slide-link",
+          "viewBox": null,
+          "value": null
+        },
+        {
+          "key": "field",
+          "tag": "input",
+          "className": "authored-field",
+          "tabindex": "3",
+          "width": "160px",
+          "display": "",
+          "padding": "5px",
+          "href": null,
+          "viewBox": null,
+          "value": "New field"
+        },
+        {
+          "key": "custom",
+          "tag": "section",
+          "className": "authored-custom",
+          "tabindex": "4",
+          "width": "144px",
+          "display": "",
+          "padding": "5px",
+          "href": null,
+          "viewBox": null,
+          "value": null
+        },
+        {
+          "key": "glyph",
+          "tag": "svg",
+          "className": "authored-glyph",
+          "tabindex": null,
+          "width": "96px",
+          "display": "",
+          "padding": "5px",
+          "href": null,
+          "viewBox": "0 0 10 10",
+          "value": null
+        },
+        {
+          "key": "note",
+          "tag": "textarea",
+          "className": "authored-note",
+          "tabindex": "5",
+          "width": "140px",
+          "display": "",
+          "padding": "5px",
+          "href": null,
+          "viewBox": null,
+          "value": "\nNew note"
+        },
+        {
+          "key": "choice",
+          "tag": "select",
+          "className": "authored-choice",
+          "tabindex": "6",
+          "width": "124px",
+          "display": "",
+          "padding": "5px",
+          "href": null,
+          "viewBox": null,
+          "value": "second"
+        }
+      ],
+      "groups": [],
+      "events": [
+        "before:0:0",
+        "after:0",
+        "link",
+        "before:0:1",
+        "after:1",
+        "custom",
+        "before:1:2",
+        "after:2",
+        "before:2:0",
+        "after:0"
+      ],
+      "attachments": 1
+    },
+    "restored": {
+      "items": [
+        {
+          "key": "link",
+          "tag": "a",
+          "className": "authored-link",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": "#native-slide-link",
+          "viewBox": null,
+          "value": null
+        },
+        {
+          "key": "field",
+          "tag": "input",
+          "className": "authored-field",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": "New field"
+        },
+        {
+          "key": "custom",
+          "tag": "section",
+          "className": "authored-custom",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": null
+        },
+        {
+          "key": "glyph",
+          "tag": "svg",
+          "className": "authored-glyph",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": "0 0 10 10",
+          "value": null
+        },
+        {
+          "key": "note",
+          "tag": "textarea",
+          "className": "authored-note",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": "\nNew note"
+        },
+        {
+          "key": "choice",
+          "tag": "select",
+          "className": "authored-choice",
+          "tabindex": "-1",
+          "width": "50%",
+          "display": "inline-block",
+          "padding": "",
+          "href": null,
+          "viewBox": null,
+          "value": "second"
+        }
+      ],
+      "groups": [
+        {
+          "index": "-1",
+          "items": [
+            "note",
+            "choice"
+          ]
+        },
+        {
+          "index": "0",
+          "items": [
+            "link",
+            "field"
+          ]
+        },
+        {
+          "index": "1",
+          "items": [
+            "custom",
+            "glyph"
+          ]
+        },
+        {
+          "index": "2",
+          "items": [
+            "note",
+            "choice"
+          ]
+        },
+        {
+          "index": "3",
+          "items": [
+            "link",
+            "field"
+          ]
+        }
+      ],
+      "events": [
+        "before:0:0",
+        "after:0",
+        "link",
+        "before:0:1",
+        "after:1",
+        "custom",
+        "before:1:2",
+        "after:2",
+        "before:2:0",
+        "after:0"
+      ],
+      "attachments": 2
+    }
+  }
+}

@@ -51,6 +51,21 @@ input colors using the current theme algorithm. Without `algorithm: true`,
 the component receives only the supplied overrides. Pass a function or an
 array of functions to define a custom calculation. [Component token types](../../src/lib/theme/theme-component-token.types.ts)
 
+### Set motion durations
+
+Set `motionDurationFast`, `motionDurationMid`, and `motionDurationSlow`
+to CSS times such as `180ms` or expressions such as `calc(350ms + .2s)`.
+CSS times also accept case-insensitive units, exponent notation, and comments.
+Built-in transitions resolve the effective value in the component's theme scope.
+A duration that computes to zero skips the effect.
+[Feedback comparison](../../tests/reference/ant-design-feedback-motion-setting-reference.json) ·
+[Drawer comparison](../../tests/reference/ant-design-drawer-motion-theme-reference.json) ·
+[FloatButton comparison](../../tests/reference/ant-design-float-button-motion-theme-reference.json) ·
+[Modal and Tooltip comparison](../../tests/reference/ant-design-layer-motion-duration-reference.json)
+
+`theme.token.motion: false` disables theme-controlled transitions. Passing
+`motion: undefined` explicitly keeps the provider's motion enabled.
+
 ### Override the theme within a page
 
 A nested provider merges tokens by name. Both buttons in the example have a

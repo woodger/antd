@@ -28,6 +28,12 @@ with a new array in options order. The callback gets its own array. Duplicate
 options render once and keep the first label and disabled state. Numeric 0 and
 string "0" are distinct, as are false and "false".
 
+A supplied `value` controls the checked options and their FormData entries.
+A toggle reports the requested array. Removing `value` clears the selection
+and resumes local control. Local selection survives updates to other props.
+[React measurements](../../../tests/reference/ant-design-checkable-group-value.json) ·
+[Browser tests](../../../tests/browser/checkable-group-value.spec.ts)
+
 External value and options updates leave the owner's array and callback alone.
 Temporarily missing options are hidden and show their saved selection when
 returned. The next user toggle emits only current options, without duplicates,
@@ -40,8 +46,9 @@ in the array.
 
 Standalone defaultValue accepts a readonly array and is copied once. With
 bind:value, initialize the value in the owner. Native form reset restores
-defaultValue or an empty array and updates the binding without callbacks. The
-array updates in the task after the reset event so a canceled reset preserves
+defaultValue or an empty array for a local group and offers that value to the
+binding without callbacks. A supplied value continues to control the selection.
+The update runs in the task after the reset event so a canceled reset preserves
 selection. External forms through the form attribute are supported. Form uses
 the model's resetFields.
 

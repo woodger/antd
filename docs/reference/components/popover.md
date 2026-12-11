@@ -55,6 +55,9 @@ Child handlers are preserved. Without explicit `showAction` or
 `hideAction`, `preventDefault` in the child's `onclick` cancels
 opening by click.
 
+Releasing a supplied `open` closes the card and resumes local control.
+Pending trigger actions keep their delays.
+
 Visibility requests retain the `onOpenChange` listener through
 synchronous changes made by the `bind:open` setter. Removing
 Popover during the request ends its popup and focus work.
@@ -91,6 +94,16 @@ closes the card and returns focus from the content to the
 trigger. Clicking outside keeps focus on the selected external
 element. Closing via `bind:open` restores focus if it was
 inside the card.
+
+When focus is the only close action, an outside press that retains focus
+leaves the card open. A blur to an outside control or Escape closes it.
+This applies to Popconfirm and to shared panels.
+[Focus dismissal comparison](../../../tests/reference/ant-design-overlay-focus-dismissal-reference.json)
+
+Configured outside close actions follow Tooltip's mouse and touch
+handling. Canceling a touch suppresses its close request. Pressing a
+native range or a neighboring tooltip can still dismiss the card.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
 
 `unique={true}` joins the nearest Tooltip.UniqueProvider.
 The group moves one `div` and its background between owners.
@@ -163,9 +176,17 @@ component config. They pass through Popconfirm and
 `AvatarGroup.max.popover`. Omitting the new props retains
 existing defaults. [Tooltip alignment](tooltip.md#tooltip)
 
+`popupPlacement` and `popupAlign` take precedence over `placement`
+and `align`. [Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
+
 `alignPoint` uses the coordinates of the triggering event. An open popover
 with `hideAction={[]}` can move to a new context-menu position while keeping
-its content and focus. [Pointer alignment](tooltip.md#position-at-the-pointer)
+its content and focus. Repeating the opening gesture resolves the container
+again with either point or element alignment, even at the same coordinates.
+Hover entry also resolves the container after the trigger's handlers, including
+when a handler mounts or replaces the host on first opening.
+[Pointer alignment](tooltip.md#position-at-the-pointer) ·
+[Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts)
 
 In 6.6.8 with rc-trigger 3.10.1, changing `align` or an
 existing placement entry leaves old geometry until
@@ -252,10 +273,27 @@ SSR.
 `getPopupContainer` takes precedence, followed by
 `getTooltipContainer` and `ConfigProvider.getPopupContainer`.
 Local `undefined` retains the next fallback. The selected getter
-runs after first opening or `forceRender` in the browser. Container
-and theme changes retain the native popup lifecycle. Returning the
-same container preserves the popup DOM.
-[Tooltip container rules](tooltip.md#popup-containers)
+runs after first opening or `forceRender` in the browser and again
+when props such as `title` change. A host mounted in that update can
+appear before or after the trigger in the template. For an initially open
+card, a forced render, or the first mount with `destroyOnHidden`, authored
+attachments see the host as soon as the getter can return it from the DOM.
+Content mounted while the default card is still closed starts inline.
+The existing panel moves to the new host. It stays open with its draft and selection when
+the owner removes the old host in that update. Focus stays within the panel
+when the previous host stays mounted. Container and theme changes
+retain the native popup lifecycle.
+A standalone controlled Popover that stays open after a close request follows
+a host mounted or replaced by its binding or `onOpenChange`, including on a
+delayed leave or a synchronous DOM update.
+A declined opening can move a panel already connected by `forceRender` or a
+previous opening. A panel still waiting for its first connection keeps its
+container getter idle.
+[Tooltip container rules](tooltip.md#popup-containers) ·
+[Container timing comparison](../../../tests/browser/popup/popup-container-commit.spec.ts) ·
+[Authored mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
+[Dismissal comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts) ·
+[Controlled visibility comparison](../../../tests/browser/popup/popup-visibility-host.spec.ts)
 
 When both sections are absent, the panel hides and removes its
 trigger ARIA links. A Snippet counts as content. The owner controls
@@ -277,8 +315,39 @@ Hidden content is available in `afterOpenChange(false)`. With
 `destroyOnHidden` and no `forceRender`, it is removed after
 the callback. [Tooltip motion rules](tooltip.md#opening-and-closing-completion)
 
-`onPopupClick` receives clicks that bubble from the content to a separate
-Popover panel. [Popup click rules](tooltip.md#popup-clicks)
+`onClick` and the other native trigger callbacks use the authored trigger
+as `currentTarget`. [Trigger event rules](tooltip.md#trigger-events)
+
+`action` overrides the base events supplied by `trigger`. Popconfirm and
+`AvatarGroup.max.popover` forward it. [Direct trigger actions](tooltip.md#direct-trigger-actions)
+
+`onPopupClick` receives clicks from the content and its owned popup portals.
+[Popup click rules](tooltip.md#popup-clicks)
+
+`mask`, `maskClosable`, and `maskMotion` use the Tooltip popup rules with
+the default mask class `ant-popover-mask`. [Popup mask rules](tooltip.md#popup-mask)
+
+`getPopupClassNameFromAlign` supplies popup classes from the resolved
+placement. `AvatarGroup.max.popover` forwards it. [Alignment classes](tooltip.md#classes-from-alignment)
+
+`stretch` sets the popup dimensions from its trigger.
+[Sizing rules](tooltip.md#size-from-the-trigger)
+
+`popupClassName` and `popupStyle` replace the direct layers of the card root.
+[Root override rules](tooltip.md#direct-popup-root-overrides)
+
+`popup` replaces the card's container, title, and content. The native dialog
+keeps its provided `aria-label` or `aria-labelledby`. [Direct popup body](tooltip.md#direct-popup-body)
+
+`popupMotion` sets the Popover phase callbacks, styles, and completion.
+`AvatarGroup.max.popover` forwards the same option. [Direct popup motion](tooltip.md#direct-popup-motion)
+
+`autoDestroy` overrides retention of the standalone Popover body and is
+forwarded by `AvatarGroup.max.popover`. [Direct popup disposal](tooltip.md#direct-popup-disposal)
+
+With `unique` enabled inside `Tooltip.UniqueProvider`, `uniqueContainerClassName`
+and `uniqueContainerStyle` customize the shared background.
+[Shared background overrides](tooltip.md#direct-shared-background-overrides)
 
 `arrow` and `autoAdjustOverflow` accept the same object settings
 as Tooltip and pass through Popconfirm and

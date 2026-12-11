@@ -14,14 +14,25 @@ Carousel displays slides with scrolling and autoplay. [Props, snippets, and refs
 <button type="button" onclick={() => carousel?.goTo(0)}>First slide</button>
 ```
 
-Each entry in the children array is one logical slide. An opaque snippet also
-forms a single slide. Its internal DOM stays opaque. Use items for multiple
-snippets with metadata. Each entry supplies children, class, attributes, and
-width for the original child div. Items takes precedence over children.
-VariableWidth needs numeric width, including in SSR. Rows and slidesPerRow
-are grouped before creating clones. As in Slick, grouping gives the child
-its own width and display styles. Set custom content style inside the snippet.
-Clones create independent snippet instances, so use DOM IDs that allow repetition.
+Each entry in the `children` array is one slide before grouping. A snippet
+passed as `children` forms one slide with its content inside the default `div`.
+`items` takes precedence over `children` and accepts a `CarouselSlideItem` for
+each authored child. An item can supply a native `tag` and its attributes or a
+`root` snippet that receives the resolved `{ class, style, tabindex }` and a
+snippet for the item's content. The default item tag is `div`.
+
+Slick groups `rows` and `slidesPerRow` before creating clones. It applies
+`tabindex="-1"` and the grouped width and display styles to each child while
+keeping its native tag and other attributes. Responsive `unslick` renders the
+original tags, styles, and tab order. A custom root can use its authored tab
+index when the supplied `tabindex` is undefined. Each clone has its own DOM
+nodes, native form values, and element attachments. Generate unique IDs inside
+a root snippet when a slide needs IDs. Set numeric item `width` for
+`variableWidth` with SSR.
+
+[React item measurements](../../../tests/reference/ant-design-carousel-native-items-reference.json) ·
+[Browser and hydration](../../../tests/browser/carousel/carousel-native-items.spec.ts) ·
+[Package SSR](../../../tests/package/carousel/carousel-native-items.ssr.test.ts)
 
 Dots and infinite are enabled by default. Arrows, draggable, autoplay, and
 waitForAnimate are disabled. Speed defaults to 500ms. Effect="fade" enables
@@ -41,10 +52,19 @@ InnerSlider exposes typed state, list, track, and Slick methods through a
 Svelte adapter. Responsive unslick has no innerSlider and its methods leave the
 current slide unchanged.
 
+With `waitForAnimate={false}`, commands issued in one task can each advance
+the carousel. An interrupting command reports the previous `afterChange`
+before the new transition completes. In the pinned React release, two clicks
+in one task can advance only once and report that slide twice.
+[Interruption measurements](../../../tests/reference/ant-design-carousel-interruption-observation.json)
+
 Autoplay ticks every autoplaySpeed+50ms. The dots duration is autoplaySpeed.
 PauseOnHover, pauseOnDotsHover, and pauseOnFocus preserve playing, paused, hovered,
-and focused states. Focus pause applies to the slick-slide itself. The CSS
-dots progress continues during a JavaScript autoplay pause. LazyLoad supports
+and focused states. Focus pause applies to the slick-slide itself. If
+`pauseOnFocus` is disabled during a focus pause, the slide's blur resumes
+autoplay. [Focus release measurements](../../../tests/reference/ant-design-carousel-focus-release-observation.json)
+
+The CSS dots progress continues during a JavaScript autoplay pause. LazyLoad supports
 ondemand, anticipated, and progressive with upstream onLazyLoad indexes,
 including clones. AdaptiveHeight updates after measurements and image load.
 Responsive registers media listeners on mount and applies a breakpoint on a
@@ -52,15 +72,58 @@ matchMedia event. Mount alone does not force the breakpoint.
 
 Keyboard handling uses physical Left and Right and RTL, skipping input, textarea,
 and select. Mouse drag requires draggable. Touch considers swipe, touchMove,
-touchThreshold, edgeFriction, and swipeToSlide. Controls are native buttons with
-type="button" and leave form submission alone. Arrows, dots, and slides have
+touchThreshold, edgeFriction, and swipeToSlide. Default controls are native
+buttons with `type="button"` and leave form submission alone. Arrows, dots, and slides have
 visible keyboard focus. An unavailable arrow keeps upstream class and pointer
 semantics without native disabled. FocusOnSelect focuses the previous current DOM
 slide before commit, as in react-slick.
 
-PrevArrow and nextArrow receive class, style, onClick, currentSlide, and slideCount.
-CustomPaging receives the index and onClick. AppendDots receives the default dots
-snippet and root props. Custom renderers apply these props explicitly.
+`prevArrow` and `nextArrow` snippets receive class, style, onClick, currentSlide,
+and slideCount. `customPaging` snippets receive the index and onClick.
+`appendDots` snippets receive the default dots snippet and root props. Snippets
+apply the supplied props to their own elements.
+
+`prevArrow` and `nextArrow` also accept a `CarouselArrowElement` directly or
+through a `render(props)` method. The renderer receives the same props as a
+snippet, including the current logical slide and the number of slide groups.
+A renderer can return `null`, `undefined`, or `false` to leave its slot empty.
+
+An arrow element describes its native `tag`, `attributes`, and `children`.
+The default tag is `button`. Carousel applies the Slick class, `display:block`,
+`data-role="none"`, and the navigation handler. At a finite boundary the arrow
+gets `slick-disabled` and loses the navigation handler. The authored `type`,
+`href`, accessible name, and other native attributes still apply.
+
+[React arrow measurements](../../../tests/reference/ant-design-carousel-arrow-renderer-reference.json) ·
+[Browser and hydration](../../../tests/browser/carousel/carousel-arrow-renderer.spec.ts)
+
+`customPaging.render(index, { onClick })` can return a `CarouselPagingButton`
+with `children`, `style`, and native `attributes`. Carousel supplies the click
+handler, which prevents form submission and navigates to the original dot index.
+A renderer can also return a snippet that applies the supplied onClick.
+
+`appendDots.render(dots, props)` runs after the paging renderer prepares the
+buttons. Each dot exposes its `index`, `active` state, and any `paging` value
+from `customPaging.render`. Return a
+`CarouselDotsElement` to set the root `tag`, `style`, and `attributes`. Its
+`items` can omit or reorder the supplied dots. Its `children` snippet can wrap
+the selected dots. Carousel applies the configured class and hover handlers to
+the root. The default `tag` is `ul`, and the default `items` are all dots in
+their original order.
+
+```svelte
+<Carousel {items}
+  customPaging={{ render: index => ({
+    children: `Group ${index + 1}`,
+    attributes: { type: 'button' }
+  }) }}
+  appendDots={{ render: dots => ({ tag: 'ol', items: [...dots].reverse() }) }} />
+```
+
+[React 6.6.8 measurements](../../../tests/reference/ant-design-carousel-dots-renderer-reference.json) ·
+[Browser and hydration](../../../tests/browser/carousel/carousel-dots-renderer.spec.ts) ·
+[Package SSR](../../../tests/package/carousel/carousel.ssr.test.ts)
+
 ConfigProvider.carousel sets class and style on the inner slick-slider. Direct
 and provider styles accept CSS text or CSS objects. Local values take precedence,
 and a null object property clears the inline declaration. Responsive unslick

@@ -51,6 +51,14 @@ the requested visibility and the owner can keep its current value.
 own visibility from `defaultOpen` in uncontrolled mode. External `open`
 changes and initial state leave the callback uncalled.
 
+Releasing a supplied `open` returns to local control with the popup closed.
+Retained content keeps its state and a scheduled trigger action keeps its
+delay. React 6.6.8 also reports `afterOpenChange(false)` when an already
+hidden popup returns to local control in the measured scenarios. Svelte
+reports completion for actual visibility changes.
+[React measurements](../../../tests/reference/ant-design-overlay-open-release.json) ·
+[Chromium](../../../tests/browser/popup/overlay-open-release.spec.ts)
+
 The `onOpenChange` listener is read before the `bind:open` setter
 receives a request. The request reaches that listener even if the
 setter replaces props or removes Tooltip. Delayed triggers read
@@ -112,11 +120,18 @@ Without component configuration, `trigger` defaults to
 `['hover', 'focus']`. Choose one event or pass an empty array
 for programmatic visibility. `mouseEnterDelay` and
 `mouseLeaveDelay` are in seconds and default to 0.1. Focus opens
-immediately. Touch pointers do not simulate hover. Moving the
-pointer onto the tooltip keeps it visible, and clicking it
-preserves focus. Escape and outside click close it. After
-Escape it stays hidden until another hover or focus. Inside
-Modal, the first Escape closes Tooltip and the next closes Modal.
+immediately. With the default trigger, touch pointers do not simulate
+hover. Moving the pointer onto the tooltip keeps it visible, and
+clicking it preserves focus. Escape and outside click close it.
+After Escape it stays hidden until another hover or focus.
+Inside Modal, the first Escape closes Tooltip and the next closes Modal.
+
+When focus is the only close action, an outside press leaves the panel
+open while focus stays on the trigger. Blur or Escape closes it even
+while the pointer is over the panel.
+Changing `hideAction` to include `click` enables outside click dismissal on
+the open panel. The same rule applies to shared panels and inherited triggers.
+[React comparison](../../../tests/reference/ant-design-overlay-focus-dismissal-reference.json)
 
 A popup opened by tooltip content counts as inside the separate or
 shared panel, even when it uses its own portal. A mouse exit from both
@@ -135,14 +150,23 @@ does not cancel pending opening. Replacing the action list
 also leaves an ongoing delay intact.
 
 With explicit action overrides, hover without click adds touch
-for each direction independently, as in rc-trigger. Touchstart
+for each direction independently, as in rc-trigger. Standalone Tooltip
+also uses this mapping when its local trigger includes `focus`. Touchstart
 toggles the enabled direction, and later hover events are
 suppressed until a handled click. Upstream component
 configuration also uses touch fallback. The existing native
 default without new actions keeps touch hover suppressed.
-With explicit overrides, outside dismissal uses mousedown or
-contextmenu and requires hide click, hide contextMenu, or
-implicit touch. `hideAction=[]` disables it. Escape still closes
+Outside dismissal for hide click, hide contextMenu, or implicit touch
+uses `mousedown` and `contextmenu`. Canceling a touch suppresses its
+outside request. Native range presses and completed presses on a
+neighboring tooltip also reach the outside handler when the library
+consumes `mousedown`. A tap on a neighboring tooltip preserves
+focus and requests closure on its `click`. The Svelte shared panel
+applies enabled outside actions. The React shared capture keeps its
+outside request journal empty.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
+
+`hideAction=[]` disables outside dismissal. Escape still closes
 an open tooltip. These settings also apply to Typography
 ellipsis. Measured truncation still gates visibility, and
 `onOpenChange` reports raw `open`. Controlled comparisons use
@@ -240,21 +264,77 @@ pinned React UMD, each measured twice.
 [Reference](../../../tests/browser/fixtures/ant-design-overlay-motion-reference.json) · [Browser scenarios](../../../tests/browser/popup/overlay-motion.spec.ts) ·
 [SSR test](../../../tests/package/popup/overlay-motion.ssr.test.ts)
 
+## Popup mask
+
+Set `mask` to render an empty `${prefixCls}-mask` sibling in the popup's
+container. For Tooltip the default class is `ant-tooltip-mask`. Supply CSS
+for the coverage and appearance. The mask uses the popup's `zIndex` layer
+and has no focusable content.
+
+`maskClosable` defaults to `true`. On a standalone panel, `false` suppresses
+dismissal by an outside press or context menu while the mask is enabled.
+Escape still dismisses the top popup. Shared panels take their mask settings
+when the group opens for an owner. A masked shared panel handles dismissal
+through the trigger or Escape.
+
+`maskMotion` sets the mask's CSS phase classes, callbacks, and deadline
+independently of the panel's motion settings. Callback return styles from
+the phases are unused by the mask. Theme motion and reduced motion settings
+apply. [React comparison](../../../tests/browser/fixtures/ant-design-popup-mask-reference.json)
+
+## Trigger events
+
+`onClick`, `onContextMenu`, `onMouseDown`, `onTouchStart`, `onFocus`,
+`onBlur`, `onMouseEnter`, and `onMouseLeave` receive the native event
+with the authored trigger as `currentTarget`. Mouse entry and exit use
+`mouseover` and `mouseout` at its outer boundary. Focus uses
+`focusin` and `focusout`.
+
+The child handles bubbled events before the wrapper processes visibility.
+Immediate visibility requests run before the trigger callbacks. A canceled
+child click reaches the observers with `defaultPrevented` set. When nested
+popups share the same trigger, their callbacks run from innermost to
+outermost. Nested panels and their masks retain their own event boundaries.
+
+An in-flight callback retains its listener and trigger if the owner changes
+them during a visibility request. Removing a focused trigger can deliver
+native `focusout` during removal. [React comparison](../../../tests/browser/fixtures/ant-design-popup-trigger-events-reference.json)
+
+### Direct trigger actions
+
+`action` replaces the Trigger's base event list. Omission uses `trigger`.
+An explicit `undefined` uses hover. An empty array leaves the base list
+empty. `showAction` and `hideAction` still override their own direction.
+Changing `action` on an existing Tooltip applies to subsequent events.
+A scheduled opening or closing can still finish.
+
+Popover and Popconfirm support the same option. It also passes through
+`AvatarGroup.max.popover`, Slider, Typography ellipsis, Rate, FloatButton,
+FormItem, collapsed Menu, and Table sorter tooltips.
+The native shared panel applies enabled close actions to outside presses.
+[React comparison](../../../tests/browser/fixtures/ant-design-direct-action-reference.json) ·
+[Chromium and hydration](../../../tests/browser/popup/direct-action.spec.ts)
+
 ## Popup clicks
 
-`onPopupClick` receives the native `MouseEvent` when a click bubbles to a
-separate popup. `event.currentTarget` is the popup element. Content handlers
-run first, so a call to `preventDefault()` is visible in the callback, and
-`stopPropagation()` stops the click before it reaches the popup. Members
-of a shared group use their own panel when `unique={false}`, including
-the popup click callback. The shared panel handles clicks through its
-authored content.
+`onPopupClick` receives the native `MouseEvent` when a click bubbles to
+the panel or to a child popup in a separate portal. `event.currentTarget`
+is the DOM surface where the click bubbles. Content handlers run first.
+The callback sees `event.defaultPrevented`. Calling `stopPropagation()`
+prevents delivery to enclosing listeners. The click keeps the listener
+captured before content handlers run, including if they replace the
+listener or remove the owner.
+
+Members of a shared group use their own panel when `unique={false}`,
+including the popup click callback. The shared panel handles clicks
+through its authored content.
 
 Popover, `Slider.tooltip`, and `Typography.ellipsis.tooltip` support the
 callback. In the shared panel, Svelte Snippets keep their live event handlers.
 The React 6.6.8 measurements show the first content handler after an update
 to an already open shared popup.
-[React measurements](../../../tests/reference/ant-design-tooltip-popup-click.json)
+[React measurements](../../../tests/reference/ant-design-tooltip-popup-click.json) ·
+[Clicks in owned portals](../../../tests/browser/fixtures/ant-design-owned-popup-click-reference.json)
 
 ## Shared tooltip for multiple triggers
 
@@ -273,7 +353,8 @@ after the provider class changes. [Provider scope rules](../config-provider.md#c
 
 The nearest provider shows one shared panel without an arrow.
 When the trigger changes, the panel retains its DOM node while
-the background animates to the new position and size. The
+the background animates to the new position and size using the
+active owner's effective `motionDurationSlow`. The
 background and contents share one native popover surface.
 When requested during opening motion, the group uses the last
 target after that phase completes. If the pointer leaves both
@@ -298,7 +379,8 @@ stage. The group then applies its own `mouseEnterDelay` and
 its lifecycle and alignment. Custom `afterOpenChange` and
 `onPopupAlign` apply to a standalone panel. The group retains
 a hidden shell after first open and selects a container in
-`body` or an open native dialog. The container getters,
+`body` or an open native dialog. The first content attachments run
+in the selected container. The container getters,
 `forceRender`, and `destroyOnHidden` control the standalone
 panel when using `unique={false}`.
 
@@ -403,12 +485,34 @@ The container resolves from `getPopupContainer`, then
 `undefined` keeps the next fallback. The selected getter receives
 the original DOM trigger, including SVG, after the first opening or
 `forceRender` in the browser.
+Authored attachments see the custom host on first mount when the getter
+can return it from the committed DOM. Content mounted while the default
+tooltip is still closed starts inline.
+A prop update such as a new `title`, hover re-entry, or a repeated context-menu
+opening gesture resolves the container again. Hover entry sees hosts mounted
+or replaced by the trigger's handlers, including on first opening.
+A standalone controlled Tooltip that stays open after a dismissal request
+follows hosts mounted by its binding setter or `onOpenChange`.
+When the owner changes `open` from `false` to `true`, the first declined
+dismissal also resolves a changed host marker. A declined opening request
+follows host changes made by the owner once `forceRender` or a previous opening
+has connected the panel, including when `destroyOnHidden` has removed its
+content. Before that connection, a declined opening leaves the getter idle.
+A change in which DOM node the getter returns takes effect on the
+next resolution. The existing panel moves to the new container,
+retaining its content. Focus stays within the panel when the former host stays
+mounted.
 A new function returning the same container preserves DOM,
 state, focus, and selection. The portal carries inherited
 variables and preserves precedence of its own component
 tokens. Nested popups keep their own coordinates and arrow
 color.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-tooltip-container-reference.json) ·
+[Authored mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
+[Prop update comparison](../../../tests/browser/popup/overlay-container-update.spec.ts) ·
+[Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts) ·
+[Dismissal comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts) ·
+[Controlled visibility comparison](../../../tests/browser/popup/popup-visibility-host.spec.ts) ·
 [Browser tests](../../../tests/browser/popup/overlay-container.spec.ts) ·
 [Package SSR](../../../tests/package/popup/overlay-container.ssr.test.ts)
 
@@ -473,6 +577,165 @@ scroll in an ancestor of the trigger or the current popup container. Set
 move it in place. A popup shared by `Tooltip.UniqueProvider` tracks the
 trigger element. This option also reaches Typography ellipsis and the
 Form label tooltip. [Ant Design 6.6.8 observations](../../../tests/browser/fixtures/ant-design-overlay-point-reference.json)
+
+### Classes from alignment
+
+`getPopupClassNameFromAlign(align)` returns a CSS class string for the
+popup. Before the first measurement it receives the placement preset.
+After measurement, `align.points` reflects any overflow flip. Offsets
+and overflow settings still describe the requested alignment.
+
+A retained standalone popup keeps its last alignment while hidden. A
+replacement callback can use that alignment immediately. A shared panel
+acquires the callback when it opens for an owner and applies the result to
+the popup and its shared background. [React comparison](../../../tests/browser/fixtures/ant-design-popup-alignment-class-reference.json)
+
+### Direct placement and alignment
+
+`popupPlacement` selects the placement preset by name. Use a built-in
+name or a key in `builtinPlacements`. This option takes precedence over
+`placement`. An explicit `undefined` or an unknown name skips the preset.
+The remaining alignment defaults to the trigger and popup centers.
+
+`popupAlign` replaces `align` and applies over the selected preset.
+An explicit `undefined` uses the preset's alignment. Omit the direct
+options to use `placement` and `align` again. The placement class
+follows the final alignment, including overflow flips.
+
+A standalone popup responds to changes while open. `Tooltip.UniqueProvider`
+captures the direct options and placement table when the shared panel
+acquires its owner. [React comparison](../../../tests/browser/fixtures/ant-design-direct-placement-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/direct-placement.spec.ts)
+
+### Size from the trigger
+
+Use `stretch` to set the popup's `width`, `minWidth`, `height`, or `minHeight`
+from the trigger. Combine settings to control both axes. `width` takes
+precedence over `minWidth`, and `height` takes precedence over `minHeight`.
+CSS constraints still apply to the result.
+
+```svelte
+<Tooltip title="Details" stretch="width minHeight">
+  <button type="button">Details</button>
+</Tooltip>
+```
+
+The popup reads the trigger's border box on opening and when the trigger
+resizes while open. With `alignPoint`, it still measures the real trigger.
+A retained popup keeps its last measurement while hidden. If `stretch` is
+first supplied while the popup is open, sizing starts at the next trigger
+resize or reopening. SSR prepares the popup and leaves measuring to the browser.
+
+Explicit `styles.root` dimensions take precedence. A `null` or empty value
+clears the corresponding generated property. A transformed portal uses its
+own CSS scale. Relative dimensions resolve in the configured portal's
+containing block and are projected as used pixel sizes onto the native surface.
+
+The same sizing rules apply to standalone Tooltip, Popover, and Popconfirm
+panels opened through other components. They include `FormItem.tooltip`,
+`Segmented.options[].tooltip`, `Rate.tooltips`, `FloatButton.tooltip`,
+the collapsed Menu's `tooltip`, and Table's `showSorterTooltip`.
+The shared panel from `Tooltip.UniqueProvider` takes its size from its own
+styles and content. Dropdown and Tabs More control trigger-width matching through
+`minOverlayWidthMatchTrigger`.
+[React comparison](../../../tests/browser/fixtures/ant-design-popup-stretch-reference.json) ·
+[Browser checks](../../../tests/browser/popup/popup-stretch.spec.ts)
+
+### Direct popup root overrides
+
+`popupClassName` replaces the composed root classes. The popup keeps its
+prefix, placement, and motion classes. `popupStyle` replaces the authored
+root style layer and takes precedence over trigger sizing and `zIndex`.
+The semantic container and arrow slots retain their own classes and styles.
+An explicit `undefined` or empty value clears the corresponding root layer.
+Omitting the option restores the normal semantic composition.
+
+Standalone panels apply updates while open. `Tooltip.UniqueProvider`
+reads the direct overrides when it opens the panel for an owner and keeps
+them for that opening. Replacing the root class in React 6.6.8 also removes
+the CSS scope that hides the closed panel. Svelte keeps the closed panel
+hidden through its native surface. [React comparison](../../../tests/browser/fixtures/ant-design-popup-surface-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/popup-surface.spec.ts)
+
+### Direct popup body
+
+`popup` replaces the built-in container and its contents with text, a Snippet,
+nested content, or a `{ render }` producer. An explicit `undefined`, `null`, or
+boolean gives the popup an empty body. `0` renders as text. Omit `popup` to
+restore the default body. `title` and `overlay` still determine whether trigger
+actions can request a change. Controlled `open` can show a direct body with
+an empty title.
+
+Opening or `forceRender` activates the producer, including on the server.
+The body mounts in the browser. A closed popup that has never been opened
+or force-rendered leaves the producer idle. Use `fresh` to update retained
+content while closed.
+`destroyOnHidden` releases the body after closure unless it is force-rendered.
+The shared panel acquires `popup` when it opens for an owner. The native
+popup retains its role, ID, event handlers, and isolated control context.
+In React 6.6.8, replacing the body can leave the trigger's
+`aria-describedby` pointing to the removed container.
+[React comparison](../../../tests/browser/fixtures/ant-design-popup-body-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/popup-body.spec.ts)
+
+### Direct shared background overrides
+
+`uniqueContainerClassName` replaces the composed classes on the background
+in `Tooltip.UniqueProvider`. The background keeps its base, placement, and
+motion classes. `uniqueContainerStyle` replaces the authored background
+styles from the container slot. The content keeps its own classes and styles.
+The options take effect when the open panel acquires an owner.
+
+An explicit empty class or style clears that layer. Omission restores the
+corresponding container defaults. Background styles apply above measured
+dimensions and motion styles. An explicit empty value for a CSS property
+clears the earlier inline value for that property. In the default native
+layout, background offsets resolve inside the popup.
+[React comparison](../../../tests/browser/fixtures/ant-design-unique-background-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/unique-background.spec.ts)
+
+### Direct popup motion
+
+`popupMotion` replaces the derived `motion` configuration. An explicit
+`popupMotion={undefined}` clears the derived animation. The configuration
+accepts a string or a map of phase class names, appear, enter, and leave
+flags, a deadline, and phase callbacks. Start and active callbacks can
+return styles. Measured stretch comes before those styles. The popup layer
+and authored root styles apply afterward. The popup aligns in its appear
+and enter preparation. `onLeavePrepare` receives the popup node. Returning
+`false` from an end callback keeps the phase active for another event on
+that node.
+
+The direct `onVisibleChanged` callback runs before `afterOpenChange`. Under
+`Tooltip.UniqueProvider`, the background runs its own phases and preparation
+hooks, and the foreground calls `onVisibleChanged` once. The group's background
+is inside the native popover, so a transform or opacity on the foreground
+root affects the background as well. Theme motion and reduced motion still
+control whether phases animate.
+
+`popupMotion.forceRender` controls hidden content within a surface mounted
+by the outer trigger. `removeOnLeave` releases content after leave.
+`leavedClassName` replaces the class on a retained closed surface. With
+`motionLeaveImmediately`, a force-rendered closed popup can run leave hooks
+without entering the native top layer. The popup retains its ID and ref
+while hidden, including when motion releases its content.
+[React comparison](../../../tests/browser/fixtures/ant-design-popup-motion-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/popup-motion.spec.ts)
+
+### Direct popup disposal
+
+`autoDestroy` overrides `destroyOnHidden` for a standalone panel. Omission
+uses the component setting. `false` and an explicit `undefined` disable
+disposal. With `true`, the body is released after the closing transition
+and its completion callbacks. The next opening renders the current content
+and starts a new appear phase. The native popup keeps its ID and root ref.
+
+`forceRender` keeps the body mounted while closed. With `autoDestroy: true`,
+turning off `forceRender` while closed releases it. In `Tooltip.UniqueProvider`,
+the group owns the shared panel's lifetime.
+[React comparison](../../../tests/browser/fixtures/ant-design-direct-destroy-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/popup/direct-destroy.spec.ts) ·
+[Package SSR checks](../../../tests/package/popup/direct-destroy.ssr.test.ts)
 
 ## ConfigProvider and semantic slots
 

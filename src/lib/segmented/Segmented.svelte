@@ -9,7 +9,7 @@
   import { connectFeedbackFocus } from '../feedback.dom';
   import { animateSegmentedThumb } from './segmented.dom';
   import { getSegmentedPrefixCss } from './segmented-prefix.engine';
-  import { useRuntimeStyles } from '../theme/theme-context.svelte';
+  import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import Tooltip from '../tooltip/Tooltip.svelte';
   import type {
@@ -39,6 +39,7 @@
     ...rest
   }: SegmentedProps<Value> = $props();
   const config = useConfig();
+  const designTheme = useDesignTokenContext();
   const componentTheme = useComponentTheme('Segmented');
   const generatedId = $props.id();
   const resets = new Set<ReturnType<typeof setTimeout>>();
@@ -50,6 +51,7 @@
     const first = options[0];
     return defaultValue ?? (typeof first === 'object' ? first.value : first);
   }));
+  let wasControlled = untrack(() => providedValue !== undefined);
   let selected = $derived(providedValue ?? localValue);
   let items = $derived(normalizeSegmentedOptions(options));
   let nativeName = $derived(name ?? `ant-segmented-${generatedId}`);
@@ -116,7 +118,15 @@
   let retainedFocus: HTMLInputElement | undefined;
 
   $effect.pre(() => {
-    if (providedValue !== undefined) localValue = undefined;
+    const controlled = providedValue !== undefined;
+    if (controlled) {
+      localValue = undefined;
+    }
+    else if (wasControlled) {
+      // Refresh the bindable value before a new choice repeats a previously cached value.
+      untrack(() => value);
+    }
+    wasControlled = controlled;
   });
 
   $effect(() => {
@@ -170,6 +180,10 @@
     }
 
     return untrack(() => {
+      if (designTheme.state.token.motion === false) {
+        return;
+      }
+
       const nodes = element.querySelectorAll<HTMLElement>('label[data-ant-segmented-item]');
       const from = nodes[currentItems.findIndex(item => item.value === previous)];
       const to = nodes[currentItems.findIndex(item => item.value === next)];

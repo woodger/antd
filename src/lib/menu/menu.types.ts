@@ -143,10 +143,11 @@ export interface MenuPopupRenderInfo {
 }
 
 /** Draws a popup around the source list or replaces its contents. */
-export type MenuPopupRender = Snippet<[
-  originMenu: Snippet<[children?: Snippet]>,
-  info: MenuPopupRenderInfo
-]>;
+export type MenuPopupRender =
+  | Snippet<[originMenu: Snippet<[children?: Snippet]>, info: MenuPopupRenderInfo]>
+  | {
+    render: (originMenu: Snippet<[children?: Snippet]>, info: MenuPopupRenderInfo) => RenderEmptyContent;
+  };
 
 /** Branch data and current state for rendering the expand icon. */
 export interface MenuExpandIconInfo extends MenuSubMenu {

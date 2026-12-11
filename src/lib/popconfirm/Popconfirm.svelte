@@ -12,7 +12,10 @@
   import { ruRU } from '../types';
   import { createPopconfirmAction } from './popconfirm.model.svelte.js';
   import { getPopupActiveElement } from '../popup/popup.dom';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
+  import { getPopupSurfaceOverrides, hasPopupBodyOverride } from '../popup/popup-surface.engine';
+  import { hasDirectTooltipAction } from '../tooltip/tooltip.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
   import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
@@ -99,25 +102,32 @@
     styles,
     callbackProps
   ));
+  const surfaceOverrides = $derived(getPopupSurfaceOverrides(props));
+  const triggerActionOverride = $derived(hasDirectTooltipAction(props) ? { action: props.action } : {});
+  let notifyPanelOwner: ((callback: () => void) => void) | undefined;
   providePopconfirmTheme({
-    get onPopupClick() { return props.onPopupClick; }
+    get onPopupClick() { return props.onPopupClick; },
+    registerOwnerUpdate(notify) {
+      notifyPanelOwner = notify;
+      return () => {
+        if (notifyPanelOwner === notify) notifyPanelOwner = undefined;
+      };
+    }
   });
   const form = useForm();
   const generatedId = $props.id();
   const titleId = `ant-popconfirm-${generatedId}-title`;
   const descriptionId = `ant-popconfirm-${generatedId}-description`;
-  const initialDefault = untrack(() => defaultOpen);
-  // The raw open state survives updates to spread props when no open prop is supplied.
-  let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(
-    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
-  );
+  const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
+  const rawOpen = $derived(openState.value);
   let overlay = $state<HTMLDivElement | null>();
   let errorSession = $state.raw<object>();
   let active = true;
   let resolvedDisabled = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
   let titleSupplied = $derived(isContentRenderer(title) || hasRenderableSection(title));
-  let visible = $derived(!resolvedDisabled && titleSupplied && rawOpen);
+  const hasBodyOverride = $derived(hasPopupBodyOverride(surfaceOverrides));
+  const hasPanel = $derived(titleSupplied || hasBodyOverride);
+  let visible = $derived(!resolvedDisabled && hasPanel && rawOpen);
   let session = $derived(visible ? { owner: rawOpen } : null);
   const action = createPopconfirmAction(() => session, {
     prepareSuccess() {
@@ -131,6 +141,7 @@
   });
   let errorVisible = $derived(session !== null && session === errorSession);
   let destroy = $derived(destroyOnHidden ?? false);
+  const hasAutoDestroy = $derived(Object.hasOwn(surfaceOverrides, 'autoDestroy'));
   let force = $derived(props.forceRender ?? false);
   let refresh = $derived(props.fresh ?? false);
   // The hidden shell already has a ref. Opening or force rendering activates its producer slots.
@@ -182,7 +193,10 @@
     if (visible || force) {
       initialized = true;
     }
-    else if (destroy) initialized = false;
+    // Popover decides when the direct override actually releases the confirmation snippet.
+    else if (hasAutoDestroy ? panelVisited && !mounted : destroy) {
+      initialized = false;
+    }
 
     panelVisited = mounted;
   });
@@ -244,7 +258,7 @@
   function commitOpen(
     next: boolean, notifyOpen: PopconfirmProps<OkHref, CancelHref>['onOpenChange']
   ) {
-    uncontrolledOpen = next;
+    openState.setLocal(next);
     open = next;
     notifyOpen?.(next);
   }
@@ -283,18 +297,26 @@
     return matchesClick(event, 'button') ? applyClick(event, options) : undefined;
   }
 
+  /** Проверяет хост после общей последовательности обработчиков одной кнопки. */
+  function runPanelAction(callback: () => void) {
+    if (notifyPanelOwner) notifyPanelOwner(callback);
+    else callback();
+  }
+
   function confirm(event: ActionClick) {
     if (!visible || action.loading || okButtonProps?.disabled) {
       return;
     }
 
-    const afterAction = prepareClick(event, okButtonProps);
-    if (event.defaultPrevented) {
-      return;
-    }
+    runPanelAction(() => {
+      const afterAction = prepareClick(event, okButtonProps);
+      if (event.defaultPrevented) {
+        return;
+      }
 
-    errorSession = undefined;
-    void action.run(() => onConfirm?.(event), afterAction);
+      errorSession = undefined;
+      void action.run(() => onConfirm?.(event), afterAction);
+    });
   }
 
   function cancel(event: ActionClick) {
@@ -303,14 +325,16 @@
     }
 
     const notifyCancel = onCancel;
-    const afterAction = prepareClick(event, cancelButtonProps);
-    if (event.defaultPrevented) {
-      return;
-    }
+    runPanelAction(() => {
+      const afterAction = prepareClick(event, cancelButtonProps);
+      if (event.defaultPrevented) {
+        return;
+      }
 
-    request(false);
-    notifyCancel?.(event);
-    afterAction?.();
+      request(false);
+      notifyCancel?.(event);
+      afterAction?.();
+    });
   }
 </script>
 
@@ -395,14 +419,21 @@
   </div>
 {/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<Popover content={titleSupplied ? content : undefined} bind:ref bind:open={() => visible, request}
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<Popover content={hasPanel ? content : undefined} bind:ref bind:open={() => visible, request}
   trigger={resolvedDisabled ? [] : resolvedTrigger} mouseEnterDelay={enterDelay} mouseLeaveDelay={leaveDelay}
+  {...triggerActionOverride}
   showAction={props.showAction} hideAction={props.hideAction}
   motion={props.motion} afterOpenChange={props.afterOpenChange}
+  mask={props.mask} maskClosable={props.maskClosable} maskMotion={props.maskMotion}
   focusDelay={props.focusDelay} blurDelay={props.blurDelay}
+  onClick={props.onClick} onContextMenu={props.onContextMenu} onMouseDown={props.onMouseDown}
+  onMouseEnter={props.onMouseEnter} onMouseLeave={props.onMouseLeave}
+  onTouchStart={props.onTouchStart} onFocus={props.onFocus} onBlur={props.onBlur}
   alignPoint={props.alignPoint}
   align={props.align} builtinPlacements={props.builtinPlacements} onPopupAlign={props.onPopupAlign}
+  getPopupClassNameFromAlign={props.getPopupClassNameFromAlign}
   id={props.id} forceRender={props.forceRender} fresh={props.fresh} zIndex={props.zIndex}
+  stretch={props.stretch} {...surfaceOverrides}
   {destroyOnHidden}
   unique={props.unique}
   {placement} {arrow} {color} {openClassName} {autoAdjustOverflow} {getPopupContainer}

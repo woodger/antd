@@ -2,7 +2,9 @@
   // Distributes values between range handles. The native input, track, and tooltip use the state of
   // the relevant handle.
   import { onMount, onDestroy, tick, untrack } from 'svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { withEventCurrentTarget } from '../event-target.dom';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { spaceOrientation } from '../space/space.engine';
@@ -31,10 +33,11 @@
   import RenderContent from '../RenderContent.svelte';
   import type { SliderRangeProps } from './slider-range.types';
   import SliderTooltip from './SliderTooltip.svelte';
+  import { createSliderTooltipHosts } from './slider-tooltip-events.dom';
   import { createSliderFocusRelease } from './slider-handle.dom';
 
-  let { value = $bindable(), ref = $bindable(), nativeElement = $bindable(), ...props }:
-    SliderRangeProps = $props();
+  let { suppliedValue, value = $bindable(), ref = $bindable(), nativeElement = $bindable(), ...props }:
+    SliderRangeProps & { suppliedValue: SliderRangeProps['value']; } = $props();
   const config = useConfig();
   const componentTheme = useComponentTheme('Slider');
   const internal = useSliderInternal();
@@ -58,6 +61,13 @@
   const generated = new WeakSet<Event>();
   const resetTimers = new Set<ReturnType<typeof setTimeout>>();
   let mounted = false;
+  const valueState = createBoundValue({
+    initialValue: untrack(() => value === undefined ? initialDefault : value),
+    readProvided: () => suppliedValue,
+    readBinding: () => value,
+    writeBinding: next => { value = next; },
+    isActive: () => mounted
+  });
   let gesture: (() => void) | undefined;
   let active = $state(false);
   let draggingIndex = $state(-1);
@@ -96,15 +106,22 @@
   });
   let offset = $derived(createSliderRangeOffset(options));
   let settings = $derived(sliderRangeSettings(props.range));
-  let raw = $derived(sliderRangeValues(value === undefined ? initialDefault : value,
-    options));
+  let raw = $derived(sliderRangeValues(valueState.value, options));
   let disabledState = $derived(sliderDisabledState(disabled, raw));
   let editable = $derived(settings.editable && !disabledState[1]);
   let draggableTrack = $derived(settings.draggableTrack && !disabledState[1] && step !== null);
   let displayed = $derived(active ? sliderRangeCache(raw, cache, editable) : raw);
+  let tooltipHostRevision = $state(0);
+  const tooltipHosts = createSliderTooltipHosts(() => {
+    void raw;
+    void displayed;
+    void tooltipHostRevision;
+  });
   let sorted = $derived([...displayed].sort((a, b) => a - b));
   let included = $derived(props.included ?? true);
-  let mergedProps = $derived({ ...props, value, disabled, vertical: orientation === 'vertical' });
+  let mergedProps = $derived({
+    ...props, value: suppliedValue, disabled, vertical: orientation === 'vertical'
+  });
   let semantics = $derived(sliderSemantics(mergedProps, config.slider,
     props.classNames, props.styles));
   let classNames = $derived(semantics.classNames);
@@ -208,15 +225,18 @@
     const result = [...next].sort((a, b) => a - b);
     const changed = result.length !== raw.length
       || result.some((entry, item) => entry !== raw[item]);
-    const ownerValue = value;
+    const ownerValue = valueState.value;
     const notify = props.onValueChange;
 
     if (changed) props.onChange?.(result);
-    if (mounted && !internal?.controlled && value === ownerValue) value = result;
+    if (mounted && !internal?.controlled && valueState.value === ownerValue) {
+      valueState.set(result);
+    }
     if (changed) {
       notify?.call(props, result);
       if (mounted && index >= 0) dispatchNative('input', index);
     }
+    if (mounted) tooltipHostRevision += 1;
   }
 
   function complete(result: number[], notify: SliderRangeProps['onChangeComplete'], index = -1) {
@@ -225,6 +245,7 @@
 
     locked = false;
     if (index >= 0) dispatchNative('change', index);
+    if (notify) tooltipHosts.refreshAfterOwnerUpdate();
   }
 
   function focusIndex(index: number) {
@@ -242,6 +263,19 @@
     locked = false;
   }
 
+  /** The canceled range pointerdown replaces the browser's compatibility mousedown. */
+  function notifyTooltipMouseDown(event: PointerEvent, target: HTMLInputElement) {
+    const tooltip = props.tooltip;
+    if (!event.isTrusted || event.pointerType !== 'mouse' || !tooltip || !tooltip.open
+      || !tooltip.onMouseDown) {
+      return;
+    }
+
+    const notify = tooltip.onMouseDown;
+    withEventCurrentTarget(event, target, native => notify.call(tooltip, native));
+    if (mounted) tooltipHosts.refreshAfterOwnerUpdate();
+  }
+
   function start(
     event: PointerEvent,
     index: number,
@@ -255,11 +289,16 @@
     }
     event.preventDefault();
     cancel();
+    const target = event.currentTarget as HTMLElement;
+    if (handle && target instanceof HTMLInputElement) {
+      notifyTooltipMouseDown(event, target);
+      if (!mounted || !target.isConnected) return;
+    }
+
     const origin = [...values];
     const startX = event.pageX;
     const startY = event.pageY;
     const startDirection = direction;
-    const target = event.currentTarget as HTMLElement;
     cache = origin;
     active = true;
     draggingIndex = index;
@@ -380,8 +419,8 @@
     closest(offset.format(minimum + ratio * (maximum - minimum)), event);
   }
 
-  function handleStart(event: PointerEvent, index: number) {
-    props.onpointerdown?.(event as PointerEvent & { currentTarget: HTMLInputElement; });
+  function handleStart(event: PointerEvent & { currentTarget: HTMLInputElement; }, index: number) {
+    props.onpointerdown?.(event);
     if (event.defaultPrevented) {
       return;
     }
@@ -439,13 +478,25 @@
       return;
     }
     const native = props.oninput;
-    if (!generated.has(event) && !sliderHandleDisabled(disabled, index)) {
-      const next = offset.offset(
-        raw, event.currentTarget.valueAsNumber - raw[index], index, 'dist'
-      );
-      publish(next.values);
+    if (generated.has(event) || sliderHandleDisabled(disabled, index)) {
+      native?.call(props, event);
+      return;
     }
-    native?.call(props, event);
+
+    const input = event.currentTarget;
+    const next = offset.offset(raw, input.valueAsNumber - raw[index], index, 'dist');
+    try {
+      publish(next.values);
+      native?.call(props, event);
+    }
+    finally {
+      if (mounted && inputs[index] === input) {
+        const accepted = displayed[index];
+        if (accepted !== undefined) {
+          input.value = String(accepted);
+        }
+      }
+    }
   }
 
   function handleChange(event: Event & { currentTarget: HTMLInputElement; }) {
@@ -514,7 +565,10 @@
       if (!mounted || event.defaultPrevented) {
         return;
       }
-      value = sliderRangeValues(initialDefault, options);
+      valueState.set(sliderRangeValues(initialDefault, options));
+      if (mounted) {
+        syncInputs();
+      }
     }, 0);
     resetTimers.add(timer);
   }
@@ -554,7 +608,7 @@
     blurCallbacks = { onBlur: props.onBlur, onblur: props.onblur };
   });
 
-  $effect(() => {
+  function syncInputs() {
     const defaults = sliderRangeValues(initialDefault, options);
     const current = displayed;
     for (let index = 0; index < inputs.length; index++) {
@@ -563,7 +617,9 @@
       input.defaultValue = String(defaults[index] ?? minimum);
       input.value = String(current[index]);
     }
-  });
+  }
+
+  $effect(() => syncInputs());
 </script>
 
 <style>
@@ -635,6 +691,7 @@
   locked && `${prefixCls}-lock`, props.class, config.slider?.class, props.rootClassName, classNames.root]}
   style={inlineStyleText(componentTheme.style, styles.root) || undefined}
   data-ant-slider-source={Boolean(componentTheme.className) || customPrefix || undefined}
+  data-ant-slider-range=""
   data-ant-slider-prefix={customPrefix ? prefixCls : undefined}
   data-ant-slider-native={customPrefix && !componentTheme.className || undefined}
   data-ant-slider-theme={config.theme.mode}
@@ -703,9 +760,10 @@
     </div>
     {#if props.tooltip !== false && props.tooltip?.open}
       <SliderTooltip title={formatTooltip(point)} options={props.tooltip} listenToInput
-        ownerClassName={`${prefixCls}-tooltip`}
-        open={!disabledState[0] && props.tooltip.formatter !== null && !draggingDelete}
-        anchor={handles[index]} trigger={inputs[index]}
+        hosts={tooltipHosts}
+        ownerClassName={`${prefixCls}-tooltip`} ownerDisabled={disabledState[0]}
+        open={!disabledState[0] && !draggingDelete}
+        anchor={handles[index]} trigger={inputs[index]} sliderRoot={root}
         placement={props.tooltip.placement ?? (orientation === 'vertical'
           ? config.direction === 'rtl' ? 'left' : 'right' : 'top')}
         onDismiss={() => { tooltipDismissed = true; }} />
@@ -733,7 +791,9 @@
   {/if}
   {#if props.tooltip === false || !props.tooltip?.open}
     <SliderTooltip title={tooltipTitle} open={tooltipOpen} options={props.tooltip}
-      ownerClassName={`${prefixCls}-tooltip`} anchor={handles[tooltipIndex]}
+      hosts={tooltipHosts}
+      ownerClassName={`${prefixCls}-tooltip`} ownerDisabled={disabledState[0]}
+      anchor={handles[tooltipIndex]}
       trigger={inputs[tooltipIndex]}
       placement={props.tooltip === false ? 'top' : props.tooltip?.placement
         ?? (orientation === 'vertical' ? config.direction === 'rtl' ? 'left' : 'right' : 'top')}

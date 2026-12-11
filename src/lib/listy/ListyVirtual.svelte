@@ -6,6 +6,7 @@
   import { connectListyGestures } from './listy-gestures.dom';
   import type { ListyKey, ListyViewProps } from './listy.types';
   import ListyGroupHeader from './ListyGroupHeader.svelte';
+  import ListyItem from './ListyItem.svelte';
   import ListyScrollbar from './ListyScrollbar.svelte';
 
   let {
@@ -111,10 +112,8 @@
               class={classNames.groupHeader} style={styles.groupHeader}
               attach={element => model.attach(element, row.taggedKey)} />
           {:else if row.type === 'item'}
-            <div data-ant-listy-item class={[`${prefixCls}-item`, classNames.item]} style={itemStyle}
-              {@attach element => model.attach(element, row.taggedKey)}>
-              {@render itemRender(row.item, row.index)}
-            </div>
+            <ListyItem {row} {itemRender} {prefixCls} class={classNames.item} style={itemStyle}
+              attach={element => model.attach(element, row.taggedKey)} />
           {/if}
         {/each}
       </div>

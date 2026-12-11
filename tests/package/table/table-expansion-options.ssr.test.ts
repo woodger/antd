@@ -2,6 +2,7 @@ import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
 import registry from '../../porting-registry';
 import Fixture from '../../browser/fixtures/TableExpansionOptionsFixture.svelte';
+import ProducerFixture from '../../browser/fixtures/TableExpansionRenderProducerFixture.svelte';
 import source from '../../browser/fixtures/ant-design-table-expansion-options-reference.json';
 
 /** The fixture's SSR attribute values are snapshot inputs. */
@@ -45,6 +46,20 @@ it('pins expansion comparisons to the published archive and independent SSR', ()
   });
   expect(source.cases).toHaveLength(12);
   expect(source.cases.reduce((count, profile) => count + profile.states.length, 0)).toBe(49);
+});
+
+it('renders value-producing expansion controls and hidden details during SSR', () => {
+  const { body } = render(ProducerFixture, { props: { profile: 'retained' } });
+  const markup = body.replace(/<!--[\s\S]*?-->/g, '');
+  const details = [...markup.matchAll(/<tr\b([^>]*producer-detail-[abc][^>]*)>([\s\S]*?)<\/tr>/g)];
+
+  expect(markup).toContain('>provider/audit-expand/a/0/1</small>');
+  expect(markup).toContain('aria-label="Expand row a"');
+  expect(details.map(([, attributes]) => attributes.includes(' hidden'))).toEqual([true, true, true]);
+  expect(details[0][2]).toContain('>Detail</strong> a/0/1/0');
+  expect(details[1][2].replace(/<[^>]+>/g, '').trim()).toBe('0');
+  expect(details[2][2].replace(/<[^>]+>/g, '').trim()).toBe('');
+  expect(markup).not.toContain('producer-detail-blocked');
 });
 
 for (const { profile, server } of source.cases) {

@@ -114,7 +114,9 @@ test('Select supports search, disabled matches and empty search results', async 
 
   await select.press('Enter');
 
-  await expect(select).toHaveAttribute('aria-expanded', 'true');
+  await expect(select).toHaveAttribute('aria-expanded', 'false');
+  await expect(select).toHaveValue('');
+  await expect(select).toBeFocused();
 
   await select.fill('missing');
 
@@ -238,21 +240,29 @@ test('Select keeps empty and entirely disabled lists keyboard safe', async ({ pa
 
   await empty.focus();
   await empty.press('ArrowDown');
-  await empty.press('Enter');
 
   await expect(empty).not.toHaveAttribute('aria-activedescendant');
   await expect(page.getByText('Ничего не найдено', { exact: true })).toBeVisible();
 
-  await empty.press('Escape');
+  await empty.press('Enter');
+
+  await expect(empty).toHaveAttribute('aria-expanded', 'false');
+  await expect(empty).toHaveValue('');
+  await expect(empty).toBeFocused();
 
   const disabled = page.getByLabel('Disabled options', { exact: true });
 
   await disabled.focus();
   await disabled.press('ArrowDown');
   await disabled.press('End');
+
+  await expect(disabled).toHaveAttribute('aria-expanded', 'true');
+  await expect(disabled).not.toHaveAttribute('aria-activedescendant');
+
   await disabled.press('Enter');
 
   await expect(disabled).not.toHaveAttribute('aria-activedescendant');
   await expect(disabled).toHaveValue('');
-  await expect(disabled).toHaveAttribute('aria-expanded', 'true');
+  await expect(disabled).toHaveAttribute('aria-expanded', 'false');
+  await expect(disabled).toBeFocused();
 });

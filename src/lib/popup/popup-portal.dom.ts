@@ -50,6 +50,7 @@ export function connectPopupPortal(element: HTMLElement, options: {
   getPopupContainer: false | ((reference?: HTMLElement) => Element | DocumentFragment) | undefined;
   reference?: HTMLElement;
   autoLock: boolean;
+  lockNonce?: string;
   origin: HTMLElement;
   marker: Comment;
   /** Connects the disconnected CSS-context after transfer, until the first reading is CSSOM. */
@@ -59,7 +60,10 @@ export function connectPopupPortal(element: HTMLElement, options: {
   restoreOnDestroy?: boolean;
 }) {
   const origin = options.origin;
-  const document = element.ownerDocument;
+  // A recreated Svelte surface can still belong to its inert template before the portal adopts it.
+  const sourceDocument = element.ownerDocument;
+  const document = sourceDocument.defaultView ? sourceDocument
+    : (options.reference ?? origin).ownerDocument;
   const view = document.defaultView!;
   const getter = options.getPopupContainer;
   const inline = getter === false;
@@ -157,21 +161,43 @@ export function connectPopupPortal(element: HTMLElement, options: {
   }
 
   // A separate style belongs to the portal: inline and custom containers do not block the body.
-  let lock: HTMLStyleElement | undefined;
+  let lockCss: string | undefined;
   if (!inline && options.autoLock && (!getter || container === document.body)) {
     const body = document.body;
     const overflowing = body.scrollHeight
       > (view.innerHeight || document.documentElement.clientHeight)
       && view.innerWidth > body.offsetWidth;
     const scrollbar = Math.max(0, view.innerWidth - document.documentElement.clientWidth);
-    lock = document.createElement('style');
-    lock.dataset.antTourLock = '';
-    lock.textContent = (
-      `html body { overflow-y:hidden;`
-      + `${overflowing ? `width:calc(100% - ${scrollbar}px);` : ''} }`
-    );
-    document.head.append(lock);
+    const width = overflowing ? `width:calc(100% - ${scrollbar}px);` : '';
+    lockCss = `html body { overflow-y:hidden;${width} }`;
   }
+
+  let lock: HTMLStyleElement | undefined;
+  let lockNonce: string | undefined;
+
+  /** CSP checks the nonce at insertion, so a nonce change requires a fresh style element. */
+  function syncLockNonce(nonce: string | undefined) {
+    if (!active || lockCss === undefined || (lock && lockNonce === nonce)) {
+      return;
+    }
+
+    const next = document.createElement('style');
+    next.dataset.antTourLock = '';
+    if (nonce !== undefined) {
+      next.nonce = nonce;
+    }
+    next.textContent = lockCss;
+
+    if (lock) {
+      lock.replaceWith(next);
+    }
+    else {
+      document.head.append(next);
+    }
+    lock = next;
+    lockNonce = nonce;
+  }
+  syncLockNonce(options.lockNonce);
 
   // Releases subscriptions, scroll lock and CSS. In the presence of a valid marker can return the
   // popup to the original place.
@@ -191,5 +217,5 @@ export function connectPopupPortal(element: HTMLElement, options: {
       }
     }
   };
-  return Object.assign(disconnect, { syncTheme });
+  return Object.assign(disconnect, { syncTheme, syncLockNonce });
 }

@@ -1,8 +1,9 @@
-// Aligns rc-picker's panel in the resolved portal or viewport. A live panel stays in the native
-// top layer, and changed alignment props take effect at the existing measurement boundary.
+// Connects the picker panel's position, dismissal and focus to its portal. A live panel stays
+// in the native top layer, and changed alignment props take effect at the measurement boundary.
+import { on } from 'svelte/events';
 import type { DatePickerPopupAlign, DatePickerProps } from './date-picker.types';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
-import { connectPopup } from '../popup/popup.dom';
+import { connectPopup, isNativeOutsidePress, isPopupFocusWithin } from '../popup/popup.dom';
 import type { PopupCssMotionState } from '../popup/popup-css-motion.dom';
 import { clipPopupArea, getPopupScrollers, readPopupCSSZoom } from '../popup/popup-geometry.dom';
 import { getPopupPlacement, getPopupPosition, type PopupSurfaceGeometry } from '../popup/popup-position.engine';
@@ -18,12 +19,16 @@ type AlignmentProps = Pick<DatePickerProps, 'popupAlign' | 'builtinPlacements'> 
   placement: Placement;
 };
 type ConnectionOptions = Pick<Parameters<typeof connectPopup>[2],
-  'preserveFocus' | 'onDismiss' | 'onVisibilityChange' | 'interactive'> & {
+  'onDismiss' | 'onVisibilityChange' | 'interactive'> & {
+  preserveFocus: (event: MouseEvent) => boolean;
+  onOwnedFocus: () => void;
+  onOwnedBlur: (event: FocusEvent) => void;
   onPlacement: (placement: string | undefined) => void;
   applyPosition: (position: TooltipPosition, projection?: InlineStyleLayer) => void;
   getMotion: () => PopupCssMotionState;
   getSlide: () => 'up' | 'down' | undefined;
   canProject: () => boolean;
+  releaseProjectionForMotion: () => boolean;
   getTarget: () => HTMLElement | ShadowRoot | undefined;
   getAuthoredStyle: () => string | undefined;
 };
@@ -142,6 +147,60 @@ function needsViewportFit(
     || left + width > viewport.x + viewport.width || top + height > viewport.y + viewport.height);
 }
 
+/** The selector, panel and the panel's owned portals share a focus boundary. */
+export function isPickerFocusWithin(
+  root: HTMLElement | undefined, popup: HTMLElement | undefined, target: EventTarget | null
+) {
+  if (!(target instanceof Node)) return false;
+
+  const inside = root?.contains(target) || popup?.contains(target);
+  return Boolean(inside || popup && isPopupFocusWithin(popup, target));
+}
+
+/** Preserves editor focus while letting native mousedown reach neighboring fields. */
+function connectPickerFocus(
+  popup: HTMLElement, anchor: HTMLElement,
+  options: Pick<ConnectionOptions, 'preserveFocus' | 'interactive' | 'onOwnedFocus' | 'onOwnedBlur'>
+) {
+  const document = popup.ownerDocument;
+  const root = popup.getRootNode();
+  const shadow = root instanceof ShadowRoot ? root : undefined;
+  const capture = { capture: true };
+  const targets = shadow ? [document, shadow] : [document];
+  const remove = targets.flatMap(target => [
+    on(target, 'focusin', trackOwnedFocus, capture),
+    on(target, 'focusout', trackOwnedFocus, capture)
+  ]);
+  remove.push(on(popup, 'mousedown', preserveEditorFocus, capture));
+
+  /** The panel's authored inputs can still take focus by mouse or touch. */
+  function preserveEditorFocus(event: MouseEvent) {
+    if (options.preserveFocus(event)) event.preventDefault();
+  }
+
+  /** Native handlers on the selector and panel already receive local focus events. */
+  function trackOwnedFocus(event: Event) {
+    if (!(event instanceof FocusEvent) || options.interactive === false) return;
+
+    const path = event.composedPath();
+    if (path.includes(popup) || path.includes(anchor)) return;
+    // A focus move within a shadow root can stay there after relatedTarget retargeting.
+    if (shadow && event.currentTarget === document && path.includes(shadow)) return;
+    if (!isPopupFocusWithin(popup, path[0] ?? event.target)) return;
+
+    if (event.type === 'focusin') {
+      options.onOwnedFocus();
+    }
+    else {
+      options.onOwnedBlur(event);
+    }
+  }
+
+  return () => {
+    for (const dispose of remove) dispose();
+  };
+}
+
 /** Connects a single surface, saving refs, focus, and flip history when updating props. */
 export function connectPickerPopup(
   popup: HTMLElement,
@@ -161,7 +220,9 @@ export function connectPickerPopup(
   let position: TooltipPosition | undefined;
   let projection: Projection | undefined;
   let scrollInDocument = false;
-  const measurePortal = createPickerPopupPortal(popup, options.getTarget, options.getAuthoredStyle);
+  const measurePortal = createPickerPopupPortal(
+    popup, options.getTarget, options.getAuthoredStyle, options.canProject
+  );
 
   /** The following dimension reads actual props after scroll or resize. */
   function invalidateAlignment() {
@@ -208,8 +269,9 @@ export function connectPickerPopup(
     const placements = current.builtinPlacements ?? defaultPlacements;
     const frame = options.getMotion();
     const paintedMotion = !frame.renderReady || frame.running && frame.step !== 'prepare';
-    if (!position || !paintedMotion && options.interactive !== false) {
-      let projected = options.canProject() ? measurePortal(reference.width, alignInPortal) : undefined;
+    const releaseProjection = projection && frame.running && options.releaseProjectionForMotion();
+    if (!position || releaseProjection || !paintedMotion && options.interactive !== false) {
+      let projected = measurePortal(reference.width, alignInPortal);
       if (projected) {
         const tall = usesDocumentPortal() && (projected.plane?.bounds.height ?? 0) > viewport.height;
         if (popup.hasAttribute(pickerPopupDocumentScroll) !== tall) {
@@ -442,6 +504,9 @@ export function connectPickerPopup(
     placement: 'bottom',
     // rc-trigger waits for the mouse event after a touch gesture.
     outsideEvents: 'mouse',
+    outsidePointerPress: isNativeOutsidePress,
+    isRelatedTarget: target => isPopupFocusWithin(popup, target),
+    preserveFocus: false,
     autoAdjustOverflow: true,
     maxWidth: false,
     getPosition: measure,
@@ -452,9 +517,11 @@ export function connectPickerPopup(
       options.onVisibilityChange?.(shown);
     }
   });
+  const disconnectFocus = connectPickerFocus(popup, anchor, options);
 
   /** Removes its own listeners together with a common popup connection. */
   function destroy() {
+    disconnectFocus();
     scrollTargets.forEach(target => target.removeEventListener('scroll', invalidateAlignment));
     defaultView?.removeEventListener('resize', invalidateAlignment);
     if (projection && position) options.applyPosition(position);

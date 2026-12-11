@@ -2,6 +2,7 @@
   // Manages one Slider handle and tracks the active interaction. The completion event belongs to
   // the current gesture.
   import { onDestroy, onMount, untrack } from 'svelte';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import type { SliderSingleProps } from './slider.types';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -30,6 +31,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import SliderTooltip from './SliderTooltip.svelte';
+  import { createSliderTooltipHosts } from './slider-tooltip-events.dom';
   import { createSliderFocusRelease } from './slider-handle.dom';
 
   interface Interaction {
@@ -37,6 +39,7 @@
     pointerId?: number;
     keys: Set<string>;
     expectedValue: number | undefined;
+    pendingValue?: number;
     options: SliderOptions;
     direction: SliderDirection;
     alignment: string | undefined;
@@ -46,11 +49,12 @@
   }
 
   let {
+    suppliedValue,
     value = $bindable<number | undefined>(),
     ref = $bindable(),
     nativeElement = $bindable(),
     ...props
-  }: SliderSingleProps = $props();
+  }: SliderSingleProps & { suppliedValue: SliderSingleProps['value']; } = $props();
   let {
     defaultValue = 0,
     range,
@@ -134,6 +138,13 @@
   let popupHovered = $state(false);
   let interaction: Interaction | null = null;
   let destroyed = false;
+  const valueState = createBoundValue({
+    initialValue: untrack(() => value === undefined ? initialDefault : value),
+    readProvided: () => suppliedValue,
+    readBinding: () => value,
+    writeBinding: next => { value = next; },
+    isActive: () => !destroyed
+  });
   let blurCallbacks: Pick<SliderSingleProps, 'onblur' | 'onBlur'> = {};
   let orientation = $derived(spaceOrientation(orientationProp, vertical));
   let prefix = $derived(config.getPrefixCls('slider', prefixCls));
@@ -155,16 +166,20 @@
     pushable: false,
     disabled: false
   }));
-  let resolvedValue = $derived(
-    formatValue(value === undefined ? initialDefault : value)
-  );
+  let resolvedValue = $derived(formatValue(valueState.value));
+  let tooltipHostRevision = $state(0);
+  const tooltipHosts = createSliderTooltipHosts(() => {
+    void valueState.value;
+    void resolvedValue;
+    void tooltipHostRevision;
+  });
   let mergedDisabled = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
   let resolvedDisabled = $derived(typeof mergedDisabled === 'boolean'
     ? mergedDisabled : mergedDisabled[0] ?? false);
   let semantics = $derived(sliderSemantics<SliderSingleProps>({
-    ...props, value, disabled: mergedDisabled, vertical: orientation === 'vertical'
+    ...props, value: suppliedValue, disabled: mergedDisabled, vertical: orientation === 'vertical'
   }, config.slider, classNames, semanticStyles));
   let classes = $derived(semantics.classNames);
   let styles = $derived(semantics.styles);
@@ -199,15 +214,25 @@
   let tooltipState = $derived(
     { ownerOpen: configuredTooltipOpen, disabled: resolvedDisabled, dismissed: false }
   );
-  let tooltipContent = $derived(
-    tooltip === false || configuredTooltipOpen === false && !tooltip?.onOpenChange
-      ? ''
-      : tooltip?.formatter === null
-        ? ''
-        : tooltip?.formatter ? tooltip.formatter(resolvedValue) ?? '' : String(resolvedValue)
+  // Root and arrow callbacks can update while the hidden container retains its cached content.
+  const updateClosedTooltip = $derived(tooltip !== false && (tooltip?.fresh === true
+    || tooltip?.forceRender === true && tooltip.overlay !== undefined
+    || typeof tooltip?.styles === 'function' || typeof config.tooltip?.styles === 'function'));
+  const tooltipContent = $derived.by(() => {
+    if (tooltip === false
+      || (configuredTooltipOpen === false && !tooltip?.onOpenChange && !updateClosedTooltip)) {
+      return '';
+    }
+
+    if (tooltip?.formatter === null) {
+      return '';
+    }
+
+    return tooltip?.formatter ? tooltip.formatter(resolvedValue) ?? '' : String(resolvedValue);
+  });
+  const tooltipTitle = $derived(
+    resolvedDisabled || (configuredTooltipOpen === false && !updateClosedTooltip) ? '' : tooltipContent
   );
-  const tooltipTitle = $derived(resolvedDisabled || configuredTooltipOpen === false
-    ? '' : tooltipContent);
   let tooltipOpen = $derived(
     !resolvedDisabled
     && !tooltipState.dismissed
@@ -233,7 +258,7 @@
 
   function runtime() {
     return {
-      value,
+      value: valueState.value,
       options,
       direction,
       alignment,
@@ -244,8 +269,10 @@
   }
 
   function isCurrent(active: Interaction, current = runtime()): boolean {
+    const matchesOwner = Object.is(active.expectedValue, current.value)
+      || (active.pendingValue !== undefined && Object.is(active.pendingValue, current.value));
     return !active.canceled && !current.disabled && !!control?.isConnected
-      && Object.is(active.expectedValue, current.value)
+      && matchesOwner
       && active.options.min === current.options.min
       && active.options.max === current.options.max
       && active.options.step === current.options.step
@@ -290,7 +317,7 @@
       kind,
       pointerId,
       keys: new Set(),
-      expectedValue: value,
+      expectedValue: valueState.value,
       options,
       direction,
       alignment,
@@ -327,24 +354,49 @@
 
     cancelInteraction();
 
-    if (notify)
-      onChangeComplete?.(next);
+    if (notify) notifyCompletion(next, onChangeComplete);
+  }
+
+  function notifyCompletion(next: number, notify: SliderSingleProps['onChangeComplete']) {
+    if (!notify) return;
+
+    notify(next);
+    if (!destroyed) tooltipHosts.refreshAfterOwnerUpdate();
   }
 
   function publish(next: number) {
     if (next === resolvedValue) {
+      // rc-slider обновляет подсказку и при попытке шага на границе диапазона.
+      if (!destroyed) tooltipHostRevision += 1;
       return;
     }
 
-    const ownerValue = value;
+    const ownerValue = valueState.value;
     const notify = onValueChange;
-    if (interaction) {
-      interaction.changed = true;
-      interaction.expectedValue = next;
+    const active = interaction;
+    // An owner may synchronously accept the request in either value callback.
+    if (active) {
+      active.pendingValue = next;
     }
-    onChange?.(next);
-    if (!destroyed && Object.is(value, ownerValue)) value = next;
-    notify?.(next);
+
+    try {
+      onChange?.(next);
+      if (!destroyed && Object.is(valueState.value, ownerValue)) {
+        valueState.set(next);
+      }
+      notify?.(next);
+    }
+    finally {
+      if (active && interaction === active && !destroyed) {
+        if (Object.is(valueState.value, next)) {
+          active.expectedValue = next;
+          active.changed = true;
+        }
+        active.pendingValue = undefined;
+      }
+    }
+
+    if (!destroyed) tooltipHostRevision += 1;
   }
 
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -489,7 +541,10 @@
         return;
       }
 
-      value = formatValue(input.valueAsNumber);
+      valueState.set(formatValue(input.valueAsNumber));
+      if (!destroyed && input === control) {
+        input.value = String(resolvedValue);
+      }
     }, 0);
     resets.add(reset);
   }
@@ -530,7 +585,7 @@
     const mark = begin('native');
     publish(next);
     if (interaction === mark) cancelInteraction();
-    notify?.(next);
+    notifyCompletion(next, notify);
   }
 </script>
 
@@ -717,7 +772,8 @@
     </div>
   {/if}
   <SliderTooltip title={tooltipTitle} requestTitle={resolvedDisabled ? '' : tooltipContent}
-    open={tooltipOpen}
+    hosts={tooltipHosts}
+    open={tooltipOpen} ownerDisabled={resolvedDisabled}
     options={tooltip} anchor={handle} trigger={control} placement={tooltipPlacement}
     ownerClassName={`${prefix}-tooltip`} listenToInput
     onAnchorHoverChange={setHandleHover}

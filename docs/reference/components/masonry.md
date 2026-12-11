@@ -22,15 +22,20 @@ callbacks, and data types are defined in the source. [Declarations](../../../src
 Masonry accepts and ignores root `children`, as with React
 `PropsWithChildren`, and uses `items` for cells. Items appear after mount.
 SSR renders an empty zero-height `div` without calling the renderer or
-`onLayoutChange`, or reading the DOM. `itemRender` is a Snippet receiving the
-item data, original index, and current column. `item.children` accepts a
-scalar, a Snippet with no arguments, or a nested readonly array of content.
+`onLayoutChange`, or reading the DOM. `itemRender` accepts a Snippet or
+`{ render(info) { ... } }` returning content. Both receive the original item
+fields, the index in `items`, and the current column, which starts at zero
+before measurement. A change to the vertical offset within the same column
+keeps the computed content for the same item, index, and renderer.
+`item.children` accepts a scalar, a Snippet with no arguments, or a nested
+readonly array of content.
 An empty array, `false`, `0`, and the empty string take precedence over the
 renderer. `null` and `undefined` select `itemRender`. As upstream, `item.height`
 does not set CSS height. Content determines size, and layout reads
 `getBoundingClientRect().height`.
 [React cell measurements](../../../tests/reference/ant-design-masonry-content.json) ·
-[Browser comparison](../../../tests/browser/masonry/masonry-content.spec.ts)
+[Browser comparison](../../../tests/browser/masonry/masonry-content.spec.ts) ·
+[Computed renderer comparison](../../../tests/browser/masonry/masonry-item-render.spec.ts)
 
 Items are processed in their original order. The next item goes into the
 shortest column, with ties resolved in favor of the first. `item.column`
@@ -67,9 +72,9 @@ unmounted state untouched.
 calculated `column`. The comparison follows `isEqual`, so identical data
 and distribution do not repeat the callback. The resulting column can be
 stored back in `item.column`, as in the upstream example. Functions and
-Snippets are compared by reference. Keys must remain unique after
-`String(key)`. CSSMotionList uses string keys, while the geometry map
-keeps the original numeric or string keys.
+Snippets are compared by reference. Keys can be strings, numbers, or
+`bigint` values. Keys must remain unique after `String(key)`. CSSMotionList
+uses string keys, while measurement and callbacks keep the original keys.
 
 The `masonry` and `masonry-prefix` CSS recipes reproduce all 12 upstream
 rules without keyframes and verify SHA-256. The second keeps the CSS as a

@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, Masonry, type MasonryItemType } from '@woodger/antd';
+  import {
+    ConfigProvider, Masonry, type MasonryItemType, type MasonryKey, type MasonryRenderInfo
+  } from '@woodger/antd';
 
   type Data = { height: number; label: string; };
   let items = $state<MasonryItemType<Data>[]>([
@@ -25,7 +27,7 @@
   let childrenMode = $state('renderer');
   let nativeElement = $state<HTMLDivElement>();
   let layoutCount = $state(0);
-  let lastLayout = $state<{ key: string | number; column: number; label: string; }[]>([]);
+  let lastLayout = $state<{ key: MasonryKey; column: number; label: string; }[]>([]);
   let events = $state<string[]>([]);
   let selected = $derived(items.map(item => item.key === 'b' ? {
     ...item,
@@ -79,7 +81,7 @@
 </style>
 
 {#snippet ownContent()}<div style="height:45px">Own item content</div>{/snippet}
-{#snippet row(info: { data: Data; key: string | number; index: number; column: number; })}
+{#snippet row(info: MasonryRenderInfo<Data>)}
   <div
     class="tile"
     data-key={info.key}

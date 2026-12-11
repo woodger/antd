@@ -4,7 +4,7 @@
   import { onDestroy, onMount, tick, untrack } from 'svelte';
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import type {
-    RangePickerInfo, RangePickerMode, RangePickerProps, RangePickerValue
+    RangePickerInfo, RangePickerMode, RangePickerPreset, RangePickerProps, RangePickerValue
   } from './range-picker.types';
   import type {
     DatePickerCalendarMode, DatePickerFocusEvent, DatePickerMode, DatePickerTimeConfig
@@ -42,12 +42,15 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import {
-    createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
+    createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
     pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
     restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerRenderValue,
     retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
+  import { isPickerFocusWithin } from './picker-popup.dom';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import PickerConfirmButton from './PickerConfirmButton.svelte';
@@ -191,8 +194,9 @@
     pickerDateDisabled, pickerTimeDisabled, validPickerTime
   } = dateEngine;
   const { sameRange, orderedRange, validRange } = createRangePickerEngine(dates, dateEngine);
-  const { pickerPanelHoverRange, pickerPanelOutsideBounds, samePickerPanelPeriod } =
-    createPickerPanelEngine(dates, dateEngine);
+  const {
+    pickerPanelHoverRange, pickerPanelOutsideBounds, pickerPanelSelectionDate, samePickerPanelPeriod
+  } = createPickerPanelEngine(dates, dateEngine);
   const timeEngine = createTimePickerEngine(dates, dateEngine);
   const { timePickerSameValue, timePickerDateDisabled } = timeEngine;
   const { parseAdapterTimeRangeInput, sameTimeRange, timeRangeInvalid, validTimeRange } =
@@ -222,6 +226,7 @@
   const form = useForm();
   const compact = useCompact();
   const generatedId = $props.id();
+  const popupId = `ant-range-picker-${generatedId}`;
   const initial = untrack(() => rangePair(defaultValue));
   let internalValue = $state.raw<RangePickerValue<DateType>>(initial);
   let committed = $derived(value === undefined ? internalValue : rangePair(value));
@@ -232,13 +237,13 @@
   let empty = $derived(rangeFlags(allowEmpty));
   let showTime = $derived(time || picker === 'date' ? providedShowTime : false);
   let confirm = $derived(needConfirm ?? Boolean(showTime));
-  let internalOpen = $state(untrack(() => defaultOpen));
+  const openState = createPopupOpenState(() => open ?? undefined, untrack(() => defaultOpen));
   let destroyed = false;
   let publishingOwnerAction = false;
   let closeRevision = 0;
   onDestroy(() => { destroyed = true; });
   const panelUpdates = createPickerPanelUpdates(() => !destroyed);
-  let visible = $derived((open ?? internalOpen) && !blocked.every(Boolean));
+  let visible = $derived(openState.value && !blocked.every(Boolean));
   let committedOpenRequest = untrack(captureOpenRequest);
   $effect(() => { committedOpenRequest = captureOpenRequest(); });
 
@@ -283,8 +288,7 @@
     flushSubmit: submitField,
     resetValue: index => {
       if (index === undefined) {
-        changeCalendar(committed);
-        submit = [...committed];
+        restoreCommittedRange(editorKeySnapshot?.kind === 'escape' ? 'esc' : undefined);
       }
       else {
         const copy: RangePickerValue<DateType> = [...calendar];
@@ -375,8 +379,8 @@
   let hover = $state.raw<DateType | null>(null);
   let presetHover = $state.raw<RangePickerValue<DateType> | null>(null);
   let displayRange = $derived.by((): RangePickerValue<DateType> => {
-    const pair: RangePickerValue<DateType> = presetHover && previewValue ? [...presetHover] : [...calendar];
-    if (hover && previewValue)
+    const pair: RangePickerValue<DateType> = [...(presetHover ?? calendar)];
+    if (!presetHover && hover && previewValue)
       pair[active] = hover;
     return pair[0] && pair[1] && dates.isAfter(pair[0], pair[1]) ? [pair[1], pair[0]] : pair;
   });
@@ -388,7 +392,7 @@
     const clockEditor = Boolean(time);
     const withTime = Boolean(showTime);
     const dateTime = !clockEditor && (mode === 'time' || withTime && mode === 'date');
-    const selected = calendar[active];
+    const selected = pickerPanelSelectionDate(calendar[active]) ?? null;
 
     return {
       picker,
@@ -428,6 +432,9 @@
     };
   });
   let renderedPanel = $derived(readPanelView());
+  const authoredPanel = createPickerPanelRender(
+    () => renderedPanel, () => renderedPanel.clockEditor ? timePanelLayout : datePanelLayout
+  );
   const panelTimeRestriction = $derived.by(capturePanelTimeRestriction);
   const readPanelTimeRestriction = retainPickerRenderValue(() => visible, () => panelTimeRestriction);
   const readFirstReplacementContext = retainPickerRenderValue(
@@ -448,23 +455,28 @@
     className: semantic?.classes.popup.container,
     style: semantic?.styles.popup.container
   }));
-  let escapeEditors = $state.raw<{
+  let editorKeySnapshot = $state.raw<{
+    kind: 'confirm' | 'escape';
     texts: [string, string];
     invalid: (boolean | undefined)[];
   }>();
   let displayedTexts = $derived.by(() => {
-    if (escapeEditors) {
-      return escapeEditors.texts;
+    if (editorKeySnapshot) {
+      return editorKeySnapshot.texts;
     }
 
-    const pair: [string, string] = presetHover && previewValue ? dateTexts(presetHover) : [...texts];
+    if (presetHover) {
+      return dateTexts(presetHover);
+    }
+
+    const pair: [string, string] = [...texts];
     if (hover && previewValue)
       pair[active] = formatPicker(hover, lang.locale, formats);
     return pair;
   });
   const maskInputs = [0, 1].map(index => createPickerMaskInput(() => ({
     text: displayedTexts[index], mask: maskFormat, active: active === index,
-    helped: !!previewValue && !!(presetHover || hover && active === index),
+    helped: Boolean(presetHover || previewValue && hover && active === index),
     readOnly, preserveInvalidOnBlur,
     validateText: next => !!parseFieldInput(next, calendar[index]),
     acceptInput: next => inputChange(index, next, true),
@@ -539,9 +551,10 @@
     : suffixIcon !== undefined ? suffixIcon : config.datePicker?.suffixIcon);
   let editorSize = $derived(pickerEditorSize(firstFormat, Boolean(time), () => adapter.getNow()));
   let previousVisible = untrack(() => visible);
+  let closedWhileDisabled = false;
   let previousCommitted = untrack(() => committed);
   let previousDateValue = untrack(() => value);
-  let previousValue = untrack(() => value);
+  let previousOwnerValue = untrack(() => value);
   let dateStartText = $derived(time ? undefined
     : formatPicker(committed[0], lang.locale, formats));
   let dateEndText = $derived(time ? undefined
@@ -583,6 +596,7 @@
     semantic?.styles.popup.root
   ].filter(Boolean).join(';') || undefined);
   const container = createPickerPopup(() => ({
+    popupId,
     reference: rootElement,
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: popupThemeStyle
@@ -591,8 +605,8 @@
     get shown() { return shown; },
     get name() { return pickerPopupMotionName(rawAttributes, rootPrefix); },
     get rootPrefix() { return rootPrefix; },
-    get enabled() { return tokens.token.motion; }
-  });
+    get enabled() { return tokens.token.motion !== false; }
+  }, () => renderedPanel);
 
   let timePanel = $state<{ captureScroll: () => void }>();
   const timeScroll = createPickerTimeScrollMemory(() => ({
@@ -612,25 +626,40 @@
     endInput = isPickerInput(endElement) ? endElement : undefined;
     return () => { endInput = undefined; };
   });
-  $effect(() => {
-    if (time && value !== previousValue) internalValue = rangePair(value);
-    previousValue = value;
+  $effect.pre(() => {
+    const next = value;
+    if (next === previousOwnerValue) {
+      return;
+    }
+
+    previousOwnerValue = next;
+    // The next draft starts from an empty range when the owner releases value.
+    if (next === undefined || time) {
+      internalValue = rangePair(next);
+    }
   });
   $effect(() => {
     const start = dateStartText;
     const end = dateEndText;
     const previousSettings = previousDateSettings;
-    previousDateSettings = time ? undefined : { locale: lang.locale, formats };
-    // A prefix or theme change retains both draft endpoints when the value and display are unchanged.
+    const settings = time ? undefined : { locale: lang.locale, formats };
+    previousDateSettings = settings;
     const modelChanged = !time && value !== undefined
       ? value !== previousDateValue : committed !== previousCommitted;
-    if (!modelChanged
-      && (time || start === previousDateStartText && end === previousDateEndText)) {
-      return;
-    }
-
-    if (!time && !modelChanged) {
-      setFormattedTexts(dateTexts(calendar));
+    if (!modelChanged) {
+      if (settings && previousSettings) {
+        const formatChanged = settings.locale !== previousSettings.locale
+          || settings.formats[0] !== previousSettings.formats[0];
+        if (formatChanged) {
+          // Each endpoint retains raw text while the display of its own draft stays the same.
+          untrack(() => syncFormattedEditors(
+            dateTexts(calendar, previousSettings), dateTexts(calendar, settings)
+          ));
+        }
+        else if (start !== previousDateStartText || end !== previousDateEndText) {
+          setFormattedTexts(dateTexts(untrack(() => calendar), settings));
+        }
+      }
       previousDateStartText = start;
       previousDateEndText = end;
       return;
@@ -661,13 +690,16 @@
       return;
     }
     const next = visible;
-    if (previousVisible && !next) {
+    const closed = previousVisible && !next;
+    previousVisible = next;
+    if (closed) {
+      closedWhileDisabled = untrack(() => blocked.every(Boolean));
+      discardPreview();
       untrack(() => send(interaction.currentIndex ?? active, 'popupClose'));
       if (!destroyed && !time && !preserveInvalidOnBlur) {
         untrack(restoreDateEditorsAfterClose);
       }
     }
-    previousVisible = next;
   });
   $effect(() => {
     if (!time) {
@@ -735,19 +767,22 @@
   });
   $effect(() => {
     if (blocked.every(Boolean)) {
-      internalOpen = false;
-      if (time) {
-        return;
-      }
-      interaction.reset();
-      revision = untrack(() => revision + 1);
-      calendar = [...committed];
-      setFormattedTexts(dateTexts(committed));
+      // The actual close settles the calendar and respects the editor's text preservation option.
+      openState.setLocal(false);
+      return;
     }
+    if (!closedWhileDisabled) return;
+
+    closedWhileDisabled = false;
+    untrack(() => {
+      if (!visible) restoreCommittedRange();
+    });
   });
   $effect(() => {
-    if (visible && blocked[active])
+    // An active edit settles on actual close, even if its endpoint becomes disabled.
+    if (visible && blocked[active] && interaction.currentIndex === null) {
       untrack(() => send(blocked.findIndex(item => !item), 'field-switch'));
+    }
   });
   $effect(() => {
     const surface = popup;
@@ -760,6 +795,8 @@
     }), {
       preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
+      onOwnedFocus: recordPickerFocus,
+      onOwnedBlur: blurWithin,
       onPlacement: next => {
         alignedPlacement = next;
       },
@@ -828,13 +865,14 @@
   }
 
   function initialPanel(index: number): DateType {
-    return endpointPanelDate(defaultPickerValue, index)
-      ?? (value === undefined
-        ? initial
-        : value)?.[index]
-      ?? (!time ? (value === undefined
-        ? initial
-        : value)?.[index ^ 1] : undefined)
+    const defaultView = endpointPanelDate(defaultPickerValue, index);
+    if (defaultView) {
+      return defaultView;
+    }
+
+    const selection = value === undefined ? initial : value;
+    return pickerPanelSelectionDate(selection?.[index])
+      ?? (!time ? pickerPanelSelectionDate(selection?.[index ^ 1]) : undefined)
       ?? (time ? dates.startOf(adapter.getNow(), 'day') : adapter.getNow());
   }
   function panelValues(): [DateType, DateType] {
@@ -908,7 +946,7 @@
       return timeRangeInvalid(date, time, clock, index,
         reference === undefined ? undefined : { from: reference });
     }
-    if (crossesLockedBoundary(date, index, type)) {
+    if (!fields.isValidate(date) || crossesLockedBoundary(date, index, type)) {
       return true;
     }
 
@@ -981,10 +1019,20 @@
       const nextTexts: [string, string] = [...texts];
       const nextParsedInputs: typeof parsedInputs = [...parsedInputs];
       for (const index of [0, 1]) {
-        if (!sameDate(calendar[index], next[index])) {
-          nextTexts[index] = formatPicker(next[index], lang.locale, formats);
-          nextParsedInputs[index] = undefined;
+        const previous = calendar[index];
+        if (sameDate(previous, next[index])) {
+          continue;
         }
+
+        const formatted = formatPicker(next[index], lang.locale, formats);
+        // Preserve the edit across changes to fields that the display format hides.
+        const keepInvalid = source === 'esc' && !time && !readOnly && parsedInputs[index] === null;
+        if ((source === 'input' || keepInvalid)
+          && formatted === formatPicker(previous, lang.locale, formats)) {
+          continue;
+        }
+        nextTexts[index] = formatted;
+        nextParsedInputs[index] = undefined;
       }
       calendar = [...next];
       texts = nextTexts;
@@ -1002,6 +1050,12 @@
       }
     }
   }
+  /** Returns the panel and the staged submission to the owner's accepted range. */
+  function restoreCommittedRange(source?: 'esc') {
+    changeCalendar(committed, source);
+    if (!destroyed) submit = [...committed];
+  }
+
   /** Emits the range once every available field has been confirmed. */
   function submitField(
     index: number, all: boolean, accepted?: RangePickerValue<DateType>, opened?: boolean
@@ -1015,17 +1069,32 @@
       completeClose(close);
     }
   }
+  /** Captures the endpoint and ordering options that shape the submission. */
+  function rangeSelectionOptions() {
+    return {
+      disabledFields: blocked, allowsEmpty: empty, ordering: order, selectionPicker: picker,
+      locale: lang.locale
+    };
+  }
+  /** Checks the range structure, then reads the live restrictions for each endpoint. */
+  function validLiveRange(
+    pair: RangePickerValue<DateType>, settings: ReturnType<typeof rangeSelectionOptions>
+  ) {
+    const { allowsEmpty, ordering, disabledFields, selectionPicker, locale } = settings;
+
+    return time
+      ? validTimeRange(pair, allowsEmpty, ordering, disabledFields,
+        (date, index, info) => timeRangeInvalid(date, time, clock, index, info))
+      : validRange(pair, allowsEmpty, ordering, disabledFields,
+        (date, index, reference) => invalid(date, index, reference, selectionPicker,
+          selectionPicker === 'date' && index === 0), selectionPicker, locale);
+  }
   function commit(next: RangePickerValue<DateType> | null, accepted?: RangePickerValue<DateType>) {
     const pair: RangePickerValue<DateType> = next === null
       ? [blocked[0] ? submit[0] : null, blocked[1] ? submit[1] : null]
       : orderedRange(next, order, blocked);
     changeCalendar(pair);
-    const passed = next === null || (time
-      ? validTimeRange(pair, empty, order, blocked,
-        (date, index, info) => timeRangeInvalid(date, time, clock, index, info))
-      : validRange(pair, empty, order, blocked,
-        (date, index, reference) => invalid(date, index, reference, picker,
-          picker === 'date' && index === 0), picker, lang.locale));
+    const passed = next === null || validLiveRange(pair, rangeSelectionOptions());
     if (passed) {
       const previous = accepted ?? committed;
       const changed = time ? !sameTimeRange(pair, previous) : !sameRange(pair, previous);
@@ -1040,6 +1109,13 @@
     }
     return passed;
   }
+
+  /** Discards both kinds of preview when the range panel closes. */
+  function discardPreview() {
+    hover = null;
+    presetHover = null;
+  }
+
   function requestOpen(next: boolean, opened?: boolean) {
     container.cancelClose();
     if (next && blocked.every(Boolean) || next === (opened ?? visible)) {
@@ -1048,14 +1124,15 @@
     if (next) {
       now = adapter.getNow();
     }
-    else {
-      hover = null;
-      presetHover = null;
+    if (open === undefined) {
+      if (!next) {
+        discardPreview();
+      }
+      openState.setLocal(next);
     }
-    if (open === undefined)
-      internalOpen = next;
     if (!next) closeRevision++;
     publishRangeAction(() => onOpenChange?.(next));
+    if (!destroyed) container.refreshAfterInteraction(next ? 'open' : 'close');
   }
 
   /** Retains the committed visibility and handler if an action removes its endpoints. */
@@ -1112,17 +1189,28 @@
       setDatePanel(index, selectedPanel, source);
       return;
     }
+
+    const draft = !selectedPanel && !preserve ? calendar[index] : null;
+    const selected = pickerPanelSelectionDate(draft);
+    // Keep the current calendar available when the editor displays an invalid draft.
+    if (draft && !selected) {
+      return;
+    }
+
     let next = selectedPanel
       ?? (preserve
         ? panelValues()[index ^ 1]
-        : calendar[index] ?? calendar[index ^ 1] ?? now);
+        : selected ?? pickerPanelSelectionDate(calendar[index ^ 1]) ?? now);
     const dual = multiplePanels;
     const deriveEndView = source === 'reset' && index === 1 && !preserve && !defaultPanel;
-    const [start, end] = calendar;
-    if (dual && deriveEndView && start && end) {
-      const secondView = offsetPickerPanel(start, picker, 1);
-      const fits = samePickerPanel(start, end, picker) || samePickerPanel(secondView, end, picker);
-      next = fits ? start : offsetPickerPanel(end, picker, -1);
+    if (dual && deriveEndView) {
+      const start = pickerPanelSelectionDate(calendar[0]);
+      const end = pickerPanelSelectionDate(calendar[1]);
+      if (start && end) {
+        const secondView = offsetPickerPanel(start, picker, 1);
+        const fits = samePickerPanel(start, end, picker) || samePickerPanel(secondView, end, picker);
+        next = fits ? start : offsetPickerPanel(end, picker, -1);
+      }
     }
     if (minDate && dates.isBefore(next, minDate))
       next = minDate;
@@ -1268,11 +1356,11 @@
   }
   /** A confirmed endpoint can request focus even after the key's default action is cancelled. */
   function focusNextRangeField(focusWhileClosed = false) {
-    if (destroyed) {
+    if (destroyed || time) {
       return;
     }
-    const target = interaction.currentIndex;
-    if (time || target === null || !interaction.forceFocus) {
+    const target = interaction.takeFocusRequest();
+    if (target === null) {
       return;
     }
 
@@ -1319,7 +1407,7 @@
     index: number,
     event: PickerEditorEvent<FocusEvent>
   ) {
-    if (isPickerFocus(event.relatedTarget)) restoreInvalidEditorText(index);
+    if (editorBecameInactive(index, event.relatedTarget)) restoreInvalidEditorText(index);
 
     if (time) {
       (time.onblur ?? time.onBlur)?.(event, { range: index === 1 ? 'end' : 'start' });
@@ -1331,6 +1419,11 @@
       onBlur?.(event, { range: index === 1 ? 'end' : 'start' });
     }
     blurWithin(event);
+  }
+
+  /** Internal blur can leave the same endpoint active when moving to the panel or a locked peer. */
+  function editorBecameInactive(index: number, target: EventTarget | null) {
+    return interaction.activeIndex !== index && isPickerFocusWithin(rootElement, popup, target);
   }
 
   /** Restores a pending edit once that field has lost its focus. */
@@ -1366,23 +1459,11 @@
 
   /** Separates unfinished typing from a parsed date rejected by the selection rules. */
   function hasUnparsedEditorText(index: number) {
-    const text = texts[index];
-    if (text === '') {
-      return true;
-    }
-    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      return parsedInputs[index] === null;
-    }
-    return parseFieldInput(text, calendar[index]) === null;
-  }
-
-  /** A portaled panel and the two editors share the focus boundary. */
-  function isPickerFocus(target: EventTarget | null) {
-    return target instanceof Node && (rootElement?.contains(target) || popup?.contains(target));
+    return texts[index] === '' || parsedInputs[index] === null;
   }
 
   function blurWithin(event: FocusEvent) {
-    if (destroyed || isPickerFocus(event.relatedTarget)) {
+    if (destroyed || isPickerFocusWithin(rootElement, popup, event.relatedTarget)) {
       return;
     }
     const authoredControl = pickerBlurredAuthoredControl(event, popup);
@@ -1402,15 +1483,29 @@
       const lostFocus = !current || current === editor.ownerDocument.body;
       const removedControl = visible && authoredControl?.isConnected === false;
       if (lostFocus && (panelFocus.moving || removedControl)
-        || current && (root.contains(current) || popup?.contains(current))) {
+        || isPickerFocusWithin(root, popup, current)) {
         return;
       }
       focused = false;
       const blurredIndex = inputs().findIndex(editor => editor === blurredEditor);
       if (blurredIndex >= 0) restoreInvalidEditorText(blurredIndex);
 
+      const validateBeforeClose = field && visible && blurredIndex >= 0
+        && blocked[blurredIndex] && !blocked[blurredIndex ^ 1];
       field?.onBlur();
-      if (!destroyed) requestOpen(false);
+      if (destroyed) return;
+
+      if (validateBeforeClose) {
+        // Keep blur validation ahead of the value submission caused by closing this range.
+        container.scheduleClose(root, () => {
+          if (!destroyed && !isPickerFocusWithin(root, popup, getPopupActiveElement(root))) {
+            requestOpen(false);
+          }
+        });
+      }
+      else {
+        requestOpen(false);
+      }
     });
   }
   /** Retains the last mounted mode handler if a preceding callback removes the range. */
@@ -1487,7 +1582,7 @@
       selectIntermediateDate(date, event);
       return;
     }
-    const base = calendar[event.index] ?? datePanelValue;
+    const base = pickerPanelSelectionDate(calendar[event.index]) ?? datePanelValue;
     const next = showTime
       ? validPickerTime(
         pickerDateWithCalendar(base, date),
@@ -1499,9 +1594,17 @@
     selectPanelValue(next, event, source, { offset: panelOffset });
   }
   function handleDateHover(date: DateType | null) {
+    // A retained preset keeps its range markers while preview updates are disabled.
+    if (presetHover && previewValue !== 'hover') {
+      return;
+    }
+
     if (date && showTime) {
-      const base = calendar[active] ?? datePanelValue;
+      const base = pickerPanelSelectionDate(calendar[active]) ?? datePanelValue;
       date = pickerDateWithCalendar(base, date);
+    }
+    if (date) {
+      presetHover = null;
     }
     hover = date;
   }
@@ -1630,11 +1733,11 @@
   }
 
   function replacementHover() {
-    const pair: RangePickerValue<DateType> = presetHover && previewValue ? [...presetHover] : [...calendar];
-    if (hover && previewValue === 'hover') {
+    const pair: RangePickerValue<DateType> = [...(presetHover ?? calendar)];
+    if (!presetHover && hover && previewValue === 'hover') {
       const weak = !calendar[active ^ 1]
         && !dates.sameValue(calendar[active], committed[active]);
-      if (weak && !presetHover) {
+      if (weak) {
         return { hoverValue: [hover], hoverRangeValue: null };
       }
       pair[active] = hover;
@@ -1690,24 +1793,16 @@
     return parse(text, locale, formats, boundary);
   }
 
-  function inputReference() {
-    return picker === 'date' || picker === 'quarter' || picker === 'week' ? undefined : from();
-  }
-
-  /** Retains the active endpoint, date rules, and publication from the last rendered range. */
+  /** Retains the active endpoint and publication from the last rendered range. */
   function captureInputDraft() {
     void revision;
     const clock = Boolean(time);
     return {
       values: calendar,
       endpoint: interaction.currentIndex,
-      blocked,
-      picker,
       compare: clock ? timePickerSameValue : dates.sameValue,
       locale: lang.locale,
       formats,
-      rules: clock ? undefined : retainRangeRestrictions().calendar,
-      reference: clock ? undefined : inputReference(),
       notify: onCalendarChange?.bind(callbackOwner)
     };
   }
@@ -1715,19 +1810,11 @@
   /** An input that started opening can still report its draft after the owner removes it. */
   function completeRemovedInputDraft(index: number, next: DateType | null) {
     const state = committedInputDraft;
-    if (!next || state.endpoint !== null && state.endpoint !== index
+    if (!next
+      || state.endpoint !== null && state.endpoint !== index
       || state.compare(state.values[index], next)) {
       return;
     }
-    if (state.rules && (
-      crossesLockedBoundary(next, index, state.picker,
-        state.values[index ^ 1], state.blocked[index ^ 1], state.locale)
-      || invalidCalendarDate(next, index, state.reference, state.picker,
-        state.picker === 'date', state.rules)
-    )) {
-      return;
-    }
-
     const pair: RangePickerValue<DateType> = [...state.values];
     pair[index] = next;
     state.notify?.(pair, dateTexts(pair, state), { range: index === 0 ? 'start' : 'end' });
@@ -1759,24 +1846,12 @@
 
     const next = !time && picker === 'date' && parsed && current
       && timePickerSameValue(parsed, current) ? current : parsed;
-    if (time) {
-      setParsedInput(index, text === '' ? undefined : next);
-      send(index, 'input', next ?? undefined);
-      return;
-    }
-    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      setParsedInput(index, next);
-    }
-    const reference = inputReference();
-    if (next && !invalid(next, index, reference, picker, picker === 'date')) {
-      send(index, 'input', next);
-      if (!destroyed && picker === 'date') {
-        const defaultPanel = endpointPanelDate(defaultPickerValue, index);
-        if (!defaultPanel) syncPanel(index, 'reset', false, next);
-      }
-    }
-    else {
-      send(index, 'input');
+    setParsedInput(index, time && text === '' ? undefined : next);
+    // Endpoint restrictions decide submission, while the draft follows the parsed text.
+    send(index, 'input', next ?? undefined);
+    if (!destroyed && !time && next && picker === 'date') {
+      const defaultPanel = endpointPanelDate(defaultPickerValue, index);
+      if (!defaultPanel) syncPanel(index, 'reset', false, next);
     }
   }
   /** An owner can replace one date while the adjacent editor still has a draft. */
@@ -1797,8 +1872,13 @@
       return;
     }
 
-    for (const [index, text] of editorTexts.entries()) {
-      if (text !== previousTexts[index]) {
+    syncFormattedEditors(previousTexts, editorTexts);
+  }
+
+  /** Replaces only the editors whose formatted calendar text changed. */
+  function syncFormattedEditors(previous: [string, string], current: [string, string]) {
+    for (const [index, text] of current.entries()) {
+      if (text !== previous[index]) {
         setFormattedEditorText(index, text);
       }
     }
@@ -1830,23 +1910,31 @@
       const value = calendar[index];
       return parsedInputs[index] === null || !!value && timeRangeInvalid(value, time, clock, index);
     }
-    if (picker === 'date' || picker === 'quarter' || picker === 'week') {
-      const typed = parsedInputs[index];
-      const candidate = typed === undefined ? calendar[index] : typed;
-      return !readOnly && !!texts[index]
-        && (!candidate || invalid(candidate, index, undefined, picker, true));
+    if (readOnly || !texts[index]) {
+      return false;
     }
-    return !readOnly
-      && Boolean(
-        texts[index]
-        && (!parsePicker(texts[index], lang.locale, formats)
-          || invalid(
-            parsePicker(texts[index], lang.locale, formats)!,
-            index,
-            from()
-          ))
-      );
+    const typed = parsedInputs[index];
+    const candidate = typed === undefined ? calendar[index] : typed;
+    if (!candidate) {
+      return true;
+    }
+
+    const typeOnly = picker === 'date' || picker === 'quarter' || picker === 'week';
+    const reference = typeOnly ? undefined : from();
+    return invalid(candidate, index, reference, picker, typeOnly);
   }
+
+  /** Reports restrictions on the selected endpoint without parsing a read-only label. */
+  function readOnlyDateInvalid(index: number) {
+    const date = calendar[index];
+    if (!date) {
+      return false;
+    }
+
+    return !fields.isValidate(date)
+      || invalidCalendarDate(date, index, undefined, picker, true, liveDateRestrictions);
+  }
+
   function editorInput(index: number, event: PickerEditorEvent<Event>) {
     if (!maskInputs[index].nativeInput(event)) {
       inputChange(index, event.currentTarget.value);
@@ -1861,9 +1949,13 @@
   function editorFocus(index: number, event: PickerEditorEvent<FocusEvent>) {
     container.cancelClose();
     maskInputs[index].focus();
+    const previous = interaction.activeIndex;
     focusField(index);
     if (destroyed) {
       return;
+    }
+    if (previous !== index && interaction.currentIndex === index) {
+      restoreInvalidEditorText(previous);
     }
 
     const info: RangePickerInfo = { range: index === 0 ? 'start' : 'end' };
@@ -1884,6 +1976,7 @@
         onFocus?.(event, info);
       }
     });
+    if (!destroyed) container.refreshAfterInteraction('focus');
   }
   function editorBlur(
     index: number,
@@ -1929,7 +2022,7 @@
     const context = committedBlur;
     const invalid = context.clockMode ? parsedInputs[index] === null : renderedInvalid;
     const erased = texts[index] === '' && calendar[index] !== null;
-    if (!destroyed && isPickerFocus(event.relatedTarget) && !context.preserveText
+    if (!destroyed && editorBecameInactive(index, event.relatedTarget) && !context.preserveText
       && (invalid || erased)) {
       restoreEditorText(index, context.textSettings);
     }
@@ -1961,8 +2054,9 @@
     const fieldId = index === 0
       ? typeof id === 'string' ? id : id?.start ?? field?.id
       : typeof id === 'object' ? id.end : undefined;
-    const invalid = inputInvalid(index);
-    const editorInvalid = escapeEditors?.invalid[index] ?? invalid;
+    const inputError = inputInvalid(index);
+    const editorInvalid = editorKeySnapshot?.invalid[index]
+      ?? (!time && readOnly ? readOnlyDateInvalid(index) : inputError);
     return {
       ...nativeAttributes,
       ...pickerEditorServerAutofocus(editorAutofocus(index)),
@@ -1975,7 +2069,7 @@
       role: 'combobox',
       'aria-haspopup': 'dialog',
       'aria-expanded': visible && active === index,
-      'aria-controls': `ant-range-picker-${generatedId}`,
+      'aria-controls': popupId,
       'aria-invalid': editorInvalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,
@@ -1993,7 +2087,7 @@
       oninput: event => editorInput(index, event),
       onclick: editorClick,
       onfocus: event => editorFocus(index, event),
-      onblur: event => editorBlur(index, event, invalid),
+      onblur: event => editorBlur(index, event, inputError),
       onkeydown: event => keyboard(event, index)
     };
   }
@@ -2053,7 +2147,7 @@
       return false;
     }
     if (event.key === 'Enter') {
-      confirmClockOnEnter(event, index, notify, maskKey);
+      withRangeEditorKey('confirm', () => confirmClockOnEnter(event, index, notify, maskKey));
       return !destroyed;
     }
     if (event.key === 'Escape') {
@@ -2061,7 +2155,8 @@
       return false;
     }
     if (event.key === 'Tab') {
-      send(active, 'keyboard-submit-weak');
+      confirmRangeOnTab(event, notify);
+      return !destroyed && !event.defaultPrevented;
     }
 
     notify?.(event);
@@ -2123,14 +2218,11 @@
       return;
     }
     if (event.key === 'Enter') {
-      confirmRangeOnEnter(event, index, notify, maskKey);
+      withRangeEditorKey('confirm', () => confirmRangeOnEnter(event, index, notify, maskKey));
       return;
     }
     if (event.key === 'Tab') {
-      if (!inputInvalid(index)) {
-        send(index, 'keyboard-submit-weak');
-      }
-      notify?.(event);
+      confirmRangeOnTab(event, notify);
       return;
     }
 
@@ -2159,17 +2251,24 @@
       focused = true;
       applyRangeAction(index, 'field-switch');
     }
-    if (!destroyed && (!maskKey || maskKey.enterValid) && !inputInvalid(index)) {
-      const text = event.currentTarget.value;
-      const validText = maskKey?.enterValid
-        || text !== '' && (opened || parseFieldInput(text, calendar[index]));
-      if (validText) {
-        applyRangeAction(index, 'keyboard-submit');
+    if (!destroyed) {
+      const text = maskInputs[index].value;
+      const canSubmit = maskKey ? maskKey.enterValid : parseFieldInput(text, calendar[index]) !== null;
+      if (canSubmit && !destroyed) {
+        applyRangeAction(active, 'keyboard-submit');
       }
     }
 
     completeRangeEnter(event, notify, opened);
     focusNextRangeField(heldClosed);
+  }
+
+  /** Tab confirms the last calendar draft before the browser moves focus. */
+  function confirmRangeOnTab(event: PickerEditorEvent<KeyboardEvent>, notify: typeof onKeyDown) {
+    withRangeEditorKey('confirm', () => {
+      send(active, 'keyboard-submit-weak');
+      notify?.(event);
+    });
   }
 
   /** The Enter that began in a closed editor can still request opening after owner removal. */
@@ -2184,29 +2283,35 @@
     }
   }
 
-  /** Keeps the editor text and its displayed validation during synchronous rollback. */
+  /** Reports Escape after the rollback and before requesting close. */
   function cancelRangeOnEscape(
     event: PickerEditorEvent<KeyboardEvent>, index: number, notify: typeof onKeyDown
   ) {
     const close = captureClose();
-    const previous = escapeEditors;
-    if (!previous) {
-      const invalid = inputs().map(editor =>
-        editor && editor.getAttribute('aria-invalid') === 'true');
-      escapeEditors = { texts: displayedTexts, invalid };
-    }
-
-    try {
+    withRangeEditorKey('escape', () => {
       send(index, 'esc');
       notify?.(event);
-    }
-    finally {
-      escapeEditors = previous;
-    }
+    });
 
     event.preventDefault();
     event.stopPropagation();
     completeClose(close);
+  }
+
+  /** Keeps the initiating editor readable during synchronous owner replacement or rollback. */
+  function withRangeEditorKey(kind: 'confirm' | 'escape', handle: () => void) {
+    const previous = editorKeySnapshot;
+    const texts = previous?.texts ?? displayedTexts;
+    const invalid = previous?.invalid ?? inputs().map(editor =>
+      editor && editor.getAttribute('aria-invalid') === 'true');
+    editorKeySnapshot = { kind, texts, invalid };
+
+    try {
+      handle();
+    }
+    finally {
+      editorKeySnapshot = previous;
+    }
   }
 
   /** Clearing the selection cannot reopen the panel through the selector. */
@@ -2220,11 +2325,67 @@
     completeClose(close);
     publishRangeAction(() => notifyClear?.());
   }
-  function presetValue(next: RangePickerValue<DateType>) {
+
+  /** Resolves a supplied pair or calls its factory without binding a receiver. */
+  function readRangePreset(preset: RangePickerPreset<DateType>) {
+    const value = preset.value;
+    return typeof value === 'function' ? value() : value;
+  }
+
+  /** Evaluates each visit and retains an accepted preview while updates are disabled. */
+  function previewPreset(preset: RangePickerPreset<DateType>) {
+    const allowsPreview = previewValue === 'hover';
+    const value = readRangePreset(preset);
+    if (!allowsPreview || destroyed) {
+      return;
+    }
+
+    const next = rangePair(value);
+    hover = null;
+    presetHover = next;
+  }
+
+  /** Leaves any cell preview intact if the pointer reached that cell before this leave. */
+  function clearPresetPreview() {
+    if (previewValue === 'hover') {
+      presetHover = null;
+    }
+  }
+
+  /** Reads the preset again for submission because the hover result is temporary. */
+  function selectPreset(preset: RangePickerPreset<DateType>) {
+    const value = readRangePreset(preset);
+    const next = rangePair(value);
     interaction.reset();
     revision++;
-    if (commit(next))
-      requestOpen(false);
+    submitPresetRange(next);
+  }
+
+  /** Keeps the submitted pair and publication stable while the owner changes restrictions. */
+  function submitPresetRange(next: RangePickerValue<DateType>) {
+    const selection = rangeSelectionOptions();
+    const pair = orderedRange(next, selection.ordering, selection.disabledFields);
+    const previous = committed;
+    const samePair = time ? sameTimeRange : sameRange;
+    const notify = onChange?.bind(callbackOwner);
+    const textSettings = { locale: selection.locale, formats };
+    const retainedClose = captureClose();
+    const restrictions = retainRangeRestrictions();
+
+    changeCalendar(pair);
+    const allowed = destroyed ? allowedRemovedRange(pair, selection, restrictions)
+      : validLiveRange(pair, selection);
+    if (!allowed) {
+      return;
+    }
+
+    const close = destroyed ? retainedClose : captureClose();
+    if (!destroyed && (time || value === undefined)) internalValue = [...pair];
+    if (!samePair(pair, previous) && notify) {
+      const text = pair.some(Boolean) ? dateTexts(pair, textSettings) : null;
+      publishRangeAction(() => notify([...pair], text));
+    }
+    completeClose(close);
   }
   function setTimePanel(
     index: number,
@@ -2256,7 +2417,7 @@
       next = panelValues()[index ^ 1];
     }
     else {
-      next = calendar[index] || calendar[index ^ 1];
+      next = pickerPanelSelectionDate(calendar[index] ?? calendar[index ^ 1]);
     }
     if (!next) {
       return;
@@ -2299,8 +2460,8 @@
     const original: RangePickerValue<DateType> = selectedDate === undefined
       ? calendar : [...calendar];
     if (selectedDate !== undefined) original[index] = selectedDate;
-    const disabledFields = blocked;
-    const allowsEmpty = empty;
+    const selection = rangeSelectionOptions();
+    const { disabledFields, allowsEmpty, ordering, locale } = selection;
     const touchedFields = interaction.triggeredFields;
     const submittedCount = touchedFields.length + Number(!touchedFields.includes(index));
     const enabledCount = disabledFields.filter(value => !value).length;
@@ -2312,9 +2473,7 @@
     const next: RangePickerValue<DateType> = [...submit];
     next[index] = original[index];
     const previous = accepted ?? committed;
-    const selectionPicker = picker;
-    const ordering = order;
-    const textSettings = { locale: lang.locale, formats };
+    const textSettings = { locale, formats };
     const close = captureClose(opened);
     const publishCalendar = onCalendarChange?.bind(callbackOwner);
     const publishValue = onChange?.bind(callbackOwner);
@@ -2329,9 +2488,7 @@
         publishCalendar?.([...pair], dateTexts(pair, textSettings), { range });
       }
 
-      const allowed = allowedRemovedRange(
-        pair, disabledFields, allowsEmpty, ordering, selectionPicker, settings
-      );
+      const allowed = allowedRemovedRange(pair, selection, settings);
       if (allowed && !samePair(previous, pair)) {
         publishValue?.([...pair], pair.some(Boolean) ? dateTexts(pair, textSettings) : null);
       }
@@ -2362,14 +2519,13 @@
     };
   }
 
+  /** Validates a captured pair without reading from the removed endpoints. */
   function allowedRemovedRange(
     pair: RangePickerValue<DateType>,
-    disabledFields: [boolean, boolean],
-    allowsEmpty: [boolean, boolean],
-    ordering: boolean,
-    selectionPicker: typeof picker,
+    selection: ReturnType<typeof rangeSelectionOptions>,
     settings: ReturnType<typeof retainRangeRestrictions>
   ) {
+    const { disabledFields, allowsEmpty, ordering, selectionPicker } = selection;
     if (settings.time) {
       const { time: rules, clock: clockRules } = settings;
       return validTimeRange(pair, allowsEmpty, ordering, disabledFields,
@@ -2379,9 +2535,11 @@
     const { calendar: rules } = settings;
     return validRange(pair, allowsEmpty, ordering, disabledFields, (date, index, reference) => {
       const other = index ^ 1;
-      return crossesLockedBoundary(date, index, selectionPicker, pair[other], disabledFields[other],
-        rules.locale) || invalidCalendarDate(date, index, reference, selectionPicker,
-        selectionPicker === 'date' && index === 0, rules);
+      return !fields.isValidate(date)
+        || crossesLockedBoundary(date, index, selectionPicker, pair[other], disabledFields[other],
+          rules.locale)
+        || invalidCalendarDate(date, index, reference, selectionPicker,
+          selectionPicker === 'date' && index === 0, rules);
     }, selectionPicker, rules.locale);
   }
   /** OK needs the active field's date. Range submission accounts for allowEmpty. */
@@ -2394,6 +2552,20 @@
     const reference = picker === 'quarter' || picker === 'week' ? undefined : from();
     return !invalid(selected, active, reference);
   }
+
+  /** Aligns Now to the active endpoint's clock rules before confirming it. */
+  function confirmCurrentEndpoint() {
+    const index = active;
+    const current = adapter.getNow();
+    const restrictions = time || showTime ? timeRestriction : undefined;
+    const next = validPickerTime(current, clock, restrictions);
+    const finishRemoved = onCalendarChange
+      && retainRangeConfirmation(index, undefined, visible, next);
+
+    const outcome = send(index, 'confirm', next);
+    if (outcome === 'removed-before-submit') finishRemoved?.();
+  }
+
   function timeNowDisabled(date: DateType) {
     if (!time) {
       return false;
@@ -2437,10 +2609,15 @@
     }
     onMouseDown?.(event);
   }
-  /** In the popup, the event belongs to the current range endpoint. */
-  function panelFocusIn(event: DatePickerFocusEvent) {
+  /** Returns focus to the picker's scope before a pending close can run. */
+  function recordPickerFocus() {
     container.cancelClose();
     focused = true;
+  }
+
+  /** In the popup, the event belongs to the current range endpoint. */
+  function panelFocusIn(event: DatePickerFocusEvent) {
+    recordPickerFocus();
     if (time) {
       requestOpen(true);
       (time.onfocus ?? time.onFocus)?.(event, { range: active === 1 ? 'end' : 'start' });
@@ -2478,6 +2655,10 @@
   function handleTimeHover(next: DateType | null) {
     if (previewValue !== 'hover') {
       return;
+    }
+    // A cell can report mouseleave after the pointer has already reached a preset.
+    if (next) {
+      presetHover = null;
     }
     hover = next;
     if (!next) restoreEditorText(active);
@@ -2597,16 +2778,12 @@
   {@const { mode: panelMode, withTime, dateTime, multiplePanels: paired, confirm: panelConfirm } = renderedPanel}
   {@const showCurrentDate = panelMode === 'date' && renderedPanel.showCurrent}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
-        {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>{#each renderedPanel.presets as preset, index (index)}<li><button type="button" onpointerenter={() => {
-            if (previewValue)
-              presetHover = rangePair(
-                typeof preset.value === 'function' ? preset.value() : preset.value
-              );
-          }} onpointerleave={() => {
-              presetHover = null;
-            }} onclick={() => presetValue(
-              rangePair(typeof preset.value === 'function' ? preset.value() : preset.value)
-            )}>{#if typeof preset.label === 'function'}{@render preset.label()}
+        {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>{#each renderedPanel.presets as preset, index (index)}<li><button
+            type="button"
+            onpointerenter={() => previewPreset(preset)}
+            onpointerleave={clearPresetPreview}
+            onclick={() => selectPreset(preset)}
+          >{#if typeof preset.label === 'function'}{@render preset.label()}
             {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
             {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button></li>{/each}</ul></div>{/if}
         <div><div class={paired ? `${prefix}-panels` : undefined}>
@@ -2655,19 +2832,18 @@
             </div>
           {/if}
         </div>
-        {#if renderedPanel.renderExtraFooter || panelConfirm || showCurrentDate}
+        {#if authoredPanel.hasFooter || panelConfirm || showCurrentDate}
         <div class={[`${prefix}-footer`, dateSemantic?.classes.popup.footer]}
           style={dateSemantic?.styles.popup.footer}>
-          {#if renderedPanel.renderExtraFooter}<div class={`${prefix}-footer-extra`}
-            data-picker-authored-content>{@render renderedPanel.renderExtraFooter(panelMode)}</div>{/if}
+          {#if authoredPanel.hasFooter}<div class={`${prefix}-footer-extra`} data-picker-authored-content>
+            {#if typeof renderedPanel.renderExtraFooter === 'function'}
+              {@render renderedPanel.renderExtraFooter(panelMode)}
+            {:else}<RenderContent value={authoredPanel.footer} />{/if}
+          </div>{/if}
           {#if panelConfirm || showCurrentDate}<ul class={`${prefix}-ranges`}>{#if showCurrentDate}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(
             now,
             { minDate, maxDate, disabledDate: panelDisabled }
-          )} onclick={() => send(
-              active,
-              'confirm',
-              validPickerTime(adapter.getNow(), clock)
-            )}>{withTime ? lang.now : lang.today}</button></li>{/if}
+          )} onclick={confirmCurrentEndpoint}>{withTime ? lang.now : lang.today}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}>
               <PickerConfirmButton component={components?.button}
                 disabled={readConfirmDisabled()} onclick={confirmField} children={lang.ok} />
@@ -2682,15 +2858,9 @@
     {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
       {#each renderedPanel.presets as preset, index (index)}<li><button
         type="button"
-        onmouseenter={() => {
-          if (previewValue) presetHover = rangePair(
-            typeof preset.value === 'function' ? preset.value() : preset.value
-          );
-        }}
-        onmouseleave={() => { presetHover = null; }}
-        onclick={() => presetValue(rangePair(
-          typeof preset.value === 'function' ? preset.value() : preset.value
-        ))}
+        onmouseenter={() => previewPreset(preset)}
+        onmouseleave={clearPresetPreview}
+        onclick={() => selectPreset(preset)}
       >{#if typeof preset.label === 'function'}{@render preset.label()}
       {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
       {:else}{typeof preset.label === 'boolean' ? null : preset.label}{/if}</button></li>{/each}
@@ -2714,22 +2884,22 @@
           {@render timePanelBody()}
         {/if}
       </div>
-      {#if panelConfirm || showCurrentTime || renderedPanel.renderExtraFooter}
+      {#if panelConfirm || showCurrentTime || authoredPanel.hasFooter}
         <div
           class={[`${prefix}-footer`, semantic?.classes.popup.footer]}
           style={semantic?.styles.popup.footer}
         >
-          {#if renderedPanel.renderExtraFooter}<div class={`${prefix}-footer-extra`} data-picker-authored-content>
-            {@render renderedPanel.renderExtraFooter(panelMode)}
+          {#if authoredPanel.hasFooter}<div class={`${prefix}-footer-extra`} data-picker-authored-content>
+            {#if typeof renderedPanel.renderExtraFooter === 'function'}
+              {@render renderedPanel.renderExtraFooter(panelMode)}
+            {:else}<RenderContent value={authoredPanel.footer} />{/if}
           </div>{/if}
           {#if panelConfirm || showCurrentTime}<ul class={`${prefix}-ranges`}>
             {#if showCurrentTime}<li class={`${prefix}-now`}><button
               type="button"
               data-picker-current class={`${prefix}-now-btn`}
               disabled={timeNowDisabled(now)}
-              onclick={() => send(active, 'confirm', validPickerTime(
-                adapter.getNow(), clock, timeRestriction
-              ))}
+              onclick={confirmCurrentEndpoint}
             >{lang.now}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={readConfirmDisabled()}
@@ -2764,7 +2934,8 @@
     itemStyle={semantic?.styles.popup.item}
   />{/if}
 {/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div
-  bind:this={rootElement} data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
+  bind:this={rootElement} {@attach container.preparePortal}
+  data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
   role={time ? 'presentation' : 'group'}
   style={rootStyle}
   dir={config.direction}
@@ -2802,7 +2973,7 @@
   <div bind:this={startField} class={[
       `${prefix}-input ${prefix}-input-start`,
       focused && active === 0 && `${prefix}-input-active`,
-      time && previewValue && (presetHover || hover && active === 0)
+      time && (presetHover || previewValue && hover && active === 0)
         && `${prefix}-input-placeholder`
     ]}>
     {#if components?.input}
@@ -2820,7 +2991,7 @@
   <div bind:this={endField} class={[
       `${prefix}-input ${prefix}-input-end`,
       focused && active === 1 && `${prefix}-input-active`,
-      time && previewValue && (presetHover || hover && active === 1)
+      time && (presetHover || previewValue && hover && active === 1)
         && `${prefix}-input-placeholder`
     ]}>
     {#if components?.input}
@@ -2843,8 +3014,8 @@
     {:else}<RenderContent value={suffixContent} />{/if}</span>
   {/if}
   {#if clearEnabled && (time ? calendar : committed)
-      .some((date, index) => (date || time && previewValue
-        && (presetHover?.[index] || index === active && hover)) && !blocked[index])}
+      .some((date, index) => (date || time
+        && (presetHover?.[index] || previewValue && index === active && hover)) && !blocked[index])}
     <button
       type="button"
       data-picker-clear class={`${prefix}-clear`}
@@ -2855,12 +3026,12 @@
     {:else if clearContent !== undefined}<RenderContent value={clearContent} />
     {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
-</div><NoCompactStyle>{#key container.target}{#if container.rendered}
+</div><NoCompactStyle>{#key container.key}{#if container.rendered}
     {@const initialPopupStyle = untrack(() => container.style)}
     {@const panelContainerSlots = readPanelContainer()}
     {@const panelPicker = renderedPanel.clockEditor ? 'time' : renderedPanel.picker}
     {@const panelHidden = !shown || !container.present}
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={`ant-range-picker-${generatedId}`} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin}
+    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={popupId} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin}
       class={[
           `${prefix}-dropdown ant-picker-css-var`,
           panelHidden && `${prefix}-dropdown-hidden`,
@@ -2877,6 +3048,7 @@
       {@attach container.attachMotion}
       {@attach container.portal}
       {@attach container.attachFormBoundary}
+      onclick={notifyPopupClick}
       onkeydown={event => {
           if (visible && event.key === 'Escape') {
             event.preventDefault();
@@ -2912,9 +3084,11 @@
           onfocusout={panelFocusOut}
         >
           {#if renderedPanel.clockEditor}
-            {#if renderedPanel.panelRender}{@render renderedPanel.panelRender(timePanelLayout)}
+            {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(timePanelLayout)}
+            {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
             {:else}{@render timePanelLayout()}{/if}
-          {:else if renderedPanel.panelRender}{@render renderedPanel.panelRender(datePanelLayout)}
+          {:else if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(datePanelLayout)}
+          {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
           {:else}{@render datePanelLayout()}{/if}
         </div>
       </div>

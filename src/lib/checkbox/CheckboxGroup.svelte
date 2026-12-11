@@ -11,6 +11,7 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useForm, useFormField } from '../form/form-context';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { provideCheckboxGroup } from './checkbox-context';
   import {
     getCheckboxGroupOptions,
@@ -26,6 +27,7 @@
     options = [],
     children,
     value = $bindable<Value[]>(),
+    value: providedValue,
     defaultValue,
     disabled,
     id,
@@ -59,9 +61,17 @@
   let registeredValues: Value[] = [];
   let container = $derived(nativeElement);
   let alive = true;
+  const selection = createBoundValue<Value[]>({
+    initialValue: initialDefault,
+    readProvided: () => providedValue ?? undefined,
+    readBinding: () => value,
+    writeBinding: next => { value = next; },
+    isActive: () => alive
+  });
   let controlId = $derived(id ?? field?.id ?? `ant-checkbox-group-${generatedId}`);
   let items = $derived(getCheckboxGroupOptions(options));
-  let selected = $derived(new Set(value ?? initialDefault));
+  const checkedValues = $derived(selection.value ?? []);
+  let selected = $derived(new Set(checkedValues));
   let resolvedDisabled = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
@@ -71,7 +81,7 @@
 
   provideCheckboxGroup<Value>({
     get value() {
-      return value ?? initialDefault;
+      return checkedValues;
     },
     get defaultValue() {
       return initialDefault;
@@ -139,7 +149,7 @@
     }
     else {
       const next = toggleCheckboxGroupChildren(
-        value ?? initialDefault,
+        checkedValues,
         optionValue,
         registeredValues
       );
@@ -152,7 +162,7 @@
     const notifyValue = onValueChange;
 
     return () => {
-      if (alive) value = [...nextValue];
+      if (alive) selection.set([...nextValue]);
       notify?.([...values]);
       if (!alive) return;
 
@@ -184,8 +194,8 @@
         return;
       }
 
-      value = [...initialDefault];
-      syncMembers();
+      selection.set([...initialDefault]);
+      if (alive) syncMembers();
     }, 0);
     resets.add(reset);
   }

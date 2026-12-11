@@ -124,6 +124,9 @@ test('Tabs hydrates with a local RTL direction and keeps the root on a live upda
     }, { body, head });
     const root = page.locator('#probe-tabs');
     const original = await root.elementHandle();
+    const status = root.getByRole('status');
+    await expect(status).toBeEmpty();
+    const originalStatus = await status.elementHandle();
 
     await target.dispatchEvent('hydrate-tabs-direction');
     await expect(target).toHaveAttribute('data-hydrated', 'true');
@@ -132,6 +135,8 @@ test('Tabs hydrates with a local RTL direction and keeps the root on a live upda
     await first.press('ArrowRight');
     const last = page.getByRole('tab', { name: 'Last wide header', exact: true });
     await expect(last).toBeFocused();
+    await expect(status).toHaveText('Tab 3 of 3');
+    expect(await status.evaluate((node, before) => node === before, originalStatus)).toBe(true);
     await page.locator('#to-ltr').dispatchEvent('click');
 
     await expect(root).toHaveAttribute('dir', 'ltr');

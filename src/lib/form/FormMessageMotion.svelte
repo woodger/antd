@@ -129,5 +129,7 @@
   data-ant-form-prefix={scope}
   class={[className, painted.className]}
   style={serializeInlineStyleLayers([style, painted.style])}
-  use:connect={{ name: motionName, visible, enabled: theme.state.token.motion, onFinish }}
+  use:connect={{
+    name: motionName, visible, enabled: theme.state.token.motion !== false, onFinish
+  }}
 >{@render children()}</div>

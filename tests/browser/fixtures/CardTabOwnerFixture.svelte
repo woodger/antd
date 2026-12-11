@@ -2,10 +2,14 @@
   import { flushSync, untrack } from 'svelte';
   import { Card, ConfigProvider, enUS, type CardProps } from '@woodger/antd';
   import source from '../../reference/ant-design-card-top-tab-owner-reference.json' with { type: 'json' };
+  import reselect from '../../reference/ant-design-card-tab-reselect-reference.json'
+    with { type: 'json' };
+  import type { CardTabOwnerScenario } from '../card/card-tab-owner-driver';
 
   let { binding = false, profile }: { binding?: boolean; profile?: string; } = $props();
-  const entry = untrack(() => source.profiles.find(entry => entry.scenario.id === profile));
-  const scenario = entry?.scenario;
+  const entry = untrack(() => source.profiles.find(entry => entry.scenario.id === profile)
+    ?? reselect.profiles.find(entry => entry.scenario.id === profile));
+  const scenario: CardTabOwnerScenario | undefined = entry?.scenario;
   const items = [
     { key: 'alpha', label: 'Alpha' },
     { key: 'beta', label: 'Beta' },

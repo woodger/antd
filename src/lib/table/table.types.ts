@@ -13,7 +13,7 @@ import type { PaginationSlots } from '../pagination/pagination.types';
 import type { RadioChangeEvent } from '../radio/radio.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
 import type { CSSStyle } from '../style/inline-style.types';
-import type { ComponentSize, RenderEmptyContent, TableLocale } from '../types';
+import type { ComponentSize, ContentRenderer, RenderEmptyContent, TableLocale } from '../types';
 
 export type TableKey = string | number;
 export type TableRowKey<Row extends object> = keyof Row | ((record: Row) => TableKey);
@@ -46,7 +46,7 @@ export interface TableFilterResetOptions {
   closeDropdown?: boolean;
 }
 
-/** Argument snip of the custom filter. The changes remain in the draft until confirm. */
+/** A custom filter receives the draft and the operations that can apply it. */
 export interface TableFilterDropdownProps {
   prefixCls: string;
   selectedKeys: readonly TableFilterValue[];
@@ -65,7 +65,7 @@ export interface TableFilterDropdownProps {
 export interface TableFilterDropdownOptions extends Omit<
   DropdownProps, 'children' | 'ref' | 'defaultOpen' | 'popupRender' | 'onOpenChange'
 > {
-  popupRender?: Snippet<[origin: Snippet]>;
+  popupRender?: Snippet<[origin: Snippet]> | { render: (origin: Snippet) => RenderEmptyContent; };
   onOpenChange?: (open: boolean) => void;
 }
 
@@ -86,7 +86,9 @@ export interface TableColumnSorter<Row extends object> {
 }
 
 export type TableColumnTitle<Row extends object> =
-  Exclude<RenderEmptyContent, Snippet | undefined> | Snippet<[info: TableColumnTitleProps<Row>]>;
+  | Exclude<RenderEmptyContent, Snippet | undefined>
+  | Snippet<[info: TableColumnTitleProps<Row>]>
+  | { render: (info: TableColumnTitleProps<Row>) => RenderEmptyContent; };
 
 /** Values Table passes to leaf and group headers. */
 export interface TableColumnTitleProps<Row extends object> {
@@ -100,7 +102,7 @@ export type TableSorterTooltipTarget = 'full-header' | 'sorter-icon';
 
 /** Built-in Tooltip uses a sorting button or its decorative icon. */
 export interface TableSorterTooltipProps
-  extends Omit<TooltipProps, 'children' | 'overlay' | 'class' | 'style'> {
+  extends Omit<TooltipProps, 'children' | 'class' | 'style'> {
   /** @defaultValue 'full-header' */
   target?: TableSorterTooltipTarget;
 }
@@ -120,18 +122,21 @@ export type TableRowCallbackProps = Omit<TableRowProps, 'style'> & { style?: CSS
 /** Cell callbacks can supply CSS objects along with native attributes and spans. */
 export type TableCellCallbackProps = Omit<TableCellProps, 'style'> & { style?: CSSStyle; };
 
+/** Both forms receive the raw value and the sibling index. The producer uses Ant's value-first order. */
+export type TableColumnRender<Row extends object> =
+  Snippet<[record: Row, index: number, value?: unknown]> | {
+    render: (value: unknown, record: Row, index: number) => RenderEmptyContent;
+  };
+
 /** Column with permitted string key. The key is unique in the whole tree. */
 export interface TableColumn<Row extends object> {
   key: string;
-  /** Receives composite content. Snippet of the top level receives the status of Table. */
+  /** Top-level snippets and producers receive the active sort and filter state. */
   title?: TableColumnTitle<Row>;
   /** The string denotes a literal key. An array sets the way, including array indices. */
   dataIndex?: TableDataIndex<Row>;
-  /**
-   * Index refers to adjacent rows. Table passes the original value as the third argument. The
-   * snippet also accepts two arguments.
-   */
-  render?: Snippet<[record: Row, index: number, value?: unknown]>;
+  /** A snippet accepts two or three arguments. A producer returns the content to cache for this cell. */
+  render?: TableColumnRender<Row>;
   /** Allows you to update the contents of the cell relative to the last received entry. */
   shouldCellUpdate?: (record: Row, previousRecord: Row) => boolean;
   sorter?: boolean | TableSortCompare<Row> | TableColumnSorter<Row>;
@@ -141,19 +146,25 @@ export interface TableColumn<Row extends object> {
   defaultSortOrder?: TableSortOrder | null;
   /** Replaces the direction cycle of the table for this column. */
   sortDirections?: readonly (TableSortOrder | null)[];
-  /** Replacing decorative arrows. Snippet receives the displayed order. */
-  sortIcon?: Snippet<[info: { sortOrder: TableSortOrder | null; }]>;
+  /** Replaces the decorative arrows and receives the displayed order. */
+  sortIcon?: Snippet<[info: { sortOrder: TableSortOrder | null; }]> | {
+    render: (info: { sortOrder: TableSortOrder | null; }) => RenderEmptyContent;
+  };
   /** Overlaps the table setting for this column, including false. */
   showSorterTooltip?: boolean | TableSorterTooltipProps;
   filters?: readonly TableFilterOption[];
-  /** Replaces the panel with contents. Snippet of the top level receives a draft and operations. */
-  filterDropdown?: Exclude<RenderEmptyContent, Snippet> | Snippet<[info: TableFilterDropdownProps]>;
+  /** Top-level snippets and producers receive the draft and filter operations. */
+  filterDropdown?: Exclude<RenderEmptyContent, Snippet> | Snippet<[info: TableFilterDropdownProps]> | {
+    render: (info: TableFilterDropdownProps) => RenderEmptyContent;
+  };
   /** Configures placement, triggers, opening and panel wrapping. */
   filterDropdownProps?: TableFilterDropdownOptions;
   /** Applies a built-in filter when closed. @defaultValue false */
   filterOnClose?: boolean;
-  /** Replaces the decorative icon. Snippet of the top level receives the status of the filter. */
-  filterIcon?: Exclude<RenderEmptyContent, Snippet> | Snippet<[filtered: boolean]>;
+  /** Replaces the decorative icon. Top-level snippets and producers receive the active flag. */
+  filterIcon?: Exclude<RenderEmptyContent, Snippet> | Snippet<[filtered: boolean]> | {
+    render: (filtered: boolean) => RenderEmptyContent;
+  };
   onFilter?: (value: TableFilterValue, record: Row) => boolean;
   filterMultiple?: boolean;
   /** Choosing a filter view. @defaultValue 'menu' */
@@ -255,6 +266,18 @@ export interface TableSelectionControlProps extends Omit<
   onChange?: (event: CheckboxChangeEvent | RadioChangeEvent) => void;
 }
 
+/** Renders the selection header, with a checkbox available in checkbox mode. */
+export type TableSelectionTitleRender = Snippet<[checkbox: Snippet | undefined]> | {
+  render: (checkbox: Snippet | undefined) => RenderEmptyContent;
+};
+
+/** Receives the current selection, sibling index, and the original interactive control. */
+export type TableSelectionCellRender<Row extends object> = Snippet<[
+  checked: boolean, record: Row, index: number, origin: Snippet
+]> | {
+  render: (checked: boolean, record: Row, index: number, origin: Snippet) => RenderEmptyContent;
+};
+
 export interface TableRowSelection<Row extends object> {
   /** Mode of one or more selected keys. @defaultValue 'checkbox' */
   type?: TableRowSelectionType;
@@ -272,10 +295,9 @@ export interface TableRowSelection<Row extends object> {
   /** Hide checkbox and menu in the column title. */
   hideSelectAll?: boolean;
   getTitleCheckboxProps?: () => TableSelectionControlProps;
-  /** Replacing the hat. Snippet of the top level receives checkbox, Radio it is missing. */
-  columnTitle?: Exclude<RenderEmptyContent, Snippet> | Snippet<[checkbox: Snippet | undefined]>;
-  /** Snippet receives a mark, a record, an index among neighbors and initial control. */
-  renderCell?: Snippet<[checked: boolean, record: Row, index: number, origin: Snippet]>;
+  /** Replaces the default header. In radio mode the checkbox argument is undefined. */
+  columnTitle?: Exclude<RenderEmptyContent, Snippet> | TableSelectionTitleRender;
+  renderCell?: TableSelectionCellRender<Row>;
   /** Attributes of the selection cell. The index refers to the entire opened page. */
   onCell?: TableColumn<Row>['onCell'];
   fixed?: TableFixed;
@@ -298,15 +320,28 @@ export interface TableExpandIconInfo<Row extends object = object> {
   onExpand: (event?: Event) => void;
 }
 
+/** Renders a detail row with its current page index, depth, and expansion state. */
+export type TableExpandedRowRender<Row extends object> = Snippet<[
+  record: Row, index: number, indent: number, expanded: boolean
+]> | {
+  render: (record: Row, index: number, indent: number, expanded: boolean) => RenderEmptyContent;
+};
+
+/** Customizes the toggle while keeping the original control available as a Snippet. */
+export type TableExpandIconRender<Row extends object = object> =
+  Snippet<[info: TableExpandIconInfo<Row>, origin: Snippet]> | {
+    render: (info: TableExpandIconInfo<Row>, origin: Snippet) => RenderEmptyContent;
+  };
+
 export interface TableExpandable<Row extends object> {
-  /** Snippet details. Without it, nested lines are revealed. */
-  expandedRowRender?: Snippet<[record: Row, index: number, indent: number, expanded: boolean]>;
+  /** Provides a detail row. Tree expansion uses the row's children when omitted. */
+  expandedRowRender?: TableExpandedRowRender<Row>;
   /** Saves the hidden details of the lines in DOM. @defaultValue false */
   forceRender?: boolean;
   /** Classes of details and nested entries. */
   expandedRowClassName?: string | ((record: Row, index: number, indent: number) => string);
   /** Replaces the toggle and receives the default button in origin. */
-  expandIcon?: Snippet<[info: TableExpandIconInfo<Row>, origin: Snippet]>;
+  expandIcon?: TableExpandIconRender<Row>;
   /** Managed keys; the new value is taken by the owner through onExpandedRowsChange. */
   expandedRowKeys?: readonly TableKey[];
   /** Initial keys; subsequent changes do not reinitialize the state. */
@@ -430,6 +465,21 @@ export interface TableSummaryConfig<Row extends object> {
   render: Snippet<[data: readonly Row[]]>;
 }
 
+/** Authored rows for tfoot. Put cell contents inside a Table.Summary.Cell. */
+export type TableSummaryContent = Snippet | boolean | null | undefined | readonly TableSummaryContent[];
+
+/** Produces summary rows while Table owns their placement. */
+export interface TableSummaryContentConfig<Row extends object> {
+  fixed?: TableSummaryConfig<Row>['fixed'];
+  renderContent: (data: readonly Row[]) => TableSummaryContent;
+  render?: never;
+}
+
+/** Renders a panel with the processed records of the current page. */
+export type TablePanelRender<Row extends object> = Snippet<[data: readonly Row[]]> | {
+  render: (data: readonly Row[]) => RenderEmptyContent;
+};
+
 /** The absolute position or address of the current page line. top has priority. */
 export interface TableScrollConfig {
   top?: number;
@@ -531,14 +581,16 @@ export interface TableChange<Row extends object> {
   currentDataSource: Row[];
 }
 
-type TableLocaleContentField = 'emptyText' | 'filterApply' | 'filterConfirm' | 'filterReset'
+type TableLocaleLabelField = 'filterApply' | 'filterConfirm' | 'filterReset'
   | 'filterEmptyText' | 'filterCheckAll' | 'selectionAll' | 'selectInvert' | 'selectNone';
 
-/** Local dictionary Table with accessibility strings and content based on Svelte snippets. */
+/** Local Table labels and contents of the empty cell. */
 export type TableLocaleOverrides =
-  Partial<Omit<TableLocale, TableLocaleContentField>>
-  & Partial<Record<TableLocaleContentField, RenderEmptyContent>>
+  Partial<Omit<TableLocale, TableLocaleLabelField | 'emptyText'>>
+  & Partial<Record<TableLocaleLabelField, RenderEmptyContent>>
   & {
+    /** A producer runs with no arguments when the empty cell uses this override. */
+    emptyText?: RenderEmptyContent | ContentRenderer;
     expand?: string;
     collapse?: string;
     triggerAsc?: string;
@@ -614,11 +666,11 @@ export interface TableProps<Row extends object> extends AriaAttributes, TableDat
   bordered?: boolean;
   size?: ComponentSize;
   /** Panel in front of the table; receives sorted/filtered entries of the current page. */
-  title?: Snippet<[data: readonly Row[]]>;
+  title?: TablePanelRender<Row>;
   /** Panel after the table; receives the same page entries, including an empty array. */
-  footer?: Snippet<[data: readonly Row[]]>;
+  footer?: TablePanelRender<Row>;
   /** The final rows inside the table; get the records of the current page. */
-  summary?: Snippet<[data: readonly Row[]]> | TableSummaryConfig<Row>;
+  summary?: Snippet<[data: readonly Row[]]> | TableSummaryConfig<Row> | TableSummaryContentConfig<Row>;
   /** Composite label of the table. Null and undefined skip caption. */
   caption?: RenderEmptyContent;
   /** Local table labels and contents of an empty cell. */

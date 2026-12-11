@@ -31,8 +31,18 @@
     motionClass.split('ant-masonry-item-fade').join(`${prefixCls}-item-fade`)
   );
   let motion = $state.raw<ReturnType<typeof createMasonryMotion>>();
-  let content = $derived(entry.item.children);
+  let item = $derived(entry.item);
+  let index = $derived(entry.index);
+  let content = $derived(item.children);
   let column = $derived(entry.position?.column ?? 0);
+  let rendered = $derived.by(() => {
+    if (content != null || !itemRender || typeof itemRender === 'function') {
+      return undefined;
+    }
+
+    // Изменение смещения в той же колонке не меняет входные данные рендера.
+    return itemRender.render({ ...item, index, column });
+  });
 
   $effect(() => {
     if (!element || !runtime) {
@@ -76,7 +86,9 @@
 >
   {#if content !== undefined && content !== null}
     <RenderContent value={content} />
-  {:else}
-    {@render itemRender?.({ ...entry.item, index: entry.index, column })}
+  {:else if typeof itemRender === 'function'}
+    {@render itemRender({ ...entry.item, index: entry.index, column })}
+  {:else if itemRender}
+    <RenderContent value={rendered} />
   {/if}
 </div>

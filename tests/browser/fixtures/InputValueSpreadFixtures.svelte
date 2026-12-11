@@ -21,7 +21,7 @@
 
 <section id="input-value-spread-fixture">
   <Field {...draftProps} />
-  <Field aria-label="Bound draft" bind:value={bound} />
+  <Field aria-label="Bound draft" defaultValue="initial draft" bind:value={bound} />
   <Field aria-label="Rejected draft" bind:value={readRejected, rejectUpdate} />
   <button type="button" onmousedown={event => event.preventDefault()}
     onclick={() => { wide = !wide; }}>Change width</button>

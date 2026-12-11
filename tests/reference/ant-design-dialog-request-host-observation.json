@@ -1,0 +1,6224 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1150,
+      "height": 750
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": [
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "escape",
+        "update": "passive",
+        "setting": "local",
+        "id": "modal-escape-passive-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "cancel"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "escape",
+        "update": "mount",
+        "setting": "local",
+        "id": "modal-escape-mount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "escape",
+        "update": "replace",
+        "setting": "provider",
+        "id": "modal-escape-replace-provider"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "close",
+        "update": "passive",
+        "setting": "local",
+        "id": "modal-close-passive-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "cancel"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "close",
+        "update": "mount",
+        "setting": "local",
+        "id": "modal-close-mount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "close",
+        "update": "replace",
+        "setting": "provider",
+        "id": "modal-close-replace-provider"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "ok",
+        "update": "passive",
+        "setting": "local",
+        "id": "modal-ok-passive-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok",
+              "ok"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "ok",
+        "update": "mount",
+        "setting": "local",
+        "id": "modal-ok-mount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok",
+              "ok"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "ok",
+        "update": "replace",
+        "setting": "provider",
+        "id": "modal-ok-replace-provider"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok",
+              "ok"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Drawer",
+        "action": "escape",
+        "update": "passive",
+        "setting": "local",
+        "id": "drawer-escape-passive-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close",
+              "close"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Drawer",
+        "action": "escape",
+        "update": "mount",
+        "setting": "local",
+        "id": "drawer-escape-mount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close",
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Drawer",
+        "action": "escape",
+        "update": "replace",
+        "setting": "provider",
+        "id": "drawer-escape-replace-provider"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                1,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close",
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                1,
+                true
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Drawer",
+        "action": "close",
+        "update": "passive",
+        "setting": "local",
+        "id": "drawer-close-passive-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close",
+              "close"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Drawer",
+        "action": "close",
+        "update": "mount",
+        "setting": "local",
+        "id": "drawer-close-mount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close",
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Drawer",
+        "action": "close",
+        "update": "replace",
+        "setting": "provider",
+        "id": "drawer-close-replace-provider"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                1,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close",
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                1,
+                true
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "escape",
+        "update": "passive",
+        "setting": "local",
+        "id": "image-escape-passive-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "escape",
+        "update": "mount",
+        "setting": "local",
+        "id": "image-escape-mount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "escape",
+        "update": "replace",
+        "setting": "provider",
+        "id": "image-escape-replace-provider"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "close",
+        "update": "passive",
+        "setting": "local",
+        "id": "image-close-passive-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "close",
+        "update": "mount",
+        "setting": "local",
+        "id": "image-close-mount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "close",
+        "update": "replace",
+        "setting": "provider",
+        "id": "image-close-replace-provider"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "escape",
+        "update": "passive",
+        "setting": "local",
+        "id": "image-previewgroup-escape-passive-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "escape",
+        "update": "mount",
+        "setting": "local",
+        "id": "image-previewgroup-escape-mount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "escape",
+        "update": "replace",
+        "setting": "provider",
+        "id": "image-previewgroup-escape-replace-provider"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "close",
+        "update": "passive",
+        "setting": "local",
+        "id": "image-previewgroup-close-passive-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "close",
+        "update": "mount",
+        "setting": "local",
+        "id": "image-previewgroup-close-mount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "close",
+        "update": "replace",
+        "setting": "provider",
+        "id": "image-previewgroup-close-replace-provider"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "escape",
+        "update": "accept",
+        "setting": "local",
+        "id": "modal-escape-accept-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": false,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "opener",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              false
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "escape",
+        "update": "unmount",
+        "setting": "local",
+        "id": "modal-escape-unmount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": false,
+            "host": null,
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Drawer",
+        "action": "escape",
+        "update": "accept",
+        "setting": "local",
+        "id": "drawer-escape-accept-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": false,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "opener",
+            "draft": null,
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              false
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Drawer",
+        "action": "escape",
+        "update": "unmount",
+        "setting": "local",
+        "id": "drawer-escape-unmount-local"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": false,
+            "host": null,
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "escape",
+        "update": "mount",
+        "setting": "local",
+        "closeListener": true,
+        "id": "modal-escape-mount-local-closable"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "closable"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "closable"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "closable",
+              "cancel",
+              "closable"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "ok",
+        "update": "mount",
+        "setting": "local",
+        "closeListener": true,
+        "id": "modal-ok-mount-local-closable"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok",
+              "closable"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok",
+              "closable"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "ok",
+              "closable",
+              "ok",
+              "closable"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "escape",
+        "update": "passive",
+        "setting": "local",
+        "initiallyOpen": true,
+        "zoom": true,
+        "id": "image-escape-passive-local-initial-zoomed"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "escape",
+        "update": "mount",
+        "setting": "local",
+        "initiallyOpen": true,
+        "zoom": true,
+        "id": "image-escape-mount-local-initial-zoomed"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "escape",
+        "update": "passive",
+        "setting": "local",
+        "zoom": true,
+        "id": "image-escape-passive-local-zoomed"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "escape",
+        "update": "mount",
+        "setting": "local",
+        "zoom": true,
+        "id": "image-escape-mount-local-zoomed"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "escape",
+        "update": "passive",
+        "setting": "local",
+        "initiallyOpen": true,
+        "zoom": true,
+        "id": "image-previewgroup-escape-passive-local-initial-zoomed"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "escape",
+        "update": "mount",
+        "setting": "local",
+        "initiallyOpen": true,
+        "zoom": true,
+        "id": "image-previewgroup-escape-mount-local-initial-zoomed"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "escape",
+        "update": "passive",
+        "setting": "local",
+        "zoom": true,
+        "id": "image-previewgroup-escape-passive-local-zoomed"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "escape",
+        "update": "mount",
+        "setting": "local",
+        "zoom": true,
+        "id": "image-previewgroup-escape-mount-local-zoomed"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-two",
+                0,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1.5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": [
+              [
+                "dialog-request-one",
+                0,
+                false
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Modal",
+        "action": "escape",
+        "update": "replace",
+        "setting": "selector",
+        "id": "modal-escape-replace-selector"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "cancel",
+              "cancel"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Drawer",
+        "action": "escape",
+        "update": "replace",
+        "setting": "selector",
+        "id": "drawer-escape-replace-selector"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "First draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "draft",
+            "draft": {
+              "text": "Second draft",
+              "selection": [
+                1,
+                5
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "dialog",
+            "draft": {
+              "text": "Initial draft",
+              "selection": [
+                13,
+                13
+              ]
+            },
+            "transform": null,
+            "events": [
+              "close",
+              "close"
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image",
+        "action": "escape",
+        "update": "replace",
+        "setting": "selector",
+        "id": "image-escape-replace-selector"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "family": "Image.PreviewGroup",
+        "action": "escape",
+        "update": "replace",
+        "setting": "selector",
+        "id": "image-previewgroup-escape-replace-selector"
+      },
+      "samples": [
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": true,
+            "focus": "dialog",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [],
+            "lifecycle": [
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        },
+        {
+          "before": {
+            "visible": true,
+            "host": "dialog-request-two",
+            "same": true,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          },
+          "after": {
+            "visible": true,
+            "host": "dialog-request-one",
+            "same": false,
+            "focus": "outside",
+            "draft": null,
+            "transform": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "events": [
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ],
+              [
+                false,
+                {
+                  "current": 0
+                }
+              ]
+            ],
+            "lifecycle": [
+              true,
+              true,
+              true
+            ],
+            "binding": [],
+            "lookups": []
+          }
+        }
+      ]
+    }
+  ]
+}

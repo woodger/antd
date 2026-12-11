@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Form, FormItem, FormList, Input, createForm, FormValidationError } from '@woodger/antd';
+  import { filterOrderQueries, snapshotFilterOrder } from '../form/form-filter-order-driver';
   import { snapshotFormValues } from './form-value-projection';
 
   type Mode = 'fields' | 'empty' | 'list' | 'empty-list';
@@ -8,6 +9,7 @@
   let shown = $state(true);
   let pending = $state<{ id: number; complete(message: string): void }[]>([]);
   let finished = $state<number[]>([]);
+  let filterOrder = $state.raw<ReturnType<typeof snapshotFilterOrder>>();
   let nextPending = 0;
   let nextRequest = 0;
 
@@ -27,6 +29,7 @@
     shown = true;
     pending = [];
     finished = [];
+    filterOrder = undefined;
     nextPending = 0;
     nextRequest = 0;
   }
@@ -100,7 +103,13 @@
   {#each pending as entry (entry.id)}
     <button onclick={() => complete(entry.id)}>Complete projection {entry.id}</button>
   {/each}
+  {#each filterOrderQueries as query (query)}
+    <button type="button" onclick={() => { filterOrder = snapshotFilterOrder(form, query); }}>
+      Project with {query} filter
+    </button>
+  {/each}
   <output aria-label="Projected snapshot">{JSON.stringify(snapshotFormValues(form))}</output>
+  <output aria-label="Filter order snapshot">{JSON.stringify(filterOrder) ?? ''}</output>
   <output aria-label="Projection pending">{JSON.stringify(pending.map(({ id }) => id))}</output>
   <output aria-label="Projection finished">{JSON.stringify(finished)}</output>
 </section>

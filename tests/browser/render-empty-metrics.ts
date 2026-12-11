@@ -31,3 +31,24 @@ export function snapshotRenderEmpty(component: string) {
     return text || empty.length ? { text, empty } : null;
   }).filter(value => value !== null);
 }
+
+/** Reads the classes and compact geometry from the rendered preset in either library. */
+export function snapshotEmptyPresets(prefix: string) {
+  const emptyPrefix = `${prefix}-empty`;
+  const selector = `.${CSS.escape(emptyPrefix)}`;
+  const roots = [...document.querySelectorAll<HTMLElement>(selector)];
+
+  return roots.filter(root => root.getClientRects().length
+    && getComputedStyle(root).visibility === 'visible').map(root => {
+    const style = getComputedStyle(root);
+    const image = root.querySelector(`${selector}-image`);
+
+    return {
+      normal: root.classList.contains(`${emptyPrefix}-normal`),
+      small: root.classList.contains(`${emptyPrefix}-small`),
+      imageHeight: image ? getComputedStyle(image).height : null,
+      marginBlockStart: style.marginBlockStart,
+      marginBlockEnd: style.marginBlockEnd
+    };
+  });
+}

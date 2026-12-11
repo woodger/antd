@@ -299,6 +299,14 @@ export function createRangeInteraction<Value>(options: {
     recordTriggeredField(requestedIndex, false);
   }
 
+  // A scheduled focus move belongs to a single transition, even if the owner keeps the panel closed.
+  function takeFocusRequest() {
+    if (!forceFocus) return null;
+
+    setForceFocus(false);
+    return current;
+  }
+
   return {
     // Reports the current field while the interaction is underway.
     get currentIndex() {
@@ -316,6 +324,7 @@ export function createRangeInteraction<Value>(options: {
     get triggeredFields() {
       return triggeredFields.map(field => field.index);
     },
+    takeFocusRequest,
     trigger: triggerChange,
     reset
   };

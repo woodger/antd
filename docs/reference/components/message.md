@@ -67,9 +67,10 @@ instances are independent.
 Call the returned `MessageHandle` to close it, or wait for it with
 `await` or `then`. `onClose` runs once when close is requested,
 including for timers and FIFO removal. The handle resolves to
-`true` after animation and actual DOM removal. Exiting content
-gets `inert` and `aria-hidden`. Under reduced motion, exit finishes
-immediately. Enabling it finishes an ongoing animation. An
+`true` after actual DOM removal. Exiting content gets `inert` and
+`aria-hidden`. Reduced motion or `theme.token.motion=false` skips the
+default enter and exit transitions, even with a positive local duration.
+Enabling reduced motion finishes an ongoing animation. An
 `onClose` error does not interrupt closure of other messages in
 `destroy()`. It propagates to the caller after processing.
 
@@ -144,6 +145,19 @@ the browser without arguments. An empty result falls back to
 getters are absent, the surface stays in the holder's DOM context.
 Changing the target recreates the surface and preserves the queue,
 handles, deadlines, and focus outside it.
+
+On the first client render, authored content mounts in the resolved
+container. The holder waits for hosts that appear in the same update
+as `open()`. During hydration it keeps the server-rendered nodes and
+moves the surface once the destination is ready, including when the
+getter is only configured in the browser.
+[First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json)
+
+Opening, updating, or closing a message programmatically resolves the
+getter again. A stable getter can return a node that appeared after
+the holder mounted. If a close moves the surface, Svelte still reports
+`onClose` once. React 6.6.8 omits that callback in the measured case.
+[Container measurements](../../../tests/reference/ant-design-notice-container-refresh-observation.json)
 
 `stack: true` collapses the list once there are more than three active
 messages. `stack: { threshold: 2 }` sets a custom threshold. The

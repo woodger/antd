@@ -78,6 +78,8 @@ export interface AutoCompleteInput {
     class?: string;
     style?: string;
     oninput: (event: Event) => void;
+    /** Forwards clipboard text when tokenSeparators is set. */
+    onpaste?: (event: ClipboardEvent) => void;
     onkeydown: (event: KeyboardEvent) => void;
     onkeyup: (event: KeyboardEvent) => void;
     onclick: (event: MouseEvent) => void;
@@ -129,12 +131,20 @@ export interface AutoCompleteProps<
   optionRender?: SelectOptionRender<string, OptionType>;
   /** Pure display producer. The editor retains the original string value. */
   labelRender?: (info: SelectLabelRenderInfo<string>) => RenderEmptyContent;
+  /** Inherited Select limit. AutoComplete keeps one value regardless of this setting. */
+  maxCount?: SelectProps['maxCount'];
+  /** Character limit for Select tags. The complete query stays in the AutoComplete editor. */
+  maxTagTextLength?: SelectProps['maxTagTextLength'];
+  /** Select tag count, available to semantic callbacks. */
+  maxTagCount?: SelectProps['maxTagCount'];
+  /** Select overflow content, available to semantic callbacks. */
+  maxTagPlaceholder?: SelectProps['maxTagPlaceholder'];
   /** Passed to semantic metadata. Combobox mode does not call the tag renderer. */
   tagRender?: SelectTagRender<string>;
-  /** Arbitrary string. It does not have to match an option. */
-  value?: string;
-  /** Initial local value. Later prop changes do not reinitialize state. */
-  defaultValue?: string;
+  /** Arbitrary text, or null for a controlled empty editor. Undefined uses local state. */
+  value?: string | null;
+  /** Initial local text. Null starts empty. Later changes do not reinitialize state. */
+  defaultValue?: string | null;
   open?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;
@@ -160,6 +170,10 @@ export interface AutoCompleteProps<
   direction?: SelectProps['direction'];
   /** Inherits ConfigProvider.select. The combobox stays editable when false. */
   showSearch?: boolean | AutoCompleteSearchConfig<OptionType>;
+  /** Restores pasted line breaks and passes the query to a function separator.
+   * The value stays a string.
+   */
+  tokenSeparators?: SelectProps['tokenSeparators'];
   /** Free typing and selection. Clearing can emit undefined followed by an empty string. */
   onChange?: (value: string | undefined, option: Partial<OptionType> | undefined) => void;
   /** Reselecting also notifies the owner. The option retains its raw fields. */

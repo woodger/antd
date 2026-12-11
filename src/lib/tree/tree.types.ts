@@ -73,6 +73,14 @@ export type TreeTitleContent<Data extends object = TreeDataNode> =
   string | number | boolean | null | undefined | Snippet<[Data]>
   | readonly TreeTitleContent<Data>[];
 
+export interface TreeTitleRenderer<Data extends object = TreeDataNode> {
+  /** Вычисляет заголовок по исходной записи узла. */
+  render: (node: Data) => RenderEmptyContent;
+}
+
+export type TreeTitleRender<Data extends object = TreeDataNode> =
+  Snippet<[Data]> | TreeTitleRenderer<Data>;
+
 export interface TreeDataNode extends TreeBasicDataNode<TreeDataNode> {
   key: TreeKey;
   title?: TreeTitleContent<TreeDataNode>;
@@ -284,7 +292,7 @@ export interface TreeProps<Data extends object = TreeDataNode> extends Omit<
   switcherIcon?: TreeIconContent<Data>;
   /** An authored Snippet replaces the spinner. Scalar and array values use the standard spinner. */
   switcherLoadingIcon?: TreeTitleContent<TreeEventNode<Data>>;
-  titleRender?: Snippet<[Data]>;
+  titleRender?: TreeTitleRender<Data>;
   filterTreeNode?: (node: TreeEventNode<Data>) => boolean;
   /** The selector's tab index. A native tabindex takes precedence. @defaultValue 0 */
   tabIndex?: number;

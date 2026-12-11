@@ -1,6 +1,7 @@
 import { render } from 'svelte/server';
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import InputNumber, { type InputNumberProps } from './InputNumber.svelte';
+import InputNumber from './input-number.component';
+import type { InputNumberProps } from './input-number.types';
 
 describe('InputNumber server rendering', () => {
   it('renders an empty labelled spinbutton and a single empty native field', () => {

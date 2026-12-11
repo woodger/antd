@@ -14,6 +14,7 @@
   import { useFormFeedback } from '../form/form-feedback-context';
   import { useCheckboxGroup } from './checkbox-context';
   import { createCheckableClickLock } from '../checkable.dom';
+  import { createBoundValue } from '../bound-value.model.svelte';
   import { getCheckboxPrefixCss } from './checkbox-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
@@ -22,6 +23,7 @@
   import type { CheckboxChangeEvent, CheckboxProps, CheckboxRef } from './checkbox.types';
 
   let {
+    checked: providedChecked,
     checked = $bindable(),
     indeterminate = $bindable(),
     value = 'on',
@@ -43,7 +45,15 @@
   const group = useCheckboxGroup();
   const initialDefault = untrack(() => props.defaultChecked ?? false);
   const clickLock = createCheckableClickLock();
+  let checkedRestore: ReturnType<typeof setTimeout> | undefined;
   let alive = true;
+  const checkedState = createBoundValue({
+    initialValue: initialDefault,
+    readProvided: () => providedChecked ?? undefined,
+    readBinding: () => checked,
+    writeBinding: next => { checked = next; },
+    isActive: () => alive
+  });
   let prefix = $derived(config.getPrefixCls('checkbox', props.prefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   const runtimeStyles = useRuntimeStyles();
@@ -53,7 +63,7 @@
   let groupValue = $derived(typeof value === 'string' || typeof value === 'number'
     || typeof value === 'boolean' ? value : undefined);
   let resolvedChecked = $derived(inGroup ? groupValue !== undefined
-    && group!.value.includes(groupValue) : checked ?? initialDefault);
+    && group!.value.includes(groupValue) : checkedState.value ?? false);
   let resolvedDefault = $derived(inGroup ? groupValue !== undefined
     && group!.defaultValue.includes(groupValue) : initialDefault);
   let resolvedDisabled = $derived(Boolean(group?.disabled || (props.disabled ?? group?.disabled
@@ -144,6 +154,7 @@
   onDestroy(() => {
     alive = false;
     clickLock.destroy();
+    clearTimeout(checkedRestore);
   });
 
   function setControl(node: HTMLInputElement | undefined) {
@@ -164,12 +175,33 @@
     control?.blur();
   }
 
+  function setChecked(next: boolean) {
+    if (!alive) {
+      return;
+    }
+
+    const input = control;
+    checkedState.set(next);
+    if (!alive || !input || inGroup || next === resolvedChecked) {
+      return;
+    }
+
+    // A native reset can update checked after the binding setter's microtask has finished.
+    clearTimeout(checkedRestore);
+    checkedRestore = setTimeout(() => {
+      if (alive && control === input && !inGroup) {
+        input.checked = resolvedChecked;
+      }
+    }, 0);
+  }
+
   function handleChange(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
     if (!alive || resolvedDisabled) {
       return;
     }
 
-    const next = event.currentTarget.checked;
+    const input = event.currentTarget;
+    const next = input.checked;
     const optionValue = inGroup ? groupValue : undefined;
     const completeToggle = optionValue === undefined
       ? undefined
@@ -182,13 +214,16 @@
       preventDefault: () => event.preventDefault()
     };
 
-    checked = next;
     indeterminate = false;
-    onCheckedChange?.call(props, alive ? checked : next);
+    onCheckedChange?.call(props, alive ? checked ?? resolvedChecked : next);
     onChange?.call(props, change);
     completeToggle?.();
 
     if (alive) onchange?.call(props, event);
+
+    if (alive && !inGroup && control === input && input.checked !== resolvedChecked) {
+      input.checked = resolvedChecked;
+    }
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
@@ -239,7 +274,7 @@
     <input {...attributes} bind:this={() => control, setControl} type="checkbox" class={`${prefix}-input`}
       id={inputId} name={nativeName} form={nativeForm}
       value={typeof value === 'boolean' ? String(value) : value} defaultChecked={resolvedDefault}
-      bind:checked={() => resolvedChecked, next => { checked = next; }}
+      bind:checked={() => resolvedChecked, setChecked}
       bind:indeterminate={() => indeterminate ?? false, next => { indeterminate = next; }}
       disabled={resolvedDisabled} required={props.required ?? (inGroup ? false : field?.required)}
       autofocus={props.autoFocus ?? props.autofocus} tabindex={props.tabIndex ?? props.tabindex}

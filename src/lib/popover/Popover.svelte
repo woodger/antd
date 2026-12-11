@@ -14,7 +14,8 @@
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
-  import { useOverlayMotion } from '../popup/overlay-motion.svelte';
+  import { createPopupOpenState } from '../popup/popup-open.model.svelte';
+  import { getPopupMotionStyle, useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements } from '../popup/popup-position.engine';
   import { getTooltipColor } from '../tooltip/tooltip-color.engine';
   import { getOverlayPrefixCss } from '../popup/overlay-prefix.engine';
@@ -24,9 +25,20 @@
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { consumePopconfirmTheme } from './popover-theme-context';
   import {
-    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPortaledPopupLeave,
-    type PopupConnection
+    connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin,
+    watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import PopupMask from '../popup/PopupMask.svelte';
+  import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
+  import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
+  import { usePopupStretch } from '../popup/popup-stretch.model.svelte';
+  import {
+    capturePopupBodyOverride, hasPopupBodyOverride, resolvePopupAlignmentOverrides, resolvePopupAutoDestroy
+  } from '../popup/popup-surface.engine';
+  import { usePopupBodyOverride } from '../popup/popup-surface.model.svelte';
+  import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import {
     getPopupEventPoint, watchPopupViewport, type PopupPoint
   } from '../popup/popup-geometry.dom';
@@ -37,11 +49,13 @@
     hasTooltipPopupAncestor, useTooltipUnique, type TooltipUniqueOwner
   } from '../tooltip/tooltip-unique.model.svelte';
   import {
-    getTooltipActions,
+    canDismissTooltipOnOutsidePress,
     getTooltipArrow,
     getTooltipDelay,
+    getTooltipOutsidePressEvents,
     getTooltipPlacementConfig,
-    isTooltipCorner
+    isTooltipCorner,
+    resolveTooltipActions
   } from '../tooltip/tooltip.engine';
   import type { TooltipPosition } from '../tooltip/tooltip.engine';
   import type {
@@ -100,6 +114,10 @@
   provideZIndex(() => layer.contextZIndex);
   const group = useTooltipUnique();
   const context = group ? getAllContexts() : undefined;
+  let anchor = $state<Element>();
+  const grouped = $derived(Boolean(
+    group && props.unique === true && !hasTooltipPopupAncestor(anchor)
+  ));
   const tooltipTheme = useComponentTheme('Tooltip');
   const componentTheme = useComponentTheme('Popover');
   const popconfirm = consumePopconfirmTheme();
@@ -110,14 +128,17 @@
   );
   let enterDelay = $derived(mouseEnterDelay ?? config.popover?.mouseEnterDelay ?? 0.1);
   let leaveDelay = $derived(mouseLeaveDelay ?? config.popover?.mouseLeaveDelay ?? 0.1);
-  let actionOverrides = $derived(props.showAction !== undefined || props.hideAction !== undefined);
-  let actions = $derived(getTooltipActions(resolvedTrigger, props.showAction, props.hideAction));
+  const { actions, direct: directAction, overrides: actionOverrides } = $derived(
+    resolveTooltipActions(resolvedTrigger, props)
+  );
+  const outsideEvents = $derived(getTooltipOutsidePressEvents(actions.hide, actionOverrides));
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
-  let sourceTouch = $derived(actionOverrides || Boolean(config.popover)
-    || isPopconfirm && Boolean(config.popconfirm));
-  let sourceTrigger = $derived(Boolean(config.popover) || resolvedTrigger.length === 0
-    || isPopconfirm && (Boolean(config.popconfirm) || Array.isArray(trigger))
-    || supports('contextMenu') || actionOverrides);
+  const localConfirmationActions = $derived(isPopconfirm && Array.isArray(trigger));
+  const confirmationTouch = $derived(isPopconfirm && Boolean(config.popconfirm)
+    || localConfirmationActions && supports('focus'));
+  const sourceTouch = $derived(actionOverrides || Boolean(config.popover) || confirmationTouch);
+  const sourceTrigger = $derived(sourceTouch || resolvedTrigger.length === 0
+    || localConfirmationActions || supports('contextMenu'));
   let providedArrow = $derived(
     isPopconfirm ? getTooltipArrow(arrow, config.popconfirm?.arrow) : arrow
   );
@@ -142,34 +163,45 @@
       || undefined
   );
   let colorInfo = $derived(getTooltipColor(color, prefix));
-  let rootLayers = $derived([
+  const surfaceOptions = $derived(grouped ? group?.surfaceOverrides : props);
+  const popupAlignment = $derived(resolvePopupAlignmentOverrides(surfaceOptions, props.align));
+  const hasClassOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupClassName'));
+  const hasStyleOverride = $derived(surfaceOptions && Object.hasOwn(surfaceOptions, 'popupStyle'));
+  const stretch = usePopupStretch(
+    () => grouped ? undefined : props.stretch,
+    () => hasStyleOverride ? surfaceOptions?.popupStyle : semantics.styles.root,
+    () => popupStyle.refresh()
+  );
+  let rootBaseLayers = $derived([
     popupThemeStyle,
     layer.style,
-    colorInfo.arrowStyle,
-    inlineStyleText(semantics.styles.root) || undefined
+    hasStyleOverride ? undefined : colorInfo.arrowStyle
   ]);
+  let rootLayers = $derived([...rootBaseLayers, stretch.style]);
   let rootStyle = $derived(serializeInlineStyleLayers(rootLayers));
   let containerLayers = $derived([
     inlineStyleText(semantics.styles.container) || undefined,
     colorInfo.overlayStyle
   ]);
-  const initialStyle = untrack(() => rootStyle);
-  const popupStyle = createOverlayStyle(() => rootLayers);
+  const popupStyle = createOverlayStyle(() => [
+    ...rootBaseLayers,
+    stretch.withPhase(getPopupMotionStyle(motion.style, layer.zIndex))
+  ]);
   const generatedId = $props.id();
   const fallbackId = `ant-popover-${generatedId}`;
   const titleId = `${fallbackId}-title`;
-  const initialDefault = untrack(() => defaultOpen);
-  // The raw open state survives updates to spread props when no open prop is supplied.
-  let uncontrolledOpen = $state(initialDefault);
-  let rawOpen = $derived(
-    providedOpen === undefined ? uncontrolledOpen : providedOpen ?? initialDefault
-  );
+  const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
+  const rawOpen = $derived(openState.value);
   let host = $state<HTMLSpanElement>();
-  let anchor = $state<Element>();
+  const triggerEvents = usePopupTriggerEvents(() => host, () => props);
+  const triggerClick = triggerEvents.forward(handleClick);
+  const triggerContextMenu = triggerEvents.forward(handleContextMenu);
+  const triggerTouch = triggerEvents.forward(handleTouchStart);
+  const triggerFocus = triggerEvents.forward(handleFocus);
+  const triggerBlur = triggerEvents.forward(handleBlur);
   let popup = $state<HTMLDivElement>();
-  const grouped = $derived(Boolean(
-    group && props.unique === true && !hasTooltipPopupAncestor(anchor)
-  ));
+  usePopupClick(() => popup, () => popconfirm?.onPopupClick ?? props.onPopupClick);
+  const initialStyle = untrack(() => rootStyle);
   let shown = $state(false);
   let actualPlacement = $state(untrack(() => placement));
   let actualPosition = $state.raw<TooltipPosition>();
@@ -190,12 +222,16 @@
   let active = true;
   let mounted = $state(false);
   const pointAlignment = $derived(Boolean(props.alignPoint && !grouped));
-  let explicitGeometry = $derived(Boolean(props.align || props.builtinPlacements));
-  let customPosition = $derived(pointAlignment || explicitGeometry || Boolean(props.onPopupAlign));
+  let explicitGeometry = $derived(Boolean(
+    popupAlignment.direct || popupAlignment.align || props.builtinPlacements
+  ));
+  const classResolver = $derived(props.getPopupClassNameFromAlign);
+  const hasAlignmentCallback = $derived(Boolean(props.onPopupAlign || classResolver));
+  let customPosition = $derived(pointAlignment || explicitGeometry || hasAlignmentCallback);
   let sourceGeometry = $derived(typeof arrow === 'object'
     || Boolean(config.popover) || isPopconfirm && Boolean(config.popconfirm)
     || typeof autoAdjustOverflow === 'object' || explicitGeometry || pointAlignment);
-  let sourcePlacement = $derived(sourceGeometry || Boolean(props.onPopupAlign));
+  let sourcePlacement = $derived(sourceGeometry || hasAlignmentCallback || stretch.enabled);
   let positionPlacements = $derived.by(() => {
     if (props.builtinPlacements) {
       return props.builtinPlacements;
@@ -212,7 +248,14 @@
     for (const align of Object.values(placements)) align.htmlRegion = 'visibleFirst';
     return placements;
   });
+  const alignmentClass = usePopupAlignmentClass(() => classResolver, () => {
+    const name = popupAlignment.placementName;
+    return name === null ? undefined : positionPlacements[name ?? placement];
+  });
   let classPlacement = $derived.by(() => {
+    if (classResolver) {
+      return getPopupPlacement(positionPlacements, alignmentClass.alignment, pointAlignment);
+    }
     if (!customPosition) {
       return shown ? actualPlacement : placement;
     }
@@ -225,22 +268,35 @@
     arrowY: actualPosition.arrowY
   }) : '');
   let sections = $derived({ heading: resolveSection(title), body: resolveSection(content) });
-  let available = $derived(sections.heading.present || sections.body.present);
+  const sectionsAvailable = $derived(sections.heading.present || sections.body.present);
+  const hasBodyOverride = $derived(hasPopupBodyOverride(props));
+  let available = $derived(sectionsAvailable || hasBodyOverride);
   let visible = $derived(available && !props.disabled && rawOpen);
+  const destroy = $derived(grouped ? destroyOnHidden ?? false
+    : resolvePopupAutoDestroy(props, destroyOnHidden));
   const motion = useOverlayMotion(() => popup, () => ({
     visible: !grouped && visible,
     forceRender: !grouped && forceRender,
-    enabled: designTokens.state.token.motion,
+    enabled: designTokens.state.token.motion !== false,
     defaultName: `${config.getPrefixCls()}-zoom-big`,
     customName: props.motion?.motionName,
+    surface: props,
+    hiddenClassName: `${prefix}-hidden`,
+    destroyOnHidden: destroy,
+    preparePosition: () => connection?.align(),
     afterOpenChange: settleVisibility
   }));
+  const bodyOverride = usePopupBodyOverride(
+    () => grouped ? undefined : surfaceOptions,
+    () => mounted,
+    () => !grouped && (visible || forceRender && motion.renderContent)
+  );
   const presented = $derived(!grouped && (visible || motion.leaving));
-  let destroy = $derived(destroyOnHidden ?? false);
   let payload = $derived({
     id: providedId || fallbackId,
     title: sections.heading.value,
     content: sections.body.value,
+    body: bodyOverride.current,
     hasTitle: sections.heading.present,
     hasBody: sections.body.present,
     layers: containerLayers,
@@ -254,8 +310,10 @@
   let cached = $state.raw(untrack(capturePayload));
   let rendered = $derived(visible || fresh ? payload : cached);
   let id = $derived(rendered.id);
-  let renderContent = $derived(!destroy || mounted && (forceRender || visible || motion.retained));
-  let rootClasses = $derived([
+  let renderContent = $derived(
+    motion.renderContent && (!destroy || mounted && (forceRender || visible || motion.retained))
+  );
+  let rootClasses = $derived(hasClassOverride ? [prefix, surfaceOptions?.popupClassName] : [
     prefix,
     designTokens.enabled && 'ant-popover-css-var',
     designTokens.enabled && designTokens.state.key,
@@ -292,22 +350,31 @@
         return sourceGeometry
           ? getTooltipPlacementConfig(arrowConfig, designTokens.state.token) : undefined;
       },
-      get sourceAlign() { return explicitGeometry ? props.align ?? {} : undefined; },
+      get placementName() { return popupAlignment.placementName; },
+      get sourceAlign() { return explicitGeometry ? popupAlignment.align ?? {} : undefined; },
       get placements() { return positionPlacements; },
+      get classFromAlignment() { return classResolver; },
+      get surfaceOverrides() { return props; },
       get gap() {
         return designTokens.enabled || isTooltipCorner(placement) || sourceGeometry
           ? designTokens.state.token.marginXXS : undefined;
       },
-      get motion() { return designTokens.state.token.motion; },
+      get motion() { return designTokens.state.token.motion !== false; },
       get defaultMotionName() { return `${config.getPrefixCls()}-zoom-big`; },
       get motionName() { return props.motion?.motionName; },
       get ariaLabel() { return ariaLabel; },
       get ariaLabelledby() {
-        return ariaLabel ? undefined : ariaLabelledby ?? (sections.heading.present ? titleId : undefined);
+        return getPanelLabel(hasPopupBodyOverride(surfaceOptions), sections.heading.present);
       },
-      get ariaDescribedby() { return ariaDescribedby; },
+      get ariaDescribedby() {
+        return getPanelDescription(hasPopupBodyOverride(surfaceOptions));
+      },
       get ariaBusy() { return ariaBusy; },
-      get outsideEvents() { return actionOverrides ? 'mouse' : undefined; },
+      get outsideEvents() { return outsideEvents; },
+      outsidePointerPress: isNativeOutsidePress,
+      get mask() { return props.mask; },
+      get maskMotion() { return props.maskMotion; },
+      get zIndex() { return layer.zIndex; },
       onDismiss: dismiss,
       get onPopupClick() { return popconfirm?.onPopupClick; },
       onHoverChange: handlePopupHover,
@@ -326,10 +393,15 @@
   const initialContainerStyle = untrack(() => serializeInlineStyleLayers(rendered.layers));
   const portal = createPopupContainer(() => ({
     open: !grouped && (forceRender || presented),
-    reference: anchor,
+    // The wrapper binding is available before the anchor observer on first mount.
+    reference: anchor?.isConnected ? anchor : host?.firstElementChild ?? host,
     getPopupContainer: getPopupContainer || props.getTooltipContainer || config.getPopupContainer,
     themeStyle: rootStyle
-  }));
+  }), () => {
+    Object.values(props);
+    if (!grouped) void openState.localOpen;
+  }, () => grouped ? undefined : anchorPoint);
+  const popupPortalAttributes = portal.prepareAttributes();
 
   function containerStyle(node: HTMLElement) {
     const update = connectInlineStyle(node);
@@ -338,6 +410,9 @@
 
   $effect.pre(() => {
     // The first forced render receives current props. Later closed updates depend on fresh.
+    if (!mounted && bodyOverride.current) {
+      return;
+    }
     if (visible || fresh || forceRender && !initialized) {
       cached = capturePayload();
     }
@@ -362,8 +437,23 @@
     return {
       ...current,
       title: captureRenderContent(current.title),
-      content: captureRenderContent(current.content)
+      content: captureRenderContent(current.content),
+      body: capturePopupBodyOverride(current.body)
     };
+  }
+
+  /** Keeps explicit Popover labels and drops generated references to replaced sections. */
+  function getPanelLabel(customBody: boolean, hasHeading: boolean) {
+    if (ariaLabel || customBody && isPopconfirm) {
+      return undefined;
+    }
+
+    return ariaLabelledby ?? (hasHeading && !customBody ? titleId : undefined);
+  }
+
+  /** Uses the confirmation description only while its own section is rendered. */
+  function getPanelDescription(customBody: boolean) {
+    return customBody && isPopconfirm ? undefined : ariaDescribedby;
   }
 
   function settleVisibility(next: boolean) {
@@ -373,6 +463,7 @@
 
   onMount(() => {
     mounted = true;
+    const disconnectOwner = popconfirm?.registerOwnerUpdate(portal.notifyOwner);
     ref = {
       get nativeElement() { return active ? anchor : undefined; },
       get popupElement() { return active ? activePopup : undefined; },
@@ -384,7 +475,10 @@
       })
     };
 
-    return () => { ref = undefined; };
+    return () => {
+      disconnectOwner?.();
+      ref = undefined;
+    };
   });
 
   $effect(() => {
@@ -485,11 +579,17 @@
     }
 
     // Updates position without hiding and showing the surface again, preserving input and focus.
+    const view = surface.ownerDocument.defaultView;
+    const portalFit = view && createPopupPortalFit(surface, view);
     const disconnect = untrack(() => connectPopup(surface, source, {
       trigger: host,
       get interactive() { return visible; },
+      stretch,
       pauseAlignment: () => motion.pauseAlignment,
-      get outsideEvents() { return actionOverrides ? 'mouse' : undefined; },
+      get outsideEvents() { return props.mask ? 'mouse' : outsideEvents; },
+      get outsidePointerPress() { return props.mask ? undefined : isNativeOutsidePress; },
+      get mask() { return props.mask; },
+      get maskClosable() { return props.maskClosable; },
       get placement() {
         return placement;
       },
@@ -502,7 +602,8 @@
         return sourcePlacement
           ? getTooltipPlacementConfig(arrowConfig, designTokens.state.token) : undefined;
       },
-      get sourceAlign() { return customPosition ? props.align ?? {} : undefined; },
+      get placementName() { return popupAlignment.placementName; },
+      get sourceAlign() { return customPosition ? popupAlignment.align ?? {} : undefined; },
       get builtinPlacements() { return props.builtinPlacements; },
       get onAlign() {
         return customPosition ? (position: TooltipPosition) => {
@@ -510,16 +611,23 @@
           props.onPopupAlign?.(surface, position.sourceAlign ?? {});
         } : undefined;
       },
-      maxWidth: '100vw',
+      get maxWidth() { return stretch.hasAuthorMaxWidth ? false : '100vw'; },
       gap: () => untrack(() => designTokens.enabled || isTooltipCorner(placement) || sourcePlacement
         ? (arrowConfig.show ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
       preserveFocus: false,
       isRelatedTarget: target => isPopupFocusWithin(surface, target),
-      portalAlignment: { getTarget: portal.getTarget, getAuthoredStyle: () => rootStyle },
+      portalAlignment: {
+        getTarget: portal.getTarget,
+        getAuthoredStyle: () => rootStyle,
+        get fitPopup() { return stretch.fitsPortal ? portalFit ?? undefined : undefined; }
+      },
       applyPosition: popupStyle.position,
-      onPlacement: (next) => {
+      onPlacement: (next, position) => {
         actualPlacement = next;
+        alignmentClass.update(position.sourceAlign ?? {
+          ...positionPlacements[placement], points: positionPlacements[next]?.points
+        });
       },
       onDismiss: dismiss,
       onVisibilityChange: (next) => {
@@ -597,6 +705,19 @@
         ));
   }
 
+  /** Применяет запрос к привязке и учитывает изменения хоста в уже подготовленной панели. */
+  function publishOpen(next: boolean) {
+    const notifyOpen = onOpenChange;
+
+    function publish() {
+      openState.setLocal(next);
+      open = next;
+      notifyOpen?.(next);
+    }
+
+    portal.notifyOwner(publish, next && !grouped);
+  }
+
   function request(next: boolean, delay = 0) {
     cancelPending();
     const target = anchor;
@@ -606,8 +727,7 @@
     function apply() {
       pending = undefined;
       if (!active
-        || next
-        && !available
+        || !sectionsAvailable && (next || hasBodyOverride)
         || !target?.isConnected
         || target !== anchor
         || !independentActions && !actionOverrides && next
@@ -616,10 +736,7 @@
       }
 
       if (next !== rawOpen) {
-        const notifyOpen = onOpenChange;
-        uncontrolledOpen = next;
-        open = next;
-        notifyOpen?.(next);
+        publishOpen(next);
       }
 
       // The binding or notification can remove the trigger and its surface.
@@ -748,7 +865,7 @@
 
   function showByClick(event?: MouseEvent) {
     if (event) anchorPoint = getPopupEventPoint(event);
-    clicked = true;
+    clicked = !directAction;
     dismissed = false;
     focusOnShow = !sourceTrigger;
     request(true);
@@ -766,7 +883,7 @@
     }
     else {
       anchorPoint = getPopupEventPoint(event);
-      clicked = true;
+      clicked = !directAction;
       dismissed = false;
       request(true);
     }
@@ -838,7 +955,8 @@
         return;
       }
 
-      if (actionOverrides || sourceTrigger && !supports('focus')) {
+      // Route click dismissal through the mask gate even when the press moves focus.
+      if (actionOverrides || (props.mask || sourceTrigger) && !supports('focus')) {
         return;
       }
 
@@ -849,7 +967,11 @@
     }
     // On remove(), the browser fires blur before detaching the DOM and before Svelte cleanup.
     if (event.relatedTarget === null) {
-      queueMicrotask(closeIfOutside);
+      const previousHost = activePopup?.parentNode;
+      queueMicrotask(() => {
+        // A detached host can blur the field while the panel moves to its replacement.
+        if (previousHost?.isConnected !== false) closeIfOutside();
+      });
     }
     else {
       closeIfOutside();
@@ -857,8 +979,8 @@
   }
 
   function dismiss(reason: 'escape' | 'outside' | 'trigger') {
-    if (reason === 'outside' && actionOverrides && !actions.hide.has('click')
-      && !actions.hide.has('contextMenu') && !actions.hide.has('touch')) {
+    if (reason === 'outside'
+      && !canDismissTooltipOnOutsidePress(actions.hide, props.mask || actionOverrides)) {
       return;
     }
 
@@ -927,18 +1049,29 @@
 
 {#snippet sharedBody()}{@render popupSections(payload)}{/snippet}
 
-{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`popover-prefix:${prefix}`} />{/if}<span bind:this={host} role="presentation" class={['ant-popover-trigger', className]} {style} onpointerenter={handleEnter} onpointerleave={handleLeave} onfocusin={handleFocus} onfocusout={handleBlur} onclick={handleClick} oncontextmenu={handleContextMenu} ontouchstart={handleTouchStart}>{@render children()}</span>
-{#if !grouped}<PopupContentContext>
+{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`popover-prefix:${prefix}`} />{/if}<span
+  bind:this={host} role="presentation" class={['ant-popover-trigger', className]} {style}
+  onpointerenter={handleEnter} onpointerleave={handleLeave}
+  onmouseover={triggerEvents.deliver} onmouseout={triggerEvents.deliver}
+  onmousedown={triggerEvents.deliver} onfocusin={triggerFocus} onfocusout={triggerBlur}
+  onclick={triggerClick} oncontextmenu={triggerContextMenu} ontouchstart={triggerTouch}
+>{@render children()}</span>
+{#if !grouped}
+{#if props.mask && renderContent}
+  <PopupMask open={visible} {prefix} {popup} container={portal.getTarget()} zIndex={layer.zIndex}
+    {forceRender} motion={props.maskMotion} motionEnabled={designTokens.state.token.motion} />
+{/if}<PopupContentContext>
 <!-- svelte-ignore a11y_click_events_have_key_events (The root receives bubbled clicks from accessible controls.) -->
-<div bind:this={popup} {id} role="dialog" popover="manual" hidden tabindex="-1" dir={config.direction}
+<div {...popupPortalAttributes} bind:this={popup} {id} role="dialog" popover="manual"
+  hidden tabindex="-1" dir={config.direction}
   inert={motion.leaving || undefined}
   data-ant-popover="" data-ant-custom-prefix={prefix !== 'ant-popover' || undefined}
   data-ant-placement={classPlacement} data-ant-overlay-motion={motion.zoom}
-  aria-label={ariaLabel} aria-labelledby={!ariaLabel
-    ? ariaLabelledby ?? (rendered.hasTitle ? titleId : undefined)
-    : undefined} aria-describedby={ariaDescribedby} aria-busy={ariaBusy} class={[
+  aria-label={ariaLabel} aria-labelledby={getPanelLabel(Boolean(rendered.body), rendered.hasTitle)}
+  aria-describedby={getPanelDescription(Boolean(rendered.body))} aria-busy={ariaBusy} class={[
         rootClasses,
         classPlacement && `${prefix}-placement-${classPlacement}`,
+        alignmentClass.className,
         motion.className
       ]} style={initialStyle}
     {@attach popupStyle.attach} {@attach portal}
@@ -951,15 +1084,17 @@
         handlePopupHover(false);
       }
     }} onfocusin={handlePopupFocus}
-    onfocusout={handlePopupBlur} onclick={popconfirm?.onPopupClick ?? props.onPopupClick}
+    onfocusout={handlePopupBlur} onclick={notifyPopupClick}
     onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined}
     aria-hidden="true"></div>{/if}
-  <div data-ant-popover-container="" class={rendered.containerClasses}
+  {#if rendered.body}{#if bodyOverride.ready && renderContent}
+    <RenderContent value={rendered.body.content} />
+  {/if}{:else}<div data-ant-popover-container="" class={rendered.containerClasses}
     data-ant-overlay-color={rendered.customColor || undefined}
     style={initialContainerStyle} {@attach containerStyle}>
     {#if renderContent}{@render popupSections(rendered)}{/if}
-  </div>
+  </div>{/if}
 </div>
 </PopupContentContext>{/if}

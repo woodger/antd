@@ -68,10 +68,41 @@ fallback to the initial `defaultOpen`.
 button, hover, Escape, Tab, and outside click pass
 `source: 'trigger'`. A request uses the listener current when it
 is issued, including when a `bind:open` setter replaces that listener
-or removes Dropdown. A delayed hover reads the listener when its
-timer runs. Owner-driven `open` and closing due to `disabled` do not
-call the callback. One Escape press sends one close request, even
-when the owner rejects it.
+or removes Dropdown. A delayed hover, focus, or blur reads the listener
+when its timer runs. Owner-driven `open` and closing due to `disabled`
+do not call the callback. One Escape press sends one close request,
+even when the owner rejects it.
+
+`afterOpenChange(open)` runs when the popup has settled after its
+opening or closing motion, including owner-driven changes to `open`.
+The callback uses the current listener. A rejected request, an
+initially closed popup, and an interrupted motion that never settles
+produce no completion for that state.
+
+When the closing callback runs, the native popup is already hidden
+and its content is still mounted. `destroyOnHidden` removes it after
+the callback returns unless `forceRender` keeps it mounted.
+[React lifecycle measurements](../../../tests/browser/fixtures/ant-design-dropdown-open-completion-reference.json) ·
+[Browser comparison](../../../tests/browser/dropdown/dropdown-open-completion.spec.ts)
+
+`onClick` and the other native trigger callbacks use the authored trigger
+as `currentTarget`. Dropdown handles context-menu opening during capture.
+Its `onContextMenu` listener runs in the bubble phase after the child.
+[Trigger event rules](tooltip.md#trigger-events)
+
+`onOverlayClick(event)` receives the native `MouseEvent` after the
+content handles the click. `preventDefault()` remains visible to the
+listener. `stopPropagation()` prevents delivery to enclosing overlays.
+The click keeps the listener captured before the content runs, including
+when a command replaces that listener or removes Dropdown.
+
+Owned popups can deliver clicks from a separate portal. The event's
+`currentTarget` is the native surface where it bubbles. For example,
+a Select list in a separate portal delivers its click with the list's
+popup as `currentTarget`. Passive content clicks leave visibility
+under the existing owner and trigger rules.
+[React click measurements](../../../tests/browser/fixtures/ant-design-dropdown-overlay-click-reference.json) ·
+[Browser comparison](../../../tests/browser/dropdown/dropdown-overlay-click.spec.ts)
 
 On command selection, Dropdown reads `menu.selectable` and
 `menu.multiple` after `menu.onClick`. When both are true, it keeps
@@ -92,17 +123,41 @@ The owner handles asynchronous operations and errors.
 `trigger` accepts `'hover'`, `'click'`, `'contextMenu'`, or an array
 of these, defaulting to `['hover']`. An empty array leaves opening to
 the owner. `mouseEnterDelay` defaults to 0.15 seconds and
-`mouseLeaveDelay` to 0.1 seconds. Pointer leave requests closing with
-`hover` and no `contextMenu`. A pending trigger request compares its
-target with the current `open` at the deadline and uses the current
-`onOpenChange`.
+`mouseLeaveDelay` to 0.1 seconds. With the default action lists,
+`hover` closes on pointer leave and `contextMenu` switches the closing
+action to `click`. A pending trigger request compares its target with
+the current `open` at the deadline.
 [Delayed trigger comparison](../../../tests/browser/popup/overlay-delay-owner.spec.ts)
+
+`showAction` and `hideAction` replace the opening and closing actions
+independently. Each list accepts `hover`, `click`, `contextMenu`, and
+`focus`. An empty list disables that side's trigger actions. Escape
+and Tab use the menu's keyboard handling. A `hover` action also handles
+touch on a side that has no `click` action.
+
+`focusDelay` and `blurDelay` set the focus opening and closing delays
+in seconds, with a default of zero. A focus closing action starts when
+focus leaves the trigger, including a move into the popup. If focus is
+inside the popup when it closes, Dropdown returns it to the trigger.
+[React measurements](../../../tests/browser/fixtures/ant-design-dropdown-trigger-actions-reference.json) ·
+[Browser comparison](../../../tests/browser/dropdown/dropdown-trigger-actions.spec.ts)
 
 With `trigger="hover"`, tapping the trigger requests the opposite of
 its current visibility once, on `touchstart`. An owner can decline
 either request. A tap inside an owned child popup follows the same
 dismissal rules as a tap inside the panel. Mouse hover uses the
 configured delays.
+
+The click, context-menu, and hover closing actions handle outside `mousedown`
+and `contextmenu`. A canceled touch leaves the menu open. With `trigger=[]`
+and no closing override, or with `hideAction=[]`, an outside press can move
+focus while the menu stays open. Escape and Tab remain available. Native range
+sliders and neighboring Tooltip panels may consume `mousedown`. A mouse press
+or a completed touch click on those surfaces still reaches the outside handler.
+A range thumb can claim focus before a touch is canceled. Moving focus into the
+range during that gesture leaves the menu open. A right click can report both
+mouse and context-menu requests if the owner keeps the menu open.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
 
 An owned popup, such as a Select list opened from `popupRender`,
 belongs to Dropdown's hover and click area even in a separate portal.
@@ -111,15 +166,25 @@ owned popups. This also works when both surfaces share a shadow root.
 Returning from the child portal to the trigger applies the leave request
 before trigger entry. A zero leave delay requests closing immediately.
 If the owner closes the popup, trigger entry can reopen it after
-`mouseEnterDelay`. Trigger entry cancels a pending delayed close.
+`mouseEnterDelay`. Trigger entry with a hover opening action replaces
+a pending delayed close.
 [Portal interaction reference](../../../tests/browser/fixtures/ant-design-dropdown-owned-popup-reference.json)
 
+When hover is an opening action, returning to an open menu's trigger resolves
+the container again. The first opening also sees a host mounted or replaced by
+the trigger's hover or context-menu handler.
+[Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts)
+
 `contextMenu` opens the menu on right-click or a keyboard context
-menu event. Repeating it moves the open panel to the new point.
-An ordinary trigger click, scrolling the trigger's or panel's
-container, and window resize request closing. The internal list
-can scroll while open. When combined with `hover`, a scheduled
-open still runs after the pointer leaves.
+menu event. Repeating an opening gesture resolves the container again,
+including at the same coordinates and with `alignPoint={false}`.
+A point-positioned panel follows the new point. `onOpenChange` reports
+the initial opening. If the trigger handler replaces the container,
+the open panel carries its draft and text selection. Removing its former
+host releases focus, as in React. The default closing action is `click`.
+With `contextMenu` in both action lists, a right-click toggles visibility.
+With `hover` and `contextMenu` in `trigger`, a scheduled hover open
+can finish after the pointer leaves.
 
 Hover leaves current focus in place by default. `autoFocus` also
 moves it into the menu on hover, context menu, and owner-driven
@@ -204,10 +269,20 @@ points, offsets, and overflow rules for the selected placement.
 `autoAdjustOverflow` defaults to `true`. An object configures
 each axis. `false` disables flipping and shifting.
 
-A panel anchored to an element has a minimum width based on
-the trigger width. In `contextMenu` mode, width depends on
-content and available container space. Set a minimum through
-`styles.root`. `arrow` defaults to `false`.
+`alignPoint` uses the pointer coordinates when available and defaults
+to `true` for `contextMenu`. With click or context-menu closing, a
+point-positioned popup closes on window resize or when an ancestor of the
+trigger or popup scrolls. This includes its current host in a shadow root.
+The menu list can scroll while open. `minOverlayWidthMatchTrigger`
+sets the trigger width as the panel's minimum and defaults to
+`true` for element alignment. An explicitly supplied `undefined`
+disables either option. `styles.root` can set a custom minimum.
+`onPopupAlign(popup, align)` receives the panel and resolved points
+and offsets before the position is applied.
+[React measurements](../../../tests/browser/fixtures/ant-design-dropdown-anchor-options-reference.json) ·
+[Browser tests](../../../tests/browser/dropdown/dropdown-anchor-options.spec.ts)
+
+`arrow` defaults to `false`.
 `arrow={{ pointAtCenter: true }}` enables the arrow and points it
 at the element center or the specified coordinate. Long lists
 scroll. The surface uses a native popover, preserves theme
@@ -218,7 +293,30 @@ explicitly. [Nested popup layers](../theme-context.md#layering-nested-panels)
 `getPopupContainer` uses the local function or ConfigProvider
 fallback. `undefined` inherits the provider. It is called after
 the first opening or when preparing the hidden panel via
-`forceRender`.
+`forceRender`. A host can mount with the first opening, before or
+after the trigger in the template. Authored `popupRender` attachments see
+the custom host on first mount, including during `forceRender`, when the
+getter can return that host from the committed DOM. Prop updates such as
+replacing `menu.items` also resolve the container again.
+[Authored mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts)
+
+A visibility request can resolve a new host while the controlled
+`open` value stays the same. This includes a rejected opening request
+when `forceRender` has prepared the panel. A repeated request follows a
+host mounted or replaced by its callbacks. Dropdown also resolves hosts
+after clicks on its content or menu. Keyboard activation picks up changes
+made by the command's handlers. A host change from a handler still takes
+effect when `preventDefault` cancels the remaining command.
+
+The live menu keeps its rows and selection when it moves. Focus stays
+in the menu if its previous host remains mounted. React 6.6.8 remounts
+the menu on a host change and restores its initial uncontrolled selection.
+[Command and container comparison](../../../tests/reference/ant-design-dropdown-command-container-observation.json)
+
+When the same host getter resolves a new container during a visibility
+request, the native panel preserves its draft through the move and through
+the next opening. The captured React frames remount it when the host changes.
+[Visibility and popup click comparison](../../../tests/reference/ant-design-dropdown-visibility-host-observation.json)
 
 Placement uses clipping boundaries along the portal's DOM ancestry.
 The portal's CSS containing block determines the space available
@@ -226,25 +324,29 @@ to the menu, including wrapped items, trigger-width stretching, and
 relative sizes supplied through `styles.root`. Scale, zoom, rotation,
 and perspective carry through to the open panel and its built-in
 slides. On scroll, an element-anchored panel follows its trigger
-with its content and focus intact. A context menu closes as its
-container scrolls. An enabled custom `transitionName` controls
+with its content and focus intact. An enabled custom `transitionName` controls
 the live transform through native viewport positioning.
 [Portal geometry measurements](../../../tests/reference/ant-design-dropdown-portal-geometry-reference.json)
 
 ### Panel content and lifecycle
 
-`popupRender` takes a Snippet with an optional `origin` argument.
-To keep the built-in menu in custom markup, call
-`{@render origin?.()}`. When `menu.items` is supplied, including
-an empty array, `origin` contains the menu. A custom panel can
-omit `menu`. A `Menu` added through the Snippet uses the Dropdown
+`popupRender` accepts a Snippet or an object with a `render(origin)`
+method. Both receive an optional `origin` Snippet. Keep the built-in
+menu by rendering `{@render origin?.()}` in a Snippet or including
+`origin` in the method's result. The result can contain nested arrays,
+Snippets, scalars, or empty content. When `menu.items` is supplied,
+including an empty array, `origin` contains the menu. A custom panel
+can omit `menu`. Adding or removing `menu.items` while the panel is
+open updates `origin`. Controls that the renderer keeps mounted
+retain their draft and focus across the update.
+A `Menu` added through `popupRender` uses the Dropdown
 prefix and `ConfigProvider.menu` settings. Dropdown's item slots
 apply to the built-in menu. Panel controls receive the
 `Form.Item` status and icon and keep their own values and field
 names.
 
 With custom content, a click leaves focus on the trigger when
-`autoFocus` is off. `autoFocus` focuses the Snippet's single
+`autoFocus` is off. `autoFocus` focuses a single
 focusable root or Menu. Arrow keys on the trigger move focus to
 the menu or a panel element. The trigger points to the panel as
 a dialog using `aria-haspopup` and `aria-controls`.
@@ -255,17 +357,42 @@ content after the exit animation. `forceRender` mounts the hidden
 panel ahead of time on the client and keeps it on close, even
 with `destroyOnHidden`. Removing `forceRender` before first opening
 removes the prepared panel. Enabling `destroyOnHidden` on an
-already closed panel also removes its content. Captures from
-a mounted Snippet remain reactive while closed. Replacing the
-Snippet takes effect on the next open. A built-in menu without
-lifecycle settings keeps its existing hidden SSR shell.
+already closed panel also removes its content. A built-in menu without
+lifecycle settings keeps its hidden SSR shell.
 
-The panel defaults to a slide animation based on the actual
-opening side. `transitionName` sets the base name for custom
-`*-appear`, `*-enter`, `*-leave`, and `*-active` CSS classes. An empty
-string disables the transition. The `theme.token.motion` and system
-reduced-motion settings apply. Closing removes the panel from
-focus and interaction.
+By default, a retained panel keeps the last renderer, produced values,
+and menu items while closed. Changing `fresh` to `true` refreshes its
+content while it is hidden, including when `forceRender` prepared it.
+Changing `fresh` back to `false` holds the latest content until the next
+open. Captures inside mounted Svelte Snippets are reactive.
+[Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json) ·
+[Optional menu comparison](../../../tests/reference/ant-design-breadcrumb-menu-options-reference.json) ·
+[Cache and mounting comparison](../../../tests/browser/fixtures/ant-design-popup-content-cache-reference.json)
+
+`mask` adds a sibling with the default class `ant-dropdown-mask` in the
+popup container. `maskClosable={false}` keeps an outside press or context
+menu from closing it. `maskMotion` configures the mask's CSS motion.
+[Popup mask rules](tooltip.md#popup-mask)
+
+`getPopupClassNameFromAlign` adds classes based on the popup's resolved
+placement, including overflow flips. [Alignment classes](tooltip.md#classes-from-alignment)
+
+The panel defaults to a slide animation based on the actual opening side.
+`transitionName` sets the base name for the appear, enter, and leave CSS
+classes. A nonempty `animation` takes precedence and appends its value to
+the resolved Dropdown prefix. For example, `prefixCls="project-dropdown"`
+with `animation="pulse"` uses `project-dropdown-pulse-appear-active`
+for the active appear phase. Supply the CSS for custom phase names.
+An empty `animation` uses `transitionName` or the standard slide when
+`transitionName` is omitted. An empty `transitionName` disables motion
+with an empty or omitted `animation`.
+
+Theme motion and reduced motion settings apply. Closing removes the panel
+from focus and interaction. Changing the animation or local prefix while
+open keeps the editor and applies the new name to subsequent phases.
+`column.filterDropdownProps` forwards the same settings.
+[React comparison](../../../tests/browser/fixtures/ant-design-dropdown-animation-reference.json) ·
+[Browser and hydration checks](../../../tests/browser/dropdown/dropdown-animation.spec.ts)
 
 The following references use Ant Design 6.6.8.
 [Upstream content scenarios](../../../tests/browser/fixtures/ant-design-dropdown-lifecycle-reference.json) ·
@@ -287,7 +414,8 @@ are preserved.
 
 The context menu and placement measurements cover panel and
 arrow geometry, event order, RTL, delays, and dismissal.
-[Context menu measurements](../../../tests/browser/fixtures/ant-design-dropdown-context-reference.json) · [Placement measurements](../../../tests/browser/fixtures/ant-design-dropdown-placement-reference.json)
+[Context menu measurements](../../../tests/browser/fixtures/ant-design-dropdown-context-reference.json) ·
+[Placement measurements](../../../tests/browser/fixtures/ant-design-dropdown-placement-reference.json)
 
 Interaction comparisons also cover touch, delayed hover, menu
 scroll, and autofocus. [Interaction comparison](../../../tests/browser/fixtures/ant-design-dropdown-interactions-reference.json)

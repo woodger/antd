@@ -26,19 +26,23 @@
     return untrack(() => context?.register(link, offset));
   });
   function click(event: MouseEvent) {
-    context?.click(event, href, title, targetOffset);
+    // Selection callbacks can synchronously retarget this link before the history write.
+    const destination = href;
+    const replaceEntry = replace;
+
+    context?.click(event, destination, title, targetOffset);
     if (event.defaultPrevented) {
       return;
     }
-    if (href.startsWith('http://') || href.startsWith('https://')) {
-      if (replace) {
+    if (destination.startsWith('http://') || destination.startsWith('https://')) {
+      if (replaceEntry) {
         event.preventDefault();
-        window.location.replace(href);
+        window.location.replace(destination);
       }
       return;
     }
     event.preventDefault();
-    window.history[replace ? 'replaceState' : 'pushState'](null, '', href);
+    window.history[replaceEntry ? 'replaceState' : 'pushState'](null, '', destination);
   }
 </script>
 

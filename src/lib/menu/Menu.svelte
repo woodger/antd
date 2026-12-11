@@ -14,7 +14,7 @@
   } from './menu.engine';
   import type { MenuEntry } from './menu.engine';
   import type { MenuProps, MenuClickInfo } from './menu.types';
-  import { provideMenu, type MenuBranchHover } from './menu-context';
+  import { provideMenu, type MenuBranchHandlers } from './menu-context';
   import { takeDropdownMenu } from '../dropdown/dropdown-menu-context';
   import { getDropdownPrefixCss } from '../dropdown/dropdown-prefix.engine';
   import { isDropdownMenuKey } from '../dropdown/dropdown.engine';
@@ -28,10 +28,12 @@
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getMenuMotionCss, getMenuPrefixCss } from './menu-prefix.engine';
+  import { createMenuPopupItemHover } from './menu-event.dom';
   import { menuSemantics } from './menu-semantic.engine';
   import { buildMenuMore, getMenuMoreKey } from './menu-overflow.engine';
   import { connectMenuOverflow, type MenuOverflowLayout } from './menu-overflow.dom';
   import { getPopupActiveElement } from '../popup/popup.dom';
+  import { isNativeOutsidePress, watchPopupOutsidePress } from '../popup/popup-press.dom';
 
   let { nativeElement = $bindable(), ...menuProps }: MenuProps = $props();
   let {
@@ -129,6 +131,7 @@
   let opened = $state.raw<string[]>(untrack(() => [...openKeys ?? defaultOpenKeys]));
   let actualSelected = $derived(selectedKeys ?? selected);
   let actualOpen = $derived(openKeys ?? opened);
+  const hasOpenSubmenus = $derived(actualOpen.length > 0);
   const requestedCollapse = $derived(resolvedMode !== 'horizontal' && (resolvedCollapse ?? false));
   const requestedMode = $derived(requestedCollapse ? 'vertical' : resolvedMode);
   let collapsed = $state(untrack(() => requestedCollapse));
@@ -180,12 +183,17 @@
   let mounted = $state(false);
   let reducedMotion = $state(false);
   const elements = new Map<string, HTMLElement>();
-  const hoverHandlers = new Map<string, MenuBranchHover>();
+  const branchHandlers = new Map<string, MenuBranchHandlers>();
+  const popupDismissals = new Set<{ batch: number; depth: number; dismiss: (target: Node) => void }>();
+  let popupBatch = 0;
+  let popupBatchPending = false;
+  const popupItemHover = createMenuPopupItemHover();
   const handledKeys = new WeakSet<KeyboardEvent>();
   let keyboardFocusFrame: number | undefined;
   let keyboardFocusRevision = 0;
   let previousKeys = untrack(() => ({ selectedKeys, openKeys }));
   let inlineCache = untrack(() => [...actualOpen]);
+  let previousDisabledOverflow = untrack(() => disabledOverflow);
   let overflowRevision = 0;
 
   onMount(() => { mounted = true; });
@@ -213,7 +221,9 @@
     destroyed = true;
     overflowRevision++;
     cancelKeyboardFocus();
-    hoverHandlers.clear();
+    branchHandlers.clear();
+    popupDismissals.clear();
+    popupItemHover.clear();
   });
 
   $effect(() => {
@@ -245,6 +255,33 @@
     }
   });
 
+  $effect(() => {
+    const view = rootElement?.ownerDocument.defaultView;
+    if (!view || !hasOpenSubmenus || actualMode === 'inline' || dropdown && !dropdown.visible) {
+      return;
+    }
+
+    const press = watchPopupOutsidePress(view, {
+      outsideEvents: 'mouse', outsidePointerPress: isNativeOutsidePress
+    }, () => hasOpenSubmenus, dismissPopupBranches, { afterOwner: true });
+    return press.disconnect;
+  });
+
+  $effect.pre(() => {
+    const next = disabledOverflow;
+    if (next === previousDisabledOverflow) {
+      return;
+    }
+
+    previousDisabledOverflow = next;
+    untrack(() => {
+      // Read focus while the old row and overflow popup still own their elements.
+      if (actualMode === 'horizontal') {
+        scheduleOverflowFocus(focusedEntry());
+      }
+    });
+  });
+
   function focusedEntry() {
     for (const [key, element] of elements) {
       const target = getPopupActiveElement(element);
@@ -261,15 +298,23 @@
     }
 
     const focused = focusedEntry();
-    const revision = ++overflowRevision;
     overflowLayout = next;
-    if (focused) {
-      void tick().then(() => {
-        if (revision === overflowRevision && responsive) {
-          restoreOverflowFocus(focused);
-        }
-      });
+    scheduleOverflowFocus(focused);
+  }
+
+  function scheduleOverflowFocus(focused: ReturnType<typeof focusedEntry>) {
+    const revision = ++overflowRevision;
+    if (!focused) {
+      return;
     }
+
+    const wasResponsive = responsive;
+    void tick().then(() => {
+      if (revision === overflowRevision && responsive === wasResponsive
+        && actualMode === 'horizontal') {
+        restoreOverflowFocus(focused);
+      }
+    });
   }
 
   function restoreOverflowFocus(focused: NonNullable<ReturnType<typeof focusedEntry>>) {
@@ -351,16 +396,42 @@
     };
   }
 
-  function registerHover(key: string, handler: MenuBranchHover) {
-    hoverHandlers.set(key, handler);
+  function registerBranch(key: string, handler: MenuBranchHandlers) {
+    branchHandlers.set(key, handler);
     return () => {
-      if (hoverHandlers.get(key) === handler) hoverHandlers.delete(key);
+      if (branchHandlers.get(key) === handler) branchHandlers.delete(key);
     };
   }
 
-  function hover(entry: MenuEntry, open: boolean) {
+  function registerPopupDismissal(depth: number, dismiss: (target: Node) => void) {
+    const branch = { batch: popupBatch, depth, dismiss };
+    popupDismissals.add(branch);
+
+    // Popups mounted together follow Trigger's order: first-level surfaces before descendants.
+    if (!popupBatchPending) {
+      popupBatchPending = true;
+      queueMicrotask(() => {
+        popupBatch += 1;
+        popupBatchPending = false;
+      });
+    }
+
+    return () => { popupDismissals.delete(branch); };
+  }
+
+  function dismissPopupBranches(target: EventTarget | null) {
+    if (!(target instanceof Node)) return;
+
+    const branches = Array.from(popupDismissals);
+    branches.sort((first, second) => first.batch - second.batch || first.depth - second.depth);
+    for (const branch of branches) {
+      if (popupDismissals.has(branch)) branch.dismiss(target);
+    }
+  }
+
+  function hover(entry: MenuEntry, open: boolean, related: Node | null) {
     for (let current: MenuEntry | undefined = entry; current; current = current.parent) {
-      hoverHandlers.get(current.key)?.schedule(open);
+      branchHandlers.get(current.key)?.schedule(open, related);
     }
   }
 
@@ -371,14 +442,23 @@
     const path = entering ? entry.path : [...entry.path].reverse();
 
     for (const key of path) {
-      hoverHandlers.get(key)?.notify(event, entering, surface);
+      branchHandlers.get(key)?.notify(event, entering, surface);
     }
   }
 
   function setOpen(entry: MenuEntry, next: boolean) {
     if (destroyed) return;
 
+    const branch = branchHandlers.get(entry.key);
     requestSubmenu(entry, next, submenuState);
+    if (branch && branchHandlers.get(entry.key) === branch) branch.refreshContainer();
+  }
+
+  /** Перепроверяет хосты смонтированных веток после обновления владельца из обработчика. */
+  function refreshSubmenuContainers() {
+    if (destroyed) return;
+
+    for (const branch of branchHandlers.values()) branch.refreshAfterOwnerUpdate();
   }
 
   function requestSubmenu(entry: MenuEntry, next: boolean, state: typeof submenuState) {
@@ -389,7 +469,10 @@
     }
 
     if (!destroyed) opened = keys;
-    onOpenChange?.(keys);
+    if (onOpenChange) {
+      onOpenChange(keys);
+      refreshSubmenuContainers();
+    }
   }
 
   function click(entry: MenuEntry, event: MouseEvent | KeyboardEvent) {
@@ -405,16 +488,30 @@
       domEvent: event,
       itemData
     };
-    item.onClick?.(info);
-    for (let parent = entry.parent; parent; parent = parent.parent) {
+    if (dropdown) {
+      dropdown.runCommand(event, dispatch);
+    }
+    else {
+      dispatch();
+    }
+
+    function dispatch() {
+      dispatchCallbacks();
+      refreshSubmenuContainers();
+    }
+
+    function dispatchCallbacks() {
+      item.onClick?.(info);
+      for (let parent = entry.parent; parent; parent = parent.parent) {
+        if (dropdown && event.defaultPrevented) return;
+
+        const branch = currentCommandBranch(parent);
+        menuSubMenu(branch).onClick?.(info);
+      }
       if (dropdown && event.defaultPrevented) return;
 
-      const branch = currentCommandBranch(parent);
-      menuSubMenu(branch).onClick?.(info);
+      completeCommand(entry.key, info, event);
     }
-    if (dropdown && event.defaultPrevented) return;
-
-    completeCommand(entry.key, info, event);
   }
 
   function currentCommandState() {
@@ -443,7 +540,7 @@
     onClick?.(info);
     if (dropdown && event.defaultPrevented) return;
 
-    dropdown?.command();
+    dropdown?.closeCommand();
     if (previousSelection !== undefined) {
       const next = menuSelection(previousSelection, key, multiple);
       if (!destroyed) selected = next.keys;
@@ -473,7 +570,10 @@
     const next = toggles && !actualOpen.includes(entry.key);
     // rc-trigger requests popup visibility before forwarding the title click.
     if (!inline && toggles) setOpen(entry, next);
-    submenu.onTitleClick?.({ key: entry.key, domEvent: event });
+    if (submenu.onTitleClick) {
+      submenu.onTitleClick({ key: entry.key, domEvent: event });
+      refreshSubmenuContainers();
+    }
     if (inline) {
       // The title click fixes the toggle direction. The request uses the owner's current keys.
       const state = destroyed ? committedCommand.submenu : submenuState;
@@ -693,7 +793,9 @@
     get builtinPlacements() { return builtinPlacements; },
     get motion() { return mounted ? motion : undefined; },
     get motionReady() { return mounted; },
-    get motionEnabled() { return mounted && tokens.token.motion && !reducedMotion; },
+    get motionEnabled() {
+      return mounted && tokens.token.motion !== false && !reducedMotion;
+    },
     locked: false,
     exiting: false,
     get mode() {
@@ -748,7 +850,11 @@
     },
     id,
     register,
-    registerHover,
+    registerBranch,
+    registerPopupDismissal,
+    refreshSubmenuContainers,
+    shouldNotifyItemEnter: (key, event) =>
+      !popupContainer || popupItemHover.shouldNotify(key, event),
     hover,
     notifyPopupHover,
     keydown,

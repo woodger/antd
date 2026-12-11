@@ -106,6 +106,7 @@ export function createSelectOverlayStyle(
   });
 
   return {
+    refresh: update,
     initialStyle() {
       if (!writer) {
         return read().text;

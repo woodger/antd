@@ -1,0 +1,301 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+    "source": "package/dist/antd.js",
+    "repeat": 2,
+    "viewport": {
+      "width": 960,
+      "height": 640
+    },
+    "locale": "en-US",
+    "timeZone": "UTC"
+  },
+  "profiles": {
+    "plain": [
+      {
+        "step": "initial",
+        "bounds": [
+          200,
+          64
+        ],
+        "layout": [
+          200,
+          64
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": [
+          [
+            200,
+            64
+          ]
+        ]
+      },
+      {
+        "step": "scale",
+        "bounds": [
+          300,
+          96
+        ],
+        "layout": [
+          200,
+          64
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": []
+      },
+      {
+        "step": "paint",
+        "bounds": [
+          300,
+          96
+        ],
+        "layout": [
+          200,
+          64
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": []
+      },
+      {
+        "step": "widen",
+        "bounds": [
+          360,
+          96
+        ],
+        "layout": [
+          240,
+          64
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": [
+          [
+            360,
+            96
+          ]
+        ]
+      },
+      {
+        "step": "unscale",
+        "bounds": [
+          240,
+          64
+        ],
+        "layout": [
+          240,
+          64
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": []
+      },
+      {
+        "step": "grow",
+        "bounds": [
+          240,
+          64
+        ],
+        "layout": [
+          240,
+          64
+        ],
+        "value": "First row\nSecond row\nThird row\nFourth row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": []
+      },
+      {
+        "step": "shrink",
+        "bounds": [
+          240,
+          64
+        ],
+        "layout": [
+          240,
+          64
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": []
+      },
+      {
+        "step": "toggle-autosize",
+        "bounds": [
+          240,
+          54
+        ],
+        "layout": [
+          240,
+          54
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": [
+          [
+            240,
+            54
+          ]
+        ]
+      }
+    ],
+    "autosize": [
+      {
+        "step": "initial",
+        "bounds": [
+          200,
+          54
+        ],
+        "layout": [
+          200,
+          54
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": [
+          [
+            200,
+            54
+          ]
+        ]
+      },
+      {
+        "step": "scale",
+        "bounds": [
+          300,
+          81
+        ],
+        "layout": [
+          200,
+          54
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": []
+      },
+      {
+        "step": "paint",
+        "bounds": [
+          300,
+          81
+        ],
+        "layout": [
+          200,
+          54
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": []
+      },
+      {
+        "step": "widen",
+        "bounds": [
+          360,
+          81
+        ],
+        "layout": [
+          240,
+          54
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": [
+          [
+            360,
+            81
+          ]
+        ]
+      },
+      {
+        "step": "unscale",
+        "bounds": [
+          240,
+          54
+        ],
+        "layout": [
+          240,
+          54
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": []
+      },
+      {
+        "step": "grow",
+        "bounds": [
+          240,
+          74
+        ],
+        "layout": [
+          240,
+          74
+        ],
+        "value": "First row\nSecond row\nThird row\nFourth row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": [
+          [
+            240,
+            74
+          ]
+        ]
+      },
+      {
+        "step": "shrink",
+        "bounds": [
+          240,
+          54
+        ],
+        "layout": [
+          240,
+          54
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": [
+          [
+            240,
+            54
+          ]
+        ]
+      },
+      {
+        "step": "toggle-autosize",
+        "bounds": [
+          240,
+          64
+        ],
+        "layout": [
+          240,
+          64
+        ],
+        "value": "One row",
+        "focused": true,
+        "sameEditor": true,
+        "resized": [
+          [
+            240,
+            64
+          ]
+        ]
+      }
+    ]
+  }
+}

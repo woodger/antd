@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, type ViteDevServer } from 'vite';
 import reference from '../../reference/ant-design-tag-producer-reference.json' with { type: 'json' };
-import type { renderTagProducer } from '../fixtures/tag-producer.server';
+import type { renderTagPlaceholder, renderTagProducer } from '../fixtures/tag-producer.server';
 import { expect, test } from '../test';
 import { observeTagProducer, tagProducerFamilies, tagProducerProfiles, type TagProducerFamily } from './tag-producer-driver';
 
@@ -24,7 +24,7 @@ function sourceCase(family: TagProducerFamily, profile: typeof tagProducerProfil
 }
 
 /** Loads the real package's server renderer without sharing Vite's live browser cache. */
-async function serverMarkup(family: TagProducerFamily) {
+async function serverMarkup(family: TagProducerFamily, renderer = 'renderTagProducer') {
   const cacheDir = await mkdtemp(join(tmpdir(), 'antd-tag-producer-'));
   let server: ViteDevServer | undefined;
   try {
@@ -37,7 +37,7 @@ async function serverMarkup(family: TagProducerFamily) {
     const fixtureUrl = new URL('../fixtures/tag-producer.server.ts', import.meta.url);
     const fixturePath = fileURLToPath(fixtureUrl);
     const fixture = await server.ssrLoadModule(fixturePath);
-    const render: typeof renderTagProducer = fixture.renderTagProducer;
+    const render: typeof renderTagProducer | typeof renderTagPlaceholder = fixture[renderer];
     return render(family);
   }
   finally {
@@ -102,6 +102,77 @@ for (const family of tagProducerFamilies) {
 
     await expect(buttons).toHaveCount(3);
     await expect.poll(() => summary.evaluate(node => Boolean(node.closest('[inert]')))).toBe(true);
+    await expect(editor).toBeFocused();
+  });
+
+  test(`${family} hydrates computed overflow and rebinds omitted labels after prop changes`, async ({ page }) => {
+    const markup = await serverMarkup(family, 'renderTagPlaceholder');
+    await page.goto(`${pagePath}?family=${family}&profile=placeholder&hydrate`);
+    const root = page.locator('#root');
+    await root.evaluate((target, { body, head }) => {
+      document.head.insertAdjacentHTML('beforeend', head);
+      target.innerHTML = body;
+    }, markup);
+    const editor = page.getByRole('combobox', { name: 'Computed placeholder' });
+    const summary = page.locator('[data-computed-placeholder]').locator('..');
+    const label = summary.locator('[data-omitted-authored]');
+    await expect(label).toHaveText('Authored beta');
+    const [beforeEditor, beforeLabel] = await Promise.all([editor.elementHandle(), label.elementHandle()]);
+    await editor.focus();
+
+    try {
+      await page.addScriptTag(clientModule);
+
+      await expect(root).toHaveAttribute('data-hydrated', 'true');
+      expect(await label.evaluate((node, before) => node === before, beforeLabel)).toBe(true);
+
+      const omitted = page.locator('#tag-placeholder-omitted');
+      const readValues = page.getByRole('button', { name: 'Read omitted values' });
+      await readValues.click();
+      const rootKey = family === 'cascader' ? 'group__RC_CASCADER_SPLIT__' : '';
+      await expect(omitted).toHaveText(JSON.stringify([rootKey + 'b', rootKey + 'c']));
+
+      await page.getByRole('button', { name: 'Replace labels' }).click();
+      await expect(label).toHaveText('Revised beta');
+
+      await page.getByRole('button', { name: 'Show all tags' }).click();
+      await expect(summary).toHaveCount(0);
+      await readValues.click();
+      await expect(omitted).toHaveText('[]');
+
+      await page.getByRole('button', { name: 'Hide all tags' }).click();
+      await expect(summary).toHaveText('Hidden: Alpha, Revised beta, Gamma');
+      await readValues.click();
+      await expect(omitted).toHaveText(JSON.stringify(['a', 'b', 'c'].map(value => rootKey + value)));
+      await expect(page.locator('#tag-placeholder-changes')).toHaveText('0');
+      await expect(editor).toBeFocused();
+      expect(await editor.evaluate((node, before) => node === before, beforeEditor)).toBe(true);
+    }
+    finally {
+      await Promise.all([beforeEditor.dispose(), beforeLabel.dispose()]);
+    }
+  });
+
+  test(`${family} supplies measured omitted values and recomputes when all tags fit`, async ({ page }) => {
+    await page.goto(`${pagePath}?family=${family}&profile=placeholder-responsive`);
+    await page.addScriptTag(clientModule);
+    const editor = page.getByRole('combobox', { name: 'Computed placeholder' });
+    const marker = page.locator('[data-computed-placeholder]');
+    await editor.focus();
+    await expect.poll(() => marker.evaluate(node => Boolean(node.closest('[inert]')))).toBe(false);
+    await page.getByRole('button', { name: 'Read omitted values' }).click();
+    const visibleCount = await page.locator('.placeholder-control button.ant-select-selection-item-remove')
+      .evaluateAll(nodes => nodes.filter(node => !node.closest('[inert]')).length);
+    expect(visibleCount).toBeLessThan(3);
+    const rootKey = family === 'cascader' ? 'group__RC_CASCADER_SPLIT__' : '';
+    const expectedOmitted = ['a', 'b', 'c'].slice(visibleCount).map(value => rootKey + value);
+    await expect(page.locator('#tag-placeholder-omitted')).toHaveText(JSON.stringify(expectedOmitted));
+
+    await page.getByRole('button', { name: 'Widen control' }).click();
+
+    await expect.poll(() => marker.evaluate(node => Boolean(node.closest('[inert]')))).toBe(true);
+    await page.getByRole('button', { name: 'Read omitted values' }).click();
+    await expect(page.locator('#tag-placeholder-omitted')).toHaveText('[]');
     await expect(editor).toBeFocused();
   });
 }

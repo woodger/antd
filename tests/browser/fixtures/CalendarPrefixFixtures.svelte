@@ -9,6 +9,8 @@
   let prefix = $state('suite');
   let local = $state('');
   let enabled = $state(true);
+  let width = $state<number>();
+  let headerRtl = $state(false);
   let sample = $derived<CalendarPrefixSample>(live ? {
     id: 'live', prefix, local: local || undefined, mini: true
   } : (reference.cases.find(entry => entry.sample.id === selected) ?? reference.cases[0])
@@ -27,8 +29,10 @@
   <label><input type="checkbox" bind:checked={live} /> Live Calendar prefix</label>
   <label>Live Calendar prefix value<input bind:value={prefix} /></label>
   <label>Local Calendar prefix value<input bind:value={local} /></label>
+  <label>Calendar prefix width<input type="number" min="1" bind:value={width} /></label>
+  <label><input type="checkbox" bind:checked={headerRtl} /> RTL Calendar prefix</label>
   <label><input type="checkbox" bind:checked={enabled} /> Source prefix Calendar theme</label>
-  <ConfigProvider prefixCls={sample.prefix} direction={sample.rtl ? 'rtl' : 'ltr'} locale={enUS}
+  <ConfigProvider prefixCls={sample.prefix} direction={sample.rtl || headerRtl ? 'rtl' : 'ltr'} locale={enUS}
     theme={enabled ? {
       cssVar: sample.variablePrefix ? { prefix: sample.variablePrefix } : {},
       token: { motion: false }, components: sample.aliases ? {
@@ -40,14 +44,14 @@
     {#key `${sample.id}:${scope}`}
       {#if scope === 'nested'}
         <ConfigProvider prefixCls={sample.childPrefix}>
-          <CalendarPrefixScope {sample} {rootPrefix} />
+          <CalendarPrefixScope {sample} {rootPrefix} {width} />
         </ConfigProvider>
       {:else if scope === 'sibling'}
         <ConfigProvider prefixCls="ant" direction="ltr"
           theme={{ inherit: false, cssVar: {}, token: { motion: false } }}>
-          <CalendarPrefixScope {sample} {rootPrefix} local={false} />
+          <CalendarPrefixScope {sample} {rootPrefix} {width} local={false} />
         </ConfigProvider>
-      {:else}<CalendarPrefixScope {sample} {rootPrefix} />{/if}
+      {:else}<CalendarPrefixScope {sample} {rootPrefix} {width} />{/if}
     {/key}
   </ConfigProvider>
 </section>

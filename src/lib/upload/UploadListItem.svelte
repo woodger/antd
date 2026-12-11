@@ -10,7 +10,8 @@
     UploadFile,
     UploadLocale,
     UploadProps,
-    UploadListContent,
+    UploadActionIcon,
+    UploadActionIconContent,
     UploadListOptions,
     UploadItemRenderActions
   } from './upload.types';
@@ -109,7 +110,7 @@
     const next = visible;
     const prefix = prefixCls;
     const inline = card;
-    const enabled = tokens.token.motion;
+    const enabled = tokens.token.motion !== false;
     untrack(() => controller?.sync({
       visible: next,
       motionName: `${prefix}-animate${inline ? '-inline' : ''}`,
@@ -118,16 +119,36 @@
       appear
     }));
   });
+
+  /** Keeps the popup beside the item, outside the native Tooltip trigger wrapper. */
+  function getErrorPopupContainer(item: HTMLElement) {
+    const trigger = item.parentElement;
+    return trigger?.parentElement ?? item.ownerDocument.body;
+  }
+
   function show(flag: boolean | ((file: UploadFile<T>) => boolean) | undefined, fallback: boolean) {
     return typeof flag === 'function' ? flag(file) : flag ?? fallback;
   }
   /** Keeps file Snippets opaque while resolving callbacks that return data. */
-  function resolveListContent(content: UploadListContent<T>) {
+  function resolveListContent<Content extends RenderEmptyContent | UploadActionIcon>(
+    content: Content | Snippet<[UploadFile<T>]> | { render: (file: UploadFile<T>) => Content; }
+  ): Content | Snippet<[UploadFile<T>]> {
     if (typeof content === 'object' && content !== null && 'render' in content) {
       return content.render(file);
     }
     return content;
   }
+
+  /** Separates a forwarded click handler from ordinary graphic or label content. */
+  function resolveActionIcon(option: UploadActionIconContent<T>) {
+    const graphic = resolveListContent(option);
+    if (typeof graphic === 'object' && graphic !== null && 'content' in graphic) {
+      return { content: undefined, custom: graphic };
+    }
+
+    return { content: graphic, custom: undefined };
+  }
+
   function preview(event?: MouseEvent, currentFile = file) {
     if (onPreview) {
       event?.preventDefault();
@@ -162,6 +183,33 @@
       remove: () => onRemove(currentFile)
     };
   });
+
+  const row = $derived.by(() => {
+    // Source constructs the origin before itemRender, including slots that stay hidden in the DOM.
+    const icon = iconRender && typeof iconRender === 'object'
+      ? iconRender.render(file, listType)
+      : undefined;
+    const link = linkAttributes;
+    const remove = show(options.showRemoveIcon, !disabled)
+      ? resolveActionIcon(options.removeIcon)
+      : undefined;
+    const download = show(options.showDownloadIcon, false) && status === 'done'
+      ? resolveActionIcon(options.downloadIcon)
+      : undefined;
+    const extra = resolveListContent(options.extra);
+    const previewOption = options.previewIcon;
+    const preview = show(options.showPreviewIcon, true) && source
+      ? { content: resolveListContent(previewOption), custom: Boolean(previewOption) }
+      : undefined;
+
+    const renderer = itemRender;
+    const content = renderer && typeof renderer === 'object'
+      ? renderer.render(originNode, file, fileList, renderActions)
+      : undefined;
+
+    return { icon, link, remove, download, extra, preview, renderer, content };
+  });
+
   onMount(() => {
     const timer = setTimeout(() => {
       showProgress = true;
@@ -201,37 +249,51 @@
   }
   [data-ant-upload-item-name]:focus-visible { outline:2px solid var(--ant-color-primary); }
 </style>
-{#snippet fileIcon()}{#if iconRender}{@render iconRender(file, listType)}{:else}{#if file.status === 'uploading'}{#if card}{locale.uploading}{:else}<UploadIcon name="loading" />{/if}{:else}<UploadIcon name={picture ? image ? 'picture' : 'file' : 'paper-clip'} />{/if}{/if}{/snippet}
+{#snippet fileIcon()}
+  {#if typeof iconRender === 'function'}
+    {@render iconRender(file, listType)}
+  {:else if iconRender}
+    <RenderContent value={row.icon} />
+  {:else if file.status === 'uploading'}
+    {#if card}{locale.uploading}{:else}<UploadIcon name="loading" />{/if}
+  {:else}
+    <UploadIcon name={picture ? image ? 'picture' : 'file' : 'paper-clip'} />
+  {/if}
+{/snippet}
 {#snippet listContent(content: RenderEmptyContent | Snippet<[UploadFile<T>]>)}
   {#if typeof content === 'function'}{@render content(file)}
   {:else}<RenderContent value={content} />{/if}
 {/snippet}
 {#snippet fileExtra()}
-  {@const content = resolveListContent(options.extra)}
+  {@const content = row.extra}
   {#if typeof content === 'function' || hasContentSlot(content)}<span
     class={`${prefixCls}-list-item-extra`}>{@render listContent(content)}</span>{/if}
 {/snippet}
 {#snippet previewIcon()}
-  {@const content = options.previewIcon}
-  {#if content}{@render listContent(resolveListContent(content))}
+  {#if row.preview?.custom}{@render listContent(row.preview.content)}
   {:else}<UploadIcon name="eye" />{/if}
 {/snippet}
 {#snippet actionButton(
-  content: UploadListContent<T>,
+  graphic: ReturnType<typeof resolveActionIcon>,
   defaultIcon: 'download' | 'delete',
   label: string,
   disabled: boolean,
   activate: () => void
 )}
-  {@const graphic = resolveListContent(content)}
-  {@const bodyContent = graphic && typeof graphic !== 'function' ? graphic : undefined}
+  {@const { content, custom } = graphic}
+  {@const bodyContent = content && typeof content !== 'function' ? content : undefined}
   {#snippet actionContent()}<RenderContent value={bodyContent} />{/snippet}
   {#snippet icon()}
-    {#if typeof graphic === 'function'}{@render graphic(file)}
+    {#if custom}<RenderContent value={custom.content} />
+    {:else if typeof content === 'function'}{@render content(file)}
     {:else}<UploadIcon name={defaultIcon} />{/if}
   {/snippet}
   <Button type="text" size="small" class={`${prefixCls}-list-item-action`} {disabled}
-    aria-label={label} title={label} onclick={activate}
+    aria-label={label} title={label} onclick={event => {
+      const authored = custom;
+      activate();
+      authored?.onClick?.(event);
+    }}
     icon={bodyContent === undefined ? icon : undefined}
     children={bodyContent === undefined ? undefined : actionContent} />
 {/snippet}
@@ -244,7 +306,7 @@
   {/if}
 {/snippet}
 {#snippet actions()}
-  {#if card && show(options.showPreviewIcon, true) && source}
+  {#if card && row.preview}
     {#if previewHref}
       <a href={previewHref} target="_blank" rel="noopener noreferrer" aria-label={locale.previewFile}
         title={locale.previewFile} onclick={preview}>{@render previewIcon()}</a>
@@ -253,18 +315,18 @@
         title={locale.previewFile} onclick={() => preview()}>{@render previewIcon()}</button>
     {/if}
   {/if}
-  {#if show(options.showDownloadIcon, false) && status === 'done'}
+  {#if row.download}
     {@render actionButton(
-      options.downloadIcon,
+      row.download,
       'download',
       locale.downloadFile,
       false,
       () => download(file)
     )}
   {/if}
-  {#if show(options.showRemoveIcon, !disabled)}
+  {#if row.remove}
     {@render actionButton(
-      options.removeIcon,
+      row.remove,
       'delete',
       locale.removeFile,
       disabled,
@@ -294,7 +356,7 @@
     {/if}
   {:else}<div class={`${prefixCls}-icon`}>{@render fileIcon()}</div>{/if}
   {#if fileHref}<a data-ant-upload-item-name class={`${prefixCls}-list-item-name`}
-    title={file.name} target="_blank" {...linkAttributes} rel={linkRel} href={fileHref}
+    title={file.name} target="_blank" {...row.link} rel={linkRel} href={fileHref}
     onclick={handleNameClick}>{file.name}{@render fileExtra()}</a>
   {:else if onPreview}<button type="button" data-ant-upload-item-name class={`${prefixCls}-list-item-name`}
     title={file.name} onclick={() => onPreview?.(file)}>{file.name}{@render fileExtra()}</button>
@@ -305,6 +367,10 @@
     {progress} uploading={locale.uploading} />{/if}
 </div>
 {/snippet}
-{#snippet originNode()}{#if status === 'error'}<Tooltip title={message}>{@render item()}</Tooltip>{:else}{@render item()}{/if}{/snippet}<div data-ant-upload-item-container
+{#snippet originNode()}{#if status === 'error'}<Tooltip title={message}
+  getPopupContainer={getErrorPopupContainer}>{@render item()}</Tooltip>{:else}{@render item()}{/if}{/snippet}<div data-ant-upload-item-container
   bind:this={root} class={[`${prefixCls}-list-item-container`, motionState.className]}
-  style={motionState.style}>{#if itemRender}{@render itemRender(originNode, file, fileList, renderActions)}{:else}{@render originNode()}{/if}</div>
+  style={motionState.style}>{#if typeof row.renderer === 'function'}
+    {@render row.renderer(originNode, file, fileList, renderActions)}
+  {:else if row.renderer}<RenderContent value={row.content} />
+  {:else}{@render originNode()}{/if}</div>

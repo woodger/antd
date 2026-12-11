@@ -14,7 +14,7 @@
   import { connectCarouselResponsive } from './carousel.dom';
   import type { CarouselInnerSlider, CarouselProps, CarouselRef } from './carousel.types';
   import CarouselSlider from './CarouselSlider.svelte';
-  import CarouselContent from './CarouselContent.svelte';
+  import CarouselItemView from './CarouselItemView.svelte';
 
   let { ref = $bindable(), nativeElement = $bindable(), ...props }: CarouselProps = $props();
   const config = useConfig();
@@ -105,11 +105,7 @@
   {#if settings.regular}
     <div class={['regular', 'slider', className]}>
       {#each items as item}
-        {@const width = typeof item.width === 'number' ? `${item.width}px` : item.width}
-        <div {...item.attributes} class={item.class}
-          style={inlineStyleText(item.style, width === undefined ? undefined : `width:${width}`)}>
-          <CarouselContent value={item.children} />
-        </div>
+        <CarouselItemView {item} />
       {/each}
     </div>
   {:else}

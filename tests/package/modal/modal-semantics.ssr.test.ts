@@ -1,8 +1,8 @@
 import type { ComponentProps, Snippet } from 'svelte';
 import { expect, expectTypeOf, it } from 'vitest';
 import {
-  Modal, type ConfigProviderProps, type ModalConfig, type ModalConfirmConfig, type ModalProps,
-  type ModalSurfaceProps, type ModalWrapProps
+  Modal, type ConfigProviderProps, type DialogPanelRenderer, type ModalConfig,
+  type ModalConfirmConfig, type ModalProps, type ModalSurfaceProps, type ModalWrapProps
 } from '@woodger/antd';
 import registry from '../../porting-registry';
 import cssObjectReference from '../../browser/fixtures/ant-design-modal-css-object-reference.json';
@@ -15,7 +15,8 @@ it('publishes the typed semantic parts for Modal, context and confirmations', ()
   expectTypeOf<Pick<Props, SurfaceKeys>>().toEqualTypeOf<Pick<ModalProps, SurfaceKeys>>();
   expectTypeOf<Pick<ModalConfirmConfig, SurfaceKeys>>().toEqualTypeOf<ModalSurfaceProps>();
   expectTypeOf<NonNullable<ConfigProviderProps['modal']>>().toEqualTypeOf<ModalConfig>();
-  expectTypeOf<Props['modalRender']>().toEqualTypeOf<Snippet<[Snippet]> | undefined>();
+  expectTypeOf<Props['modalRender']>()
+    .toEqualTypeOf<Snippet<[Snippet]> | DialogPanelRenderer | undefined>();
   expectTypeOf<Props['panelRef']>().toEqualTypeOf<HTMLDialogElement | undefined>();
   expectTypeOf<ModalConfirmConfig['panelRef']>()
     .toEqualTypeOf<((node: HTMLDialogElement | undefined) => void) | undefined>();

@@ -14,9 +14,13 @@
     TreeSelectSemanticInfo,
     TreeSelectNode,
     TreeSelectNodeIcon,
-    TreeSelectRef
+    TreeSelectRef,
+    TreeSelectSuffixInfo
   } from './tree-select.types';
-  import type { TreeDataNode, TreeEventNode, TreeKey, TreeScrollConfig } from '../tree/tree.types';
+  import type {
+    TreeBasicDataNode, TreeDataNode, TreeEventNode, TreeIconContent, TreeKey, TreeScrollConfig,
+    TreeTitleContent
+  } from '../tree/tree.types';
   import {
     treeSelectIndex,
     treeSelectLabeled,
@@ -26,21 +30,29 @@
     filterTreeSelect,
     toggleTreeSelect
   } from './tree-select.engine';
-  import { expandTreeParents, treeCheckDisabled } from '../tree/tree.engine';
+  import { treeCheckDisabled, treeLeaf } from '../tree/tree.engine';
   import { appendLoadedTreeKey } from '../tree/tree-load.engine';
   import { treeSelectChildren, treeSelectData, treeSelectNodeValue } from './tree-select-data.engine';
   import { treeSelectLimit } from './tree-select-limit.engine';
-  import { treeSelectPastedSearch, treeSelectTokenSearch } from './tree-select-token.engine';
+  import { treeSelectTokenSearch } from './tree-select-token.engine';
+  import {
+    captureSelectEditorPaste, readSelectEditorText, type SelectEditorPaste
+  } from '../select/select-token.engine';
   import type { TreeSelectEditorElement, TreeSelectRootContext, TreeSelectInputContext,
     TreeSelectRootRegistration, TreeSelectInputRegistration } from './tree-select-components.types';
   import { mergeTreeSelectComponentAttributes, treeSelectNativeKeyCancelled } from './tree-select-components.engine';
   import { createTreeSelectLabelCache } from './tree-select-labels';
-  import TreeSelectLabelBinding from './TreeSelectLabelBinding.svelte';
+  import SelectLabelBinding from '../select/SelectLabelBinding.svelte';
   import SelectPopupContent from '../select/SelectPopupContent.svelte';
   import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
-  import { resolveSelectTagView } from '../select/select-tag-render.engine';
+  import {
+    resolveSelectSuffixContent, resolveSelectTagRemoveIcon, selectRemoveFallbackClass
+  } from '../select/select-icons.engine';
+  import {
+    getSelectTagPlaceholderTitle, isSelectTagPlaceholderProducer, resolveSelectTagView
+  } from '../select/select-tag-render.engine';
   import { treeSelectSemantics } from './tree-select-semantic.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
   import { hasSelectDisplayContent } from '../select/select-semantic.engine';
@@ -74,7 +86,9 @@
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
-  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
+    from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
@@ -145,7 +159,7 @@
     notFoundContent,
     loading,
     treeExpandedKeys,
-    treeDefaultExpandedKeys = [],
+    treeDefaultExpandedKeys,
     treeDefaultExpandAll = false,
     treeExpandAction = false,
     onTreeExpand,
@@ -235,10 +249,17 @@
   let conduction = $derived(Boolean(treeCheckable && !treeCheckStrictly));
   let strategy = $derived(!treeCheckable ? 'SHOW_ALL' : showCheckedStrategy ?? 'SHOW_CHILD');
   let checks = $derived(treeSelectChecks(items, conduction, index));
+  const titleSnippet = $derived(typeof treeTitleRender === 'function' ? treeTitleRender : undefined);
+  const titleProducer = $derived(typeof treeTitleRender === 'object' ? treeTitleRender : undefined);
   let display = $derived.by(() => {
     const visibleValues = treeSelectStrategy(checks.checked, strategy, index);
     const visibleItems = visibleValues.map(createVisibleItem);
-    const labeledItems = treeSelectLabels(visibleItems, index, treeNodeLabelProp, items);
+    const renderer = titleProducer;
+    const labeledItems = treeSelectLabels(
+      visibleItems, index, treeNodeLabelProp, items,
+      renderer ? node => renderer.render(node) : undefined
+    );
+
     return labeledItems.map(item => ({ ...item, label: item.label ?? item.value }));
   });
 
@@ -257,8 +278,8 @@
   ));
   let responsiveCount = $state(Number.POSITIVE_INFINITY);
   let componentOverflow = $state.raw<TreeSelectComponentOverflowLayout>();
-  let tagsReady = $state(false);
-  onMount(() => { tagsReady = true; });
+  let clientMounted = $state(false);
+  onMount(() => { clientMounted = true; });
   let responsiveTags = $derived(isMultiple && maxTagCount === 'responsive');
   let componentResponsive = $derived(Boolean(responsiveTags && components?.input && !components.root));
   let tagOverflow = $derived(componentResponsive && componentOverflow
@@ -269,10 +290,9 @@
     : treeSelectTagOverflow(display,
       responsiveTags ? responsiveCount : typeof maxTagCount === 'number' ? maxTagCount : undefined));
   const labelCache = createTreeSelectLabelCache<Data>();
-  // Summary connects labels in the current render before calling the consumer snippet.
-  let omittedTags = $derived(treeTitleRender && typeof maxTagPlaceholder === 'function'
-    ? labelCache.forSummary(treeTitleRender, tagOverflow.omitted, index.values)
-    : { records: tagOverflow.omitted, pending: [] });
+  let placeholderProducer = $derived(isSelectTagPlaceholderProducer(maxTagPlaceholder)
+    ? maxTagPlaceholder : undefined);
+  let omittedTags = $derived.by(prepareOmittedTags);
   let renderedTags = $derived(responsiveTags
     ? componentResponsive && componentOverflow ? display.slice(0, componentOverflow.renderCount) : display
     : tagOverflow.visible);
@@ -280,13 +300,32 @@
   // The Ant wrapper forwards tagRender for multiple or treeCheckable independently of rc's strict-only mode.
   let renderTag = $derived(multiple || treeCheckable ? tagRender : undefined);
   let tagView = $derived(resolveSelectTagView(
-    renderedTags, renderTag,
-    typeof maxTagPlaceholder === 'function' ? restLabel : maxTagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`,
-    display.length > 0
+    renderedTags, renderTag, resolveTagPlaceholder, display.length > 0
   ));
-  let placeholderTitle = $derived(maxTagPlaceholder == null ? `+ ${tagOverflow.omitted.length} ...`
-    : typeof maxTagPlaceholder === 'string' || typeof maxTagPlaceholder === 'number'
-      ? String(maxTagPlaceholder) : undefined);
+  let placeholderTitle = $derived(getSelectTagPlaceholderTitle(tagView.label));
+
+  /** Connects omitted tree titles before either kind of consumer renderer reads them. */
+  function prepareOmittedTags() {
+    const pendingLayout = responsiveTags
+      && (componentResponsive ? !componentOverflow : responsiveCount === Number.POSITIVE_INFINITY);
+    const records = placeholderProducer && pendingLayout ? display.slice(1) : tagOverflow.omitted;
+    if (titleSnippet && (placeholderProducer || typeof maxTagPlaceholder === 'function')) {
+      return labelCache.forSummary(titleSnippet, records, index.values);
+    }
+    return { records, pending: [] };
+  }
+
+  /** Runs the authored calculation once to share the result between tagRender and the stock tag. */
+  function resolveTagPlaceholder() {
+    if (isSelectTagPlaceholderProducer(maxTagPlaceholder)) {
+      return maxTagPlaceholder.render(omittedTags.records);
+    }
+    if (typeof maxTagPlaceholder === 'function') {
+      return restLabel;
+    }
+    return maxTagPlaceholder ?? `+ ${tagOverflow.omitted.length} ...`;
+  }
+
   let tagContent = $state<HTMLDivElement>();
   const tagElements = new Map<TreeSelectRawValue, HTMLElement>();
   type CloseReason = { source: 'clear' } | { source: 'blur'; owner: HTMLElement };
@@ -297,17 +336,15 @@
   let clearCloseOnRemoval = false;
   let internalSearch = $state('');
   let composing = false;
-  let pastedText: string | undefined;
-  let search = $derived(searchConfig.searchValue ?? internalSearch);
+  let editorPaste: SelectEditorPaste | undefined;
+  let controlledSearch = $derived(searchConfig.searchValue);
+  let search = $derived(controlledSearch ?? internalSearch);
   // Suffix receives the original showSearch, including undefined.
   let suffixSearch = $derived(typeof showSearch === 'object' ? true : showSearch);
   let canSearch = $derived(suffixSearch ?? isMultiple);
   let autoClear = $derived(searchConfig.autoClearSearchValue ?? true);
   let filtered = $derived(filterTreeSelect(data, search, searchConfig, fieldNames));
-  let filteredIndex = $derived(treeSelectIndex(filtered, fieldNames, {
-    icon: panelNodeIcon,
-    switcherIcon: panelNodeSwitcher
-  }));
+  let filteredIndex = $derived(treeSelectIndex(filtered, fieldNames, panelNodeGraphics));
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
@@ -324,17 +361,27 @@
   let semantics = $derived(treeSelectSemantics(context, semanticInfo, style));
   let classes = $derived(semantics.classes);
   let css = $derived(semantics.styles);
-  let resolvedSwitcher = $derived(switcherIcon ?? context?.switcherIcon);
-  let switcher = $derived(typeof resolvedSwitcher === 'function' ? resolvedSwitcher
-    : resolvedSwitcher === undefined ? undefined : panelSwitcher);
-  let leafIcon = $derived(typeof treeLine === 'object' ? treeLine?.showLeafIcon : undefined);
+  let switcher = $derived(switcherIcon ?? context?.switcherIcon);
   let showLine = $derived(treeLine && typeof treeLine === 'object'
-    ? { showLeafIcon: typeof leafIcon === 'boolean' || typeof leafIcon === 'function'
-      ? leafIcon : leafIcon ? panelLeafIcon : false }
-    : Boolean(treeLine));
+    ? { showLeafIcon: treeLine.showLeafIcon } : Boolean(treeLine));
   let canClear = $derived(Boolean(allowClear && !blocked && (display.length || search)));
   let clearConfig = $derived(typeof allowClear === 'object' ? allowClear : undefined);
-  let showArrow = $derived(suffix != null || suffixIcon !== null || feedback.hasFeedback);
+  const authoredSuffix = $derived.by(() => {
+    if (suffix == null) {
+      return undefined;
+    }
+    if (typeof suffix === 'function') {
+      // A Snippet keeps its existing wrapper even when it renders empty content.
+      return { snippet: suffix, content: undefined, hasSuffix: true, visible: true };
+    }
+
+    // BaseSelect reports a closed popup until its client mount, even for defaultOpen.
+    const content = typeof suffix === 'object' && 'render' in suffix
+      ? suffix.render(readSuffixInfo(clientMounted && visible, focused && !blocked)) : suffix;
+    return { snippet: undefined, ...resolveSelectSuffixContent(content) };
+  });
+  let showArrow = $derived(authoredSuffix?.hasSuffix ?? (suffixIcon !== null || feedback.hasFeedback));
+  let showSuffix = $derived(authoredSuffix?.visible ?? showArrow);
   let defaultSuffix = $derived(suffix == null && suffixIcon === undefined);
   let customPopup = $derived(Boolean(popupRender));
   let placeholderText = $derived(typeof placeholder === 'string' || typeof placeholder === 'number'
@@ -345,7 +392,7 @@
   let visible = $derived(rawOpen && !blocked);
   let inputValue = $derived(
     isMultiple || visible && canSearch ? search
-      : treeTitleRender || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
+      : titleSnippet || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
   );
   let mounted = $state(untrack(() => defaultOpen || open === true));
   let popupView = $derived({
@@ -356,6 +403,12 @@
   let shown = $state(false);
   let focused = $state(false);
   let editorFocused = $state(false);
+
+  /** Supplies the five BaseSelect fields for the selected suffix rendering contract. */
+  function readSuffixInfo(opened: boolean, hasFocus: boolean): TreeSelectSuffixInfo {
+    return { searchValue: search, open: opened, focused: hasFocus, showSearch: suffixSearch, loading };
+  }
+
   const cancelledKeys = new WeakSet<Event>();
   type EditorKeydown = {
     visible: boolean;
@@ -387,6 +440,9 @@
 
   // Native blur can run while Svelte is detaching the field. Read the last committed props.
   $effect(() => { committedControl = readControlState(); });
+  // A disabled attribute can blur the editor before the post-update snapshot.
+  let editorBlurBlocked = untrack(() => blocked);
+  $effect.pre(() => { editorBlurBlocked = blocked; });
   $effect(() => {
     if (!onChange) {
       committedClear = undefined;
@@ -414,7 +470,7 @@
   let inputContext = $derived.by(componentInputContext);
   let componentInputValue = $derived(canSearch && !(isMultiple && !rawOpen && autoClear) ? search : '');
   let placeholderQuery = $derived(componentResponsive ? componentInputValue : inputValue);
-  let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !tagsReady
+  let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !clientMounted
     || componentResponsive && !componentOverflow?.restReady);
   let popup = $state<HTMLDivElement>();
   const ownedPopups = new WeakSet<EventTarget>();
@@ -443,12 +499,12 @@
   const popupMotion = createPopupCssMotion({
     get visible() { return visible; },
     get name() { return popupMotionName; },
-    get enabled() { return tokens.token.motion; },
+    get enabled() { return tokens.token.motion !== false; },
     get alignment() { return popupAlignment; }
   });
   const popupMotionState = $derived(popupMotion.state);
   let popupPresent = $derived(visible || popupMotionState.present);
-  let sourceMotionUsed = $state(untrack(() => Boolean(popupMotionName) && tokens.token.motion));
+  let sourceMotionUsed = $state(untrack(() => Boolean(popupMotionName) && tokens.token.motion !== false));
   let sourceAlignmentUsed = $state(untrack(() => popupAlign !== undefined
     || builtinPlacements !== undefined || config.popupOverflow !== undefined));
   let cachedPopupAlignment = $state.raw<PopupSourceAlign>();
@@ -466,7 +522,7 @@
       || config.popupOverflow !== undefined) {
       sourceAlignmentUsed = true;
     }
-    if (popupMotionName && tokens.token.motion) sourceMotionUsed = true;
+    if (popupMotionName && tokens.token.motion !== false) sourceMotionUsed = true;
   });
   $effect(() => {
     if (sourceAlignmentUsed && popup && !semantics.popupHasMaxWidth)
@@ -494,36 +550,63 @@
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: [anchorWidthVariable]
-  }));
+  }), () => {
+    // Запрос выбора обновляет локальное значение и при фиксированном value.
+    void internalValue;
+    void search;
+    void internalSearch;
+    if (!visible) void internalOpen;
+  });
+  const popupPortalAttributes = portal.prepareAttributes();
   let tree = $state<TreeSelectRef>();
   let treeElement = $state<HTMLDivElement>();
   let active = $state<TreeKey | null>(null);
   let activeDescendant = $state<string>();
-  let expanded = $state.raw<TreeKey[]>(
-    untrack(
-      () => treeDefaultExpandAll
-        ? index.ordered.filter(entry => entry.children.length).map(entry => entry.key)
-        : expandTreeParents(treeDefaultExpandedKeys, index)
-    )
-  );
+  // An undefined local list lets Tree retain its current expansion when control is released.
+  let localExpandedKeys = $state.raw(untrack(() => treeDefaultExpandedKeys?.slice()));
   let searchExpanded = $state.raw<TreeKey[]>([]);
-  let expandedByUser = false;
   let loaded = $state.raw<TreeKey[]>([]);
+  // A controlled list replaces the local load history. Pending loads keep their callbacks.
+  $effect.pre(() => {
+    if (treeLoadedKeys !== undefined) {
+      loaded = [];
+    }
+  });
   const pendingLoads = new Map<TreeKey, Promise<void>>();
-  let panelExpanded = $derived(treeExpandedKeys ?? (search ? searchExpanded : expanded));
+  let panelExpanded = $derived(treeExpandedKeys ?? (search ? searchExpanded : localExpandedKeys));
   let initialized = untrack(() => defaultOpen || open === true);
   function initializePanel() {
     if (!initialized) {
-      expanded = treeDefaultExpandAll
-        ? index.ordered.filter(entry => entry.children.length).map(entry => entry.key)
-        : expandTreeParents(treeDefaultExpandedKeys, index);
+      localExpandedKeys = treeDefaultExpandedKeys?.slice();
       initialized = true;
     }
   }
+
+  // Search can give lazy nodes empty children. Keep them closed in the unseeded
+  // panel so clearing the query still requires an explicit expansion to load them.
+  function readSearchExpandedKeys() {
+    const searchBranches = filteredIndex.ordered.filter(entry => entry.node.children !== undefined);
+    if (!loadData || localExpandedKeys !== undefined) {
+      return searchBranches.map(entry => entry.key);
+    }
+
+    const completed = new Set(treeLoadedKeys ?? loaded);
+    const keys: TreeKey[] = [];
+    for (const { key } of searchBranches) {
+      const original = index.entities.get(String(key));
+      const unloaded = original?.children.length === 0 && !completed.has(key);
+      if (unloaded && !treeLeaf(original.node, true, false)) {
+        continue;
+      }
+      keys.push(key);
+    }
+    return keys;
+  }
+
   let previousSearch = '';
   let panelOpened = false;
-  let panelSearch = '';
-  let previousProps = untrack(() => ({ value, open, search: searchConfig.searchValue }));
+  let panelSearch: string | undefined;
+  let previousProps = untrack(() => ({ value, open, search: controlledSearch }));
   let handledSearchOpen: boolean | undefined;
   $effect(() => () => {
     componentDestroyed = true;
@@ -628,15 +711,21 @@
     return () => { inputElement = undefined; };
   });
   $effect(() => {
-    const next = { value, open, search: searchConfig.searchValue };
+    const next = { value, open, search: controlledSearch };
     if (next.value !== previousProps.value)
       internalValue = next.value;
     if (next.open !== previousProps.open) {
       cancelClose();
       internalOpen = Boolean(next.open);
     }
-    if (next.search !== previousProps.search)
+    if (next.search !== previousProps.search) {
+      const releasingEmptyQuery = next.search === undefined && previousProps.search === '';
+      // A discarded edit resets the keyboard target even when the accepted query stays empty.
+      if (releasingEmptyQuery && untrack(() => internalSearch) !== '') {
+        panelSearch = undefined;
+      }
       internalSearch = next.search ?? '';
+    }
     previousProps = next;
   });
   $effect(() => {
@@ -662,9 +751,7 @@
   $effect(() => {
     const nextSearch = search;
     if (nextSearch !== previousSearch && nextSearch) {
-      searchExpanded = filteredIndex.ordered.filter(entry => entry.node.children !== undefined).map(
-        entry => entry.key
-      );
+      searchExpanded = untrack(readSearchExpandedKeys);
     }
     if (visible) {
       mounted = true;
@@ -679,6 +766,8 @@
     }
     const panel = tree;
     const query = search;
+    // Ownership changes can invalidate the target independently of the displayed query.
+    void controlledSearch;
     if (!shown || panelOpened && panelSearch === query) {
       return;
     }
@@ -781,13 +870,16 @@
       get constrainWidth() { return untrack(() => sourceAlignmentUsed ? false : undefined); },
       get allowOffscreenAnchor() { return untrack(() => sourceAlignmentUsed); },
       get interactive() { return untrack(() => visible); },
+      get outsideEvents() { return rootSlot ? 'mouse' : 'mousedown'; },
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => Boolean(rootSlot && isPopupFocusWithin(surface, target)),
       dismissOnEscape: event => {
         const started = editorKeydowns.get(event);
         editorKeydowns.delete(event);
         return started?.visible !== false;
       },
       anchorWidthVariable,
-      preserveFocus: customPopup ? false : event => !onMouseDown && preserveEditorFocus(event),
+      preserveFocus: false,
       applyPosition: value => untrack(() => {
         if (sourceMode()) {
           source.commitFrame(() => popupStyle.position(value, source.style));
@@ -889,12 +981,19 @@
     return text(labelCache.original(item.label) ?? item.value);
   }
 
-  /** Binds authored tree titles to their node and exposes truncated scalar labels directly. */
+  /** Удаление остаётся именованным и для вычисленной подписи без доступного текста. */
+  function tagRemoveText(item: TreeSelectLabeledValue): string {
+    const label = tagText(item);
+    return titleProducer && label === '' ? String(item.value) : label;
+  }
+
+  /** Передаёт вычисленные подписи как данные и связывает старый Snippet с узлом. */
   function tagRenderLabel(item: TreeSelectLabeledValue, snippet: Snippet) {
-    if (treeTitleRender && index.values.has(item.value)) {
-      return snippet;
-    }
     const label = treeSelectTagText(item.label ?? item.value, maxTagTextLength);
+    if (treeTitleRender && index.values.has(item.value)) {
+      return titleSnippet ? snippet : label;
+    }
+
     return typeof label === 'function' || Array.isArray(label) ? snippet : label;
   }
 
@@ -936,6 +1035,7 @@
       return;
     }
 
+    const disabled = editorBlurBlocked;
     const target = event.relatedTarget;
     const enteredPopup = target instanceof Node && popup?.contains(target);
     if (state.customSelector || enteredPopup) {
@@ -947,8 +1047,8 @@
     }
 
     const notify = state.onBlur;
-    if (!state.blocked) notify?.(event);
-    blurWithin(event);
+    if (!disabled) notify?.(event);
+    blurWithin(event, disabled);
   }
   function customRootClick(event: MouseEvent & { currentTarget: EventTarget & RootElement; }) {
     if (isPopupEvent(event)) {
@@ -983,8 +1083,9 @@
     onKeyDown?.(event);
   }
   function componentRootContext(): TreeSelectRootContext<RootElement> {
-    // The Ant wrapper evaluates semantic callbacks even when the selector is completely replaced.
+    // Selector metadata and the suffix are resolved before the custom root replaces the field.
     void semantics;
+    void authoredSuffix;
     const own = typeof rootSlot === 'object' ? rootSlot.props : undefined;
     const attrs = Object.assign({}, own);
     const generated = {
@@ -1008,9 +1109,21 @@
       own, 'root'), register: registerRoot };
   }
   function editorInput(event: Event & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
-    const next = treeSelectPastedSearch(event.currentTarget.value, pastedText, tokenSeparators);
-    pastedText = undefined;
+    const next = readSelectEditorText(event.currentTarget, event, editorPaste, tokenSeparators);
+    editorPaste = undefined;
     searchInput(next);
+  }
+  function editorCompositionEnd(
+    event: CompositionEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }
+  ) {
+    composing = false;
+    const input = event.currentTarget;
+    const text = input.value;
+    // A canceled composition can leave the closed editor's selection label in the input.
+    const showsSelection = input === defaultEditor && !isMultiple && !visible
+      && event.data === '' && text !== '' && text === inputValue;
+    searchInput(showsSelection ? search : text, false);
+    attributes.oncompositionend?.(event);
   }
   function defaultBeforeInput(event: InputEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     const input = event.currentTarget;
@@ -1053,18 +1166,14 @@
       'aria-required': attributes.required ?? field?.required ?? attributes['aria-required'], 'aria-busy': loading || undefined,
       oninput: editorInput, onkeydown: inputKeyboard, onfocus: editorFocus, onblur: editorBlur,
       onpaste: (event: ClipboardEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) => {
-        pastedText = event.clipboardData?.getData('text');
+        editorPaste = captureSelectEditorPaste(event, event.currentTarget);
         attributes.onpaste?.(event);
       },
       oncompositionstart: (event: CompositionEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) => {
         composing = true;
         attributes.oncompositionstart?.(event);
       },
-      oncompositionend: (event: CompositionEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) => {
-        composing = false;
-        searchInput(event.currentTarget.value, false);
-        attributes.oncompositionend?.(event);
-      }
+      oncompositionend: editorCompositionEnd
     };
     if (typeof inputSlot === 'object') Object.assign(generated, { placeholder: placeholderText });
     return {
@@ -1081,8 +1190,10 @@
       initializePanel();
       mounted = true;
     }
-    internalOpen = next;
-    onOpenChange?.(next);
+    portal.notifyVisibilityOwner(next, () => {
+      internalOpen = next;
+      onOpenChange?.(next);
+    });
   }
   function readControlState() {
     return {
@@ -1139,9 +1250,9 @@
       notify?.(true);
     }
   }
-  function readChangeState(previous = items) {
+  function readChangeState() {
     return {
-      previous, index, labelProp: treeNodeLabelProp, titleRender: treeTitleRender,
+      previous: items, index, labelProp: treeNodeLabelProp, titleRender: treeTitleRender,
       strict: treeCheckStrictly, labeled, multiple: isMultiple, onChange
     };
   }
@@ -1152,23 +1263,25 @@
       return;
     }
 
-    const before = items;
-    const render = treeTitleRender;
+    const state = readChangeState();
+    const values = conduction ? formatted : raw;
+    const clearSearch = autoClear;
+    const { previous, labelProp, titleRender } = state;
     const nextItems = treeSelectLabels(
       raw.map(value => ({ value })),
-      index,
-      treeNodeLabelProp,
-      before,
-      render ? (node, fallback) => labelCache.forChange(render, node, fallback) : undefined
+      state.index,
+      labelProp,
+      previous,
+      titleRender ? (node, fallback) => labelCache.forChange(titleRender, node, fallback) : undefined
     );
-    internalValue = nextItems;
-    if (autoClear)
-      internalSearch = '';
-    if (!onChange) {
-      return;
+    if (!componentDestroyed) {
+      internalValue = nextItems;
+      if (clearSearch) {
+        internalSearch = '';
+      }
     }
-    const values = conduction ? formatted : raw;
-    notifyChange(values, readChangeState(before), triggerValue);
+
+    notifyChange(values, state, triggerValue);
   }
   function notifyChange(
     values: TreeSelectRawValue[],
@@ -1390,8 +1503,7 @@
     choose(node.key as TreeSelectRawValue);
   }
   function expandPanel(keys: TreeKey[]) {
-    expandedByUser = true;
-    expanded = keys;
+    localExpandedKeys = keys;
     searchExpanded = keys;
     onTreeExpand?.(keys);
   }
@@ -1404,6 +1516,38 @@
       dragOver, dragOverGapTop, dragOverGapBottom
     } as TreeEventNode<Data>;
   }
+
+  /** Maps truthy authored graphics onto Tree while retaining its fallback for other values. */
+  function panelNodeGraphics(data: Data): Pick<TreeBasicDataNode, 'icon' | 'switcherIcon'> {
+    const icon = Reflect.get(data, 'icon') as TreeSelectNodeIcon<Data>;
+    const switcher = Reflect.get(data, 'switcherIcon') as TreeSelectNodeIcon<Data>;
+    const graphics: Pick<TreeBasicDataNode, 'icon' | 'switcherIcon'> = {};
+    if (icon) {
+      graphics.icon = adaptPanelGraphic(icon, panelNodeIcon, panelNode);
+    }
+    if (switcher) {
+      graphics.switcherIcon = adaptPanelGraphic(switcher, panelNodeSwitcher, panelSwitcherNode);
+    }
+    return graphics;
+  }
+
+  /** Calls the producer from Tree's render so a false node switcher result hides the whole control. */
+  function adaptPanelGraphic(
+    graphic: TreeSelectNodeIcon<Data>,
+    authored: Snippet<[TreeEventNode]>,
+    original: (node: TreeEventNode) => TreeEventNode<Data>
+  ): TreeIconContent {
+    if (typeof graphic === 'object' && graphic !== null && 'render' in graphic) {
+      return { render: node => graphic.render(original(node)) };
+    }
+    return authored;
+  }
+
+  /** Keeps the computed leaf flag when reattaching the original TreeSelect row data. */
+  function panelSwitcherNode(node: TreeEventNode): TreeEventNode<Data> {
+    return { ...panelNode(node), isLeaf: node.isLeaf };
+  }
+
   function loadPanel(node: TreeEventNode) {
     if (componentDestroyed) {
       return Promise.resolve();
@@ -1453,10 +1597,9 @@
     return !(event.target instanceof Element && event.target.closest('.ant-tree-list-scrollbar'));
   }
   function preservePopupMouseFocus(event: MouseEvent) {
-    // With a press listener, cancel the mouse default inside the menu without suppressing
-    // native mouse events synthesized from pointer input. Authored popup content can take focus.
-    if (onMouseDown && menuElement && event.composedPath().includes(menuElement)
-      && preserveEditorFocus(event)) {
+    // Defer focus preservation to mousedown so other fields receive the compatibility event.
+    const menuPress = menuElement && event.composedPath().includes(menuElement);
+    if ((menuPress || !customPopup && !onMouseDown) && preserveEditorFocus(event)) {
       event.preventDefault();
     }
   }
@@ -1492,7 +1635,7 @@
       internalSearch = '';
     }
   }
-  function blurWithin(event: FocusEvent) {
+  function blurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
     if (componentDestroyed) {
       return;
     }
@@ -1517,7 +1660,7 @@
         return;
       }
       focused = false;
-      field?.onBlur();
+      if (!disabled) field?.onBlur();
       if (componentDestroyed || mouseDownInPopup) {
         return;
       }
@@ -1649,9 +1792,10 @@
     }
     if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       if (!wasOpen) {
-        if (!inputSlot && !started?.requestedOpen) requestOpen(true);
+        // The editor handles opening keys. This key can navigate only a tree that was already open.
         return;
       }
+
       event.preventDefault();
       const forwarded = new KeyboardEvent('keydown', {
         key: event.key, bubbles: true, cancelable: true, composed: true
@@ -1688,12 +1832,16 @@
     if (!tree) {
       return;
     }
-    if (settings && typeof settings === 'object' && 'key' in settings && settings.autoExpand
-      && treeExpandedKeys === undefined && componentProps.treeDefaultExpandedKeys === undefined
-      && !expandedByUser && !search && !expanded.includes(settings.key)) {
-      expanded = [...expanded, settings.key];
+    if (visible && shown && listHeight) {
+      tree.scrollTo(settings);
+      return;
     }
-    if (visible && shown && listHeight) tree.scrollTo(settings);
+
+    // A hidden panel can accept an expansion key while retaining its scroll position.
+    if (panelExpanded === undefined && settings && typeof settings === 'object'
+      && 'key' in settings && settings.autoExpand) {
+      tree.scrollTo({ key: settings.key, autoExpand: true });
+    }
   }
 </script>
 <style>
@@ -1846,11 +1994,21 @@
     [data-ant-tree-choice-source-theme]:has(.clear) .suffix { opacity:0; }
   }
 </style>
-{#snippet labelNode(item:TreeSelectLabeledValue, tag = false)}{#if treeTitleRender && index.values.has(item.value)}{@render treeTitleRender(index.values.get(item.value)!)}{:else}<TreeTitle value={tag ? treeSelectTagText(item.label ?? item.value, maxTagTextLength) : item.label ?? item.value} node={index.values.get(item.value) ?? {}} />{/if}{/snippet}
+{#snippet removeGlyph()}<Icon name="close" iconName="close" />{/snippet}
+{#snippet labelNode(item: TreeSelectLabeledValue, tag = false)}
+  {@const node = index.values.get(item.value)}
+  {#if titleSnippet && node}
+    {@render titleSnippet(node)}
+  {:else}
+    {@const label = item.label ?? item.value}
+    <TreeTitle value={tag ? treeSelectTagText(label, maxTagTextLength) : label} node={node ?? {}} />
+  {/if}
+{/snippet}
 {#snippet restLabel()}
   {#if typeof maxTagPlaceholder === 'function'}{#each omittedTags.pending as binding (binding)}
-    <TreeSelectLabelBinding {...binding} />{/each}{@render maxTagPlaceholder(omittedTags.records)}
+    <SelectLabelBinding {...binding} />{/each}{@render maxTagPlaceholder(omittedTags.records)}
   {:else if maxTagPlaceholder == null}+ {tagOverflow.omitted.length} ...
+  {:else if isSelectTagPlaceholderProducer(maxTagPlaceholder)}<RenderContent value={tagView.label} />
   {:else}<TreeTitle value={maxTagPlaceholder} node={{}} />{/if}
 {/snippet}
 {#snippet customTag(info: Extract<TreeSelectTagInfo, { isMaxTag: false }>, item: TreeSelectLabeledValue)}
@@ -1862,33 +2020,36 @@
   {/if}
 {/snippet}
 {#snippet panelTitle(node:TreeDataNode)}
-  {@const original = filteredIndex.values.get(node.key as TreeSelectRawValue)}
-  {#if treeTitleRender && original}{@render treeTitleRender(original)}{/if}
-{/snippet}
-{#snippet panelSwitcher(node: TreeEventNode)}
-  <TreeTitle value={resolvedSwitcher} {node} />
+  {@const original = typeof node.key === 'bigint' ? undefined : filteredIndex.values.get(node.key)}
+  {#if original}
+    {#if titleSnippet}
+      {@render titleSnippet(original)}
+    {:else if titleProducer}
+      <RenderContent value={titleProducer.render(original)} />
+    {/if}
+  {/if}
 {/snippet}
 {#snippet panelNodeIcon(node: TreeEventNode)}
   {@const original = panelNode(node)}
-  <TreeTitle value={Reflect.get(original, 'icon') as TreeSelectNodeIcon<Data>} node={original} />
+  <TreeTitle value={Reflect.get(original, 'icon') as TreeTitleContent<TreeEventNode<Data>>}
+    node={original} />
 {/snippet}
 {#snippet panelNodeSwitcher(node: TreeEventNode)}
-  {@const original = { ...panelNode(node), isLeaf: node.isLeaf }}
-  <TreeTitle value={Reflect.get(original, 'switcherIcon') as TreeSelectNodeIcon<Data>} node={original} />
-{/snippet}
-{#snippet panelLeafIcon(node: TreeEventNode)}
-  <TreeTitle value={leafIcon} {node} />
+  {@const original = panelSwitcherNode(node)}
+  <TreeTitle value={Reflect.get(original, 'switcherIcon') as TreeTitleContent<TreeEventNode<Data>>}
+    node={original} />
 {/snippet}
 {#snippet menu()}
-  <div class="popup-body" role="presentation" bind:this={menuElement}
-    onpointerdown={customPopup && !onMouseDown ? event => {
-      if (preserveEditorFocus(event)) event.preventDefault();
-    } : undefined}>
+  <div class="popup-body" role="presentation" bind:this={menuElement}>
     {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
       height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
       classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}
       styles={{ item: css.popup.item, itemTitle: css.popup.itemTitle, itemSwitcher: css.popup.itemSwitcher }}
-      aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText} focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked} expandedKeys={panelExpanded} expandAction={treeExpandAction} activeKey={active} onActiveChange={key => {
+      aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText}
+      focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly
+      checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked}
+      expandedKeys={panelExpanded} defaultExpandAll={treeDefaultExpandAll} expandAction={treeExpandAction}
+      activeKey={active} onActiveChange={key => {
         active = key;
       }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
       loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={highlightSearchMatch} />
@@ -1962,8 +2123,9 @@
         class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}>{@render controlPlaceholder()}</div>
       {:else}{@render controlPlaceholder()}{/if}
     {/if}
-    {#if isMultiple}{#each tagView.tags as item, index(item.value)}
-      {@const hidden = responsiveTags && (!tagsReady || !visibleTagKeys.has(item.value))}
+    {#if isMultiple}{#if placeholderProducer}{#each omittedTags.pending as binding (binding)}
+      <SelectLabelBinding {...binding} />{/each}{/if}{#each tagView.tags as item, index(item.value)}
+      {@const hidden = responsiveTags && (!clientMounted || !visibleTagKeys.has(item.value))}
       {#snippet tagLabel()}{@render labelNode(item, true)}{/snippet}
       {#snippet choiceItem()}
       <span data-ant-tree-choice-selection-item={!renderTag || undefined}
@@ -1986,12 +2148,16 @@
           }
         }, item)}{:else}
           <span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render tagLabel()}</span>{#if !blocked && !item.disabled}
+            {@const tagIcon = resolveSelectTagRemoveIcon(removeIcon, removeGlyph)}
             <button type="button" data-ant-tree-choice-selection-item-remove
               class={[`${prefix}-selection-item-remove`, classes.itemRemove]} style={css.itemRemove}
-              aria-label={`${config.locale.removeText ?? 'Remove'} ${tagText(item)}`}
+              aria-label={`${config.locale.removeText ?? 'Remove'} ${tagRemoveText(item)}`}
               onpointerdown={event => event.preventDefault()} onclick={() => choose(item.value, 'selection')}>
-              {#if removeIcon === undefined}<Icon name="close" iconName="close" />
-              {:else}<RenderContent value={removeIcon ?? '×'} />{/if}
+              {#if tagIcon.fallback}
+                <span class={selectRemoveFallbackClass(prefix, classes.itemRemove)}>
+                  <RenderContent value={tagIcon.content} />
+                </span>
+              {:else}<RenderContent value={tagIcon.content} />{/if}
             </button>{/if}
         {/if}
       </span>
@@ -2026,7 +2192,7 @@
       {:else}{@render restItem()}{/if}
     {/if}
     {:else if renderInput && display[0]}<span style:visibility={canSearch && search ? 'hidden' : undefined}>{@render labelNode(display[0])}</span>
-    {:else if (!visible || !canSearch) && (treeTitleRender || typeof display[0]?.label==='function' || Array.isArray(display[0]?.label)) && display[0]}<span class="single-snippet">{@render labelNode(display[0])}</span>{/if}
+    {:else if (!visible || !canSearch) && (titleSnippet || typeof display[0]?.label==='function' || Array.isArray(display[0]?.label)) && display[0]}<span class="single-snippet">{@render labelNode(display[0])}</span>{/if}
     {#if renderInput}{#if isMultiple}<span data-ant-tree-choice-input-suffix
       class={componentResponsive ? `${prefix}-content-item ${prefix}-content-item-suffix` : undefined}
       style:order={componentResponsive ? (componentOverflow?.omittedStart ?? 1) - 1 : undefined}
@@ -2044,24 +2210,20 @@
             )
             || undefined} aria-required={attributes.required ?? field?.required} aria-busy={loading || undefined} autocomplete="off" disabled={blocked} readonly={!canSearch} placeholder={display.length ? '' : placeholderText} value={inputValue}
           onbeforeinput={defaultBeforeInput} oninput={editorInput} onpaste={event => {
-            pastedText = event.clipboardData?.getData('text');
+            editorPaste = captureSelectEditorPaste(event, event.currentTarget);
             attributes.onpaste?.(event);
           }} oncompositionstart={event => {
             composing = true;
             attributes.oncompositionstart?.(event);
-          }} oncompositionend={event => {
-            composing = false;
-            searchInput(event.currentTarget.value, false);
-            attributes.oncompositionend?.(event);
-          }} onkeydown={inputKeyboard} onfocus={editorFocus} onblur={editorBlur} />
+          }} oncompositionend={editorCompositionEnd}
+          onkeydown={inputKeyboard} onfocus={editorFocus} onblur={editorBlur} />
     {/if}
   </div>
-  {#if suffix != null ? suffix : showArrow}
+  {#if showSuffix}
     <div class={['suffix', defaultSuffix && 'default-suffix', (selectTheme.className || !defaultSuffix) && `${prefix}-suffix`,
         loading && `${prefix}-suffix-loading`, classes.suffix]} style={css.suffix} aria-hidden={defaultSuffix && !feedback.hasFeedback || undefined}>
-      {#if typeof suffix === 'function'}{@render suffix({ searchValue: search, open: visible,
-          focused: editorFocused, showSearch: suffixSearch, loading })}
-      {:else if suffix != null}<RenderContent value={suffix} />
+      {#if authoredSuffix?.snippet}{@render authoredSuffix.snippet(readSuffixInfo(visible, editorFocused))}
+      {:else if authoredSuffix}<RenderContent value={authoredSuffix.content} />
       {:else if defaultSuffix}
         {@const glyph = loading ? 'loading' : visible && suffixSearch ? 'search' : 'down'}
         <Icon name={glyph} iconName={glyph} />
@@ -2083,9 +2245,11 @@
 </div>{/if}<NoCompactStyle>{#if popupView.mounted}
 {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
 <div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
-  data-ant-tree-select-motion
+  data-ant-tree-select-motion=""
   data-ant-tree-select-prefix={treePrefix} data-ant-tree-select-root-prefix={rootPrefix}
-  bind:this={popup} role="presentation" popover="manual" hidden={!popupPresent || !shown} dir={config.direction} class={[
+  {...popupPortalAttributes} bind:this={popup} role="presentation" popover="manual"
+  hidden={!popupPresent || !shown} dir={config.direction}
+  onclick={notifyPopupClick} class={[
     `popup ${prefix}-dropdown ant-select-css-var ${treePrefix}-dropdown ant-tree-select-css-var`,
     selectTheme.className,
     selectTheme.className && 'ant-tree-select-source-popup',

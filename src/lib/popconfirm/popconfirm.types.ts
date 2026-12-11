@@ -1,4 +1,7 @@
 import type { Snippet } from 'svelte';
+import type { PopupMaskOptions } from '../popup/popup-mask.types';
+import type { PopupSurfaceOverrides } from '../popup/popup-surface.types';
+import type { PopupTriggerEvents } from '../popup/popup-trigger.types';
 import type { ButtonContent, ButtonElementProps, ButtonLinkProps, ButtonType } from '../button/button.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type {
@@ -79,7 +82,7 @@ type PopconfirmButtonProps<Href extends string | undefined> =
 export interface PopconfirmProps<
   OkHref extends string | undefined = undefined,
   CancelHref extends string | undefined = undefined
-> {
+> extends PopupMaskOptions, PopupTriggerEvents, PopupSurfaceOverrides {
   children: Snippet;
   /** Forwarded to the outer Popover. The hidden ID follows fresh. */
   id?: string;
@@ -107,6 +110,7 @@ export interface PopconfirmProps<
   fresh?: boolean;
   /** Forwarded to Popover before semantic root styles. */
   zIndex?: number;
+  stretch?: TooltipProps['stretch'];
   disabled?: boolean;
   /** @defaultValue true */
   showCancel?: boolean;
@@ -128,11 +132,13 @@ export interface PopconfirmProps<
   builtinPlacements?: TooltipProps['builtinPlacements'];
   /** Receives external Popover DOM and the final align to the application of new coordinates. */
   onPopupAlign?: TooltipProps['onPopupAlign'];
+  getPopupClassNameFromAlign?: TooltipProps['getPopupClassNameFromAlign'];
   /** @defaultValue true */
   arrow?: TooltipArrow;
   /** Local trigger → ConfigProvider.popconfirm → click; [] leaves the software control. */
   trigger?: PopoverTrigger | readonly PopoverTrigger[];
-  /** Replacing only opening events; undefined uses trigger, [] disables them. */
+  action?: TooltipProps['action'];
+  /** Replacing only opening events; undefined uses the base actions, [] disables them. */
   showAction?: readonly PopoverTrigger[];
   /** Replacing trigger/outside- closure; [] preserves Escape and confirmation buttons. */
   hideAction?: readonly PopoverTrigger[];

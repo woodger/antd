@@ -1,0 +1,2178 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "viewport": {
+      "width": 1100,
+      "height": 650
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "widen": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "widen": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "next": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 4",
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "commit": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 4",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ],
+          [
+            "click",
+            "k4",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k4"
+          ]
+        ]
+      }
+    },
+    "touch-widen": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "widen": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "next": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 4",
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "commit": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 4",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ],
+          [
+            "click",
+            "k4",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k4"
+          ]
+        ]
+      }
+    },
+    "remove": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "remove": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "next": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 3",
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "commit": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 3",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ],
+          [
+            "click",
+            "k3",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k3"
+          ]
+        ]
+      }
+    },
+    "reinsert": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "remove": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": []
+      },
+      "restore": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "next": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 0",
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "commit": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ],
+          [
+            "click",
+            "k0",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k0"
+          ]
+        ]
+      }
+    },
+    "disable": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "disable": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": true,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "next": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 0",
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "commit": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": true,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ],
+          [
+            "click",
+            "k0",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k0"
+          ]
+        ]
+      }
+    },
+    "reenable": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "disable": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": true,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "restore": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "next": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 0",
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "commit": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ],
+          [
+            "click",
+            "k0",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k0"
+          ]
+        ]
+      }
+    },
+    "rename": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "rename": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Renamed k2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Renamed k2",
+        "dangling": false,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Renamed k2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      }
+    },
+    "reorder": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "reorder": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 1",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      }
+    },
+    "custom-widen": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [],
+        "custom": [
+          "k2",
+          "k3",
+          "k4",
+          "k5",
+          "k6",
+          "k7"
+        ],
+        "highlight": null,
+        "dangling": false,
+        "events": []
+      },
+      "widen": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [],
+        "custom": [
+          "k4",
+          "k5",
+          "k6",
+          "k7"
+        ],
+        "highlight": null,
+        "dangling": false,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [],
+        "custom": [
+          "k4",
+          "k5",
+          "k6",
+          "k7"
+        ],
+        "highlight": null,
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "next": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [],
+        "custom": [
+          "k4",
+          "k5",
+          "k6",
+          "k7"
+        ],
+        "highlight": null,
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "commit": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 4",
+        "options": [],
+        "custom": [
+          "k0",
+          "k5",
+          "k6",
+          "k7"
+        ],
+        "highlight": null,
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ],
+          [
+            "click",
+            "k4",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k4"
+          ]
+        ]
+      }
+    },
+    "all-fit": {
+      "initial": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "fit": {
+        "visible": false,
+        "focus": "",
+        "active": "Section 0",
+        "options": [],
+        "custom": [],
+        "highlight": null,
+        "dangling": false,
+        "events": []
+      },
+      "shrink": {
+        "visible": true,
+        "focus": "",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "focus-more": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 2",
+        "dangling": false,
+        "events": []
+      },
+      "confirm": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "next": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 2",
+        "options": [
+          {
+            "label": "Section 0",
+            "disabled": false,
+            "selected": true
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": "Section 0",
+        "dangling": false,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ]
+        ]
+      },
+      "commit": {
+        "visible": true,
+        "focus": "more",
+        "active": "Section 0",
+        "options": [
+          {
+            "label": "Section 2",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 3",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 4",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 5",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 6",
+            "disabled": false,
+            "selected": false
+          },
+          {
+            "label": "Section 7",
+            "disabled": false,
+            "selected": false
+          }
+        ],
+        "custom": [],
+        "highlight": null,
+        "dangling": true,
+        "events": [
+          [
+            "click",
+            "k2",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k2"
+          ],
+          [
+            "click",
+            "k0",
+            "keyboard"
+          ],
+          [
+            "change",
+            "k0"
+          ]
+        ]
+      }
+    }
+  }
+}

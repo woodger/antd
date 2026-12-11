@@ -62,3 +62,51 @@ export function snapshotCalendarPrefix() {
     cells: root.querySelectorAll(`.${prefix}-cell`).length
   };
 }
+
+/** Measures the visible control bounds in a Calendar with the enlarged header tokens. */
+export function snapshotCalendarHeaderLayout() {
+  const header = document.querySelector('.dates-calendar-header');
+  const group = header?.querySelector('.dates-calendar-mode-switch');
+  if (!header || !group) throw new Error('Missing themed Calendar header');
+
+  const bounds = header.getBoundingClientRect();
+  const buttons = Array.from(group.querySelectorAll('label'), label => label.getBoundingClientRect());
+
+  /** Rounds subpixel coordinates without depending on the browser's layout unit. */
+  function pixels(value: number) {
+    return Math.round(value * 2) / 2;
+  }
+
+  /** Reads the stretched Select surface and the vertical position of its actual editor. */
+  function selectBounds(part: 'year' | 'month') {
+    const slot = header?.querySelector(`.dates-calendar-${part}-select`);
+    const select = slot?.matches('.suite-select') ? slot : slot?.querySelector('.suite-select');
+    const input = select?.querySelector('input');
+    if (!select || !input) throw new Error(`Missing Calendar ${part} editor`);
+
+    const box = select.getBoundingClientRect();
+    const editor = input.getBoundingClientRect();
+    return {
+      width: pixels(box.width),
+      height: pixels(box.height),
+      y: pixels(box.y - bounds.y),
+      editorY: pixels(editor.y - bounds.y)
+    };
+  }
+
+  const visibleControls = header.querySelectorAll(
+    '.suite-select, .dates-calendar-mode-switch, .dates-calendar-mode-switch > label'
+  );
+  const fits = Array.from(visibleControls).every(control => {
+    const box = control.getBoundingClientRect();
+    return pixels(box.left - bounds.left) >= 0 && pixels(bounds.right - box.right) >= 0;
+  });
+  return {
+    height: pixels(bounds.height),
+    year: selectBounds('year'),
+    month: selectBounds('month'),
+    modeHeight: pixels(group.getBoundingClientRect().height),
+    buttonRows: buttons.map(box => pixels(box.y - bounds.y)),
+    fits
+  };
+}

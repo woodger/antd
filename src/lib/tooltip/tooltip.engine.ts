@@ -30,6 +30,47 @@ export function getTooltipActions(
   return { show, hide };
 }
 
+/** Detects the direct Trigger option, including an explicit reset to the Trigger default. */
+export function hasDirectTooltipAction(props?: Pick<TooltipProps, 'action'>): boolean {
+  return Boolean(props && Object.hasOwn(props, 'action'));
+}
+
+/** Resolves the base actions before applying the separate opening and closing lists. */
+export function resolveTooltipActions(
+  trigger: NonNullable<TooltipProps['trigger']>,
+  props?: Pick<TooltipProps, 'action' | 'showAction' | 'hideAction'>
+) {
+  const direct = hasDirectTooltipAction(props);
+  const supplied = direct ? props?.action : trigger;
+  const base = supplied === undefined ? 'hover' : supplied;
+  const { showAction, hideAction } = props ?? {};
+  const overrides = direct || showAction !== undefined || hideAction !== undefined;
+  return { actions: getTooltipActions(base, showAction, hideAction), direct, overrides };
+}
+
+type TooltipCloseActions = ReadonlySet<TooltipTrigger | 'touch'>;
+
+/** Maps the closing actions that use rc-trigger's outside mouse listener. */
+function hasOutsideCloseAction(hide: TooltipCloseActions): boolean {
+  return hide.has('click') || hide.has('contextMenu') || hide.has('touch');
+}
+
+/** Waits for an actual mouse event when an outside close action is configured. */
+export function getTooltipOutsidePressEvents(
+  hide: TooltipCloseActions, actionOverrides: boolean
+): 'mouse' | undefined {
+  return actionOverrides || hasOutsideCloseAction(hide) ? 'mouse' : undefined;
+}
+
+/** Keeps native dismissal for an empty trigger and checks the close actions for a press. */
+export function canDismissTooltipOnOutsidePress(
+  hide: TooltipCloseActions,
+  maskOrActionOverrides: boolean
+) {
+  const nativeEmptyTrigger = hide.size === 0 && !maskOrActionOverrides;
+  return nativeEmptyTrigger || hasOutsideCloseAction(hide);
+}
+
 /** Selects the override before evaluating the chosen producer. Direct title zero takes priority. */
 export function getTooltipContent(
   title?: TooltipProps['title'],
@@ -66,6 +107,8 @@ export interface TooltipPositionContext {
   flips?: Readonly<PopupFlipCache>;
   scrollRegion?: TooltipRect;
   source?: TooltipSourcePlacement;
+  /** A direct placement key. Null skips the placement entry and uses the alignment alone. */
+  placementName?: string | null;
   align?: PopupSourceAlign;
   builtinPlacements?: Readonly<Record<string, PopupSourceAlign>>;
   alignPoint?: boolean;
@@ -94,10 +137,12 @@ export function getTooltipArrow(arrow?: TooltipArrow, contextArrow?: TooltipArro
   return { ...context, ...config, show: config.show ?? context.show ?? true };
 }
 
+export type TooltipPlacementTokens = Pick<AliasToken, 'sizePopupArrow' | 'marginXXS' | 'borderRadius'>;
+
 /** Placements use global tokens; component aliases refers to CSS arrows. */
 export function getTooltipPlacementConfig(
   arrow: TooltipArrow,
-  token: Pick<AliasToken, 'sizePopupArrow' | 'marginXXS' | 'borderRadius'>
+  token: TooltipPlacementTokens
 ): TooltipSourcePlacement {
   const config = getTooltipArrow(arrow);
   return {
@@ -106,6 +151,25 @@ export function getTooltipPlacementConfig(
     offset: token.marginXXS,
     radius: token.borderRadius
   };
+}
+
+/** Builds the placement table shared by alignment and semantic callbacks. */
+export function getTooltipDefaultPlacements(
+  source: TooltipSourcePlacement | undefined,
+  autoAdjustOverflow: boolean | AdjustOverflow = true,
+  gap = 8
+) {
+  const placements = getPopupPlacements(
+    source?.pointAtCenter ?? false,
+    source?.arrowWidth ?? 0,
+    source?.offset ?? gap,
+    source?.radius ?? 6,
+    autoAdjustOverflow
+  );
+  for (const align of Object.values(placements)) {
+    align.htmlRegion = 'visibleFirst';
+  }
+  return placements;
 }
 
 type TooltipCornerPlacement = Exclude<TooltipPlacement, 'top' | 'bottom' | 'left' | 'right'>;
@@ -119,7 +183,8 @@ export function usesConfiguredTooltipGeometry(
   autoAdjustOverflow: TooltipPositionOptions['autoAdjustOverflow'],
   context?: TooltipPositionContext
 ) {
-  return Boolean(context?.source || context?.align || context?.builtinPlacements)
+  return context?.placementName !== undefined
+    || Boolean(context?.source || context?.align || context?.builtinPlacements)
     || typeof autoAdjustOverflow === 'object';
 }
 
@@ -131,23 +196,16 @@ export function getTooltipSourceAlignment(
   context: TooltipPositionContext
 ) {
   const { placement, autoAdjustOverflow, gap = 8 } = options;
-  const source = context.source;
-  const placements = context.builtinPlacements || getPopupPlacements(
-    source?.pointAtCenter ?? false,
-    source?.arrowWidth ?? 0,
-    source?.offset ?? gap,
-    source?.radius ?? 6,
-    autoAdjustOverflow
-  );
-  if (!context.builtinPlacements) {
-    for (const align of Object.values(placements)) align.htmlRegion = 'visibleFirst';
-  }
+  const placements = context.builtinPlacements
+    || getTooltipDefaultPlacements(context.source, autoAdjustOverflow, gap);
+  const placementName = context.placementName === undefined ? placement : context.placementName;
+  const preset = placementName === null ? undefined : placements[placementName];
 
   return getPopupPosition({
     ...geometry,
     target: { left: anchor.x, top: anchor.y, width: anchor.width, height: anchor.height },
     placements,
-    align: { ...placements[placement], ...context.align },
+    align: { ...preset, ...context.align },
     alignPoint: context.alignPoint,
     flips: context.flips
   });
@@ -177,14 +235,15 @@ export function getTooltipAlignedPosition(
   placement: TooltipPlacement,
   context: TooltipPositionContext
 ): TooltipPosition {
+  const exposeAlignment = context.placementName !== undefined
+    || Boolean(context.align || context.builtinPlacements);
   return {
     ...insets,
-    placement: (context.align || context.builtinPlacements
-      ? result.placement || placement : result.placement) as TooltipPlacement,
+    placement: (exposeAlignment ? result.placement || placement : result.placement) as TooltipPlacement,
     arrowX: result.arrowX,
     arrowY: result.arrowY,
     flips: result.flips,
-    ...(context.align || context.builtinPlacements ? {
+    ...(exposeAlignment ? {
       sourceAlign: result.align,
       alignedPlacement: result.placement
     } : {})

@@ -214,6 +214,8 @@ test(
     await input.fill('');
 
     const branch = panel.getByRole('treeitem', { name: 'Lazy', exact: true });
+    await expect(branch).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByLabel('Tree select load calls', { exact: true })).toHaveText('0');
 
     await branch.getByRole('button', { name: 'Развернуть', exact: true }).click();
 

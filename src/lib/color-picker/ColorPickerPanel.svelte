@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RenderContent from '../RenderContent.svelte';
   import { provideFormField } from '../form/form-context';
   import { provideFormItemStatus, useFormItemStatusContext } from '../form/form-item-status';
   import { provideFormFeedback } from '../form/form-feedback-context';
@@ -10,6 +11,7 @@
 
   let { activeIndex = $bindable(0), dragging = $bindable(false), ...props }:
     ColorPickerPanelProps = $props();
+  const panelRender = $derived(props.props.panelRender);
   provideFormField(undefined);
   provideFormFeedback({});
   provideFormItemStatus(Object.create(useFormItemStatusContext(), {
@@ -38,6 +40,7 @@
 {/snippet}
 
 <div class={`${props.prefixCls}-inner`} data-color-picker-inner>
-  {#if props.props.panelRender}{@render props.props.panelRender(panel, { components: { Picker, Presets } })}
+  {#if typeof panelRender === 'function'}{@render panelRender(panel, { components: { Picker, Presets } })}
+  {:else if panelRender}<RenderContent value={panelRender.render(panel, { components: { Picker, Presets } })} />
   {:else}{@render panel()}{/if}
 </div>

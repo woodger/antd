@@ -8,6 +8,7 @@
   // Renders DatePicker's time columns. Stores scroll position with the column contents so reopening
   // cannot apply a stale measurement.
   import type { PickerDateOperations } from './picker-date-operations.engine';
+  import RenderContent from '../RenderContent.svelte';
   import { untrack, type Snippet } from 'svelte';
   import type { PickerLocale } from './picker-locale.types';
   import { createDatePickerEngine, timeColumns } from './date-picker.engine';
@@ -356,7 +357,8 @@
                   aria-pressed={(selectedValue && dates.getTimeUnit(selectedValue, column.unit)) === item}
                   onclick={cellRender ? undefined : () => onSelect(dates.setTimeUnit(value, column.unit, item))}>{label}</button>
               {/snippet}
-              {#if cellRender}{@render cellRender(item, cellInfo(originNode, column.unit))}
+              {#if typeof cellRender === 'function'}{@render cellRender(item, cellInfo(originNode, column.unit))}
+              {:else if cellRender}<RenderContent value={cellRender.render(item, cellInfo(originNode, column.unit))} />
               {:else}{@render originNode()}{/if}
             </li>
           {/if}
@@ -370,6 +372,7 @@
         {#each [0, 12] as hour}
           {@const unavailable = timePickerOptions(24, config.hourStep, restrictions.disabledHours?.())
             .every(option => option.disabled || (option.value < 12) !== (hour === 0))}
+          {@const meridiem = hour === 0 ? 'am' : 'pm'}
           <li role={cellRender ? 'presentation' : undefined}
             data-picker-authored-content={cellRender ? true : undefined}
             data-picker-time-value={hour ? 'pm' : 'am'} data-picker-time-label={meridiemLabel(hour)}
@@ -393,7 +396,8 @@
                 aria-pressed={!!selectedValue && (fields.getHour(selectedValue) < 12) === (hour === 0)}
                 onclick={cellRender ? undefined : () => onSelect(fields.setHour(value, fields.getHour(value) % 12 + hour))}>{meridiemLabel(hour)}</button>
             {/snippet}
-            {#if cellRender}{@render cellRender(hour ? 'pm' : 'am', cellInfo(originNode, 'meridiem'))}
+            {#if typeof cellRender === 'function'}{@render cellRender(meridiem, cellInfo(originNode, 'meridiem'))}
+            {:else if cellRender}<RenderContent value={cellRender.render(meridiem, cellInfo(originNode, 'meridiem'))} />
             {:else}{@render originNode()}{/if}
           </li>
         {/each}

@@ -20,8 +20,8 @@ upstream `fieldNames`. `key` is optional. Values must be unique after
 `String(value)`. `title` and `label` accept strings, numbers, booleans,
 `null`, Snippets, and nested arrays of these. Booleans and `null`
 produce no text. An omitted panel title uses the Tree fallback.
-`treeTitleRender` accepts a Snippet typed to the source record and
-provides titles for the panel and selected values.
+`treeTitleRender` accepts a Snippet or a `TreeTitleRenderer<Data>`.
+Both receive node data and provide titles for the panel and selected values.
 
 `fieldNames={{value:'code',label:'caption',children:'nodes'}}` uses a
 different schema without preprocessing. Empty names use standard
@@ -56,10 +56,12 @@ and removals. Declaration updates preserve field DOM, focus, and
 refs. For custom payload in declarative nodes, use
 `TreeSelectProps<ValueType, Data>` and `TreeSelectTreeNodeProps<Data>`.
 
-A node's `icon` and `switcherIcon` accept content or a
-`Snippet<[TreeEventNode<Data>]>`. They receive state and custom
-fields as in Tree. The switcher also receives calculated `isLeaf`.
-A local switcher overrides the shared renderer and loading icon.
+A node's `icon` and `switcherIcon` accept content, a
+`Snippet<[TreeEventNode<Data>]>`, or a descriptor with `render(node)`.
+Snippets and producers receive state and custom fields. The
+switcher also receives calculated `isLeaf`. A truthy node
+`switcherIcon` takes precedence over the shared renderer and loading icon.
+A node switcher producer can return `false` to remove that control.
 `treeIcon` enables icon cells, with content from the node's `icon`.
 As in the React 6.6.8 wrapper, a function in `treeIcon` acts as a flag.
 
@@ -129,6 +131,12 @@ popup portal has its own DOM event boundary. SSR skips autofocus,
 callbacks, and timers. Hydration preserves focus on another
 control. [Trigger API comparison](../../../tests/browser/tree-select/tree-select-trigger.spec.ts)
 
+The standard selector and `components.input` use the window's bubbling
+`mousedown` for outside dismissal. `components.root` uses capture for
+`mousedown` and `contextmenu`. A press in a separate popup owned by that list
+keeps it open. A canceled touch leaves the list open while focus stays within
+the field. [Outside press comparison](../../../tests/reference/ant-design-choice-outside-press-reference.json)
+
 When `onInputKeyDown` changes visibility or tree data synchronously,
 the current key keeps its original root listener and opening state.
 An active choice uses the current tree data. Backspace targets the last
@@ -170,8 +178,11 @@ selection cancels its deferred close.
 Space opens a readonly field with one `onOpenChange(true)`. In the
 raw React 6.6.8 observation, one keydown fires two identical
 callbacks before rerender. Svelte retains idempotent opening.
-Native Escape cancels default behavior and bubbling. ArrowUp,
-Left, and Right retain opening behavior for a closed field.
+Native Escape cancels default behavior and bubbling. Left, Right, and Up stay
+with the closed standard editor. Down can open the list unless Ctrl, Alt, or
+Meta is held. A printable key can also open a readonly selector.
+[Closed editor comparison](../../../tests/reference/ant-design-tree-select-closed-editor-reference.json)
+
 Enter ignores an active node removed from `treeData`. Missing
 selected values can still be removed through tags.
 
@@ -267,10 +278,17 @@ DOM, focus, and form fields. As in the React reference, a closed
 multiple control clears an unprocessed pre-hydration query.
 An independent external draft remains intact.
 
-`maxTagPlaceholder` accepts a literal, array, or Snippet with
+`maxTagPlaceholder` accepts literal content, an array, a Snippet, or
+a descriptor with `render(omitted)`. Both renderer forms receive
 omitted records `{value,label,halfChecked?,disabled?}`. Labels are
-untruncated and get no synthetic key. `null` and `undefined`
-choose `+ N ...`. `tagRender` accepts a Snippet with `TreeSelectTagInfo`
+untruncated and get no synthetic key. `null` and `undefined` props
+choose `+ N ...`. A boolean or nullish result leaves the summary empty.
+The producer runs before `tagRender` for a nonempty multiple selection,
+including with an empty list when all tags fit. Responsive mode starts
+with the entries after the first tag until measurement.
+[React overflow measurements](../../../tests/reference/ant-design-tag-placeholder-reference.json)
+
+`tagRender` accepts a Snippet with `TreeSelectTagInfo`
 or a descriptor with `render(info)`. Both receive tag data and the
 `closable` and `onClose(event?)` controls. A producer receives the
 truncated scalar label or a bound Snippet for authored content. Bound
@@ -298,14 +316,23 @@ remove names after selection changes.
 
 For a known node, `treeTitleRender` supplies labels in
 `onChange` and `maxTagPlaceholder` even if the `labelInValue`
-value already has a label. Without `labelInValue`, Snippets
-are in the labels array. In `labelInValue` and strict mode,
-they appear in value records, and the second `onChange` argument
-is `null`. Missing nodes retain a supplied or previously resolved
-label. `value`, `halfChecked`, `disabled`, and data sent to
-`onSelect` and `onDeselect` are preserved.
+value already has a label. Plain mode provides labels in the second
+`onChange` argument. In `labelInValue` and strict mode, labels
+appear in value records and the second argument is `null`.
+Missing nodes retain a supplied or previously resolved label.
+`value`, `halfChecked`, `disabled`, and data sent to `onSelect`
+and `onDeselect` are preserved.
 
-A label binds the renderer and source record. After checking
+A computed `null` or `undefined` leaves the panel title empty.
+The visible selection and omitted tag records use the raw value
+in this case, and `onChange` receives the original result.
+Computed tag renderers receive the label as data. The React trace
+records intermediate calls with partial value records in plain mode.
+Svelte supplies a source node to the renderer.
+[React traces](../../../tests/reference/ant-design-tree-computed-title-reference.json) ·
+[Browser tests](../../../tests/browser/tree/tree-computed-titles.spec.ts)
+
+A label made from the Snippet form binds the renderer and node. After checking
 `typeof label === 'function'`, retain and render it with
 `{@render label()}`, including after TreeSelect unmount.
 Content uses the render site's context. Creating a label
@@ -325,11 +352,20 @@ renderer and record. [28 browser scenarios and two observations](../../../tests/
 default icon, and `suffixIcon={null}` hides it. The default follows
 loading and an open panel with search explicitly enabled. `suffix`
 takes precedence over `suffixIcon`. `null` and `undefined` fall back
-to `suffixIcon`. `suffix` accepts content or
-`Snippet<[TreeSelectSuffixInfo]>` with `searchValue`, `open`, `focused`,
-`showSearch`, and `loading`. The last two may be `undefined`, and
-a `showSearch` object gives `true`. A supplied Snippet keeps its
-wrapper even when empty.
+to `suffixIcon` and restore the Form feedback icon.
+
+`suffix` accepts content, `Snippet<[TreeSelectSuffixInfo]>`, or a
+descriptor with `render(info)`. Both render forms receive `searchValue`,
+`open`, `focused`, `showSearch`, and `loading`. The last two may be
+`undefined`, and a `showSearch` object gives `true`. A Snippet keeps
+its wrapper when empty and reports editor focus. A producer reports field
+focus and receives `open: false` before client mount, including during SSR.
+
+A producer result of `null` or `undefined` removes the suffix and the
+`show-arrow` class. `false`, `0`, and `''` keep the class with no wrapper.
+`true` and an empty array create an empty wrapper. The producer also
+runs when `components.root` replaces the stock selector.
+[React browser and server measurements](../../../tests/reference/ant-design-tree-select-suffix-producer-reference.json)
 
 `allowClear` accepts a boolean or an object with `clearIcon` and
 `label`. `true` uses the default icon, while an object without an
@@ -340,9 +376,15 @@ latest committed handler and selection mode. The empty search uses the
 splitter and search handler from the start of the action. A pointer click
 closes a single popup, including when the owner removes the field during
 clear. Keyboard activation preserves visibility unless tokenization
-requests a close. `removeIcon` changes a regular tag's
-remove content, and `null` uses `×`. `tagRender` supplies the entire
-custom content.
+requests a close.
+
+`removeIcon` accepts content, a Snippet, or a descriptor with `render(info)`.
+The producer receives `undefined` for each removable standard tag. Returning
+`undefined` renders `×` in the fallback span. Returning `null` or `false`
+leaves the glyph empty. A literal `removeIcon={null}` renders `×` directly.
+The native button keeps its localized accessible name. `tagRender` supplies
+the entire custom tag.
+[React browser and server measurements](../../../tests/reference/ant-design-path-remove-icons-reference.json)
 
 `popupRender` accepts a Snippet receiving the original menu or a descriptor
 with `render(menu)`. Call `{@render menu()}` within a Snippet to keep
@@ -409,11 +451,14 @@ Ant Design 6.6.8 type compatibility.
 `placeholder` accepts text, a number, array, or Snippet. A text
 placeholder is also available via the native field attribute.
 Local `switcherIcon` takes precedence over the provider.
-`null` and `undefined` use the provider. `false` leaves an empty
-switcher, and 0 renders. `treeLine.showLeafIcon` accepts a
-boolean, content, or node-state Snippet. A branch shows the
-loading indicator while loading. The owner sets classes inside
-its Snippet.
+`null` and `undefined` use the provider. Both accept `{ render }`
+with the current branch state. An `undefined` result uses the
+default glyph, `null` and `false` leave the control empty, and
+`0` renders as text. `treeLine.showLeafIcon` accepts a boolean,
+content, a node-state Snippet, or a descriptor with `render(node)`.
+Loading uses the spinner ahead of the shared branch renderer.
+Each producer can return text, numbers, Snippets, or nested arrays.
+[React measurements](../../../tests/reference/ant-design-tree-select-graphics-reference.json)
 
 The built-in switchers, line glyphs, and loading indicator use
 `ConfigProvider.iconPrefixCls`, including in an external popup container.
@@ -447,6 +492,11 @@ clears local search after selection, and the owner clears controlled
 search. Automatic clearing does not call `onSearch`. Node loading is
 disabled during search. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
 
+Removing `searchValue` resumes local search with an empty query.
+When the handoff discards an edit, TreeSelect updates the keyboard target.
+In single mode it gives the selected node priority when search is empty.
+[Query release measurements](../../../tests/reference/ant-design-tree-select-search-release-reference.json)
+
 `tokenSeparators` accepts an array of delimiters or a function
 returning an array of strings. As in the pinned TreeSelect,
 successful tokenization clears search and defers closing. It
@@ -454,6 +504,11 @@ keeps selected values without `onChange`, `onSelect`, or
 `onDeselect`. `maxCount` does not limit token processing. IME
 defers tokenization until composition ends. Pasted line breaks
 are preserved for relevant delimiters and functions.
+Clipboard text is restored at the insertion range. Canceling paste or
+its `beforeinput` leaves the next edit independent.
+[Select clipboard handling](select.md#input-separators) · [React measurements](../../../tests/reference/ant-design-select-paste-cancellation-reference.json)
+· [Native custom editor measurements](../../../tests/reference/ant-design-tree-select-input-canceled-paste-native.json)
+
 `onSearch` runs when the query changes. Closing single also
 clears search. A splitter function receives the empty string
 on mount and after closing. Initial `open=true` uses the same
@@ -465,6 +520,12 @@ keeps the query in a separate input beside the label. The
 reference records and tests that display separately.
 [Token API comparison](../../../tests/browser/tree-select/tree-select-token.spec.ts)
 
+When the user cancels IME composition over an unchanged selection label
+in a closed single field, TreeSelect reads the current search query. An empty query
+keeps the popup closed. A retained controlled query follows the usual
+processing for composition end.
+[React composition traces](../../../tests/reference/ant-design-select-composition-reference.json)
+
 If a splitter updates its owner during an edit, the input action
 continues with its original search handler.
 Connected native blur can use the last committed handler during removal.
@@ -475,8 +536,19 @@ Removing the field cancels a pending token close.
 `loadData(node)`, `treeLoadedKeys` and `onTreeLoad`, and
 `treeExpandedKeys` and `onTreeExpand` use Tree's logic. The
 consumer adds children. `treeDefaultExpandAll` and
-`treeDefaultExpandedKeys` set initial expansion. TreeSelect
-stores panel expansion outside Tree. After load rejection,
+`treeDefaultExpandedKeys` set initial expansion. An explicit list of
+default keys, including an empty list, takes priority over expand-all.
+When the owner releases `treeExpandedKeys`, the panel uses the active
+search expansion or its local keys. Local keys come from the explicit
+defaults or the last user request. With neither, Tree retains its
+current expansion. Search expansion of real branches can carry over
+when clearing the query. In a panel without local expansion keys,
+an unloaded branch with no children still needs a user expansion
+before it loads.
+
+Releasing `treeLoadedKeys` starts an empty loaded list. Eligible
+expanded branches can load again, and pending requests settle into
+the current list. After load rejection,
 loading retries while the branch stays expanded, up to Tree's
 upstream limit. `onTreeLoad(keys)` uses the handler from the
 start of the request and the loaded keys current at completion.
@@ -486,6 +558,7 @@ starts no new loads. An existing Promise can finish and call
 search result. Restoring a filtered branch uses the settled
 keys or the same in-flight request. Results after TreeSelect
 unmount are ignored.
+[Key release comparison](../../../tests/browser/tree/tree-key-release.spec.ts) ·
 [Callback and retry comparison](../../../tests/browser/tree/tree-load-owner.spec.ts)
 
 In a separate React 6.6.8 probe, one click on a lazy branch invokes a
@@ -538,8 +611,8 @@ pixels, coordinates, or a key or index with `align` and
 `offset`. It is safe to call with an open empty panel or a
 missing key. Calling with a closed panel leaves the position
 unchanged. `autoExpand` adds the target key to the inner
-tree's local expansion until the first user change to
-`expandedKeys`, if expansion keys are omitted in props. The
+tree's local expansion when the panel has no supplied expansion keys,
+including while the popup is closed. The
 comparison covers window bounds, width, row measurement,
 scroll, search, and reopening. [React 6.6.8 comparison](../../../tests/browser/tree-select/tree-select-virtual.spec.ts)
 
@@ -573,15 +646,27 @@ FormData, and open panel position. Upstream compact nodes are
 
 `getPopupContainer` receives the actual root, whether
 `.ant-select` or a registered `components.root`. The local
-function overrides `ConfigProvider.getPopupContainer`. `undefined` inherits the provider. It is skipped on the
-server and before first open. Moving to an HTMLElement or
-ShadowRoot retains Select and TreeSelect tokens, search,
+function overrides `ConfigProvider.getPopupContainer`. `undefined` inherits
+the provider. It is skipped on the server and before first open. Authored
+`popupRender` attachments see the custom host on first mount or hydration
+when the getter can return it from the committed DOM. Updating
+`treeData`, typing, or toggling a choice can move the popup to a host mounted
+in the same update. The lookup also runs when the owner keeps the search
+or selection value fixed after the corresponding action.
+A declined close resolves the current container, including a host mounted by
+`onOpenChange`. A declined opening can move a previously opened list while it
+stays hidden.
+Moving to an HTMLElement or ShadowRoot retains Select and TreeSelect tokens, search,
 keyboard behavior, lazy loading, and native FormData. The
 upstream gap to the field is 4px. A new function returning
 the same container preserves panel DOM, focus, and selection.
 Consumers supply ShadowRoot styles. TreeSelect and Cascader
 have 40 official UMD scenarios in `?fixture=choice-container`.
-[Container comparison](../../../tests/browser/popup/choice-container.spec.ts)
+[Container comparison](../../../tests/browser/popup/choice-container.spec.ts) ·
+[Authored mount and hydration](../../../tests/browser/popup/popup-mount-host.spec.ts) ·
+[Search comparison](../../../tests/browser/popup/choice-search-container.spec.ts) ·
+[Selection comparison](../../../tests/browser/popup/choice-selection-container.spec.ts) ·
+[Visibility comparison](../../../tests/browser/popup/choice-visibility-host.spec.ts)
 
 `components.input` replaces the editor inside the default
 selector. It preserves selected label, tags, prefix and suffix,

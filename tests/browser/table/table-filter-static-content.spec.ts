@@ -18,7 +18,7 @@ function snapshotTable() {
     marks: Array.from(button.querySelectorAll('[data-probe-node]'),
       mark => mark.getAttribute('data-probe-node')),
     active: button.classList.contains('active'),
-    defaultIcon: Boolean(button.querySelector(':scope > svg'))
+    defaultIcon: Boolean(button.querySelector('.table-filter-icon > svg[data-icon="filter"]'))
   };
   const rows = Array.from(root.querySelectorAll('tbody tr[data-row-key]'),
     row => row.getAttribute('data-row-key'));

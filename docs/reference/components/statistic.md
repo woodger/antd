@@ -17,15 +17,31 @@ or boolean result leaves the value span empty.
 `title`, `prefix`, and `suffix` accept strings, numbers, booleans, null, Snippets,
 and nested read-only arrays. Zero displays. A nullish value, false, or an empty
 string omits its node. A Snippet, true, and an empty array keep their slot even
-with empty output. These slots also work in `Statistic.Timer`. ValueRender is
-Snippet<[Snippet]>. It receives a
-snippet for the value span, which you can wrap. ClassNames and styles support
+with empty output. These slots also work in `Statistic.Timer`.
+
+`valueRender` accepts a Snippet or `{ render(origin, props) { ... } }`.
+`origin` represents the standard value span and its lazy formatter. The
+`render` method receives the value, separators, precision, formatter, prefix,
+class, and merged value style before formatting. It can return content or a
+`{ valueNode: overrides }` descriptor for a copy of the standard span.
+An override supplies replacement properties for that copy, including its class
+or style. Lists can contain the original span, copies, snippets, and text.
+
+```svelte
+<Statistic
+  value="12000.039"
+  valueRender={{ render: (origin) => [origin, ' / ', { valueNode: { precision: 2 } }] }}
+/>
+```
+
+ClassNames and styles support
 root, header, title, content, value, prefix, and suffix and a ({ props })
 callback with resolved value, loading, and separators. Styles accept CSS objects
 and CSS text. An empty or null property clears the inherited property.
 Style overrides styles.root, and styles.content styles the value.
 Bind:nativeElement exposes HTMLDivElement.
 [Structured slot and formatter tests](../../../tests/browser/statistic/statistic-content.spec.ts)
+[Computed value tests](../../../tests/browser/statistic/statistic-value-render.spec.ts)
 
 ConfigProvider.statistic sets shared class, style, classNames, and styles for
 Statistic and StatisticTimer. Config and local classes accumulate. Root
@@ -57,8 +73,9 @@ The fixture is `?fixture=statistic-prefix`. [22 upstream cases and four prefix u
 [Browser](../../../tests/browser/statistic/statistic-prefix.spec.ts) · [CSS boundary](../../../src/lib/statistic/statistic-prefix.test.ts) · [Public package and SSR](../../../tests/package/statistic/statistic-prefix.ssr.test.ts)
 
 Loading retains the title and replaces content with existing Skeleton using
-active and paragraph=false. It uses Skeleton's accessible status and wrappers,
-and skips the hidden value's formatter and valueRender. Statistic adds no
+active and paragraph=false. It uses Skeleton's accessible status and wrappers.
+A `render` object receives the value during loading. The formatter and the
+direct value Snippet run when their content is mounted. Statistic adds no
 role, tabindex, or live region for an ordinary value. Set them through native
 attributes if needed. Value remains LTR in RTL, with logical prefix and suffix
 spacing. Themes supply colors. Compact changes title and content from
@@ -100,6 +117,11 @@ exceed 24.
 Display clamps the difference to zero, and onChange(number) gets the original
 signed difference on each tick. Countdown calls onFinish once on the first
 tick strictly after the target and stops. Exact equality leaves it running.
+Each tick uses the `onChange` and `onFinish` listeners in effect when it starts.
+Changing listeners inside `onChange` takes effect on the next tick. Replacing
+the deadline or removing the timer cancels completion for the retired run.
+[Countdown callback measurements](../../../tests/reference/ant-design-statistic-timer-owner-reference.json)
+
 Countup skips onFinish. Value or type changes restart the interval. Format and
 callback changes do not require a restart. Loading hides the value and keeps
 the timer running. Unmount clears the interval. Late callbacks from canceled

@@ -1,13 +1,24 @@
-// Stores browser configuration for separate roots of imperative calls.
+// Хранит браузерные настройки отдельных корней статических вызовов.
 import type { Snippet } from 'svelte';
-import type { ThemeConfig } from '../types';
+import type { ModalStaticConfig } from '../modal/modal-confirm.types';
+import type { RenderEmptyContent, ThemeConfig } from '../types';
+
+/** Поддерживает вложенные результаты и обёртки, которым передаётся исходный Snippet. */
+export type GlobalHolderRenderResult = Exclude<RenderEmptyContent, readonly RenderEmptyContent[]>
+  | { wrap: Snippet<[content: Snippet]>; }
+  | readonly GlobalHolderRenderResult[];
+
+export interface GlobalHolderRenderer {
+  /** Получает исходное содержимое и снимок настроек статического Modal на этот рендер. */
+  render: (content: Snippet, config: Readonly<ModalStaticConfig>) => GlobalHolderRenderResult;
+}
 
 export interface GlobalConfigProps {
   prefixCls?: string;
   iconPrefixCls?: string;
   theme?: ThemeConfig;
-  /** Wraps content in the separate root of a static call. */
-  holderRender?: Snippet<[content: Snippet]>;
+  /** Оборачивает или заменяет содержимое отдельного корня статического вызова. */
+  holderRender?: Snippet<[content: Snippet]> | GlobalHolderRenderer;
 }
 
 let config: Readonly<GlobalConfigProps> = {};

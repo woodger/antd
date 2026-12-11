@@ -1,9 +1,20 @@
 # Popconfirm
 
 `getPopupContainer` and `getTooltipContainer` pass to Popover
-with the same precedence.
+with the same precedence. Changing a prop such as `title` resolves
+the container again, even when the getter stays the same.
+Hover entry and repeated context-menu opening gestures resolve the container
+after the trigger's handlers. This includes a host mounted on the first hover.
 Theme context and the action Promise survive moving the popup into the
 container. Placement accounts for that portal's clipping and transforms.
+When the owner keeps `open` true, a standalone card follows a new host mounted by
+`onOpenChange`, `onConfirm`, `onCancel`, or an action button handler.
+A declined opening request follows host changes through the same container rules
+as Popover once the card has connected to its container.
+[Opening gesture comparison](../../../tests/browser/popup/popup-point-container.spec.ts) ·
+[Dismissal and confirmation comparison](../../../tests/browser/popup/overlay-dismiss-host.spec.ts) ·
+[Controlled visibility comparison](../../../tests/browser/popup/popup-visibility-host.spec.ts)
+
 Trigger and hover delays inherit from
 `ConfigProvider.popconfirm`. Local props take precedence. The default
 trigger remains `click`. `showAction`, `hideAction`, `focusDelay`, and
@@ -11,6 +22,10 @@ trigger remains `click`. `showAction`, `hideAction`, `focusDelay`, and
 Empty `hideAction` leaves confirm and cancel buttons enabled. Pending
 Promise protection and the existing disabled contract are preserved.
 `Popover.disabled` and `Popconfirm.disabled` have separate rules.
+
+With the local `['hover', 'focus']` trigger, touchstart toggles the confirmation
+through the hover action.
+[Touch and focus comparison](../../../tests/reference/ant-design-overlay-focus-dismissal-reference.json)
 
 `alignPoint`, `align`, `builtinPlacements`, and `onPopupAlign` pass to
 the outer Popover. The callback receives its DOM. Moving it preserves the
@@ -21,6 +36,15 @@ Changing the ID or layer preserves the pending Promise, current content,
 and parked focus. The result still follows controlled ownership and
 stale-request protection. [Pointer alignment](tooltip.md#position-at-the-pointer) ·
 [Nested popup layers](../theme-context.md#layering-nested-panels) · [Custom portal geometry](./tooltip.md#clipped-and-transformed-portals)
+
+`mask`, `maskClosable`, and `maskMotion` pass to Popover. The default mask
+class is `ant-popover-mask`. [Popup mask rules](tooltip.md#popup-mask)
+
+`getPopupClassNameFromAlign` supplies classes to the outer Popover.
+[Alignment classes](tooltip.md#classes-from-alignment)
+
+`stretch` sets the outer Popover's dimensions from the confirmation trigger.
+[Sizing rules](tooltip.md#size-from-the-trigger)
 
 `destroyOnHidden` passes to Popover, including explicit `false`. Removing
 the content recreates the description Snippet and buttons next time.
@@ -106,7 +130,8 @@ Popconfirm aliases. Theme changes preserve a pending confirmation.
 
 `bind:open`, `defaultOpen`, and `onOpenChange(open)` follow the Svelte
 model. `defaultOpen` is read once. A supplied `open` controls visibility
-while `onOpenChange` reports requests. External `open` changes leave
+while `onOpenChange` reports requests. Releasing a supplied `open` closes
+the card and resumes local control. External `open` changes leave
 `onOpenChange` uncalled. A pending trigger action uses the current `open`
 and `onOpenChange` when its delay elapses. Only the confirm button calls
 `onConfirm(event)`. Synchronous completion and a resolved Promise request
@@ -193,13 +218,37 @@ the Tab order, and moves focus into the card. React 6.6.8 keeps
 `href` and `tabindex` on both links while pending.
 [React measurements](../../../tests/browser/fixtures/ant-design-popconfirm-action-links-reference.json) · [Svelte tests](../../../tests/browser/popconfirm/popconfirm-action-links.spec.ts)
 
+Popconfirm passes native trigger callbacks to Popover. The authored
+trigger is their `currentTarget`. [Trigger event rules](tooltip.md#trigger-events)
+
+`popupClassName` and `popupStyle` pass through to the Popover root.
+[Root override rules](tooltip.md#direct-popup-root-overrides)
+
+`popup` supplies the entire confirmation body, including any author-defined
+actions. It replaces the standard heading, description, and buttons.
+[Direct popup body](tooltip.md#direct-popup-body)
+
+`popupMotion` goes to the Popover surface. [Direct popup motion](tooltip.md#direct-popup-motion)
+
+`autoDestroy` controls disposal of the confirmation body through Popover.
+[Direct popup disposal](tooltip.md#direct-popup-disposal)
+
+`popupPlacement` and `popupAlign` pass through to Popover.
+[Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
+
+`uniqueContainerClassName` and `uniqueContainerStyle` also pass through
+to the shared Popover background. [Shared background overrides](tooltip.md#direct-shared-background-overrides)
+
 `onPopupClick(event)` receives a native `MouseEvent` when it bubbles
-to the panel root. Content handlers, including confirm and cancel,
-run earlier. `preventDefault()` lets it bubble and
+to the panel root or a separately portaled child popup. Content handlers,
+including confirm and cancel, run earlier. `event.currentTarget` is
+the physical popup surface. `preventDefault()` lets it bubble and
 `stopPropagation()` stops it. In a shared `Tooltip.UniqueProvider`
 panel, the current owner receives the event. Ant Design React 6.6.8
 loses the shared panel callback.
-[React measurements](../../../tests/browser/fixtures/ant-design-popconfirm-popup-click-reference.json) · [Svelte tests](../../../tests/browser/popconfirm/popconfirm-popup-click.spec.ts)
+[React measurements](../../../tests/browser/fixtures/ant-design-popconfirm-popup-click-reference.json) ·
+[Svelte tests](../../../tests/browser/popconfirm/popconfirm-popup-click.spec.ts) ·
+[Owned portal tests](../../../tests/browser/popup/owned-popup-click.spec.ts)
 
 The card has `role=dialog`, a name from `title`, and a description
 from `description`. The trigger retains any `aria-describedby` and
@@ -217,5 +266,6 @@ as well as hover, focus, context menu, and independent action props.
 Hovering, tapping, or selecting from a portaled list opened by its
 content keeps Popconfirm open, including when `unique={true}` uses the
 shared panel. A touch dismissal allowed by the configured actions
-issues one close request.
+issues one close request. Canceling an outside touch suppresses the request.
 [Pointer measurements](../../../tests/browser/fixtures/ant-design-overlay-owned-popup-reference.json) · [Touch measurements](../../../tests/reference/ant-design-overlay-touch-portal-observation.json)
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)

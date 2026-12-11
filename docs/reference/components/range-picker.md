@@ -28,7 +28,8 @@ leaves the separator empty.
 
 Value and defaultValue are pairs of Dayjs, null, or undefined. Missing endpoints
 are normalized to null internally. Value=null clears both ends, and undefined
-uses internal state. OnChange gets a Dayjs or null pair, or null on complete
+uses internal state. Releasing a controlled value starts with two empty endpoints.
+OnChange gets a Dayjs or null pair, or null on complete
 clear. Its second argument is a pair of display strings, or null on complete
 clear. This is rc-picker 1.12.2 runtime behavior, although its declaration only
 lists a tuple. OnCalendarChange always gets a value pair, string pair, and
@@ -40,13 +41,35 @@ Date uses two adjacent calendars. ShowTime shows the calendar and time for the
 active endpoint. Moving to the next field, Tab, Enter, OK, Escape, and outside
 dismissal follow separate upstream transitions. NeedConfirm defaults to enabled
 for datetime. Unconfirmed changes are discarded. Controlled value and open
-can decline proposed changes.
+can decline proposed changes. Releasing `open` closes the panel and settles the
+active endpoint by the normal close rules.
+
+Enter requires parseable text in the editor. The complete range is checked
+against the selection restrictions when it is submitted. Tab confirms the
+active endpoint's last parsed draft before native focus moves, even if the
+current text is unfinished. It can also confirm an endpoint that allows an
+empty value. A synchronous owner update can replace the range or close the
+panel during submission. The initiating `onKeyDown` still reads the text
+that was in the editor when the key was pressed.
+
+A rejected endpoint switch keeps the active field's unfinished text and
+validation. Moving focus to a control in the open panel keeps that draft
+as well. A completed switch restores the formatted value of an unfinished
+field unless `preserveInvalidOnBlur` is enabled. Each forced focus move is requested once.
+With controlled `open={false}`, Enter can request opening for both the key
+and the focus move. Subsequent typing can make its own open request.
+[Range keyboard measurements](../../../tests/reference/ant-design-picker-range-editor-actions-reference.json)
+
+Keeping `open={true}` after `onOpenChange(false)` preserves the current preview.
+A valid preset selection can update the range while the owner keeps the panel
+open. The preview clears on actual close, revealing the selected values.
+[Controlled close measurements](../../../tests/reference/ant-design-picker-open-ownership-reference.json)
 
 Outside dismissal waits for the popup to close before settling the active
 endpoint. Returning focus to the same editor within the frame keeps the
 pending text, including incomplete or erased input. Submission requires
 all enabled endpoints to finish.
-[Outside close behavior](date-picker.md#focus-callbacks)
+[Outside press and focus behavior](date-picker.md#focus-callbacks)
 
 `defaultPickerValue` and `pickerValue` take a single date for the start or a
 pair for both endpoints. With a controlled start, the end can still navigate
@@ -98,19 +121,53 @@ inside the range can still be spanned. `minDate` and `maxDate` constrain selecti
 and navigation. With two calendars, each visible arrow checks the
 destination of the calendar it belongs to. [Calendar navigation](date-picker.md#formatting-and-calendar-modes)
 
-Presets accept a pair or factory. PreviewValue defaults to
-'hover', and false disables preview. ShowNow defaults to off for ranges.
-Enabling it confirms the current endpoint.
+Presets accept a date pair or a zero-argument factory that returns the whole
+pair. The factory runs without a receiver on pointer entry and again on
+selection, including with `previewValue={false}`. The default
+`previewValue='hover'` displays the preview in both fields. Switching to
+`false` keeps the displayed pair and its calendar highlight until the popup
+closes or an enabled preview event replaces or clears it. Selecting a valid
+preset submits the fresh pair without `onOk`.
+[Preset evaluation measurements](../../../tests/reference/ant-design-picker-preset-value-reference.json)
+
+The pair uses the `order`, `disabled`, and `allowEmpty` options from the start
+of submission. If `onCalendarChange` updates these options, the selection still
+uses that pair and checks the new date and time restrictions.
+[Preset callback measurements](../../../tests/reference/ant-design-picker-preset-owner-reference.json)
+
+An adapter-invalid preset endpoint is formatted and reported in
+`onCalendarChange`. An invalid value in an enabled field prevents
+submission and keeps the popup open. Validation skips disabled fields,
+and `allowEmpty` continues to govern missing values. Without an explicit
+view date, the calendar stays usable after an invalid selection.
+In read-only mode, `aria-invalid` follows each endpoint's date even if
+the formatter displays an empty string for it.
+[Invalid value measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
+
+ShowNow defaults to off for ranges.
+Enabling it confirms the current endpoint. With `showTime`, Now aligns the
+current time to the configured steps and the endpoint's `disabledTime` rules,
+including hidden time units. When confirming the end after the start, the
+rules receive the selected start as `from`.
+[Now and Today measurements](../../../tests/reference/ant-design-picker-current-time-reference.json)
+
+After the final draft update, submission uses the current `onChange`
+and format. If that update removes the picker, a valid pair still reports
+the value and close request with the last available callbacks. Removal
+during the first confirmation of two fields leaves the range unsubmitted.
+[Current-time callback measurements](../../../tests/reference/ant-design-picker-current-time-owner-reference.json)
 
 Erasing the text of an endpoint edits only the field. On blur, the
 editor restores the selected date unless `preserveInvalidOnBlur` is
 enabled. The clear button still clears the selected range.
 [Manual input measurements](../../../tests/reference/ant-design-picker-input-owner-observation.json)
 
-When Escape closes the calendar, a focused empty or unparsed field keeps its
-text and validation if the formatted date stays the same. With the default
-blur behavior, a parsed date rejected by the selection rules restores the
-accepted date on close. `preserveInvalidOnBlur` keeps the raw text after blur.
+Parsed endpoints reach `onCalendarChange`. The range checks selection rules
+before sending `onChange`. Escape restores the accepted date of a parsed edit.
+A focused empty or unparsed field keeps its text and validation if the calendar
+date still formats to the same text. `preserveInvalidOnBlur` keeps the raw text
+after blur. [Typed draft measurements](../../../tests/reference/ant-design-picker-typed-draft-reference.json)
+
 Each endpoint is validated independently. When the owner supplies a new pair,
 an endpoint whose formatted date stays the same keeps its draft. Restoring or
 replacing invalid text with a valid date clears its editor error. React 6.6.8
@@ -121,9 +178,13 @@ restored valid text.
 Format, showTime units, steps, and defaultOpenValue, inputReadOnly,
 preserveInvalidOnBlur, size, status, variant, Compact, locale, theme, and RTL
 use shared DatePicker mechanisms. ShowTime.defaultOpenValue accepts a time
-date pair. CellRender, panelRender, and renderExtraFooter use the DatePicker
-snippet contract. Footer receives one mode and cell info.range identifies the
-active endpoint. Calendar operations preserve the incoming Dayjs mode.
+date pair. `cellRender`, `panelRender`, and `renderExtraFooter`
+accept Snippets and descriptors with a `render` method. The footer
+receives one mode. `info.range` identifies the active endpoint for both calendars.
+[Cell renderer contract](date-picker.md#cell-rendering) ·
+[Panel and footer renderers](date-picker.md#panel-and-footer-renderers)
+
+Calendar operations preserve the incoming Dayjs mode.
 The application owns UTC and wire serialization. Native FormData.getAll(name)
 gets both display strings under the same name. Form stores a pair of Dayjs
 objects, copies the tuple in a snapshot, and restores the original dates
@@ -136,6 +197,13 @@ start selects the enabled end in Svelte. In that initial panel, the React
 reference reports `start` until the end editor receives focus. Native
 `onfocus` and `onblur` apply to the input and run first when both forms are
 supplied. [Focus callbacks](date-picker.md#focus-callbacks)
+
+When only the focused endpoint becomes disabled, the picker reports blur and
+starts Form validation before requesting closure. The accepted close then
+settles the draft.
+Holding the panel open keeps the draft pending. When both endpoints become
+disabled, the forced close settles the draft before the blur callback.
+[Disabled editor measurements](../../../tests/reference/ant-design-picker-disabled-focus-reference.json)
 
 `autoFocus` targets the first enabled editor. Both endpoints get `tabIndex`
 and `autoComplete`. [Editor options](date-picker.md#editor-options)

@@ -47,6 +47,15 @@ request, its current key still determines the panel. `bind:activeKey`
 passes requests through the binding. `defaultActiveKey` is read at
 creation. Without a key, the first available tab is selected. With a
 binding, set the initial value in the owner and omit `defaultActiveKey`.
+
+Releasing `activeKey` keeps the last selected tab in an unchanged list.
+If the list changes during release, Tabs selects the tab at the previous
+position, clamped to the new list. An unavailable tab falls back to the first
+enabled tab. The release leaves the binding and `onChange` untouched.
+After a binding has accepted a tab activation, clearing that binding
+restores the initial default or the first enabled tab.
+[Ant Design 6.6.8 release traces](../../../tests/reference/ant-design-tabs-key-release-reference.json)
+
 An unknown, removed, or disabled key displays
 the first available panel. The external value is retained, so
 restoring that key's tab selects it again. With no available tabs,
@@ -83,6 +92,13 @@ then to its fields and buttons. Hiding a focused panel or
 removing or disabling a focused header moves focus to an
 available header or tablist. Changes while focus is outside Tabs
 leave it outside.
+
+Keyboard entry and navigation report the focused header's position
+among enabled tabs through a polite live region. The region is separate
+from the tab labels and clears when focus leaves the headers. Pointer
+focus alone leaves it empty. In Ant Design React 6.6.8, End can announce
+`Tab 5 of 3` because the position includes disabled tabs.
+[React keyboard focus capture](../../../tests/reference/ant-design-tabs-focus-announcement-reference.json)
 
 Content is lazy. It first mounts on activation and is retained
 in the hidden panel by default, including child local state
@@ -397,9 +413,12 @@ delivers the visibility request during the event. An explicit
 mouse fallback can repeat the request if a controlled owner
 declines it. Click and touch dismissal respond to an outside
 mouse down or context menu, including Shift+F10. A canceled
-touch gesture leaves the menu open. Selecting an option in
-a nested popup keeps More open even when that popup uses
-a separate portal.
+touch gesture leaves the menu open. A mouse press or a completed touch click
+on a native range or a neighboring Tooltip can request closure even when the
+surface consumes `mousedown`.
+Presses and selections in an owned popup keep More open, including in a
+separate portal.
+[Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
 
 With hover dismissal, the pointer can move between More and
 its nested popup in the document or in a shared shadow root.
@@ -409,6 +428,9 @@ Leaving both surfaces requests closure once at the configured
 A close action of `focus` fires on button blur even when focus enters the
 popup, as in upstream Trigger. When blur has no next focus target,
 More waits for focus and removal to settle before requesting closure.
+`more.focusDelay` and `more.blurDelay` delay their respective requests in
+seconds and default to zero. Each enabled action replaces an older pending
+request. A delayed request reads the current `visible` and `onVisibleChange`.
 
 ArrowDown, Enter, and Space on the button open the list
 without selecting. Up and Down then change the active item,
@@ -416,14 +438,26 @@ skipping disabled items. The first Up retains the upstream
 choice of the second-to-last enabled item. Tab moves focus
 into the list, where arrows, Home, and End move among native
 options. Selection from the More button with hover keeps
-the list open. Clicking an option closes it. `onOverlayClick` follows
-the selection callbacks and uses the listener from the start of the
-click, including when the selection removes Tabs. Keyboard
-selection uses a native click, so public `onTabClick`
-continues to receive a MouseEvent, including its PointerEvent
-subtype. Close calls only `onEdit` and keeps the list open.
+the list open. Enter and Space on More pass a MouseEvent for the More
+button to `onTabClick`. Canceling it also cancels the underlying
+keyboard activation. Clicking an option closes the list.
+`onOverlayClick` follows the selection callbacks for popup option clicks,
+including the native click from a focused option. It uses the listener from the start of
+the click, including when the selection removes Tabs. It also receives
+clicks from nested popup portals. The event's `currentTarget` is the DOM
+surface where the click bubbles. Close calls only `onEdit` and keeps the list open.
 The owner updates items. Escape closes a nested surface
 first, then More, then the enclosing Modal.
+
+More clears its keyboard highlight when the tab becomes visible in the header,
+is removed, or is disabled. If the tab returns to More, Enter and Space on the
+More button require a fresh choice with the arrow keys. Renaming or reordering
+an enabled tab that stays in More preserves the highlight by key. This also
+applies when `popupRender` replaces the listbox. Ant Design 6.6.8 retains the old
+key and can publish a selection after the tab becomes ineligible.
+[React traces](../../../tests/reference/ant-design-tabs-more-selection-reference.json) ·
+[Browser tests](../../../tests/browser/tabs/tabs-more-selection.spec.ts) ·
+[Confirmation and popup click traces](../../../tests/reference/ant-design-tabs-more-confirmation-reference.json)
 
 `more.icon` overrides legacy `moreIcon`, including `null`,
 `false`, 0, and the empty string. When both are omitted,
@@ -445,6 +479,35 @@ as in upstream prop spreading. More takes further
 precedence, including its own `undefined`. These rules
 also apply to default tab bar props in `renderTabBar`.
 Semantic callbacks receive raw props.
+
+More waits for its trigger and resolves the host before mounting and aligning
+popup content. The first alignment uses the portal's actual CSS geometry.
+With `forceRender`, a getter declared without parameters can resolve `body`
+before the trigger exists. If the trigger then resolves another host, the
+content mounts in each host in order.
+[First mount comparison](../../../tests/browser/popup/popup-mount-host.spec.ts)
+
+More resolves the container again after updates to its inputs, including
+when a new host mounts in the same update. Moving to a different host
+on such an update mounts a new menu and mask. A host change while closed
+discards the retained body. With `forceRender`, More prepares the current
+body in the new host.
+If the getter alone tracks a Svelte state change, the panel moves with its
+existing content and focus. [React container measurements](../../../tests/reference/ant-design-tabs-more-container-update-observation.json)
+
+A visibility request can resolve a new host while `more.visible` stays
+at its current value. The first request, a pointer gesture that records
+an opening point, and each Escape can pick up a changed lookup result.
+Repeated close clicks, outside presses, and focus openings follow host
+changes made by the owner's handlers. This also applies to a prepared
+hidden menu. When the host changes, More remounts the panel and mask
+together. Escape returns focus to More and reports one close request.
+
+Clicks inside More also run the lookup. The first content click can pick
+up a changed container marker even without an `onOverlayClick` listener.
+Repeated clicks follow host changes from the content and owner handlers.
+The next close request uses the state from the content click.
+[Visibility and content click comparison](../../../tests/reference/ant-design-tabs-more-request-host-observation.json)
 
 More alignment follows rc-dropdown and rc-trigger 3.10.1.
 `placements` replaces the entire map. `builtinPlacements`
@@ -518,8 +581,32 @@ does not move focus via autofocus or Tab. Changing
 `visible` resets Trigger's internal value as in upstream
 `useControlledState`.
 
-`popupRender` receives the menu Snippet and
-`{ restTabs, onClose }`. `more.overlay` is a Snippet replacing
+`more.defaultPopupVisible` initializes this separate Trigger. An omitted
+`visible` retains the normal Tabs More state. A controlled `visible` takes
+precedence. Releasing a closed controlled popup with a stored open state
+prepares the body and completes the close phase.
+
+`more.afterOpenChange(open)` reports completed visibility changes after
+CSS motion and before `autoDestroy` removes a closed body. It covers
+the initial opening and owner updates as well as accepted requests.
+An interrupted transition produces only the completion that settles.
+Replacing the listener during a transition delivers to the current listener.
+[React comparison](../../../tests/browser/fixtures/ant-design-tabs-more-completion-reference.json)
+
+`more.onClick`, `onContextMenu`, `onMouseDown`, `onTouchStart`, `onFocus`,
+`onBlur`, `onMouseEnter`, and `onMouseLeave` receive native events with
+the More button as `currentTarget`. Entry and exit use `mouseover` and
+`mouseout` at the button boundary, including when the pointer is over a
+custom icon. An immediate visibility request runs before the listener
+captured for that event. A delayed request runs when its timer completes.
+Removing a focused More button can dispatch native `blur` during removal.
+Clicks that bubble to the panel reach `more.onOverlayClick`.
+[React event traces](../../../tests/browser/fixtures/ant-design-tabs-more-trigger-events-reference.json)
+
+`popupRender` accepts a Snippet or an object with a `render(origin, info)`
+method. Both receive the original menu Snippet and `{ restTabs, onClose }`.
+Include `origin` in the result to retain the options. The method can
+return a nested array of content or an empty result. `more.overlay` is a Snippet replacing
 both menu and `popupRender`. Keyboard selection from More
 works without the original menu DOM. Content is lazy and
 retained after first opening. `autoDestroy=true` removes
@@ -527,6 +614,22 @@ content and popup at leave end. Reopening during leave
 retains DOM and state. The exiting surface stays
 `aria-hidden` and `inert`, leaving Escape to the next popup
 or Modal.
+
+`more.forceRender=true` prepares the hidden body on the client and keeps
+it mounted with `autoDestroy`. Removing `forceRender` before the first open
+removes the prepared body. By default, a retained body keeps the last
+renderer, produced values, and menu items while closed. `more.fresh=true`
+refreshes them while hidden. Captures inside mounted Snippets are
+reactive. Switching to a different `overlay` Snippet mounts its own editor.
+[Cache and mounting comparison](../../../tests/browser/fixtures/ant-design-popup-content-cache-reference.json)
+
+`more.mask` adds an `ant-tabs-dropdown-mask` sibling in the popup container.
+`more.maskClosable` and `more.maskMotion` follow the standalone popup rules.
+`more.zIndex` sets the inline layer for both elements. `more.overlayStyle`
+can override the popup's layer. [Popup mask rules](tooltip.md#popup-mask)
+
+`more.getPopupClassNameFromAlign` adds classes based on the More panel's
+resolved alignment. [Alignment classes](tooltip.md#classes-from-alignment)
 
 By default More uses `ant-slide-up` with placement overrides.
 `transitionName` supplies another CSS motion prefix. An empty
@@ -538,6 +641,7 @@ and reduced motion finish transitions. `openClassName`
 replaces the open button's class, with an empty string
 removing it. The existing native SSR shell is retained
 without content, unless `autoDestroy=true`.
+[Dropdown animation and transition settings](dropdown.md#panel-content-and-lifecycle)
 
 ```svelte
 <script lang="ts">
@@ -557,11 +661,15 @@ without content, unless `autoDestroy=true`.
 <Tabs {items} aria-label="Sections" more={{ trigger: 'click', popupRender: popup }} />
 ```
 
-`renderTabBar` receives resolved navigation props and a
-Snippet for the default bar. It can wrap the bar, override
-its props, or build a custom header. The resolved `style` and
-`styles` props use CSS text. Passing their values back to the default
-bar retains the authored CSS object layers for unchanged slots.
+The React comparison returns the same authored content in one element.
+Ant Design 6.6.8 raises React error 130 when More receives a raw array.
+[Producer comparison](../../../tests/reference/ant-design-popup-render-producer-reference.json)
+
+`renderTabBar` accepts a Snippet or an object with a
+`render(props, defaultTabBar)` method. Both receive resolved navigation
+props. The Snippet can call `DefaultTabBar` to render the standard bar.
+The resolved `style` and `styles` props use CSS text. Passing their values
+back to the default bar retains the authored CSS object layers for those slots.
 
 ```svelte
 <script lang="ts">
@@ -577,6 +685,13 @@ bar retains the authored CSS object layers for unchanged slots.
 {/snippet}
 <Tabs {items} renderTabBar={bar} />
 ```
+
+In a `render` method, call `defaultTabBar({ ...props, className: 'custom-header' })`
+to create content for the standard bar. Pass an optional wrapping Snippet as
+its second argument. The wrapper receives a zero-argument Snippet for the
+configured bar. Return the configured bar by itself or include it in a nested
+array with strings, numbers, and Snippets. Returning `undefined` gives an empty
+header. [Producer comparison](../../../tests/reference/ant-design-tabs-bar-producer-reference.json)
 
 Spread the full prop set onto the default bar. Its overrides
 affect navigation only. For example, `activeKey` highlights

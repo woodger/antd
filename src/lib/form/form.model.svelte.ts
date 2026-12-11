@@ -537,10 +537,9 @@ export function createForm<Values extends FormValues>({
     );
   }
 
-  // Filter callbacks can change the store. Read each value only after its filter runs.
   function projectFieldValues(selected: readonly FieldSelection[], filter?: FormFilterFunc) {
+    const paths: NamePath[] = [];
     const lists: NamePath[] = [];
-    let result: unknown = {};
 
     for (const { path, field } of selected) {
       if (field?.registration?.isList) {
@@ -555,7 +554,14 @@ export function createForm<Values extends FormValues>({
         }
       }
 
-      const currentValue = getFormValue(values, path);
+      paths.push(path);
+    }
+
+    // A later filter can write to a path selected by an earlier callback.
+    const store = values;
+    let result: unknown = {};
+    for (const path of paths) {
+      const currentValue = getFormValue(store, path);
       result = setFormValue(result, path, currentValue);
     }
 
@@ -1511,15 +1517,17 @@ export function createForm<Values extends FormValues>({
 
       for (const field of fields) {
         const path = fieldPath(field);
-        if (!sameFormValue(getFormValue(values, path), getFormValue(merged, path))) {
+        const previousValue = getFormValue(values, path);
+        const mergedValue = getFormValue(merged, path);
+        const changed = !sameFormValue(previousValue, mergedValue);
+
+        if (changed) {
           field.dirty = true;
           field.validated = true;
         }
 
         const provided = hasFormValue(next, path);
-
-        if (!Object.is(getFormValue(values, path), getFormValue(merged, path))
-          || provided) {
+        if (changed || provided) {
           clearField(field);
         }
       }

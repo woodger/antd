@@ -1,6 +1,6 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
-  import { AutoComplete, type AutoCompleteInput } from '@woodger/antd';
+  import { AutoComplete, ConfigProvider, type AutoCompleteInput } from '@woodger/antd';
   import { autoCompleteKeyboardOptions, type AutoCompleteOwnerUpdate, type AutoCompleteKeyboardEditor,
     type AutoCompleteKeyboardEvent, type AutoCompleteKeyboardProfile
   } from '../auto-complete/auto-complete-keyboard-driver';
@@ -16,6 +16,7 @@
   const preset = $derived(revision && profile.ownerAction === 'replace'
     ? 'replacement' : profile.options ?? 'standard');
   const options = $derived(autoCompleteKeyboardOptions[owner.options ?? preset]);
+  const disabled = $derived(owner.disabled ?? profile.initiallyDisabled);
   // Feed the same editor dimensions to both renderers for a prefilled replacement.
   const styles = $derived(editor === 'component' && profile.defaultValue !== undefined
     ? { content: { minHeight: '1lh' } } : undefined);
@@ -64,14 +65,26 @@
   <input {...control.attributes} use:control.register />
 {/snippet}
 
-{#if mounted}
-  <AutoComplete id="keyboard-editor" aria-label="Suggestions" style={{ width: 240 }}
-    open={owner.open ?? profile.controlledOpen} {options} {styles} backfill={owner.backfill ?? true}
-    defaultActiveFirstOption={profile.firstActive} defaultValue={profile.defaultValue}
-    value={owner.value ?? profile.value} allowClear={profile.allowClear ? { label: 'Clear' } : undefined}
-    virtual={false} transitionName=""
-    components={editor === 'component' ? { input: 'input' } : undefined}
-    children={editor === 'snippet' ? authoredEditor : undefined}
-    {...handlers} />
+{#snippet controls()}
+  {#if mounted}
+    <AutoComplete id="keyboard-editor" aria-label="Suggestions" style={{ width: 240 }}
+      open={owner.open ?? profile.controlledOpen} defaultOpen={profile.defaultOpen}
+      disabled={profile.disableThroughProvider ? undefined : disabled}
+      {options} {styles} backfill={owner.backfill ?? true}
+      defaultActiveFirstOption={profile.firstActive} defaultValue={profile.defaultValue}
+      value={owner.value ?? profile.value} allowClear={profile.allowClear ? { label: 'Clear' } : undefined}
+      virtual={false} transitionName=""
+      components={editor === 'component' ? { input: 'input' } : undefined}
+      children={editor === 'snippet' ? authoredEditor : undefined}
+      {...handlers} />
+  {/if}
+  <button id="keyboard-outside" type="button">Outside</button>
+{/snippet}
+
+{#if profile.disableThroughProvider}
+  <ConfigProvider componentDisabled={disabled}>
+    {@render controls()}
+  </ConfigProvider>
+{:else}
+  {@render controls()}
 {/if}
-<button id="keyboard-outside" type="button">Outside</button>

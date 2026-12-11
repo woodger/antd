@@ -40,7 +40,7 @@
     panel,
     empty,
     onActivate,
-    onSelect,
+    onRowClick,
     onClose,
     onKeyDown,
     onKeyUp,
@@ -72,7 +72,7 @@
     panel: boolean;
     empty: Snippet;
     onActivate: (row: CascaderRow<OptionType>, hover: boolean) => void;
-    onSelect: (row: CascaderRow<OptionType>, keyboard?: boolean) => void;
+    onRowClick: (row: CascaderRow<OptionType>, checkbox: boolean) => void;
     onClose?: () => void;
     onKeyDown: (event: KeyboardEvent) => void;
     onKeyUp: (event: KeyboardEvent) => void;
@@ -205,10 +205,9 @@
             onclick={event => {
               if (blocked) return;
               const target = event.target;
-              const checkbox = target instanceof Element && target.closest('[data-ant-cascader-checkbox]');
-              if (!checkbox) onActivate(row, hover);
-              if (!row.option.disableCheckbox && (checkbox || !multiple || row.leaf))
-                onSelect(row);
+              const checkbox = target instanceof Element
+                && target.closest('[data-ant-cascader-checkbox]') !== null;
+              onRowClick(row, checkbox);
             }}>
             {#if multiple}
               <span data-ant-cascader-checkbox class={[

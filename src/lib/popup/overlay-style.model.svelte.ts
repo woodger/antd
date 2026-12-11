@@ -93,6 +93,7 @@ export function createOverlayStyle(
   }
 
   return {
+    refresh: update,
     initialStyle() {
       const layers = getLayers();
       // The first align should measure the already accepted width, including the prop invalid at reopen.

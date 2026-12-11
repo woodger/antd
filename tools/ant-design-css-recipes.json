@@ -2234,6 +2234,19 @@
     "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Wave: reset, ordinary/quick appear transitions; без keyframes.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
   },
   {
+    "id": "wave-prefix",
+    "output": "src/lib/vendor/wave-prefix.css.js",
+    "format": "module",
+    "expectedRules": 8,
+    "include": [
+      "^\\.ant-wave(?![-\\w])"
+    ],
+    "exclude": [],
+    "replacements": [],
+    "keyframes": [],
+    "header": "/* Ant Design 6.6.8 — MIT; see LICENSE.ant-design.\n * Wave reset and motion rules for custom provider prefixes.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+  },
+  {
     "id": "tabs-prefix",
     "output": "src/lib/vendor/tabs-prefix.css.js",
     "format": "module",

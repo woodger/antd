@@ -1,0 +1,395 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1040,
+      "height": 740
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "ssr": [
+    {"mode":"origin","loading":false,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"],["format","12345678901234567890.12"]],"view":{"skeleton":false,"content":"[N(12345678901234567890.12)]","origins":1,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"zero","loading":false,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":false,"content":"[0]","origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"clone","loading":false,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"],["format","12345678901234567890.12"]],"view":{"skeleton":false,"content":"[CopyN(12345678901234567890.12)12_000:030]","origins":1,"copies":1,"copyInteger":true,"copyDecimal":true}},
+    {"mode":"double","loading":false,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"],["format","12345678901234567890.12"],["format","12345678901234567890.12"]],"view":{"skeleton":false,"content":"[N(12345678901234567890.12)0N(12345678901234567890.12)]","origins":2,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"empty","loading":false,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":false,"content":"[]","origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"null","loading":false,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":false,"content":"[]","origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"false","loading":false,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":false,"content":"[]","origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"empty-text","loading":false,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":false,"content":"[]","origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"origin","loading":true,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":true,"content":null,"origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"zero","loading":true,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":true,"content":null,"origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"clone","loading":true,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":true,"content":null,"origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"double","loading":true,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":true,"content":null,"origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"empty","loading":true,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":true,"content":null,"origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"null","loading":true,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":true,"content":null,"origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"false","loading":true,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":true,"content":null,"origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}},
+    {"mode":"empty-text","loading":true,"trace":[["render","12345678901234567890.12",3,","," ","sample-statistic","sample-statistic-content-value authored-value",2],["title"]],"view":{"skeleton":true,"content":null,"origins":0,"copies":0,"copyInteger":false,"copyDecimal":false}}
+  ],
+  "browser": {
+    "frames": [
+      {
+        "phase": "initial",
+        "prefix": "sample-statistic",
+        "content": "[N(12345678901234567890.12)]",
+        "outputs": [
+          {
+            "tag": "span",
+            "kind": "origin",
+            "text": "N(12345678901234567890.12)",
+            "outlineOffset": "2px",
+            "standardClass": true,
+            "integer": null,
+            "decimal": null
+          }
+        ],
+        "skeleton": false,
+        "title": "Initial metric",
+        "focused": false,
+        "trace": [
+          [
+            "render",
+            "12345678901234567890.12",
+            3,
+            ",",
+            " ",
+            "sample-statistic",
+            "sample-statistic-content-value authored-value",
+            2
+          ],
+          [
+            "format",
+            "12345678901234567890.12"
+          ]
+        ]
+      },
+      {
+        "phase": "updated",
+        "prefix": "sample-statistic",
+        "content": "[N(-91.234)]",
+        "outputs": [
+          {
+            "tag": "span",
+            "kind": "origin",
+            "text": "N(-91.234)",
+            "outlineOffset": "2px",
+            "standardClass": true,
+            "integer": null,
+            "decimal": null
+          }
+        ],
+        "skeleton": false,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "-91.234",
+            3,
+            ",",
+            " ",
+            "sample-statistic",
+            "sample-statistic-content-value authored-value",
+            2
+          ],
+          [
+            "format",
+            "-91.234"
+          ]
+        ]
+      },
+      {
+        "phase": "zero",
+        "prefix": "sample-statistic",
+        "content": "[0]",
+        "outputs": [],
+        "skeleton": false,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "-91.234",
+            3,
+            ",",
+            " ",
+            "sample-statistic",
+            "sample-statistic-content-value authored-value",
+            2
+          ]
+        ]
+      },
+      {
+        "phase": "loading",
+        "prefix": "sample-statistic",
+        "content": null,
+        "outputs": [],
+        "skeleton": true,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "-91.234",
+            3,
+            ",",
+            " ",
+            "sample-statistic",
+            "sample-statistic-content-value authored-value",
+            2
+          ]
+        ]
+      },
+      {
+        "phase": "choose-while-loading",
+        "prefix": "sample-statistic",
+        "content": null,
+        "outputs": [],
+        "skeleton": true,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "-91.234",
+            3,
+            ",",
+            " ",
+            "sample-statistic",
+            "sample-statistic-content-value authored-value",
+            2
+          ]
+        ]
+      },
+      {
+        "phase": "update-while-loading",
+        "prefix": "changed-statistic",
+        "content": null,
+        "outputs": [],
+        "skeleton": true,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "300.678",
+            3,
+            ",",
+            " ",
+            "changed-statistic",
+            "changed-statistic-content-value authored-value",
+            2
+          ]
+        ]
+      },
+      {
+        "phase": "clone",
+        "prefix": "changed-statistic",
+        "content": "[CopyN(300.678)12_000:030]",
+        "outputs": [
+          {
+            "tag": "em",
+            "kind": "mark",
+            "text": "Copy",
+            "outlineOffset": "",
+            "standardClass": false,
+            "integer": null,
+            "decimal": null
+          },
+          {
+            "tag": "span",
+            "kind": "origin",
+            "text": "N(300.678)",
+            "outlineOffset": "2px",
+            "standardClass": true,
+            "integer": null,
+            "decimal": null
+          },
+          {
+            "tag": "span",
+            "kind": "copy",
+            "text": "12_000:03",
+            "outlineOffset": "4px",
+            "standardClass": false,
+            "integer": "12_000",
+            "decimal": ":03"
+          }
+        ],
+        "skeleton": false,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "300.678",
+            3,
+            ",",
+            " ",
+            "changed-statistic",
+            "changed-statistic-content-value authored-value",
+            2
+          ],
+          [
+            "format",
+            "300.678"
+          ]
+        ]
+      },
+      {
+        "phase": "double",
+        "prefix": "changed-statistic",
+        "content": "[N(300.678)0N(300.678)]",
+        "outputs": [
+          {
+            "tag": "span",
+            "kind": "origin",
+            "text": "N(300.678)",
+            "outlineOffset": "2px",
+            "standardClass": true,
+            "integer": null,
+            "decimal": null
+          },
+          {
+            "tag": "span",
+            "kind": "origin",
+            "text": "N(300.678)",
+            "outlineOffset": "2px",
+            "standardClass": true,
+            "integer": null,
+            "decimal": null
+          }
+        ],
+        "skeleton": false,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "300.678",
+            3,
+            ",",
+            " ",
+            "changed-statistic",
+            "changed-statistic-content-value authored-value",
+            2
+          ],
+          [
+            "format",
+            "300.678"
+          ],
+          [
+            "format",
+            "300.678"
+          ]
+        ]
+      },
+      {
+        "phase": "empty",
+        "prefix": "changed-statistic",
+        "content": "[]",
+        "outputs": [],
+        "skeleton": false,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "300.678",
+            3,
+            ",",
+            " ",
+            "changed-statistic",
+            "changed-statistic-content-value authored-value",
+            2
+          ]
+        ]
+      },
+      {
+        "phase": "null",
+        "prefix": "changed-statistic",
+        "content": "[]",
+        "outputs": [],
+        "skeleton": false,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "300.678",
+            3,
+            ",",
+            " ",
+            "changed-statistic",
+            "changed-statistic-content-value authored-value",
+            2
+          ]
+        ]
+      },
+      {
+        "phase": "restored",
+        "prefix": "changed-statistic",
+        "content": "[N(300.678)]",
+        "outputs": [
+          {
+            "tag": "span",
+            "kind": "origin",
+            "text": "N(300.678)",
+            "outlineOffset": "2px",
+            "standardClass": true,
+            "integer": null,
+            "decimal": null
+          }
+        ],
+        "skeleton": false,
+        "title": "Draft metric",
+        "focused": true,
+        "trace": [
+          [
+            "render",
+            "300.678",
+            3,
+            ",",
+            " ",
+            "changed-statistic",
+            "changed-statistic-content-value authored-value",
+            2
+          ],
+          [
+            "format",
+            "300.678"
+          ]
+        ]
+      }
+    ],
+    "sameValue": true,
+    "sameOwner": true,
+    "sameTitle": true
+  }
+}

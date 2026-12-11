@@ -11,10 +11,17 @@
   import { useConfig } from '../config-provider/config-context';
   import { useForm } from '../form/form-context';
   import {
-    connectPopup, getPopupActiveElement, isPopupFocusWithin, watchPopupMouseLeave,
+    connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin, watchPopupMouseLeave,
     type PopupConnection
   } from '../popup/popup.dom';
-  import { getPopupArrowStyle, getPopupPlacements } from '../popup/popup-position.engine';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import PopupMask from '../popup/PopupMask.svelte';
+  import { usePopupClick } from '../popup/popup-click.model.svelte';
+  import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
+  import { usePopupContentCache } from '../popup/popup-content.model.svelte';
+  import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
+  import { getPopupArrowStyle, getPopupPlacement, getPopupPlacements }
+    from '../popup/popup-position.engine';
   import { createDropdownPosition, dropdownFitVariables } from './dropdown-position.dom';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
@@ -27,16 +34,12 @@
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { getTooltipDelay, type TooltipPosition } from '../tooltip/tooltip.engine';
   import {
-    dropdownSemantics, getDropdownMatch, getDropdownMotionName, getDropdownSlideDirection,
-    isDropdownMenuKey
+    captureDropdownMenu, dropdownSemantics, getDropdownActions, getDropdownMatch, getDropdownMotionName,
+    getDropdownSlideDirection, isDropdownMenuKey, resolveDropdownMotionName
   } from './dropdown.engine';
   import type { DropdownMenuContext, DropdownMenuView } from './dropdown-menu-context';
   import { useMenuMotion } from '../menu/menu-motion.svelte';
-  import type {
-    DropdownOpenChangeInfo,
-    DropdownProps,
-    DropdownTrigger
-  } from './dropdown.types';
+  import type { DropdownOpenChangeInfo, DropdownProps } from './dropdown.types';
 
   let {
     open = $bindable<boolean | undefined>(),
@@ -52,15 +55,26 @@
     openClassName,
     popupRender,
     forceRender,
+    fresh,
+    mask,
+    maskClosable,
+    maskMotion,
     destroyOnHidden,
-    transitionName,
     defaultOpen = false,
     onOpenChange,
+    afterOpenChange,
+    onOverlayClick,
     trigger = ['hover'],
+    showAction,
+    hideAction,
+    focusDelay,
+    blurDelay,
     autoFocus = false,
     disabled,
     placement,
     align,
+    onPopupAlign,
+    getPopupClassNameFromAlign,
     arrow = false,
     autoAdjustOverflow = true,
     mouseEnterDelay = 0.15,
@@ -110,6 +124,11 @@
   let isOpen = $derived(providedOpen === undefined ? internalOpen : providedOpen ?? initialDefault);
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
+  const triggerEvents = usePopupTriggerEvents(() => host, () => dropdownProps, true, true);
+  const triggerClick = triggerEvents.forward(handleClick);
+  const triggerTouch = triggerEvents.forward(handleTouchStart);
+  const triggerFocus = triggerEvents.forward(handleTriggerFocus);
+  const triggerBlur = triggerEvents.forward(handleTriggerBlur);
   let positionAnchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
   let list = $state<HTMLUListElement>();
@@ -126,6 +145,7 @@
   let pending: ReturnType<typeof setTimeout> | undefined;
   let focusPending: 'first' | 'last' | null = null;
   let hovered = false;
+  let touched = false;
   let returningFromPortal = false;
   const hoveredSurfaces = new Set<HTMLElement>();
   const nestedPopups = new Set<HTMLElement>();
@@ -140,24 +160,39 @@
   let search = { text: '', time: 0 };
   let active = true;
   const menuCommand = $derived({ keepOpen: Boolean(menu?.selectable && menu.multiple), onOpenChange });
+  let visibilityHostRevision = $state(0);
+  let popupVisibilityRequest: boolean | undefined;
+  let triggerVisibilityRequest = false;
+  let pendingContentHostCheck = false;
+  const menuClicks = new WeakMap<Event, 'menu' | 'keyboard'>();
   let committedMenuCommand = untrack(() => menuCommand);
   let mounted = $state(false);
   let visited = $state(false);
   let reducedMotion = $state(false);
+  let previousVisibility = false;
+  let pendingVisibilityChange = $state.raw<{ open: boolean }>();
   let popupConnection: PopupConnection | undefined;
   let resolvedDisabled = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
   let visible = $derived(!resolvedDisabled && isOpen);
   const expanded = $derived(visible && shown);
-  const alignPoint = $derived(supports('contextMenu'));
-  const requestedContent = $derived({ renderer: popupRender, hasMenu: Boolean(menu?.items) });
-  let acceptedContent = $state.raw<typeof requestedContent>();
-  const content = $derived(visible || !acceptedContent ? requestedContent : acceptedContent);
-  const customContent = $derived(Boolean(content.renderer) || !content.hasMenu);
+  const contextMenuTrigger = $derived(typeof trigger === 'string'
+    ? trigger === 'contextMenu' : trigger.includes('contextMenu'));
+  const actionOverrides = $derived(showAction !== undefined || hideAction !== undefined);
+  const actions = $derived(getDropdownActions(trigger, showAction, hideAction));
+  const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
+  const dismissOnOutsidePress = $derived(clickToHide || actions.hide.has('touch'));
+  // The delegated options treat an explicitly supplied undefined as false.
+  const alignPoint = $derived('alignPoint' in dropdownProps
+    ? Boolean(dropdownProps.alignPoint) : contextMenuTrigger);
+  const matchTriggerWidth = $derived('minOverlayWidthMatchTrigger' in dropdownProps
+    ? Boolean(dropdownProps.minOverlayWidthMatchTrigger) : !alignPoint);
+  const dismissOnPointScroll = $derived(alignPoint && clickToHide);
   const nativeShell = $derived(Boolean(menu?.items) && !popupRender
     && destroyOnHidden === undefined && forceRender === undefined);
   const retain = $derived(Boolean(forceRender || visited && !destroyOnHidden));
   const renderRequested = $derived(visible || retain);
-  const motionName = $derived(transitionName ?? getDropdownMotionName(rootPrefix, requestedPlacement));
+  const customMotionName = $derived(resolveDropdownMotionName(componentPrefix, dropdownProps));
+  const motionName = $derived(customMotionName ?? getDropdownMotionName(rootPrefix, requestedPlacement));
   const motionCss = $derived(runtimeStyles && getDropdownMotionCss(componentPrefix, rootPrefix));
   const popupMotion = useMenuMotion(() => host, () => popup, () => ({
     motion: {
@@ -167,14 +202,32 @@
     },
     present: mounted && renderRequested,
     visible: mounted && visible,
-    enabled: mounted && designTokens.state.token.motion && !reducedMotion,
+    enabled: mounted && designTokens.state.token.motion !== false && !reducedMotion,
     inactive: !mounted || resolvedDisabled,
     forced: Boolean(forceRender),
     settleWithoutAnimation: true
   }));
   const leaving = $derived(popupMotion.state.phase === 'leave');
   const presented = $derived(visible || leaving);
-  const rendered = $derived(nativeShell || mounted && (renderRequested || leaving));
+  const notifyingClose = $derived(afterOpenChange !== undefined
+    && pendingVisibilityChange?.open === false);
+  const rendered = $derived(nativeShell || mounted && (renderRequested || leaving || notifyingClose));
+  const refreshContent = $derived(visible || fresh === true);
+  const readContent = usePopupContentCache(
+    () => ({
+      renderer: popupRender,
+      menu: menu?.items ? menu : undefined,
+      semantics,
+      menuId,
+      label: ariaLabel,
+      labelReference: ariaLabelledby
+    }),
+    () => rendered,
+    () => refreshContent,
+    value => ({ ...value, menu: value.menu && captureDropdownMenu(value.menu) })
+  );
+  const content = $derived(readContent());
+  const customContent = $derived(Boolean(content.renderer) || !content.menu);
   const popupStyleLayers = $derived([
     componentTheme.style,
     popupMotion.state.style,
@@ -185,11 +238,15 @@
   const portal = createPopupContainer(() => ({
     open: mounted && (presented || Boolean(forceRender)),
     rendered,
-    reference: anchor,
+    reference: anchor?.isConnected ? anchor : host?.firstElementChild ?? host,
     getPopupContainer: getPopupContainer || config.getPopupContainer,
     themeStyle: popupStyle,
     preserveVariables: ['--ant-dropdown-anchor-width', ...dropdownFitVariables]
-  }));
+  }), () => {
+    void visibilityHostRevision;
+    Object.values(dropdownProps);
+  }, () => pointer);
+  const popupPortalAttributes = portal.prepareAttributes();
   const legacySide = $derived(requestedPlacement.startsWith('top') ? 'top' : 'bottom');
   const legacyAlignment = $derived(
     requestedPlacement.endsWith('Left')
@@ -209,8 +266,8 @@
   });
   const builtinPlacements = $derived.by(() => {
     const lateral = requestedPlacement.startsWith('left') || requestedPlacement.startsWith('right');
-    if (!alignPoint && !lateral && !align && typeof arrow !== 'object'
-      && typeof autoAdjustOverflow !== 'object') {
+    if (!alignPoint && !lateral && !align && !onPopupAlign && !getPopupClassNameFromAlign
+      && typeof arrow !== 'object' && typeof autoAdjustOverflow !== 'object') {
       return undefined;
     }
 
@@ -220,14 +277,20 @@
   const sourceAligned = $derived(Boolean(builtinPlacements) || portalAligned);
   const legacySuffix = $derived(legacyAlignment === 'left' ? 'Left'
     : legacyAlignment === 'right' ? 'Right' : '');
+  const alignmentClass = usePopupAlignmentClass(
+    () => getPopupClassNameFromAlign, () => sourcePlacements[requestedPlacement]
+  );
   const actualPlacement = $derived.by(() => {
+    if (getPopupClassNameFromAlign) {
+      return getPopupPlacement(sourcePlacements, alignmentClass.alignment, alignPoint);
+    }
     if (!shown) return requestedPlacement;
 
     return sourceAligned ? alignedPlacement : `${actualSide}${legacySuffix}`;
   });
   const portalMotion = $derived.by((): InlineStyleLayer => {
     const { phase, step } = popupMotion.state;
-    if (!phase || step !== 'active' || transitionName !== undefined) return;
+    if (!phase || step !== 'active' || customMotionName !== undefined) return;
 
     const requested = getDropdownSlideDirection(requestedPlacement);
     const actual = actualPlacement ? getDropdownSlideDirection(actualPlacement) : requested;
@@ -252,12 +315,44 @@
   $effect.pre(() => { committedMenuCommand = menuCommand; });
 
   $effect.pre(() => {
+    const open = mounted && visible;
+    if (open === previousVisibility) {
+      return;
+    }
+
+    previousVisibility = open;
+    pendingVisibilityChange = { open };
+  });
+
+  $effect.pre(() => {
     // A forceRender panel prepared before its first open has not yet been retained.
     if (mounted && visible) visited = true;
     else if (!rendered) visited = false;
+  });
 
-    if (!rendered) acceptedContent = undefined;
-    else if (visible || !acceptedContent) acceptedContent = requestedContent;
+  $effect(() => {
+    const change = pendingVisibilityChange;
+    if (!change || popupMotion.state.phase || shown !== change.open) {
+      return;
+    }
+
+    let current = true;
+    // Let the browser close the top-layer panel before the callback inspects the retained DOM.
+    void tick().then(() => {
+      if (!current || change !== pendingVisibilityChange || change.open !== (mounted && visible)) {
+        return;
+      }
+
+      const notify = afterOpenChange;
+      try {
+        notify?.(change.open);
+      }
+      finally {
+        if (change === pendingVisibilityChange) pendingVisibilityChange = undefined;
+      }
+    });
+
+    return () => { current = false; };
   });
 
   $effect(() => {
@@ -276,6 +371,10 @@
 
     // Preserves the previous defaultOpen fallback when external control is removed.
     if (next === undefined && previousOwnerOpen !== undefined) internalOpen = initialDefault;
+    if (next !== previousOwnerOpen) {
+      triggerVisibilityRequest = next ?? initialDefault;
+      pendingContentHostCheck = false;
+    }
     previousOwnerOpen = next;
   });
 
@@ -380,6 +479,21 @@
     return untrack(() => connectPosition(surface, source));
   });
 
+  usePopupClick(() => popup, captured => {
+    const notify = onOverlayClick;
+    const refresh = captured ? portal.captureOwnerUpdate(true) : undefined;
+    return event => {
+      const command = menuClicks.get(event);
+      const refreshing = active && command !== 'keyboard'
+        && trackPopupRequest(false, command ?? 'content');
+      if (refreshing) publishAndResolveHost(() => notify?.(event));
+      else {
+        notify?.(event);
+        refresh?.();
+      }
+    };
+  });
+
   // Owns the ordinary fit-content insets and the portal projection for this surface.
   function connectPosition(surface: HTMLDivElement, source: Element) {
     const view = surface.ownerDocument.defaultView;
@@ -396,7 +510,10 @@
       get sourceAlign() { return align; },
       get builtinPlacements() { return builtinPlacements; },
       get alignPoint() { return alignPoint; },
-      get outsideEvents() { return alignPoint ? 'mouse' : 'pointer'; },
+      outsideEvents: 'mouse',
+      outsidePointerPress: isNativeOutsidePress,
+      get mask() { return mask; },
+      get maskClosable() { return maskClosable; },
       get interactive() { return visible; },
       pauseAlignment: () => leaving || popupMotion.state.step === 'start'
         || popupMotion.state.step === 'active',
@@ -405,7 +522,7 @@
         ? (arrow ? designTokens.state.token.sizePopupArrow / 2 : 0)
           + designTokens.state.token.marginXXS : undefined),
       anchorWidthVariable: '--ant-dropdown-anchor-width',
-      getAnchorWidth: () => alignPoint ? 0 : undefined,
+      getAnchorWidth: () => matchTriggerWidth ? undefined : 0,
       getAnchorRect(rect) {
         return alignPoint && pointer ? new DOMRect(pointer.x, pointer.y) : rect;
       },
@@ -422,10 +539,17 @@
           probe.style.setProperty('--ant-dropdown-layout-width', 'auto');
           probe.style.setProperty('--ant-dropdown-anchor-width', width);
         }),
-        canProject: () => !transitionName || !designTokens.state.token.motion || reducedMotion
+        canProject: () => !customMotionName || designTokens.state.token.motion === false
+          || reducedMotion
       },
       preserveFocus: false,
       isRelatedTarget: ownsInteractionTarget,
+      get onAlign() {
+        const notify = onPopupAlign;
+        return visible && notify
+          ? (position: TooltipPosition) => notify(surface, position.sourceAlign ?? {})
+          : undefined;
+      },
       onPlacement: (_, current) => updatePlacement(current),
       onDismiss: handleDismiss,
       onVisibilityChange: (next) => {
@@ -474,14 +598,14 @@
   $effect(() => {
     const source = anchor;
     const surface = popup;
-    if (expanded && alignPoint && source && surface) {
+    if (expanded && dismissOnPointScroll && source && surface) {
       return connectPointDismissal(source, surface);
     }
   });
 
   $effect(() => {
     const surface = popup;
-    if (!surface || !expanded || alignPoint || !supports('hover')) {
+    if (!surface || !expanded || !actions.hide.has('hover')) {
       return;
     }
 
@@ -507,11 +631,11 @@
     popupConnection?.forceAlign();
   }
 
-  function supports(kind: DropdownTrigger) {
-    return typeof trigger === 'string' ? trigger === kind : trigger.includes(kind);
-  }
-
   function updatePlacement(position: TooltipPosition) {
+    const fallback = sourcePlacements[`${position.placement}${legacySuffix}`];
+    alignmentClass.update(position.sourceAlign ?? {
+      ...sourcePlacements[requestedPlacement], points: fallback?.points
+    });
     portalAligned = Boolean(position.sourceAlign);
     if (builtinPlacements || portalAligned) {
       alignedPlacement = position.alignedPlacement;
@@ -532,7 +656,8 @@
     if (!view) return;
 
     const targets = new Set<EventTarget>([view]);
-    for (const node of [source, surface]) {
+    const destination = portal.getTarget() ?? surface;
+    for (const node of [source, destination]) {
       const root = node.getRootNode();
       if (root instanceof ShadowRoot) targets.add(root);
     }
@@ -566,7 +691,49 @@
 
   function wanted() {
     return !dismissed && (clicked || menuFocused || hoveredSurfaces.size > 0
-      || hovered && supports('hover'));
+      || hovered && actions.show.has('hover'));
+  }
+
+  /** Отражает внутренние запросы rc-dropdown, от которых зависит перечитывание getter. */
+  function trackPopupRequest(next: boolean, source: 'trigger' | 'menu' | 'content') {
+    const popupChanged = popupVisibilityRequest !== next;
+    const triggerChanged = source === 'trigger' && triggerVisibilityRequest !== next;
+    const refresh = popupChanged || triggerChanged || pendingContentHostCheck;
+
+    if (source === 'trigger') triggerVisibilityRequest = next;
+    popupVisibilityRequest = next;
+    // Отдельный клик по содержимому даёт ещё одно чтение при следующем запросе.
+    pendingContentHostCheck = source === 'content' && popupChanged;
+    return refresh;
+  }
+
+  /** Перечитывает хост после синхронных обновлений владельца в обработчике. */
+  function publishAndResolveHost(publish: () => void) {
+    try {
+      publish();
+    }
+    finally {
+      if (active) visibilityHostRevision += 1;
+    }
+  }
+
+  /** Публикует запрос с исходным слушателем даже при смене владельца в bind:open. */
+  function publishVisibility(next: boolean, source: DropdownOpenChangeInfo['source']) {
+    const changed = next !== isOpen;
+    if (!changed && source !== 'menu') return;
+
+    const notify = onOpenChange;
+    function publish() {
+      if (changed) {
+        internalOpen = next;
+        open = next;
+      }
+      notify?.(next, { source });
+    }
+
+    if (source === 'menu') publish();
+    else if (trackPopupRequest(next, source)) publishAndResolveHost(publish);
+    else portal.notifyOwner(publish, true);
   }
 
   function request(
@@ -576,31 +743,25 @@
   ) {
     cancelPending();
     const requestAnchor = anchor;
+    // The action remains queued if the owner replaces its options before the timer fires.
+    const independentAction = actionOverrides;
     // hover combined with contextMenu has no hideAction=hover. Leaving the trigger does not cancel the opening delay.
-    const retainedHover = next && delay > 0 && alignPoint;
+    const retainedHover = next && delay > 0 && contextMenuTrigger;
 
     function apply() {
       pending = undefined;
       if (!active) return;
 
       if (source === 'trigger') {
-        const canOpen = !next || !resolvedDisabled
-          && (wanted() || retainedHover && alignPoint && supports('hover'));
+        const canOpen = !next || !isTriggerDisabled()
+          && (independentAction || actionOverrides || wanted()
+            || retainedHover && contextMenuTrigger && actions.show.has('hover'));
         if (!canOpen || !requestAnchor?.isConnected || requestAnchor !== anchor) {
           return;
         }
       }
 
-      const changed = next !== isOpen;
-      if (changed || source === 'menu') {
-        // A function binding can replace this listener before the request is delivered.
-        const notify = onOpenChange;
-        if (changed) {
-          internalOpen = next;
-          open = next;
-        }
-        notify?.(next, { source });
-      }
+      publishVisibility(next, source);
       if (active && next && visible && shown && focusPending) {
         focusRequestedEdge();
       }
@@ -690,6 +851,10 @@
 
   // An outside click can move focus to the same control after requesting close.
   function handleDismiss(reason: 'escape' | 'outside', target?: Node) {
+    if (reason === 'outside' && !dismissOnOutsidePress) {
+      return;
+    }
+
     const label = target instanceof Element ? target.closest<HTMLLabelElement>('label') : null;
     dismissedFocusTarget = target && focusedInPopup() ? label?.control ?? target : undefined;
     close(reason);
@@ -720,6 +885,15 @@
     }
   }
 
+  function runMenuCommand(event: MouseEvent | KeyboardEvent, dispatch: () => void) {
+    if (event.type === 'click') {
+      // Нативный click кнопки при Enter соответствует обработке команды через keydown в React.
+      const command = event.detail > 0 || !event.isTrusted ? 'menu' : 'keyboard';
+      menuClicks.set(event, command);
+    }
+    portal.notifyOwner(dispatch);
+  }
+
   function closeFromCommand() {
     const { keepOpen, onOpenChange: notify } = active ? menuCommand : committedMenuCommand;
     if (keepOpen) return;
@@ -735,7 +909,7 @@
 
   function handleEnter(event: PointerEvent) {
     returningFromPortal = false;
-    if (isTriggerDisabled() || event.pointerType === 'touch') {
+    if (isTriggerDisabled() || event.pointerType === 'touch' || actionOverrides && touched) {
       return;
     }
 
@@ -743,12 +917,12 @@
   }
 
   function handleMouseReturn(event: MouseEvent) {
-    if (!returningFromPortal) {
+    if (!returningFromPortal && !actionOverrides) {
       return;
     }
 
     returningFromPortal = false;
-    if (!isTriggerDisabled()) {
+    if (!isTriggerDisabled() && !(actionOverrides && touched)) {
       enterTrigger(event);
     }
   }
@@ -756,14 +930,14 @@
   function enterTrigger(event: MouseEvent) {
     hovered = true;
     dismissed = false;
-    if (supports('hover')) {
+    if (actions.show.has('hover')) {
       rememberPointer(event);
       request(true, getTooltipDelay(mouseEnterDelay));
     }
   }
 
   function handleLeave(event: PointerEvent) {
-    if (event.pointerType === 'touch') {
+    if (event.pointerType === 'touch' || actionOverrides && touched) {
       return;
     }
 
@@ -771,22 +945,61 @@
     requestHoverClose();
   }
 
+  // The source trigger also receives compatibility mouse events at its boundaries.
+  function handleMouseLeave() {
+    if (actionOverrides && !touched) {
+      hovered = false;
+      requestHoverClose();
+    }
+  }
+
   function requestHoverClose() {
-    if (!alignPoint && supports('hover') && !wanted()) {
+    if (actions.hide.has('hover') && (actionOverrides || !wanted())) {
       request(false, getTooltipDelay(mouseLeaveDelay));
     }
   }
 
-  function handleTouchStart() {
-    if (!supports('hover') || supports('click') || isTriggerDisabled()) {
+  function handleTriggerFocus() {
+    if (!active || closing || isTriggerDisabled() || !actions.show.has('focus')) {
       return;
     }
 
-    if (visible) {
-      // With contextMenu, the click action handles dismissal after the touch.
-      if (!alignPoint) {
-        close('trigger');
+    dismissed = false;
+    request(true, getTooltipDelay(focusDelay, 0));
+  }
+
+  function handleTriggerBlur(event: FocusEvent) {
+    if (closing || !actions.hide.has('focus')
+      || event.relatedTarget instanceof Node && host?.contains(event.relatedTarget)) {
+      return;
+    }
+
+    const target = anchor;
+    const delay = getTooltipDelay(blurDelay, 0);
+    function dismissAfterBlur() {
+      if (active && !closing && target?.isConnected && target === anchor) {
+        request(false, delay);
       }
+    }
+
+    // A blur with no destination can be caused by removal of the trigger.
+    if (event.relatedTarget === null) queueMicrotask(dismissAfterBlur);
+    else dismissAfterBlur();
+  }
+
+  function handleTouchStart() {
+    const show = actions.show.has('touch');
+    const hide = actions.hide.has('touch');
+    if ((!show && !hide) || isTriggerDisabled()) {
+      return;
+    }
+
+    if (actionOverrides) touched = true;
+    if (visible && hide) {
+      close('trigger');
+      return;
+    }
+    if (visible || !show) {
       return;
     }
 
@@ -803,14 +1016,20 @@
       return;
     }
 
-    const clickToOpen = supports('click');
-    if (alignPoint) {
+    const clickToOpen = actions.show.has('click');
+    if (actionOverrides) {
+      if (visible && clickToHide) close('trigger');
+      else if (!visible && clickToOpen) openFromClick(event);
+      if (active && (clickToOpen || clickToHide)) touched = false;
+      return;
+    }
+    if (contextMenuTrigger) {
       // A regular click closes a contextMenu panel even without trigger=click.
       if (visible) close('trigger');
       else if (clickToOpen) openFromClick(event);
       return;
     }
-    if (!clickToOpen && !(event.detail === 0 && supports('hover'))) return;
+    if (!clickToOpen && !(event.detail === 0 && actions.show.has('hover'))) return;
 
     if (clicked || visible && !wanted()) {
       close('trigger');
@@ -829,9 +1048,18 @@
   }
 
   function handleContextMenu(event: MouseEvent) {
-    if (!alignPoint || event.defaultPrevented || isTriggerDisabled()) return;
+    triggerEvents.capture(event);
+    if (!triggerEvents.isTriggerEvent(event) || !actions.show.has('contextMenu')
+      || event.defaultPrevented || isTriggerDisabled()) {
+      return;
+    }
 
     event.preventDefault();
+    if (visible && actions.hide.has('contextMenu')) {
+      close('trigger');
+      return;
+    }
+
     rememberPointer(event);
     clicked = true;
     dismissed = false;
@@ -841,7 +1069,7 @@
 
   function handleTriggerKeydown(event: KeyboardEvent) {
     if (event.defaultPrevented || event.isComposing || isTriggerDisabled()
-      || !visible && !supports('click') && !supports('hover')) {
+      || !visible && !actions.show.has('click') && !actions.show.has('hover')) {
       return;
     }
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
@@ -859,7 +1087,12 @@
     if (!visible || event.pointerType === 'touch') return;
 
     hoveredSurfaces.add(surface);
-    cancelPending();
+    if (actionOverrides) {
+      if (actions.show.has('hover')) request(true, getTooltipDelay(mouseEnterDelay));
+    }
+    else {
+      cancelPending();
+    }
   }
 
   function leavePopup(surface: HTMLElement, event: PointerEvent) {
@@ -938,7 +1171,7 @@
     menuFocused = true;
     dismissedFocusTarget = undefined;
     leavingByTab = false;
-    cancelPending();
+    if (!actionOverrides) cancelPending();
   }
 
   function handleFocusout(event: FocusEvent) {
@@ -963,7 +1196,11 @@
     const clickedOutside = outsideTarget && next instanceof Node
       && (next.contains(outsideTarget) || outsideTarget.contains(next));
     const returnsToTrigger = next instanceof Node && host?.contains(next);
-    const keepOpen = !leavingByTab && (clickedOutside || returnsToTrigger);
+    const maskLocked = mask && maskClosable === false;
+    // The native range can move focus before touchstart has a chance to cancel the gesture.
+    const focusInRange = next instanceof Element && Boolean(next.closest('[data-ant-slider-range]'));
+    const keepOpen = !leavingByTab && (maskLocked || !dismissOnOutsidePress
+      || actionOverrides || clickedOutside || returnsToTrigger || focusInRange);
     menuFocused = false;
     focusedMenu = undefined;
     leavingByTab = false;
@@ -1083,13 +1320,14 @@
     return {
       get prefixCls() { return componentPrefix; },
       get menuPrefix() { return menuPrefix; },
-      get activeKey() { return origin ? menu?.activeKey : undefined; },
+      get activeKey() { return origin ? content.menu?.activeKey : undefined; },
       get visible() { return visible; },
       get sourceTheme() { return Boolean(componentTheme.className); },
       get themeStyle() { return componentTheme.style; },
       isFocused: element => menuFocused && (origin && !customContent || focusedMenu === element),
       canActivate: event => active && expanded && !event.defaultPrevented,
-      command: closeFromCommand,
+      runCommand: runMenuCommand,
+      closeCommand: closeFromCommand,
       keydown: handleMenuKeydown,
       focusRow,
       registerMenu,
@@ -1151,9 +1389,10 @@
 </style>
 
 {#snippet originMenu()}
-  {#if menu?.items}<DropdownMenu {menu} {semantics} context={menuContext} id={menuId}
-    label={ariaLabel} labelReference={ariaLabelledby} labelledby={triggerId}
-    bind:nativeElement={list} />{/if}
+  <DropdownMenu menu={content.menu} semantics={content.semantics}
+    context={menuContext} id={content.menuId} label={content.label}
+    labelReference={content.labelReference} labelledby={triggerId}
+    bind:nativeElement={list} />
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss}
@@ -1164,15 +1403,23 @@
   data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix}
   data-ant-dropdown-icon-prefix={iconPrefix} bind:this={host} id={triggerId} role="presentation"
   class={[`${componentPrefix}-trigger`, className]} {style} onpointerenter={handleEnter}
-  onmouseenter={handleMouseReturn} onpointerleave={handleLeave} ontouchstart={handleTouchStart}
-  onclick={handleClick} oncontextmenucapture={handleContextMenu}
+  onmouseenter={handleMouseReturn} onpointerleave={handleLeave} onmouseleave={handleMouseLeave}
+  onmouseover={triggerEvents.deliver} onmouseout={triggerEvents.deliver}
+  onmousedown={triggerEvents.deliver}
+  ontouchstart={triggerTouch} onclick={triggerClick}
+  oncontextmenucapture={handleContextMenu} oncontextmenu={triggerEvents.deliver}
+  onfocusin={triggerFocus} onfocusout={triggerBlur}
   onkeydown={handleTriggerKeydown}>{@render children()}</span>
 <NoCompactStyle>{#if rendered}
-<div data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}
+{#if mask}<PopupMask open={visible} prefix={componentPrefix} {popup} container={portal.getTarget()}
+  zIndex={layer.zIndex} {forceRender} motion={maskMotion}
+  motionEnabled={designTokens.state.token.motion} />{/if}<div
+  data-ant-dropdown-popup data-ant-dropdown-prefix={componentPrefix} data-ant-dropdown-root-prefix={rootPrefix} data-ant-dropdown-menu-prefix={menuPrefix} data-ant-dropdown-source-theme={componentTheme.className ? true : undefined}
   data-ant-dropdown-source-align={sourceAligned || undefined}
   data-ant-dropdown-motion data-ant-dropdown-static-motion={!runtimeStyles || undefined}
   data-ant-dropdown-placement={actualPlacement}
-  bind:this={popup} id={popupId} popover="manual" role={customContent ? 'dialog' : 'presentation'}
+  {...popupPortalAttributes} bind:this={popup} id={popupId} popover="manual"
+  role={customContent ? 'dialog' : 'presentation'}
   tabindex="-1" aria-label={customContent ? ariaLabel : undefined}
   aria-labelledby={customContent ? ariaLabelledby ?? (ariaLabel ? undefined : triggerId) : undefined}
   hidden
@@ -1185,6 +1432,7 @@
     config.dropdown?.class,
     semantics.rootClass,
     actualPlacement && `${componentPrefix}-placement-${actualPlacement}`,
+    alignmentClass.className,
     config.direction === 'rtl' && `${componentPrefix}-rtl`,
     popupMotion.state.className
   ]} style={untrack(() => popupStyle)}
@@ -1192,12 +1440,13 @@
   onpointerenter={event => enterPopup(event.currentTarget, event)}
   onpointerleave={event => leavePopup(event.currentTarget, event)}
   onfocusin={handleFocusin} onfocusout={handleFocusout}
+  onclick={notifyPopupClick}
   onkeydown={customContent ? handlePopupKeydown : undefined}
   onanimationend={popupMotion.end} ontransitionend={popupMotion.end}>
   {#if arrow}<span data-ant-dropdown-arrow class={`${componentPrefix}-arrow`}
     style={arrowStyle} aria-hidden="true"></span>{/if}
   {#if content.renderer}<DropdownPopupContent renderer={content.renderer}
-    origin={content.hasMenu ? originMenu : undefined} context={popupContext} />
-  {:else if content.hasMenu}{@render originMenu()}{/if}
+    origin={content.menu ? originMenu : undefined} refresh={refreshContent} context={popupContext} />
+  {:else if content.menu}{@render originMenu()}{/if}
 </div>
 {/if}</NoCompactStyle>

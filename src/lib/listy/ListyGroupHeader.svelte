@@ -1,5 +1,6 @@
 <script lang="ts" generics="T, K extends ListyKey">
   import type { Attachment } from 'svelte/attachments';
+  import RenderContent from '../RenderContent.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
   import type { ListyHeader } from './listy.engine';
@@ -30,6 +31,8 @@
     style,
     top === undefined ? undefined : `top:${top}px`
   ));
+  const content = $derived(typeof title === 'function'
+    ? undefined : title.render(row.groupKey, row.items));
 </script>
 
 <div {@attach attach} class={[
@@ -38,5 +41,9 @@
   fixed && `${prefixCls}-group-header-fixed`,
   className
 ]} style={headerStyle}>
-  {@render title(row.groupKey, row.items)}
+  {#if typeof title === 'function'}
+    {@render title(row.groupKey, row.items)}
+  {:else}
+    <RenderContent value={content} />
+  {/if}
 </div>

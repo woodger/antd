@@ -72,8 +72,18 @@ calls the global getter without a trigger, as Ant Design 6.6.8
 does. `false` keeps the DOM in place and disables the global
 fallback. On `open` changes, the container resolves after the
 DOM update. Selectors and getters see a node mounted together
-with opening. With neither setting, existing native placement
-applies. [Ant Design 6.6.8 comparison](../../../tests/browser/drawer/drawer-container-timing.spec.ts)
+with opening. They also resolve again after other Modal props
+change, such as `title`. Changing which node the selector matches or
+the getter returns leaves the panel in its current container until
+resolution runs again. With neither setting, existing native placement
+applies.
+A Modal that stays open follows a container mounted or replaced by
+`onCancel`, `onOk`, or `closable.onClose` in the same update. Moving to that
+container recreates the panel and reports `afterOpenChange(true)` for the
+new panel.
+[Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
+[Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts) ·
+[Visibility request comparison](../../../tests/browser/dialog/dialog-request-host.spec.ts)
 
 ```svelte
 <script lang="ts">
@@ -88,9 +98,14 @@ applies. [Ant Design 6.6.8 comparison](../../../tests/browser/drawer/drawer-cont
 </Modal>
 ```
 
-The getter runs only after browser mount, including for a
-closed Modal. The first move into a ready container preserves
-SSR DOM. A new function returning the same container preserves
+Container getters run in the browser, including for a closed Modal.
+Client content mounts in its first selected host. A host created
+together with opening can replace a provisional panel before the
+native dialog opens. On hydration, Modal keeps and moves the
+server-rendered panel, including when the getter is client-only.
+[First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json)
+
+A new function returning the same container preserves
 content, drafts, selection, and focus. Changing the actual
 container recreates the dialog and contents as with a React
 portal. Moving a closing Drawer cancels the old panel's motion
@@ -170,9 +185,10 @@ preserve DOM, drafts, selection, and focus.
 ## Mounting and transition completion
 
 Without mount settings, Modal renders a closed dialog and
-its content, including in SSR. Ant Design 6.6.8 mounts an
-ordinary Modal at first open. Svelte `forceRender={false}`
-enables that lazy mode. `forceRender={true}` mounts the panel
+its ordinary or Snippet content, including in SSR. A computed
+`modalRender` or `footer` waits for the first open, as in Ant Design 6.6.8.
+Svelte `forceRender={false}` enables lazy mounting for any content.
+`forceRender={true}` mounts the panel
 ahead of time. `destroyOnHidden` delays first mount until opening
 and removes the panel after hiding. With `forceRender={true}`,
 the panel is retained. Retaining it preserves DOM and drafts.
@@ -181,12 +197,17 @@ After removal, the next opening creates a new panel.
 A lazy panel retains its last authored title, body, close icon,
 footer, and action content while it stays mounted after closing.
 State inside mounted Snippets stays reactive. Eager panels continue
-to render new content while closed, including the Svelte default.
+to render new content while closed, including the Svelte default
+for ordinary and Snippet content. A lazy computed `modalRender`
+continues to evaluate updates while closed.
+Its last visible result stays in the container until reopening.
 [React array measurements](../../../tests/browser/fixtures/ant-design-modal-arrays-reference.json)
 
 The panel scales from 0.2 to 1 on opening and reverses on close.
-The mask fades independently. Durations come from theme
-tokens. `theme.token.motion: false` and
+The panel uses the effective `motionDurationSlow` on opening and
+`motionDurationMid` on closing. The mask fades independently using
+`motionDurationMid` in both directions. Durations include overrides
+from `theme.components.Modal`. `theme.token.motion: false` and
 `prefers-reduced-motion: reduce` finish transitions without
 animation. Focus and scroll lock rules apply until the dialog
 closes. `afterOpenChange(true)` runs after opening. On close,
@@ -194,7 +215,8 @@ Modal first releases modality, restores focus according to
 `focusable`, and finishes removal with `destroyOnHidden`.
 It calls `afterClose()` and then `afterOpenChange(false)`.
 Reopening during exit retains contents and cancels the close
-notification.
+notification. A reopen after the native dialog closes keeps the
+completed close's callbacks before the next opening notification.
 
 The options also apply to contextual confirmations. Their
 owner settles `await` when a decision is made. After close,
@@ -203,6 +225,7 @@ can see their updates. SSR runs neither animation nor
 callbacks. The first opening during hydration uses the rendered
 DOM. [Ant Design 6.6.8 snapshots](../../../tests/browser/fixtures/ant-design-modal-lifecycle-reference.json) ·
 [Chromium](../../../tests/browser/modal/modal-lifecycle.spec.ts) · [SSR](../../../tests/package/modal/modal-lifecycle.ssr.test.ts) · [Hydration](../../../tests/browser/modal/modal-lifecycle-hydration.spec.ts)
+[Duration comparison](../../../tests/reference/ant-design-layer-motion-duration-reference.json)
 
 ## Named transitions and transform origin
 
@@ -245,6 +268,8 @@ A button runs the Modal action first and then its `onclick`
 or `onClick`. In a confirmation, pressing the same button
 again during its Promise skips both handlers, even with the
 loading indicator turned off through `loading: false`.
+An accepted cancel request sets `bind:open` to `false` once and reports its
+completion through `afterOpenChange(false)`.
 
 The footer Snippet receives the default group and Snippets for
 individual buttons. For example, ordinary and confirmation
@@ -268,6 +293,29 @@ content renders after the confirmation body. A Snippet that
 places buttons individually supplies its own group markup. Cancel
 appears when `okCancel` allows it.
 
+A computed footer accepts an object implementing `ModalFooterRenderer`.
+Return a Snippet, scalar, or nested array from `render`.
+
+```ts
+const footer: ModalFooterRenderer = {
+  render(_defaultFooter, { OkBtn, CancelBtn }) {
+    return [OkBtn, 0, CancelBtn];
+  }
+};
+```
+
+The method receives the original button group and individual button Snippets.
+Each button keeps its confirmation or cancellation action, including pending
+Promise handling. Contextual and static confirmations wrap the computed result
+in `-confirm-btns`. Returning `null` empties the wrapper.
+
+A closed lazy panel keeps the last visible result and pauses the footer
+method until reopening. `forceRender={true}` lets the footer update while
+closed. The `loading` skeleton removes the footer and pauses the method.
+Native SSR renders the footer for an open or forced panel. The React
+portal defers rendering to the client.
+[React measurements](../../../tests/reference/ant-design-modal-footer-render-reference.json) · [Chromium](../../../tests/browser/modal/modal-footer-render.spec.ts) · [SSR and types](../../../tests/package/modal/modal-footer-render.ssr.test.ts)
+
 The ordinary Modal footer resets the inherited disabled setting and
 keeps the configured size. Explicit Button `disabled` and Modal button
 options still apply. [ConfigProvider.useConfig](../config-provider.md#reading-size-and-disabled-settings)
@@ -287,7 +335,12 @@ and focus when the icon namespace changes.
 [React icon measurements](../../../tests/reference/ant-design-dialog-icon-prefix.json)
 
 An ordinary Modal calls local `closable.onClose` after
-`onOk` or `onCancel`. A confirmation calls it when a button
+`onOk` or `onCancel`. On dismissal, Modal writes `open=false` before
+calling `onCancel` and `closable.onClose` from the initiating render.
+This includes synchronous prop replacement or removal in the binding setter.
+[React comparison](../../../tests/reference/ant-design-dialog-close-owner-reference.json)
+
+A confirmation calls `closable.onClose` when a button
 action finishes, or immediately after `onCancel` for Escape,
 the backdrop, or the close button. `closable.afterClose` runs
 before `afterClose` when closing, including on an external
@@ -335,8 +388,14 @@ creates a DOM element beneath the panel. By default, the mask
 paints the backdrop and the wrapper receives clicks. The
 native dialog retains modality.
 
-`modalRender` receives the default container as a Snippet. It
-can wrap it or render custom content. `bind:panelRef` receives
+`modalRender` accepts a Snippet or an object with
+`render(original, props)`. The method receives the default container
+Snippet and its resolved attributes. It may return nested content or
+`{ panel: attributes }` to patch a copy of the container. A supplied
+`style` or `children` replaces that field on the copy. These settings
+also apply to contextual and static confirmations. [React measurements](../../../tests/reference/ant-design-dialog-panel-render-reference.json)
+
+`bind:panelRef` receives
 the `HTMLDialogElement` for the panel's lifetime. In a contextual
 confirmation, `panelRef` takes a callback and passes
 `undefined` when cleared. The confirmation's `body` slot styles
@@ -448,7 +507,8 @@ The handle exposes `destroy()` and `update()`. An object passed
 to `update` extends current settings. A function receives a
 snapshot with `open` and `close` and returns the entire new
 configuration. `update({ open: false })` hides the panel while
-allowing it to reopen. Multiple changes before the next
+allowing it to reopen. A completed hide uses the callbacks from
+the closing configuration before the next opening. Multiple changes before the next
 render apply together. Closing before first show releases
 the root without visibility or close callbacks.
 
@@ -470,6 +530,8 @@ returns a passive handle. Contextual confirmations belong to
 their request.
 
 Separate roots receive global settings and `holderRender`.
+Computed holders can wrap or replace the original dialog.
+`destroy()` also releases a holder whose result omitted the dialog.
 When moved to `document.body` or a custom container, a dialog
 receives the computed CSS variables from its provider.
 Theme updates change colors on the open panel. Mounted

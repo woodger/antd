@@ -5,6 +5,7 @@
     "rcSelect": "1.10.1",
     "bundleSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4",
     "browser": "158.0.8127.88",
+    "disabledBrowser": "158.0.8127.107",
     "viewport": {
       "width": 960,
       "height": 640
@@ -180,6 +181,28 @@
       {"step":"ArrowDown press","value":"beta","active":"Alpha","expanded":"true","focus":"keyboard-editor","events":[["active",0,"alpha"]]},
       {"step":"Escape press","value":"draft","active":null,"expanded":"false","focus":"keyboard-editor","events":[["open",0,false]]},
       {"step":"click editor","value":"beta","active":"Alpha","expanded":"true","focus":"keyboard-editor","events":[["open",0,true]]}
+    ],
+    "disabled-local-default-open": [
+      {"step":"initial","value":"draft","active":null,"expanded":"true","focus":null,"events":[]},
+      {"step":"owner disables editor","value":"draft","active":null,"expanded":"false","focus":null,"events":[]},
+      {"step":"owner enables editor","value":"draft","active":null,"expanded":"false","focus":null,"events":[]},
+      {"step":"click editor","value":"draft","active":null,"expanded":"true","focus":"keyboard-editor","events":[["open",0,true]]}
+    ],
+    "disabled-provider-default-open": [
+      {"step":"initial","value":"draft","active":null,"expanded":"true","focus":null,"events":[]},
+      {"step":"owner disables editor","value":"draft","active":null,"expanded":"false","focus":null,"events":[]},
+      {"step":"owner enables editor","value":"draft","active":null,"expanded":"false","focus":null,"events":[]},
+      {"step":"click editor","value":"draft","active":null,"expanded":"true","focus":"keyboard-editor","events":[["open",0,true]]}
+    ],
+    "disabled-keeps-controlled-open": [
+      {"step":"initial","value":"draft","active":null,"expanded":"true","focus":null,"events":[]},
+      {"step":"owner disables editor","value":"draft","active":null,"expanded":"false","focus":null,"events":[]},
+      {"step":"owner enables editor","value":"draft","active":null,"expanded":"true","focus":null,"events":[]}
+    ],
+    "disabled-initial-default-open": [
+      {"step":"initial","value":"draft","active":null,"expanded":"false","focus":null,"events":[]},
+      {"step":"owner enables editor","value":"draft","active":null,"expanded":"false","focus":null,"events":[]},
+      {"step":"click editor","value":"draft","active":null,"expanded":"true","focus":"keyboard-editor","events":[["open",0,true],["active",0,null]]}
     ]
   }
 }

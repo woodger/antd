@@ -195,10 +195,14 @@ inside Empty. `undefined` uses the Empty dictionary.
 Empty cell content resolves from the `empty` Snippet, then
 `locale.emptyText`, then `ConfigProvider.renderEmpty('Table')` and
 simple Empty. Local `emptyText` replaces the full cell contents
-and can be a string, number, Snippet, or nested array. `0` renders
-as text. `null`, `false`, `''`, and `[]` leave the cell empty.
-`undefined` falls through. Empty cell display while waiting
-depends on loading mode and whether `dataSource` is supplied.
+and can be a string, number, Snippet, nested array, or object with a
+`render()` method. Table calls the method with no arguments when it
+uses this empty cell, including after a filter removes every row.
+`0` renders as text. `null`, `false`, `''`, and `[]` leave the cell
+empty. The method can also return `undefined` for an empty cell.
+An omitted or `undefined` `emptyText` uses the shared renderer.
+Empty cell display while waiting depends on loading mode and whether
+`dataSource` is supplied.
 [Loading](#loading)
 
 ```svelte
@@ -216,6 +220,11 @@ The comparison covers 52 browser states and 27 server snapshots
 from Ant Design 6.6.8. Locale updates preserve the open filter,
 search query, draft, and focus. [React snapshots](../../../tests/browser/fixtures/ant-design-table-locale-reference.json) ·
 [Chromium](../../../tests/browser/table/table-locale.spec.ts) · [Hydration](../../../tests/browser/table/table-column-layout-hydration.spec.ts) · [SSR](../../../tests/package/table/table-locale.ssr.test.ts)
+
+The `render()` comparison covers eight browser states and eight server
+snapshots. Strict hydration preserves an editor returned by the method,
+including its focus, draft, and selection when the empty description changes.
+[Computed empty-state snapshots](../../../tests/reference/ant-design-table-empty-producer-reference.json)
 
 ## Pagination settings
 
@@ -253,6 +262,10 @@ the settings or removes the table. The next request uses the updated
 settings. Placement changes and external prop updates alone emit no
 events.
 [Pagination](./pagination.md)
+
+Both pagers accept the Snippet and value-producing forms of
+`pagination.itemRender`, `pagination.showTotal`, and
+`pagination.components.sizeChanger`.
 
 Client total defaults to the root record count after filtering.
 Positive `pagination.total` specifies the overall record count.
@@ -360,16 +373,25 @@ order applies to the header, spans, virtual window, and physical
 `Table.Summary.Cell` indices.
 
 `rowSelection.columnTitle` accepts a string, number, nested array,
-or Snippet. `0`, `''`, `false`, `null`, and `undefined` keep the
-default header. An array replaces it in full, including when
-empty. A top-level Snippet receives the original checkbox and can
-render it even with `hideSelectAll: true`. In Radio mode, the
-argument is `undefined`. `renderCell(checked, record, index, origin)`
-replaces cell content. `{@render origin()}` renders the default
-control and all handlers. `index` is relative to siblings.
+Snippet, or object with a `render(checkbox)` method. Direct values
+`0`, `''`, `false`, `null`, and `undefined` keep the default header.
+An array or the result of a renderer replaces it in full, including when
+empty. A top-level Snippet or the `render` method receives the original
+checkbox and can include it even with `hideSelectAll: true`. In Radio mode,
+the argument is `undefined`.
+
+`rowSelection.renderCell` accepts a Snippet or an object with a
+`render(checked, record, index, origin)` method. Include the original
+control with `{@render origin()}` in a Snippet or return `origin` from the
+method. The control keeps its keyboard behavior and callbacks.
+Both methods can return text, numbers, Snippets, and nested arrays.
+A numeric result of `0` is visible. `index` is relative to siblings.
 `rowSelection.onCell(record, index)` receives the index across the
 expanded page and supplies attributes, events, `colSpan`, and
 `rowSpan` through the same contract as `columns.onCell`.
+
+[React renderer measurements](../../../tests/reference/ant-design-table-selection-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/table/table-selection-render-producer.spec.ts)
 
 The Ant Design 6.6.8 reference has 47 browser states and 16 server
 snapshots. Strict hydration preserves focus and the built-in input
@@ -380,10 +402,12 @@ within a custom cell, including a virtual span.
 ## Expandable rows
 
 `expandable.expandedRowRender` creates a separate column with
-expand buttons. `expandedRowRender(record, index, indent, expanded)`
-receives the record, current-page row index, detail row depth, and
-expanded state. The Snippet can declare just the parameters it
-needs. `rowExpandable(record)` can hide the button and details for
+expand buttons. It accepts a Snippet or an object with a
+`render(record, index, indent, expanded)` method. Both receive the record,
+current-page row index, detail row depth, and expanded state. A Snippet
+can declare just the parameters it needs. The method can return text,
+numbers, Snippets, and nested arrays. `rowExpandable(record)` can hide
+the button and details for
 individual rows. Every supplied record can expand by default.
 
 ```svelte
@@ -446,17 +470,19 @@ ID. Enter and Space toggle and keep button focus. Loading and
 disabled block toggling. Disabled inherits ConfigProvider. Labels
 come from `locale.table.expandColumn`, `expandRow`, and `collapseRow`.
 
-`expandable.expandIcon(info, origin)` replaces a detail or branch
-toggle. `{@render origin()}` renders the default toggle or a leaf
-indent. A custom button can use `info.record`, `prefixCls`,
+`expandable.expandIcon` accepts a Snippet or an object with a
+`render(info, origin)` method for a detail or branch toggle.
+Use `{@render origin()}` in a Snippet or include `origin` in the
+returned content to render the default toggle or a leaf indent.
+A custom button can use `info.record`, `prefixCls`,
 `expanded`, `expandable`, `disabled`, and `ariaControls`. Pass the
 event to `info.onExpand(event)` to toggle the row and stop bubbling
 to its row-click expansion handler.
 
-The local Snippet overrides
+The local renderer overrides
 `ConfigProvider.table.expandable.expandIcon`. A provider without
 `table` inherits the parent setting. `table={{}}` resets it for
-children. The common Snippet receives `record` as `object` because
+children. The common renderer receives `record` as `object` because
 its provider can serve tables with different record types.
 
 `expandable.expandRowByClick` expands when a row is clicked.
@@ -483,6 +509,9 @@ retains both React modes and editor state after reopening. Strict
 Svelte hydration preserves the server editor and button focus.
 [Reference](../../../tests/browser/fixtures/ant-design-table-expansion-options-reference.json) · [Chromium](../../../tests/browser/table/table-expansion-options.spec.ts) · [SSR](../../../tests/package/table/table-expansion-options.ssr.test.ts) ·
 [Hydration](../../../tests/browser/table/table-expansion-options-hydration.spec.ts)
+
+[React renderer measurements](../../../tests/reference/ant-design-table-expansion-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/table/table-expansion-render-producer.spec.ts)
 
 ## Tree data
 
@@ -688,14 +717,16 @@ filtering. Updating it alone leaves `onChange` uncalled.
 
 ## Column titles
 
-`column.title` accepts a string, number, Svelte Snippet, or
-nested array. Omission, `null`, and booleans leave it empty.
-Snippets inside arrays are called without arguments. A
-top-level Snippet receives `TableColumnTitleProps<Row>` on
-a group or leaf. `sortColumns` holds column definitions and
-directions in state order. `order: null` indicates an inactive
-criterion. `filters` contains applied criteria, including
-the owner's controlled values.
+`column.title` accepts a string, number, Svelte Snippet,
+nested array, or object with a `render(info)` method. A
+top-level Snippet or method receives `TableColumnTitleProps<Row>`
+on a group or leaf. `sortColumns` holds column definitions
+and directions in state order. `order: null` indicates an
+inactive criterion. `filters` contains applied criteria,
+including the owner's controlled values. A method can return
+text, a number, a Snippet, or nested arrays. Snippets returned
+by a method or included in an array receive no arguments.
+Omission, `null`, and booleans leave the title empty.
 
 ```svelte
 {#snippet scoreHeading(info: TableColumnTitleProps<Row>)}
@@ -708,15 +739,22 @@ the owner's controlled values.
 
 Pass `scoreHeading` to `column.title`. Clicking a sortable
 header changes direction. Buttons, links, and fields within
-the Snippet keep their own actions. The native sort button
-supports Enter and Space. Sort and filter use the header's
-accessible name. For an icon-only Snippet, supply
+the title keep their own actions. The native sort button
+supports Enter and Space and keeps focus when a producer
+switches between text and rich content. Sort and filter use
+the header's accessible name. For an icon-only title, supply
 `aria-label` in `onHeaderCell`.
 
-With `ellipsis`, a string or number supplies the native
-cell `title`. For rich headers, return it from `onHeaderCell`.
+With `ellipsis`, a string or number supplies the native cell
+`title`, including values returned by `render(info)`. Return an
+explicit `title` from `onHeaderCell` to set it for rich headers.
 [Reference](../../../tests/browser/fixtures/ant-design-table-column-title-reference.json) · [Chromium](../../../tests/browser/table/table-column-title.spec.ts) · [SSR](../../../tests/package/table/table-column-title.ssr.test.ts)
 · [Hydration](../../../tests/browser/table/table-sorter-hydration.spec.ts)
+
+The producer comparison covers sorting and filtering through
+one header, including draft changes and popup composition.
+[React comparison](../../../tests/reference/ant-design-table-heading-render-producer-reference.json) · [Chromium and hydration](../../../tests/browser/table/table-heading-render-producer.spec.ts)
+· [SSR](../../../tests/package/table/table-heading-render-producer.ssr.test.ts)
 
 Rich titles, `caption`, and selection commands were compared
 in 16 Ant Design 6.6.8 browser and server profiles. Empty
@@ -752,20 +790,37 @@ Native TableFilter keeps a closed popover in the DOM, and
 
 `dataIndex: 'person.name'` reads the literal dotted key.
 `dataIndex: ['person', 'name']` reads a nested field, and
-`['items', 0, 'name']` accesses an array item. A missing
-segment gives `undefined`. The third `render` argument holds
-the raw value as `unknown`. An empty path or missing
-`dataIndex` passes the record itself to the Snippet. With
+`['items', 0, 'name']` accesses an array item. A missing segment gives
+`undefined`. A Snippet receives `(record, index, value)` and can omit
+the last argument. An object with a `render` method receives
+`(value, record, index)`, with the raw value typed as `unknown`. It can
+return text, numbers, Snippets, or nested arrays. A missing `dataIndex`
+or an empty path passes the record itself to either renderer. With
 default rendering, an empty path leaves the cell empty.
-A Snippet can still declare just `record` and `index`.
+
+```ts
+const scoreColumn: TableColumn<Person> = {
+  key: 'score',
+  title: 'Score',
+  dataIndex: ['stats', 'score'],
+  render: {
+    render(value) {
+      return typeof value === 'number' ? value.toFixed(1) : null;
+    }
+  }
+};
+```
+
+[React measurements](../../../tests/reference/ant-design-table-cell-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/table/table-cell-render-producer.spec.ts)
 
 `shouldCellUpdate(record, previousRecord)` compares the
 current record with the last accepted one for that cell.
 For records with revisions, use
 `shouldCellUpdate: (record, previous) => record.revision !== previous.revision`.
-Returning `false` retains text or the selected Snippet and its
-arguments. `onCell` gets the current record, and spans and
-`ellipsis` apply immediately. Automatic `title` follows the
+Returning `false` retains the accepted text, the Snippet and its
+arguments, or the result of `render`. `onCell` gets the current record,
+and spans and `ellipsis` apply immediately. Automatic `title` follows the
 displayed text. A Snippet still reacts to its own state.
 Records are passed by reference. Replace a changed record
 with a new object to compare two revisions.
@@ -790,8 +845,9 @@ logical `start` and `end`, physical directions, `center`,
 `true` adds a native `title` for strings and numbers.
 `{ showTitle: false }` skips the generated body title.
 `onCell` and `onHeaderCell` can supply a title, including an
-empty string. For custom Snippet content, set `title` in
-`onCell`. Ellipsis changes preserve editor DOM and focus.
+empty string. A producer returning a string or number uses that
+result for its automatic title. Set `title` in `onCell` for content
+returned as a Snippet or array. Ellipsis changes preserve editor DOM and focus.
 
 The active virtual window has shared fixed widths for headers
 and cells. They honor `minWidth` with any `tableLayout`.
@@ -814,7 +870,7 @@ the data column.
 
 Use `onCell(record, index)` for body cells. Its index refers
 to the current expanded page, including visible descendants.
-`column.render(record, index, value)` gets a sibling index.
+Both rendering forms get a sibling index.
 Both attribute callbacks can return `TableCellCallbackProps` with
 `class`, CSS text or object `style`, `data-*`, `aria-*`, and Svelte
 handlers such as `onclick`. The class supplements column
@@ -935,8 +991,10 @@ fixed header offsets and strict editor hydration.
 
 ## Title and footer panels
 
-`title` and `footer` take Snippets with a readonly array of
-current page records. In client mode, it is already filtered,
+`title` and `footer` take a Snippet or an object with a
+`render(data)` method. Both receive a readonly array of current page
+records. A method can return text, numbers, Snippets, or nested arrays.
+In client mode, the data is already filtered,
 sorted, and paginated. Without pagination, it is the full
 processed set. Server mode passes the supplied `dataSource`
 without repagination. An empty set passes `[]`.
@@ -951,9 +1009,10 @@ without repagination. An empty set passes `[]`.
 ```
 
 Panels are inside `.ant-table` before and after the scroll
-container. Caption remains the native table caption. A supplied
-empty Snippet keeps the panel and its padding. Omitting the
-Snippet removes the panel. Footer uses `footerBg` and
+container. Caption remains the native table caption. A supplied renderer
+keeps the panel and its padding even when its result is empty. A result
+of `0` is visible. Omitting the renderer removes the panel.
+Footer uses `footerBg` and
 `footerColor`. Both panels use the current size's padding and
 font and the theme's border and radius. Page, sort, filter,
 loading, and theme changes preserve remaining Snippet content
@@ -964,7 +1023,10 @@ and emit no extra `onChange`. The comparison uses
 
 `summary` receives the same readonly page records as `title`
 and `footer`. In virtual mode, it receives the whole page.
-The Snippet renders in `tfoot` of the shared table.
+The Snippet or `summary.renderContent(data)` result renders in `tfoot`.
+The method can return row Snippets, including nested arrays of rows.
+Put text and numbers inside `Table.Summary.Cell` to keep valid table markup.
+A result of `null`, `undefined`, or `false` omits the summary.
 `Table.Summary` groups rows, and `Table.Summary.Row` passes
 attributes and events to its `tr`.
 
@@ -991,7 +1053,10 @@ the side shared by both outer columns of its `colSpan`.
 
 Use `summary={totals}` for a regular summary after rows or
 `summary={{ fixed: 'top', render: totals }}` to fix it below
-the header. `fixed: true` is equivalent to `'bottom'`. Fixing
+the header. A value-producing summary uses
+`summary={{ fixed: 'bottom', renderContent: page => page.length ? noteRow : null }}`
+where `noteRow` is a zero-argument row Snippet.
+`fixed: true` is equivalent to `'bottom'`. Fixing
 applies with `scroll.y` or `sticky`. Table receives the
 configuration so SSR can place the section. A top summary
 stays visible with the header hidden. A regular virtual table
@@ -1010,6 +1075,9 @@ an ordinary summary. Tests check native placement, keyboard
 access, and editor focus. [Measurements](../../../tests/browser/fixtures/ant-design-table-summary-reference.json) ·
 [Browser scenarios](../../../tests/browser/table/table-summary.spec.ts) · [Hydration](../../../tests/browser/table/table-summary-hydration.spec.ts) ·
 [SSR](../../../tests/package/table/table-summary.ssr.test.ts)
+
+[React panel renderer measurements](../../../tests/reference/ant-design-table-panel-render-producer-reference.json) ·
+[Chromium and hydration](../../../tests/browser/table/table-panel-render-producer.spec.ts)
 
 ## Table prefixes
 
@@ -1067,10 +1135,14 @@ upstream theme, both columns default to 48px. Fixed cells
 retain an opaque background.
 
 `stickyScrollBarBg` and `stickyScrollBarBorderRadius` style the
-additional scrollbar thumb. Summary cells inherit Table
-colors and padding. The theme reference covers comparisons,
-coverage limits, and the root style observation.
-[Theme reference](../theme-context.md#table-theme)
+additional sticky scrollbar thumb. The browser's ordinary scrollbar uses
+`stickyScrollBarBg` for its thumb and `colorSplit` for its track. Both virtual
+scrollbars use `colorSplit` for the thumb and `colorFillQuaternary` for the
+track on hover. Colors follow the current Table theme, including overrides in
+`components.Table`. Summary cells inherit Table colors and padding.
+[Theme reference](../theme-context.md#table-theme) ·
+[React measurements](../../../tests/reference/ant-design-table-scroll-theme-reference.json) ·
+[Chromium](../../../tests/browser/table/table-scroll-theme.spec.ts)
 
 ## Semantic styling
 
@@ -1216,6 +1288,19 @@ absolute vertical position and takes precedence. A `key` or
 support `start`, `end`, and `nearest`. Ordinary Table supports
 `center`. In virtual mode, `offset` normally leaves a gap above
 the target row. With `align="end"`, the gap is below the row.
+
+In an ordinary table with the built-in body, a row request applies
+`align` in the body and the surrounding scroll containers, including
+the page. With `nearest`, the browser keeps a surrounding region in
+place if the row is visible there after the body scrolls.
+Table applies `offset` to its own vertical scroll position after alignment.
+[Ordinary Table scroll measurements](../../../tests/reference/ant-design-table-ordinary-scroll-reference.json)
+
+In a mounted virtual table with rows, `scrollTo({ key })` can target a row
+just before the owner inserts it or expands its parent in the same event.
+The viewport finds the key after the rows update. If the handler makes two
+pending key requests, the second takes precedence.
+[Same-event scrolling measurements](../../../tests/reference/ant-design-table-virtual-pending-scroll-reference.json)
 
 `onScroll` reports container scrolling, on the vertical axis
 in virtual mode. User sorting, filtering, or pagination scrolls
@@ -1446,20 +1531,22 @@ Configure filter labels per table. [Filter labels](#table-locale)
 
 ### Custom filter panel
 
-`filterDropdown` accepts a string, number, Snippet, or nested array.
-`0`, `''`, `false`, `null`, and `undefined` use the default option
-list. `true` and an empty array render an empty custom panel.
-Snippets inside arrays are called without arguments.
+`filterDropdown` accepts a string, number, Snippet, nested array,
+or object with a `render(info)` method. Direct values `0`, `''`,
+`false`, `null`, and `undefined` use the default option list.
+`true` and an empty array render an empty custom panel.
 
-A top-level Snippet receives the panel controls. `selectedKeys`
-holds the draft. `setSelectedKeys` updates it and accepts strings,
-numbers, and booleans. The custom panel decides which values
-and how many are allowed. Criteria from a custom panel without
-`onFilter` remain in state and `onChange`. Other columns'
-predicates still filter rows. The Snippet argument's `filters`
-contains the suggested options. Selecting a `Menu` item within
-the Snippet leaves the panel open. Its `onSelect` can pass new
-keys to `setSelectedKeys`.
+A top-level Snippet or `render(info)` receives the panel
+controls. The method may return `0`, a Snippet, a nested array,
+or empty content for the custom panel. Returned Snippets and
+Snippets inside arrays receive no arguments. `selectedKeys`
+holds the draft. `setSelectedKeys` updates it and accepts
+strings, numbers, and booleans. The custom panel decides which
+values and how many are allowed. Criteria from a custom panel
+without `onFilter` remain in state and `onChange`. Other columns'
+predicates still filter rows. `info.filters` contains suggested
+options. Selecting a `Menu` item in custom content leaves the
+panel open. Its `onSelect` can pass new keys to `setSelectedKeys`.
 
 ```svelte
 <script lang="ts">
@@ -1499,18 +1586,21 @@ synchronizes its draft when the owner's applied values change.
 visibility, and `onOpenChange(open)` reports requests from the
 trigger or filter API. Selection in Menu keeps the panel open
 until a separate close request. `placement`, `trigger`,
-`getPopupContainer`, `destroyOnHidden`, and `forceRender` follow
-Dropdown rules. `popupRender` receives the original content
-Snippet.
+`getPopupContainer`, `destroyOnHidden`, `forceRender`, `animation`, and
+`transitionName` follow Dropdown rules. `popupRender` accepts a Snippet or an object
+with a `render(origin)` method. Include the `origin` Snippet
+in the result to keep the original filter content.
 
 Built-in and custom filter panels inherit the Dropdown layer.
 [Dropdown layer](../theme-context.md#layering-nested-panels)
 
-`filterIcon` accepts a string, number, Snippet, or nested array.
-A top-level Snippet gets the active-filter flag. `0`, `''`,
+`filterIcon` accepts a string, number, Snippet, nested array,
+or object with a `render(filtered)` method. A top-level Snippet
+or method gets the active-filter flag. Direct values `0`, `''`,
 `false`, `null`, and `undefined` use the default icon. `true`
 and an empty array leave the button without decorative content.
-Its accessible name comes from the column title and locale.
+A method renders its result, including `0` or empty content.
+The button gets its accessible name from the column title and locale.
 
 The built-in panel discards the draft on close by default.
 With `filterOnClose: true`, user actions that close the panel
@@ -1558,9 +1648,11 @@ Table `sortDirections` sets the cycle. A column's own list
 takes precedence. The click after the final direction clears
 sorting. `['ascend', 'descend', 'ascend']` cycles between both
 directions without clearing. The list also controls which
-arrows appear. `sortIcon` replaces them with a decorative
-Snippet and receives `{ sortOrder }`, with `null` for no
-direction. Name and focus stay with the header button.
+arrows appear. `sortIcon` replaces them with a decorative Snippet
+or the result of a `render(info)` method. Both receive
+`{ sortOrder }`, with `null` for no direction. The result can
+include nested content, `0`, or empty content. Name and focus
+stay with the header button.
 
 `column.sortOrder` controls the displayed direction, including
 explicit `null`. Hidden columns also supply this setting.
@@ -1607,12 +1699,26 @@ stays decorative. Header `trigger: 'focus'` attaches Tooltip
 to button focus.
 
 A `showSorterTooltip` object uses Tooltip options including
-`title`, `placement`, `trigger`, `open`, `onOpenChange`,
+`title`, `overlay`, `placement`, `trigger`, `open`, `onOpenChange`,
 `getPopupContainer`, `prefixCls`, `classNames`, and `styles`.
 Explicit `title` replaces the localized direction, including
-an empty string or numeric 0. Changing the target area or
-disabling Tooltip cancels pending opening. The button keeps
-its DOM, focus, and direction. Its accessible description
+an empty string or numeric 0. `overlay` follows Tooltip content
+precedence. Semantic callbacks run before opening, including
+during SSR, and receive the authored `open` value and sorter
+target. The popup mounts lazily.
+[Semantic callback comparison](../../../tests/reference/ant-design-native-tooltip-semantics.json)
+
+The native trigger callbacks use the selected sorter target as
+`currentTarget`. For a rich title, the full-header target is the heading
+wrapper around the sort button. With `target: 'sorter-icon'`, it is the icon.
+The click callback runs before the sort change. [Trigger event rules](tooltip.md#trigger-events)
+
+Releasing a supplied `open` closes the tooltip and resumes local visibility
+control. A pending trigger keeps its delay and the sort order stays in place.
+[Visibility comparison](../../../tests/browser/popup/overlay-open-release.spec.ts)
+
+Changing the target area or disabling Tooltip cancels pending opening.
+The button keeps its DOM, focus, and direction. Its accessible description
 reports the next direction when closed. An open header
 tooltip describes it with the tooltip content.
 [Tooltip](./tooltip.md) · [Reference](../../../tests/browser/fixtures/ant-design-table-sorter-tooltip-reference.json) ·

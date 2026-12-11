@@ -12,7 +12,9 @@
   import type { RenderEmptyContent } from '../types';
   import type {
     CascaderInternalPath,
+    CascaderContent,
     CascaderOmittedTag,
+    CascaderOmittedValue,
     CascaderOption,
     CascaderOptionData,
     CascaderPathSegment,
@@ -53,16 +55,25 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
+  import SelectLabelBinding, { type SelectLabelBindingProps } from '../select/SelectLabelBinding.svelte';
   import SelectPopupContent from '../select/SelectPopupContent.svelte';
   import { resolveSelectPopupOverride } from '../select/select-popup-render.engine';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getSelectTagText } from '../select/select-tag-text.engine';
-  import { resolveSelectTagView } from '../select/select-tag-render.engine';
+  import {
+    getSelectTagPlaceholderTitle, isSelectTagPlaceholderProducer, resolveSelectTagView
+  } from '../select/select-tag-render.engine';
   import { getVisibleTags } from '../select/select-tag-overflow.engine';
   import { isSelectCountReached } from '../select/select.engine';
-  import { restoreSelectPastedText, splitSelectTokens } from '../select/select-token.engine';
-  import { resolveSelectSuffixOverride } from '../select/select-icons.engine';
+  import {
+    captureSelectEditorPaste, readSelectEditorText,
+    splitSelectTokens, type SelectEditorPaste
+  } from '../select/select-token.engine';
+  import {
+    resolveSelectSuffix, resolveSelectSuffixOverride, resolveSelectTagRemoveIcon,
+    selectRemoveFallbackClass
+  } from '../select/select-icons.engine';
   import SelectComponent from '../select/SelectComponent.svelte';
   import type { SelectInputRegistration } from '../select/select-components.types';
   import {
@@ -82,7 +93,9 @@
   } from '../select/select-components-hydration.dom';
   import { resolveSelectStyleFrame } from '../select/select-style.engine';
   import { hasSelectDisplayContent } from '../select/select-semantic.engine';
-  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
+    from '../popup/popup.dom';
+  import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
@@ -377,11 +390,25 @@
   let committedInputValue: string | undefined;
   let disposed = false;
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  function readChoiceState() {
+    return {
+      options,
+      fields,
+      index,
+      checks,
+      strategy: showCheckedStrategy,
+      multiple: isMultiple,
+      onChange
+    };
+  }
   function readControlState() {
-    return { visible, blocked, multiple: isMultiple, editor, onChange, onOpenChange, onBlur, onblur };
+    return { visible, blocked, editor, onOpenChange, onBlur, onblur, ...readChoiceState() };
   }
   let committedControl: ReturnType<typeof readControlState> | undefined;
   $effect(() => { committedControl = readControlState(); });
+  // Capture disabled before the DOM update can blur the native editor.
+  let editorBlurBlocked = untrack(() => blocked);
+  $effect.pre(() => { editorBlurBlocked = blocked; });
 
   onDestroy(() => {
     disposed = true;
@@ -400,7 +427,7 @@
   const popupMotion = createPopupCssMotion({
     get visible() { return popupVisible; },
     get name() { return popupMotionName; },
-    get enabled() { return tokens.token.motion; },
+    get enabled() { return tokens.token.motion !== false; },
     get hidden() { return !shown; },
     get alignment() { return alignment.current; }
   });
@@ -414,11 +441,11 @@
   // Only responsive overflow needs the hidden tags in the DOM for measurement.
   let renderedTags = $derived(maxTagCount === 'responsive' ? display : visibleTags);
   let omitted = $derived(display.slice(visibleTags.length));
+  let placeholderProducer = $derived(isSelectTagPlaceholderProducer(maxTagPlaceholder)
+    ? maxTagPlaceholder : undefined);
+  let producerOmitted = $derived.by(preparePlaceholderValues);
   let tagView = $derived(resolveSelectTagView(
-    renderedTags, tagRender,
-    typeof maxTagPlaceholder === 'function' ? restLabel
-      : maxTagPlaceholder === undefined ? `+ ${omitted.length} ...` : maxTagPlaceholder,
-    display.length > 0
+    renderedTags, tagRender, resolveTagPlaceholder, display.length > 0
   ));
   let columns = $derived(search
     ? rows.length ? [rows] : [] : cascaderColumns(options, active, fields));
@@ -437,13 +464,24 @@
     popupStyle
   ]);
   const popupOverlay = createOverlayStyle(() => popupLayers);
+  // До запуска наблюдателя корневой узел уже доступен через binding.
+  const popupReference = $derived(anchor?.isConnected
+    ? anchor : (children && root?.firstElementChild) ?? root);
   const portal = createPopupContainer(() => ({
     open: popupVisible,
-    reference: anchor,
+    reference: popupReference,
     getPopupContainer: panel ? undefined : getPopupContainer || config.getPopupContainer,
     themeStyle: serializeInlineStyleLayers(popupLayers),
     preserveVariables: ['--cascader-anchor-width']
-  }));
+  }), () => {
+    // Запрос выбора обновляет локальное значение и при фиксированном value.
+    void internalValue;
+    void search;
+    void internalSearch;
+    if (!popupVisible) void internalOpen;
+    Object.values(semanticProps ?? {});
+  });
+  const popupPortalAttributes = portal.prepareAttributes();
   let controlId = $derived(id ?? (!panel ? field?.id : undefined) ?? `ant-cascader-${generated}`);
   let listId = $derived(`${controlId}-list`);
   let activeKey = $derived(search ? searchKey : active.length ? cascaderPathKey(active) : null);
@@ -466,14 +504,19 @@
   let clearLabel = $derived(
     (typeof allowClear === 'object' ? allowClear?.label : undefined) ?? config.locale.clearText
   );
-  let remove = $derived(removeIcon === undefined ? context?.removeIcon : removeIcon);
-  let fallbackSuffix = $derived(suffixIcon === undefined
-    ? loading ? loadingNode
-      : visible && canSearch ? searchConfig.searchIcon ?? context?.searchIcon : context?.suffixIcon
-    : suffixIcon);
-  let fallbackHasSuffix = $derived(
-    fallbackSuffix !== null && fallbackSuffix !== false || feedback.hasFeedback
-  );
+  let tagRemoveIcon = $derived(removeIcon === undefined ? context?.removeIcon : removeIcon);
+  // Cascader resolves the loading glyph using nullish fallback before delegating to Select.
+  let fallbackSuffix = $derived(resolveSelectSuffix({
+    suffixIcon,
+    loadingIcon: loadingNode ?? undefined,
+    showSearch: searchConfig,
+    context: {
+      suffixIcon: context?.suffixIcon,
+      showSearch: { searchIcon: context?.searchIcon }
+    },
+    info: { searchValue: search, open: visible, focused, showSearch: canSearch, loading },
+    hasFeedback: feedback.hasFeedback
+  }, { down: suffixDown, search: suffixSearch, loading: suffixLoading }));
   let authoredSuffix = $derived(suffix != null ? resolveSelectSuffixOverride(suffix, {
     searchValue: search,
     open: suffixMounted && visible,
@@ -490,6 +533,7 @@
   let previousVisible: boolean | undefined;
   let previousRawOpen: boolean | undefined;
   let previousFirst: CascaderInternalPath | undefined;
+  let previousMultiple = false;
 
   // The producer sees the closed server state before the initially open popup mounts.
   $effect(() => { suffixMounted = true; });
@@ -603,13 +647,16 @@
   });
   $effect(() => {
     const next = visible;
+    const nextMultiple = isMultiple;
     const first = paths.find(path => !checks.missing.includes(path));
-    if (!isMultiple && (next !== previousVisible || first !== previousFirst)) {
+    // Returning to single mode anchors the columns to the saved path when one exists.
+    const returningToPath = previousMultiple && first !== undefined;
+    if (!nextMultiple && (next !== previousVisible || first !== previousFirst || returningToPath)) {
       active = first ? [...first] : [];
       searchCursor = null;
     }
     if (!panel && next) mounted = true;
-    if (!panel && !isMultiple && rawOpen !== previousRawOpen) {
+    if (!panel && !nextMultiple && rawOpen !== previousRawOpen) {
       // Source runs the initial closed search pass before its client-only popup opens.
       const resetTokens = tokenSeparators !== undefined && (previousRawOpen === undefined || !rawOpen);
       if (resetTokens || !rawOpen && search) untrack(resetClosedSearch);
@@ -617,6 +664,7 @@
     previousVisible = next;
     previousRawOpen = rawOpen;
     previousFirst = first;
+    previousMultiple = nextMultiple;
   });
   $effect(() => {
     if (!blocked || panel) {
@@ -626,13 +674,15 @@
     focused = false;
   });
   $effect(() => {
-    void index;
+    const entries = index.paths;
     const pending = loadingKeys.filter(key => {
-      const entry = index.paths.get(key);
+      const entry = entries.get(key);
       const option = entry?.options.at(-1);
-      return option && !option[fields.children] && !option.isLeaf;
+      return option !== undefined && !option[fields.children] && !cascaderLeaf(option, fields);
     });
-    if (pending.length !== loadingKeys.length) loadingKeys = pending;
+    if (pending.length !== loadingKeys.length) {
+      loadingKeys = pending;
+    }
   });
   $effect(() => {
     if (!defaultEditor || !isMultiple || inputSlot) {
@@ -694,6 +744,9 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => popupVisible); },
+      get outsideEvents() { return children ? 'mouse' : 'mousedown'; },
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => Boolean(children && isPopupFocusWithin(surface, target)),
       dismissOnEscape: event => {
         const started = editorKeydowns.get(event);
         editorKeydowns.delete(event);
@@ -701,9 +754,7 @@
       },
       anchorWidthVariable: '--cascader-anchor-width',
       getAnchorWidth: () => source.width,
-      // With a public mousedown listener, preserve focus in that event instead. Canceling
-      // pointerdown suppresses the browser's compatibility mouse events, including from a tap.
-      preserveFocus: event => event.target !== surface && !onMouseDown && preservesPopupFocus(event),
+      preserveFocus: false,
       applyPosition: value => untrack(() => source.commitFrame(() => popupOverlay.position(
         value,
         source.style
@@ -712,7 +763,7 @@
       onPlacement: () => { },
       onVisibilityChange: next => { shown = next; },
       onDismiss: reason => {
-        if (reason === 'outside' && popupRender) {
+        if (reason === 'outside') {
           scheduleClose();
           return;
         }
@@ -763,10 +814,14 @@
       return;
     }
     if (next) mounted = true;
-    internalOpen = next;
-    if (next !== wasVisible) {
-      onOpenChange?.(next);
+    if (next === wasVisible) {
+      internalOpen = next;
+      return;
     }
+    portal.notifyVisibilityOwner(next, () => {
+      internalOpen = next;
+      onOpenChange?.(next);
+    });
   }
 
   function cancelScheduledClose() {
@@ -793,10 +848,13 @@
       }
     }, 0);
   }
-  function publish(next: CascaderInternalPath[]) {
-    internalValue = next;
-    const selected = next.map(path => cascaderPathOptions(path, options, fields));
-    notifyPaths(next, selected, isMultiple, onChange);
+  type ChoiceState = ReturnType<typeof readChoiceState>;
+  function publish(next: CascaderInternalPath[], state: ChoiceState) {
+    if (!disposed) {
+      internalValue = next;
+    }
+    const selected = next.map(path => cascaderPathOptions(path, state.options, state.fields));
+    notifyPaths(next, selected, state.multiple, state.onChange);
   }
 
   type Change = NonNullable<CascaderProps<OptionType, Multiple, ValueField>['onChange']>;
@@ -814,13 +872,22 @@
     callback?.(value as ChangeArguments[0], options as ChangeArguments[1]);
   }
   function choose(path: CascaderInternalPath) {
-    if (blocked) {
+    // An owner can remove the field during loadData. Finish with its committed option data.
+    const state = disposed ? committedControl : readChoiceState();
+    if (!state) {
       return;
     }
-    if (!isMultiple || searchConfig.autoClearSearchValue !== false) internalSearch = '';
-    publish(isMultiple ? toggleCascader(path, checks, showCheckedStrategy, index) : [path]);
+    if (!disposed && (!state.multiple || searchConfig.autoClearSearchValue !== false)) {
+      internalSearch = '';
+    }
+
+    const next = state.multiple
+      ? toggleCascader(path, state.checks, state.strategy, state.index)
+      : [path];
+    publish(next, state);
   }
-  function selectRow(row: CascaderRow<OptionType>, keyboard = false) {
+  // The initiating row and mode determine whether to select and close after activation.
+  function prepareRowSelection(row: CascaderRow<OptionType>, keyboard = false) {
     if (blocked || row.disabled || !(row.leaf || changeOnSelect || isMultiple)) {
       return;
     }
@@ -828,8 +895,12 @@
     const closeAfterSelection = !panel && !isMultiple
       && (row.leaf || changeOnSelect && (expandTrigger === 'hover' || keyboard));
     const notifyCloseOnRemoval = closeAfterSelection && visible ? onOpenChange : undefined;
+    return { path: row.path, closeAfterSelection, notifyCloseOnRemoval };
+  }
 
-    choose(row.path);
+  type RowSelection = NonNullable<ReturnType<typeof prepareRowSelection>>;
+  function finishRowSelection({ path, closeAfterSelection, notifyCloseOnRemoval }: RowSelection) {
+    choose(path);
     if (!closeAfterSelection) {
       return;
     }
@@ -840,6 +911,17 @@
     }
 
     requestOpen(false);
+  }
+  function clickRow(row: CascaderRow<OptionType>, checkbox: boolean) {
+    const selects = !row.option.disableCheckbox && (checkbox || !isMultiple || row.leaf);
+    const selection = selects ? prepareRowSelection(row) : undefined;
+
+    if (!checkbox) {
+      activate(row, expandTrigger === 'hover');
+    }
+    if (selection) {
+      finishRowSelection(selection);
+    }
   }
   function activate(row: CascaderRow<OptionType>, hover: boolean) {
     if (blocked || row.disabled) {
@@ -899,7 +981,7 @@
   }
 
   const composingEditors = new WeakSet<HTMLElement>();
-  const pastedEditorText = new WeakMap<HTMLElement, string>();
+  const editorPastes = new WeakMap<HTMLElement, SelectEditorPaste>();
 
   function startEditorComposition(event: CompositionEvent) {
     const input = editor;
@@ -908,9 +990,10 @@
 
   function rememberEditorPaste(event: ClipboardEvent) {
     const input = editor;
-    if (input && acceptsInputEvent(event)) {
-      const text = event.clipboardData?.getData('text') ?? '';
-      pastedEditorText.set(input, text);
+    if (input && isEditable(input) && acceptsInputEvent(event)) {
+      const paste = captureSelectEditorPaste(event, input);
+      if (paste) editorPastes.set(input, paste);
+      else editorPastes.delete(input);
     }
   }
 
@@ -920,9 +1003,9 @@
       return input.value;
     }
 
-    const pasted = pastedEditorText.get(input);
-    pastedEditorText.delete(input);
-    return restoreSelectPastedText(input.value, pasted, tokenSeparators);
+    const paste = editorPastes.get(input);
+    editorPastes.delete(input);
+    return readSelectEditorText(input, event, paste, tokenSeparators);
   }
 
   function searchFromEditor(input: HTMLInputElement | HTMLTextAreaElement, event: Event) {
@@ -1123,22 +1206,15 @@
     onClear?.();
 
     if (!disposed) focus();
-    publishClear();
+    // The current change handler and mode may have changed during onClear or focus.
+    const state = disposed ? committedControl : readChoiceState();
+    if (state) {
+      publish([], state);
+    }
 
     if (splitAllowed && splitsSearch('', searchState)) scheduleClose();
     changeSearch('', searchState);
     if (closeAfterClear) finishClearClose();
-  }
-
-  function publishClear() {
-    // rc-cascader uses the current change handler and mode after onClear and focus.
-    if (!disposed) {
-      publish([]);
-      return;
-    }
-
-    const state = committedControl;
-    if (state) notifyPaths([], [], state.multiple, state.onChange);
   }
 
   function finishClearClose() {
@@ -1156,7 +1232,9 @@
   }
 
   function removeTag(path: CascaderInternalPath) {
-    choose(path);
+    if (!disposed && !blocked) {
+      choose(path);
+    }
   }
   type ControlMouseEvent = MouseEvent & { currentTarget: HTMLDivElement; };
   let clearButton = $state<HTMLButtonElement>();
@@ -1292,7 +1370,7 @@
 
   /** Preserve menu focus even when an option stops its mousedown from bubbling. */
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (onMouseDown && preservesPopupFocus(event)) event.preventDefault();
+    if (preservesPopupFocus(event)) event.preventDefault();
   }
 
   /** Options report a press before the click that publishes the new path. */
@@ -1342,7 +1420,7 @@
     if (isMultiple) internalSearch = '';
   }
 
-  function blurWithin(event: FocusEvent) {
+  function blurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
     const element = root;
     if (!element) {
       return;
@@ -1365,7 +1443,7 @@
       }
       focused = false;
       enterHeld = false;
-      field?.onBlur();
+      if (!disabled) field?.onBlur();
       if (press === 'content' || disposed) {
         return;
       }
@@ -1471,9 +1549,18 @@
         requestOpen(true);
       }
       else if (wasOpen && (key === 'Enter' || panel) && !enterHeld && menuMounted) {
-        if (activeRow) selectRow(activeRow, true);
+        const selection = activeRow && prepareRowSelection(activeRow, true);
+        if (selection) {
+          finishRowSelection(selection);
+        }
       }
       if (key === 'Enter') enterHeld = true;
+    }
+    else if (!visible && event.currentTarget === defaultEditor) {
+      if (opensFromEditorKey(event, false)) {
+        if (key === 'ArrowDown') event.preventDefault();
+        requestOpen(true);
+      }
     }
     else if (replacement && !wasOpen && key !== 'Backspace') {
       if (!visible && (key === ' ' || opensFromEditorKey(event, replacement.textarea))) {
@@ -1490,11 +1577,6 @@
       else if (visible && menuMounted) {
         navigateOpenColumns(key);
       }
-    }
-    else if (!visible && canSearch && event.currentTarget === defaultEditor
-      && opensFromEditorKey(event, false)) {
-      // The key opens the columns before the text input, including with a full selection.
-      requestOpen(true);
     }
     if (!disposed) onkeydown?.(event);
   }
@@ -1534,6 +1616,53 @@
   function omittedTag(item: typeof display[number]): CascaderOmittedTag<OptionType> {
     const label = 'renderedLabel' in item ? item.renderedLabel : item.text ?? item.shown[0];
     return { label, labels: item.labels, options: item.options, value: item.pathValue, disabled: item.disabled };
+  }
+
+  type OmittedDisplayLabel = {
+    renderer: Snippet<[CascaderContent[], (OptionType | undefined)[]]>;
+    item: DisplayItem;
+  };
+
+  /** Associates an existing display label with the raw path fields used by rc-overflow. */
+  function preparePlaceholderValues() {
+    const records: CascaderOmittedValue[] = [];
+    const pending: SelectLabelBindingProps<OmittedDisplayLabel>[] = [];
+    if (!placeholderProducer) {
+      return { records, pending };
+    }
+
+    const renderer = displayRender;
+    const pendingLayout = maxTagCount === 'responsive' && responsiveCount === Number.POSITIVE_INFINITY;
+    const start = pendingLayout ? 1 : visibleTags.length;
+    for (const item of display.slice(start)) {
+      const record: CascaderOmittedValue = {
+        label: 'renderedLabel' in item ? item.renderedLabel : item.text ?? item.shown[0],
+        value: item.pathValue,
+        key: item.pathValue,
+        valueCells: item.path,
+        disabled: item.options.at(-1)?.disabled
+      };
+      if (typeof renderer === 'function') {
+        pending.push({
+          renderer: omittedDisplayLabel,
+          data: { renderer, item },
+          capture: label => { record.label = label; }
+        });
+      }
+      records.push(record);
+    }
+    return { records, pending };
+  }
+
+  /** Only the absent prop enables the default. Produced empty content stays empty. */
+  function resolveTagPlaceholder(): RenderEmptyContent {
+    if (isSelectTagPlaceholderProducer(maxTagPlaceholder)) {
+      return maxTagPlaceholder.render(producerOmitted.records);
+    }
+    if (typeof maxTagPlaceholder === 'function') {
+      return restLabel;
+    }
+    return maxTagPlaceholder === undefined ? `+ ${omitted.length} ...` : maxTagPlaceholder;
   }
 
   export function focus(options?: FocusOptions) {
@@ -1710,16 +1839,23 @@
   }
 </style>
 
+{#snippet suffixDown()}<Icon name="down" iconName="down" />{/snippet}
+{#snippet suffixSearch()}<Icon name="search" iconName="search" />{/snippet}
+{#snippet suffixLoading()}<Icon name="loading" iconName="loading" />{/snippet}
+{#snippet removeGlyph()}<Icon name="close" iconName="close" />{/snippet}
 {#snippet displayLabel(item: typeof display[number], truncate = false)}
   {#if typeof displayRender === 'function'}{@render displayRender(item.labels, item.options)}
   {:else if item.text !== undefined}{truncate ? tagText(item) : item.text}
   {:else if 'renderedLabel' in item}<RenderContent value={item.renderedLabel} />
   {:else}{#each item.shown as label, index}{#if index > 0}{' / '}{/if}<RenderContent value={label} />{/each}{/if}
 {/snippet}
+{#snippet omittedDisplayLabel({ renderer, item }: OmittedDisplayLabel)}
+  {@render renderer(item.labels, item.options)}
+{/snippet}
 {#snippet restLabel()}
   {#if typeof maxTagPlaceholder === 'function'}
     {@render (maxTagPlaceholder as Snippet<[CascaderOmittedTag<OptionType>[]]>)(omitted.map(omittedTag))}
-  {:else if maxTagPlaceholder !== undefined}<RenderContent value={maxTagPlaceholder} />
+  {:else if maxTagPlaceholder !== undefined}<RenderContent value={tagView.label} />
   {:else}+ {omitted.length} ...{/if}
 {/snippet}
 {#snippet customTag(item: DisplayItem, index: number, label: Snippet)}
@@ -1754,7 +1890,7 @@
       : config.locale.searchText)}
     classes={classes.popup} styles={css.popup}
     {panel} {empty}
-    onActivate={activate} onSelect={selectRow}
+    onActivate={activate} onRowClick={clickRow}
     onClose={changeOnSelect ? () => requestOpen(false) : undefined}
     onKeyDown={handleKeyDown} onKeyUp={handleKeyUp} onScroll={onPopupScroll} />
 {/snippet}
@@ -1784,7 +1920,7 @@
       cascaderTheme.className,
       cascaderTheme.className && `${cascaderPrefix}-source-theme`,
       !children && `${selectPrefix} ant-select-css-var`,
-      (authoredSuffix?.hasSuffix ?? fallbackHasSuffix) && !children && `${selectPrefix}-show-arrow`,
+      (authoredSuffix?.hasSuffix ?? fallbackSuffix.hasSuffix) && !children && `${selectPrefix}-show-arrow`,
       !children && feedback.hasFeedback && `${selectPrefix}-has-feedback`,
       !children && feedback.isFormItemInput && `${selectPrefix}-in-form-item`,
       !children && canSearch && `${selectPrefix}-show-search`,
@@ -1808,8 +1944,9 @@
       onfocusin?.(event);
       if (!blocked) focused = true;
     }} onfocusout={event => {
+      const disabled = editorBlurBlocked;
       onfocusout?.(event);
-      blurWithin(event);
+      blurWithin(event, disabled);
     }}>
     {#if children}
       {@render children({
@@ -1826,6 +1963,9 @@
         search && `${selectPrefix}-content-has-search-value`, classes.content
       ]} style={css.content}>
         {#if isMultiple}
+          {#each producerOmitted.pending as binding (binding)}
+            <SelectLabelBinding {...binding} />
+          {/each}
           {#each tagView.tags as item, index (item.key)}
             {@const hidden = index >= visibleTags.length}
             {#snippet label()}{@render displayLabel(item, true)}{/snippet}
@@ -1850,6 +1990,7 @@
                   <span class={[`${selectPrefix}-selection-item-content`, classes.itemContent]}
                     style={css.itemContent}>{@render label()}</span>
                   {#if !blocked && !item.disabled}
+                    {@const tagIcon = resolveSelectTagRemoveIcon(tagRemoveIcon, removeGlyph)}
                     <button type="button" data-ant-path-choice-selection-item-remove
                       class={[`${selectPrefix}-selection-item-remove`, classes.itemRemove]}
                       style={css.itemRemove} tabindex="-1"
@@ -1859,8 +2000,11 @@
                         event.stopPropagation();
                         removeTag(item.path);
                       }}>
-                      {#if remove === undefined}<Icon name="close" iconName="close" />
-                      {:else}<RenderContent value={remove} />{/if}
+                      {#if tagIcon.fallback}
+                        <span class={selectRemoveFallbackClass(selectPrefix, classes.itemRemove)}>
+                          <RenderContent value={tagIcon.content} />
+                        </span>
+                      {:else}<RenderContent value={tagIcon.content} />{/if}
                     </button>
                   {/if}
                 {/if}
@@ -1875,6 +2019,7 @@
                 !tagRender && `${selectPrefix}-selection-item`,
                 !omitted.length && 'measure-tag', classes.item
               ]} style={css.item} aria-hidden={!omitted.length || undefined} inert={!omitted.length}
+                title={!tagRender && placeholderProducer ? getSelectTagPlaceholderTitle(tagView.label) : undefined}
                 role="presentation" onmousedown={event => {
                   if (!tagRender || blocked) return;
                   event.preventDefault();
@@ -1938,25 +2083,22 @@
         {#if clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
         {:else}<RenderContent value={clearIcon} />{/if}
       </button>{/if}
-      {#if !authoredSuffix && fallbackHasSuffix}
+      {#if !authoredSuffix && fallbackSuffix.visible}
         <span class={[`suffix ${selectPrefix}-suffix`, loading && `${selectPrefix}-suffix-loading`, classes.suffix]}
-          style={css.suffix} aria-hidden="true">
-          {#if fallbackSuffix !== undefined}<RenderContent value={fallbackSuffix} />
-          {:else}
-            {@const glyph = loading ? 'loading' : visible && canSearch ? 'search' : 'down'}
-            <Icon name={glyph} iconName={glyph} />
-          {/if}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
-        </span>
+          style={css.suffix} aria-hidden="true"><RenderContent value={fallbackSuffix.content} />{#if
+          fallbackSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>
       {/if}
     {/if}
   </div>
   <NoCompactStyle>
     {#if popupView.mounted}
       {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (The panel observes clicks from its controls, which own activation and keyboard handling.) -->
       <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix}
         data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
-        data-ant-cascader-motion
-        bind:this={popup} popover="manual" hidden={!popupPresent || !shown}
+        data-ant-cascader-motion=""
+        {...popupPortalAttributes} bind:this={popup} popover="manual" hidden={!popupPresent || !shown}
+        onclick={notifyPopupClick}
         class={[
           `popup ${selectPrefix}-dropdown ant-select-css-var ${cascaderPrefix}-dropdown ant-cascader-css-var`,
           cascaderTheme.className,

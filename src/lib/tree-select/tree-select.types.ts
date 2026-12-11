@@ -1,10 +1,15 @@
 import type { Snippet } from 'svelte';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { DOMAttributes, HTMLInputAttributes, HTMLAttributes } from 'svelte/elements';
-import type { ComponentSize, Variant } from '../types';
+import type { ComponentSize, RenderEmptyContent, Variant } from '../types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
-import type { TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent } from '../tree/tree.types';
-import type { SelectPopupOverride, SelectTagInfo, SelectTagRender } from '../select/select.types';
+import type { SelectTagRemoveIcon } from '../select/select-icons.types';
+import type {
+  TreeDataNode, TreeEventNode, TreeExpandAction, TreeKey, TreeRef, TreeTitleContent, TreeTitleRender
+} from '../tree/tree.types';
+import type {
+  SelectPopupOverride, SelectTagInfo, SelectTagPlaceholderProducer, SelectTagRender
+} from '../select/select.types';
 import type { TreeSelectTokenSeparators } from './tree-select-token.engine';
 import type { TreeSelectComponents, TreeSelectEditorElement } from './tree-select-components.types';
 import type { PopupSourceAlign } from '../popup/popup-position.engine';
@@ -26,7 +31,9 @@ export interface TreeSelectSuffixInfo {
   showSearch: boolean | undefined;
   loading: boolean | undefined;
 }
-export type TreeSelectSuffix = Exclude<TreeSelectLabel, Snippet> | Snippet<[TreeSelectSuffixInfo]>;
+export type TreeSelectSuffix = Exclude<TreeSelectLabel, Snippet> | Snippet<[TreeSelectSuffixInfo]> | {
+  render: (info: TreeSelectSuffixInfo) => RenderEmptyContent;
+};
 export interface TreeSelectAllowClear {
   clearIcon?: TreeSelectLabel;
   label?: string;
@@ -52,16 +59,21 @@ export interface TreeSelectLabeledValue {
   disabled?: boolean;
 }
 export type TreeSelectTagInfo = SelectTagInfo<TreeSelectRawValue>;
-/** Snippet receives complete omitted records without synthetic key; null/undefined choose + N... */
+/** Omitted records have no synthetic key; a nullish prop uses the default. */
 export type TreeSelectTagPlaceholder = string | number | boolean | null
-  | readonly TreeSelectLabel[] | Snippet<[TreeSelectLabeledValue[]]>;
+  | readonly TreeSelectLabel[] | Snippet<[TreeSelectLabeledValue[]]>
+  | SelectTagPlaceholderProducer<TreeSelectLabeledValue>;
 export type TreeSelectValue =
   TreeSelectRawValue
   | TreeSelectLabeledValue
   | readonly (TreeSelectRawValue | TreeSelectLabeledValue)[]
   | null
   | undefined;
-export type TreeSelectNodeIcon<Data extends object = TreeSelectNode> = TreeTitleContent<TreeEventNode<Data>>;
+/** Authored node artwork or a descriptor that computes it from the current row state. */
+export type TreeSelectNodeIcon<Data extends object = TreeSelectNode> =
+  TreeTitleContent<TreeEventNode<Data>> | {
+    render: (node: TreeEventNode<Data>) => RenderEmptyContent;
+  };
 interface TreeSelectBasicNode<Data extends object = TreeSelectNode> {
   value: TreeSelectRawValue;
   key?: TreeKey;
@@ -133,7 +145,7 @@ export type TreeSelectSemanticValue<
   RootElement extends HTMLElement = HTMLDivElement,
   EditorElement extends TreeSelectEditorElement = HTMLInputElement
 > = Slots | ((info: TreeSelectSemanticInfo<ValueType, Data, RootElement, EditorElement>) => Slots | undefined);
-export type TreeSelectSwitcherIcon = TreeTitleContent<TreeEventNode>;
+export type TreeSelectSwitcherIcon = TreeSelectNodeIcon<TreeDataNode>;
 /** Settings ConfigProvider.treeSelect. classNames and styles are used for registration. */
 export interface TreeSelectConfig {
   class?: string;
@@ -234,15 +246,15 @@ export interface TreeSelectProps<
   onClick?: DOMAttributes<RootElement | HTMLDivElement>['onclick'];
   placeholder?: TreeSelectLabel;
   prefix?: TreeSelectLabel;
-  /** Content or snippet with field state. null/undefined use suffixIcon. */
+  /** Content, snippet, or a descriptor receiving field state. null/undefined use suffixIcon. */
   suffix?: TreeSelectSuffix;
   /** null hides the standard arrow. */
   suffixIcon?: TreeSelectLabel;
   /** @defaultValue false */
   allowClear?: boolean | TreeSelectAllowClear;
   onClear?: () => void;
-  /** The icon of removal of the usual tag. Customary tagRender sets its content. */
-  removeIcon?: TreeSelectLabel;
+  /** Content, snippet, or a descriptor that renders a removable tag's glyph. */
+  removeIcon?: SelectTagRemoveIcon;
   /** Receives the original menu. The producer form also runs while the popup is closed. */
   popupRender?: SelectPopupOverride;
   notFoundContent?: TreeSelectLabel | null;
@@ -262,10 +274,10 @@ export interface TreeSelectProps<
   /** @defaultValue false */
   treeLine?: boolean | { showLeafIcon: TreeSelectSwitcherIcon; };
   /** @defaultValue false */
-  treeIcon?: TreeSelectNodeIcon;
+  treeIcon?: TreeTitleContent<TreeEventNode<TreeSelectNode>>;
   switcherIcon?: TreeSelectSwitcherIcon;
   /** For a known node, onChange and omitted records use a snippet with that node as the label. */
-  treeTitleRender?: Snippet<[Data]>;
+  treeTitleRender?: TreeTitleRender<Data>;
   /** @defaultValue 256 */
   listHeight?: number;
   /** Estimation of line height. The default is controlHeightSM + paddingXXS. */

@@ -447,7 +447,8 @@
               {#snippet originNode()}
               <button type="button" data-picker-date={label(date)} aria-label={label(date)} disabled={disabled} tabindex={(mode === 'quarter' ? samePickerQuarter(date, panel) : dates.samePeriod(date, panel, unit)) ? 0 : -1} class={`${prefixCls}-cell-inner date-cell`} onclick={cellRender ? undefined : () => onSelect(date)} onkeydown={cellRender ? undefined : event => key(event, date)}>{cellText(date)}</button>
               {/snippet}
-              {#if cellRender}{@render cellRender(date, cellInfo(originNode))}
+              {#if typeof cellRender === 'function'}{@render cellRender(date, cellInfo(originNode))}
+              {:else if cellRender}<RenderContent value={cellRender.render(date, cellInfo(originNode))} />
               {:else}{@render originNode()}{/if}
             </td>
           {/each}</tr>

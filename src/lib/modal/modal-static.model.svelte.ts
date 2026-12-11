@@ -1,4 +1,4 @@
-// He has a separate confirmation, his postponed render and the liberation of the root.
+// Управляет статическим подтверждением, очередью рендера и освобождением отдельного корня.
 import { mount, tick, unmount } from 'svelte';
 import ModalStaticHolder from './ModalStaticHolder.svelte';
 import { readGlobalConfig, type GlobalConfigProps } from '../config-provider/config-provider-global';
@@ -14,6 +14,7 @@ export interface ModalStaticOwner {
   readonly confirmation: ModalConfirmation;
   readonly settings: Readonly<GlobalConfigProps>;
   readonly holderRender: GlobalConfigProps['holderRender'];
+  readonly renderedConfig: Readonly<ModalStaticConfig>;
   readonly locale: Locale;
   readonly document: Document;
   readonly runtime: ModalConfirmationRuntime;
@@ -50,6 +51,8 @@ function createStaticModal(
   let settings = $state.raw(initialSettings);
   let locale = $state.raw(readModalLocale());
   const holderRender = initialSettings.holderRender;
+  const computedHolder = holderRender != null && typeof holderRender !== 'function';
+  let renderedConfig = $state.raw<Readonly<ModalStaticConfig>>(current);
   let confirmation = $state.raw<ModalConfirmation>({
     id: 0, type, config: initial, open: true, pendingOk: false, pendingCancel: false
   });
@@ -59,6 +62,7 @@ function createStaticModal(
   let shown = false;
   let disposed = false;
   let closing: CloseReason | undefined;
+  let pendingClose: { config: ModalStaticConfig; reason: CloseReason | undefined } | undefined;
   let waitForClose = false;
   let actionRevision = 0;
   const running = new Set<boolean>();
@@ -69,6 +73,7 @@ function createStaticModal(
     get confirmation() { return confirmation; },
     get settings() { return settings; },
     get locale() { return locale; },
+    get renderedConfig() { return renderedConfig; },
     holderRender,
     document: page,
     runtime
@@ -94,6 +99,7 @@ function createStaticModal(
     unregister?.();
     unregister = undefined;
     panel = undefined;
+    pendingClose = undefined;
     const instance = host;
     host = undefined;
     if (instance) {
@@ -117,35 +123,56 @@ function createStaticModal(
     panel = element;
   }
 
-  /** The settings of the global provider are recited at the render, holderRender is fixed when calling. */
+  /** Keeps the closing configuration until the native panel confirms the hide or reverses it. */
+  function renderConfirmation(next: ModalConfirmation) {
+    if (next.open) {
+      if (panel?.open) pendingClose = undefined;
+    }
+    else if (pendingClose || shown || panel?.open) {
+      pendingClose = { config: next.config, reason: closing };
+    }
+    confirmation = next;
+  }
+
+  /** Читает глобальные настройки при рендере и использует обёртку, выбранную при вызове. */
   function render() {
     timer = undefined;
-    const open = current.open === true;
-    if (closing && !open && (!panel?.isConnected || (!panel.open && !waitForClose))) {
-      dispose();
-      return;
-    }
-    if (!host && !open) {
-      return;
+    const options = current;
+    const open = options.open === true;
+    const closingRender = closing !== undefined && !open;
+    const releaseUnshown = closingRender && (!panel?.isConnected || (!panel.open && !waitForClose));
+    if (!computedHolder) {
+      if (releaseUnshown) {
+        dispose();
+        return;
+      }
+      if (!host && !open) {
+        return;
+      }
     }
 
     settings = readGlobalConfig();
     locale = readModalLocale();
-    const { afterOpenChange, getContainer } = current;
-    confirmation = {
+    const { afterOpenChange, getContainer } = options;
+    renderConfirmation({
       ...confirmation,
-      type: current.type,
+      type: options.type,
       open,
       config: {
-        ...current,
+        ...options,
         getContainer: getContainer === false ? undefined : getContainer,
         afterOpenChange(visible) {
           shown = visible;
+          if (visible) pendingClose = undefined;
           afterOpenChange?.(visible);
         }
       },
       ...actionPending
-    };
+    });
+    if (computedHolder) {
+      renderedConfig = { ...options };
+    }
+
     if (!host) {
       try {
         host = mount(ModalStaticHolder, { target, props: { owner } });
@@ -154,6 +181,15 @@ function createStaticModal(
         dispose();
         throw error;
       }
+    }
+
+    if (computedHolder && closingRender) {
+      // Обёртка может удалить панель. Тогда ждать события закрытия уже не у чего.
+      void tick().then(() => {
+        if (current === options && (releaseUnshown || !panel?.isConnected)) {
+          dispose();
+        }
+      });
     }
   }
 
@@ -167,8 +203,8 @@ function createStaticModal(
     waitForClose = shown || panel?.open === true;
     current = { ...current, open: false };
     invalidateActions();
-    if (reason === 'dismiss') {
-      confirmation = { ...confirmation, open: false, ...actionPending };
+    if (reason === 'dismiss' && !computedHolder) {
+      renderConfirmation({ ...confirmation, open: false, ...actionPending });
     }
     schedule();
   }
@@ -189,15 +225,18 @@ function createStaticModal(
     close('dismiss');
   }
 
-  /** Causes close callbacks shown picture before the release of a separate root. */
+  /** Notifies the completed hide before reusing or disposing of the static root. */
   function complete() {
-    if (disposed || current.open) {
+    const reopening = current.open === true;
+    const completed = pendingClose;
+    if (disposed || reopening && !completed) {
       return;
     }
 
+    pendingClose = undefined;
     shown = false;
-    const reason = closing;
-    const options = confirmation.config;
+    const reason = closing ?? completed?.reason;
+    const options = completed?.config ?? confirmation.config;
     const afterClose = reason ? initial.afterClose : options.afterClose;
     const afterCloseButton = typeof options.closable === 'object'
       ? options.closable.afterClose : undefined;
@@ -210,7 +249,7 @@ function createStaticModal(
       options.afterOpenChange?.(false);
     }
     finally {
-      if (reason) {
+      if (reason && !reopening) {
         dispose();
       }
     }

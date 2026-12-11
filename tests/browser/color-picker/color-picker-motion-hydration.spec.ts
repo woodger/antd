@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer as createHttpServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -10,7 +11,8 @@ import { expect, test } from '../test';
 
 test.use({ viewport: colorPickerMotionViewport });
 
-test('ColorPicker animates the existing server content after strict hydration', async ({ page }) => {
+/** Verifies the initial native shell and a draft typed before hydration. */
+async function expectHydratedPalette(page: Page, customContainer: boolean) {
   const cacheDir = await mkdtemp(join(tmpdir(), 'antd-color-picker-motion-'));
   let server: ViteDevServer | undefined;
   try {
@@ -22,10 +24,11 @@ test('ColorPicker animates the existing server content after strict hydration', 
     });
     const fixture = new URL('../fixtures/color-picker-motion-hydration.server.ts', import.meta.url);
     const { renderOpenColorPicker } = await server.ssrLoadModule(fileURLToPath(fixture));
-    const { body, head } = renderOpenColorPicker();
+    const { body, head } = renderOpenColorPicker(customContainer);
 
     await page.addInitScript(installTreeSelectMotionClock);
-    await page.goto('/select-components-hydration.html');
+    const query = customContainer ? '?custom-container' : '';
+    await page.goto('/select-components-hydration.html' + query);
     await page.addScriptTag({ type: 'module', url: '/color-picker-motion-hydration.client.ts' });
     const target = page.locator('#root');
     await expect(target).toHaveAttribute('data-hydration-ready', 'true');
@@ -49,6 +52,9 @@ test('ColorPicker animates the existing server content after strict hydration', 
     await page.evaluate(advanceTreeSelectMotionFrames, 8);
 
     await expect(popup).toHaveClass(/ant-zoom-big-appear-active/);
+    if (customContainer) {
+      await expect(page.locator('[data-color-motion-portal] .motion-audit-popup')).toBeVisible();
+    }
     expect(await popup.evaluate((node, before) => node === before, serverPopup)).toBe(true);
     expect(await draft.evaluate((node, before) => node === before, serverDraft)).toBe(true);
     await expect(draft).toHaveValue('server draft');
@@ -60,4 +66,12 @@ test('ColorPicker animates the existing server content after strict hydration', 
     await server?.close();
     await rm(cacheDir, { recursive: true, force: true });
   }
+}
+
+test('ColorPicker animates the existing server content after strict hydration', async ({ page }) => {
+  await expectHydratedPalette(page, false);
+});
+
+test('ColorPicker hydrates the existing palette into its first custom container', async ({ page }) => {
+  await expectHydratedPalette(page, true);
 });

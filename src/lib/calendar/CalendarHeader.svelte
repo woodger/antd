@@ -84,13 +84,29 @@
     flex: none;
     vertical-align: top;
   }
-  .calendar-header :global(.calendar-mode-switch) {
+  .calendar-header:not(.source-header) :global(.calendar-mode-switch) {
     flex-shrink: 0;
     flex-wrap: nowrap;
   }
+  /* Source mode buttons use inline layout and wrap when their header slot gets narrower. */
+  .calendar-header.source-header :global(.calendar-mode-switch) {
+    display: inline-block;
+    min-width: auto;
+    vertical-align: top;
+  }
   @media (width > 480px) {
-    .calendar-header:not(.source-header) :global(.calendar-year-select) { width: var(--ant-calendar-year-control-width); }
-    .calendar-header:not(.source-header) :global(.calendar-month-select) { width: var(--ant-calendar-month-control-width); }
+    .calendar-header:not(.source-header) :global(.calendar-year-select) {
+      width: var(--ant-calendar-year-control-width);
+    }
+    .calendar-header:not(.source-header) :global(.calendar-month-select) {
+      width: var(--ant-calendar-month-control-width);
+    }
+    /* The inner controls fill the stretched Select wrappers in the desktop flex row. */
+    .calendar-header.source-header :global(.calendar-year-select) > :global([data-ant-select-control]),
+    .calendar-header.source-header :global(.calendar-month-select) > :global([data-ant-select-control]) {
+      height: 100%;
+      align-items: center;
+    }
   }
 </style>
 

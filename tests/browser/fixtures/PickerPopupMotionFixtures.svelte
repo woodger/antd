@@ -36,7 +36,14 @@
   const theme = sample.motion === undefined ? undefined : { token: { motion: sample.motion } };
 
   function getContainer(trigger: HTMLElement) {
-    return host ?? trigger.ownerDocument.body;
+    const scope = trigger.closest('[data-picker-motion-case]');
+    return host ?? scope?.querySelector<HTMLDivElement>('.motion-popup-host')
+      ?? trigger.ownerDocument.body;
+  }
+
+  /** Captures the footer's own ancestry on hydration, before other effects can move it. */
+  function recordDraftHost(input: HTMLInputElement) {
+    input.dataset.mountHost = input.closest('.motion-popup-host') ? 'portal' : 'inline';
   }
 
   function changeOpen(next: boolean) {
@@ -73,7 +80,7 @@
 
 {#snippet draft()}
   <input data-motion-draft aria-label="Picker footer draft" defaultValue="Initial draft"
-    name={inForm ? 'footer' : undefined} required={inForm} />
+    name={inForm ? 'footer' : undefined} required={inForm} {@attach recordDraftHost} />
 {/snippet}
 
 {#snippet picker()}

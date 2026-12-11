@@ -5,16 +5,30 @@
     height,
     style,
     hasControlInside = false,
-    nativeElement = $bindable(),
-    inputElement = $bindable(),
+    nativeElement: boundNativeElement = $bindable(),
+    inputElement: boundInputElement = $bindable(),
     ...props
   }: UploadDraggerProps<
     T
   > = $props();
   let innerUpload = $state<Upload<T>>();
+  let nativeElement = $state<HTMLSpanElement>();
+  let inputElement = $state<HTMLInputElement>();
   let files = $derived(innerUpload?.fileList ?? props.fileList ?? props.defaultFileList ?? []);
   let uploader = $derived(innerUpload?.upload ?? null);
   export { files as fileList, uploader as upload, nativeElement, inputElement };
+
+  // Child teardown clears held refs without reading the destroyed child's derived values.
+  function setNativeElement(node: HTMLSpanElement | undefined) {
+    nativeElement = node;
+    boundNativeElement = node;
+  }
+
+  function setInputElement(node: HTMLInputElement | undefined) {
+    inputElement = node;
+    boundInputElement = node;
+  }
+
   export function abort(file?: UploadFile<T> | string) {
     innerUpload?.abort(file);
   }
@@ -31,4 +45,6 @@
 <Upload {...props} type="drag" {hasControlInside} style={[style, height !== undefined
     && `height:${height}px`].filter(Boolean).join(
       ';'
-    )} bind:nativeElement bind:inputElement bind:this={innerUpload} />
+    )} bind:nativeElement={() => nativeElement, setNativeElement}
+  bind:inputElement={() => inputElement, setInputElement}
+  bind:this={innerUpload} />

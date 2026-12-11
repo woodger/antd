@@ -1,7 +1,7 @@
 <script lang="ts">
   // Connects the current Tour step, target, and popup. Completion and dismissal notify the owner
   // through separate events.
-  import { onDestroy, untrack } from 'svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { provideZIndex, useZIndex } from '../popup/z-index-context.svelte';
@@ -25,6 +25,7 @@
   import type { TourPanelInfo, TourProps, TourStepProps } from './tour.types';
   import TourPortal from './TourPortal.svelte';
   import TourPanel from './TourPanel.svelte';
+  import TourContent from './TourContent.svelte';
   import TourDefaultPanel from './TourDefaultPanel.svelte';
 
   let props: TourProps = $props();
@@ -96,6 +97,7 @@
   let popupReady = $state(false);
   let placeholderReady = $state(false);
   let portalRevision = $state(0);
+  let portalRequestRevision = $state(0);
   let activePopup = $derived(popupReady ? popup : undefined);
   let activePlaceholder = $derived(placeholderReady ? placeholder : undefined);
   let highlight = $state.raw<TourHighlight | null>(null);
@@ -260,9 +262,60 @@
     layout?.destroy();
   });
 
+  /** Следит за шагом, входными данными и запросами, затрагивающими хосты. */
+  function observePortalOwner() {
+    void panel;
+    void portalRequestRevision;
+    Object.values(props);
+  }
+
+  /** Запоминает хосты повторного запроса до вызова обработчиков владельца. */
+  function capturePortalRequest(changedRequest: boolean) {
+    const source = host;
+    const anchor = placeholder;
+    const getter = props.getPopupContainer;
+    if (!source || !anchor || !getter) return;
+
+    const currentIndex = current;
+    const body = source.ownerDocument.body;
+    const previous = changedRequest ? undefined : {
+      layers: getter() ?? body,
+      panel: getter(anchor) ?? body
+    };
+
+    return () => {
+      void tick().then(() => {
+        const reference = placeholder;
+        if (!visible || !Object.is(currentIndex, current)
+          || host !== source || !source.isConnected || !reference
+          || props.getPopupContainer !== getter) {
+          return;
+        }
+
+        const sameHosts = previous && (getter() ?? body) === previous.layers
+          && (getter(reference) ?? body) === previous.panel;
+        if (!sameHosts) portalRequestRevision += 1;
+      });
+    };
+  }
+
+  /** Выполняет запрос в прежнем порядке и ждёт DOM после всех синхронных обработчиков. */
+  function publishTourRequest(changedRequest: boolean, apply: () => void) {
+    let refresh: (() => void) | undefined;
+    try {
+      refresh = untrack(() => capturePortalRequest(changedRequest));
+    }
+    finally {
+      apply();
+    }
+    refresh?.();
+  }
+
   function change(next: number) {
-    innerCurrent = next;
-    props.onChange?.(next);
+    publishTourRequest(!Object.is(innerCurrent, next), () => {
+      innerCurrent = next;
+      props.onChange?.(next);
+    });
   }
 
   function handlePlaceholderReady(ready: boolean) {
@@ -276,8 +329,10 @@
   }
 
   function handleClose() {
-    innerOpen = false;
-    props.onClose?.(current);
+    publishTourRequest(innerOpen !== false, () => {
+      innerOpen = false;
+      props.onClose?.(current);
+    });
   }
 
   function handleFinish() {
@@ -294,7 +349,8 @@
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`tour-prefix:${prefixCls}:${rootPrefix}`} />{/if}{#if mounted && visible && target !== undefined}
   <div bind:this={host} style="display:contents">
-    <TourPortal getPopupContainer={props.getPopupContainer}>
+    <TourPortal origin={host} getPopupContainer={props.getPopupContainer}
+      observeOwner={observePortalOwner}>
       <div {...prefixAttributes} class={[`${prefixCls}-mask`, ...rootClass, semantics.classes.mask]}
         style={maskInlineStyle}>
         {#if mask}
@@ -323,10 +379,12 @@
         {/if}
       </div>
     </TourPortal>
-    <TourPortal getPopupContainer={props.getPopupContainer} onReady={handlePlaceholderReady}>
+    <TourPortal origin={host} getPopupContainer={props.getPopupContainer}
+      observeOwner={observePortalOwner} onReady={handlePlaceholderReady}>
       <div {...prefixAttributes} bind:this={placeholder} class={[...rootClass, `${prefixCls}-target-placeholder`]}></div>
     </TourPortal>
-    <TourPortal getPopupContainer={props.getPopupContainer} reference={placeholder} popup onReady={handlePopupReady}>
+    <TourPortal origin={host} getPopupContainer={props.getPopupContainer}
+      observeOwner={observePortalOwner} reference={placeholder} popup onReady={handlePopupReady}>
       <div {...prefixAttributes} bind:this={popup} class={[prefixCls, position?.placement && `${prefixCls}-placement-${position.placement}`,
         ...rootClass, step.class]}
         style={popupInlineStyle}>
@@ -336,6 +394,8 @@
         {#if panel.renderPanel === standardPanel}{@render standardPanel(panel)}
         {:else if typeof panel.renderPanel === 'function'}
           {@render panel.renderPanel(snippetInfo, panel.current)}
+        {:else if panel.renderPanel}
+          <TourContent value={panel.renderPanel.render(snippetInfo, panel.current)} />
         {:else}<TourDefaultPanel info={snippetInfo} />{/if}
       </div>
     </TourPortal>

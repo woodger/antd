@@ -1,10 +1,13 @@
 <script lang="ts">
   // Renders the Image progress surface while its owner holds back the thumbnail request.
+  import RenderContent from '../RenderContent.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
   import type {
     ImageProgressClassNames,
     ImageProgressConfig,
+    ImageProgressRailProps,
+    ImageProgressRenderResult,
     ImageProgressStyles
   } from './image.types';
 
@@ -35,13 +38,44 @@
     return Math.max(0, Math.min(100, Math.round(value)));
   });
   let progressLabel = $derived(percent === undefined ? undefined : `${percent}%`);
+  let railProps = $derived.by<ImageProgressRailProps | null>(() => {
+    if (progressLabel === undefined) {
+      return null;
+    }
+
+    return {
+      class: [`${prefix}-progress-rail`, classNames?.rail].filter(Boolean).join(' '),
+      style: inlineStyleText(styles?.rail, `--progress-percent:${progressLabel}`)
+    };
+  });
+  let renderer = $derived(config?.render);
+  let computedContent = $derived.by(() => {
+    if (!renderer || typeof renderer === 'function') {
+      return undefined;
+    }
+
+    const original = railProps;
+    return renderer.render(original ? rail : null, percent ?? 0, original);
+  });
 </script>
 
+{#snippet railNode({ children, style: railStyle, ...attributes }: ImageProgressRailProps)}
+  <div {...attributes} style={inlineStyleText(railStyle) || undefined}>{#if children != null}
+    <RenderContent value={children} />
+  {/if}</div>
+{/snippet}
+
 {#snippet rail()}
-  {#if progressLabel !== undefined}
-    <div class={[`${prefix}-progress-rail`, classNames?.rail]}
-      style={inlineStyleText(styles?.rail, `--progress-percent:${progressLabel}`)}></div>
-  {/if}
+  {#if railProps}{@render railNode(railProps)}{/if}
+{/snippet}
+
+{#snippet renderResult(node: ImageProgressRenderResult)}
+  {#if Array.isArray(node)}
+    {#each node as child}{@render renderResult(child)}{/each}
+  {:else if node && typeof node === 'object' && 'rail' in node}
+    {#if railProps}{@render railNode({ ...railProps, ...node.rail })}{/if}
+  {:else if typeof node === 'function'}{@render node()}
+  {:else if typeof node !== 'boolean'}{node}{/if}
 {/snippet}
 
 <div bind:this={nativeElement} data-ant-image-prefix={prefix}
@@ -60,8 +94,10 @@
   <div class={`${prefix}-progress-ink-2`}></div>
   <div class={[`${prefix}-progress-content`, classNames?.content]}
     style={inlineStyleText(styles?.content) || undefined}>
-    {#if config?.render}
-      {@render config.render(rail, percent ?? 0)}
+    {#if typeof renderer === 'function'}
+      {@render renderer(rail, percent ?? 0)}
+    {:else if renderer}
+      {@render renderResult(computedContent)}
     {:else}
       {@render rail()}
       {#if progressLabel !== undefined}

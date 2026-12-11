@@ -56,10 +56,11 @@ Enter, Space, and a button click initiate closing exactly once. `onClose`
 reports the request and `preventDefault` cannot cancel it. The callbacks
 are captured at the time of the request. The panel animates closed after
 `onClose`. During exit, the contents stay in the DOM with `inert` and
-`aria-hidden`. `afterClose` runs once the contents are removed, including
-under reduced motion. Removing or replacing the component cancels the
-animation and pending `afterClose`. Enabling reduced motion finishes an
-ongoing exit immediately.
+`aria-hidden`. Reduced motion or `theme.token.motion=false` skips the exit
+transition, even with a positive local duration. `afterClose` runs once the
+contents are removed. Removing or replacing the component cancels the animation
+and pending `afterClose`. Enabling reduced motion finishes an ongoing exit
+immediately.
 
 A closed instance stays closed when its props change. To show it again,
 create a new instance by mounting conditionally or changing the key. There
@@ -114,9 +115,10 @@ baseline confirms the existing empty local `closeIcon`. The native
 atomic and ARIA behavior, localized name, decorative close wrapper,
 glyph and palette, hit target, responsive behavior, and focus safeguards
 are preserved. Closing with WAAPI preserves the callback snapshot,
-`afterClose` after removal, and reduced motion. Upstream's `afterClose`
-still sees a connected node. These differences are excluded from upstream
-metrics.
+`afterClose` after removal, and reduced motion. React 6.6.8 runs `afterClose`
+while the animated node is still connected. With provider motion disabled,
+its close reports only `onClose`. Svelte reports completion after removal in
+both cases. [Motion comparison](../../../tests/reference/ant-design-feedback-motion-setting-reference.json)
 
 `Alert.ErrorBoundary` renders healthy children without a wrapper. An
 error in child rendering or a synchronous effect replaces them with an

@@ -153,10 +153,11 @@ test('native onkeydown cancellation prevents mask edits and calendar callbacks',
   await expect(page.locator('[data-contract-event]')).toHaveCount(0);
 });
 
-test('ordinary date Enter does not submit a rejected typed candidate through the old valid draft', async ({ page }) => {
+test('ordinary date Enter restores the accepted date after rejecting a parsed draft', async ({ page }) => {
   const input = await open(page, 'date', 'reject-typed');
   await input.click();
   const original = await input.elementHandle();
+  const acceptedText = await input.inputValue();
   const originalModel = await page.locator('[data-contract-model]').textContent();
   if (originalModel === null) {
     throw Error('Original public model output missing');
@@ -165,13 +166,19 @@ test('ordinary date Enter does not submit a rejected typed candidate through the
   await input.press('Control+A');
   await page.keyboard.type('2021-02-03');
 
+  await expect(input).toHaveValue('2021-02-03');
   await expect(input).toHaveAttribute('aria-invalid', 'true');
   await input.press('Enter');
 
-  await expect(input).toHaveValue('2021-02-03');
-  await expect(input).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.locator('[data-picker-popup]:visible')).toHaveCount(1);
+  await expect(input).toHaveValue(acceptedText);
+  await expect(input).not.toHaveAttribute('aria-invalid');
+  await expect(page.locator('[data-picker-popup]:visible')).toHaveCount(0);
   await expect(page.locator('[data-contract-model]')).toHaveText(originalModel);
+  const rejected = new Date('2021-02-03T00:00:00Z');
+  await expect(page.locator('[data-contract-event="calendar"]'))
+    .toHaveText([rejected.toISOString(), originalModel]);
+  await expect(page.locator('[data-contract-event="open"]')).toHaveText('false');
   await expect(page.locator('[data-contract-event="change"]')).toHaveCount(0);
+  await expect(input).toBeFocused();
   expect(await input.evaluate((node, previous) => node === previous, original)).toBe(true);
 });
