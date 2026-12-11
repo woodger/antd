@@ -5,7 +5,9 @@ import { virtualListScrollStep, virtualListSizes, virtualListWindow } from './vi
 import { createVirtualListSizeCache } from './virtual-list-size-cache.engine';
 import { measureVirtualListRow } from './virtual-list.dom';
 import type { VirtualScrollAlign } from './virtual-list.engine';
-import type { VirtualScrollConfig, VirtualScrollOffset } from './virtual-list.types';
+import type {
+  VirtualScrollConfig, VirtualScrollOffset, VirtualScrollTarget
+} from './virtual-list.types';
 
 /** General viewport: retained heights, source window and up to 10 passes scrollTo. */
 export function createVirtualList<Row, Key>(options: {
@@ -38,8 +40,7 @@ export function createVirtualList<Row, Key>(options: {
   type Alignment = {
     revision: number;
     times: number;
-    index: number;
-    key: Key | undefined;
+    target: VirtualScrollTarget<Key>;
     originAlign: VirtualScrollAlign | undefined;
     targetAlign?: VirtualScrollAlign;
     offset: VirtualScrollOffset<Key>;
@@ -207,6 +208,12 @@ export function createVirtualList<Row, Key>(options: {
     return { top, bottom: end?.bottom };
   }
 
+  /** Resolves a key against the current rows and keeps explicit indexes positional. */
+  function targetIndex(rows: readonly Row[], target: VirtualScrollTarget<Key>) {
+    return 'index' in target ? target.index
+      : rows.findIndex(row => options.getKey(row) === target.key);
+  }
+
   function alignRendered(pending: Alignment) {
     if (pending.revision !== scrollRevision || !holder) {
       return;
@@ -216,8 +223,7 @@ export function createVirtualList<Row, Key>(options: {
     const size = renderedGetSize ?? getSize;
     // As useScrollTo layoutEffect: render-cache has already been published, the measurement only changes heights.
     measure();
-    const index = pending.index >= 0 ? pending.index
-      : rows.findIndex(row => options.getKey(row) === pending.key);
+    const index = targetIndex(rows, pending.target);
     const resolved = pending.targetAlign || pending.originAlign;
     const value = typeof pending.offset === 'function'
       ? pending.offset({ getSize: size, align: resolved }) : pending.offset;
@@ -239,36 +245,59 @@ export function createVirtualList<Row, Key>(options: {
       targetAlign = step.align;
       unknown = step.unknown || target !== pending.lastTop;
     }
-    if (unknown && pending.revision === scrollRevision) {
-      alignment = {
-        ...pending, times: pending.times + 1, index, targetAlign, lastTop: target
-      };
+    if (pending.revision !== scrollRevision) {
+      return;
+    }
+
+    const next = { ...pending, times: pending.times + 1, targetAlign, lastTop: target };
+    if (unknown) {
+      alignment = next;
+    }
+    else if ('key' in pending.target) {
+      // Mount callbacks can update the owner after the viewport has measured the target.
+      void tick().then(() => {
+        if (alignment !== pending || pending.revision !== scrollRevision) {
+          return;
+        }
+
+        alignment = options.rows() === rows ? undefined : next;
+      });
     }
   }
 
   function align(
-    index: number,
-    key: Key | undefined,
+    target: VirtualScrollTarget<Key>,
     originAlign: VirtualScrollAlign | undefined,
     offset: VirtualScrollOffset<Key>
   ) {
     if (options.renderSizeCache) {
       alignment = {
-        revision: ++scrollRevision, times: 0, index, key, originAlign, offset
+        revision: ++scrollRevision, times: 0, target, originAlign, offset
       };
     }
     else {
-      void alignTo(index, key, originAlign, offset);
+      void alignTo(target, originAlign, offset);
     }
   }
 
   async function alignTo(
-    index: number,
-    key: Key | undefined,
+    scrollTarget: VirtualScrollTarget<Key>,
     align: VirtualScrollAlign | undefined,
     rawOffset: VirtualScrollOffset<Key>
   ) {
     const alignmentRevision = ++scrollRevision;
+    let initialOffset: { value: number; } | undefined;
+    if ('key' in scrollTarget) {
+      // Keep the initial offset callback synchronous, even if this request is superseded.
+      if (typeof rawOffset === 'function') {
+        measure();
+        const value = rawOffset({ getSize, align });
+        initialOffset = { value };
+      }
+      // The owner can replace the rows in the same event as the request.
+      await tick();
+    }
+
     let resolved = align;
     let lastTop: number | null | undefined;
     for (let times = 0; times < 10; times++) {
@@ -276,10 +305,21 @@ export function createVirtualList<Row, Key>(options: {
         return;
       }
       measure();
-      if (index < 0) index = options.rows().findIndex(row => options.getKey(row) === key);
-      const value = typeof rawOffset === 'function'
-        ? rawOffset({ getSize, align: resolved }) : rawOffset;
+      let value: number;
+      if (initialOffset) {
+        value = initialOffset.value;
+        initialOffset = undefined;
+      }
+      else {
+        value = typeof rawOffset === 'function' ? rawOffset({ getSize, align: resolved }) : rawOffset;
+      }
+      if (alignmentRevision !== scrollRevision || !holder) {
+        return;
+      }
+
       const offset = Number.isFinite(value) ? value : 0;
+      const rows = options.rows();
+      const index = targetIndex(rows, scrollTarget);
       if (index < 0) {
         await tick();
         continue;
@@ -289,7 +329,7 @@ export function createVirtualList<Row, Key>(options: {
         return;
       }
       const step = virtualListScrollStep(
-        options.rows(),
+        rows,
         options.getKey,
         heights,
         options.estimate(),
@@ -333,12 +373,10 @@ export function createVirtualList<Row, Key>(options: {
       scrollTo(config.top);
     }
     else if ('index' in config) {
-      align(config.index, undefined, config.align, config.offset ?? 0);
+      align({ index: config.index }, config.align, config.offset ?? 0);
     }
     else if ('key' in config) {
-      const rows = options.rows();
-      const index = rows.findIndex(row => options.getKey(row) === config.key);
-      align(index, config.key, config.align, config.offset ?? 0);
+      align({ key: config.key }, config.align, config.offset ?? 0);
     }
   }
 

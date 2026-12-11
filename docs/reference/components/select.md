@@ -373,12 +373,15 @@ puts every option in the listbox.
 `scrollTo` is an index. An object accepts `index` or `key`,
 `align` (`'top'`, `'bottom'`, or `'auto'`), and `offset` as a
 number or function of measured `getSize`. `{top,left}` sets
-the scroll position. `null` and `undefined` show the bar
+the scroll position. A virtual key request follows the option through
+owner updates while alignment is pending. An index addresses the current
+option order. `null` and `undefined` show the bar
 without changing position. Before first open, scrolling
 is skipped. Closed index and key requests are ignored.
 A closed `{top,left}` position applies to the viewport after
 opening. This keeps DOM and the virtual window consistent
 where rc-select 1.10.1 can reopen with different offsets.
+[Virtual key and index measurements](../../../tests/reference/ant-design-virtual-key-scroll-reference.json)
 
 `onActive(value|null)` reports the active option.
 `defaultActiveFirstOption` defaults to `true` in Select and
