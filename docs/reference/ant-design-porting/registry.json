@@ -26464,6 +26464,20 @@
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, @rc-component/virtual-list 1.5.1 package/es/List.js: useMemo расчёта window/scrollHeight пропускает itemHeight. При стабильном items array и фиксированных semantic высотах строк смена estimate 66→74 не обновляет filler: 40 записей, пять измеренных строк по 49px, source 2555→2555px, fresh source mount 2835px. Активные delegated props и raw before/after/fresh кадры сохранены в staleEstimateObservation. Native derived расчёт сразу даёт 2835px без remount или потери cache/DOM; этот source дефект намеренно не воспроизводится и оставлен для отдельного разбора. Остальные warm scopes сравниваются с исходными кадрами без замены данных."
         },
         {
+          "id": "pending-scroll-keys",
+          "title": "Virtual Listy scroll follows the current item or group key",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/listy/listy.model.svelte.ts",
+            "tests/reference/ant-design-listy-pending-scroll-reference.json",
+            "tests/browser/fixtures/ant-design-listy-pending-scroll-capture.mjs",
+            "tests/browser/listy/listy-pending-scroll.spec.ts",
+            "docs/reference/components/listy.md"
+          ],
+          "note": "Two matching React 6.6.8 captures at 984592267de88fbf9cdaecc96a56629e721c709d cover insertion, reordering during the target mount, removal, regrouping, a newly arrived item, moving a group header, and a later request. rc-virtual-list 1.5.1 retains the resolved index during measurement retries. rc-listy 1.2.3 captures the sticky group before an arriving item exists. The raw insert request stops at 1145px, with the target visible at 1401px when data is ready. The arriving row has a 7px gap and is covered by its header, versus a visible 53px gap with the data ready. Svelte resolves the live key and its current sticky group on each pass, retains the viewport when the requested key disappears in the update, and cancels superseded requests. Corrected positions match the ready-data React counterparts."
+        },
+        {
           "id": "shared-link-reset",
           "title": "Общие стили ссылок, состояния и inline priority",
           "state": "supported",

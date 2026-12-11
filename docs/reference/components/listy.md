@@ -62,13 +62,20 @@ The ref only exposes scrollTo. A number or `{ top, left }` specifies position.
 `{ key }` and `{ groupKey }` support top, bottom, auto, and offset. Raw mode uses
 native scrollIntoView with temporary scroll margins. A group refers to an
 entire section. In virtual mode, a group refers to its header row. Alignment
-repeats after measurement. A sticky offset applies to top, including auto
-resolved to top. A height estimate is used before the header is measured.
-A missing key preserves the position, and the virtual branch retries it
-during data updates. A missing argument or null leaves raw mode alone and
+resolves the requested key after each DOM update. The request follows a row
+or header through insertion and reordering. A missing key preserves the
+position during retries. Top alignment, including auto resolved to top, uses
+the item's current sticky group. A height estimate is used before the header
+is measured. A missing argument or null leaves raw mode alone and
 shows the virtual scrollbar. When both keys are supplied, raw mode chooses
 the item and virtual mode the group. Horizontal virtualization is outside
 the Listy API.
+
+Ant Design React 6.6.8 can scroll to a previous index when the owner moves
+the requested key during alignment. An item that arrives in a sticky group
+can also be hidden under the heading. The measurements include the live
+requests and the same requests made with the updated data already present.
+[React scroll measurements](../../../tests/reference/ant-design-listy-pending-scroll-reference.json)
 
 `ConfigProvider.listy` sets class, style, and the `root`, `item`, and
 `groupHeader` slots. Direct and slot styles accept CSS text or objects.

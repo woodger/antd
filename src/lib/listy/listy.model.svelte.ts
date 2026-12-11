@@ -128,37 +128,35 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
     };
   }
 
-  // Repeats the measurement after tick until the height and position of the target are stabilized.
-  async function alignTo(
-    key: string,
-    align: ListyScrollAlign | undefined,
-    baseOffset: number,
-    stickyKey?: string
-  ) {
+  // Resolves the key after each DOM update so alignment follows the current row and group.
+  async function alignTo(key: string, align: ListyScrollAlign | undefined, baseOffset: number) {
     const alignmentRevision = ++scrollRevision;
-    let index = options.rows().findIndex(row => row.taggedKey === key);
     let resolved = align;
     let lastTop: number | null | undefined;
     for (let times = 0; times < 10; times++) {
+      await tick();
       if (alignmentRevision !== scrollRevision || !holder) {
         return;
       }
-      measure();
-      if (index < 0) index = options.rows().findIndex(row => row.taggedKey === key);
+
+      const rows = options.rows();
+      const index = rows.findIndex(row => row.taggedKey === key);
       if (index < 0) {
-        await tick();
         continue;
       }
-      const header = stickyKey && resolved === 'top' ? sizes.get(stickyKey) : undefined;
-      const headerHeight = header ? header.bottom - header.top : 0;
-      const rawOffset = baseOffset + (Number.isFinite(headerHeight) ? headerHeight : 0);
-      const offset = Number.isFinite(rawOffset) ? rawOffset : 0;
-      if (!holder.clientHeight) {
+
+      measure();
+      const viewportHeight = holder.clientHeight;
+      if (!viewportHeight) {
         return;
       }
+
+      const headerHeight = resolved === 'top' && options.sticky() && rows[index].type === 'item'
+        ? groupHeaderHeight(rows, index) : 0;
+      const rawOffset = baseOffset + (Number.isFinite(headerHeight) ? headerHeight : 0);
+      const offset = Number.isFinite(rawOffset) ? rawOffset : 0;
       const step = listyScrollStep(
-        options.rows(), heights, options.estimate(), index, resolved,
-        offset, holder.scrollTop, holder.clientHeight
+        rows, heights, options.estimate(), index, resolved, offset, holder.scrollTop, viewportHeight
       );
       if (step.top !== undefined) sync(step.top);
       const target = step.top ?? null;
@@ -167,7 +165,6 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
       }
       resolved = step.align;
       lastTop = target;
-      await tick();
     }
   }
 
@@ -194,25 +191,21 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
     }
     else if ('key' in config) {
       const key = listyTag(config.key, 'item');
-      const stickyKey = options.sticky() && config.align !== 'bottom'
-        ? findGroupHeader(key) : undefined;
-      void alignTo(key, config.align, config.offset ?? 0, stickyKey);
+      void alignTo(key, config.align, config.offset ?? 0);
     }
   }
 
-  // Returns the header that precedes the element and can overlap it from above.
-  function findGroupHeader(itemKey: string) {
-    let headerKey: string | undefined;
-    for (const row of options.rows()) {
+  // Uses the current group's measured or estimated header height for top alignment.
+  function groupHeaderHeight(rows: readonly ListyRow<T, K>[], itemIndex: number) {
+    for (let index = itemIndex - 1; index >= 0; index--) {
+      const row = rows[index];
       if (row.type === 'group') {
-        headerKey = row.taggedKey;
-      }
-      else if (row.taggedKey === itemKey) {
-        return headerKey;
+        const header = sizes.get(row.taggedKey);
+        return header ? header.bottom - header.top : 0;
       }
     }
 
-    return undefined;
+    return 0;
   }
 
   return {

@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Follow Listy item and group keys through data changes during virtual scrolling.
 - Keep pending Form validation and submission when `setFieldsValue` leaves values unchanged.
 - Preserve unfinished InputNumber drafts when `precision` or `formatter` changes.
 - Update Carousel adaptive height when the active slide's content grows or shrinks,
