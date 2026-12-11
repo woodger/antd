@@ -530,6 +530,20 @@
     timer = undefined;
   }
 
+  /** Routes touch through its own action so a tap does not also start or end hover. */
+  function hoverFromPointer(event: PointerEvent, next: boolean) {
+    if (event.pointerType !== 'touch') hover(next);
+  }
+
+  function toggleFromTouch(event: TouchEvent) {
+    if (!mounted || props.trigger !== 'hover' || disabled || event.defaultPrevented) {
+      return;
+    }
+
+    cancelHover();
+    requestOpen(!open);
+  }
+
   function hover(next: boolean) {
     cancelHover();
     if (!mounted || props.trigger !== 'hover') {
@@ -652,10 +666,9 @@
     onMode={changeMode} onFormat={changeFormat} />
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`color-picker-prefix:${prefixCls}:${rootPrefix}`} />{/if}{#if popoverCss}<ThemeScopeStyle css={popoverCss} scope={`popover-prefix:${popoverPrefix}`} />{/if}<span bind:this={host} class="ant-popover-trigger" role="presentation"
-  onpointerenter={event => {
-    if (event.pointerType !== 'touch') hover(true);
-  }}
-  onpointerleave={() => hover(false)} onclick={event => {
+  onpointerenter={event => hoverFromPointer(event, true)}
+  onpointerleave={event => hoverFromPointer(event, false)} ontouchstart={toggleFromTouch}
+  onclick={event => {
     if (!event.defaultPrevented && (props.trigger ?? 'click') === 'click') requestOpen(!open);
   }}>{@render triggerContent()}</span>
 {#key paletteRevision}<div class="ant-svelte-theme" data-ant-theme={config.theme.mode}
@@ -677,7 +690,7 @@
     {@attach popupStyle.attach}
     data-ant-color-theme={config.theme.mode} data-ant-color-primary={config.theme.primary}
     onanimationend={motion.end} ontransitionend={motion.end}
-    onpointerenter={cancelHover} onpointerleave={() => hover(false)}>
+    onpointerenter={cancelHover} onpointerleave={event => hoverFromPointer(event, false)}>
     {#if arrow.show}
       <div class={[`${popoverPrefix}-arrow`, popupSlots.classNames.arrow]}
         style={inlineStyleText(arrowStyle, popupSlots.styles.arrow) || undefined}

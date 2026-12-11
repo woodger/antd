@@ -9352,6 +9352,20 @@
           "note": "Два совпавших прогона опубликованного Ant Design 6.6.8 сверяют семь наборов семантики и геометрии и четыре сценария задержек. Проверены порядок стилей root/container/content/arrow, параметры callback, отсутствие настроек Tooltip, центрирование и токены стрелки, нулевая задержка и отмена закрытия при входе в палитру. Обновление provider сохраняет DOM, фокус и черновик HEX. Svelte сохраняет свои CSS-строки послойно и применяет popupOverlayInner из результата callback. React заменяет вложенный объект popup.root и читает popupOverlayInner напрямую с props.styles. Исходные наблюдения сохранены в эталоне."
         },
         {
+          "id": "hover-trigger-touch",
+          "title": "Touch input with the ColorPicker hover trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/color-picker/ColorPicker.svelte",
+            "tests/browser/fixtures/ant-design-color-picker-touch-capture.mjs",
+            "tests/reference/ant-design-color-picker-touch-reference.json",
+            "tests/browser/color-picker/color-picker-touch.spec.ts",
+            "docs/reference/components/color-picker.md"
+          ],
+          "note": "Nine profiles recorded twice in the pinned React 6.6.8 UMD verify real taps, inside and outside presses, declined controlled requests, pending hover, and click and disabled controls. Svelte separates touch from pointer hover so each tap toggles once, including with zero hover delay. The raw zero-delay profile opens and closes on the first tap in React. The raw mixed-input profile also ignores a later physical mouse entry. Svelte retains physical mouse hover and native button focus."
+        },
+        {
           "id": "popup-portal-geometry",
           "title": "ColorPicker portal clipping, scroll, and CSS transforms",
           "state": "supported",

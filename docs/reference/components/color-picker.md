@@ -126,6 +126,14 @@ through `ConfigProvider.colorPicker`. Popover supplies the `pointAtCenter`
 fallback. Alignment uses the theme's arrow size, corner radius, and gap.
 [Provider comparison](../../../tests/browser/color-picker/color-picker-popover.spec.ts)
 
+With `trigger="hover"`, a tap on the trigger cancels the pending hover delay
+and toggles the palette immediately. A tap inside keeps it open. A tap outside
+requests dismissal once, even if the owner keeps `open={true}`. A mouse can
+still open the palette after a touch. In the React 6.6.8 capture, a first tap
+with zero hover delay sends open and close requests. Subsequent mouse hover
+after touch also stays suppressed. The native button keeps normal focus on tap.
+[Touch comparison](../../../tests/reference/ant-design-color-picker-touch-reference.json)
+
 Placement uses `visibleFirst` to account for the document's scrollable area.
 As in React 6.6.8, a tall panel can extend past the viewport. Scroll the page to
 reach the bottom palette group. The open panel extends the scrollable area even

@@ -78,6 +78,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Handle taps on hover-triggered ColorPicker palettes and preserve mouse hover.
 - Honor local Tooltip focus actions and touch with combined hover and focus triggers in Tooltip
   and Popconfirm.
 - Honor locally configured focus, hover, and touch actions in Typography ellipsis tooltips.
