@@ -83,6 +83,12 @@ change or are explicitly supplied, including `undefined`. Unchanged object and
 array fields keep their messages when omitted from the update.
 [React observations](../../tests/reference/ant-design-form-merge-metadata-reference.json)
 
+An empty patch or a merge of equal values keeps pending validation and
+submission running. Explicitly supplied fields still clear their published
+messages. A merge that changes values invalidates the previous validation
+snapshot, even if the changed path has no rule.
+[React validation measurements](../../tests/reference/ant-design-form-validation-merge-reference.json)
+
 `FormItem.name` accepts a string, number, or array of path segments, such as
 `['users', 0, 'name']`. The string `"user.name"` represents one key. When an
 intermediate container is missing, a numeric segment creates an array and
@@ -1142,8 +1148,9 @@ validator. Rules, validateFirst, and the delay are captured for the run.
 Prop changes apply next time. ValidateFields, submit, and dependency checks
 bypass the delay.
 ValidateOnly starts immediately and leaves pending visible validation running.
-Reset, manually setting value or validating, and unmount cancel delayed
-validation. Started runs guard against stale results.
+Reset, manually setting a new value or `validating`, and unmount cancel
+delayed validation. An unchanged `setFieldsValue` merge keeps the original
+deadline. Started runs guard against stale results.
 
 ### validateFields options
 

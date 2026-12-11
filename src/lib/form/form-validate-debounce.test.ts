@@ -65,6 +65,38 @@ describe('Form validateDebounce', () => {
     expect(form.isFieldValidating('name')).toBe(false);
   });
 
+  it.each([
+    { patch: {}, pendingErrors: ['Temporary'] },
+    { patch: { name: 'Alpha' }, pendingErrors: [] }
+  ])('keeps the validation deadline through an unchanged merge $patch', async ({
+    patch, pendingErrors
+  }) => {
+    const form = createForm({ initialValues: { name: 'Alpha' } });
+    const calls: unknown[] = [];
+    register(form, { name: 'name', validateDebounce: 300, rules: [{
+      validator: (value) => {
+        calls.push(value);
+        return 'Invalid';
+      }
+    }] });
+    form.touchField('name');
+    await vi.advanceTimersByTimeAsync(200);
+    form.setFields([{ name: 'name', errors: ['Temporary'] }]);
+
+    form.setFieldsValue(patch);
+    await vi.advanceTimersByTimeAsync(99);
+
+    expect(calls).toEqual([]);
+    expect(form.isFieldValidating('name')).toBe(true);
+    expect(form.getFieldError('name')).toEqual(pendingErrors);
+
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect(calls).toEqual(['Alpha']);
+    expect(form.isFieldValidating('name')).toBe(false);
+    expect(form.getFieldError('name')).toEqual(['Invalid']);
+  });
+
   it.each([undefined, 0])('keeps immediate automatic validation for delay=%s', async (delay) => {
     const form = createForm({ initialValues: { name: 'Alpha' } });
     const calls: unknown[] = [];

@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep pending Form validation and submission when `setFieldsValue` leaves values unchanged.
 - Preserve unfinished InputNumber drafts when `precision` or `formatter` changes.
 - Update Carousel adaptive height when the active slide's content grows or shrinks,
   and preserve the slide completion callback through the height change.

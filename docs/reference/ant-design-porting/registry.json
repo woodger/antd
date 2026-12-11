@@ -12389,6 +12389,21 @@
           "note": "Two matching captures of Ant Design 6.6.8 confirm that an unrelated write, nested update, array replacement, and empty merge clear messages only on changed registered paths. Svelte retains its reset for explicitly supplied paths, including own undefined. Programmatic writes remain silent to onValuesChange and onFieldsChange."
         },
         {
+          "id": "unchanged-merge-validation",
+          "title": "SetFieldsValue retains pending validation when values stay equal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/form.model.svelte.ts",
+            "src/lib/form/form-validate-debounce.test.ts",
+            "tests/reference/ant-design-form-validation-merge-reference.json",
+            "tests/browser/fixtures/ant-design-form-validation-merge-capture.mjs",
+            "tests/browser/form/form-validation-merge.spec.ts",
+            "docs/reference/forms.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures at 984592267de88fbf9cdaecc96a56629e721c709d cover empty patches, equal nested arrays and records, equal writes to the validated field, validateOnly, and submission during an unresolved rule. With unchanged values the rule completes once and publishes its result. Svelte clears previously published messages on explicitly supplied fields and keeps the current validation and debounce deadline. When the merge changes an unrelated value, React returns the current store on completion. Svelte retains the stale snapshot guard and rejects that validation with outOfDate."
+        },
+        {
           "id": "selective-reset",
           "title": "ResetFields: точные пути, начальные значения и lifecycle controls",
           "state": "supported",
