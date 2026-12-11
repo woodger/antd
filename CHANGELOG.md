@@ -7,6 +7,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Fixed
+
+- Update Carousel adaptive height when the active slide's content grows or shrinks,
+  and preserve the slide completion callback through the height change.
+
 ## [0.1.7]
 
 ### Added

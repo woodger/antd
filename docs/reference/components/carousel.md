@@ -66,7 +66,15 @@ autoplay. [Focus release measurements](../../../tests/reference/ant-design-carou
 
 The CSS dots progress continues during a JavaScript autoplay pause. LazyLoad supports
 ondemand, anticipated, and progressive with upstream onLazyLoad indexes,
-including clones. AdaptiveHeight updates after measurements and image load.
+including clones. `adaptiveHeight` follows the measured active slide,
+including when its Snippet grows or shrinks without updating Carousel props.
+Moving to a different slide transfers measurement to that slide. Draft text
+and focus stay with the original editor as its content resizes.
+The viewport updates during a transition. Carousel recalculates the track after
+`afterChange` if only the height changed. React 6.6.8 can lose the completion callback
+when the adaptive viewport changes height during motion.
+[React height measurements](../../../tests/reference/ant-design-carousel-adaptive-height-reference.json)
+
 Responsive registers media listeners on mount and applies a breakpoint on a
 matchMedia event. Mount alone does not force the breakpoint.
 

@@ -24908,6 +24908,21 @@
           "note": "Интервал autoplaySpeed+50ms, исходные playing/paused/hovered/focused и imperative play/pause. Progress dots используют autoplaySpeed без добавки и не останавливают CSS animation при паузе. Ondemand/anticipated следуют одному исходному пути; progressive загружает обе стороны и останавливается после покрытия clone window. Image load/error и adaptive height сохраняют пользовательские обработчики. A slide blur resumes a focus pause acquired before pauseOnFocus was disabled, matching the source observation."
         },
         {
+          "id": "active-slide-height",
+          "title": "Adaptive viewport height after active slide content changes",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/carousel/carousel.dom.ts",
+            "src/lib/carousel/carousel.model.svelte.ts",
+            "tests/browser/fixtures/ant-design-carousel-adaptive-height-capture.mjs",
+            "tests/browser/carousel/carousel-adaptive-height.spec.ts",
+            "tests/reference/ant-design-carousel-adaptive-height-reference.json",
+            "docs/reference/components/carousel.md"
+          ],
+          "note": "Two matching captures of Ant Design React 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d cover horizontal, vertical, fade, infinite, and non-adaptive layouts. When the active content grows from 80 to 174 pixels or shrinks to 56, the adaptive viewport follows it. Svelte observes the active slide even when Snippet changes leave Carousel props stable. An inactive update leaves the adaptive viewport at the current slide height. Navigation transfers measurement to the new slide, and the same editor keeps its focus and draft. With a 300 ms transition from slide 0 to slide 1, Slick skips afterChange when the next slide already has a different height or grows during the transition. The equal-height control delivers both callbacks. Svelte updates the viewport and remeasures the track after the pending completion, delivering beforeChange and afterChange once."
+        },
+        {
           "id": "input-responsive",
           "title": "Keyboard, mouse/touch swipe и responsive unslick",
           "state": "supported",
