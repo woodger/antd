@@ -33,6 +33,7 @@
     enabled: () => !disabled,
     connectClick: handler => connectClick(handler),
     get connectDescription() { return connectDescription; },
+    clearLocalOpen: () => openState.setLocal(false),
     get prepareHiddenPopup() { return releasedContent; },
     getSemanticProps: () => ({ open: options?.open })
   });

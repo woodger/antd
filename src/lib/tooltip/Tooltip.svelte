@@ -12,6 +12,8 @@
     descriptionTarget?: TooltipDescriptionTarget;
     /** Uses standalone trigger defaults and open prop handling without adding a wrapper. */
     standalone?: boolean;
+    /** Clears the owner's local visibility after a suppressed opening request. */
+    clearLocalOpen?: () => void;
     /** Mounts retained content while an owner releases to closed local state. */
     prepareHiddenPopup?: boolean;
     /** Supplies authored values when the anchor owner passes effective visibility or content. */
@@ -106,8 +108,14 @@
   const sourceTouch = $derived(actionOverrides || sourceEvents || localFocus);
   const sourceTrigger = $derived(sourceTouch || resolvedTrigger.length === 0
     || supports('click') || supports('contextMenu'));
+  const authoredProps = $derived(external?.getSemanticProps?.());
+  // An attached tooltip can receive effective visibility even when its owner left open unset.
+  const authoredOpen = $derived(
+    authoredProps && Object.hasOwn(authoredProps, 'open') ? authoredProps.open : providedOpen
+  );
   const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
   const rawOpen = $derived(openState.value);
+  const clearLocalOpen = standalone ? () => openState.setLocal(false) : external?.clearLocalOpen;
   let wrapper = $state<HTMLSpanElement>();
   let childAnchor = $state<Element>();
   let host = $derived(external ? external.element() : wrapper);
@@ -141,7 +149,9 @@
   let content = $derived(isContentRenderer(contentSource)
     ? contentSource.render() : contentSource);
   let available = $derived(hasTooltipContent(contentSource));
-  const popupAvailable = $derived(available || providedOpen !== undefined && hasPopupBodyOverride(props));
+  const popupAvailable = $derived(
+    available || authoredOpen !== undefined && hasPopupBodyOverride(props)
+  );
   let visible = $derived(!props.disabled && popupAvailable && rawOpen);
   const describe = $derived.by(() => {
     const element = anchor;
@@ -159,7 +169,7 @@
   const semanticProps = $derived({
     ...props,
     open: providedOpen,
-    ...external?.getSemanticProps?.(),
+    ...authoredProps,
     trigger: resolvedTrigger,
     mouseEnterDelay: enterDelay,
     mouseLeaveDelay: leaveDelay
@@ -302,8 +312,8 @@
 
       if (!available) {
         // A trigger that tries to open without content clears stored local visibility.
-        if (next && standalone && providedOpen === undefined && rawOpen) {
-          openState.setLocal(false);
+        if (next && authoredOpen === undefined && rawOpen) {
+          clearLocalOpen?.();
         }
         return;
       }

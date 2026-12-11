@@ -1711,6 +1711,12 @@ during SSR, and receive the authored `open` value and sorter
 target. The popup mounts lazily.
 [Semantic callback comparison](../../../tests/reference/ant-design-native-tooltip-semantics.json)
 
+A custom `popup` can display on its own with `open={true}`. With
+`defaultOpen`, the sorter requires a title or overlay before showing the body.
+In local mode, a completed opening request without either clears stored
+visibility. A click can change the sort direction while the hint is hidden.
+[React measurements](../../../tests/browser/fixtures/ant-design-table-sorter-tooltip-content-reference.json)
+
 The native trigger callbacks use the selected sorter target as
 `currentTarget`. For a rich title, the full-header target is the heading
 wrapper around the sort button. With `target: 'sorter-icon'`, it is the icon.

@@ -3,6 +3,9 @@
   import {
     ConfigProvider, Table, enUS, type TableChange, type TableColumn, type TableSorterTooltipProps
   } from '@woodger/antd';
+  import {
+    sorterTooltipContentOptions, sorterTooltipContentProfiles
+  } from '../table/table-sorter-tooltip-content-driver';
   import source from './ant-design-table-sorter-tooltip-reference.json' with { type: 'json' };
 
   interface Row { key: number; score: number; }
@@ -29,9 +32,15 @@
   const query = new URLSearchParams(globalThis.location?.search);
   let {
     profileId = query.get('profile'),
+    contentProfileId = query.get('content'),
     lifecycle = query.has('lifecycle'),
     customPrefix = query.has('prefix')
-  }: { profileId?: string | null; lifecycle?: boolean; customPrefix?: boolean; } = $props();
+  }: {
+    profileId?: string | null;
+    contentProfileId?: string | null;
+    lifecycle?: boolean;
+    customPrefix?: boolean;
+  } = $props();
 
   const profile: Profile = $derived(
     source.cases.find(item => item.profile.id === profileId)?.profile ?? source.cases[0].profile
@@ -46,7 +55,13 @@
   let events = $state.raw<unknown[][]>([]);
   let target = $state<'profile' | 'icon' | 'off'>('profile');
   let loading = $state(false);
-  const trace = $derived(profile.trackEvents || lifecycle);
+  let contentStep = $state(0);
+  const contentProfile = $derived(
+    sorterTooltipContentProfiles.find(candidate => candidate.id === contentProfileId)
+  );
+  const contentOptions = $derived(contentProfile
+    ? sorterTooltipContentOptions(contentProfile, contentStep, recordOpen) : undefined);
+  const trace = $derived(profile.trackEvents || lifecycle || Boolean(contentProfile));
   const tableTooltip = $derived.by(() => {
     if (target === 'off') {
       return false;
@@ -57,6 +72,9 @@
     if (customPrefix) {
       return { prefixCls: 'custom-sort-tip', title: 'Prefixed hint' };
     }
+    if (contentProfile?.target === 'full-header') {
+      return contentOptions;
+    }
     const settings = tooltipSettings(profile.table);
     return lifecycle && settings === undefined ? { onOpenChange: recordOpen } : settings;
   });
@@ -65,7 +83,8 @@
     title: 'Score',
     dataIndex: 'score',
     sorter: (left, right) => left.score - right.score,
-    showSorterTooltip: tooltipSettings(profile.column, profile.owner),
+    showSorterTooltip: contentProfile?.target === 'sorter-icon' ? contentOptions
+      : tooltipSettings(profile.column, profile.owner),
     filters: profile.filter ? [{ text: 'One', value: 1 }] : undefined,
     onFilter: profile.filter ? (value, row) => value === row.score : undefined
   }]);
@@ -129,6 +148,11 @@
   </ConfigProvider>
   <div id="popup-owner" bind:this={popupOwner}></div>
   <output data-sorter-tooltip-events>{JSON.stringify(events)}</output>
+  {#if contentProfile}
+    <button id="sorter-tooltip-step" type="button" onclick={() => { contentStep += 1; }}>
+      Change hint options
+    </button>
+  {/if}
   {#if lifecycle}
     <button type="button" onclick={() => { target = 'icon'; }}>Use icon</button>
     <button type="button" onclick={() => { target = 'off'; }}>Disable hint</button>
