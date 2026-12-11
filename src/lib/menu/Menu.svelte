@@ -33,6 +33,7 @@
   import { buildMenuMore, getMenuMoreKey } from './menu-overflow.engine';
   import { connectMenuOverflow, type MenuOverflowLayout } from './menu-overflow.dom';
   import { getPopupActiveElement } from '../popup/popup.dom';
+  import { isNativeOutsidePress, watchPopupOutsidePress } from '../popup/popup-press.dom';
 
   let { nativeElement = $bindable(), ...menuProps }: MenuProps = $props();
   let {
@@ -130,6 +131,7 @@
   let opened = $state.raw<string[]>(untrack(() => [...openKeys ?? defaultOpenKeys]));
   let actualSelected = $derived(selectedKeys ?? selected);
   let actualOpen = $derived(openKeys ?? opened);
+  const hasOpenSubmenus = $derived(actualOpen.length > 0);
   const requestedCollapse = $derived(resolvedMode !== 'horizontal' && (resolvedCollapse ?? false));
   const requestedMode = $derived(requestedCollapse ? 'vertical' : resolvedMode);
   let collapsed = $state(untrack(() => requestedCollapse));
@@ -182,6 +184,9 @@
   let reducedMotion = $state(false);
   const elements = new Map<string, HTMLElement>();
   const branchHandlers = new Map<string, MenuBranchHandlers>();
+  const popupDismissals = new Set<{ batch: number; depth: number; dismiss: (target: Node) => void }>();
+  let popupBatch = 0;
+  let popupBatchPending = false;
   const popupItemHover = createMenuPopupItemHover();
   const handledKeys = new WeakSet<KeyboardEvent>();
   let keyboardFocusFrame: number | undefined;
@@ -217,6 +222,7 @@
     overflowRevision++;
     cancelKeyboardFocus();
     branchHandlers.clear();
+    popupDismissals.clear();
     popupItemHover.clear();
   });
 
@@ -247,6 +253,18 @@
     if (rootElement && responsive) {
       return connectMenuOverflow(rootElement, updateOverflowLayout);
     }
+  });
+
+  $effect(() => {
+    const view = rootElement?.ownerDocument.defaultView;
+    if (!view || !hasOpenSubmenus || actualMode === 'inline' || dropdown && !dropdown.visible) {
+      return;
+    }
+
+    const press = watchPopupOutsidePress(view, {
+      outsideEvents: 'mouse', outsidePointerPress: isNativeOutsidePress
+    }, () => hasOpenSubmenus, dismissPopupBranches, { afterOwner: true });
+    return press.disconnect;
   });
 
   $effect.pre(() => {
@@ -385,9 +403,35 @@
     };
   }
 
-  function hover(entry: MenuEntry, open: boolean) {
+  function registerPopupDismissal(depth: number, dismiss: (target: Node) => void) {
+    const branch = { batch: popupBatch, depth, dismiss };
+    popupDismissals.add(branch);
+
+    // Popups mounted together follow Trigger's order: first-level surfaces before descendants.
+    if (!popupBatchPending) {
+      popupBatchPending = true;
+      queueMicrotask(() => {
+        popupBatch += 1;
+        popupBatchPending = false;
+      });
+    }
+
+    return () => { popupDismissals.delete(branch); };
+  }
+
+  function dismissPopupBranches(target: EventTarget | null) {
+    if (!(target instanceof Node)) return;
+
+    const branches = Array.from(popupDismissals);
+    branches.sort((first, second) => first.batch - second.batch || first.depth - second.depth);
+    for (const branch of branches) {
+      if (popupDismissals.has(branch)) branch.dismiss(target);
+    }
+  }
+
+  function hover(entry: MenuEntry, open: boolean, related: Node | null) {
     for (let current: MenuEntry | undefined = entry; current; current = current.parent) {
-      branchHandlers.get(current.key)?.schedule(open);
+      branchHandlers.get(current.key)?.schedule(open, related);
     }
   }
 
@@ -807,6 +851,7 @@
     id,
     register,
     registerBranch,
+    registerPopupDismissal,
     refreshSubmenuContainers,
     shouldNotifyItemEnter: (key, event) =>
       !popupContainer || popupItemHover.shouldNotify(key, event),

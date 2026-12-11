@@ -4898,6 +4898,23 @@
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-menu 1.5.0. Два одинаковых UMD-прогона шести основных, пяти portal-профилей и двух горизонтальных случаев, включая More. Leaf/title hover учитывают disabled, callbacks всей ветки остаются доступны при disabled. Своя панель сохраняет границу ветки, обход идёт от внешней ветки к листу при входе и обратно при выходе. Native использует MouseEvent с currentTarget строки или button заголовка и сохраняет логическое перемещение через открытый ShadowRoot. Raw React теряет enter листа и дважды вызывает leave ветки после пересечения ShadowRoot. Data-* переходит в li и itemData, зарезервированные маркеры принадлежат Menu. Пользовательская запись остаётся в itemData, hover handlers потребляются отдельно. Direction в обеих реализациях задаётся ConfigProvider. В исходном SSR rootClassName ветки выходит HTML-атрибутом. Native принимает поле как часть данных ветки без утечки в DOM, класс задаётся class. Три DOM-free SSR сценария, числовые keys, замена callbacks/атрибутов, физический RTL маршрут и cleanup проверены."
         },
         {
+          "id": "outside-press-and-owned-hover",
+          "title": "Submenu outside dismissal and hover across owned portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/Menu.svelte",
+            "src/lib/menu/MenuSubMenu.svelte",
+            "src/lib/menu/menu-event.dom.ts",
+            "src/lib/popup/popup-press.dom.ts",
+            "tests/browser/menu/menu-outside-press.spec.ts",
+            "tests/browser/fixtures/ant-design-menu-outside-press-capture.mjs",
+            "tests/reference/ant-design-menu-outside-press-reference.json",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Two identical Ant Design 6.6.8 UMD captures cover outside mouse and touch presses, context menus, disabled and nested branches, mount order, controlled rejection and acceptance, native range presses, and hover across nested and owned portals. Svelte preserves focus when interacting with a neighboring native Tooltip. When a Dropdown accepts dismissal, Svelte hides its controlled descendant panels immediately. The React capture records those panels remaining visible in their external containers."
+        },
+        {
           "id": "extended-api",
           "title": "Интеграция Menu в Dropdown",
           "state": "supported",

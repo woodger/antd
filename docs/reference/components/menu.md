@@ -180,6 +180,9 @@ expands on click regardless of this prop. `subMenuOpenDelay` and
 `subMenuCloseDelay` are in seconds and both default to 0.1 as in
 rc-menu 1.5.0 at runtime. Ant Design's table lists an open delay
 of 0. Mouse and pen hover use those delays after touch as well.
+Moving between a submenu, its descendants, and a popup opened
+from its content keeps the pointer inside the branch. Entering
+an already open branch preserves the order of `openKeys`.
 
 A click-triggered popup or a tap on a hover-triggered title requests
 `openKeys` before calling `onTitleClick`, including inside Dropdown.
@@ -267,10 +270,19 @@ mode as well. Inline mode hides retained DOM through `hidden`.
 Popups use a native popover and shared positioning. A side submenu
 aligns to the top of its title. A horizontal popup aligns to
 the bottom left, or bottom right in RTL. The surface flips or
-shifts within the viewport. Outside click closes it. Escape
-inside a popup closes the current level and returns focus to
-the parent. Unmount clears timers, listeners, and animation
-frames.
+shifts within the viewport. A mouse press or context menu
+outside the branch requests dismissal. A canceled touch leaves
+it open. Presses in owned popups belong to the branch, and a
+disabled submenu ignores outside dismissal. Outside requests
+follow the order in which popups were first mounted, with
+first-level panels ahead of descendants mounted together. When
+the owner accepts a parent's dismissal, its descendant keys
+close with it. Escape inside a popup closes the current level
+and returns focus to the parent. Unmount clears timers, listeners,
+and animation frames. In React 6.6.8, a closed Dropdown can leave
+controlled submenus visible in external containers. Svelte hides
+those panels when Dropdown closes.
+[Ant Design 6.6.8 press and hover traces](../../../tests/reference/ant-design-menu-outside-press-reference.json)
 
 ### Submenu motion
 

@@ -9,12 +9,14 @@
   import { provideMenu, useMenu, type MenuContext } from './menu-context';
   import { getMenuPopupAlignment } from './menu-popup-align.engine';
   import { createMenuPopupPosition } from './menu-popup-align.dom';
-  import { connectPopup, type PopupConnection } from '../popup/popup.dom';
+  import {
+    connectPopup, isPopupFocusWithin, watchPopupMouseLeave, type PopupConnection
+  } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import { getPopupPlacement, type PopupSourceAlign } from '../popup/popup-position.engine';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
-  import { getMenuHoverRelatedTarget } from './menu-event.dom';
+  import { findMenuPopupOwner, getMenuHoverRelatedTarget } from './menu-event.dom';
   import { withEventCurrentTarget } from '../event-target.dom';
   import { connectInlineStyle } from '../style/inline-style.dom';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
@@ -57,6 +59,7 @@
   const layer = useZIndex('popup');
   let overflowRest = $derived(entry.overflow === true);
   let popupPath = $derived(entry.path.map(context.id).join(' '));
+  const popupDepth = $derived(entry.path.length);
   let item = $derived(menuSubMenu(entry));
   // Descendants inherit the branch overrides, including their copies in the More popup.
   const itemContext: MenuContext = Object.create(context, {
@@ -369,6 +372,34 @@
     return path?.split(' ').includes(context.id(entry.key)) ?? false;
   }
 
+  function ownsPopupTarget(target: Node) {
+    return containsPopupTarget(target) || Boolean(popup && isPopupFocusWithin(popup, target));
+  }
+
+  function ownsHoverTarget(target: Node) {
+    return row?.contains(target) === true || ownsPopupTarget(target);
+  }
+
+  function dismissOutside(target: Node) {
+    const surface = popup;
+    const anchor = title;
+    if (!surface || !anchor || !shown || !popupRequested || blocked || surface.inert
+      || anchor.closest('[inert]')) {
+      return;
+    }
+
+    const popupRoot = surface.getRootNode();
+    const anchorRoot = anchor.getRootNode();
+    if (anchor.contains(target) || ownsPopupTarget(target)
+      || popupRoot instanceof ShadowRoot && popupRoot.host === target
+      || anchorRoot instanceof ShadowRoot && anchorRoot.host === target) {
+      return;
+    }
+
+    cancel();
+    context.setOpen(entry, false);
+  }
+
   // The branch has one boundary for all its surfaces, including those with different DOM parents.
   function notifyBranchHover(event: MouseEvent, entering: boolean, surface?: HTMLElement) {
     if ((!item.onMouseEnter && !item.onMouseLeave) || !row || inactive || context.locked
@@ -383,7 +414,7 @@
     shadowTransfer = undefined;
 
     const related = getMenuHoverRelatedTarget(event, entering);
-    if (related && (row.contains(related) || containsPopupTarget(related))) {
+    if (related && ownsHoverTarget(related)) {
       const root = surface?.getRootNode();
       if (!entering && root instanceof ShadowRoot) {
         // For the mouseenter from the same movement, relatedTarget is the previous surface's host.
@@ -415,7 +446,8 @@
       return;
     }
 
-    context.hover(entry, entering);
+    const related = entering ? null : getMenuHoverRelatedTarget(event, false);
+    context.hover(entry, entering, related);
   }
 
   function titleHover(event: MouseEvent, entering: boolean) {
@@ -455,6 +487,22 @@
     }
   }
 
+  /** The nearest Menu surface forwards a nested portal's departure to its logical ancestors. */
+  function ownedPortalLeave(event: MouseEvent, origin: Node) {
+    const surface = popup;
+    if (!surface || row?.contains(origin) || surface.contains(origin)
+      || findMenuPopupOwner(origin, containsPopupTarget) !== surface) {
+      return;
+    }
+
+    const related = getMenuHoverRelatedTarget(event, false);
+    if (related && ownsHoverTarget(related)) return;
+
+    const source = origin instanceof HTMLElement ? origin : origin.parentElement;
+    context.hover(entry, false, related);
+    context.notifyPopupHover(entry, event, false, source ?? surface);
+  }
+
   function connectEvents(element: HTMLElement) {
     if (untrack(() => !context.getPopupContainer || !ownerVisible)) inlinePopup = element;
     const disconnectOwner = dropdown?.registerPopup(element) ?? context.registerPopup?.(element);
@@ -486,11 +534,16 @@
       schedule: hover,
       notify: notifyBranchHover,
       // Повторный запрос тоже обновляет хост, даже если контролируемые openKeys те же.
-      refreshContainer: () => { disclosureRevision += 1; },
+      refreshContainer,
       refreshAfterOwnerUpdate: () => {
         if (ownerVisible && popupRendered) portal.refreshAfterOwnerUpdate();
       }
     }));
+  $effect(() => {
+    if (popupRendered && !inlineCopy && !overflowHidden && !context.locked) {
+      return context.registerPopupDismissal(popupDepth, dismissOutside);
+    }
+  });
   $effect(() => {
     if (!popupPresented || !popup || !title) {
       return;
@@ -525,7 +578,7 @@
         || popupMotion.state.step === 'start' || popupMotion.state.step === 'active',
       get interactive() { return popupRequested; },
       preserveFocus: false,
-      isRelatedTarget: containsPopupTarget,
+      dismissOnOutside: false,
       getPosition,
       portalAlignment: {
         // A consumer-defined motion can animate its own transform on the live surface.
@@ -541,10 +594,10 @@
       onVisibilityChange: next => {
         shown = next;
       },
-      onDismiss: reason => {
+      onDismiss: () => {
+        cancel();
         context.setOpen(entry, false);
-        if (reason === 'escape')
-          context.focusItem(entry.key);
+        context.focusItem(entry.key);
       }
     }));
     positionConnection = connection;
@@ -552,6 +605,15 @@
       if (positionConnection === connection) positionConnection = undefined;
       connection();
     };
+  });
+  $effect(() => {
+    const surface = popup;
+    if (!surface || !popupRequested || !shown) return;
+
+    const root = portal.getTarget()?.getRootNode() ?? surface.getRootNode();
+    return watchPopupMouseLeave(surface, root, ownsHoverTarget, ownedPortalLeave, {
+      ignoreTouch: true
+    });
   });
   $effect(() => {
     if (context.parentPopupShown) {
@@ -572,7 +634,16 @@
       clearTimeout(timer);
     timer = undefined;
   }
-  function hover(next: boolean) {
+
+  function refreshContainer() {
+    disclosureRevision += 1;
+  }
+
+  function hover(next: boolean, related: Node | null) {
+    if (!next && related && ownsHoverTarget(related)) {
+      return;
+    }
+
     childrenActive = next;
     cancel();
     if (!ownerVisible || blocked || context.locked || context.mode === 'inline'
@@ -582,7 +653,12 @@
 
     timer = setTimeout(() => {
       timer = undefined;
-      context.setOpen(entry, next);
+      if (opened === next) {
+        refreshContainer();
+      }
+      else {
+        context.setOpen(entry, next);
+      }
     }, Math.max(0, next ? context.openDelay : context.closeDelay) * 1000);
   }
   onDestroy(cancel);

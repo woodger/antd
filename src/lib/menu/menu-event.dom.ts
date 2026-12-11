@@ -1,4 +1,5 @@
 // Resolves the hover boundary when a portaled submenu crosses a shadow root.
+import { popupConnections } from '../popup/popup-ownership.dom';
 
 /** When moving into an open ShadowRoot, the browser supplies the host instead of the target inside it. */
 export function getMenuHoverRelatedTarget(event: MouseEvent, entering: boolean): Node | null {
@@ -17,6 +18,24 @@ export function getMenuHoverRelatedTarget(event: MouseEvent, entering: boolean):
     hit = inner;
   }
   return hit ?? target;
+}
+
+/** Finds the first popup of this branch in the origin's portal and shadow-host chain. */
+export function findMenuPopupOwner(origin: Node, belongsToBranch: (target: Node) => boolean) {
+  let element = origin instanceof Element ? origin : origin.parentElement;
+  const visited = new Set<Element>();
+
+  while (element && !visited.has(element)) {
+    visited.add(element);
+    const surface = element.closest<HTMLElement>('[popover]:popover-open');
+    if (surface?.hasAttribute('data-menu-popup-path') && belongsToBranch(surface)) {
+      return surface;
+    }
+
+    const owner = surface ? popupConnections.get(surface) : undefined;
+    const root = element.getRootNode();
+    element = owner?.anchor ?? (root instanceof ShadowRoot ? root.host : null);
+  }
 }
 
 /** Сохраняет логическую границу пункта, когда портал пересоздаёт его под указателем. */

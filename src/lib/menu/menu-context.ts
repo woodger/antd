@@ -5,7 +5,7 @@ import type { MenuMode, MenuProps, MenuTheme } from './menu.types';
 import type { DropdownMenuContext } from '../dropdown/dropdown-menu-context';
 
 export interface MenuBranchHandlers {
-  schedule: (entering: boolean) => void;
+  schedule: (entering: boolean, related: Node | null) => void;
   notify: (event: MouseEvent, entering: boolean, surface: HTMLElement) => void;
   refreshContainer: () => void;
   refreshAfterOwnerUpdate: () => void;
@@ -57,9 +57,10 @@ export interface MenuContext {
   id: (key: string) => string;
   register: (key: string, element: HTMLElement) => () => void;
   registerBranch: (key: string, handler: MenuBranchHandlers) => () => void;
+  registerPopupDismissal: (depth: number, dismiss: (target: Node) => void) => () => void;
   refreshSubmenuContainers: () => void;
   shouldNotifyItemEnter: (key: string, event: MouseEvent) => boolean;
-  hover: (entry: MenuEntry, open: boolean) => void;
+  hover: (entry: MenuEntry, open: boolean, related: Node | null) => void;
   notifyPopupHover: (entry: MenuEntry, event: MouseEvent, entering: boolean,
     surface: HTMLElement) => void;
   keydown: NonNullable<MenuProps['onkeydown']>;

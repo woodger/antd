@@ -11,6 +11,7 @@ import {
 import type { PopupFlipCache, PopupSourceAlign } from './popup-position.engine';
 import { getPopupBoxScale, type PopupPoint } from './popup-geometry.dom';
 import { isPopupMaskFor, popupConnections, retainPopupClickCapture } from './popup-ownership.dom';
+import { watchPopupOutsidePress, type OutsideEventMode } from './popup-press.dom';
 import type { AdjustOverflow, TooltipPlacement } from '../tooltip/tooltip.types';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import {
@@ -20,6 +21,8 @@ import {
 } from './overlay-portal-alignment.dom';
 
 const openPopups = new WeakMap<Document, HTMLElement[]>();
+
+export { isNativeOutsidePress } from './popup-press.dom';
 
 /** Cleanup remains a called function; forceAlign uses the same position controller. */
 export interface PopupConnection {
@@ -131,43 +134,6 @@ export function watchPortaledPopupLeave(surface: HTMLElement, root: Node, onLeav
   return watchPopupMouseLeave(surface, root, ownsTarget, leavePortal, { ignoreTouch: true });
 }
 
-/** Finds the nearest native surface that can suppress compatibility mouse events. */
-function getNativePressSurface(target: EventTarget | null | undefined) {
-  return target instanceof Element ? target.closest('[popover], [data-ant-slider-range]') : null;
-}
-
-type OutsideEventMode = 'pointer' | 'mouse' | 'mousedown';
-
-/** A range consumes the mouse press before it reaches the window's bubble listeners. */
-function canReplayNativePress(mode: OutsideEventMode, target: EventTarget | null) {
-  return mode === 'mouse' || (mode === 'mousedown'
-    && getNativePressSurface(target)?.hasAttribute('data-ant-tooltip') === true);
-}
-
-/** Restores outside requests when native range or tooltip handling consumes mousedown. */
-export function isNativeOutsidePress(event: PointerEvent): boolean {
-  if (!event.isTrusted) {
-    return false;
-  }
-
-  const target = event.composedPath()[0];
-  const surface = getNativePressSurface(target);
-  const range = surface?.hasAttribute('data-ant-slider-range');
-  if (!range && !surface?.hasAttribute('data-ant-tooltip')) {
-    return false;
-  }
-
-  // A completed touch can emit click after native handling suppresses mousedown.
-  if (event.pointerType === 'touch') {
-    return event.type === 'click';
-  }
-  if (range && target instanceof HTMLInputElement && target.disabled) {
-    return false;
-  }
-
-  return event.type === 'pointerdown' && event.isPrimary;
-}
-
 // Starts measurement and returns one handle for popup updates and cleanup.
 export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   trigger?: Element;
@@ -186,6 +152,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   onDismiss: (reason: 'escape' | 'outside', outsideTarget?: Node) => void;
   /** Allows a surface to decline dismissal for the current Escape event. */
   dismissOnEscape?: (event: KeyboardEvent) => boolean;
+  /** The owner may coordinate outside presses for several connected surfaces. */
+  dismissOnOutside?: boolean;
   mask?: boolean;
   maskClosable?: boolean;
   /** `mouse` uses capture and context menus. `mousedown` follows the window's bubble listener. */
@@ -238,7 +206,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   let lastAlignment = '';
   let flips: PopupFlipCache | undefined;
   let stretchScaleX = 1;
-  let rangeTouch: { press: PointerEvent; origin: Element; surface: Element } | undefined;
+  let outside: ReturnType<typeof watchPopupOutsidePress> | undefined;
   const stretch = options.stretch;
   let lastAnchorSize: Pick<DOMRectReadOnly, 'width' | 'height'> | undefined;
 
@@ -292,7 +260,7 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
       popup.hidePopover();
     popup.hidden = true;
     shown = false;
-    rangeTouch = undefined;
+    outside?.clearTouch();
     lastAnchorSize = undefined;
   }
 
@@ -527,7 +495,13 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   }
 
   // Considers popup and their Shadow DOM hosts to be part of a single interaction surface.
-  function handleOutside(target: EventTarget | null) {
+  function handleOutside(target: EventTarget | null, event: Event) {
+    if (event.type === 'mousedown' && options.outsideEvents === 'mousedown') {
+      // A bubbling mousedown retains its original path, even if a handler detached its target.
+      const path = event.composedPath();
+      if (path.includes(options.trigger ?? anchor) || path.includes(popup)) return;
+    }
+
     if (options.mask && options.maskClosable === false) {
       return;
     }
@@ -551,78 +525,6 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
     }
   }
 
-  // The default outside is the pointerdown, including touch and pen.
-  function handlePointerdown(event: PointerEvent) {
-    const target = event.composedPath()[0] ?? event.target;
-    const mode = options.outsideEvents ?? 'pointer';
-    const replay = options.outsidePointerPress;
-    if (shown && mode === 'mouse' && replay) {
-      rememberRangeTouch(event, target);
-    }
-    if (mode === 'pointer'
-      || (replay && canReplayNativePress(mode, target) && replay.call(options, event))) {
-      handleOutside(target);
-    }
-  }
-
-  /** Retains the first hit because a range contact can move a thumb under the pointer. */
-  function rememberRangeTouch(event: PointerEvent, target: EventTarget | null) {
-    if (!event.isTrusted || !event.isPrimary) return;
-
-    rangeTouch = undefined;
-    if (event.pointerType !== 'touch' || !(target instanceof Element)) return;
-
-    const surface = getNativePressSurface(target);
-    if (surface?.hasAttribute('data-ant-slider-range')) {
-      rangeTouch = { press: event, origin: target, surface };
-    }
-  }
-
-  /** Releases the contact on completion or cancellation. */
-  function clearRangeTouch(event: PointerEvent) {
-    if (rangeTouch?.press.pointerId === event.pointerId) rangeTouch = undefined;
-  }
-
-  // Mode uses mouse events and a context menu.
-  function handleMousedown(event: MouseEvent) {
-    if (options.outsideEvents === 'mouse') {
-      handleOutside(event.composedPath()[0] ?? event.target);
-    }
-  }
-
-  /** Honors stopped mousedown and the boundary of a target detached during dispatch. */
-  function handleBubblingMousedown(event: MouseEvent) {
-    if (options.outsideEvents !== 'mousedown') return;
-
-    const path = event.composedPath();
-    const trigger = options.trigger ?? anchor;
-    if (path.includes(trigger) || path.includes(popup)) return;
-
-    handleOutside(path[0] ?? event.target);
-  }
-
-  // A focus-preserving popup can suppress mousedown and still receive a completed touch click.
-  function handleOutsideClick(event: PointerEvent) {
-    const touch = rangeTouch;
-    clearRangeTouch(event);
-    if (!shown) return;
-
-    const target = event.composedPath()[0] ?? event.target;
-    const mode = options.outsideEvents ?? 'pointer';
-    if (!canReplayNativePress(mode, target) || !options.outsidePointerPress?.(event)) {
-      return;
-    }
-
-    const surface = getNativePressSurface(target);
-    if (!surface?.hasAttribute('data-ant-slider-range')) {
-      handleOutside(target);
-    }
-    else if (touch?.press.pointerId === event.pointerId && touch.press.defaultPrevented
-      && touch.surface === surface && surface.contains(touch.origin)) {
-      handleOutside(touch.origin);
-    }
-  }
-
   // Allows the editor to save focus when clicking in popup.
   function preserveFocus(event: PointerEvent) {
     if (typeof options.preserveFocus !== 'function' || options.preserveFocus(event))
@@ -632,15 +534,8 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   // While the surface is open, tracks anchor movement without a resize, including slider thumb movement.
   tick();
   document.addEventListener('keydown', handleKeydown);
-  document.addEventListener('pointerdown', handlePointerdown, true);
-  view.addEventListener('mousedown', handleMousedown, true);
-  view.addEventListener('contextmenu', handleMousedown, true);
-  if ('outsideEvents' in options) {
-    view.addEventListener('mousedown', handleBubblingMousedown);
-  }
-  if ('outsidePointerPress' in options) {
-    view.addEventListener('click', handleOutsideClick, true);
-    document.addEventListener('pointercancel', clearRangeTouch, true);
+  if (options.dismissOnOutside !== false) {
+    outside = watchPopupOutsidePress(view, options, () => shown, handleOutside);
   }
   if (options.preserveFocus !== false)
     popup.addEventListener('pointerdown', preserveFocus);
@@ -650,15 +545,9 @@ export function connectPopup(popup: HTMLElement, anchor: Element, options: {
   // Removes listeners immediately. With retarget may postpone the release of DOM-surface.
   function disconnect(retainSurface = false) {
     disposed = true;
-    rangeTouch = undefined;
     view.cancelAnimationFrame(frame);
     document.removeEventListener('keydown', handleKeydown);
-    document.removeEventListener('pointerdown', handlePointerdown, true);
-    view.removeEventListener('mousedown', handleMousedown, true);
-    view.removeEventListener('contextmenu', handleMousedown, true);
-    view.removeEventListener('mousedown', handleBubblingMousedown);
-    view.removeEventListener('click', handleOutsideClick, true);
-    document.removeEventListener('pointercancel', clearRangeTouch, true);
+    outside?.disconnect();
     popup.removeEventListener('pointerdown', preserveFocus);
     releasePopupClick();
     // The surface remains open if a new owner has already joined it.
