@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Close date and time pickers on presses in neighboring calendars, tooltips, and sliders.
+  Keep the panel open while focus moves through a popup it owns.
 - Align outside dismissal in Select, AutoComplete, TreeSelect, and Cascader with mouse
   event propagation, touch cancellation, and popups owned by a replacement trigger.
 - Honor canceled outside touches in Dropdown and report outside presses on native ranges

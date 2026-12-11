@@ -10962,6 +10962,22 @@
           "note": "Two matching React 6.6.8 captures across the four pickers show a new host lookup when the picker stays open after Escape, outside press, or single-picker OK. An unchanged host retains the panel and its footer draft. A changed host remounts the panel and preserves the editors and their values. Escape covers repeated passive marker changes, owner insertion and replacement, and omission of the open handler. Native OK retains focus on the active editor when the panel stays open."
         },
         {
+          "id": "outside-press-and-owned-focus",
+          "title": "DatePicker and RangePicker outside presses and owned popup focus",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.dom.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/picker/picker-outside-press.spec.ts",
+            "tests/browser/fixtures/ant-design-picker-outside-press-capture.mjs",
+            "tests/reference/ant-design-picker-outside-press-reference.json",
+            "docs/reference/components/date-picker.md"
+          ],
+          "note": "Ant Design React 6.6.8 captures cover stopped mousedown, context menus, touch cancellation, native range rail and thumb presses, a neighboring Tooltip, and presses in another calendar. The picker and a neighboring Select receive mousedown from the calendar's navigation buttons. A separately portaled Popover owned by the panel participates in focus and dismissal. Returning focus within the frame keeps the picker open. Leaving that portal requests closure even with no pointer event. Svelte retains native focus on navigation presses and on presses in Tooltip. Public focus callbacks follow the physical selector and panel DOM."
+        },
+        {
           "id": "closing-container-lifecycle",
           "title": "DatePicker and RangePicker panel lifetime across host changes",
           "state": "supported",
@@ -19548,6 +19564,22 @@
             "docs/reference/components/time-picker.md"
           ],
           "note": "Two matching React 6.6.8 captures across the four pickers show a new host lookup when the picker stays open after Escape, outside press, or single-picker OK. An unchanged host retains the panel and its footer draft. A changed host remounts the panel and preserves the editors and their values. Escape covers repeated passive marker changes, owner insertion and replacement, and omission of the open handler. Native OK retains focus on the active editor when the panel stays open."
+        },
+        {
+          "id": "outside-press-and-owned-focus",
+          "title": "TimePicker and TimeRangePicker outside presses and owned popup focus",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-popup.dom.ts",
+            "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "tests/browser/picker/picker-outside-press.spec.ts",
+            "tests/browser/fixtures/ant-design-picker-outside-press-capture.mjs",
+            "tests/reference/ant-design-picker-outside-press-reference.json",
+            "docs/reference/components/time-picker.md"
+          ],
+          "note": "Two pinned React 6.6.8 captures compare clock and range values, visibility, press requests and focus. Capture handles stopped mousedown, contextmenu, completed native range rail contacts and presses in a neighboring Tooltip. Canceled touches and touches on range thumbs without a compatibility mouse event leave dismissal to the actual focus boundary. An owned Popover shares the clock panel's focus boundary, including when it uses a separate portal. A focus bounce keeps the panel open. A final departure closes it when the owner accepts. Public focus callbacks retain the native selector and panel receivers."
         },
         {
           "id": "closing-container-lifecycle",

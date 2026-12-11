@@ -42,6 +42,7 @@
     restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerRenderValue,
     retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
+  import { isPickerFocusWithin } from './picker-popup.dom';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import PickerConfirmButton from './PickerConfirmButton.svelte';
@@ -745,6 +746,8 @@
     }), {
       preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
+      onOwnedFocus: recordPickerFocus,
+      onOwnedBlur: blurWithin,
       onVisibilityChange: next => {
         shown = next;
       },
@@ -1911,10 +1914,15 @@
     blurWithin(event);
   }
 
-  /** Panel descendants use the container as currentTarget, including a custom panel. */
-  function panelFocusIn(event: DatePickerFocusEvent) {
+  /** Returns focus to the picker's scope before a pending close can run. */
+  function recordPickerFocus() {
     container.cancelClose();
     focused = true;
+  }
+
+  /** Panel descendants use the container as currentTarget, including a custom panel. */
+  function panelFocusIn(event: DatePickerFocusEvent) {
+    recordPickerFocus();
     onFocus?.(event, {});
   }
 
@@ -1969,15 +1977,7 @@
     };
   }
   function blurWithin(event?: FocusEvent) {
-    if (destroyed) {
-      return;
-    }
-
-    if (event?.relatedTarget instanceof Node
-      && (rootElement?.contains(event.relatedTarget)
-        || popup?.contains(
-          event.relatedTarget
-        ))) {
+    if (destroyed || isPickerFocusWithin(rootElement, popup, event?.relatedTarget ?? null)) {
       return;
     }
     const authoredControl = pickerBlurredAuthoredControl(event, popup);
@@ -1995,7 +1995,7 @@
       const lostFocus = !active || active === editor.ownerDocument.body;
       const removedControl = visible && authoredControl?.isConnected === false;
       if (lostFocus && (panelFocus.moving || removedControl)
-        || active && (root.contains(active) || popup?.contains(active))) {
+        || isPickerFocusWithin(root, popup, active)) {
         return;
       }
       focused = false;

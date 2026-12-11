@@ -50,6 +50,7 @@
     restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerRenderValue,
     retainPickerReplacementFocus
   } from './picker-popup.model.svelte.js';
+  import { isPickerFocusWithin } from './picker-popup.dom';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import PickerConfirmButton from './PickerConfirmButton.svelte';
@@ -794,6 +795,8 @@
     }), {
       preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
+      onOwnedFocus: recordPickerFocus,
+      onOwnedBlur: blurWithin,
       onPlacement: next => {
         alignedPlacement = next;
       },
@@ -1420,7 +1423,7 @@
 
   /** Internal blur can leave the same endpoint active when moving to the panel or a locked peer. */
   function editorBecameInactive(index: number, target: EventTarget | null) {
-    return interaction.activeIndex !== index && isPickerFocus(target);
+    return interaction.activeIndex !== index && isPickerFocusWithin(rootElement, popup, target);
   }
 
   /** Restores a pending edit once that field has lost its focus. */
@@ -1459,13 +1462,8 @@
     return texts[index] === '' || parsedInputs[index] === null;
   }
 
-  /** A portaled panel and the two editors share the focus boundary. */
-  function isPickerFocus(target: EventTarget | null) {
-    return target instanceof Node && (rootElement?.contains(target) || popup?.contains(target));
-  }
-
   function blurWithin(event: FocusEvent) {
-    if (destroyed || isPickerFocus(event.relatedTarget)) {
+    if (destroyed || isPickerFocusWithin(rootElement, popup, event.relatedTarget)) {
       return;
     }
     const authoredControl = pickerBlurredAuthoredControl(event, popup);
@@ -1485,7 +1483,7 @@
       const lostFocus = !current || current === editor.ownerDocument.body;
       const removedControl = visible && authoredControl?.isConnected === false;
       if (lostFocus && (panelFocus.moving || removedControl)
-        || current && (root.contains(current) || popup?.contains(current))) {
+        || isPickerFocusWithin(root, popup, current)) {
         return;
       }
       focused = false;
@@ -1500,7 +1498,7 @@
       if (validateBeforeClose) {
         // Keep blur validation ahead of the value submission caused by closing this range.
         container.scheduleClose(root, () => {
-          if (!destroyed && !isPickerFocus(getPopupActiveElement(root))) {
+          if (!destroyed && !isPickerFocusWithin(root, popup, getPopupActiveElement(root))) {
             requestOpen(false);
           }
         });
@@ -2611,10 +2609,15 @@
     }
     onMouseDown?.(event);
   }
-  /** In the popup, the event belongs to the current range endpoint. */
-  function panelFocusIn(event: DatePickerFocusEvent) {
+  /** Returns focus to the picker's scope before a pending close can run. */
+  function recordPickerFocus() {
     container.cancelClose();
     focused = true;
+  }
+
+  /** In the popup, the event belongs to the current range endpoint. */
+  function panelFocusIn(event: DatePickerFocusEvent) {
+    recordPickerFocus();
     if (time) {
       requestOpen(true);
       (time.onfocus ?? time.onFocus)?.(event, { range: active === 1 ? 'end' : 'start' });

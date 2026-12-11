@@ -69,7 +69,7 @@ Outside dismissal waits for the popup to close before settling the active
 endpoint. Returning focus to the same editor within the frame keeps the
 pending text, including incomplete or erased input. Submission requires
 all enabled endpoints to finish.
-[Outside close behavior](date-picker.md#focus-callbacks)
+[Outside press and focus behavior](date-picker.md#focus-callbacks)
 
 `defaultPickerValue` and `pickerValue` take a single date for the start or a
 pair for both endpoints. With a controlled start, the end can still navigate

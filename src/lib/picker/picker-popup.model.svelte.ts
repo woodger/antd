@@ -1,7 +1,7 @@
 // Connects the picker portal with the support DOM and transfers the keyboard focus when the panel is changed.
 import { onDestroy, tick, untrack, type Snippet } from 'svelte';
 import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
-import { getPopupActiveElement } from '../popup/popup.dom';
+import { getPopupActiveElement, isPopupFocusWithin } from '../popup/popup.dom';
 import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
 import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
 import { connectPickerPopup } from './picker-popup.dom';
@@ -392,7 +392,8 @@ export function createPickerPopup(
     popup: HTMLElement, root: HTMLElement,
     props: Parameters<typeof connectPickerPopup>[2],
     options: Pick<Parameters<typeof connectPickerPopup>[3],
-      'preserveFocus' | 'onDismiss' | 'onVisibilityChange' | 'onPlacement'>
+      'preserveFocus' | 'onOwnedFocus' | 'onOwnedBlur' | 'onDismiss' | 'onVisibilityChange'
+      | 'onPlacement'>
   ) {
     const getAuthoredStyle = () => getOptions().themeStyle;
     const usesPaintOnlyMotion = createPickerPaintMotionProbe(popup, getAuthoredStyle);
@@ -523,9 +524,10 @@ export function pickerBlurredAuthoredControl(event?: FocusEvent, popup?: HTMLEle
 
   const path = event.composedPath();
   const control = path[0];
-  if (!(control instanceof HTMLElement) || !path.includes(popup)
-    || keepPickerEditorFocus(path, popup, false)) {
-    return undefined;
+  if (!(control instanceof HTMLElement)) return undefined;
+
+  if (!path.includes(popup)) {
+    return isPopupFocusWithin(popup, control) ? control : undefined;
   }
-  return control;
+  return keepPickerEditorFocus(path, popup, false) ? undefined : control;
 }

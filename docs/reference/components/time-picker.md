@@ -99,10 +99,11 @@ Invalid adapter values are passed to the formatter for the draft and its
 calendar callback. They do not become a confirmed time.
 [Invalid value measurements](../../../tests/reference/ant-design-picker-invalid-value-reference.json)
 
-On outside dismissal, `onBlur` precedes the close request. With
+When an outside press blurs the editor, `onBlur` precedes the close request. With
 `needConfirm={false}`, closing submits the last parsed draft. Returning
 focus before the next frame or holding `open={true}` keeps the draft open.
-[Outside close behavior](date-picker.md#focus-callbacks)
+The clock panel and its owned popups share the picker's focus boundary.
+[Outside press and focus behavior](date-picker.md#focus-callbacks)
 
 Disabling an open time editor uses the same confirmation and text preservation
 rules. TimeRangePicker shares the range focus and close order.

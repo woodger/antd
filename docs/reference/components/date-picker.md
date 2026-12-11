@@ -71,6 +71,18 @@ submitted value after typing, the editor retains the displayed draft and
 settles the last parsed value.
 [Outside close measurements](../../../tests/reference/ant-design-picker-blur-owner-observation.json)
 
+Outside `mousedown` and `contextmenu` are handled in capture, including a
+`mousedown` stopped by the outside control. A canceled touch leaves the
+panel open while focus remains in the picker. Pressing a neighboring
+Tooltip, range Slider, or picker panel can request closure.
+
+A popup opened by a control in the picker panel belongs to the picker,
+even when it mounts in a separate portal. Pressing inside that popup or
+moving focus to it keeps the panel open. Leaving it requests closure
+after focus settles. Focus callbacks on the selector and panel report
+native events from their own DOM.
+[Outside press and owned focus comparison](../../../tests/reference/ant-design-picker-outside-press-reference.json)
+
 Disabling an open picker settles the draft through the same close rules.
 Without confirmation, it submits the last valid draft. If the owner declines
 the value, the disabled editor keeps the draft until re-enabled with the panel

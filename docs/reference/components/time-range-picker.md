@@ -65,7 +65,7 @@ Keys during composition are reported without confirming or closing the range.
 
 Outside dismissal settles a typed endpoint after the clock panel closes.
 All enabled endpoints must finish before the picker submits their values.
-[Outside close behavior](date-picker.md#focus-callbacks)
+[Outside press and focus behavior](date-picker.md#focus-callbacks)
 
 An active preview stays visible when the owner keeps `open={true}` after a
 close request. Closing the panel restores the selected time in each field.
