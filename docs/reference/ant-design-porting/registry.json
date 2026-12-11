@@ -4592,6 +4592,20 @@
           "note": "Два одинаковых прогона UMD Ant Design 6.6.8, rc-menu 1.5.0 и rc-trigger 3.10.1 охватывают 20 профилей и 40 действий. Click-popup запрашивает ключи до onTitleClick, включая Dropdown. Inline сначала вызывает заголовок, потом применяет исходное направление переключения к текущим openKeys. Проверены controlled accept/reject, обновление соседней ветки, сохранение/удаление вложенных ключей, hover, disabled и удаление во время callback. Enter, стрелка RTL и Escape сохраняют исходный onkeydown и фокус, пока меню подключено. Сверены события, aria-expanded и видимость подписанных пунктов."
         },
         {
+          "id": "submenu-touch-disclosure",
+          "title": "Touch disclosure of hover-triggered submenus",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/menu/MenuSubMenu.svelte",
+            "tests/browser/fixtures/ant-design-menu-touch-capture.mjs",
+            "tests/reference/ant-design-menu-touch-reference.json",
+            "tests/browser/menu/menu-touch.spec.ts",
+            "docs/reference/components/menu.md"
+          ],
+          "note": "Thirteen profiles recorded twice from the Ant Design React 6.6.8 UMD at 984592267de88fbf9cdaecc96a56629e721c709d verify real taps, controlled openKeys, pending and zero hover delays, a nested portal, Dropdown, and removal during onOpenChange. Svelte toggles on touch before the native title click. After selection in the nested and Dropdown profiles, React requests closure and then reopens an orphaned panel. Svelte keeps it closed. The raw mixed-input profile also suppresses real mouse hover after touch. Svelte retains physical hover and the existing mouse callbacks."
+        },
+        {
           "id": "keyboard-submenu-focus",
           "title": "Keyboard focus when entering a popup submenu",
           "state": "supported",

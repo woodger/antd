@@ -401,14 +401,21 @@
 
   function branchEnter(event: MouseEvent) {
     if (!blocked) context.activate(entry.key);
-    context.hover(entry, true);
     notifyBranchHover(event, true);
   }
 
   function branchLeave(event: MouseEvent) {
     if (context.active === entry.key) context.activate(null);
-    context.hover(entry, false);
     notifyBranchHover(event, false);
+  }
+
+  /** Uses physical hover for disclosure and leaves compatibility mouse events to public callbacks. */
+  function pointerHover(event: PointerEvent, entering: boolean) {
+    if (event.pointerType === 'touch' || event.currentTarget === popup && !popupRequested) {
+      return;
+    }
+
+    context.hover(entry, entering);
   }
 
   function titleHover(event: MouseEvent, entering: boolean) {
@@ -431,8 +438,18 @@
     context.titleClick(entry, event);
   }
 
+  /** Requests the toggle before the tap delivers its native title click. */
+  function titleTouch(event: TouchEvent) {
+    if (context.mode === 'inline' || context.trigger !== 'hover' || blocked || context.locked
+      || !ownerVisible || event.defaultPrevented || title?.closest('[inert]')) {
+      return;
+    }
+
+    cancel();
+    context.setOpen(entry, !opened);
+  }
+
   function popupHover(event: MouseEvent, entering: boolean) {
-    if (popupRequested) context.hover(entry, entering);
     if (popup && !popup.inert && !popup.hidden) {
       context.notifyPopupHover(entry, event, entering, popup);
     }
@@ -646,6 +663,8 @@
   data-menu-overflow-hidden={overflowHidden || undefined}
   inert={overflowHidden || undefined} aria-hidden={overflowHidden || undefined}
   style={inlineStyleText(item.style) || undefined}
+  onpointerenter={event => pointerHover(event, true)}
+  onpointerleave={event => pointerHover(event, false)}
   onmouseenter={branchEnter} onmouseleave={branchLeave}>
   <button data-ant-menu-submenu-title type="button" disabled={blocked} bind:this={title}
     {@attach node => inactive || overflowHidden || context.locked
@@ -672,7 +691,7 @@
         context.mode === 'inline' && `padding-${context.direction === 'rtl'
           ? 'right' : 'left'}:${entry.level * context.inlineIndent}px`
       ].filter(Boolean).join(';') || undefined}
-    onclick={titleClick} onkeydown={event => {
+    ontouchstart={titleTouch} onclick={titleClick} onkeydown={event => {
       if (event.key === ' ')
         event.preventDefault();
     }}
@@ -748,6 +767,8 @@
             popupMotion.state.className
           ]}
         style={untrack(() => popupStyle)}
+        onpointerenter={event => pointerHover(event, true)}
+        onpointerleave={event => pointerHover(event, false)}
         onmouseenter={event => popupHover(event, true)}
         onmouseleave={event => popupHover(event, false)}
         onanimationend={popupMotion.end} ontransitionend={popupMotion.end}

@@ -1,0 +1,1035 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1050,
+      "height": 760
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "vertical-hover": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      }
+    ],
+    "horizontal-hover": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      }
+    ],
+    "nested-hover": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Nested leaf",
+          "Other"
+        ],
+        "open": [
+          "Branch",
+          "Nested"
+        ],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            [
+              "branch",
+              "nested"
+            ]
+          ],
+          [
+            "title",
+            "nested"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Nested leaf",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            [
+              "branch",
+              "nested"
+            ]
+          ],
+          [
+            "title",
+            "nested"
+          ],
+          [
+            "click",
+            "nested-leaf"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "open",
+            [
+              "nested"
+            ]
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            [
+              "branch",
+              "nested"
+            ]
+          ],
+          [
+            "title",
+            "nested"
+          ],
+          [
+            "click",
+            "nested-leaf"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "open",
+            [
+              "nested"
+            ]
+          ],
+          [
+            "open",
+            []
+          ]
+        ]
+      }
+    ],
+    "owner-declines-open": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      }
+    ],
+    "owner-declines-close": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "click",
+            "leaf"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "click",
+            "leaf"
+          ],
+          [
+            "open",
+            []
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "click",
+            "leaf"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      }
+    ],
+    "pending-hover": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      }
+    ],
+    "zero-delay-hover": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      }
+    ],
+    "mouse-after-touch": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      }
+    ],
+    "dropdown-hover": [
+      {
+        "mounted": true,
+        "visible": [],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "dropdown",
+            true,
+            "trigger"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "dropdown",
+            true,
+            "trigger"
+          ],
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Leaf",
+          "Nested"
+        ],
+        "open": [],
+        "events": [
+          [
+            "dropdown",
+            true,
+            "trigger"
+          ],
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "click",
+            "leaf"
+          ],
+          [
+            "dropdown",
+            false,
+            "menu"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ]
+        ]
+      }
+    ],
+    "owner-removes-menu": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": false,
+        "visible": [],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ]
+        ]
+      },
+      {
+        "mounted": false,
+        "visible": [],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ]
+        ]
+      }
+    ],
+    "disabled-control": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      }
+    ],
+    "click-control": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            []
+          ],
+          [
+            "title",
+            "branch"
+          ]
+        ]
+      }
+    ],
+    "inline-control": [
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": []
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Leaf",
+          "Nested",
+          "Other"
+        ],
+        "open": [
+          "Branch"
+        ],
+        "events": [
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ]
+        ]
+      },
+      {
+        "mounted": true,
+        "visible": [
+          "Branch",
+          "Other"
+        ],
+        "open": [],
+        "events": [
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            [
+              "branch"
+            ]
+          ],
+          [
+            "title",
+            "branch"
+          ],
+          [
+            "open",
+            []
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -173,19 +173,26 @@ to its submenu preserves branch hover, including with an open
 ShadowRoot. [React 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-hover-portal-reference.json)
 
 `mode` defaults to `vertical` and supports `horizontal` and
-`inline`. Hover opens popup submenus.
+`inline`. Hover opens popup submenus. A tap toggles a hover-triggered
+submenu immediately.
 `triggerSubMenuAction='click'` toggles them by click. Inline
 expands on click regardless of this prop. `subMenuOpenDelay` and
 `subMenuCloseDelay` are in seconds and both default to 0.1 as in
 rc-menu 1.5.0 at runtime. Ant Design's table lists an open delay
-of 0.
+of 0. Mouse and pen hover use those delays after touch as well.
 
-A click-triggered popup requests `openKeys` before calling
-`onTitleClick`, including inside Dropdown. An inline title calls
+A click-triggered popup or a tap on a hover-triggered title requests
+`openKeys` before calling `onTitleClick`, including inside Dropdown.
+An inline title calls
 `onTitleClick` first. Menu captures the toggle direction at the
 start of that click and applies it to the latest `openKeys`. If the
 handler already supplied the requested keys, Menu skips the duplicate
 request. If it removed Menu, the request uses its last rendered settings.
+
+The React 6.6.8 captures show a submenu reopening after a touch selection
+closes its ancestor or Dropdown. Svelte sends one closure request and leaves
+the branch closed. The captures also record React ignoring subsequent mouse
+hover on a title after touch. [Touch comparison](../../../tests/reference/ant-design-menu-touch-reference.json)
 
 ### Keyboard disclosure
 
