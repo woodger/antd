@@ -253,6 +253,10 @@ Mouse and touch selection preserve editor focus. An authored control in
 `popupRender` can receive focus. A press on authored content can blur the
 editor while keeping the popup and its click target alive. Focus leaving
 the popup requests close after focus settles outside the selector and popup.
+A single press on a disabled option keeps focus and the query in the
+editor. The popup handles the press through its row while the native
+button stays disabled. A double click uses the row's `changeOnSelect`
+closing rule. [Disabled option measurements](../../../tests/reference/ant-design-cascader-live-options-reference.json)
 Stopping `mousedown` propagation in an authored button leaves its native
 focus action available.
 A supplied native `onclick` can still cancel selector activation, so

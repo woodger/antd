@@ -198,8 +198,10 @@
             if (panel) button?.focus();
             button?.click();
           }}>
+          <!-- Let the popup row preserve editor focus when the pointer is over a disabled button. -->
           <button {...optionAttributes(row.option, 'aria-')} type="button" role="menuitemcheckbox"
             id={optionId(row)} class="cascader-option" {title}
+            style={!panel && blocked ? 'pointer-events:none' : undefined}
             disabled={blocked} tabindex="-1" aria-checked={selected}
             aria-disabled={blocked || undefined} aria-busy={pending || undefined}
             onclick={event => {

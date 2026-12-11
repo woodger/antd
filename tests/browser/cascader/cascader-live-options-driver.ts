@@ -1,13 +1,14 @@
-// Applies live option replacements and reads Cascader's visible columns and public events.
+// Exercises live option updates and disabled presses through the same visible Cascader menu.
 import type { Page } from '@playwright/test';
 import type { CascaderOption } from '@woodger/antd';
 import { drainSelectSurface } from '../select-surface-driver.ts';
 
 type Update = 'child' | 'root-leaf' | 'root-removed' | 'disabled-parent' | 'label';
-type Step = 'ArrowDown' | 'ArrowLeft' | 'ArrowRight' | 'Enter' | 'update' | 'restore' | `search:${string}`;
+type Step = 'ArrowDown' | 'ArrowLeft' | 'ArrowRight' | 'Enter' | 'update' | 'restore'
+  | 'press-disabled' | 'double-click-disabled' | `search:${string}`;
 
 export interface CascaderLiveCase {
-  update: Update;
+  update?: Update;
   steps: readonly Step[];
   multiple?: boolean;
   changeOnSelect?: boolean;
@@ -45,7 +46,13 @@ export const cascaderLiveCases = {
   'remove-search-result': {
     update: 'child', steps: ['search:Old', 'ArrowDown', 'update', 'Enter'], multiple: true
   },
-  'update-search-result': { update: 'label', steps: ['search:Old', 'ArrowDown', 'update', 'Enter'] }
+  'update-search-result': { update: 'label', steps: ['search:Old', 'ArrowDown', 'update', 'Enter'] },
+  'disabled-option-press': { steps: ['ArrowDown', 'ArrowDown', 'press-disabled', 'Enter'] },
+  'disabled-result-press': { steps: ['search:Locked', 'press-disabled'], multiple: true },
+  'disabled-result-replacement-editor': {
+    steps: ['search:Locked', 'press-disabled'], multiple: true, customInput: true
+  },
+  'disabled-option-double-click': { steps: ['double-click-disabled'], changeOnSelect: true }
 } as const satisfies Record<string, CascaderLiveCase>;
 
 export type CascaderLiveProfile = keyof typeof cascaderLiveCases;
@@ -93,7 +100,22 @@ function readCascaderLiveFocus(page: Page) {
   });
 }
 
-/** Keeps focus in the same editor through owner updates while replaying physical keys. */
+/** Sends a physical press to the disabled option, including the native button when present. */
+async function pressDisabledOption(page: Page, doubleClick: boolean) {
+  const row = page.locator('.ant-cascader-menu-item-disabled')
+    .filter({ has: page.getByText('Locked', { exact: true }) });
+  const button = row.locator('button[role="menuitemcheckbox"]');
+  const target = await button.count() ? button : row;
+
+  if (doubleClick) {
+    await target.dblclick({ force: true });
+  }
+  else {
+    await target.click({ force: true });
+  }
+}
+
+/** Replays owner updates and physical keyboard or pointer actions on the open selector. */
 export async function observeCascaderLiveOptions(page: Page, settings: CascaderLiveCase) {
   const editor = page.locator('#cascader-live-editor');
   await editor.focus();
@@ -106,6 +128,9 @@ export async function observeCascaderLiveOptions(page: Page, settings: CascaderL
     }
     else if (step.startsWith('search:')) {
       await editor.fill(step.slice('search:'.length));
+    }
+    else if (step === 'press-disabled' || step === 'double-click-disabled') {
+      await pressDisabledOption(page, step === 'double-click-disabled');
     }
     else {
       await page.keyboard.press(step);

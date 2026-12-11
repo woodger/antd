@@ -8460,6 +8460,20 @@
           "note": "Thirteen repeated React 6.6.8 scenarios use the deepest live option on the active path for navigation and confirmation. They cover removing a child or whole path, restoring a child, replacing options inside Enter, selectable and disabled ancestors, a controlled missing value, and updates to flat search results. Measures include numeric zero, multiple mode, RTL, and a replacement editor. Svelte points aria-activedescendant at the deepest highlighted option when it exists. Restoring the child's key before further navigation returns the target to that child."
         },
         {
+          "id": "disabled-popup-option-press",
+          "title": "Editor focus and query during a disabled option press",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderColumns.svelte",
+            "tests/browser/fixtures/ant-design-cascader-live-options-capture.mjs",
+            "tests/browser/cascader/cascader-live-options.spec.ts",
+            "tests/reference/ant-design-cascader-live-options-reference.json",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "Four repeated React 6.6.8 scenarios capture physical pointer input on disabled options. A single press preserves editor focus, the active row, and the current query, including with a replacement editor. A double click with changeOnSelect requests close. On 2bb64418 the native disabled button let the press move focus away and clear local search. The popup now routes the press through its row, retaining the disabled button and its state."
+        },
+        {
           "id": "selection-owner-close",
           "title": "Selection and close during synchronous owner updates",
           "state": "supported",

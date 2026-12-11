@@ -139,6 +139,27 @@
       {"step":"ArrowDown","open":true,"query":"Old","focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[]},
       {"step":"update","open":true,"query":"Old","focus":"editor","active":["North / Alpha / Old updated"],"aria":{"present":false,"label":null},"events":[]},
       {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old updated"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old updated"}]},{"value":"old","label":"Old updated"}]],["open",false]]}
+    ],
+    "disabled-option-press": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["South"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"press-disabled","open":true,"query":"","focus":"editor","active":["South"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[1],[{"value":1,"label":"South"}]],["open",false]]}
+    ],
+    "disabled-result-press": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Locked","open":true,"query":"Locked","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"press-disabled","open":true,"query":"Locked","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]}
+    ],
+    "disabled-result-replacement-editor": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Locked","open":true,"query":"Locked","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"press-disabled","open":true,"query":"Locked","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]}
+    ],
+    "disabled-option-double-click": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"double-click-disabled","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["open",false]]}
     ]
   }
 }
