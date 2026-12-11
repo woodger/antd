@@ -57,7 +57,7 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
-  import { connectPopup } from '../popup/popup.dom';
+  import { connectPopup, isNativeOutsidePress, isPopupFocusWithin } from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
@@ -582,13 +582,15 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => visible); },
+      get outsideEvents() { return rootSlot ? 'mouse' : 'mousedown'; },
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => Boolean(rootSlot && isPopupFocusWithin(node, target)),
       dismissOnEscape: event => {
         const started = editorKeydowns.get(event);
         editorKeydowns.delete(event);
         return started?.visible !== false && (!customPopup || Boolean(menuElement));
       },
-      // Deliver the native mousedown before canceling its focus action.
-      preserveFocus: event => event.target !== node && !onMouseDown && preservesPopupFocus(event),
+      preserveFocus: false,
       anchorWidthVariable,
       getAnchorWidth: () => source.width,
       getPosition: (anchorRect, popupRect, viewport) => {
@@ -796,7 +798,7 @@
   }
 
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (onMouseDown && preservesPopupFocus(event)) event.preventDefault();
+    if (preservesPopupFocus(event)) event.preventDefault();
   }
 
   function popupMouseDown(event: MouseEvent) {

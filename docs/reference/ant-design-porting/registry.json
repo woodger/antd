@@ -7280,6 +7280,21 @@
           "note": "Repeated captures of the pinned React bundle and the Svelte baseline cover the standard editor, a textarea, nested popups, a replacement root, and touch. Presses use the native selector or popover, and popup activation stays outside the owner click. Authored native handlers follow DOM bubbling. A synchronous onChange removal completes onSelect with the committed option and avoids stale derived reads. The recorded React removal sends close after onSelect; the connected Svelte editor sends it from native blur during removal. Seven repeated popup padding profiles verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility. Authored popup content keeps the query on a background press and accepts native focus and clicks. A deferred close checks the current owner and popup."
         },
         {
+          "id": "outside-press-phases",
+          "title": "AutoComplete outside press phases and replacement-root portals",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/choice-outside-press.spec.ts",
+            "tests/browser/fixtures/ant-design-choice-outside-press-capture.mjs",
+            "tests/reference/ant-design-choice-outside-press-reference.json",
+            "docs/reference/components/auto-complete.md"
+          ],
+          "note": "The pinned Ant Design 6.6.8 captures cover the default editor, replacement input and replacement root. The default field waits for window mousedown in bubble. A stopped event or canceled contact preserves a focused list. The custom root uses capture for mousedown and contextmenu and includes owned portals. The native default editor still reports its ordinary close before forwarding blur, and a press that moves focus sends one close request. Native Tooltip presses keep focus while the outside request follows the reference."
+        },
+        {
           "id": "selection-callback-owner",
           "title": "Option metadata and callback during synchronous owner updates",
           "state": "supported",
@@ -8632,6 +8647,21 @@
             "docs/reference/components/cascader.md"
           ],
           "note": "Непустой local prefixCls задаёт Select/Cascader owner namespaces, пустой наследует независимые общие prefixes. 108 прежних правил подключены data module с canonical variables/markers, отдельными Select popup/Row selectors и owner scopes. Все parts/states, checkbox/keyword/icons и search render callback используют resolved Cascader prefix; native handlers и scoped CSS используют атрибуты. Native px input width сохраняет приоритет над поздно вставленным unitless Select CSS. 30 неизменённых UMD конфигураций в normal/nested/reset scopes и три live transitions сверяют single/multiple, Panel, search/empty/RTL, sizes/variants/status/aliases. Root/input/popup/row/tag identity, refs/IDs, selected paths, query/caret/focus, callbacks и keyboard Panel сохраняются, включая portalled multiple. Existing defaultOpen SSR выводит hidden popup без DOM/loadData. Raw local popup padding и Panel root direction отделены от public style/HTML wrapper counterparts; это paint/behavior evidence, не утверждение одинакового DOM."
+        },
+        {
+          "id": "outside-press-phases",
+          "title": "Cascader outside press phases with a standard or authored trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/choice-outside-press.spec.ts",
+            "tests/browser/fixtures/ant-design-choice-outside-press-capture.mjs",
+            "tests/reference/ant-design-choice-outside-press-reference.json",
+            "docs/reference/components/cascader.md"
+          ],
+          "note": "The rc-select default mousedown listener runs in window bubble in Ant Design 6.6.8. Cascader children use the separate rc-trigger capture path, which accepts contextmenu and recognizes owned portals. A canceled touch does not request outside dismissal. The browser evidence covers stopped mousedown, accepted outside closure with blur, and presses on a neighboring native Tooltip. Popup focus preservation runs on mousedown so nested and unrelated selectors can receive the compatibility event."
         },
         {
           "id": "source-local-popup-padding",
@@ -16839,6 +16869,21 @@
           "note": "Pinned React traces cover the standard input, an authored textarea, nested popups, affixes, clear, an empty menu, a custom footer, a replacement root, and touch. The public press follows opening logic at the selector and precedes selection in the native popover. A nested option activation stays out of the selector click even when onChange detaches the popup. Native events still bubble to authored root handlers according to DOM placement. Tests also cover native cancellation, controlled opening rejection, callback replacement, and SSR. Seven repeated popup padding profiles verify blur before the deferred close, the content boundary of onMouseDown, focus return, and controlled visibility. Authored content retains its native click and takes focus within the open popup. Moving focus into the popup clears uncontrolled multiple search, and leaving the popup defers close. Two matching Ant Design 6.6.8 runs in each of the three selection modes confirm that pressing an option keeps either the editor or the external control focused. Activating a focused native option still returns focus to the standard editor."
         },
         {
+          "id": "outside-press-phases",
+          "title": "Select outside presses through rc-select and replacement-root Trigger",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/choice-outside-press.spec.ts",
+            "tests/browser/fixtures/ant-design-choice-outside-press-capture.mjs",
+            "tests/reference/ant-design-choice-outside-press-reference.json",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Two Ant Design React 6.6.8 captures at 984592267de88fbf9cdaecc96a56629e721c709d verify native mouse and touch with standard, replacement-input and replacement-root fields. The standard control closes through the bubble listener, including on an option or selected tag in a neighboring Select. The replacement root captures mousedown and contextmenu and recognizes owned popup portals. A range stops mousedown in bubble and can dismiss a replacement root through capture. When a native range shifts focus on pointerdown, the existing editor blur path can close the list before touch cancellation. The original capture records focus remaining in the React editor for that canceled contact. Native Tooltip presses also preserve focus while the close requests match."
+        },
+        {
           "id": "selection-callback-owner",
           "title": "Selection callback and label mapping during synchronous owner updates",
           "state": "supported",
@@ -21271,6 +21316,21 @@
             "docs/reference/components/tree-select.md"
           ],
           "note": "The standard editor, a textarea, an embedded popup, a replacement root and touch replay the pinned React captures. Popup content reports onMouseDown before selection with the popup as currentTarget and the field focused. An outer padding press allows blur. The deferred close checks the active element of the current selector and popup before requesting closure. Captures from Ant Design 6.6.8 cover padding with and without a press callback and focus returning before the pending close. Popup clicks stay inside the public event boundary after selection closes the popup. Authored native handlers follow the physical DOM path. A controlled owner can reject the close request. Popup content outside the tree can receive focus, and SSR stays passive. A background press preserves a single query and focusing an authored control in multiple mode clears uncontrolled search."
+        },
+        {
+          "id": "outside-press-phases",
+          "title": "TreeSelect outside press phases and owned popup boundaries",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree-select/TreeSelectControl.svelte",
+            "src/lib/popup/popup.dom.ts",
+            "tests/browser/choice-outside-press.spec.ts",
+            "tests/browser/fixtures/ant-design-choice-outside-press-capture.mjs",
+            "tests/reference/ant-design-choice-outside-press-reference.json",
+            "docs/reference/components/tree-select.md"
+          ],
+          "note": "Ant Design 6.6.8 uses the rc-select window bubble listener for the standard editor and the rc-trigger capture registration for a replacement root. Canceled touches and stopped mousedown follow those boundaries. Focus moving outside reports one deferred close, including when the owner keeps the field open. The popup retains native editor focus on option mousedown while supplying the same compatibility event to other fields."
         },
         {
           "id": "selection-callback-owner",

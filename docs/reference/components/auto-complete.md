@@ -106,6 +106,12 @@ and popup. `onClick` reports selector or replacement-root clicks. The popup
 owns its events even when its DOM is inside the selector. Authored native
 listeners follow their physical DOM path.
 
+The standard field and its replacement inputs use the window's bubbling
+`mousedown` for outside dismissal. A canceled tap or stopped mouse event
+leaves the list open while the editor keeps focus. `components.root` uses
+capture for `mousedown` and `contextmenu` and retains the list during presses
+in owned popup portals. [Outside press comparison](../../../tests/reference/ant-design-choice-outside-press-reference.json)
+
 A press on authored popup content keeps the suggestions and search text
 when the editor blurs. Focusable controls in `popupRender` receive native
 focus. When focus leaves the popup, it closes after focus settles outside

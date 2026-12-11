@@ -259,6 +259,13 @@ selector and popup.
 [Popup padding measurements](../../../tests/reference/ant-design-choice-popup-padding-observation.json) ·
 [Authored popup measurements](../../../tests/reference/ant-design-choice-popup-content-observation.json)
 
+The standard selector and `components.input` request outside dismissal on
+`mousedown` in the window's bubble phase. A canceled touch leaves the list
+open while focus stays within the field. A custom `children` trigger uses
+capture for `mousedown` and `contextmenu` and treats a popup owned by its list
+as part of that list even in a separate portal.
+[Outside press comparison](../../../tests/reference/ant-design-choice-outside-press-reference.json)
+
 For custom `children`, bind the snippet's key and click handlers to
 the native trigger to forward those events. `info.onClick()` can
 also toggle the list programmatically without a DOM event. The

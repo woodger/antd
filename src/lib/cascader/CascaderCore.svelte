@@ -93,7 +93,8 @@
   } from '../select/select-components-hydration.dom';
   import { resolveSelectStyleFrame } from '../select/select-style.engine';
   import { hasSelectDisplayContent } from '../select/select-semantic.engine';
-  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
+    from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
@@ -743,6 +744,9 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => popupVisible); },
+      get outsideEvents() { return children ? 'mouse' : 'mousedown'; },
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => Boolean(children && isPopupFocusWithin(surface, target)),
       dismissOnEscape: event => {
         const started = editorKeydowns.get(event);
         editorKeydowns.delete(event);
@@ -750,9 +754,7 @@
       },
       anchorWidthVariable: '--cascader-anchor-width',
       getAnchorWidth: () => source.width,
-      // With a public mousedown listener, preserve focus in that event instead. Canceling
-      // pointerdown suppresses the browser's compatibility mouse events, including from a tap.
-      preserveFocus: event => event.target !== surface && !onMouseDown && preservesPopupFocus(event),
+      preserveFocus: false,
       applyPosition: value => untrack(() => source.commitFrame(() => popupOverlay.position(
         value,
         source.style
@@ -1368,7 +1370,7 @@
 
   /** Preserve menu focus even when an option stops its mousedown from bubbling. */
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (onMouseDown && preservesPopupFocus(event)) event.preventDefault();
+    if (preservesPopupFocus(event)) event.preventDefault();
   }
 
   /** Options report a press before the click that publishes the new path. */

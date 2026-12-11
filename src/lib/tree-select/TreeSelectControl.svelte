@@ -86,7 +86,8 @@
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
-  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
+    from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
@@ -869,13 +870,16 @@
       get constrainWidth() { return untrack(() => sourceAlignmentUsed ? false : undefined); },
       get allowOffscreenAnchor() { return untrack(() => sourceAlignmentUsed); },
       get interactive() { return untrack(() => visible); },
+      get outsideEvents() { return rootSlot ? 'mouse' : 'mousedown'; },
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => Boolean(rootSlot && isPopupFocusWithin(surface, target)),
       dismissOnEscape: event => {
         const started = editorKeydowns.get(event);
         editorKeydowns.delete(event);
         return started?.visible !== false;
       },
       anchorWidthVariable,
-      preserveFocus: customPopup ? false : event => !onMouseDown && preserveEditorFocus(event),
+      preserveFocus: false,
       applyPosition: value => untrack(() => {
         if (sourceMode()) {
           source.commitFrame(() => popupStyle.position(value, source.style));
@@ -1593,10 +1597,9 @@
     return !(event.target instanceof Element && event.target.closest('.ant-tree-list-scrollbar'));
   }
   function preservePopupMouseFocus(event: MouseEvent) {
-    // With a press listener, cancel the mouse default inside the menu without suppressing
-    // native mouse events synthesized from pointer input. Authored popup content can take focus.
-    if (onMouseDown && menuElement && event.composedPath().includes(menuElement)
-      && preserveEditorFocus(event)) {
+    // Defer focus preservation to mousedown so other fields receive the compatibility event.
+    const menuPress = menuElement && event.composedPath().includes(menuElement);
+    if ((menuPress || !customPopup && !onMouseDown) && preserveEditorFocus(event)) {
       event.preventDefault();
     }
   }
@@ -2037,10 +2040,7 @@
     node={original} />
 {/snippet}
 {#snippet menu()}
-  <div class="popup-body" role="presentation" bind:this={menuElement}
-    onpointerdown={customPopup && !onMouseDown ? event => {
-      if (preserveEditorFocus(event)) event.preventDefault();
-    } : undefined}>
+  <div class="popup-body" role="presentation" bind:this={menuElement}>
     {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
       height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
       classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}

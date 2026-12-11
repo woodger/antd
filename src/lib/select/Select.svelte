@@ -22,7 +22,8 @@
   import type { SelectOptionListItem, SelectOptionListRenderInfo } from './select-option-list.types';
   import { createSelectActive } from './select-active.model.svelte';
   import { dismissSelectEditorEscape, selectPlatformKeyOffset } from './select-keyboard.dom';
-  import { connectPopup, getPopupActiveElement } from '../popup/popup.dom';
+  import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
+    from '../popup/popup.dom';
   import { notifyPopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
@@ -854,8 +855,10 @@
       constrainWidth: false,
       allowOffscreenAnchor: true,
       get interactive() { return untrack(() => expanded); },
-      // With a press listener, cancel native focus on mousedown so the browser still emits it.
-      preserveFocus: event => event.target !== popup && !onMouseDown && preservesPopupFocus(event),
+      get outsideEvents() { return rootSlot ? 'mouse' : 'mousedown'; },
+      outsidePointerPress: isNativeOutsidePress,
+      isRelatedTarget: target => Boolean(rootSlot && isPopupFocusWithin(popup, target)),
+      preserveFocus: false,
       anchorWidthVariable,
       getAnchorWidth: () => source.width,
       getPosition: (anchorRect, popupRect, viewport) => {
@@ -1739,7 +1742,7 @@
   }
 
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (onMouseDown && preservesPopupFocus(event)) event.preventDefault();
+    if (preservesPopupFocus(event)) event.preventDefault();
   }
 
   function popupMouseDown(event: MouseEvent) {
@@ -2813,10 +2816,6 @@
           onpointerdown={event => {
               const handler = presentation.physical.onpointerdown;
               if (typeof handler === 'function') handler(event);
-              if (!onMouseDown && typeof presentation.physical.onmousedown !== 'function'
-                && !isMenuIconEvent(event)) {
-                event.preventDefault();
-              }
             }}
           onmousedown={event => {
               const handler = presentation.physical.onmousedown;
@@ -2919,8 +2918,7 @@
     {...{ loadingIcon: selectIconAttribute(loadingIcon) }}
     title={rootTitle}
     role="presentation"
-    onpointerdown={inputSlot || onMouseDown ? undefined : handleSelectorBackground}
-    onmousedown={inputSlot || onMouseDown ? selectorMouseDown : undefined}
+    onmousedown={inputSlot || onMouseDown ? selectorMouseDown : handleSelectorBackground}
     onclick={onClick ? selectorClick : undefined}
     class={[
         `${prefix} ant-select-css-var`,

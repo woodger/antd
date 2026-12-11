@@ -479,6 +479,17 @@ An outside press that moves focus produces one close request. Blur caused by
 removing the field in that request's handler belongs to the same request.
 [React focus action measurements](../../../tests/reference/ant-design-choice-focus-action-reference.json)
 
+The standard selector and `components.input` request outside dismissal when
+`mousedown` bubbles to the window. An authored outside control can stop that
+event. A canceled touch leaves the list open while the editor keeps focus.
+Pressing an option or a selected tag in a neighboring Select reaches this
+boundary even when that field keeps its own editor focused.
+`components.root` handles outside `mousedown` and `contextmenu` in capture and
+includes popups owned by the list, even in separate portals. A native range can
+move focus on `pointerdown`, before a touch is canceled. The ordinary blur
+rules still apply when it moves focus away from the editor.
+[Outside press comparison](../../../tests/reference/ant-design-choice-outside-press-reference.json)
+
 ```svelte
 <script lang="ts">
   import { Select } from '@woodger/antd';

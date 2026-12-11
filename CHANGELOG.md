@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Align outside dismissal in Select, AutoComplete, TreeSelect, and Cascader with mouse
+  event propagation, touch cancellation, and popups owned by a replacement trigger.
 - Honor canceled outside touches in Dropdown and report outside presses on native ranges
   and neighboring tooltips in Dropdown and Tabs More.
 - Clear the Tabs More keyboard highlight when its option becomes visible in the header,
