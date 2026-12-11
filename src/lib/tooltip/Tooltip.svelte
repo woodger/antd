@@ -92,9 +92,11 @@
     resolveTooltipActions(resolvedTrigger, props)
   );
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
-  let sourceTouch = $derived(actionOverrides || sourceEvents);
-  let sourceTrigger = $derived(sourceEvents || resolvedTrigger.length === 0
-    || supports('click') || supports('contextMenu') || actionOverrides);
+  // A local focus trigger uses independent actions. The native default combines hover and focus.
+  const localFocus = $derived(Boolean(trigger) && supports('focus'));
+  const sourceTouch = $derived(actionOverrides || sourceEvents || localFocus);
+  const sourceTrigger = $derived(sourceTouch || resolvedTrigger.length === 0
+    || supports('click') || supports('contextMenu'));
   const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
   const rawOpen = $derived(openState.value);
   let wrapper = $state<HTMLSpanElement>();

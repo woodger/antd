@@ -1,4 +1,4 @@
-// Separates an outside press that retains focus from blur and Escape.
+// Separates focus, hover, touch, outside press, and Escape in the visibility log.
 import type { Page } from '@playwright/test';
 import { settleDismissal } from './overlay-dismiss-host-driver.ts';
 
@@ -8,6 +8,9 @@ export interface OverlayFocusDismissalProfile {
   inherit?: true;
   shared?: true;
   changeHideAction?: true;
+  trigger?: readonly ['hover', 'focus'];
+  gesture?: 'hover-popup-and-blur' | 'hover-anchor-and-blur' | 'leave-anchor' | 'touch';
+  portal?: true;
 }
 
 export const overlayFocusDismissalProfiles = [
@@ -19,7 +22,28 @@ export const overlayFocusDismissalProfiles = [
   { id: 'popconfirm-provider', family: 'popconfirm', inherit: true },
   { id: 'popconfirm-shared', family: 'popconfirm', shared: true },
   { id: 'typography-local', family: 'typography' },
-  { id: 'tooltip-change-hide-action', family: 'tooltip', changeHideAction: true }
+  { id: 'tooltip-change-hide-action', family: 'tooltip', changeHideAction: true },
+  { id: 'tooltip-hovered-popup-blur', family: 'tooltip', gesture: 'hover-popup-and-blur' },
+  {
+    id: 'tooltip-hovered-portal-blur', family: 'tooltip',
+    gesture: 'hover-popup-and-blur', portal: true
+  },
+  {
+    id: 'tooltip-hovered-anchor-blur', family: 'tooltip',
+    trigger: ['hover', 'focus'], gesture: 'hover-anchor-and-blur'
+  },
+  {
+    id: 'tooltip-focused-anchor-leave', family: 'tooltip',
+    trigger: ['hover', 'focus'], gesture: 'leave-anchor'
+  },
+  {
+    id: 'tooltip-hover-focus-touch', family: 'tooltip',
+    trigger: ['hover', 'focus'], gesture: 'touch'
+  },
+  {
+    id: 'popconfirm-hover-focus-touch', family: 'popconfirm',
+    trigger: ['hover', 'focus'], gesture: 'touch'
+  }
 ] as const satisfies readonly OverlayFocusDismissalProfile[];
 
 /** Captures the requests, focus and visibility after each user-visible transition. */
@@ -43,6 +67,13 @@ export async function observeOverlayFocusDismissal(
     };
   }
 
+  if (profile.gesture === 'touch') {
+    await anchor.dispatchEvent('touchstart');
+    const touched = await record();
+    await anchor.dispatchEvent('touchstart');
+    return { touched, touchedAgain: await record() };
+  }
+
   if (profile.family === 'typography') {
     // Native CSS ellipsis measures overflow on the first hover.
     await anchor.hover();
@@ -53,6 +84,23 @@ export async function observeOverlayFocusDismissal(
   const opened = await record();
   if (opened.shared !== Boolean(profile.shared)) {
     throw new Error('The profile opened in the wrong popup surface');
+  }
+  if (profile.portal) {
+    const portaledPopup = page.locator('#focus-dismissal-host .focus-dismissal-panel');
+    if (!await portaledPopup.isVisible()) {
+      throw new Error('The popup did not mount in the configured container');
+    }
+  }
+
+  if (profile.gesture) {
+    const hoverTarget = profile.gesture === 'hover-popup-and-blur' ? popup : anchor;
+    await hoverTarget.hover();
+    const hovered = await record();
+
+    if (profile.gesture === 'leave-anchor') await outside.hover();
+    else await outside.focus();
+
+    return { opened, hovered, dismissed: await record() };
   }
 
   await outside.click();

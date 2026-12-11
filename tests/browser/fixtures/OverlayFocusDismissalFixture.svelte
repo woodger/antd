@@ -24,9 +24,16 @@
     hideAction = ['click'];
   }
 
+  /** Uses the named host only in the portaled profile. */
+  function getPopupContainer(anchor: HTMLElement) {
+    const document = anchor.ownerDocument;
+    return document.getElementById('focus-dismissal-host') ?? document.body;
+  }
+
   const options = $derived({
     title: 'Focus dismissal panel',
-    trigger: profile.inherit ? undefined : 'focus' as const,
+    trigger: profile.inherit ? undefined : profile.trigger ?? 'focus' as const,
+    getPopupContainer: profile.portal ? getPopupContainer : undefined,
     unique: Boolean(profile.shared),
     rootClassName: 'focus-dismissal-panel',
     onOpenChange: recordVisibility,
@@ -64,3 +71,4 @@
   Enable click to close
 </button>
 <output id="focus-dismissal-events">{JSON.stringify(requests)}</output>
+{#if profile.portal}<div id="focus-dismissal-host"></div>{/if}

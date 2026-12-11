@@ -9,7 +9,7 @@ const { viewport, locale, timeZone } = reference.reference;
 test.use({ viewport, locale, timezoneId: timeZone });
 
 for (const profile of overlayFocusDismissalProfiles) {
-  test(`${profile.id} dismisses according to the focused trigger's actions`, async ({ page }) => {
+  test(`${profile.id} follows the configured trigger actions`, async ({ page }) => {
     expect(reference.reference).toMatchObject({
       version: registry.upstream.version,
       revision: registry.upstream.revision,

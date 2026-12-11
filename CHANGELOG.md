@@ -78,6 +78,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Honor local Tooltip focus actions and touch with combined hover and focus triggers in Tooltip
+  and Popconfirm.
 - Honor locally configured focus, hover, and touch actions in Typography ellipsis tooltips.
 - Keep modified arrow keys in the closed Select editor.
 - Preserve caret navigation and opening keys in the closed AutoComplete editor.

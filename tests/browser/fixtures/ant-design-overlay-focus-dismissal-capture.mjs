@@ -1,4 +1,4 @@
-// Records focus-only dismissal from the pinned React build without changing Trigger.
+// Records focus, hover, and touch visibility requests from the pinned React build.
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -25,6 +25,11 @@ function mountFixture(profile) {
     event.preventDefault();
   }
 
+  /** Uses the named host only in the portaled profile. */
+  function getPopupContainer() {
+    return document.getElementById('focus-dismissal-host');
+  }
+
   /** Renders the authored trigger actions and records visibility proposals. */
   function Fixture() {
     const [requests, setRequests] = useState([]);
@@ -42,7 +47,8 @@ function mountFixture(profile) {
 
     const options = {
       title: 'Focus dismissal panel',
-      trigger: profile.inherit ? undefined : 'focus',
+      trigger: profile.inherit ? undefined : profile.trigger ?? 'focus',
+      getPopupContainer: profile.portal ? getPopupContainer : undefined,
       unique: Boolean(profile.shared),
       rootClassName: 'focus-dismissal-panel',
       onOpenChange: recordVisibility,
@@ -74,7 +80,8 @@ function mountFixture(profile) {
       h('button', {
         id: 'focus-dismissal-change', type: 'button', onClick: enableClickDismissal
       }, 'Enable click to close'),
-      h('output', { id: 'focus-dismissal-events' }, JSON.stringify(requests))
+      h('output', { id: 'focus-dismissal-events' }, JSON.stringify(requests)),
+      profile.portal && h('div', { id: 'focus-dismissal-host' })
     );
   }
 

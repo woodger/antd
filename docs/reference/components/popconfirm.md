@@ -23,6 +23,10 @@ Empty `hideAction` leaves confirm and cancel buttons enabled. Pending
 Promise protection and the existing disabled contract are preserved.
 `Popover.disabled` and `Popconfirm.disabled` have separate rules.
 
+With the local `['hover', 'focus']` trigger, touchstart toggles the confirmation
+through the hover action.
+[Touch and focus comparison](../../../tests/reference/ant-design-overlay-focus-dismissal-reference.json)
+
 `alignPoint`, `align`, `builtinPlacements`, and `onPopupAlign` pass to
 the outer Popover. The callback receives its DOM. Moving it preserves the
 description and buttons. `bind:ref` passes to the same Popover and uses

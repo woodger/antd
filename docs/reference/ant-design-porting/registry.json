@@ -30578,10 +30578,12 @@
         },
         {
           "id": "focus-outside-dismissal",
-          "title": "Outside press and focus-only overlay dismissal",
+          "title": "Local Tooltip focus actions and overlay dismissal",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/tooltip/Tooltip.svelte",
+            "src/lib/popover/Popover.svelte",
             "src/lib/tooltip/tooltip.engine.ts",
             "tests/browser/fixtures/ant-design-overlay-focus-dismissal-capture.mjs",
             "tests/reference/ant-design-overlay-focus-dismissal-reference.json",
@@ -30589,7 +30591,7 @@
             "tests/browser/popup/overlay-empty-trigger.spec.ts",
             "docs/reference/components/tooltip.md"
           ],
-          "note": "Nine profiles recorded twice with the React 6.6.8 UMD cover local and inherited focus triggers, standalone and shared Tooltip and card panels, and the ellipsis tooltip. A real outside mouse press that retains focus leaves the panel open without a close request. Blur and Escape close it. An already-open Tooltip uses the current hideAction when click dismissal is enabled. The separate empty-trigger tests retain native outside dismissal for programmatic visibility."
+          "note": "Fifteen profiles recorded twice with the React 6.6.8 UMD cover local and inherited focus triggers, standalone and shared Tooltip and card panels, and the ellipsis tooltip. A real outside mouse press that retains focus leaves the panel open without a close request. Blur and Escape close it. A locally configured Tooltip focus trigger closes on blur even while the pointer is over the panel. With local hover and focus actions, each action can dismiss Tooltip independently and touchstart toggles Tooltip and Popconfirm. An already-open Tooltip uses the current hideAction when click dismissal is enabled. The separate empty-trigger tests retain native outside dismissal for programmatic visibility."
         },
         {
           "id": "global-prefix-cls",
@@ -34480,6 +34482,21 @@
             "tests/browser/popup/overlay-focus-dismissal.spec.ts"
           ],
           "note": "Popover и Popconfirm наследуют независимые show/hide lists: undefined возвращает trigger, [] отключает выбранное направление, включая outside hide; Escape и кнопки подтверждения сохраняются. FocusDelay/blurDelay имеют default 0 в секундах независимо от mouse delays; отрицательные значения сохраняют timer 0. Hover без click добавляет touch отдельно для show/hide; touched подавляет совместимые mouse events. Явные overrides используют window mousedown/contextmenu, не отменяют pending hide при popup focus и допускают hide focus при переходе внутрь popup. Уже запущенный source action переживает замену и удаление overrides. Uncontrolled raw open переживает spread updates, а Popconfirm сохраняет Promise session и прежнюю защиту loading/disabled. Popover.disabled скрывает панель, сохраняя raw open, callbacks и pending events; Popconfirm.disabled сохраняет прежний native contract. 67 UMD-сценариев / 389 кадров фиксируют public callbacks, команды Confirm/Cancel и передачу через AvatarGroup; шесть cleanup traces проверяют unmount с pending/visible focus после 1500ms. Native role/ARIA, binding, возврат фокуса и прежняя интерактивная модель без overrides сохранены. Native blur без relatedTarget ждёт microtask для проверки удаления DOM; Source callbacks с relatedTarget сохраняют sync timing. Controlled owner проверяется через getter/setter binding, обычный open следует Svelte. SSR не запускает DOM/timers. Полный fresh/lifecycle/motion API Popover этим этапом не объявляется завершённым."
+        },
+        {
+          "id": "local-trigger-array-touch",
+          "title": "Implicit touch for local Popconfirm hover and focus",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/popover/Popover.svelte",
+            "src/lib/popconfirm/Popconfirm.svelte",
+            "tests/browser/fixtures/ant-design-overlay-focus-dismissal-capture.mjs",
+            "tests/reference/ant-design-overlay-focus-dismissal-reference.json",
+            "tests/browser/popup/overlay-focus-dismissal.spec.ts",
+            "docs/reference/components/popconfirm.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 captures use a local hover and focus trigger array. Touchstart opens and closes the confirmation through its hover action with the same visibility requests and focus."
         },
         {
           "id": "source-point-alignment",

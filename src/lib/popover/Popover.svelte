@@ -131,11 +131,12 @@
     resolveTooltipActions(resolvedTrigger, props)
   );
   const clickToHide = $derived(actions.hide.has('click') || actions.hide.has('contextMenu'));
-  let sourceTouch = $derived(actionOverrides || Boolean(config.popover)
-    || isPopconfirm && Boolean(config.popconfirm));
-  let sourceTrigger = $derived(Boolean(config.popover) || resolvedTrigger.length === 0
-    || isPopconfirm && (Boolean(config.popconfirm) || Array.isArray(trigger))
-    || supports('contextMenu') || actionOverrides);
+  const localConfirmationActions = $derived(isPopconfirm && Array.isArray(trigger));
+  const confirmationTouch = $derived(isPopconfirm && Boolean(config.popconfirm)
+    || localConfirmationActions && supports('focus'));
+  const sourceTouch = $derived(actionOverrides || Boolean(config.popover) || confirmationTouch);
+  const sourceTrigger = $derived(sourceTouch || resolvedTrigger.length === 0
+    || localConfirmationActions || supports('contextMenu'));
   let providedArrow = $derived(
     isPopconfirm ? getTooltipArrow(arrow, config.popconfirm?.arrow) : arrow
   );

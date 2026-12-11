@@ -120,14 +120,15 @@ Without component configuration, `trigger` defaults to
 `['hover', 'focus']`. Choose one event or pass an empty array
 for programmatic visibility. `mouseEnterDelay` and
 `mouseLeaveDelay` are in seconds and default to 0.1. Focus opens
-immediately. Touch pointers do not simulate hover. Moving the
-pointer onto the tooltip keeps it visible, and clicking it
-preserves focus. Escape and outside click close it in the default
-mode. After Escape it stays hidden until another hover or focus.
+immediately. With the default trigger, touch pointers do not simulate
+hover. Moving the pointer onto the tooltip keeps it visible, and
+clicking it preserves focus. Escape and outside click close it.
+After Escape it stays hidden until another hover or focus.
 Inside Modal, the first Escape closes Tooltip and the next closes Modal.
 
 When focus is the only close action, an outside press leaves the panel
-open while focus stays on the trigger. Blur or Escape closes it.
+open while focus stays on the trigger. Blur or Escape closes it even
+while the pointer is over the panel.
 Changing `hideAction` to include `click` enables outside click dismissal on
 the open panel. The same rule applies to shared panels and inherited triggers.
 [React comparison](../../../tests/reference/ant-design-overlay-focus-dismissal-reference.json)
@@ -149,7 +150,8 @@ does not cancel pending opening. Replacing the action list
 also leaves an ongoing delay intact.
 
 With explicit action overrides, hover without click adds touch
-for each direction independently, as in rc-trigger. Touchstart
+for each direction independently, as in rc-trigger. Standalone Tooltip
+also uses this mapping when its local trigger includes `focus`. Touchstart
 toggles the enabled direction, and later hover events are
 suppressed until a handled click. Upstream component
 configuration also uses touch fallback. The existing native

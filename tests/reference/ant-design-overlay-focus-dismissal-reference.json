@@ -374,6 +374,152 @@
           false
         ]
       }
+    },
+    "tooltip-hovered-popup-blur": {
+      "opened": {
+        "visible": true,
+        "shared": false,
+        "focus": "focus-dismissal-anchor",
+        "requests": [
+          true
+        ]
+      },
+      "hovered": {
+        "visible": true,
+        "shared": false,
+        "focus": "focus-dismissal-anchor",
+        "requests": [
+          true
+        ]
+      },
+      "dismissed": {
+        "visible": false,
+        "shared": false,
+        "focus": "focus-dismissal-outside",
+        "requests": [
+          true,
+          false
+        ]
+      }
+    },
+    "tooltip-hovered-portal-blur": {
+      "opened": {
+        "visible": true,
+        "shared": false,
+        "focus": "focus-dismissal-anchor",
+        "requests": [
+          true
+        ]
+      },
+      "hovered": {
+        "visible": true,
+        "shared": false,
+        "focus": "focus-dismissal-anchor",
+        "requests": [
+          true
+        ]
+      },
+      "dismissed": {
+        "visible": false,
+        "shared": false,
+        "focus": "focus-dismissal-outside",
+        "requests": [
+          true,
+          false
+        ]
+      }
+    },
+    "tooltip-hovered-anchor-blur": {
+      "opened": {
+        "visible": true,
+        "shared": false,
+        "focus": "focus-dismissal-anchor",
+        "requests": [
+          true
+        ]
+      },
+      "hovered": {
+        "visible": true,
+        "shared": false,
+        "focus": "focus-dismissal-anchor",
+        "requests": [
+          true
+        ]
+      },
+      "dismissed": {
+        "visible": false,
+        "shared": false,
+        "focus": "focus-dismissal-outside",
+        "requests": [
+          true,
+          false
+        ]
+      }
+    },
+    "tooltip-focused-anchor-leave": {
+      "opened": {
+        "visible": true,
+        "shared": false,
+        "focus": "focus-dismissal-anchor",
+        "requests": [
+          true
+        ]
+      },
+      "hovered": {
+        "visible": true,
+        "shared": false,
+        "focus": "focus-dismissal-anchor",
+        "requests": [
+          true
+        ]
+      },
+      "dismissed": {
+        "visible": false,
+        "shared": false,
+        "focus": "focus-dismissal-anchor",
+        "requests": [
+          true,
+          false
+        ]
+      }
+    },
+    "tooltip-hover-focus-touch": {
+      "touched": {
+        "visible": true,
+        "shared": false,
+        "focus": "",
+        "requests": [
+          true
+        ]
+      },
+      "touchedAgain": {
+        "visible": false,
+        "shared": false,
+        "focus": "",
+        "requests": [
+          true,
+          false
+        ]
+      }
+    },
+    "popconfirm-hover-focus-touch": {
+      "touched": {
+        "visible": true,
+        "shared": false,
+        "focus": "",
+        "requests": [
+          true
+        ]
+      },
+      "touchedAgain": {
+        "visible": false,
+        "shared": false,
+        "focus": "",
+        "requests": [
+          true,
+          false
+        ]
+      }
     }
   }
 }
