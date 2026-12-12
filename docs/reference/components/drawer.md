@@ -361,19 +361,23 @@ its siblings available for the union. The reference box is resolved at
 each link, including nested CSS basic shapes with an SVG fill box. Edits to
 an SVG definition update the mask and panel while the same modal stays open.
 
-For a circle, ellipse, or unrounded rectangle reused through SVG `<use>`, Drawer
+For a circle, ellipse, or rectangle reused through SVG `<use>`, Drawer
 measures its used bounds after the instance's CSS variables resolve. The outline
 and its reference box follow changes to the instance as well as to the
-definition. A circle's equal sides determine its radius even at a 45° rotation.
+definition. For rounded rectangles, Drawer limits each corner radius to half
+the corresponding side. An inline declaration such as `rx: var(--radius)`
+can take a pixel length from the instance even when its bounds stay fixed.
+A circle's equal sides determine its radius even at a 45° rotation.
 An ellipse or rectangle needs two independent measurements to recover both sides.
 [React measurements of SVG instances](../../../tests/reference/ant-design-drawer-svg-instance-reference.json)
 
 For resources whose outlines are opaque to the Drawer, the browser applies
 the SVG clip when an affine mapping is available. A URL requiring projected
 text outlines or geometry from an external file can still leave the Drawer
-painted outside the author's clip. Variable corner radii require the instance's
-outline in addition to its bounds. An oblique transform can also make the
-width and height of an ellipse or rectangle ambiguous.
+painted outside the author's clip. For corner radii set through stylesheet
+rules or expressions such as `calc()`, the definition's computed value can
+differ from the instance's. An oblique transform can also make the width
+and height of an ellipse or rectangle ambiguous.
 [CSS masking and clipping](https://www.w3.org/TR/css-masking-1/#clipping-paths) ·
 [React measurements](../../../tests/reference/ant-design-drawer-ancestor-clip-reference.json) ·
 [Browser comparison](../../../tests/browser/drawer/drawer-ancestor-clip.spec.ts)

@@ -50,11 +50,11 @@ const reusedWindingDefinition = '<svg width="180" height="80" viewBox="0 0 2 1" 
   + '</clipPath></defs></svg>';
 
 /** Uses the same rectangular definition with different CSS geometry on its instance. */
-function instanceRectDefinition(transform: string, translation = '') {
+function instanceRectDefinition(transform: string, translation = '', corners = '') {
   return '<svg width="180" height="80" viewBox="0 0 2 1" aria-hidden="true" '
-    + 'style="position:absolute;pointer-events:none;--rect-x:.10px;--rect-width:.40px"><defs>'
+    + 'style="position:absolute;pointer-events:none;--vertical:.24px;--corner:.16px;--rect-x:.10px;--rect-width:.40px"><defs>'
     + '<rect id="drawer-portal-shape" y=".14" height=".56" '
-    + `transform="${transform}" style="x:var(--rect-x);width:var(--rect-width)"/>`
+    + `transform="${transform}" style="x:var(--rect-x);width:var(--rect-width);${corners}"/>`
     + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox">'
     + `<use href="#drawer-portal-shape" id="drawer-portal-use" ${translation} `
     + 'style="--rect-x:.40px;--rect-width:.30px"/></clipPath></defs></svg>';
@@ -297,6 +297,28 @@ export const drawerAncestorClipCases: readonly DrawerAncestorClipCase[] = [
     svgClip: instanceRectDefinition('translate(0 0)'),
     size: 238,
     points: [[315, 233], [370, 240], [420, 243], [480, 238], [535, 245], [550, 310], [615, 265]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect-rounded',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('translate(0 0)', '', 'rx:var(--corner);ry:.24px'),
+    instanceUpdate: { '--rect-x': '.17px', '--rect-width': '.31px', '--corner': '.02px' },
+    size: 238,
+    points: [[279, 180], [421, 177], [460, 232], [480, 238], [535, 245], [580, 301], [595, 190]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect-radius',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('translate(0 0)', '', 'rx:var(--corner);ry:var(--vertical)'),
+    instanceUpdate: { '--corner': '.21px', '--vertical': '.035px' },
+    size: 238,
+    points: [[426, 183], [430, 175], [460, 232], [480, 238], [535, 245], [580, 301], [595, 190]]
   },
   {
     name: 'ancestor-svg-instance-rect-rotated',

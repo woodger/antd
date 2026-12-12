@@ -100,11 +100,18 @@ for (const expected of svgInstanceReference.cases) {
     await draft.fill('Draft through the SVG instance update');
     await draft.evaluate((node: HTMLInputElement) => node.setSelectionRange(0, 5));
     const paintPoint = sample.points[0];
-    const clippedPanel = sample.points.find((_, index) => expected.hits[index] === 'panel'
-      && expected.updatedHits[index] === 'outside');
-    if (!clippedPanel) throw new Error(`Missing a clipped Drawer panel point for ${expected.name}`);
-    const paintPoints = [paintPoint, clippedPanel];
-    expect(await sampleColors(page, paintPoints)).toEqual([backgroundPaint, panelPaint]);
+    const panelIndex = sample.points.findIndex((_, index) => {
+      const before = expected.hits[index];
+      const after = expected.updatedHits[index];
+      return (before === 'panel' && after === 'outside')
+        || (before === 'outside' && after === 'panel');
+    });
+    if (panelIndex < 0) throw new Error(`Missing a changed Drawer panel point for ${expected.name}`);
+    const initiallyVisible = expected.hits[panelIndex] === 'panel';
+    const paintPoints = [paintPoint, sample.points[panelIndex]];
+    expect(await sampleColors(page, paintPoints)).toEqual([
+      backgroundPaint, initiallyVisible ? panelPaint : backgroundPaint
+    ]);
 
     await page.mouse.click(...paintPoint);
     await expect(modal).toBeVisible();
@@ -113,7 +120,9 @@ for (const expected of svgInstanceReference.cases) {
     await page.locator('#drawer-portal-use').evaluate(updateDrawerSVGInstance, sample.instanceUpdate);
 
     await expectHits(page, sample.points, expected.updatedHits);
-    expect(await sampleColors(page, paintPoints)).toEqual([maskPaint, backgroundPaint]);
+    expect(await sampleColors(page, paintPoints)).toEqual([
+      maskPaint, initiallyVisible ? backgroundPaint : panelPaint
+    ]);
     expect(await modal.evaluate((node, old) => node === old, original)).toBe(true);
     await expect(draft).toBeFocused();
     await expect(draft).toHaveValue('Draft through the SVG instance update');

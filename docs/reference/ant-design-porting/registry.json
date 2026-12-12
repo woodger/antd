@@ -33049,7 +33049,7 @@
             "tests/reference/ant-design-drawer-svg-instance-reference.json",
             "tests/browser/drawer/drawer-ancestor-clip.spec.ts"
           ],
-          "note": "Two matching React 6.6.8 captures compare 28 points before and after a CSS variable edit in four projected SVG use profiles. The rectangle cases retain the measured x and width, including a rotated shape with an instance offset. A circle rotated 45 degrees uses its equal sides to recover the radius. A rotated, scaled ellipse uses the two independent dimensions of its bounding box. The reader keeps the used center and the shape's reference box. Chromium checks paint, outside clicks, dismissal and the same editor, draft, selection and focus through each update."
+          "note": "Two matching React 6.6.8 captures compare 42 points before and after a CSS variable edit in six projected SVG use profiles. Two rounded rectangles cover changing both dimensions and corners or only the inline radius variables at constant bounds. The rectangle cases retain the measured x and width, including a rotated shape with an instance offset. A circle rotated 45 degrees uses its equal sides to recover the radius. A rotated, scaled ellipse uses the two independent dimensions of its bounding box. The reader keeps the used center and the shape's reference box. Chromium checks paint, outside clicks, dismissal and the same editor, draft, selection and focus through each update."
         },
         {
           "id": "popup-container-svg-clip-opaque",
@@ -33061,7 +33061,7 @@
             "src/lib/dialog/dialog-ancestor-clip.dom.ts",
             "src/lib/dialog/dialog-svg-clip.dom.ts"
           ],
-          "note": "The browser resolves authored SVG clips in affine planes. Two matching captures reuse the ancestor-svg-perspective layout with a userSpaceOnUse text clip at (97, 210), font size 150px, text Drawer. The React mask excludes (234, 247), where the native mask is still hit. SVG text, external outlines, instance corner radii and dimensions that cannot be recovered from ambiguous bounds remain open under perspective."
+          "note": "The browser resolves authored SVG clips in affine planes. Two matching captures reuse the ancestor-svg-perspective layout with a userSpaceOnUse text clip at (97, 210), font size 150px, text Drawer. The React mask excludes (234, 247), where the native mask is still hit. SVG text, external outlines, instance corner radii from stylesheet rules or compound expressions and dimensions that cannot be recovered from ambiguous bounds remain open under perspective."
         },
         {
           "id": "component-theme",

@@ -4,6 +4,7 @@ import type { DialogWindow } from './dialog-clip-plane.dom';
 import { createDialogClipShapeReader } from './dialog-clip-shape.dom';
 import {
   dialogClipCorners,
+  roundedDialogClipCorners,
   sampleDialogClipContours,
   type DialogClipBox,
   type DialogClipOutline,
@@ -24,6 +25,7 @@ interface ClipGeometry {
   node: SVGGeometryElement;
   matrix: DOMMatrix;
   instanceBox?: DialogClipBox;
+  cornerRadius?: PopupPlanePoint;
   evenOdd: boolean;
   targets: readonly ClipTarget[];
 }
@@ -381,12 +383,15 @@ function readUseGeometry(
   const useOffset = new view.DOMMatrix([1, 0, 0, 1, x, y]);
   const sourceToUse = useOffset.multiply(owner.inverse()).multiply(measured);
   const instance = matrix.multiply(sourceToUse);
-  const instanceBox = readInstanceFillBox(view, use, source, sourceStyle, sourceToUse);
+  const instanceBox = readInstanceFillBox(view, use, source, sourceToUse);
+  const cornerRadius = source instanceof view.SVGRectElement && instanceBox
+    ? readInstanceRadius(source, sourceStyle, style, instanceBox, viewport) : undefined;
   const rule = instanceStyle(source, sourceStyle, parentStyle, style, 'clip-rule');
   return {
     node: source,
     matrix: instance,
     instanceBox,
+    cornerRadius,
     evenOdd: rule === 'evenodd',
     targets: [{ element: source, matrix: instance }, { element: use, matrix }]
   };
@@ -397,19 +402,12 @@ function readInstanceFillBox(
   view: DialogWindow,
   use: SVGUseElement,
   source: SVGGeometryElement,
-  sourceStyle: CSSStyleDeclaration,
   sourceToUse: DOMMatrix
 ) {
   const circular = source instanceof view.SVGCircleElement;
   const oval = circular || source instanceof view.SVGEllipseElement;
   if (!isInvertible(sourceToUse)) return;
-  if (!oval) {
-    if (!(source instanceof view.SVGRectElement)) return;
-
-    // The box cannot recover an instance's rounded corners.
-    const radii = ['rx', 'ry'].map(name => sourceStyle.getPropertyValue(name));
-    if (radii.some(value => value !== 'auto' && Number.parseFloat(value) !== 0)) return;
-  }
+  if (!oval && !(source instanceof view.SVGRectElement)) return;
 
   const bounds = use.getBBox();
   const size = recoverInstanceSize(sourceToUse, bounds, circular);
@@ -428,6 +426,35 @@ function readInstanceFillBox(
     right: center.x + width / 2,
     bottom: center.y + height / 2
   };
+}
+
+/** SVG pairs an omitted radius with the other axis before clamping each to half its side. */
+function readInstanceRadius(
+  source: SVGRectElement,
+  definition: CSSStyleDeclaration,
+  use: CSSStyleDeclaration,
+  box: DialogClipBox,
+  viewport: DialogClipBox | undefined
+) {
+  const rx = readRadius('rx', viewport && viewport.right - viewport.left);
+  const ry = readRadius('ry', viewport && viewport.bottom - viewport.top);
+  const x = Math.min(rx ?? ry ?? 0, (box.right - box.left) / 2);
+  const y = Math.min(ry ?? rx ?? 0, (box.bottom - box.top) / 2);
+  if (x > 0 && y > 0) return { x, y };
+
+  /** Bounds omit corner geometry. Direct variable references inherit from the use. */
+  function readRadius(name: 'rx' | 'ry', basis?: number) {
+    const declared = source.style.getPropertyValue(name);
+    const variable = /^var\(\s*(--[\w-]+)\s*\)$/.exec(declared)?.[1];
+    if (variable && !source.style.getPropertyValue(variable)) {
+      const value = use.getPropertyValue(variable).trim();
+      if (value === 'auto') return;
+      const length = readSVGLength(value, basis);
+      if (Number.isFinite(length)) return length;
+    }
+
+    return readSVGLength(definition.getPropertyValue(name), basis);
+  }
 }
 
 /** Recovers the sides of the fill box from its transformed axis-aligned envelope. */
@@ -509,11 +536,18 @@ function mapPoint({ a, b, c, d, e, f }: DOMMatrix, { x, y }: PopupPlanePoint) {
 }
 
 /** Retains exact polygon vertices and samples native curves and compound paths. */
-function readContours(view: DialogWindow, { node, matrix, instanceBox }: ClipGeometry) {
+function readContours(view: DialogWindow, shape: ClipGeometry) {
+  const { node, matrix, instanceBox } = shape;
   const transform = (point: PopupPlanePoint) => mapPoint(matrix, point);
   if (instanceBox) {
     if (instanceBox.right <= instanceBox.left || instanceBox.bottom <= instanceBox.top) return [];
-    if (node instanceof view.SVGRectElement) return [dialogClipCorners(instanceBox).map(transform)];
+    if (node instanceof view.SVGRectElement) {
+      const radius = shape.cornerRadius;
+      const points = radius
+        ? roundedDialogClipCorners(instanceBox, [radius, radius, radius, radius])
+        : dialogClipCorners(instanceBox);
+      return [points.map(transform)];
+    }
 
     return readInstanceOval(instanceBox, matrix);
   }
