@@ -440,19 +440,21 @@ export function verifyTagCloseHandlePoint(
   };
   // Keep element nodes separate from text and compiler markers.
   const elements = (node: TagCloseHandleDOMNode) => node.childNodes.filter(child => child.type === 1).map(childShape);
-  // Collect the character content of the recorded child nodes.
+  // Account for consecutive comment or empty text nodes in the expected DOM.
   const chars = (count: number, node: typeof comment | typeof empty) => Array.from(
     { length: count },
     () => node
   );
-  // Escape literal text before embedding it in the matcher.
+  // Escape text as HTML before comparing it with serialized tag content.
   const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll(
     '>',
     '&gt;'
   );
   for (const [index, node] of s.entries()) {
-    // Select the current entry from the handle trace.
-    const current = a[index], classes = attr(node, 'class')?.split(/\s+/) ?? [], has = (name: string) => classes.includes(name);
+    const current = a[index];
+    const classes = attr(node, 'class')?.split(/\s+/) ?? [];
+    // Match complete tokens when choosing the expected element for this slot.
+    const has = (name: string) => classes.includes(name);
     const expectedTag = has('ant-select-suffix') ? 'SPAN' : node.tag;
     assert.equal(current.tag, expectedTag);
     let expected = node.attributes;
