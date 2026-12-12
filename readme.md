@@ -55,6 +55,23 @@ import '@woodger/antd/styles.css';
 </ConfigProvider>
 ```
 
+## Smaller bundles
+
+For the example above, replace the component import with these two imports.
+
+```ts
+import { Button, ConfigProvider, Input, Select } from '@woodger/antd/standalone';
+import '@woodger/antd/styles/controls.css';
+```
+
+The standalone entry exports individual components. Import `InputPassword`
+directly when you need it. Use the main entry for compound APIs such as
+`Input.Password` and `ConfigProvider.config`.
+
+The standalone provider leaves stylesheet selection to the application.
+Use `@woodger/antd/styles/grid.css` for `Row` and `Col`. You can load both
+stylesheets together. For the full component set, keep the default imports.
+
 ## Documentation
 
 ### Using the library

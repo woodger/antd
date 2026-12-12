@@ -85,7 +85,6 @@
   import type { AntDesignLocale } from '../locale.types';
   import { resolveProviderLocale } from './locale.engine';
   import { registerModalLocale } from '../modal/modal-locale.dom';
-  import '../styles.css';
 
   /** Provides inherited theme, locale, and component settings to the Svelte subtree. */
   export interface ConfigProviderProps {

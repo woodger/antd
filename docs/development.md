@@ -43,6 +43,20 @@ JavaScript modules, `.d.ts` declarations, CSS, and licenses for vendored code in
 `--tsgo` mode resolves some package self-references incorrectly in this setup. The standard
 check keeps the same strict settings and covers the same files.
 
+### Consumer bundle sizes
+
+The package suite builds the README quick start with Vite in production mode, once with
+the default entry and once with standalone controls. It checks the total sizes of minified JavaScript
+and CSS across all chunks, both before and after gzip compression. It also checks that unused Input
+variants and Grid styles stay out of the standalone controls build.
+
+```sh
+npm run cli -- test package -- --maxWorkers=1 tests/package/bundle
+```
+
+The [size budgets](../tests/package/bundle/consumer.test.ts) apply to this example with
+the repository's toolchain. Applications using other components will have different sizes.
+
 ### Browser checks
 
 The component browser tests live in `tests/browser`, and the SSR tests for the built public

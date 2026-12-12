@@ -1,0 +1,11 @@
+@import '../vendor/grid.css';
+@import '../theme.css';
+
+/* Grid also works without a provider. Leave user tokens and theme overrides in control. */
+:where(:root, .ant-svelte-theme) {
+  --ant-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --ant-font-size: 14px;
+  --ant-line-height: 1.5714285714285714;
+  --ant-color-text: rgba(0, 0, 0, 0.88);
+}

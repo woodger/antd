@@ -27,9 +27,21 @@
       "types": "./dist/index.d.ts",
       "svelte": "./dist/index.js"
     },
+    "./standalone": {
+      "types": "./dist/standalone.d.ts",
+      "svelte": "./dist/standalone.js"
+    },
     "./locale/*": {
       "types": "./dist/locale/*.d.ts",
       "default": "./dist/locale/*.js"
+    },
+    "./styles/controls.css": {
+      "types": "./dist/styles/controls.css.d.ts",
+      "default": "./dist/styles/controls.css"
+    },
+    "./styles/grid.css": {
+      "types": "./dist/styles/grid.css.d.ts",
+      "default": "./dist/styles/grid.css"
     },
     "./styles.css": {
       "types": "./dist/styles.css.d.ts",

@@ -25,7 +25,11 @@ Package checks in `tests/package` and browser specs in `tests/browser` also foll
 and subsystem boundaries. The browser Vite test app uses `tests/browser/fixtures` as its root.
 
 `package.json` declares the root entry point for components and types, the `locale/*` dictionaries,
-and `styles.css`. The porting registry lives in this repository for CLI commands and checks.
+and `styles.css`. The root ConfigProvider and the static Modal holder import the full stylesheet.
+The optional [standalone entry](../../src/lib/standalone.ts) exports individual controls and
+Grid components without attaching their sibling components or importing the full stylesheet.
+Consumers select `styles/controls.css`, `styles/grid.css`, or both.
+The porting registry lives in this repository for CLI commands and checks.
 Library components are independent of SvelteKit APIs, application routes, and application models.
 
 Tabs follows upstream's split between Tabs and TabNavList. `Tabs.svelte` owns selection and panels,
