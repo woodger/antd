@@ -1,4 +1,4 @@
-import template from '../vendor/grid-responsive.css.js';
+import getTemplate from '../vendor/grid-responsive.css.js';
 import { getGridMediaCss, getGridMediaScope } from './grid-style.engine';
 import { hashTokenString } from '../theme/theme-hash.engine';
 import type { AliasToken } from '../theme/theme-token.types';
@@ -24,7 +24,7 @@ export function getGridColPrefixCss(prefix: string, rootPrefix: string, token: A
   const media = getGridMediaCss(token);
   const css = media
     ? media.replaceAll(getGridMediaScope(token)!, scope)
-    : template.replaceAll('__ANT_GRID_MEDIA_SCOPE__', scope);
+    : getTemplate().replaceAll('__ANT_GRID_MEDIA_SCOPE__', scope);
   const namespace = rootPrefix.replace(/\./g, '');
 
   return css.replace(

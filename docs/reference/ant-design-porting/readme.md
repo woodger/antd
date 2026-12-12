@@ -755,6 +755,11 @@ format="module" outputs an ES module at vendor/*.css.js whose default export
 contains the same CSS. The library can use CSS at runtime without Vite-specific
 imports and keep the hash, selector, and keyframe checks and --check and --write.
 
+Recipes with `format="template"` export a function that restores the same CSS on
+first use. Repeated fragments share a dictionary. Grid reuses the xs column rules
+for larger breakpoints after checking each media block against the pinned source.
+Only the original CSS string is cached. Each instance applies its own prefixes and tokens.
+
 Without --check or --write, stdout receives a CSS or module preview. An all
 preview is combined CSS, including CSS from module recipes. The --check
 option compares output with the current vendor file. The --write option

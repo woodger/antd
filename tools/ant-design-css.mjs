@@ -16,7 +16,7 @@ function readLocalArchive(path) {
 
 // Prepares one recipe result and verifies its path and pinned archive metadata.
 function prepareCssOutput(css, recipe, upstream, root) {
-  const extension = recipe.format === 'module' ? '.css.js' : '.css';
+  const extension = ['module', 'template'].includes(recipe.format) ? '.css.js' : '.css';
   if (!recipe.output.startsWith('src/lib/vendor/') || !recipe.output.endsWith(extension)) {
     throw new Error('CSS output must stay in the component vendor directory');
   }

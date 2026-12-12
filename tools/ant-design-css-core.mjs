@@ -2,6 +2,7 @@
 // their original form except for explicit replacements.
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
+import { templateModule } from './ant-design-css-template.mjs';
 
 // Verifies the original bytes before unpacking and writing derived files.
 export function verifyArchive(bytes, expected) {
@@ -197,8 +198,8 @@ function applyReplacements(text, replacements) {
 
 // Validates a recipe and returns CSS or a module containing the same CSS, along with rule counts.
 export function extractCss(css, recipe) {
-  if (recipe.format !== undefined && !['css', 'module'].includes(recipe.format)) {
-    throw new Error('CSS recipe format must be css or module');
+  if (recipe.format !== undefined && !['css', 'module', 'template'].includes(recipe.format)) {
+    throw new Error('CSS recipe format must be css, module or template');
   }
   if (recipe.scope !== undefined
     && (typeof recipe.scope !== 'string' || !recipe.scope.trim() || /[{};]/.test(recipe.scope))) {
@@ -278,11 +279,17 @@ export function extractCss(css, recipe) {
   const content = recipe.scope
     ? `@scope ${recipe.scope}{\n${rules.join('\n')}\n}` : rules.join('\n');
   const stylesheet = `${recipe.header}\n${content}\n`;
+  let output = stylesheet;
+  if (recipe.format === 'module') {
+    output = `${recipe.header}\n/** @type {string} */\nconst css = ${JSON.stringify(stylesheet)};\nexport default css;\n`;
+  }
+  else if (recipe.format === 'template') {
+    output = templateModule(recipe, stylesheet);
+  }
+
   return {
     stylesheet,
-    content: recipe.format === 'module'
-      ? `${recipe.header}\n/** @type {string} */\nconst css = ${JSON.stringify(stylesheet)};\nexport default css;\n`
-      : stylesheet,
+    content: output,
     rules: count,
     keyframes: [...foundKeyframes]
   };

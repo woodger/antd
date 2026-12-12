@@ -1,10 +1,10 @@
-import template from '../vendor/select-prefix.css.js';
+import getTemplate from '../vendor/select-prefix.css.js';
 import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 
 // Only the rules that use the icon class need the additional namespace scope.
 const iconRulePattern = /[^{}]*\.anticon(?![-\w])[^{}]*\{[^{}]*\}/g;
-const iconRules = template.match(iconRulePattern)?.join('') ?? '';
-const componentRules = template.replace(iconRulePattern, '');
+let iconRules: string | undefined;
+let componentRules: string | undefined;
 
 /** Select owners classes, private variables and nested Input/Typography namespaces are independent. */
 export function getSelectPrefixCss(prefix: string, rootPrefix: string, iconPrefix = defaultIconPrefix) {
@@ -57,6 +57,7 @@ export function getSelectPrefixCss(prefix: string, rootPrefix: string, iconPrefi
     );
   }
 
+  iconRules ??= getTemplate().match(iconRulePattern)?.join('') ?? '';
   const iconCss = renderRules(iconRules, `:where(${owner}${iconMarker})`);
   if (standardComponent) {
     return iconCss.replace(/<\/style/gi, '<\\/style');
@@ -69,5 +70,6 @@ export function getSelectPrefixCss(prefix: string, rootPrefix: string, iconPrefi
     + `.${prefix}-compact-item${scope}:focus-within:not(:hover){z-index:3;}`
     + `.${prefix}-compact-item.${prefix}-disabled${scope}{z-index:0;}`;
 
+  componentRules ??= getTemplate().replace(iconRulePattern, '');
   return (renderRules(componentRules, scope) + iconCss + native).replace(/<\/style/gi, '<\\/style');
 }

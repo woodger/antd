@@ -549,7 +549,7 @@
     ],
     "keyframes": [],
     "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Grid Col: полный scoped шаблон для пользовательских global media thresholds.\n * Сохранены media scopes 576/768/992/1200/1600/1920px; исключены чужие интеграции.\n * Маркер __ANT_GRID_MEDIA_SCOPE__ и шесть min-width заменяются grid-style.engine.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
-    "format": "module"
+    "format": "template"
   },
   {
     "id": "layout",
@@ -744,7 +744,7 @@
         "replacement": "var(--ant-color-border-disabled,var(--ant-color-border))"
       }
     ],
-    "format": "module"
+    "format": "template"
   },
   {
     "id": "breadcrumb",
@@ -2194,7 +2194,7 @@
   {
     "id": "input-prefix",
     "output": "src/lib/vendor/input-prefix.css.js",
-    "format": "module",
+    "format": "template",
     "expectedRules": 142,
     "include": [
       "^(?:textarea|\\.css-var-_R_0_)?\\.ant-input(?![\\w])"
@@ -3460,7 +3460,7 @@
     ],
     "keyframes": [],
     "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Select prefix template: single/multiple/tags, variants, options и compact.\n * Owner selectors и private variable namespace независимы от canonical tokens.\n * Motion selectors исключены; hover:none at-rule сохраняется.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
-    "format": "module"
+    "format": "template"
   },
   {
     "id": "tree-select-prefix",
@@ -3561,7 +3561,7 @@
   {
     "id": "tree-select-popup-motion-prefix",
     "output": "src/lib/vendor/tree-select-popup-motion.css.js",
-    "format": "module",
+    "format": "template",
     "expectedRules": 110,
     "include": [
       "^\\.ant-(?:slide|move)-(?:up|down)(?![\\w])",

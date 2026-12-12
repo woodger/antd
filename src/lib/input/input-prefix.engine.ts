@@ -1,4 +1,4 @@
-import template from '../vendor/input-prefix.css.js';
+import getTemplate from '../vendor/input-prefix.css.js';
 
 /** Input/TextArea share basic prefix; token variables and semantic styles saved. */
 export function getInputPrefixCss(prefix: string) {
@@ -13,7 +13,7 @@ export function getInputPrefixCss(prefix: string) {
     '-textarea-suffix'
   ]);
 
-  return template.replace(
+  return getTemplate().replace(
     /\.ant-input([-\w]*)|"ant-input"|" ant-input"/g,
     (match, suffix: string | undefined) => {
       if (suffix !== undefined) {

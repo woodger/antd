@@ -1,5 +1,5 @@
 // Produces an CSS Grid for modified breakpoint. Scope is only associated with screen sizes.
-import template from '../vendor/grid-responsive.css.js';
+import getTemplate from '../vendor/grid-responsive.css.js';
 import { hashTokenString } from '../theme/theme-hash.engine';
 import type { AliasToken } from '../theme/theme-token.types';
 
@@ -26,7 +26,7 @@ export function getGridMediaCss(token: GridMediaTokens): string | undefined {
     return undefined;
   }
 
-  return template.replace(/__ANT_GRID_MEDIA_SCOPE__/g, scope).replace(
+  return getTemplate().replace(/__ANT_GRID_MEDIA_SCOPE__/g, scope).replace(
     /@media \(min-width: (576|768|992|1200|1600|1920)px\)/g,
     (_, size: string) => {
       const index = defaults.indexOf(Number(size) as typeof defaults[number]);
