@@ -4,6 +4,8 @@ import type { CloseButtonAria } from '../close-button-attributes';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 
+export type TagType = typeof import('./Tag.svelte').default;
+
 export type TagPresetColor =
   'blue'
   | 'purple'

@@ -1,0 +1,6 @@
+/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+.ant-mentions .ant-mentions-suffix .ant-form-item-feedback-icon {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}

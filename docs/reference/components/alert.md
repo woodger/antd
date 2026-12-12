@@ -120,7 +120,7 @@ while the animated node is still connected. With provider motion disabled,
 its close reports only `onClose`. Svelte reports completion after removal in
 both cases. [Motion comparison](../../../tests/reference/ant-design-feedback-motion-setting-reference.json)
 
-`Alert.ErrorBoundary` renders healthy children without a wrapper. An
+`AlertErrorBoundary` renders healthy children without a wrapper. An
 error in child rendering or a synchronous effect replaces them with an
 `Alert type=error`. The title uses `title ?? Error.toString()`. The
 description uses `description ?? Error.stack` inside a `pre` with

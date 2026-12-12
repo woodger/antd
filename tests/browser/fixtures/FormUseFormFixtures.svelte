@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Form, Input } from '@woodger/antd';
+  import { Form, Input, FormItem } from '@woodger/antd';
 
   type Values = { name: string; };
   let { firstSeed = 'First seed' }: { firstSeed?: string; } = $props();
@@ -31,7 +31,7 @@
     initialValues={{ name: firstSeed }}
     onFinish={values => { submitted = values.name; }}
   >
-    <Form.Item name="name" label="First name">
+    <FormItem name="name" label="First name">
       {#snippet control(editor)}
         <Input
           {...editor.props}
@@ -39,10 +39,10 @@
           onChange={event => editor.emit('onChange', event)}
         />
       {/snippet}
-    </Form.Item>
+    </FormItem>
   </Form>
   <Form form={second} initialValues={{ name: 'Second seed' }}>
-    <Form.Item name="name" label="Second name">
+    <FormItem name="name" label="Second name">
       {#snippet control(editor)}
         <Input
           {...editor.props}
@@ -50,7 +50,7 @@
           onChange={event => editor.emit('onChange', event)}
         />
       {/snippet}
-    </Form.Item>
+    </FormItem>
   </Form>
 
   <button type="button" onclick={() => alias.setFieldValue('name', 'Shared edit')}>

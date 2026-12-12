@@ -2,7 +2,8 @@
   import dayjs, { type Dayjs } from 'dayjs';
   import { flushSync, untrack } from 'svelte';
   import {
-    ConfigProvider, DatePicker, RangePicker, TimePicker, TimeRangePicker, Form, createForm, enUS
+    ConfigProvider, DatePicker, RangePicker, TimePicker, TimeRangePicker, Form, createForm, enUS,
+    FormItem
   } from '@woodger/antd';
   import {
     pickerDisabledFocusSettings, type PickerDisabledFocusProfile
@@ -101,9 +102,9 @@
 <ConfigProvider {theme} locale={enUS} componentDisabled={providerDisabled}>
   {#if profile.form}
     <Form {form}>
-      <Form.Item name={range ? 'pair' : 'single'} validateTrigger="onBlur" rules={[{ validator: validateBlur }]}>
+      <FormItem name={range ? 'pair' : 'single'} validateTrigger="onBlur" rules={[{ validator: validateBlur }]}>
         {@render control()}
-      </Form.Item>
+      </FormItem>
     </Form>
   {:else}
     {@render control()}

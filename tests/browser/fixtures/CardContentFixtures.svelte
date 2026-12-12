@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Card, ConfigProvider, type CardContent } from '@woodger/antd';
+  import { Card, ConfigProvider, CardMeta, CardGrid, type CardContent } from '@woodger/antd';
   import reference from './ant-design-card-content-reference.json' with { type: 'json' };
 
   let { id }: { id: string; } = $props();
@@ -44,10 +44,10 @@
 {#snippet choice()}<i>Beta</i>{/snippet}
 {#snippet cell()}<i>cell</i>{/snippet}
 {#snippet meta()}
-  <Card.Meta avatar={[badge, ' ', 0]} title={[name, [null, ' ', 0]]} description={[false, 'Details ', 0]} />
+  <CardMeta avatar={[badge, ' ', 0]} title={[name, [null, ' ', 0]]} description={[false, 'Details ', 0]} />
 {/snippet}
 {#snippet grid()}
-  <Card.Grid data-card-grid-value children={['Grid ', [false, cell, ' ', 0]]} />
+  <CardGrid data-card-grid-value children={['Grid ', [false, cell, ' ', 0]]} />
 {/snippet}
 
 <button id="probe-update" type="button" onclick={() => { phase += 1; }}>Change card</button>

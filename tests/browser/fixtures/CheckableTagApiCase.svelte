@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Tag } from '@woodger/antd';
+  import { CheckableTag } from '@woodger/antd';
   import type { CheckableTagApiCase } from './checkable-tag-api-presets';
 
   let { sample, aliases = false, direction }: {
@@ -35,7 +35,7 @@
 <form onsubmit={event => event.preventDefault()}>
   <button type="button">Before API tag</button>
   {#if mounted}
-    <Tag.CheckableTag
+    <CheckableTag
       {checked}
       disabled={sample.disabled}
       onChange={handleChange}
@@ -50,7 +50,7 @@
       aria-label="API tag"
       class="api-checkable"
       style="letter-spacing:1px"
-    >API content</Tag.CheckableTag>
+    >API content</CheckableTag>
   {/if}
   <button type="button">After API tag</button>
 </form>

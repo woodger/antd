@@ -22,7 +22,7 @@ export interface BadgeRibbonConfig {
   styles?: BadgeRibbonSemantic<CSSStyle>;
 }
 
-/** Badge.Ribbon 6.6.8. start and end follow text direction. */
+/** BadgeRibbon 6.6.8. start and end follow text direction. */
 export interface BadgeRibbonProps extends BadgeRibbonConfig {
   text?: BadgeRibbonContent;
   children?: BadgeRibbonContent;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Popconfirm, Tooltip } from '@woodger/antd';
+  import { ConfigProvider, Popconfirm, TooltipUniqueProvider } from '@woodger/antd';
 
   type Profile = 'default' | 'custom' | 'shared';
   type Click = {
@@ -87,10 +87,10 @@
   <ConfigProvider theme={{ token: { motion: false } }}>
     <div class="triggers">
       {#if profile === 'shared'}
-        <Tooltip.UniqueProvider>
+        <TooltipUniqueProvider>
           {@render confirmation()}
           {@render confirmation(true)}
-        </Tooltip.UniqueProvider>
+        </TooltipUniqueProvider>
       {:else}
         {@render confirmation()}
       {/if}

@@ -1,0 +1,8 @@
+@import '../vendor/antd/progress.css';
+@import '../vendor/progress.css';
+
+.ant-progress-css-var {
+  --ant-progress-circle-text-color: var(--ant-color-text);
+  --ant-progress-default-color: var(--ant-color-info);
+  --ant-progress-remaining-color: var(--ant-color-fill-secondary);
+}

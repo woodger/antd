@@ -1,6 +1,8 @@
 <script lang="ts">
-  import { Cascader, ConfigProvider, type CascaderContent, type CascaderOption, type CascaderPath }
-    from '@woodger/antd';
+  import {
+    Cascader, ConfigProvider, CascaderPanel, type CascaderContent, type CascaderOption,
+    type CascaderPath
+  } from '@woodger/antd';
   import type { Snippet } from 'svelte';
 
   type Path = CascaderPath<string | number>;
@@ -105,7 +107,7 @@
   <form id="probe-form" onsubmit={event => event.preventDefault()}>
     <button type="button" id="probe-rename" onclick={() => { phase = 1; }}>Rename region</button>
     {#if mode === 'panel'}
-      <Cascader.Panel {...common} value={single} />
+      <CascaderPanel {...common} value={single} />
     {:else if mode === 'multiple'}
       <Cascader {...common} {...trigger} multiple value={multiple} maxTagCount={1}
         maxTagPlaceholder={icon('More', rest)} removeIcon={icon('Remove', remove)}

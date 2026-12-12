@@ -7,6 +7,31 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.0]
+
+### Breaking changes
+
+- Replace `DatePicker.generatePicker(adapter)` with `generatePicker(adapter)` imported from
+  `@woodger/antd`. The returned family keeps its adapter-bound components.
+- Supply Table controls through `components`. Use `pagination: Pagination` to paginate rows,
+  `filter: TableFilter` for column filter panels and `selectionMenu: TableSelectionMenu` for
+  row selection commands. Without a pager, Table shows all matching rows.
+  [Table migration](docs/reference/components/table.md#optional-controls)
+- Import component variants directly from `@woodger/antd`. Replace `Input.Password`
+  with `InputPassword`, `Form.Item` with `FormItem`, and `Form.Item.useStatus()`
+  with `FormItem.useStatus()`. Unused variants can now drop out of a production build.
+  [Migration table](docs/reference/components/readme.md#migrating-from-01x)
+
+### Changed
+
+- Load styles automatically when importing components from `@woodger/antd`, including
+  without `ConfigProvider`. Production builds can omit styles for unused components.
+- Keep the shared stylesheet out of utility-only builds. Component styles and theme
+  overrides follow the views that use them. The explicit `styles.css` import still
+  includes all components.
+- Generate the repeated Grid column rules from the smallest breakpoint when custom
+  breakpoints or prefixes require them.
+
 ## [0.1.8]
 
 ### Added

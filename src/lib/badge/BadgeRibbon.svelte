@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/badge-ribbon.css';
   // Places the ribbon over its content. The center, indicator, and corner slots receive their own
   // style layers.
   import { untrack } from 'svelte';

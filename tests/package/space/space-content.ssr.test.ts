@@ -1,4 +1,6 @@
-import { Space, type SpaceCompactProps, type SpaceContent, type SpaceProps } from '@woodger/antd';
+import {
+  Space, SpaceCompact, type SpaceCompactProps, type SpaceContent, type SpaceProps
+} from '@woodger/antd';
 import { render } from 'svelte/server';
 import { expect, expectTypeOf, it } from 'vitest';
 import Fixture from '../../browser/fixtures/SpaceContentFixtures.svelte';
@@ -25,7 +27,7 @@ it('gives an explicitly empty item list precedence over authored children', () =
   const children = [['Fallback ', 0]] as const;
 
   const space = render(Space, { props: { items: [[], []], children } });
-  const compact = render(Space.Compact, { props: { items: [], children } });
+  const compact = render(SpaceCompact, { props: { items: [], children } });
 
   expect(space.body).not.toContain('ant-space');
   expect(compact.body).not.toContain('ant-space-compact');
@@ -34,7 +36,7 @@ it('gives an explicitly empty item list precedence over authored children', () =
 });
 
 it('flattens Compact children while retaining numeric text', () => {
-  const { body } = render(Space.Compact, { props: { children: [null, [false, 0], 'Text'] } });
+  const { body } = render(SpaceCompact, { props: { children: [null, [false, 0], 'Text'] } });
 
   expect(body.replace(/<!--.*?-->/g, '')).toMatch(/0Text\s*<\/div>/);
 });

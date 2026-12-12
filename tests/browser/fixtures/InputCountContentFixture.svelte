@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Input, Mentions } from '@woodger/antd';
+  import { Input, Mentions, TextArea } from '@woodger/antd';
   import type { InputCountConfig, InputCountFormatter, InputCountInfo } from '@woodger/antd';
 
   let edits = $state<string[]>([]);
@@ -17,7 +17,7 @@
   <Input aria-label="Input with composed count" name="input" defaultValue="😀x"
     maxLength={12} {classNames} showCount={{ formatter: format }}
     onChange={event => edits.push(`input:${event.target.value}`)} />
-  <Input.TextArea aria-label="TextArea with composed count" name="area" defaultValue="😀x"
+  <TextArea aria-label="TextArea with composed count" name="area" defaultValue="😀x"
     maxLength={12} {classNames} showCount={{ formatter: () => 'Fallback count' }} {count}
     onChange={event => edits.push(`area:${event.target.value}`)} />
   <Mentions aria-label="Mentions with composed count" name="mentions" defaultValue="😀z"

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
   import {
-    ConfigProvider, Table, enUS, type TableChange, type TableColumn, type TablePaginationConfig
+    ConfigProvider, Table, Pagination, TableFilter, enUS, type TableChange, type TableColumn,
+    type TablePaginationConfig
   } from '@woodger/antd';
 
   interface Row {
@@ -126,7 +127,8 @@
   </select>
   <ConfigProvider {theme} locale={enUS}>
     {#if mounted}
-      <Table {columns} dataSource={rows} {pagination} onChange={handleChange}
+      <Table components={{ pagination: Pagination, filter: TableFilter }}
+        {columns} dataSource={rows} {pagination} onChange={handleChange}
         bind:current={() => current, acceptPage} bind:pageSize={() => pageSize, acceptSize} />
     {/if}
   </ConfigProvider>

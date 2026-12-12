@@ -1,4 +1,6 @@
 <script lang="ts" generics="Row extends object">
+  import '../style/base.css';
+  import './table.css';
   // Coordinates data, selection, and expansion. Headers, body, and summaries share a column grid.
   // The virtual window limits only body rows.
   import { onDestroy, untrack, type Snippet } from 'svelte';
@@ -74,11 +76,8 @@
     TableSortOrder
   } from './table.types';
   import Icon from '../icon/Icon.svelte';
-  import Pagination from '../pagination/Pagination.svelte';
-  import TableFilter from './TableFilter.svelte';
   import TableSortButton from './TableSortButton.svelte';
   import TableSelectionControl from './TableSelectionControl.svelte';
-  import TableSelectionMenu from './TableSelectionMenu.svelte';
   import TableStickyScrollbar from './TableStickyScrollbar.svelte';
   import Spin from '../spin/Spin.svelte';
   import Empty from '../empty/Empty.svelte';
@@ -214,7 +213,12 @@
     }
     return localSorts;
   });
-  const pagerOptions = $derived(pagination || undefined);
+  // Keep data and control state on the table when the owner swaps a view.
+  // Without a pager every matching row must remain reachable.
+  const Pager = $derived(pagination === false ? undefined : components?.pagination);
+  const Filter = $derived(components?.filter);
+  const SelectionMenu = $derived(components?.selectionMenu);
+  const pagerOptions = $derived(Pager && pagination ? pagination : undefined);
   // Keeps the local query separate from props, including the pager placement object.
   let localPage = $state.raw(untrack(() => ({
     current: defaultCurrent ?? pagerOptions?.defaultCurrent ?? 1,
@@ -267,10 +271,10 @@
   ));
   const paging = $derived(getPaginationState(pagingTotal, requestedCurrent, requestedPageSize));
   const pagerPlacements = $derived(
-    pagination !== false && paging.total > 0 ? getTablePagerPlacements(pagerOptions?.placement) : {}
+    Pager && paging.total > 0 ? getTablePagerPlacements(pagerOptions?.placement) : {}
   );
   const pageRows = $derived(
-    getTablePageRows(tableData.rows, paging, pagination !== false, mode)
+    getTablePageRows(tableData.rows, paging, Boolean(Pager), mode)
   );
   let panelData = $derived(pageRows.map(row => row.record));
   const summaryRender = $derived(typeof summary === 'function' ? summary : summary?.render);
@@ -350,6 +354,7 @@
     records: () => tableData.allRows
   });
   const selectedKeys = $derived(selection.checked);
+  const selectionCommands = $derived(SelectionMenu ? selection.commands : undefined);
   // An explicit column width overrides both the token and the previous unthemed size.
   const selectionWidth = $derived(selectionOptions?.columnWidth ?? (designTheme.enabled
     ? designTheme.state.token.Table?.selectionColumnWidth : 48));
@@ -1672,7 +1677,7 @@
   {@const tooltip = column.showSorterTooltip === undefined
     ? showSorterTooltip : column.showSorterTooltip}
   {@const filterOptions = getTableFilterOptions(column, mode)}
-  {@const hasColumnFilter = Boolean(filterOptions || column.filterDropdown)}
+  {@const hasColumnFilter = Boolean(Filter && (filterOptions || column.filterDropdown))}
   {#if props.colSpan !== 0 && props.rowSpan !== 0}
     {@const title = resolveHeadingTitle(column.title)}
     {@const titleText = typeof title.value === 'string' || typeof title.value === 'number'
@@ -1735,12 +1740,12 @@
         {:else if title.separate}
           <div id={titleId} class={`${prefix}-column-title`}>{@render renderTitle()}</div>
         {:else}<span class={column.ellipsis ? `${prefix}-column-title` : undefined}>{titleText ?? ''}</span>{/if}
-        {#if hasColumnFilter}
+        {#if Filter && hasColumnFilter}
           {@const value = Object.hasOwn(tableData.filters, column.key)
             ? tableData.filters[column.key] : []}
           {@const resetValues = column.filterResetToDefaultFilteredValue
             ? column.defaultFilteredValue : undefined}
-          <TableFilter
+          <Filter
             prefixCls={prefix}
             {dropdownPrefix}
             {rootClassName}
@@ -1895,11 +1900,10 @@
   {:else if title}
     <RenderContent value={title} />
   {:else if !selection.hideHeader}
-    {@const commands = selection.commands}
-    {#if commands}
+    {#if SelectionMenu && selectionCommands}
       <div class={`${prefix}-selection`}>
         {@render selectPageControl()}
-        <TableSelectionMenu {prefix} {commands} {strings} {getPopupContainer}
+        <SelectionMenu {prefix} commands={selectionCommands} {strings} {getPopupContainer}
           disabled={resolvedDisabled} onCommand={selection.runCommand} />
       </div>
     {:else}
@@ -1938,7 +1942,7 @@
   {@render headCell(attributes, contents)}
 {/snippet}
 
-{#snippet tablePager(alignment: TablePagerAlignment)}
+{#snippet tablePager(Pagination: NonNullable<typeof Pager>, alignment: TablePagerAlignment)}
   <Pagination
     {...pagerOptions}
     {...pagerSemantics}
@@ -1961,8 +1965,8 @@
         {@const width = widths ? cssSize(widths[columnIndex]) : columnWidth(columnIndex)}
         {#if leaf.service === 'selection'}
           <col class={[
-            (designTheme.enabled || selection.commands) && `${prefix}-selection-col`,
-            selection.commands && `${prefix}-selection-col-with-dropdown`
+            (designTheme.enabled || selectionCommands) && `${prefix}-selection-col`,
+            selectionCommands && `${prefix}-selection-col-with-dropdown`
           ]} style:width={width} />
         {:else if leaf.service === 'expand'}
           <col class={designTheme.enabled ? `${prefix}-expand-icon-col` : undefined}
@@ -2290,7 +2294,7 @@
 {/snippet}
 
 {#snippet tableContent()}
-  {#if pagerPlacements.top}{@render tablePager(pagerPlacements.top)}{/if}
+  {#if Pager && pagerPlacements.top}{@render tablePager(Pager, pagerPlacements.top)}{/if}
   <div {...ownerAttributes} id={ownerId} data-ant-table-part="table" data-ant-table-prefix={prefix}
     data-ant-table-root-prefix={rootPrefix} data-ant-table-size={resolvedSize} class={[
       `${prefix}`,
@@ -2373,7 +2377,7 @@
       {:else}<RenderContent value={footer.render(panelData)} />{/if}
     </div>{/if}
   </div>
-  {#if pagerPlacements.bottom}{@render tablePager(pagerPlacements.bottom)}{/if}
+  {#if Pager && pagerPlacements.bottom}{@render tablePager(Pager, pagerPlacements.bottom)}{/if}
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`table-prefix:${prefix}:${rootPrefix}`} />{/if}<div bind:this={nativeElement} data-ant-table-part="wrapper" data-ant-table-prefix={prefix} data-ant-table-root-prefix={rootPrefix} class={[

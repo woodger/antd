@@ -1,5 +1,5 @@
 // Initializes the grid presence flag and observes changes to direct children. Detects direct
-// Card.Grid nodes in the body to select the Card layout. Observation is limited to the first level.
+// CardGrid nodes in the body to select the Card layout. Observation is limited to the first level.
 export function connectCardGrid(
   body: HTMLElement,
   update: (containsGrid: boolean) => void

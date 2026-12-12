@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './form.css';
   import RenderContent from '../RenderContent.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';

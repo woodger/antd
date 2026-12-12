@@ -1,0 +1,5 @@
+@import '../vendor/steps.css';
+
+.ant-steps-css-var {
+  --ant-steps-nav-arrow-color: var(--ant-color-text-disabled);
+}

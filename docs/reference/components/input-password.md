@@ -1,4 +1,4 @@
-# InputPassword (Input.Password)
+# InputPassword
 
 InputPassword adds a password visibility toggle to Input. It supports bind:value,
 defaultValue, native attributes and events, clear and count, affixes, FormItem,

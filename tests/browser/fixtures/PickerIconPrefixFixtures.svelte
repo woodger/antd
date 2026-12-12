@@ -1,6 +1,8 @@
 <script lang="ts">
   import dayjs from 'dayjs';
-  import { ConfigProvider, DatePicker, TimePicker } from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, TimePicker, RangePicker, TimeRangePicker
+  } from '@woodger/antd';
   import {
     pickerIconDate, pickerIconEndDate, pickerIconProfiles, pickerIconTheme
   } from '../picker/picker-icon-prefix-driver';
@@ -54,13 +56,13 @@
             onChange={value => record(value === null ? 'date:empty' : 'date:value')} />
         </div>
         <div id="picker-icon-range">
-          <DatePicker.RangePicker {prefixCls} defaultValue={dates} open={false} />
+          <RangePicker {prefixCls} defaultValue={dates} open={false} />
         </div>
         <div id="picker-icon-time">
           <TimePicker {prefixCls} defaultValue={start} open={false} />
         </div>
         <div id="picker-icon-time-range">
-          <TimePicker.RangePicker {prefixCls} defaultValue={dates} open={false}
+          <TimeRangePicker {prefixCls} defaultValue={dates} open={false}
             onChange={value => record(value === null ? 'time-range:empty' : 'time-range:value')} />
         </div>
         <div id="picker-icon-multiple">

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, Popover, Slider, Tooltip, TypographyText, type TooltipRef
+    ConfigProvider, Popover, Slider, Tooltip, TypographyText, TooltipUniqueProvider, type TooltipRef
   } from '@woodger/antd';
   import reference from './ant-design-tooltip-unique-reference.json';
 
@@ -114,11 +114,11 @@
   {#key mode}
     <ConfigProvider prefixCls={mode === 'prefix' ? 'suite' : undefined} theme={{ token: { motion } }}
       tooltip={{ mouseEnterDelay: enter, mouseLeaveDelay: leave }}>
-      <Tooltip.UniqueProvider>
+      <TooltipUniqueProvider>
         <div class="triggers">
           {#if mode === 'nested-providers'}
             {@render item('a')}
-            <Tooltip.UniqueProvider>{@render item('b')}</Tooltip.UniqueProvider>
+            <TooltipUniqueProvider>{@render item('b')}</TooltipUniqueProvider>
           {:else if mode === 'nested-popup'}
             {#snippet panel()}{@render item('a')}{/snippet}
             <Popover trigger="click" title="Parent overlay" content={panel}>
@@ -138,7 +138,7 @@
             {@render item('a')}{@render item('b')}
           {/if}
         </div>
-      </Tooltip.UniqueProvider>
+      </TooltipUniqueProvider>
     </ConfigProvider>
   {/key}
 </section>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
   import {
-    AutoComplete, Cascader, ConfigProvider, Form, Select, TreeSelect, createForm, enUS,
+    AutoComplete, Cascader, ConfigProvider, Form, Select, TreeSelect, createForm, enUS, FormItem,
     type AutoCompleteInput
   } from '@woodger/antd';
   import type {
@@ -67,10 +67,10 @@
 <ConfigProvider {theme} locale={enUS} componentDisabled={profile.provider ? disabled : undefined}>
   {#if profile.form}
     <Form {form}>
-      <Form.Item name={profile.family === 'Cascader' ? 'path' : 'choice'}
+      <FormItem name={profile.family === 'Cascader' ? 'path' : 'choice'}
         validateTrigger="onBlur" rules={[{ validator: validateBlur }]}>
         {@render control()}
-      </Form.Item>
+      </FormItem>
     </Form>
   {:else}
     {@render control()}

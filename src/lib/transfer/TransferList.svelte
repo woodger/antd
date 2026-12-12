@@ -1,4 +1,6 @@
 <script lang="ts" generics="RecordType extends { key: TransferKey } = TransferItem & { key: TransferKey }">
+  import '../style/base.css';
+  import './transfer.css';
   import TransferSection from './TransferSection.svelte';
   import type {
     TransferItem, TransferKey, TransferListComponentProps, TransferSectionInput

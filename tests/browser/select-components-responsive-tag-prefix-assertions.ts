@@ -3,6 +3,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { decodeSelectSurface } from './select-surface-receipts';
 import { normalizedSelectSurfaceAuthoredProps, verifySelectSurfaceEventGraph } from './select-surface-assertions';
 import { verifyIconGraph } from './select-icons-assertions';
+import { comparableSelectComponentCSS } from './select-components-layout-assertions';
 import { verifySelectComponentsNode, verifySelectComponentsDOMAttributes, verifySelectComponentsAttributes,
   selectComponentsFocusEvent, selectComponentsSourceFocusGraph, type ComponentsObservation } from './select-components-assertions';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
@@ -312,7 +313,12 @@ export function verifyResponsiveTagPrefixPoint(
       const a = actual.overflow[role], b = source.overflow[role];
       assert.equal(Boolean(a), Boolean(b), role + ' presence');
       if (!a || !b) continue;
-      for (const key of ['css', 'box', 'clientRects', 'metrics', 'focused', 'value', 'caret'] as const) {
+      assert.deepEqual(
+        comparableSelectComponentCSS(a.css),
+        comparableSelectComponentCSS(b.css),
+        role + '/css'
+      );
+      for (const key of ['box', 'clientRects', 'metrics', 'focused', 'value', 'caret'] as const) {
         assert.deepEqual(
           a[key],
           b[key],

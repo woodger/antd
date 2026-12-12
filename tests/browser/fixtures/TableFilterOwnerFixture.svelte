@@ -1,8 +1,8 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
   import {
-    ConfigProvider, enUS, Table, type TableChange, type TableColumn, type TableFilterDropdownProps,
-    type TableFilters, type TablePaginationConfig
+    ConfigProvider, enUS, Table, Pagination, TableFilter, type TableChange, type TableColumn,
+    type TableFilterDropdownProps, type TableFilters, type TablePaginationConfig
   } from '@woodger/antd';
 
   interface Row {
@@ -127,7 +127,8 @@
 <section id="table-filter-owner-fixture" aria-label="Table filter owner fixture">
   <ConfigProvider {theme} locale={enUS}>
     {#if mounted}
-      <Table {columns} dataSource={rows} {pagination} {onChange}
+      <Table components={{ pagination: Pagination, filter: TableFilter }}
+        {columns} dataSource={rows} {pagination} {onChange}
         bind:filters={() => boundFilters, acceptFilters} bind:current={() => current, acceptPage} />
     {/if}
   </ConfigProvider>

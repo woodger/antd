@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider, Table, enUS, type TableColumn, type TableFilters,
+    ConfigProvider, Table, Pagination, TableFilter, enUS, type TableColumn, type TableFilters,
     type TableSorter, type ThemeConfig
   } from '@woodger/antd';
   import { resolveTablePanelsTheme, type TablePanelsSample } from './table-panels-presets';
@@ -50,7 +50,8 @@
   <div id="table-panels-control" style={'width:640px;'
     + 'max-width:100%'}>
     <form aria-label="Table panels form">
-      <Table dataSource={mode === 'empty' ? [] : server ? rows.slice(2, 4) : rows} {columns}
+      <Table components={{ pagination: Pagination, filter: TableFilter }}
+        dataSource={mode === 'empty' ? [] : server ? rows.slice(2, 4) : rows} {columns}
         caption="Panel people" mode={server ? 'server' : 'client'} total={server ? 50 : undefined}
         size={mode === 'large' ? 'large' : mode === 'small' ? 'small' : 'medium'}
         bordered={mode === 'bordered'} {loading}

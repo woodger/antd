@@ -1,0 +1,6 @@
+@import '../vendor/carousel.css';
+
+.ant-carousel-css-var {
+  --ant-line-height: calc(1 + 8px / var(--ant-font-size));
+  --ant-carousel-arrow-offset: var(--ant-margin-xs);
+}

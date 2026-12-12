@@ -1,4 +1,7 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './radio.css';
+  import '../vendor/wave.css';
   // Delegates selection to the registered Radio group and emits native events. Ref and blur refer
   // to the bound input.
   import { onDestroy, onMount, untrack } from 'svelte';

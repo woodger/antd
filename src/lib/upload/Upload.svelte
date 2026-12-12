@@ -1,4 +1,6 @@
 <script lang="ts" generics="T = unknown">
+  import '../style/base.css';
+  import './upload.css';
   // Connects file selection, drag, and paste to the Upload controller. The controller prepares
   // batches, invokes callbacks, and cancels transport.
   import { onDestroy, untrack } from 'svelte';

@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, Table, enUS, type TableColumn, type TableFilters, type TableKey, type TableSorter
+    ConfigProvider, Table, TableFilter, enUS, type TableColumn, type TableFilters, type TableKey,
+    type TableSorter
   } from '@woodger/antd';
   import reference from './ant-design-table-column-hidden-reference.json' with { type: 'json' };
 
@@ -66,7 +67,8 @@
     <div id="table-column-hidden-control" style={'width:320px;'
       + 'max-width:100%'}>
       <form aria-label="Table hidden column form">
-        <Table {columns} dataSource={current.name === 'all-hidden-empty' ? [] : rows}
+        <Table components={{ filter: TableFilter }}
+          {columns} dataSource={current.name === 'all-hidden-empty' ? [] : rows}
           size="medium" pagination={false} rowSelection={current.selection}
           showHeader={current.name !== 'no-header-hidden'}
           scroll={current.name.includes('fixed') ? { x: 600 } : undefined}

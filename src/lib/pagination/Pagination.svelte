@@ -3,6 +3,8 @@
 </script>
 
 <script lang="ts">
+  import '../style/base.css';
+  import './pagination.css';
   // Coordinates the page, page size, and quick jump editors. Draft text may differ from the current
   // page until committed.
   import { onDestroy, tick, untrack } from 'svelte';

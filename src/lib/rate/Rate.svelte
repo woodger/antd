@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './rate.css';
   // Maps pointer position or keys to a rating. Hover previews a value independently of the
   // committed rating.
   import { onDestroy, onMount, untrack } from 'svelte';

@@ -1,0 +1,2 @@
+/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+.ant-tag >.anticon+span,.ant-tag >span+.anticon,.ant-tag >svg+span,.ant-tag >span+svg{margin-inline-start:calc(8px - var(--ant-line-width));}

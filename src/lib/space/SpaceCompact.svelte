@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/space-compact.css';
   import { useConfig } from '../config-provider/config-context';
   import { getSpaceCompactPrefixCss } from './space-compact-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';

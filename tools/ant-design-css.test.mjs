@@ -67,6 +67,37 @@ describe('CSS extraction', () => {
     expect(module.content).toContain('/* Test source */');
   });
 
+  it('preserves sibling selectors, quoted markers and repeated rules in exported CSS strings', async () => {
+    const rule = '.ant-test ~ .ant-test{content:"~~$&";color:var(--ant-test-color);}';
+    const css = rule.repeat(12);
+    const options = recipe({ expectedRules: 12 });
+    const plain = extractCss(css, options);
+    const exported = extractCss(css, { ...options, format: 'module' });
+
+    const module = await import(`data:text/javascript,${encodeURIComponent(exported.content)}`);
+
+    expect(module.default).toBe(plain.content);
+  });
+
+  it('only reuses Grid columns when the media block matches every declaration', async () => {
+    const xs = '.ant-col-xs-24:where(.scope){width:100%;}';
+    const sm = '.ant-col-sm-24:where(.scope){width:100%;}';
+    const css = xs + '@media (min-width: 576px){' + sm + '}';
+    const options = recipe({
+      id: 'grid-responsive',
+      include: ['ant-col-'],
+      expectedRules: 2,
+      format: 'grid'
+    });
+
+    const lazy = extractCss(css, options);
+    const module = await import(`data:text/javascript,${encodeURIComponent(lazy.content)}`);
+    expect(module.default()).toBe(lazy.stylesheet);
+
+    const changed = css.replace(sm, sm.replace('100%', '50%'));
+    expect(() => extractCss(changed, options)).toThrow('Unexpected Grid column rules');
+  });
+
   it('rejects an unknown output format before writing artifacts', () => {
     expect(() => extractCss('.ant-test{color:red}', recipe({ format: 'javascript' })))
       .toThrow('format');

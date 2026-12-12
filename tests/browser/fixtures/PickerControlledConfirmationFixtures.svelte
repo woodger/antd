@@ -1,7 +1,8 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
   import {
-    ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS, type RangePickerValue
+    ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS, RangePicker,
+    DatePickerTimePicker, type RangePickerValue
   } from '@woodger/antd';
   import reference from './ant-design-picker-controlled-confirmation-reference.json';
 
@@ -104,11 +105,11 @@
     {#if profile.entry === 'time-range'}
       <TimeRangePicker {...rangeProps} />
     {:else if profile.entry === 'root-range'}
-      <DatePicker.RangePicker {...rangeProps} picker="time" />
+      <RangePicker {...rangeProps} picker="time" />
     {:else if profile.entry === 'time'}
       <TimePicker {...fieldProps} defaultOpenValue={template} />
     {:else if profile.entry === 'factory'}
-      <DatePicker.TimePicker {...listProps} />
+      <DatePickerTimePicker {...listProps} />
     {:else if profile.entry === 'date'}
       <DatePicker {...listProps} needConfirm />
     {:else if profile.multiple}

@@ -1,7 +1,9 @@
 <script lang="ts">
   import { untrack, type Snippet } from 'svelte';
-  import { AvatarGroup, ConfigProvider, Popconfirm, Popover, Tooltip, type PopoverContent }
-    from '@woodger/antd';
+  import {
+    AvatarGroup, ConfigProvider, Popconfirm, Popover, Tooltip, TooltipUniqueProvider,
+    type PopoverContent
+  } from '@woodger/antd';
   import type { OverlayContentProfile } from './overlay-content.types';
 
   let { sample, destroyOnHidden = false, onSnippet }: {
@@ -105,9 +107,9 @@
   <button type="button" onclick={() => { headingSuffix = ' live'; }}>Update Snippet capture</button>
   <div class="stage">
     {#if sample.unique}
-      <Tooltip.UniqueProvider>
+      <TooltipUniqueProvider>
         {@render overlay()}
-      </Tooltip.UniqueProvider>
+      </TooltipUniqueProvider>
     {:else}
       {@render overlay()}
     {/if}

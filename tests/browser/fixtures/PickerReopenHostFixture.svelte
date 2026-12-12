@@ -1,7 +1,9 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
   import { flushSync } from 'svelte';
-  import { ConfigProvider, DatePicker, TimePicker, enUS } from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, TimePicker, enUS, RangePicker, TimeRangePicker
+  } from '@woodger/antd';
   import {
     pickerReopenFooter, pickerReopenIds as ids, pickerReopenProfiles
   } from '../picker/picker-reopen-host-driver';
@@ -66,9 +68,9 @@
     <button id={ids.switch} type="button" onclick={() => second = !second}>Switch lookup</button>
     <div id={ids.control}>
       {#if family === 'date-range'}
-        <DatePicker.RangePicker {...options} {open} defaultValue={pair} renderExtraFooter={footer} />
+        <RangePicker {...options} {open} defaultValue={pair} renderExtraFooter={footer} />
       {:else if family === 'time-range'}
-        <TimePicker.RangePicker {...options} {open} defaultValue={pair} renderExtraFooter={footer} />
+        <TimeRangePicker {...options} {open} defaultValue={pair} renderExtraFooter={footer} />
       {:else if family === 'time'}
         <TimePicker {...options} {open} defaultValue={initial} renderExtraFooter={footer} />
       {:else}

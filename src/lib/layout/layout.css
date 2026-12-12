@@ -1,0 +1,34 @@
+@import '../vendor/layout.css';
+
+.ant-layout.ant-layout-css-var,
+.ant-layout-sider.ant-layout-css-var,
+[data-ant-layout-root].ant-layout-css-var,
+[data-ant-layout-sider].ant-layout-css-var,
+[data-ant-layout-standalone].ant-layout-css-var {
+  --ant-layout-body-bg: var(--ant-color-bg-layout);
+  --ant-layout-footer-bg: var(--ant-color-bg-layout);
+  --ant-layout-header-color: var(--ant-color-text);
+  --ant-layout-header-height: calc(var(--ant-control-height) * 2);
+  --ant-layout-header-padding: 0 calc(var(--ant-control-height-lg) * 1.25);
+  --ant-layout-footer-padding: var(--ant-control-height-sm) calc(var(--ant-control-height-lg) * 1.25);
+  --ant-layout-trigger-height: calc(var(--ant-control-height-lg) + var(--ant-margin-xxs) * 2);
+  --ant-layout-zero-trigger-width: var(--ant-control-height-lg);
+  --ant-layout-zero-trigger-height: var(--ant-control-height-lg);
+  --ant-layout-light-sider-bg: var(--ant-color-bg-container);
+  --ant-layout-light-trigger-bg: var(--ant-color-bg-container);
+  --ant-layout-light-trigger-color: var(--ant-color-text);
+}
+
+/* Keep the SSR fallback specific to Sider when a section uses the same class. */
+.ant-layout:not([data-ant-has-sider='false']):has(> .ant-layout-sider:not(:where([data-ant-layout-part]))) {
+  flex-direction: row;
+}
+.ant-layout:not([data-ant-has-sider='false']):has(> .ant-layout-sider:not(:where([data-ant-layout-part])))
+  > :is(.ant-layout, .ant-layout-content) {
+  width: 0;
+}
+[data-ant-layout-root]:not([data-ant-has-sider='false']):has(> [data-ant-layout-sider]) { flex-direction: row; }
+[data-ant-layout-root]:not([data-ant-has-sider='false']):has(> [data-ant-layout-sider])
+  > :is([data-ant-layout-root], [data-ant-layout-part='layout'], [data-ant-layout-part='content']) {
+  width: 0;
+}

@@ -54,7 +54,7 @@ stays lazy even with initial `open` or `defaultOpen`. The native shell,
 focus, and ARIA follow the existing Popover rules.
 
 `unique={true}` passes to Popover and joins the confirmation to the
-nearest Tooltip.UniqueProvider group. Each confirmation keeps its own
+nearest TooltipUniqueProvider group. Each confirmation keeps its own
 Promise and pending state. If the group moved the panel to another
 trigger, completing the previous action updates its owner. The current
 card retains its state. [Popover](./popover.md)
@@ -243,7 +243,7 @@ to the shared Popover background. [Shared background overrides](tooltip.md#direc
 to the panel root or a separately portaled child popup. Content handlers,
 including confirm and cancel, run earlier. `event.currentTarget` is
 the physical popup surface. `preventDefault()` lets it bubble and
-`stopPropagation()` stops it. In a shared `Tooltip.UniqueProvider`
+`stopPropagation()` stops it. In a shared `TooltipUniqueProvider`
 panel, the current owner receives the event. Ant Design React 6.6.8
 loses the shared panel callback.
 [React measurements](../../../tests/browser/fixtures/ant-design-popconfirm-popup-click-reference.json) ·

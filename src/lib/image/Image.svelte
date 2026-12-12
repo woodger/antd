@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/image.css';
   // Displays an image and opens its preview. If the image belongs to a group, its owner handles
   // image selection.
   import { onDestroy, untrack } from 'svelte';

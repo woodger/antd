@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, TreeSelect, type TreeConfig, type TreeSelectConfig, type TreeSelectNode
+    ConfigProvider, TreeSelect, TreeSelectTreeNode, type TreeConfig, type TreeSelectConfig,
+    type TreeSelectNode
   } from '@woodger/antd';
   import source from './ant-design-tree-select-node-css-reference.json';
 
@@ -38,7 +39,7 @@
         {styles}>
         {#if profile === 'declared'}
           {#each nodes as node (node.value)}
-            <TreeSelect.TreeNode value={node.value} title={node.title} style={node.style} />
+            <TreeSelectTreeNode value={node.value} title={node.title} style={node.style} />
           {/each}
         {/if}
       </TreeSelect>

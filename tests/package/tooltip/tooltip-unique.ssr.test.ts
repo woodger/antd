@@ -2,8 +2,8 @@ import { render } from 'svelte/server';
 import type { ComponentProps, Snippet } from 'svelte';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import {
-  ConfigProvider, Popconfirm, Popover, Tooltip, type PopconfirmProps, type PopoverProps,
-  type SliderTooltipConfig, type TooltipConfig, type TooltipProps
+  ConfigProvider, Popconfirm, Popover, TooltipUniqueProvider, type PopconfirmProps,
+  type PopoverProps, type SliderTooltipConfig, type TooltipConfig, type TooltipProps
 } from '@woodger/antd';
 import registry from '../../porting-registry';
 import Fixture from '../../browser/fixtures/TooltipUniqueFixtures.svelte';
@@ -13,7 +13,7 @@ import reference from '../../browser/fixtures/ant-design-tooltip-unique-referenc
 import delegateReference from '../../browser/fixtures/ant-design-tooltip-unique-delegates-reference.json';
 import configReference from '../../reference/ant-design-config-tooltip-unique.json';
 
-describe('Compound Tooltip.UniqueProvider package API', () => {
+describe('TooltipUniqueProvider package API', () => {
   it('exports the shared-provider constructor and supports Tooltip and Slider opt-out', () => {
     expect(reference.reference).toMatchObject({
       version: registry.upstream.version,
@@ -22,7 +22,7 @@ describe('Compound Tooltip.UniqueProvider package API', () => {
       source: 'package/dist/antd.min.js',
       repeat: 2
     });
-    expectTypeOf<ComponentProps<typeof Tooltip.UniqueProvider>>()
+    expectTypeOf<ComponentProps<typeof TooltipUniqueProvider>>()
       .toEqualTypeOf<{ children: Snippet; }>();
     expectTypeOf<TooltipProps['unique']>().toEqualTypeOf<boolean | undefined>();
     expectTypeOf<SliderTooltipConfig['unique']>().toEqualTypeOf<TooltipProps['unique']>();

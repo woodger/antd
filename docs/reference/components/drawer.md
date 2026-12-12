@@ -165,8 +165,8 @@ drawer before focusing an error inside it.
 The header, actions, and footer stay in place. When content returns,
 its fields remount and their local drafts reset.
 
-The Drawer boundary clears the outer `Form.Item` status and
-validation indicator. A local `Form.Item` and an explicit field
+The Drawer boundary clears the outer `FormItem` status and
+validation indicator. A local `FormItem` and an explicit field
 `status` set styling within the panel. [Ant Design 6.6.8 comparison](../../../tests/browser/dialog/dialog-form-style.spec.ts)
 
 `drawerRender` accepts a section Snippet or an object with

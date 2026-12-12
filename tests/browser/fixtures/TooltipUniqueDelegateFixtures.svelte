@@ -1,6 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { ConfigProvider, Popconfirm, Popover, Tooltip, type PopoverRef } from '@woodger/antd';
+  import {
+    ConfigProvider, Popconfirm, Popover, Tooltip, TooltipUniqueProvider, type PopoverRef
+  } from '@woodger/antd';
   import reference from './ant-design-tooltip-unique-delegates-reference.json';
 
   let { initialMode = 'popover-default' }: { initialMode?: string; } = $props();
@@ -126,9 +128,9 @@
 
   {#key mode}
     <ConfigProvider theme={{ token: { motion: false } }}>
-      <Tooltip.UniqueProvider>
+      <TooltipUniqueProvider>
         <div class="triggers">{@render item('a')}{@render item('b')}</div>
-      </Tooltip.UniqueProvider>
+      </TooltipUniqueProvider>
     </ConfigProvider>
   {/key}
 </section>

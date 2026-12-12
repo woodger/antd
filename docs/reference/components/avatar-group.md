@@ -15,7 +15,7 @@
   aria-label="Project team" />
 ```
 
-AvatarGroup is a separate Svelte export for `Avatar.Group`. `items`
+AvatarGroup corresponds to React's `Avatar.Group`. `items`
 accepts a readonly array of `AvatarGroupItem` with required `key` and
 `label`. Keys are strings or numbers. The first occurrence is kept
 and duplicates are dropped before applying the limit. The number 0
@@ -35,13 +35,13 @@ those members. Explicit `items`, including an empty array, take precedence.
 
 ```svelte
 <script lang="ts">
-  import { Avatar } from '@woodger/antd';
+  import { Avatar, AvatarGroup } from '@woodger/antd';
 </script>
 
 {#snippet anna()}<Avatar alt="Anna">AN</Avatar>{/snippet}
 {#snippet team()}<a href="/team">Team</a>{/snippet}
 
-<Avatar.Group size={40} max={{ count: 1 }} children={[anna, team]} />
+<AvatarGroup size={40} max={{ count: 1 }} children={[anna, team]} />
 ```
 
 Authored Avatars inherit size and shape through nested groups, including in the
@@ -102,7 +102,7 @@ resolved placement. [Alignment classes](tooltip.md#classes-from-alignment)
 `max.popover.popupPlacement` and `popupAlign` override the overflow panel's
 placement and alignment. [Direct placement and alignment](tooltip.md#direct-placement-and-alignment)
 
-Use `max.popover.unique` to opt in to `Tooltip.UniqueProvider`.
+Use `max.popover.unique` to opt in to `TooltipUniqueProvider`.
 Its background accepts `uniqueContainerClassName` and `uniqueContainerStyle`.
 [Shared background overrides](tooltip.md#direct-shared-background-overrides)
 

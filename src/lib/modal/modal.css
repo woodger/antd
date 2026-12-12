@@ -1,0 +1,6 @@
+@import '../vendor/antd/modal.css';
+
+.ant-modal-css-var {
+  --ant-modal-content-bg: var(--ant-color-bg-elevated);
+  --ant-modal-title-color: var(--ant-color-text-heading);
+}

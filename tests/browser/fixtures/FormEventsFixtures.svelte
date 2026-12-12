@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
-    createForm, Form, FormItem, FormList, Input,
-    type FormFieldSnapshot, type FormModel, type FormProviderForms, type FormProviderProps
+    createForm, Form, FormItem, FormList, Input, FormProvider, type FormFieldSnapshot,
+    type FormModel, type FormProviderForms, type FormProviderProps
   } from '@woodger/antd';
 
   type Values = {
@@ -166,14 +166,14 @@
 {/snippet}
 
 <main id="form-events-fixture">
-  <Form.Provider {...outer}>
-    <Form.Provider {...inner} prefixCls="unused-prefix">
+  <FormProvider {...outer}>
+    <FormProvider {...inner} prefixCls="unused-prefix">
       {#if showAlpha}{@render formView('alpha', alpha, alphaName)}{/if}
       {@render formView('unnamed', unnamed)}
       {@render formView('empty', empty, '')}
-    </Form.Provider>
+    </FormProvider>
     {#if showPeer}{@render formView('peer', peer, peerName)}{/if}
-  </Form.Provider>
+  </FormProvider>
 
   <button id="clear-form-events" onclick={() => trace = []}>Clear events</button>
   <button id="write-form-values" onclick={programmaticWrites}>Write</button>

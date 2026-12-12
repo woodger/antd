@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/border-beam.css';
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';

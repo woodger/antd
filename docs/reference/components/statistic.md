@@ -17,7 +17,7 @@ or boolean result leaves the value span empty.
 `title`, `prefix`, and `suffix` accept strings, numbers, booleans, null, Snippets,
 and nested read-only arrays. Zero displays. A nullish value, false, or an empty
 string omits its node. A Snippet, true, and an empty array keep their slot even
-with empty output. These slots also work in `Statistic.Timer`.
+with empty output. These slots also work in `StatisticTimer`.
 
 `valueRender` accepts a Snippet or `{ render(origin, props) { ... } }`.
 `origin` represents the standard value span and its lazy formatter. The
@@ -99,7 +99,7 @@ loading, snippets, semantic styles, themes, RTL, and focus. The statistic recipe
 reproduces 14 vendor/statistic.css rules from the pinned archive. Statistic-prefix
 produces a CSS module with the same rules for local prefixCls.
 
-StatisticTimer ports the current Statistic.Timer and requires type=countdown
+StatisticTimer requires type=countdown
 or countup. Other Statistic props, including loading and semantic slots, pass
 through. Built-in time output owns formatter and valueRender, as in upstream.
 

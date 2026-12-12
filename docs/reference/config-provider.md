@@ -148,7 +148,7 @@ enabled scope that inherits the configured size. [React measurements](../../test
 `AutoComplete`, the selectors in `TreeSelect` and `Cascader`, and
 the option columns in `Cascader` and `CascaderPanel`. It also applies to
 the clear icons in Input, TextArea, and Mentions, the visibility toggle in
-Input.Password, the search icon in Input.Search, InputNumber steppers,
+InputPassword, the search icon in InputSearch, InputNumber steppers,
 Button loading icons, and Form feedback and label tooltip icons. It sets
 the status and dismiss icons in Alert, the status indicators in Progress,
 the regular status icons in Result, and the built-in edit and copy icons
@@ -162,7 +162,7 @@ switchers, loading indicators, and drag handles. It also applies to
 the file and folder icons in DirectoryTree and the switchers in TreeSelect.
 Upload uses it for file, loading, and action icons. Dragger styles
 authored glyphs in that namespace. It also sets the namespace for FloatButton,
-FloatButton.Group, and FloatButton.BackTop icons and the sizing of authored
+FloatButtonGroup, and FloatButtonBackTop icons and the sizing of authored
 glyphs in their icon-only buttons.
 Rate uses it on both layers of the default star. Tour uses it on the default
 close icon in its portal. Popconfirm uses it on the default warning glyph and
@@ -178,7 +178,7 @@ and collapsed-range icons.
 DatePicker and TimePicker use it for their suffix and clear icons, along with
 the range separators and the remove icons in multiple selection.
 Image and PreviewGroup use it for their built-in preview controls.
-Layout.Sider uses it for the default arrows and the zero-width trigger icon.
+LayoutSider uses it for the default arrows and the zero-width trigger icon.
 ColorPicker uses it for the preset disclosure arrows.
 Breadcrumb uses it for the default menu arrow and for sizing and spacing
 authored icons in the active namespace.

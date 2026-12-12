@@ -1,0 +1,28 @@
+@import '../vendor/antd/table.css';
+
+.ant-table-css-var {
+  --ant-table-header-bg: var(--ant-color-fill-quaternary);
+  --ant-table-header-color: var(--ant-color-text);
+  --ant-table-header-sort-active-bg: var(--ant-color-fill-secondary);
+  --ant-table-header-sort-hover-bg: var(--ant-color-fill-secondary);
+  --ant-table-body-sort-bg: var(--ant-color-fill-quaternary);
+  --ant-table-row-hover-bg: var(--ant-color-fill-quaternary);
+  --ant-table-row-selected-bg: var(--ant-color-primary-bg);
+  --ant-table-row-selected-hover-bg: var(--ant-color-primary-bg-hover);
+  --ant-table-row-expanded-bg: var(--ant-color-fill-quaternary);
+  --ant-table-expand-icon-bg: var(--ant-color-bg-container);
+  --ant-table-border-color: var(--ant-color-border-secondary);
+  --ant-table-header-split-color: var(--ant-color-border-secondary);
+  --ant-table-header-icon-color: var(--ant-color-text-tertiary);
+  --ant-table-header-icon-hover-color: var(--ant-color-text-secondary);
+  --ant-table-header-filter-hover-bg: var(--ant-color-fill-tertiary);
+  --ant-table-cell-font-size: var(--ant-font-size);
+  --ant-table-cell-font-size-md: var(--ant-font-size);
+  --ant-table-cell-font-size-sm: var(--ant-font-size);
+  --ant-table-cell-padding-block: var(--ant-padding);
+  --ant-table-cell-padding-inline: var(--ant-padding);
+  --ant-table-cell-padding-block-md: var(--ant-padding-sm);
+  --ant-table-cell-padding-inline-md: var(--ant-padding-xs);
+  --ant-table-cell-padding-block-sm: var(--ant-padding-xs);
+  --ant-table-cell-padding-inline-sm: var(--ant-padding-xs);
+}

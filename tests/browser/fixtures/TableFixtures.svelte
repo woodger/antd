@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { Button, ConfigProvider, Table, type TableColumn } from '@woodger/antd';
+  import { Button, ConfigProvider, Table, Pagination, type TableColumn } from '@woodger/antd';
   import { createTableControls, type FixturePerson } from './table.model.svelte';
 
   const controls = createTableControls();
+  let withPager = $state(true);
   const columns: TableColumn<FixturePerson>[] = [
     {
       key: 'name',
@@ -73,6 +74,7 @@
   >
     <form onsubmit={controls.submit}>
       <Table
+        components={{ pagination: Pagination }}
         dataSource={controls.rows}
         columns={visibleColumns}
         rowKey="id"
@@ -122,7 +124,9 @@
 </section>
 
 <section id="default-table-fixture" aria-label="Default table fixture">
+  <label><input type="checkbox" bind:checked={withPager} /> Attach default pager</label>
   <Table
+    components={{ pagination: withPager ? Pagination : undefined }}
     dataSource={controls.defaults}
     {columns}
     rowKey="id"

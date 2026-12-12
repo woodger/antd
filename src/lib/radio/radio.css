@@ -1,0 +1,7 @@
+@import '../vendor/radio.css';
+
+.ant-radio-css-var {
+  --ant-radio-dot-color-disabled: var(--ant-color-text-disabled);
+  --ant-radio-radio-color: var(--ant-color-text-light-solid);
+  --ant-radio-radio-bg-color: var(--ant-color-primary);
+}

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './alert.css';
   import { onDestroy, onMount, tick } from 'svelte';
   import Icon from '../icon/Icon.svelte';
   import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';

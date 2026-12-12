@@ -1,6 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { ConfigProvider, Image, enUS, type ImagePreviewConfig } from '@woodger/antd';
+  import {
+    ConfigProvider, Image, enUS, ImagePreviewGroup, type ImagePreviewConfig
+  } from '@woodger/antd';
 
   let { initialCover = 'default' }: { initialCover?: keyof typeof covers; } = $props();
   const src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="64" height="48"/%3E';
@@ -61,9 +63,9 @@
   <output data-image-content-events hidden>{events.join(',')}</output>
   <ConfigProvider {image} locale={enUS} theme={{ token: { motion: false } }}>
     {#if group}
-      <Image.PreviewGroup {preview}>
+      <ImagePreviewGroup {preview}>
         <Image {src} alt="Photo" width={96} height={64} preview={{ cover }} />
-      </Image.PreviewGroup>
+      </ImagePreviewGroup>
     {:else}
       <Image {src} alt="Photo" width={96} height={64} preview={{ ...preview, cover }} />
     {/if}

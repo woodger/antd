@@ -1,6 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Popconfirm, Popover, Slider, Tooltip, TypographyText, type TooltipProps } from '@woodger/antd';
+  import {
+    Popconfirm, Popover, Slider, Tooltip, TypographyText, TooltipUniqueProvider, type TooltipProps
+  } from '@woodger/antd';
   import {
     createPopupMotionHooks, isSharedMotion, startsPopupMotionOpen,
     type MotionEntry, type PopupMotionProfile
@@ -61,9 +63,9 @@
         Text that overflows the available width
       </TypographyText>
     {:else if isSharedMotion(profile)}
-      <Tooltip.UniqueProvider>
+      <TooltipUniqueProvider>
         <Tooltip {...surface} children={trigger} />
-      </Tooltip.UniqueProvider>
+      </TooltipUniqueProvider>
     {:else}
       <Tooltip {...surface} children={trigger} />
     {/if}

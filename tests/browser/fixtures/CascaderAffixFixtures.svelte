@@ -11,7 +11,7 @@
 <script lang="ts">
   import { createRawSnippet, untrack } from 'svelte';
   import {
-    Cascader, ConfigProvider, Form, enUS, ruRU, type CascaderProps, type SelectSuffixInfo
+    Cascader, ConfigProvider, Form, enUS, ruRU, FormItem, type CascaderProps, type SelectSuffixInfo
   } from '@woodger/antd';
 
   let { profile, localized = false }: { profile: CascaderAffixProfile; localized?: boolean; } = $props();
@@ -116,9 +116,9 @@
 
 <ConfigProvider {theme} locale={localized ? ruRU : enUS} cascader={{ clearIcon: 'Provider clear' }}>
   {#if profile.mode === 'feedback'}
-    <Form><Form.Item validateStatus="error" hasFeedback={{ icons: feedbackIcons }}>
+    <Form><FormItem validateStatus="error" hasFeedback={{ icons: feedbackIcons }}>
       {@render field()}
-    </Form.Item></Form>
+    </FormItem></Form>
   {:else}
     {@render field()}
   {/if}

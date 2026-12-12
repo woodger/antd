@@ -549,7 +549,7 @@
     ],
     "keyframes": [],
     "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Grid Col: полный scoped шаблон для пользовательских global media thresholds.\n * Сохранены media scopes 576/768/992/1200/1600/1920px; исключены чужие интеграции.\n * Маркер __ANT_GRID_MEDIA_SCOPE__ и шесть min-width заменяются grid-style.engine.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
-    "format": "module"
+    "format": "grid"
   },
   {
     "id": "layout",

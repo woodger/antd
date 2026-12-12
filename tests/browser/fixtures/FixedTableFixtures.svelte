@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { Button, ConfigProvider, Table, type TableColumn } from '@woodger/antd';
+  import {
+    Button, ConfigProvider, Table, Pagination, TableFilter, type TableColumn
+  } from '@woodger/antd';
   import { createFixedTableControls, type FixedPerson } from './fixed-table.model.svelte';
 
   const controls = createFixedTableControls();
@@ -86,6 +88,7 @@
   {#if controls.mounted}
     <ConfigProvider theme={{ mode: controls.dark ? 'dark' : 'light' }}>
     <Table
+      components={{ pagination: Pagination, filter: TableFilter }}
       dataSource={controls.empty ? [] : controls.rows}
       {columns}
       caption="Pinned people"

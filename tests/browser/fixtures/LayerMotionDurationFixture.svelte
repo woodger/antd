@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Modal, Tooltip } from '@woodger/antd';
+  import { ConfigProvider, Modal, Tooltip, TooltipUniqueProvider } from '@woodger/antd';
   import {
     layerDurationTheme, type LayerDurationProfile
   } from '../motion/layer-motion-duration-driver';
@@ -28,7 +28,7 @@
         </button>
       </div>
     </Modal>
-    <Tooltip.UniqueProvider>
+    <TooltipUniqueProvider>
       <Tooltip title="First tooltip" rootClassName="layer-duration-tooltip" mouseEnterDelay={0}>
         <button id="layer-duration-first" type="button">First trigger</button>
       </Tooltip>
@@ -37,6 +37,6 @@
           Second trigger
         </button>
       </Tooltip>
-    </Tooltip.UniqueProvider>
+    </TooltipUniqueProvider>
   </ConfigProvider>
 </section>

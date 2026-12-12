@@ -76,7 +76,8 @@
         onChange={(page, size) => events.push(['primary', page, size])} />
     </div>
     <div id="producer-table">
-      <Table {columns} dataSource={paginationProducerRows} pagination={{ defaultCurrent: 6,
+      <Table components={{ pagination: Pagination }}
+        {columns} dataSource={paginationProducerRows} pagination={{ defaultCurrent: 6,
         showSizeChanger: false, itemRender, showTotal,
         onChange: (page, size) => events.push(['table', page, size]) }} />
     </div>

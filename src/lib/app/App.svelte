@@ -1,4 +1,5 @@
 <script lang="ts" generics="Props extends object = {}">
+  import '../style/base.css';
   // Owns the App context and queues. Changing the root reconnects the holders to the same APIs.
   import { untrack } from 'svelte';
   import MessageHolder from '../message/MessageHolder.svelte';

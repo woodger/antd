@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider, Transfer, type TransferDirection, type TransferFooterRenderer,
+    ConfigProvider, Transfer, TransferList, type TransferDirection, type TransferFooterRenderer,
     type TransferKey, type TransferListBodyProps, type TransferListRenderer
   } from '@woodger/antd';
   import {
@@ -68,7 +68,7 @@
   </select>
   <ConfigProvider {theme} direction={profile === 'rtl' ? 'rtl' : 'ltr'}>
     {#if profile === 'standalone'}
-      <Transfer.List
+      <TransferList
         prefixCls="ant-transfer"
         direction="left"
         titleText=""

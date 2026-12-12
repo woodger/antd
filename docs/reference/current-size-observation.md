@@ -17,7 +17,7 @@ is larger than the adjacent field.
 
 When migrating from the previous API, replace `size="middle"` and `size="default"`
 with `size="medium"`. The value `middle` in `Row.align` sets alignment, and
-`default` in `Skeleton.Button.shape` sets the shape.
+`default` in `SkeletonButton.shape` sets the shape.
 
 ## Comparison with previous sizes
 

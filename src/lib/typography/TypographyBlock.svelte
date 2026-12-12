@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './typography.css';
   // Manages text truncation, editing, and expansion. Content size is measured independently of user
   // events.
   import { onDestroy, tick, untrack } from 'svelte';

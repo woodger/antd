@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, FloatButton } from '@woodger/antd';
+  import { ConfigProvider, FloatButtonBackTop } from '@woodger/antd';
   import { createBackTopTargetProbe } from '../float-button/float-back-top-target-driver';
 
   const { target, onClick } = createBackTopTargetProbe();
@@ -20,7 +20,7 @@
 {/each}
 <ConfigProvider {theme}>
   {#if mounted}
-    <FloatButton.BackTop id="back-target-button" aria-label="Back to top"
+    <FloatButtonBackTop id="back-target-button" aria-label="Back to top"
       {target} {visibilityHeight} {onClick} duration={0} showProgress />
   {/if}
 </ConfigProvider>

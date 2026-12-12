@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './transfer.css';
   // Routes text changes and clear clicks to the corresponding Transfer callbacks.
   import Input from '../input/Input.svelte';
   import type { InputChangeEvent } from '../input/input.types';

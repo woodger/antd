@@ -3,6 +3,8 @@
 </script>
 
 <script lang="ts">
+  import '../style/base.css';
+  import './input.css';
   // Coordinates the native editor with value, clearing, the counter, and FormItem. The public ref
   // delegates to the same input.
   import { onDestroy, tick, untrack } from 'svelte';

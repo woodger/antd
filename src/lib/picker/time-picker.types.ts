@@ -130,7 +130,7 @@ export interface TimePickerProps<
   onPickerValueChange?(value: DateType, info: { source: 'reset' | 'panel'; mode: Mode; }): void;
 }
 
-/** Time set for TimePicker, DatePicker.TimePicker, and the factory Picker.TimePicker. */
+/** Time set for TimePicker, DatePickerTimePicker, and the factory Picker.TimePicker. */
 export interface TimePickerMultipleProps<DateType extends object = Dayjs> extends Omit<
   TimePickerProps<DatePickerMode, DateType>,
   'multiple' | 'value' | 'defaultValue' | 'onChange' | 'onCalendarChange' | 'onOk'

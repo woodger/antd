@@ -1,4 +1,8 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/tooltip.css';
+  import '../popup/overlay-motion.css';
+  import '../vendor/overlay-color.css';
   // Applies size, position, and content to the popup surface. Imperative alignment uses the current
   // popup.
   import { getAllContexts, onDestroy, onMount, untrack } from 'svelte';

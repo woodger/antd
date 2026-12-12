@@ -2,8 +2,8 @@
   // Observes the allowed key in DOM, bindings and sorting events and filter.
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, Table, type TableChange, type TableColumnDefaults, type TableColumnInput,
-    type TableDataIndex, type TableFilters, type TableSorter
+    ConfigProvider, Table, TableFilter, type TableChange, type TableColumnDefaults,
+    type TableColumnInput, type TableDataIndex, type TableFilters, type TableSorter
   } from '@woodger/antd';
   import enUS from '@woodger/antd/locale/en_US';
   import source from './ant-design-table-column-key-reference.json';
@@ -113,7 +113,8 @@
 
 <section id="table-column-keys-fixture">
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
-    <Table {columns} column={shared} dataSource={records} {virtual} pagination={false}
+    <Table components={{ filter: TableFilter }}
+      {columns} column={shared} dataSource={records} {virtual} pagination={false}
       scroll={virtual ? { x: 450, y: 180 } : undefined}
       bind:sorter bind:filters onChange={recordChange} />
   </ConfigProvider>

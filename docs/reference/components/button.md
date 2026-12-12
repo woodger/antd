@@ -93,5 +93,5 @@ and Compact mechanisms are shared. The `?fixture=button` unit, SSR, and Chromium
 checks cover precedence, forms and links, delay and cancellation, CJK, nested
 configuration, Compact, and Popconfirm. The `?fixture=button-prefix` fixture
 compares styling with the official UMD and checks preserved state. Default
-Button CSS is in vendor/antd.css. Button-prefix generates a separate template
+Button CSS is in `vendor/antd/button.css`. Button-prefix generates a separate template
 without deprecated ButtonGroup. [Wave](../wave.md)

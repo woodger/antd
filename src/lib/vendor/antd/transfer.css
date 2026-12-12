@@ -1,0 +1,4 @@
+/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+.ant-transfer .ant-transfer-section .ant-transfer-list-search .anticon-search{color:var(--ant-color-text-disabled);}
+.ant-transfer .ant-transfer-actions .ant-btn .anticon{font-size:var(--ant-font-size-icon);}
+.ant-transfer-customize-list .ant-input[disabled]{background-color:transparent;}

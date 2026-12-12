@@ -1,7 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    Table, type TableChange, type TableColumnInput, type TableSorter
+    Table, TableFilter, TableColumn, TableColumnGroup, type TableChange, type TableColumnInput,
+    type TableSorter
   } from '@woodger/antd';
 
   type Mode = 'children' | 'explicit' | 'empty';
@@ -15,8 +16,8 @@
     children?: Row[];
   }
 
-  const Column = Table.Column<Row>;
-  const ColumnGroup = Table.ColumnGroup<Row>;
+  const Column = TableColumn<Row>;
+  const ColumnGroup = TableColumnGroup<Row>;
   const data: Row[] = [
     { key: 'i', name: 'Ivo', score: 9, region: 'West', stage: 'Ready', unit: 'Teams' },
     { key: 'a', name: 'Ada', score: 3, region: 'East', stage: 'Ready', unit: 'Labs' },
@@ -76,6 +77,7 @@
   <button type="button" onclick={() => { mode = 'children'; }}>Use declarations</button>
   <div data-testid="declarative-table">
     <Table
+      components={{ filter: TableFilter }}
       {columns}
       {dataSource}
       pagination={false}

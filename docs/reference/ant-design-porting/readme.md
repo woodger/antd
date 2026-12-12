@@ -7,6 +7,9 @@ documentation define public APIs and behavior. The registry records audit status
 and agreed scope. A candidate entry is pending a scope decision. [Coverage summary](./status.md) ·
 [Registry](./registry.json) · [Component types and documentation](../components/readme.md)
 
+[Intentional differences from Ant Design React](../ant-design-differences.md) explains
+the decisions behind the public Svelte API and selected behavior corrections.
+
 ## Project priorities
 
 The owner sets the order based on application needs. The features below define
@@ -83,7 +86,7 @@ with their Avatar and AvatarGroup export mappings. The same applies to
 Checkbox.Group, Radio.Group, Tag.CheckableTag, and Form.Item. The createForm,
 createMessage, and createNotification factories count toward the API and leave
 the component count unchanged. Default exports from *.component are Svelte
-component facades with static APIs and count like direct *.svelte exports.
+component facades and count like direct *.svelte exports.
 Theme API and useToken belong to ConfigProvider and add no Svelte component.
 
 The pinned 6.6.8 catalog has 73 entries, including Icon, Util, and deprecated
@@ -123,8 +126,9 @@ The `version` supporting export follows the installed package's manifest.
 
 The `compound-members` feature records selected properties of parent component
 exports. The reference retains the names observed in the published 6.6.8 browser
-bundle and maps them to named Svelte exports. Package tests check that both
-paths return the same component, helper, or constant.
+bundle and maps them to named Svelte exports. Package tests check that component
+variants are independent exports. Helpers and constants keep their owners, including
+`FormItem.useStatus` on the named form field.
 [Reference](../../../tests/reference/ant-design-compound-components-reference.json) ·
 [Package test](../../../tests/package/compound-components.test.ts)
 
@@ -185,7 +189,7 @@ These names from the 6.6.8 package entry point describe existing Svelte APIs.
 
 | Published name | Svelte contract |
 | --- | --- |
-| `ErrorBoundaryProps` | Props of `Alert.ErrorBoundary` and `AlertErrorBoundary` |
+| `ErrorBoundaryProps` | Props of `AlertErrorBoundary` |
 | `CascaderAutoProps`, `CascaderPanelAutoProps` | Configuration union discriminated by `multiple` for each component |
 | `CheckboxOptionType` | `CheckboxGroupOption` with a string, number, or boolean value |
 | `PlaceholderType` | The Image placeholder, including custom snippets and owner-supplied progress |
@@ -195,7 +199,7 @@ These names from the 6.6.8 package entry point describe existing Svelte APIs.
 | `MessageArgsProps`, `NotificationArgsProps` | Per-entry options for the `open` methods of `createMessage` and `createNotification` |
 | `ModalFuncProps`, `ModalLocale` | Static confirmation options and the complete set of labels used in the flattened Svelte locale |
 | `TableColumnProps` | Input definition for `Table.columns`, including inferred keys and grouped columns |
-| `TagType` | The `Tag` component with `Tag.CheckableTag` and `Tag.CheckableTagGroup` |
+| `TagType` | The `Tag` component value |
 | `TimelineItemProps` | Timeline item with the current `title`, `content`, `placement`, and `icon` fields |
 | `TreeNodeProps`, `TreeUseTreeConfig` | Tree callback payload and `createTree` options |
 | `DraggerProps` | Generic `UploadDraggerProps` |
@@ -736,9 +740,9 @@ path. Optional declarationReplacements change only ordinary rule bodies
 and preserve selectors and keyframes. ExcludeAtRules removes the selected
 at-rule scopes and their children. Steps excludes deprecated descriptionMaxWidth
 containers and has 137 rules. Recipes list removed token declarations.
-The original vendor/antd.css still has no complete recipe. The same old
-declarations are removed there, and disabled Button reads colorBorderDisabled
-with a native colorBorder fallback.
+The original snapshot is split by owner under `vendor/antd/`. These files have
+no complete extraction recipe. They omit the same deprecated declarations.
+Disabled Button reads colorBorderDisabled with a native colorBorder fallback.
 
 ```sh
 npm run cli -- css --list
@@ -754,6 +758,10 @@ stdout. Diagnostics and extraction progress go to stderr. A recipe with
 format="module" outputs an ES module at vendor/*.css.js whose default export
 contains the same CSS. The library can use CSS at runtime without Vite-specific
 imports and keep the hash, selector, and keyframe checks and --check and --write.
+
+The responsive Grid recipe uses `format="grid"`. It checks each media block against
+the pinned source and reuses the xs column rules for larger breakpoints on first use.
+Only the original CSS string is cached. Each instance applies its own prefixes and tokens.
 
 Without --check or --write, stdout receives a CSS or module preview. An all
 preview is combined CSS, including CSS from module recipes. The --check
@@ -817,6 +825,6 @@ browser app. Consumers own their gallery and application scenarios. Each
 repository installs and builds independently of the other's test app.
 
 Deprecated Input and InputNumber addons are excluded from runtime and CSS.
-The original vendor/antd.css removes 48 grouping rules. Mixed selectors lose
+The snapshot under `vendor/antd/` omits 48 grouping rules. Mixed selectors lose
 only old classes and preserve current selectors and declarations.
 Input-number-features excludes the old addon selector and contains 64 rules.

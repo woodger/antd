@@ -100,10 +100,8 @@ and respects focus chosen outside. When unmounting with focus on the
 group, focus moves to an accessible saved neighbor in the current
 dialog or document. The containing Modal or Drawer handles Escape.
 
-The standalone `Skeleton.Avatar`, `Skeleton.Button`, `Skeleton.Input`,
-`Skeleton.Image`, and `Skeleton.Node` are also exported as
-`SkeletonAvatar`, `SkeletonButton`, `SkeletonInput`, `SkeletonImage`,
-and `SkeletonNode`. These are the same Svelte components. Avatar,
+Import individual placeholders as `SkeletonAvatar`, `SkeletonButton`,
+`SkeletonInput`, `SkeletonImage`, and `SkeletonNode`. Avatar,
 Button, and Input inherit `componentSize`. A local size takes
 precedence, including 0 for Avatar. They support `small`, `medium`, and
 `large`. Avatar also accepts a number. The main Skeleton's avatar

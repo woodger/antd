@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/image.css';
   // Registers images and ties the viewer index to the group's current list. Selection events go to
   // the same owner.
   import { untrack } from 'svelte';

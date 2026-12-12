@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/empty.css';
   import { onMount } from 'svelte';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';

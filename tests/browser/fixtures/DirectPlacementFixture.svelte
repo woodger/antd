@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText } from '@woodger/antd';
+  import {
+    ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText, TooltipUniqueProvider
+  } from '@woodger/antd';
   import {
     describeDirectPlacement, directPlacementSurface, type DirectPlacementProfile
   } from '../popup/direct-placement-driver';
@@ -26,7 +28,7 @@
     <button type="button" id="direct-placement-open" onclick={() => { open = !open; }}>Open</button>
     <button type="button" id="direct-placement-next" onclick={() => { stage += 1; }}>Next</button>
     <section style={sectionStyle}>
-      <Tooltip.UniqueProvider>
+      <TooltipUniqueProvider>
         {#if profile === 'handoff'}
           <div style:display="flex" style:gap="180px">
             <Tooltip {...first} title="First payload" children={trigger} />
@@ -47,7 +49,7 @@
         {:else}
           <Tooltip {...surface} children={trigger} />
         {/if}
-      </Tooltip.UniqueProvider>
+      </TooltipUniqueProvider>
     </section>
   </main>
 </ConfigProvider>

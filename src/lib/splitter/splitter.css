@@ -1,0 +1,5 @@
+@import '../vendor/splitter.css';
+
+[data-ant-splitter-native] > [data-ant-splitter-bar] {
+  --ant-control-item-bg-hover: var(--ant-color-fill-tertiary);
+}

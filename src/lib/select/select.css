@@ -1,0 +1,23 @@
+@import '../vendor/antd/select.css';
+
+/* Select retains the outer container, which owns compact geometry. */
+.ant-select-compact-item { border-radius: var(--ant-border-radius); }
+.ant-select-compact-item.ant-select-lg { border-radius: var(--ant-border-radius-lg); }
+.ant-select-compact-item.ant-select-sm { border-radius: var(--ant-border-radius-sm); }
+.ant-select-compact-item:focus-within:not(:hover) { z-index: 3; }
+.ant-select-compact-item.ant-select-disabled { z-index: 0; }
+
+.ant-select-css-var {
+  --ant-select-selector-bg: var(--ant-color-bg-container);
+  --ant-select-clear-bg: var(--ant-color-bg-container);
+  --ant-select-option-selected-color: var(--ant-color-text);
+  --ant-select-option-selected-bg: var(--ant-color-primary-bg);
+  --ant-select-option-active-bg: var(--ant-color-fill-tertiary);
+  --ant-select-option-font-size: var(--ant-font-size);
+  --ant-select-hover-border-color: var(--ant-color-primary-hover);
+  --ant-select-active-border-color: var(--ant-color-primary);
+  --ant-select-active-outline-color: color-mix(in srgb, var(--ant-color-primary) 15%, transparent);
+  --ant-select-multiple-item-bg: var(--ant-color-fill-tertiary);
+  --ant-select-multiple-item-color-disabled: var(--ant-color-text-disabled);
+  --ant-select-multiple-selector-bg-disabled: var(--ant-color-bg-container-disabled);
+}

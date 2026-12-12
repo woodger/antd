@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './message.css';
   // The surface lives independently of the queue. Changing the container can recreate DOM while
   // preserving the deadlines and handles of open messages.
   import { untrack } from 'svelte';

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './tabs.css';
   import { onDestroy, untrack, type Snippet } from 'svelte';
   import TabsPanel from './TabsPanel.svelte';
   import TabsEditIcon from './TabsEditIcon.svelte';

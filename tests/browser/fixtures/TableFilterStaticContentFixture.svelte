@@ -1,8 +1,9 @@
 <script lang="ts">
   import { untrack, type Snippet } from 'svelte';
   import {
-    ConfigProvider, enUS, Menu, Table, type RenderEmptyContent, type TableChange, type TableColumn,
-    type TableFilterDropdownOptions, type TableFilterDropdownProps, type TableFilterOption
+    ConfigProvider, enUS, Menu, Table, TableFilter, type RenderEmptyContent, type TableChange,
+    type TableColumn, type TableFilterDropdownOptions, type TableFilterDropdownProps,
+    type TableFilterOption
   } from '@woodger/antd';
 
   import source from './ant-design-table-filter-static-content-reference.json';
@@ -107,7 +108,8 @@
 
 <section id="table-filter-static-content-fixture">
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
-    <Table {columns} {dataSource} locale={{ filterTitle: 'Filter', filterConfirm: 'OK' }}
+    <Table components={{ filter: TableFilter }}
+      {columns} {dataSource} locale={{ filterTitle: 'Filter', filterConfirm: 'OK' }}
       pagination={false} onChange={noteChange} />
   </ConfigProvider>
   <button type="button">Outside</button>

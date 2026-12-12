@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './splitter.css';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getSplitterPrefixCss } from './splitter-prefix.engine';

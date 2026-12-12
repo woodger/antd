@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
-    Alert, ConfigProvider, Form, MessageHolder, NotificationHolder, Segmented,
-    createMessage, createNotification
+    Alert, ConfigProvider, MessageHolder, NotificationHolder, Segmented, createMessage,
+    createNotification, FormErrorList
   } from '@woodger/antd';
   import {
     feedbackMotionTheme, type FeedbackMotionProfile
@@ -50,7 +50,7 @@
     }} />
   {/key}
   <div class={`${prefixCls ?? 'ant'}-form-item`}>
-    <Form.ErrorList fieldId="feedback-motion" errors={showError ? ['Check this value'] : []}
+    <FormErrorList fieldId="feedback-motion" errors={showError ? ['Check this value'] : []}
       onVisibleChanged={open => { formEvents.push(open); }} />
   </div>
   <Segmented class="feedback-motion-segmented" options={['Short', 'Longer option']} />

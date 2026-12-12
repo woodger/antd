@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, enUS, Table, type RenderEmptyContent, type TableColumn
+    ConfigProvider, enUS, Table, TableFilter, type RenderEmptyContent, type TableColumn
   } from '@woodger/antd';
   import {
     tableEmptyProducerRows, type TableEmptyProducerProfile
@@ -47,7 +47,8 @@
     observed?.push(`provider:${name}`);
     return `Shared ${name}`;
   }}>
-    <Table {dataSource} {columns} loading={{ spinning }} pagination={false}
+    <Table components={{ filter: TableFilter }}
+      {dataSource} {columns} loading={{ spinning }} pagination={false}
       locale={{ emptyText: content === 'provider' ? undefined : producer }}
       empty={own ? ownEmpty : undefined} />
   </ConfigProvider>

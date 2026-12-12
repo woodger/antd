@@ -1,6 +1,6 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
-  import { ConfigProvider, Drawer, Image, Modal, enUS } from '@woodger/antd';
+  import { ConfigProvider, Drawer, Image, Modal, enUS, ImagePreviewGroup } from '@woodger/antd';
   import {
     dialogRequestDraftLabel, dialogRequestHostClass, dialogRequestIds as ids, dialogRequestPhoto,
     dialogRequestProfiles, dialogRequestTitle
@@ -98,7 +98,7 @@
       {:else if profile.family === 'Image'}
         <Image src={dialogRequestPhoto} alt="Preview sample" {classNames} preview={imagePreview} />
       {:else}
-        <Image.PreviewGroup {items} {classNames} preview={groupPreview} />
+        <ImagePreviewGroup {items} {classNames} preview={groupPreview} />
       {/if}
     {/if}
     {#if second || profile.update === 'passive'}

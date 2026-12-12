@@ -1,0 +1,23 @@
+@import '../vendor/antd/button.css';
+
+:is(.ant-btn,[data-ant-button-root]) {
+  --ant-button-default-color: var(--ant-color-text);
+  --ant-button-default-bg: var(--ant-color-bg-container);
+  --ant-button-default-border-color: var(--ant-color-border);
+  --ant-button-default-border-color-disabled: var(--ant-color-border-disabled);
+  --ant-button-default-bg-disabled: var(--ant-color-fill-tertiary);
+  --ant-button-dashed-bg-disabled: var(--ant-color-fill-tertiary);
+  --ant-button-default-hover-bg: var(--ant-color-bg-container);
+  --ant-button-default-hover-color: var(--ant-color-primary-hover);
+  --ant-button-default-hover-border-color: var(--ant-color-primary-hover);
+  --ant-button-default-active-bg: var(--ant-color-bg-container);
+  --ant-button-default-active-color: var(--ant-color-primary-active);
+  --ant-button-default-active-border-color: var(--ant-color-primary-active);
+  --ant-button-text-text-color: var(--ant-color-text);
+  --ant-button-text-text-hover-color: var(--ant-color-text);
+  --ant-button-text-text-active-color: var(--ant-color-text);
+  --ant-button-text-hover-bg: var(--ant-color-fill-tertiary);
+  --ant-button-content-font-size: var(--ant-font-size);
+  --ant-button-content-font-size-sm: var(--ant-font-size);
+  --ant-button-content-font-size-lg: var(--ant-font-size-lg);
+}

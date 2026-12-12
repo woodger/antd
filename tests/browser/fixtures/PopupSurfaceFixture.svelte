@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText,
+    ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText, TooltipUniqueProvider,
     type SliderTooltipConfig, type TooltipProps
   } from '@woodger/antd';
   import type { PopupSurfaceProfile } from '../popup/popup-surface-driver';
@@ -87,9 +87,9 @@
         Text that overflows the available width
       </TypographyText>
     {:else if profile === 'shared'}
-      <Tooltip.UniqueProvider>
+      <TooltipUniqueProvider>
         <Tooltip {...surface} title="Shared" trigger="hover" children={triggerButton} />
-      </Tooltip.UniqueProvider>
+      </TooltipUniqueProvider>
     {:else if profile === 'requests'}
       <Slider defaultValue={35} tooltip={requestOptions} style={sliderStyle} />
     {:else if profile === 'force-render'}

@@ -16,7 +16,9 @@
 </script>
 
 <script lang="ts">
-  import { ConfigProvider, Result, theme } from '@woodger/antd';
+  import {
+    ConfigProvider, Result, theme, ResultImage403, ResultImage404, ResultImage500
+  } from '@woodger/antd';
   import type {
     ResultConfig, ResultSemanticInfo, ResultSemanticSlots, ResultRef, ThemeConfig
   } from '@woodger/antd';
@@ -116,9 +118,9 @@
     <div data-result-source-frame style={'width:600px;'
       + 'max-width:100%'}>
       {#if mounted}
-        {#if sample.staticImage === '403'}<Result.PRESENTED_IMAGE_403 />
-        {:else if sample.staticImage === '404'}<Result.PRESENTED_IMAGE_404 />
-        {:else if sample.staticImage === '500'}<Result.PRESENTED_IMAGE_500 />
+        {#if sample.staticImage === '403'}<ResultImage403 />
+        {:else if sample.staticImage === '404'}<ResultImage404 />
+        {:else if sample.staticImage === '500'}<ResultImage500 />
         {:else}<Result {...resultProps} bind:nativeElement bind:ref />{/if}
       {/if}
     </div>

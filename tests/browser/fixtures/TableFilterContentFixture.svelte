@@ -2,7 +2,7 @@
   // Observes labels separately from the selected values, queries and events Table.
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, Table, type RenderEmptyContent, type TableChange, type TableColumn,
+    ConfigProvider, Table, TableFilter, type RenderEmptyContent, type TableChange, type TableColumn,
     type TableFilterOption, type TableFilters
   } from '@woodger/antd';
   import enUS from '@woodger/antd/locale/en_US';
@@ -86,7 +86,8 @@
 
 <section id="table-filter-content-fixture">
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
-    <Table {columns} {dataSource} pagination={false} onChange={noteChange} />
+    <Table components={{ filter: TableFilter }}
+      {columns} {dataSource} pagination={false} onChange={noteChange} />
   </ConfigProvider>
   <button type="button" onclick={() => { snippetText = 'Updated label'; }}>Update snippet text</button>
   <button type="button" onclick={() => { delete arraySuffix[0]; }}>Remove array text</button>

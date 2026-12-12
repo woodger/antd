@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, Input, type InputOTPProps, type InputOTPSeparatorContent } from '@woodger/antd';
+  import {
+    ConfigProvider, InputOTP, type InputOTPProps, type InputOTPSeparatorContent
+  } from '@woodger/antd';
   import {
     otpSeparatorClasses, otpSeparatorProvider, otpSeparatorStyles
   } from '../input/input-otp-separator-driver';
@@ -44,7 +46,7 @@
 <button id="separator-omit" type="button" onclick={() => { mode = 'omit'; }}>omit</button>
 <button id="separator-restore" type="button" onclick={() => { mode = 'static'; }}>restore</button>
 <ConfigProvider otp={otpSeparatorProvider}>
-  <Input.OTP id="separator-otp" aria-label="Separator code" {length} defaultValue="12"
+  <InputOTP id="separator-otp" aria-label="Separator code" {length} defaultValue="12"
     classNames={otpSeparatorClasses} styles={otpSeparatorStyles} separator={separators[mode]}
     onInput={cells => { events.push(['input', cells]); }}
     onChange={code => { events.push(['change', code]); }} />

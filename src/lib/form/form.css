@@ -1,0 +1,8 @@
+@import '../vendor/antd/form.css';
+
+.ant-form-css-var {
+  --ant-form-label-color: var(--ant-color-text);
+  --ant-form-label-font-size: var(--ant-font-size);
+  --ant-form-label-required-mark-color: var(--ant-color-error);
+  --ant-form-label-height: var(--ant-control-height);
+}

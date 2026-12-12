@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Table, type TableColumn } from '@woodger/antd';
+  import { Table, Pagination, TableFilter, type TableColumn } from '@woodger/antd';
   import {
     createServerControls,
     type ServerPerson
@@ -47,6 +47,7 @@
   <label><input type="checkbox" bind:checked={controls.loading} /> Server table loading</label>
   <label><input type="checkbox" bind:checked={controls.noPagination} /> Disable server pagination</label>
   <Table
+    components={{ pagination: Pagination, filter: TableFilter }}
     mode={controls.client ? 'client' : 'server'}
     total={controls.total}
     dataSource={controls.rows}

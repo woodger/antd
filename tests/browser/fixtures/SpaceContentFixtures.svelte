@@ -1,6 +1,8 @@
 <script lang="ts">
-  import { Button, ConfigProvider, Input, Space, type SpaceCompactProps, type SpaceContent }
-    from '@woodger/antd';
+  import {
+    Button, ConfigProvider, Input, Space, SpaceAddon, SpaceCompact, type SpaceCompactProps,
+    type SpaceContent
+  } from '@woodger/antd';
 
   let { direction }: { direction: 'ltr' | 'rtl'; } = $props();
   let phase = $state(0);
@@ -21,7 +23,7 @@
 {#snippet groupTitle()}<b>Part</b>{/snippet}
 {#snippet part()}<b>part</b>{/snippet}
 {#snippet editor()}<Input defaultValue="Draft" aria-label="Compact editor" />{/snippet}
-{#snippet addon()}<Space.Addon children={addonChildren} />{/snippet}
+{#snippet addon()}<SpaceAddon children={addonChildren} />{/snippet}
 {#snippet action()}<Button onClick={() => { presses += 1; }}>Apply</Button>{/snippet}
 
 <button id="probe-update" type="button" onclick={() => { phase += 1; }}>Change entries</button>
@@ -30,6 +32,6 @@
   <Space id="probe-space" children={spaceChildren} {separator} />
   <Space id="probe-keyed" items={[{ key: 'group', children: [groupTitle, [' group ', false, 0]] },
     [null, 'Tail']]} children="Ignored" />
-  <Space.Compact id="probe-compact" size="small" items={compactItems} />
+  <SpaceCompact id="probe-compact" size="small" items={compactItems} />
 </ConfigProvider>
 <output id="probe-presses">{presses}</output>

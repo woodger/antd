@@ -4,6 +4,10 @@
   ValueField extends string = string,
   EditorElement extends HTMLElement = HTMLInputElement
 ">
+  import '../style/base.css';
+  import '../select/select.css';
+  import '../vendor/tree-select-popup-motion.css';
+  import './cascader.css';
   // Manages selected paths, search, and expanded Cascader columns. The popup and panel share one
   // option index.
   import { onDestroy, tick, untrack } from 'svelte';

@@ -2,7 +2,8 @@
   // The owner's conditions are specified by the inputs of independent profiles Table.
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, enUS, Table, type TableColumn, type TableExpandable, type TableKey
+    ConfigProvider, enUS, Table, Pagination, TableFilter, type TableColumn, type TableExpandable,
+    type TableKey
   } from '@woodger/antd';
   import reference from './ant-design-table-tree-reference.json' with { type: 'json' };
 
@@ -103,6 +104,7 @@
   <ConfigProvider locale={enUS} direction={profile.rtl ? 'rtl' : 'ltr'}
     theme={{ cssVar: {}, token: { motion: false } }}>
     <Table
+      components={{ pagination: Pagination, filter: TableFilter }}
       {dataSource}
       {columns}
       {expandable}

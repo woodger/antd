@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './layout.css';
   import { onDestroy, tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { createRawSnippet } from 'svelte';
   import {
-    ConfigProvider, enUS, Table, type TableColumn, type TablePanelRender, type TableSummaryContentConfig
+    ConfigProvider, enUS, Table, Pagination, TableFilter, TableSummaryRow, TableSummaryCell,
+    type TableColumn, type TablePanelRender, type TableSummaryContentConfig
   } from '@woodger/antd';
   import {
     tablePanelProducerPageSizes, tablePanelProducerRows, type TablePanelProducerProfile,
@@ -59,9 +60,9 @@
 
 {#snippet titleLabel()}<strong>Page</strong>{/snippet}
 {#snippet editor()}
-  <Table.Summary.Row>
-    <Table.Summary.Cell index={0} colSpan={2}><input aria-label="Summary draft" /></Table.Summary.Cell>
-  </Table.Summary.Row>
+  <TableSummaryRow>
+    <TableSummaryCell index={0} colSpan={2}><input aria-label="Summary draft" /></TableSummaryCell>
+  </TableSummaryRow>
 {/snippet}
 
 <section id="table-panel-render-producer" style:width="560px">
@@ -69,7 +70,8 @@
   <button type="button" onclick={() => { filtered = true; }}>Keep even keys</button>
   <button type="button" onclick={() => { empty = true; }}>Clear rows</button>
   <ConfigProvider locale={enUS} {theme}>
-    <Table dataSource={empty ? [] : tablePanelProducerRows} {columns} {title} {footer} {summary}
+    <Table components={{ pagination: Pagination, filter: TableFilter }}
+      dataSource={empty ? [] : tablePanelProducerRows} {columns} {title} {footer} {summary}
       {virtual} {scroll} size="small"
       pagination={{ pageSize: tablePanelProducerPageSizes[profile], showSizeChanger: false }}
       onChange={change => changes.push([change.action, change.pagination.current])} />

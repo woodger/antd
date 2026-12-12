@@ -1,4 +1,6 @@
 <script lang="ts" generics="DateType extends object">
+  import '../style/base.css';
+  import './date-picker.css';
   // Coordinates both editors, the draft range, and the calendar panels. Committing a range is
   // separate from navigation.
   import { onDestroy, onMount, tick, untrack } from 'svelte';

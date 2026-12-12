@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Image } from '@woodger/antd';
+  import { ConfigProvider, Image, ImagePreviewGroup } from '@woodger/antd';
   import source from './ant-design-image-css-object-reference.json';
 
   const { settings } = source;
@@ -36,7 +36,7 @@
   <Image src={firstImage} {width} {height} placeholder={{ progress: { percent } }}
     styles={styles.progress} style={styles.direct} />
   <section id="probe-group">
-    <Image.PreviewGroup items={settings.images} classNames={groupClasses}
+    <ImagePreviewGroup items={settings.images} classNames={groupClasses}
       styles={() => ({ popup: styles.popup })} preview={{
         motionName: '',
         onOpenChange: (open, info) => events.push('open:' + open + ':' + info.current),
@@ -44,7 +44,7 @@
         countRender: count
       }}>
       <Image src={firstImage} alt="Open group" />
-    </Image.PreviewGroup>
+    </ImagePreviewGroup>
   </section>
   <output id="probe-events">{JSON.stringify(events)}</output>
 </ConfigProvider>

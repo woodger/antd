@@ -224,7 +224,7 @@ and pinned range tooltips. The point stays fixed as the pointer
 moves inside the control or the value changes. Another entry
 updates the point for that thumb. Focus before the first entry
 uses the thumb. The active range tooltip and the shared
-`Tooltip.UniqueProvider` panel track the current thumb. Toggling
+`TooltipUniqueProvider` panel track the current thumb. Toggling
 `alignPoint` updates the open tooltip in place. The inherited
 Tooltip trigger controls pointer capture, and its semantic
 callbacks receive the requested `alignPoint` value.
@@ -309,7 +309,7 @@ in `onBlur`. The request then uses the latest callback.
 `tooltip.afterOpenChange(next)` runs after the actual transition
 of a separate tooltip. A pinned range reports each thumb's
 transition. The active range uses one tooltip, and
-`Tooltip.UniqueProvider` owns the shared transition.
+`TooltipUniqueProvider` owns the shared transition.
 `tooltip.motion.motionName` selects custom CSS motion. An empty
 name, disabled theme motion, or reduced motion settles the
 visibility change without animation.
@@ -318,7 +318,7 @@ visibility change without animation.
 `tooltip.popupMotion` supplies phase callbacks and styles to the handle
 tooltip. [Direct popup motion](tooltip.md#direct-popup-motion)
 
-Inside `Tooltip.UniqueProvider`, `tooltip.uniqueContainerClassName` and
+Inside `TooltipUniqueProvider`, `tooltip.uniqueContainerClassName` and
 `tooltip.uniqueContainerStyle` customize the background for the active handle.
 [Shared background overrides](tooltip.md#direct-shared-background-overrides)
 
@@ -327,9 +327,9 @@ modes. Precedence and lazy SSR follow standalone Tooltip.
 `tooltip.autoDestroy` overrides this setting for standalone thumb tooltips.
 [Direct popup disposal](tooltip.md#direct-popup-disposal)
 
-Content is retained by default. Inside Tooltip.UniqueProvider,
+Content is retained by default. Inside TooltipUniqueProvider,
 thumbs share the group's panel. `tooltip.unique=false` keeps
-separate thumb tooltips. [Tooltip.UniqueProvider](tooltip.md#shared-tooltip-for-multiple-triggers)
+separate thumb tooltips. [TooltipUniqueProvider](tooltip.md#shared-tooltip-for-multiple-triggers)
 
 `ConfigProvider.theme.components.Slider` applies all 18 upstream
 tokens to both modes and orientations. For example,

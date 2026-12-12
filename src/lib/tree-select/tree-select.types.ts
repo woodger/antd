@@ -95,7 +95,7 @@ interface TreeSelectBasicNode<Data extends object = TreeSelectNode> {
 export interface TreeSelectNode extends TreeSelectBasicNode {
   children?: readonly TreeSelectNode[];
 }
-/** Declarative node TreeSelect.TreeNode; children contains nested ads. */
+/** TreeSelectTreeNode accepts nested node declarations through its children snippet. */
 export interface TreeSelectTreeNodeProps<Data extends object = TreeSelectNode> extends TreeSelectBasicNode<Data> {
   children?: Snippet;
 }

@@ -26,11 +26,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    ConfigProvider,
-    Tree,
-    type DirectoryTree,
-    type TreeEventNode,
-    type TreeExpandAction
+    ConfigProvider, Tree, DirectoryTree, type TreeEventNode, type TreeExpandAction
   } from '@woodger/antd';
 
   let { sample }: { sample: DirectorySample } = $props();
@@ -98,7 +94,7 @@
   theme={{ cssVar: {}, token: { motion: false }, components: { Tree: sample.tokens } }}>
   <section data-directory-host>
     {#if mounted}
-      <Tree.DirectoryTree bind:this={model} bind:nativeElement={element} treeData={data}
+      <DirectoryTree bind:this={model} bind:nativeElement={element} treeData={data}
         class={['directory-user-array', { 'directory-user-object': true }]}
         {multiple} disabled={sample.disabled} expandAction={action} {showIcon} {blockNode}
         icon={customIcon ? directoryIcon : undefined}

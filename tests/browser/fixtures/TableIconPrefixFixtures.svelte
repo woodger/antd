@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, Table, enUS, type TableColumn } from '@woodger/antd';
+  import {
+    ConfigProvider, Table, TableFilter, TableSelectionMenu, enUS, type TableColumn
+  } from '@woodger/antd';
   import {
     tableIconFilters, tableIconProfiles, tableIconRows, tableIconTheme
   } from '../table/table-icon-prefix-driver';
@@ -34,7 +36,8 @@
     sortIcon, filterIcon
   }] : [nameColumn]}
   <section id={`table-icons-${name}`}>
-    <Table {prefixCls} {columns} dataSource={tableIconRows} pagination={false} showSorterTooltip={false}
+    <Table components={{ filter: TableFilter, selectionMenu: TableSelectionMenu }}
+      {prefixCls} {columns} dataSource={tableIconRows} pagination={false} showSorterTooltip={false}
       rowSelection={selection} {getPopupContainer} locale={{ filterConfirm: 'OK' }}
       onChange={primary ? event => { events.push(event.action); } : undefined} />
   </section>

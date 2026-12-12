@@ -1,4 +1,4 @@
-# TimeRangePicker (TimePicker.RangePicker)
+# TimeRangePicker
 
 TimeRangePicker selects a time range.
 

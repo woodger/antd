@@ -1,4 +1,4 @@
-# InputOTP (Input.OTP)
+# InputOTP
 
 InputOTP splits a code across individual Input cells. The group uses role=group.
 Cells are named “OTP Input 1”, “OTP Input 2”, and so on by default.

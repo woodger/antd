@@ -2,9 +2,8 @@
   import dayjs, { type Dayjs } from 'dayjs';
   import utc from 'dayjs/plugin/utc.js';
   import {
-    TimePicker, ConfigProvider, Form, FormItem, createForm,
-    type RangePickerValue, type TimePickerCellRenderInfo,
-    type TimeRangePickerFocusOptions, type TimeRangePickerProps
+    ConfigProvider, Form, FormItem, createForm, TimeRangePicker, type RangePickerValue,
+    type TimePickerCellRenderInfo, type TimeRangePickerFocusOptions, type TimeRangePickerProps
   } from '@woodger/antd';
 
   dayjs.extend(utc);
@@ -241,7 +240,7 @@
         <label for="interval-start">Interval start</label>
         <label for="interval-end">Interval end</label>
         <div class="holder">
-          {#if mounted}{#key instance}<TimePicker.RangePicker
+          {#if mounted}{#key instance}<TimeRangePicker
             bind:this={picker}
             bind:nativeElement={root}
             bind:startInput={start}
@@ -346,7 +345,7 @@
   <output aria-label="Interval data">{data}</output>
   <Form {form} onFinish={values => { submitted = stamps(values.interval); }} class="interval-form">
     <FormItem name="interval" label="Form interval">
-      <TimePicker.RangePicker
+      <TimeRangePicker
         value={form.values.interval}
         onChange={next => form.setFieldValue('interval', next)}
       />

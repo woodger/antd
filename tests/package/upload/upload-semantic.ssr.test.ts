@@ -1,6 +1,6 @@
 import { render } from 'svelte/server';
 import type { ComponentProps } from 'svelte';
-import { Upload, type UploadProps, type UploadSemanticInfo } from '@woodger/antd';
+import { Upload, UploadDragger, type UploadProps, type UploadSemanticInfo } from '@woodger/antd';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import registry from '../../porting-registry';
 import reference from '../../browser/fixtures/ant-design-upload-semantic-reference.json';
@@ -74,7 +74,7 @@ describe('Upload server render prop', () => {
     });
     expectTypeOf<ComponentProps<typeof Upload>['supportServerRender']>()
       .toEqualTypeOf<boolean | undefined>();
-    expectTypeOf<ComponentProps<typeof Upload.Dragger>['supportServerRender']>()
+    expectTypeOf<ComponentProps<typeof UploadDragger>['supportServerRender']>()
       .toEqualTypeOf<UploadProps['supportServerRender']>();
     expectTypeOf<UploadSemanticInfo['props']['supportServerRender']>().toEqualTypeOf<boolean>();
   });

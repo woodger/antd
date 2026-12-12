@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, Dropdown, Table, Tabs, type TableColumn } from '@woodger/antd';
+  import {
+    ConfigProvider, Dropdown, Table, TableFilter, Tabs, type TableColumn
+  } from '@woodger/antd';
   import { getDropdownAnimationOptions, type DropdownAnimationProfile } from '../dropdown/dropdown-animation-driver';
 
   let { profile }: { profile: DropdownAnimationProfile; } = $props();
@@ -49,7 +51,8 @@
   <main style:margin="120px" style:width="320px">
     <div bind:this={portal} id="animation-portal" style:transform="translateX(25px)">
       {#if profile === 'table-filter'}
-        <Table {columns} dataSource={rows} pagination={false} />
+        <Table components={{ filter: TableFilter }}
+          {columns} dataSource={rows} pagination={false} />
       {:else if profile.startsWith('tabs-')}
         <Tabs {items} more={{ ...options, visible: open, afterOpenChange: report,
           overlayClassName: 'animation-popup', popupRender: editor }} />

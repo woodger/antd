@@ -1,4 +1,7 @@
 <script lang="ts" generics="DateType">
+  import '../style/base.css';
+  import '../picker/date-picker.css';
+  import './calendar.css';
   // Connects Calendar modes to the calendar adapter and selection state. The grid preserves the
   // cell order used by keyboard navigation and tabIndex.
   import { onDestroy, untrack, type Snippet } from 'svelte';

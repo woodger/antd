@@ -2,7 +2,7 @@
   import { untrack } from 'svelte';
   import {
     AvatarGroup, ConfigProvider, Dropdown, FloatButton, Form, FormItem, Menu, Popconfirm, Popover,
-    Rate, Segmented, Slider, Table, Tabs, Tooltip, TypographyParagraph
+    Rate, Segmented, Slider, Table, Tabs, Tooltip, TypographyParagraph, TooltipUniqueProvider
   } from '@woodger/antd';
   import { getPopupStretchProfile, type PopupStretchProfile } from '../popup/popup-stretch-driver';
 
@@ -156,7 +156,7 @@
   </div>
   <div id="probe-stretch-stage">
     {#if sample.shared}
-      <Tooltip.UniqueProvider>{@render owner()}</Tooltip.UniqueProvider>
+      <TooltipUniqueProvider>{@render owner()}</TooltipUniqueProvider>
     {:else}
       {@render owner()}
     {/if}

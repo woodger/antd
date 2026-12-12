@@ -3,7 +3,8 @@
   import {
     AutoComplete, Cascader, ColorPicker, ConfigProvider, Drawer, Dropdown, Image, ImagePreviewGroup,
     Mentions, Menu, MessageHolder, Modal, NotificationHolder, Popover, Select, Tabs, Tooltip, Tour,
-    TreeSelect, createMessage, createNotification, type GetContainer, type TreeSelectRootContext
+    TreeSelect, createMessage, createNotification, TooltipUniqueProvider, type GetContainer,
+    type TreeSelectRootContext
   } from '@woodger/antd';
 
   const query = new URLSearchParams(globalThis.location?.search);
@@ -203,7 +204,7 @@
         {:else if family === 'tooltip'}
           {@render tooltip()}
         {:else if family === 'tooltip-unique'}
-          <Tooltip.UniqueProvider>{@render tooltip()}</Tooltip.UniqueProvider>
+          <TooltipUniqueProvider>{@render tooltip()}</TooltipUniqueProvider>
         {:else if family === 'menu'}
           <Menu mode="vertical" items={menuItems} openKeys={open ? ['branch'] : []}
             forceSubMenuRender={forced} getPopupContainer={popupHostGetter} popupRender={content} />

@@ -1,0 +1,5 @@
+@import '../vendor/message.css';
+
+.ant-message-css-var {
+  --ant-message-content-bg: var(--ant-color-bg-elevated);
+}

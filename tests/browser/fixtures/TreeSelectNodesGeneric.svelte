@@ -17,6 +17,6 @@
 
 {#snippet icon(entry: TreeEventNode<Entry>)}{entry.payload.name}{entry.selected}{/snippet}
 <TreeSelect {...options}>
-  <TreeSelect.TreeNode {...node} />
+  <TreeSelectTreeNode {...node} />
   <TreeSelectTreeNode value={1} title="Named declaration" />
 </TreeSelect>

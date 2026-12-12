@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, Statistic, type RenderEmptyContent, type StatisticValue }
-    from '@woodger/antd';
+  import {
+    ConfigProvider, Statistic, StatisticTimer, type RenderEmptyContent, type StatisticValue
+  } from '@woodger/antd';
   import type { Snippet } from 'svelte';
   import reference from './ant-design-statistic-content-reference.json' with { type: 'json' };
 
@@ -50,7 +51,7 @@
 <ConfigProvider {direction} {theme}>
   <input id="probe-editor" aria-label="Draft" value="Draft" />
   {#if profile.timer}
-    <Statistic.Timer {...metricProps} type="countup" format="HH:mm:ss" />
+    <StatisticTimer {...metricProps} type="countup" format="HH:mm:ss" />
   {:else}
     <Statistic {...metricProps} />
   {/if}

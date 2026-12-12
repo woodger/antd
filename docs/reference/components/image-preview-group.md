@@ -1,4 +1,4 @@
-# ImagePreviewGroup (Image.PreviewGroup)
+# ImagePreviewGroup
 
 ImagePreviewGroup gives its child Image components a shared viewer. Children
 render without an extra DOM wrapper.

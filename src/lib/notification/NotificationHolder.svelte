@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/notification.css';
   // One surface and one timer owner serve all placements. Changing the portal target recreates
   // lists while retaining the outer instance and its queue.
   import { untrack } from 'svelte';

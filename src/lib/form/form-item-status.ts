@@ -30,8 +30,8 @@ export function isolateFormItemStyle() {
 }
 
 /**
- * Analogue Form.Item.useStatus; caused by the initialization of the component. Read the getter
- * field of the returned object: destructuring fixes snapshot.
+ * Call FormItem.useStatus during component initialization. Read the returned getters directly
+ * to observe changes. Destructuring captures their current values.
  */
 export function useFormItemStatus(): FormItemStatus {
   const context = useFormItemStatusContext();

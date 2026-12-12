@@ -1,0 +1,31 @@
+@import '../vendor/antd/date-picker.css';
+@import '../vendor/date-picker.css';
+
+.ant-picker-css-var {
+  --ant-date-picker-padding-block: max(0px, calc((var(--ant-control-height) - var(--ant-font-size) * var(--ant-line-height)) / 2 - var(--ant-line-width)));
+  --ant-date-picker-padding-block-sm: max(0px, calc((var(--ant-control-height-sm) - var(--ant-font-size) * var(--ant-line-height)) / 2 - var(--ant-line-width)));
+  --ant-date-picker-padding-block-lg: max(0px, calc((var(--ant-control-height-lg) - var(--ant-font-size-lg) * var(--ant-line-height-lg)) / 2 - var(--ant-line-width)));
+  --ant-date-picker-padding-inline: calc(var(--ant-padding-sm) - var(--ant-line-width));
+  --ant-date-picker-padding-inline-sm: calc(var(--ant-padding-xs) - var(--ant-line-width));
+  --ant-date-picker-padding-inline-lg: calc(var(--ant-padding-sm) - var(--ant-line-width));
+  --ant-date-picker-active-border-color: var(--ant-color-primary);
+  --ant-date-picker-hover-border-color: var(--ant-color-primary-hover);
+  --ant-date-picker-active-shadow: 0 0 0 2px color-mix(in srgb, var(--ant-color-primary) 15%, transparent);
+  --ant-date-picker-error-active-shadow: 0 0 0 2px color-mix(in srgb, var(--ant-color-error) 6%, transparent);
+  --ant-date-picker-warning-active-shadow: 0 0 0 2px color-mix(in srgb, var(--ant-color-warning) 6%, transparent);
+  --ant-date-picker-hover-bg: var(--ant-color-bg-container);
+  --ant-date-picker-active-bg: var(--ant-color-bg-container);
+  --ant-date-picker-input-font-size: var(--ant-font-size);
+  --ant-date-picker-input-font-size-sm: var(--ant-font-size);
+  --ant-date-picker-input-font-size-lg: var(--ant-font-size-lg);
+  --ant-date-picker-addon-bg: var(--ant-color-fill-alter);
+  --ant-date-picker-cell-hover-bg: var(--ant-control-item-bg-hover);
+  --ant-date-picker-cell-bg-disabled: var(--ant-color-bg-container-disabled);
+  --ant-date-picker-cell-active-with-range-bg: var(--ant-control-item-bg-active);
+  --ant-date-picker-time-column-width: calc(var(--ant-control-height-lg) * 1.4);
+  --ant-date-picker-cell-width: calc(var(--ant-control-height-sm) * 1.5);
+  --ant-date-picker-cell-height: var(--ant-control-height-sm);
+  --ant-date-picker-text-height: var(--ant-control-height-lg);
+  --ant-date-picker-without-time-cell-height: calc(var(--ant-control-height-lg) * 1.65);
+  --ant-date-picker-z-index-popup: calc(var(--ant-z-index-popup-base) + 50);
+}

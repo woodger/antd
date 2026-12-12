@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Button, Form, Input, createForm } from '@woodger/antd';
+  import { Button, Form, Input, createForm, FormList, FormItem } from '@woodger/antd';
 
   let { sparse = false, rootId = 'form-list-fixture' }: {
     sparse?: boolean;
@@ -48,7 +48,7 @@
     onFinish={(values) => { submitted = JSON.stringify(values); }}
     onFinishFailed={(error) => { errors = JSON.stringify(error.errorFields); }}
   >
-    <Form.List
+    <FormList
       name="users"
       initialValue={[{ name: 'Ignored default' }]}
       rules={[{ validator: (value) => Array.isArray(value) && value.length
@@ -58,7 +58,7 @@
         <div aria-label="User rows">
           {#each fields as field (field.key)}
             <div data-list-key={field.key} data-list-index={field.name}>
-              <Form.Item
+              <FormItem
                 name={[field.name, 'name']}
                 label={`User ${field.key}`}
                 htmlFor={`user-${field.key}`}
@@ -68,7 +68,7 @@
                   value={form.values.users[field.name]?.name ?? ''}
                   onValueChange={(value) => form.setFieldValue(['users', field.name, 'name'], value)}
                 />
-              </Form.Item>
+              </FormItem>
               <button type="button" onclick={() => operation.remove(field.name)}>
                 Remove user {field.key}
               </button>
@@ -93,7 +93,7 @@
         <output aria-label="List fields">{JSON.stringify(fields)}</output>
         <output aria-label="List errors">{JSON.stringify(meta.errors)}</output>
       {/snippet}
-    </Form.List>
+    </FormList>
     <Button htmlType="submit">Submit list</Button>
     <Button htmlType="reset">Reset list</Button>
   </Form>

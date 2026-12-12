@@ -1,0 +1,12 @@
+@import '../vendor/antd/transfer.css';
+@import '../vendor/transfer.css';
+
+.ant-transfer-css-var {
+  --ant-transfer-list-width: 180px;
+  --ant-transfer-list-height: 200px;
+  --ant-transfer-list-width-lg: 250px;
+  --ant-transfer-header-height: var(--ant-control-height-lg);
+  --ant-transfer-item-height: var(--ant-control-height);
+  --ant-transfer-item-padding-block: calc((var(--ant-control-height) - round(nearest, calc(var(--ant-font-size) * var(--ant-line-height)), 1px)) / 2);
+  --ant-transfer-transfer-header-vertical-padding: round(up, calc((var(--ant-control-height-lg) - var(--ant-line-width) - round(nearest, calc(var(--ant-font-size) * var(--ant-line-height)), 1px)) / 2), 1px);
+}

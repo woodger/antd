@@ -1,9 +1,8 @@
 import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 import template from '../vendor/button-prefix.css.js';
 
-// Keep only glyph alignment and sizing. The two-character spacing rule uses the native label wrapper.
-const iconRules = (template.match(/[^{}]* \.anticon(?![-\w])[^{}]*\{[^{}]*\}/g)?.join('') ?? '')
-  .replaceAll(':where(.ant-btn-css-var)', '');
+// Only custom icon namespaces need the glyph alignment rules from the full template.
+let iconRules: string | undefined;
 
 /** Button, private token variables, and glyphs have independent namespaces. */
 export function getButtonPrefixCss(prefix: string, rootPrefix = 'ant', iconPrefix = defaultIconPrefix) {
@@ -19,6 +18,8 @@ export function getButtonPrefixCss(prefix: string, rootPrefix = 'ant', iconPrefi
   const namespace = rootPrefix.replaceAll('.', '');
   let css = customComponent ? renderRules(template, prefix, namespace, `:where(${owner})`) : '';
   if (customIcons) {
+    iconRules ??= (template.match(/[^{}]* \.anticon(?![-\w])[^{}]*\{[^{}]*\}/g)?.join('') ?? '')
+      .replaceAll(':where(.ant-btn-css-var)', '');
     const scope = `:where(${owner}[data-ant-button-icon-prefix=${JSON.stringify(iconPrefix)}])`;
     css += renderRules(iconRules, prefix, namespace, scope, iconClassSelector(iconPrefix));
   }

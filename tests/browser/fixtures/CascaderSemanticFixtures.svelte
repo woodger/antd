@@ -4,7 +4,7 @@
 
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Cascader, ConfigProvider, Form, type CascaderSemantic } from '@woodger/antd';
+  import { Cascader, ConfigProvider, Form, FormItem, type CascaderSemantic } from '@woodger/antd';
 
   const searchParams = new URLSearchParams(globalThis.location?.search);
   const requested = searchParams.get('profile');
@@ -91,14 +91,14 @@
         } })} />
     {:else if profile === 'multiple'}
       <Form disabled size="large" variant="underlined">
-        <Form.Item validateStatus="warning">
+        <FormItem validateStatus="warning">
           <Cascader {...multiple} class="semantic-control"
             classNames={({ props }) => ({ root: 'sem-' + (props.fieldNames?.value ?? 'default') })}
             styles={({ props }) => ({ root: {
               '--semantic-region': props.options?.[0]?.region,
               '--semantic-local': snapshot(props, multiple)
             } })} />
-        </Form.Item>
+        </FormItem>
       </Form>
     {:else}
       <Cascader {...defaults} class="semantic-control"

@@ -7,16 +7,21 @@ import {
 import SkeletonElementCase from '../../browser/fixtures/SkeletonElementCase.svelte';
 
 describe('Skeleton primitives public package SSR', () => {
-  it('exports identical named and static Svelte components', () => {
-    expect(Skeleton.Avatar).toBe(SkeletonAvatar);
-    expect(Skeleton.Button).toBe(SkeletonButton);
-    expect(Skeleton.Input).toBe(SkeletonInput);
-    expect(Skeleton.Image).toBe(SkeletonImage);
-    expect(Skeleton.Node).toBe(SkeletonNode);
+  it('exports each placeholder independently of Skeleton', () => {
+    expect(Skeleton).not.toHaveProperty('Avatar');
+    expect(typeof SkeletonAvatar).toBe('function');
+    expect(Skeleton).not.toHaveProperty('Button');
+    expect(typeof SkeletonButton).toBe('function');
+    expect(Skeleton).not.toHaveProperty('Input');
+    expect(typeof SkeletonInput).toBe('function');
+    expect(Skeleton).not.toHaveProperty('Image');
+    expect(typeof SkeletonImage).toBe('function');
+    expect(Skeleton).not.toHaveProperty('Node');
+    expect(typeof SkeletonNode).toBe('function');
   });
 
   it('renders a zero-sized avatar and source shapes before hydration', () => {
-    const { body } = render(Skeleton.Avatar, { props: { size: 0, shape: 'square' } });
+    const { body } = render(SkeletonAvatar, { props: { size: 0, shape: 'square' } });
 
     expect(body).toContain('ant-skeleton-element');
     expect(body).toContain('ant-skeleton-avatar-square');
@@ -26,7 +31,7 @@ describe('Skeleton primitives public package SSR', () => {
   });
 
   it('keeps root and content styles distinct with local style after semantic content', () => {
-    const { body } = render(Skeleton.Button, { props: {
+    const { body } = render(SkeletonButton, { props: {
       block: true,
       styles: { root: 'padding-top:7px', content: 'width:110px;height:25px' },
       style: 'width:130px;height:31px'
@@ -39,7 +44,7 @@ describe('Skeleton primitives public package SSR', () => {
   });
 
   it('renders an input placeholder without introducing a form control', () => {
-    const { body } = render(Skeleton.Input, { props: { size: 'small', active: true } });
+    const { body } = render(SkeletonInput, { props: { size: 'small', active: true } });
 
     expect(body).toContain('ant-skeleton-input-sm');
     expect(body).toContain('ant-skeleton-active');
@@ -48,7 +53,7 @@ describe('Skeleton primitives public package SSR', () => {
   });
 
   it('renders the original image SVG without an image request', () => {
-    const { body } = render(Skeleton.Image);
+    const { body } = render(SkeletonImage);
 
     expect(body).toContain('viewBox="0 0 1098 1024"');
     expect(body).toContain('Image placeholder');
@@ -59,7 +64,7 @@ describe('Skeleton primitives public package SSR', () => {
 
   it('renders node snippets inside the source content region', () => {
     const children = createRawSnippet(() => ({ render: () => '<strong>Custom node</strong>' }));
-    const { body } = render(Skeleton.Node, { props: { children, style: 'width:160px' } });
+    const { body } = render(SkeletonNode, { props: { children, style: 'width:160px' } });
 
     expect(body).toContain('ant-skeleton-node');
     expect(body).toContain('<strong>Custom node</strong>');

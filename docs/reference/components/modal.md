@@ -29,8 +29,8 @@ The raw cases capture the React exceptions where `title=0` and
 explicit ARIA props are lost. Svelte renders 0 and preserves the
 owner's name. [Raw content and ARIA cases](../../../tests/browser/fixtures/ant-design-modal-content-reference.json)
 
-The Modal boundary clears outer `Form.Item` status and
-validation feedback. Local `Form.Item` and explicit field
+The Modal boundary clears outer `FormItem` status and
+validation feedback. Local `FormItem` and explicit field
 `status` set styling inside the dialog.
 [Ant Design 6.6.8 comparison](../../../tests/browser/dialog/dialog-form-style.spec.ts)
 

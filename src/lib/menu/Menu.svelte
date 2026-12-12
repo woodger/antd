@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './menu.css';
   // Owns open and selected menu items. Keyboard handling uses the visible registered items.
   import { onDestroy, onMount, tick, untrack } from 'svelte';
   import {

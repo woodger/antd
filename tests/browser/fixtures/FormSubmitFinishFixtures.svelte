@@ -1,8 +1,8 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
   import {
-    createForm, Form, FormItem, Input, type FormInstance, type FormProps, type FormProviderProps,
-    type FormRef
+    createForm, Form, FormItem, Input, FormProvider, type FormInstance, type FormProps,
+    type FormProviderProps, type FormRef
   } from '@woodger/antd';
 
   type Values = { value: string; };
@@ -102,9 +102,9 @@
 
 <section id="form-submit-finish-fixture">
   {#if withProvider}
-    <Form.Provider {...provider('outer', revision)}>
-      <Form.Provider {...provider('inner', revision)}>{@render editor()}</Form.Provider>
-    </Form.Provider>
+    <FormProvider {...provider('outer', revision)}>
+      <FormProvider {...provider('inner', revision)}>{@render editor()}</FormProvider>
+    </FormProvider>
   {:else}
     {@render editor()}
   {/if}

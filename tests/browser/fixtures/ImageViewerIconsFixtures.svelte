@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Image } from '@woodger/antd';
+  import { ConfigProvider, Image, ImagePreviewGroup } from '@woodger/antd';
   import {
     imageViewerIconItems, imageViewerIconProfiles, imageViewerIconTheme
   } from '../image/image-viewer-icons-driver';
@@ -33,7 +33,7 @@
   <output id="image-viewer-icon-events">{JSON.stringify(events)}</output>
   <ConfigProvider prefixCls={profile.root} direction={profile.direction} iconPrefixCls={namespace}
     {theme} csp={{ nonce: 'image-icon-nonce' }}>
-    <Image.PreviewGroup items={imageViewerIconItems} preview={{
+    <ImagePreviewGroup items={imageViewerIconItems} preview={{
       open: groupOpen,
       onOpenChange: open => { groupOpen = open; },
       onChange: change

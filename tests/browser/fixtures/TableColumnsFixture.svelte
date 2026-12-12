@@ -1,7 +1,7 @@
 <script lang="ts">
   // Applies saved profiles of UMD through public Svelte API and records events.
   import {
-    ConfigProvider, enUS, Table,
+    ConfigProvider, enUS, Table, TableFilter,
     type GridBreakpoint, type TableColumnGroupType, type TableColumnType, type TableColumnsType,
     type TableFixed, type TableKey, type TableRef, type TableScrollConfig
   } from '@woodger/antd';
@@ -129,7 +129,8 @@
       ...(profile.screenMD ? { screenMD: profile.screenMD } : {})
     } }}
   >
-    <Table bind:this={table} {dataSource} {columns} {filters} size="small" bordered
+    <Table components={{ filter: TableFilter }}
+      bind:this={table} {dataSource} {columns} {filters} size="small" bordered
       showHeader={!profile.headerless}
       virtual={profile.virtual} scroll={profile.x ? { x: profile.x, y: profile.y } : undefined}
       pagination={false} rowSelection={profile.select}

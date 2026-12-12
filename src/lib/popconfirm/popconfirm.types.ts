@@ -160,7 +160,7 @@ export interface PopconfirmProps<
   afterOpenChange?: TooltipProps['afterOpenChange'];
   /** Name CSSMotion external Popover. */
   motion?: TooltipProps['motion'];
-  /** Explicit true includes confirmation in the nearest group Tooltip.UniqueProvider. @defaultValue false */
+  /** Explicit true includes confirmation in the nearest group TooltipUniqueProvider. @defaultValue false */
   unique?: TooltipProps['unique'];
   /** Promise holds loading; keeps the possibility of a repeat. */
   onConfirm?: (event: MouseEvent) => void | PromiseLike<unknown>;

@@ -1,0 +1,23 @@
+@import '../vendor/list-link-reset.css';
+@import '../vendor/listy.css';
+
+.ant-listy-css-var {
+  /* The upstream font map uses fontSize + 8px, including in compact mode. */
+  line-height: calc(var(--ant-font-size) + 8px);
+  --ant-listy-item-padding-block: var(--ant-padding-sm);
+  --ant-listy-item-padding-inline: var(--ant-padding);
+}
+
+.ant-list-css-var {
+  --ant-list-content-width: 220px;
+  --ant-list-item-padding: var(--ant-padding-content-vertical) 0;
+  --ant-list-item-padding-sm: var(--ant-padding-content-vertical-sm) var(--ant-padding-content-horizontal);
+  --ant-list-item-padding-lg: var(--ant-padding-content-vertical-lg) var(--ant-padding-content-horizontal-lg);
+  --ant-list-header-bg: transparent;
+  --ant-list-footer-bg: transparent;
+  --ant-list-empty-text-padding: var(--ant-padding);
+  --ant-list-meta-margin-bottom: var(--ant-padding);
+  --ant-list-avatar-margin-right: var(--ant-padding);
+  --ant-list-title-margin-bottom: var(--ant-padding-sm);
+  --ant-list-description-font-size: var(--ant-font-size);
+}

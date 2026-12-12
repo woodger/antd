@@ -5,7 +5,9 @@
 
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { ConfigProvider, Upload, type UploadProps, type UploadSemanticInfo } from '@woodger/antd';
+  import {
+    ConfigProvider, Upload, UploadDragger, type UploadProps, type UploadSemanticInfo
+  } from '@woodger/antd';
 
   let { initialSetting = 'omitted' }: { initialSetting?: Setting; } = $props();
   let setting = $state(untrack(() => initialSetting));
@@ -43,7 +45,7 @@
 <output data-upload-server-requests hidden>{requests.join(',')}</output>
 <ConfigProvider {upload} theme={{ token: { motion: false } }}>
   {#each ['upload', 'dragger'] as component (component)}
-    {@const Widget = component === 'upload' ? Upload : Upload.Dragger}
+    {@const Widget = component === 'upload' ? Upload : UploadDragger}
     <section data-upload-server-case={component}>
       <Widget {...options} {classNames} {styles} {customRequest}>
         <button type="button" data-upload-server-trigger="yes">Choose {component} file</button>

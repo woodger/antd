@@ -1,7 +1,9 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
   import dayjs, { type Dayjs } from 'dayjs';
-  import { ConfigProvider, DatePicker, TimePicker, enUS } from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, TimePicker, enUS, RangePicker, TimeRangePicker
+  } from '@woodger/antd';
   import { pickerDismissIds as ids, pickerDismissProfiles } from '../picker/picker-dismiss-host-driver';
 
   const query = new URLSearchParams(location.search);
@@ -61,9 +63,9 @@
     <div id={ids.control}>
       {#if mounted}
         {#if family === 'date-range'}
-          <DatePicker.RangePicker {...options} {open} defaultValue={pair} renderExtraFooter={footer} />
+          <RangePicker {...options} {open} defaultValue={pair} renderExtraFooter={footer} />
         {:else if family === 'time-range'}
-          <TimePicker.RangePicker {...options} {open} defaultValue={pair} renderExtraFooter={footer} />
+          <TimeRangePicker {...options} {open} defaultValue={pair} renderExtraFooter={footer} />
         {:else if family === 'time'}
           <TimePicker {...options} {open} defaultValue={first} renderExtraFooter={footer} />
         {:else}

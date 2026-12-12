@@ -37,7 +37,7 @@ setting controls what a hidden panel displays as the results change.
 
 Fields rendered in `title` or `content` use their own field associations
 and validation styles. The trigger keeps its enclosing `FormItem` and
-`Space.Compact` settings. The popup keeps the owner's Form defaults in
+`SpaceCompact` settings. The popup keeps the owner's Form defaults in
 both the standalone and shared modes. [Popup context](./tooltip.md)
 
 `children` is a Snippet with one main DOM
@@ -105,7 +105,7 @@ handling. Canceling a touch suppresses its close request. Pressing a
 native range or a neighboring tooltip can still dismiss the card.
 [Outside press comparison](../../../tests/reference/ant-design-overlay-outside-press-reference.json)
 
-`unique={true}` joins the nearest Tooltip.UniqueProvider.
+`unique={true}` joins the nearest TooltipUniqueProvider.
 The group moves one `div` and its background between owners.
 The panel retains its dialog role, accessible name, and focus
 management. The current owner receives `aria-controls` and
@@ -113,7 +113,7 @@ management. The current owner receives `aria-controls` and
 reports trigger requests. The provider controls alignment,
 portal, the absence of an arrow, and retention while hidden.
 By default and outside a provider, Popover has its own surface.
-[Tooltip.UniqueProvider](./tooltip.md#shared-tooltip-for-multiple-triggers)
+[TooltipUniqueProvider](./tooltip.md#shared-tooltip-for-multiple-triggers)
 
 A function binding can reject changes to `open`. A rejected
 close preserves focus and the active ways of keeping the card
@@ -345,7 +345,7 @@ keeps its provided `aria-label` or `aria-labelledby`. [Direct popup body](toolti
 `autoDestroy` overrides retention of the standalone Popover body and is
 forwarded by `AvatarGroup.max.popover`. [Direct popup disposal](tooltip.md#direct-popup-disposal)
 
-With `unique` enabled inside `Tooltip.UniqueProvider`, `uniqueContainerClassName`
+With `unique` enabled inside `TooltipUniqueProvider`, `uniqueContainerClassName`
 and `uniqueContainerStyle` customize the shared background.
 [Shared background overrides](tooltip.md#direct-shared-background-overrides)
 

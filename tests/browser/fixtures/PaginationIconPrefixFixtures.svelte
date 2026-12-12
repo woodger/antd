@@ -45,7 +45,8 @@
         <Pagination {...paginationIconOptions} itemRender={authored} />
       </section>
       <section id="pager-table">
-        <Table {columns} dataSource={paginationIconRecords.slice(0, 2)} pagination={paginationIconOptions} />
+        <Table components={{ pagination: Pagination }}
+          {columns} dataSource={paginationIconRecords.slice(0, 2)} pagination={paginationIconOptions} />
       </section>
       <section id="pager-transfer">
         <Transfer dataSource={paginationIconRecords} render={row => row.title} pagination={transferIconPagination} />

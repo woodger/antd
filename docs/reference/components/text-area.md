@@ -1,6 +1,6 @@
-# TextArea (Input.TextArea)
+# TextArea
 
-TextArea is a separate export corresponding to React Input.TextArea. The basic
+TextArea corresponds to React's `Input.TextArea`. The basic
 API includes string bind:value, defaultValue, name, rows, cols, maxlength,
 minlength, required, disabled, readonly, placeholder, autocomplete, and native
 textarea attributes. As upstream does, the browser enforces maxlength on user

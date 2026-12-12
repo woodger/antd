@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../style/base.css';
   import ResultImage from './ResultImage.svelte';
 </script>
 

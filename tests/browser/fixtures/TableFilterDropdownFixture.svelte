@@ -2,7 +2,7 @@
   // Assembles built-in and user panels through public column properties.
   import type { Snippet } from 'svelte';
   import {
-    ConfigProvider, enUS, Menu, Table, type TableChange, type TableColumn,
+    ConfigProvider, enUS, Menu, Table, TableFilter, type TableChange, type TableColumn,
     type TableFilterDropdownProps, type TableFilterOption, type TableFilterValue
   } from '@woodger/antd';
 
@@ -149,7 +149,8 @@
 <section id="table-filter-dropdown-fixture" style={'width:520px;'
   + 'margin-top:180px'}>
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
-    <Table {columns} {dataSource} pagination={false} onChange={noteChange}
+    <Table components={{ filter: TableFilter }}
+      {columns} {dataSource} pagination={false} onChange={noteChange}
       dropdownPrefixCls={profileId === 'custom-container' ? 'choices' : undefined}
       mode={profileId === 'custom-remote' ? 'server' : 'client'} />
   </ConfigProvider>

@@ -1,13 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider,
-    Input,
-    InputPassword,
-    Form,
-    FormItem,
-    SpaceCompact,
-    createForm,
-    type InputVariant
+    ConfigProvider, InputPassword, Form, FormItem, SpaceCompact, createForm, type InputVariant
   } from '@woodger/antd';
 
   let value = $state('secret');
@@ -144,7 +137,7 @@
       event.preventDefault();
       events.push('submit');
     }} style="max-width:420px">
-      {#if mounted}<Input.Password
+      {#if mounted}<InputPassword
         aria-label="Password"
         name="password"
         class="password-field"

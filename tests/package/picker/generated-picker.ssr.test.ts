@@ -22,10 +22,12 @@ function submittedValues(html: string) {
 }
 
 it('exports an adapter-bound picker family with opaque values at every public boundary', () => {
-  const Picker = DatePicker.generatePicker(opaquePickerAdapter);
+  const Picker = generatePicker(opaquePickerAdapter);
 
-  expect(DatePicker.generatePicker).toBe(generatePicker);
-  expect(DatePicker.RangePicker).toBe(RangePicker);
+  expect(DatePicker).not.toHaveProperty('generatePicker');
+  expectTypeOf(DatePicker).not.toHaveProperty('generatePicker');
+  expect(DatePicker).not.toHaveProperty('RangePicker');
+  expect(typeof RangePicker).toBe('function');
   expect(typeof Picker.WeekPicker).toBe('function');
   expect(typeof Picker.MonthPicker).toBe('function');
   expect(typeof Picker.YearPicker).toBe('function');

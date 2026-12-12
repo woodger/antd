@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Avatar, ConfigProvider } from '@woodger/antd';
+  import { Avatar, ConfigProvider, AvatarGroup } from '@woodger/antd';
   import {
     avatarBrokenImage, avatarIconCases, avatarIconFixtureCss, avatarIconGroupSize, avatarIconProfiles,
     avatarIconTheme
@@ -54,7 +54,7 @@
           onError={() => { errors += 1; }} />
       {/snippet}
       {#if sample.kind === 'group'}
-        <Avatar.Group {prefixCls} size={avatarIconGroupSize}>{@render avatar()}</Avatar.Group>
+        <AvatarGroup {prefixCls} size={avatarIconGroupSize}>{@render avatar()}</AvatarGroup>
       {:else}{@render avatar()}{/if}
     {/each}
   </ConfigProvider>

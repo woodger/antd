@@ -1,4 +1,6 @@
 <script lang="ts" generics="Value extends CheckboxGroupValue = string">
+  import '../style/base.css';
+  import '../vendor/antd/checkbox.css';
   // Tracks the checkboxes registered for a single selection and synchronizes the group when
   // membership changes.
   import { onDestroy, untrack } from 'svelte';

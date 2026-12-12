@@ -104,7 +104,7 @@
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
     {#key sample.id}
       {#if sample.picker === 'time'}
-        <DatePicker.RangePicker {...rangeOptions(sample)} picker="time" />
+        <RangePicker {...rangeOptions(sample)} picker="time" />
       {:else if sample.range}
         <RangePicker {...rangeOptions(sample)} />
       {:else}

@@ -15,15 +15,9 @@ Run this command to use `@woodger/antd` in your project.
 npm install @woodger/antd
 ```
 
-## Styles
+Component styles load automatically, with or without `ConfigProvider`.
 
-`ConfigProvider` loads the library styles. If you use components without it, import the styles
-once in your application entry point or root component. In SvelteKit, you can do this in the
-`<script>` block of the root layout at `src/routes/+layout.svelte`.
-
-```ts
-import '@woodger/antd/styles.css';
-```
+Upgrading from 0.1.x? [Update component imports and Table controls](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/components/readme.md#migrating-from-01x).
 
 ## Quick start
 
@@ -70,7 +64,7 @@ import '@woodger/antd/styles.css';
 - Popup containers, placement, and list width. [Popup settings](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/popup-settings.md)
 - Configuring the press effect. [Wave effect](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/wave.md)
 - Keyboard interaction and accessibility. [Keyboard and focus](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/keyboard.md)
-- Implemented features and differences from Ant Design. [Porting coverage](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/ant-design-porting/status.md)
+- [Intentional differences from Ant Design React](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/ant-design-differences.md) · [Porting coverage and known gaps](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/ant-design-porting/status.md)
 
 ## Developer guide
 

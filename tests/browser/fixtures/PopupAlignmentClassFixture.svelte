@@ -2,7 +2,7 @@
   import { untrack } from 'svelte';
   import {
     AvatarGroup, ConfigProvider, Dropdown, Popconfirm, Popover, Slider, Tabs, Tooltip,
-    TypographyParagraph, type TooltipAlignConfig
+    TypographyParagraph, TooltipUniqueProvider, type TooltipAlignConfig
   } from '@woodger/antd';
   import {
     alignmentClassOffset, alignmentClassPlacements, describeAlignmentClass, getAlignmentClassProfile,
@@ -86,7 +86,7 @@
   </div>
   <div id="probe-align-stage" style:top={moved ? '8px' : '260px'}>
     {#if sample.shared}
-      <Tooltip.UniqueProvider>{@render owner()}</Tooltip.UniqueProvider>
+      <TooltipUniqueProvider>{@render owner()}</TooltipUniqueProvider>
     {:else}
       {@render owner()}
     {/if}

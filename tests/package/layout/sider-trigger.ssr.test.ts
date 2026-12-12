@@ -1,7 +1,7 @@
 import { createRawSnippet, type ComponentProps } from 'svelte';
 import { render } from 'svelte/server';
 import { expect, expectTypeOf, it } from 'vitest';
-import { Layout, type RenderEmptyContent } from '@woodger/antd';
+import { LayoutSider, type RenderEmptyContent } from '@woodger/antd';
 import registry from '../../porting-registry';
 import reference from '../../reference/ant-design-sider-trigger.json';
 
@@ -12,7 +12,7 @@ it('pins the two Sider render passes and exposes composed trigger content', () =
     archiveSha256: registry.upstream.archiveSha256,
     repeat: 2
   });
-  expectTypeOf<ComponentProps<typeof Layout.Sider>['trigger']>().toEqualTypeOf<RenderEmptyContent>();
+  expectTypeOf<ComponentProps<typeof LayoutSider>['trigger']>().toEqualTypeOf<RenderEmptyContent>();
 });
 
 const label = createRawSnippet(() => ({
@@ -39,7 +39,7 @@ for (const collapsedWidth of [80, 0] as const) {
       const expected = reference.results[collapsedWidth][name];
       const props = { id: 'workspace-sider', collapsible: true, collapsedWidth };
       const args = name === 'omitted' ? props : { ...props, trigger: value };
-      const { body } = render(Layout.Sider, { props: args });
+      const { body } = render(LayoutSider, { props: args });
       const button = body.match(/<button\b[^>]*>([\s\S]*?)<\/button>/);
 
       if (expected === null) {

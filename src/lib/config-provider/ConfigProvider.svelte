@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../style/base.css';
   import type { SelectConfig } from '../select/select.types';
   import type { UploadConfig } from '../upload/upload.types';
   import type { FormConfig } from '../form/form.types';
@@ -85,7 +86,6 @@
   import type { AntDesignLocale } from '../locale.types';
   import { resolveProviderLocale } from './locale.engine';
   import { registerModalLocale } from '../modal/modal-locale.dom';
-  import '../styles.css';
 
   /** Provides inherited theme, locale, and component settings to the Svelte subtree. */
   export interface ConfigProviderProps {

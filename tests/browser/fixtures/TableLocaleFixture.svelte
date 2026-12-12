@@ -2,8 +2,8 @@
   // Profile receives inputs from run React. The signature reads the DOM test itself.
   import { untrack, type Snippet } from 'svelte';
   import {
-    ConfigProvider, Table, type AntDesignLocale, type RenderEmptyComponent, type RenderEmptyContent,
-    type TableColumn, type TableLocaleOverrides
+    ConfigProvider, Table, TableFilter, TableSelectionMenu, type AntDesignLocale,
+    type RenderEmptyComponent, type RenderEmptyContent, type TableColumn, type TableLocaleOverrides
   } from '@woodger/antd';
   import enUS from '@woodger/antd/locale/en_US';
   import source from './ant-design-table-locale-reference.json';
@@ -147,7 +147,8 @@
 <ConfigProvider locale={provider} theme={{ token: { motion: false } }}
   renderEmpty={profile.renderer ? sharedEmpty : undefined}>
   <section id="table-locale-fixture" style="width:640px">
-    <Table dataSource={profile.kind ? rows : []} {columns} {locale} {loading}
+    <Table components={{ filter: TableFilter, selectionMenu: TableSelectionMenu }}
+      dataSource={profile.kind ? rows : []} {columns} {locale} {loading}
       empty={useEmpty ? nativeEmpty : undefined}
       pagination={false}
       rowSelection={profile.kind === 'controls' ? {

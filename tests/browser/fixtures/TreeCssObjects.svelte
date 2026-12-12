@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Tree, type TreeConfig } from '@woodger/antd';
+  import { ConfigProvider, Tree, DirectoryTree, type TreeConfig } from '@woodger/antd';
   import source from './ant-design-tree-css-object-reference.json';
 
   const { data, phases, profiles, provider } = source.settings;
@@ -25,7 +25,7 @@
 <output id="probe-phase">{phase}</output>
 <ConfigProvider direction="rtl" {theme} {tree}>
   {#each profiles as profile (profile)}
-    {@const TreeView = profile === 'tree' ? Tree : Tree.DirectoryTree}
+    {@const TreeView = profile === 'tree' ? Tree : DirectoryTree}
     <TreeView treeData={data} classNames={{ ...classNames, root: 'probe-' + profile }}
       defaultExpandedKeys={['parent']} {icon} showIcon height={140}
       styles={({ props }) => props.style === current.direct ? current.slots : undefined}

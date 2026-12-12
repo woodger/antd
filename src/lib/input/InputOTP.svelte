@@ -3,6 +3,8 @@
 </script>
 
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/otp.css';
   // Manages the individual OTP cells and their focus. Emits the complete value once all cells are
   // filled.
   import { onDestroy, untrack } from 'svelte';

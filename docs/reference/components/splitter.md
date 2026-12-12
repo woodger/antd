@@ -5,20 +5,20 @@ styling. [Props and callbacks](../../../src/lib/splitter/splitter.types.ts)
 
 ```svelte
 <script lang="ts">
-  import { Splitter } from '@woodger/antd';
+  import { Splitter, SplitterPanel } from '@woodger/antd';
 </script>
 
 <Splitter style="height:320px">
-  <Splitter.Panel defaultSize="30%" min={120} collapsible>
+  <SplitterPanel defaultSize="30%" min={120} collapsible>
     <nav>Sections</nav>
-  </Splitter.Panel>
-  <Splitter.Panel min="20%">
+  </SplitterPanel>
+  <SplitterPanel min="20%">
     <article>Content</article>
-  </Splitter.Panel>
+  </SplitterPanel>
 </Splitter>
 ```
 
-Use `Splitter.Panel` declarations or an `items` array. Panel children support
+Use `SplitterPanel` declarations or an `items` array. Panel children support
 scalars, snippets, and nested readonly arrays rendered in order. An explicit
 `items` array takes precedence, including `[]`. Before rendering the measured
 root, Splitter collects declarations in a hidden sibling.

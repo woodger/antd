@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge, ConfigProvider, type BadgeRibbonContent } from '@woodger/antd';
+  import { ConfigProvider, BadgeRibbon, type BadgeRibbonContent } from '@woodger/antd';
   import reference from './ant-design-badge-ribbon-content-reference.json' with { type: 'json' };
 
   let { id }: { id: string; } = $props();
@@ -30,7 +30,7 @@
     style:margin="100px"
     style:width="260px"
   >
-    <Badge.Ribbon rootClassName="probe-wrapper" prefixCls={profile.prefix} {placement}
+    <BadgeRibbon rootClassName="probe-wrapper" prefixCls={profile.prefix} {placement}
       text={caption} {children} {classNames} {styles} />
   </div>
 </ConfigProvider>

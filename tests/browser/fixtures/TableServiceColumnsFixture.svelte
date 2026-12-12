@@ -2,8 +2,9 @@
   // Repeats the inputs and action login of independent Ant Design profiles.
   import type { Snippet } from 'svelte';
   import {
-    ConfigProvider, enUS, Table,
-    type TableColumn, type TableColumnsType, type TableKey, type TableRef, type TableRowSelection
+    ConfigProvider, enUS, Table, TableSelectionMenu, TableSummary, TableSummaryRow,
+    TableSummaryCell, type TableColumn, type TableColumnsType, type TableKey, type TableRef,
+    type TableRowSelection
   } from '@woodger/antd';
   import source from './ant-design-table-service-columns-reference.json' with { type: 'json' };
 
@@ -121,20 +122,21 @@
 {#snippet details(row: Row)}<div data-detail={row.key}>Details {row.key}</div>{/snippet}
 
 {#snippet totals()}
-  <Table.Summary>
-    <Table.Summary.Row>
-      <Table.Summary.Cell index={0} colSpan={2}>People totals</Table.Summary.Cell>
-      <Table.Summary.Cell index={2}>Details total</Table.Summary.Cell>
-      <Table.Summary.Cell index={3} colSpan={2}>Selection total</Table.Summary.Cell>
-    </Table.Summary.Row>
-  </Table.Summary>
+  <TableSummary>
+    <TableSummaryRow>
+      <TableSummaryCell index={0} colSpan={2}>People totals</TableSummaryCell>
+      <TableSummaryCell index={2}>Details total</TableSummaryCell>
+      <TableSummaryCell index={3} colSpan={2}>Selection total</TableSummaryCell>
+    </TableSummaryRow>
+  </TableSummary>
 {/snippet}
 
 <section id="table-service-columns-fixture" style="width:450px">
   <ConfigProvider direction={profile.rtl ? 'rtl' : 'ltr'} locale={enUS}
     theme={{ cssVar: {}, token: { motion: false } }}
   >
-    <Table bind:this={table} {dataSource} {columns} {rowSelection} {showHeader}
+    <Table components={{ selectionMenu: TableSelectionMenu }}
+      bind:this={table} {dataSource} {columns} {rowSelection} {showHeader}
       size="small" pagination={false} rowHoverable={!layout}
       virtual={profile.virtual} scroll={profile.x
         ? { x: profile.x, y: profile.virtual ? 136 : undefined } : undefined}

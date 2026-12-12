@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, Popconfirm, Popover, Tooltip, TypographyText, type TooltipTrigger
+    ConfigProvider, Popconfirm, Popover, Tooltip, TypographyText, TooltipUniqueProvider,
+    type TooltipTrigger
   } from '@woodger/antd';
   import type { OverlayFocusDismissalProfile } from '../popup/overlay-focus-dismissal-driver';
 
@@ -50,7 +51,7 @@
     tooltip={profile.inherit && profile.family === 'tooltip' ? defaults : undefined}
     popover={profile.inherit && profile.family === 'popover' ? defaults : undefined}
     popconfirm={profile.inherit && profile.family === 'popconfirm' ? defaults : undefined}>
-    <Tooltip.UniqueProvider>
+    <TooltipUniqueProvider>
       {#if profile.family === 'tooltip'}
         <Tooltip {...options} children={triggerButton} />
       {:else if profile.family === 'popover'}
@@ -63,7 +64,7 @@
             width: 95px;"
         >The quick brown fox jumped over a lazy dog that was ready for bed</TypographyText>
       {/if}
-    </Tooltip.UniqueProvider>
+    </TooltipUniqueProvider>
   </ConfigProvider>
 </div>
 <button id="focus-dismissal-outside" type="button" onmousedown={preserveFocus}>Outside</button>

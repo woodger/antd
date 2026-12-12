@@ -1,4 +1,7 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './tag.css';
+  import '../vendor/wave.css';
   // Assembles Tag content and actions with per-slot styles. Dismissal respects the owner's response
   // to the event.
   import { onDestroy, untrack } from 'svelte';

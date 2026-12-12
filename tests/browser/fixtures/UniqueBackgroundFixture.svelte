@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { AvatarGroup, ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText } from '@woodger/antd';
+  import {
+    AvatarGroup, ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText,
+    TooltipUniqueProvider
+  } from '@woodger/antd';
   import {
     backgroundSurface, createBackgroundPriorityMotion, type BackgroundPhase, type UniqueBackgroundProfile
   } from '../popup/unique-background-driver';
@@ -23,7 +26,7 @@
 
 <ConfigProvider theme={{ token: { motion, motionDurationSlow: '0.6s' } }}>
   <main style:padding="100px">
-    <Tooltip.UniqueProvider>
+    <TooltipUniqueProvider>
       {#if profile === 'popover'}
         <Popover {...surface} content="Details" children={trigger} />
       {:else if profile === 'popconfirm'}
@@ -51,7 +54,7 @@
       {:else}
         <Tooltip {...surface} children={trigger} />
       {/if}
-    </Tooltip.UniqueProvider>
+    </TooltipUniqueProvider>
     <button id="unique-background-next" type="button" onclick={() => { stage += 1; }}>Next</button>
     <output id="unique-background-stage" hidden>{stage}</output>
     <output id="unique-background-motion" hidden>{JSON.stringify(frames)}</output>

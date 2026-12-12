@@ -27,7 +27,7 @@ export interface InputOTPConfig {
 }
 
 /**
- * Svelte-export Input.OTP. Each cell stores one UTF-16 code unit; normal input accepts any text.
+ * Each InputOTP cell stores one UTF-16 code unit. Normal input accepts any text.
  * Native attributes refer to div role=group, except for explicit input Props.
  */
 export interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class' | 'style'> {

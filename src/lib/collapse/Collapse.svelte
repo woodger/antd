@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './collapse.css';
   // Manages panel expansion and keyboard focus by key. Keyboard navigation skips unavailable
   // headers.
   import { onDestroy, onMount, untrack } from 'svelte';

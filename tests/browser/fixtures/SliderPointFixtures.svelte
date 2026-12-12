@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, Slider, Tooltip, type SliderTooltipConfig, type TooltipConfig
+    ConfigProvider, Slider, TooltipUniqueProvider, type SliderTooltipConfig, type TooltipConfig
   } from '@woodger/antd';
   import reference from './ant-design-slider-point-reference.json';
 
@@ -81,7 +81,7 @@
     <ConfigProvider theme={{ token: { motion: false } }} tooltip={provider}>
       <div class="slider-point-stage">
         {#if sample.shared}
-          <Tooltip.UniqueProvider>{@render slider()}</Tooltip.UniqueProvider>
+          <TooltipUniqueProvider>{@render slider()}</TooltipUniqueProvider>
         {:else}
           {@render slider()}
         {/if}

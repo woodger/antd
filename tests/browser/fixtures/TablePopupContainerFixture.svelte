@@ -2,8 +2,8 @@
   // Configures individual DOM-containers to distinguish the owners of each panel.
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, Table, type TableChange, type TableColumn, type TableFilterDropdownProps,
-    type TableFilters, type TableFilterValue, type TableKey
+    ConfigProvider, Table, TableFilter, TableSelectionMenu, type TableChange, type TableColumn,
+    type TableFilterDropdownProps, type TableFilters, type TableFilterValue, type TableKey
   } from '@woodger/antd';
   import enUS from '@woodger/antd/locale/en_US';
   import source from './ant-design-table-popup-container-reference.json';
@@ -133,13 +133,15 @@
       Replace applied filter
     </button>
     <div data-popup-main>
-      <Table dataSource={rows} {columns} pagination={false} getPopupContainer={tableContainer}
+      <Table components={{ filter: TableFilter, selectionMenu: TableSelectionMenu }}
+        dataSource={rows} {columns} pagination={false} getPopupContainer={tableContainer}
         rowSelection={profile.kind === 'selection' ? { selections: true } : undefined}
         filters={appliedFilters} onChange={noteFilter} onSelectionChange={noteSelection} />
     </div>
     {#if peer}
       <div data-popup-peer>
-        <Table dataSource={rows} {columns} pagination={false} getPopupContainer={peerContainer} />
+        <Table components={{ filter: TableFilter }}
+          dataSource={rows} {columns} pagination={false} getPopupContainer={peerContainer} />
       </div>
     {/if}
     <output data-popup-resolvers="[]"></output>

@@ -1,13 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider,
-    Input,
-    InputOTP,
-    SpaceCompact,
-    Form,
-    FormItem,
-    createForm,
-    type ComponentSize,
+    ConfigProvider, InputOTP, SpaceCompact, Form, FormItem, createForm, type ComponentSize,
     type InputVariant
   } from '@woodger/antd';
 
@@ -118,7 +111,7 @@
       style: semantic ? 'color:red' : undefined
     }}
   >
-    {#if mounted}<Input.OTP
+    {#if mounted}<InputOTP
       class="otp-field"
       rootClassName="otp-owner"
       aria-label="Verification code"

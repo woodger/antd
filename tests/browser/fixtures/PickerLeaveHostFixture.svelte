@@ -1,6 +1,8 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
-  import { ConfigProvider, DatePicker, TimePicker, enUS } from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, TimePicker, enUS, RangePicker, TimeRangePicker
+  } from '@woodger/antd';
   import {
     pickerLeaveHostClass, pickerLeaveHostFooter, pickerLeaveHostIds as ids,
     pickerLeaveHostMotion, pickerLeaveHostProfiles
@@ -103,10 +105,10 @@
     {#if firstOpenHost === 'before'}{@render firstHost()}{/if}
     <div id={ids.control}>
       {#if family === 'date-range'}
-        <DatePicker.RangePicker {...options} {open}
+        <RangePicker {...options} {open}
           defaultValue={pair} renderExtraFooter={footer} />
       {:else if family === 'time-range'}
-        <TimePicker.RangePicker {...options} {open}
+        <TimeRangePicker {...options} {open}
           defaultValue={pair} renderExtraFooter={footer} />
       {:else if family === 'time'}
         <TimePicker {...options} {open} defaultValue={start} renderExtraFooter={footer} />

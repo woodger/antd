@@ -1,6 +1,7 @@
 import {
-  Transfer, type TransferFooterRenderer, type TransferListComponentProps,
-  type TransferListRenderer, type TransferProps, type TransferSelectAllLabel
+  Transfer, TransferList, TransferSearch, type TransferFooterRenderer,
+  type TransferListComponentProps, type TransferListRenderer, type TransferProps,
+  type TransferSelectAllLabel
 } from '@woodger/antd';
 import { render } from 'svelte/server';
 import { describe, expect, expectTypeOf, it } from 'vitest';
@@ -70,7 +71,7 @@ describe.each(transferSectionProfiles)('Transfer section renderers in %s', profi
 
     const { body } = profile === 'rtl'
       ? render(TransferSectionRenderersRtl, { props: { transfer } })
-      : render(Transfer.List<RecordType>, { props: standalone });
+      : render(TransferList<RecordType>, { props: standalone });
 
     expect(calls).toEqual(sample.calls);
     expect(readTransferSectionMarkup(body)).toEqual(sample.markup);
@@ -80,7 +81,7 @@ describe.each(transferSectionProfiles)('Transfer section renderers in %s', profi
 it('matches Transfer search modifiers, body slots and the standalone placeholder', () => {
   const enabled = render(Transfer, { props: { ...searchLayoutProps, showSearch: true } });
   const hidden = render(Transfer, { props: searchLayoutProps });
-  const standalone = render(Transfer.Search);
+  const standalone = render(TransferSearch);
 
   expect(readSearchLayout(enabled.body, hidden.body, standalone.body)).toEqual(reference.search);
 });

@@ -98,7 +98,7 @@ or center. The default cover is empty, `false` hides it, and `0` renders as
 text. In React 6.6.8, a placement-only object or an object with `coverNode: 0`
 causes an invalid-child error. Svelte renders the empty or zero-valued cover.
 
-`preview.closeIcon` accepts the same content for Image and Image.PreviewGroup.
+`preview.closeIcon` accepts the same content for Image and ImagePreviewGroup.
 `true`, `0`, and an empty string select the stock glyph. An empty list keeps
 the accessible close button with empty content. Explicit `false` or `null`
 hides it. [React cover and close control measurements](../../../tests/reference/ant-design-image-preview-content.json)

@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, DatePicker, TimePicker } from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, TimePicker, TimeRangePicker, RangePicker
+  } from '@woodger/antd';
   import enUS from '@woodger/antd/locale/en_US';
   import dayjs, { type Dayjs } from 'dayjs';
 
@@ -63,11 +65,11 @@
     {/if}
     <div id="picker-panel-selector">
       {#if family === 'time-range'}
-        <TimePicker.RangePicker {...pickerProps} defaultValue={times} needConfirm />
+        <TimeRangePicker {...pickerProps} defaultValue={times} needConfirm />
       {:else if family === 'time'}
         <TimePicker {...pickerProps} defaultValue={first} needConfirm />
       {:else if family === 'date-range'}
-        <DatePicker.RangePicker {...pickerProps} defaultValue={dates} needConfirm={false} />
+        <RangePicker {...pickerProps} defaultValue={dates} needConfirm={false} />
       {:else}
         <DatePicker {...pickerProps} defaultValue={first} needConfirm={false} />
       {/if}

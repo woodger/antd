@@ -1,7 +1,8 @@
 import type { ComponentProps, Snippet } from 'svelte';
 import type {
   RenderEmptyContent, Table, TableChange, TablePanelRender, TableRef, TableSummaryCellProps,
-  TableSummaryConfig, TableSummaryContent, TableSummaryContentConfig, TableSummaryRowProps
+  TableSummaryConfig, TableSummaryContent, TableSummaryContentConfig, TableSummaryRowProps,
+  TableSummaryCell, TableSummaryRow
 } from '@woodger/antd';
 
 interface Row { key: number; rank: number; }
@@ -22,8 +23,8 @@ export type TableSummaryContracts = [
   Assert<Equal<TableSummaryContentConfig<Row>['renderContent'], (data: readonly Row[]) => TableSummaryContent>>,
   Assert<Equal<Props['summary'],
     PanelSnippet | TableSummaryConfig<Row> | TableSummaryContentConfig<Row> | undefined>>,
-  Assert<Equal<ComponentProps<typeof Table.Summary.Cell>, TableSummaryCellProps>>,
-  Assert<Equal<ComponentProps<typeof Table.Summary.Row>, TableSummaryRowProps>>,
+  Assert<Equal<ComponentProps<typeof TableSummaryCell>, TableSummaryCellProps>>,
+  Assert<Equal<ComponentProps<typeof TableSummaryRow>, TableSummaryRowProps>>,
   Assert<Equal<ReturnType<typeof Table<Row>>['scrollTo'], TableRef['scrollTo']>>,
   Assert<Equal<Table<Row>['scrollTo'], TableRef['scrollTo']>>
 ];

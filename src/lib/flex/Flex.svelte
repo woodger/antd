@@ -1,4 +1,6 @@
 <script lang="ts" generics="Props extends object = {}">
+  import '../style/base.css';
+  import '../vendor/flex.css';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getFlexPrefixCss } from './flex-prefix.engine';

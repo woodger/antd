@@ -1,6 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { ConfigProvider, Slider, Tooltip, type SliderTooltipConfig } from '@woodger/antd';
+  import {
+    ConfigProvider, Slider, TooltipUniqueProvider, type SliderTooltipConfig
+  } from '@woodger/antd';
   import reference from './ant-design-slider-tooltip-reference.json';
 
   interface Profile {
@@ -147,7 +149,7 @@
       {#key selected}
         <ConfigProvider theme={{ token: { motion: Boolean(profile.motion) } }} tooltip={provider}>
           {#if profile.shared}
-            <Tooltip.UniqueProvider>{@render slider()}</Tooltip.UniqueProvider>
+            <TooltipUniqueProvider>{@render slider()}</TooltipUniqueProvider>
           {:else}
             {@render slider()}
           {/if}

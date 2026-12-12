@@ -3,6 +3,9 @@
 </script>
 
 <script lang="ts">
+  import '../style/base.css';
+  import './switch.css';
+  import '../vendor/wave.css';
   // Connects native accessibility and toggling to the current checked state. The form and keyboard
   // use the same element.
   import { onDestroy, onMount, untrack } from 'svelte';

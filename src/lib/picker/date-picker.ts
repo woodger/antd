@@ -28,8 +28,11 @@ interface CustomTimeRangeModeProps<DateType extends object> extends
   Omit<TimeRangePickerProps<DatePickerMode, DateType>, 'components'>, TimePanelOptions<DateType>,
   TimeRangePickerModeOptions<DateType> {}
 
-type RangePickerFamilyProps<DateType extends object> = RangePickerProps<DateType>
-  | TimeRangeModeProps<DateType> | CustomTimeRangeModeProps<DateType>;
+export type PickerTimeRangeProps<DateType extends object> =
+  TimeRangeModeProps<DateType> | CustomTimeRangeModeProps<DateType>;
+
+type RangePickerFamilyProps<DateType extends object> =
+  RangePickerProps<DateType> | PickerTimeRangeProps<DateType>;
 
 /** The component call and internal $set use the same props type for template inference. */
 interface RangePickerComponent<DateType extends object> {
@@ -61,7 +64,7 @@ export interface PickerSelectionComponent<
 }
 
 /** Binds the shared field to the adapter. The default mount signature selects a single date. */
-function createDatePickerComponent<
+export function createDatePickerComponent<
   DateType extends object, DefaultPicker extends DatePickerPicker | undefined = undefined
 >(
   dateOperations: PickerDateOperations<DateType>,
@@ -84,18 +87,25 @@ function createDatePickerComponent<
   return picker;
 }
 
-/** Fixes the configuration for the whole family and its three calendar variants. */
-export function createPickerFamily<DateType extends object>(
+// The default Dayjs range has a dedicated time parser. Generated adapters supply their own dates.
+export function createRangePickerComponent<DateType extends object>(
   dateOperations: PickerDateOperations<DateType>,
   parseTimeInput?: TimeRangeInputParser<DateType>
+): RangePickerComponent<DateType> {
+  return (anchor, props) => RangePickerRoot<DateType>(
+    anchor, pickerAdapterProps(props, { dateOperations, parseTimeInput })
+  );
+}
+
+/** Fixes the configuration for the whole family and its three calendar variants. */
+function createPickerFamily<DateType extends object>(
+  dateOperations: PickerDateOperations<DateType>
 ) {
   const WeekPicker = createDatePickerComponent(dateOperations, 'week');
   const MonthPicker = createDatePickerComponent(dateOperations, 'month');
   const YearPicker = createDatePickerComponent(dateOperations, 'year');
   const TimePicker: GeneratedTimePickerComponent<DateType> = createTimePickerComponent(dateOperations);
-  const RangePicker: RangePickerComponent<DateType> = (anchor, props) => RangePickerRoot<DateType>(
-    anchor, pickerAdapterProps(props, { dateOperations, parseTimeInput })
-  );
+  const RangePicker = createRangePickerComponent(dateOperations);
   const DatePicker = createDatePickerComponent(dateOperations);
 
   return Object.assign(DatePicker, {

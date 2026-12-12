@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, enUS, Table,
-    type TableColumn, type TableRef, type TableScrollConfig, type TableSticky
+    ConfigProvider, enUS, Table, Pagination, TableFilter, TableSummary, TableSummaryRow,
+    TableSummaryCell, type TableColumn, type TableRef, type TableScrollConfig, type TableSticky
   } from '@woodger/antd';
   import reference from './ant-design-table-summary-reference.json' with { type: 'json' };
 
@@ -70,33 +70,33 @@
 {#snippet summaryRows(page: readonly Row[])}
   {@const keys = page.map(row => row.key)}
   {@const total = page.reduce((sum, row) => sum + row.rank, 0)}
-  <Table.Summary>
-    <Table.Summary.Row data-summary-keys={JSON.stringify(keys)}>
+  <TableSummary>
+    <TableSummaryRow data-summary-keys={JSON.stringify(keys)}>
       {#if withServices}
-        <Table.Summary.Cell index={0} colSpan={2}>Controls</Table.Summary.Cell>
+        <TableSummaryCell index={0} colSpan={2}>Controls</TableSummaryCell>
       {/if}
-      <Table.Summary.Cell index={extraColumns} data-summary-label>Total</Table.Summary.Cell>
-      <Table.Summary.Cell index={extraColumns + 1} align="right">
+      <TableSummaryCell index={extraColumns} data-summary-label>Total</TableSummaryCell>
+      <TableSummaryCell index={extraColumns + 1} align="right">
         {total}
         {#if editor}
           <input aria-label="Summary draft" value="Initial draft" style="max-width:80px" />
         {/if}
-      </Table.Summary.Cell>
-      <Table.Summary.Cell index={extraColumns + 2}>{page.length}</Table.Summary.Cell>
-    </Table.Summary.Row>
-    <Table.Summary.Row>
-      <Table.Summary.Cell index={0} colSpan={extraColumns + 2}>Page</Table.Summary.Cell>
-      <Table.Summary.Cell index={extraColumns + 2}>{keys.at(-1) ?? '-'}</Table.Summary.Cell>
-    </Table.Summary.Row>
+      </TableSummaryCell>
+      <TableSummaryCell index={extraColumns + 2}>{page.length}</TableSummaryCell>
+    </TableSummaryRow>
+    <TableSummaryRow>
+      <TableSummaryCell index={0} colSpan={extraColumns + 2}>Page</TableSummaryCell>
+      <TableSummaryCell index={extraColumns + 2}>{keys.at(-1) ?? '-'}</TableSummaryCell>
+    </TableSummaryRow>
     {#if query.has('tall')}
-      <Table.Summary.Row>
-        <Table.Summary.Cell index={0} colSpan={3}>
+      <TableSummaryRow>
+        <TableSummaryCell index={0} colSpan={3}>
           <div style="height:240px">Long summary</div>
           <button type="button">Last summary control</button>
-        </Table.Summary.Cell>
-      </Table.Summary.Row>
+        </TableSummaryCell>
+      </TableSummaryRow>
     {/if}
-  </Table.Summary>
+  </TableSummary>
 {/snippet}
 
 {#snippet details(row: Row)}Details {row.key}{/snippet}
@@ -105,6 +105,7 @@
   <div class="summary-table">
     <ConfigProvider locale={enUS} {theme} direction={profile.rtl ? 'rtl' : 'ltr'}>
       <Table
+        components={{ pagination: Pagination, filter: TableFilter }}
         bind:this={table}
         dataSource={data}
         {columns}

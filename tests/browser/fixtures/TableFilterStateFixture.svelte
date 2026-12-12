@@ -1,7 +1,7 @@
 <script lang="ts">
   // Compares the owner's status, displayed strings and queries of public Table.
   import {
-    ConfigProvider, enUS, Table, type TableChange, type TableColumn, type TableFilters,
+    ConfigProvider, enUS, Table, TableFilter, type TableChange, type TableColumn, type TableFilters,
     type TableProps
   } from '@woodger/antd';
 
@@ -97,10 +97,10 @@
 <section id="table-filter-state-fixture" style="width:520px">
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
     {#if profileId === 'root-owner'}
-      <Table {...tableProps} bind:filters={owner} />
+      <Table components={{ filter: TableFilter }} {...tableProps} bind:filters={owner} />
       <output data-filter-state-owner>{JSON.stringify(owner)}</output>
     {:else}
-      <Table {...tableProps} />
+      <Table components={{ filter: TableFilter }} {...tableProps} />
     {/if}
   </ConfigProvider>
   <button type="button" onclick={update}>Update</button>

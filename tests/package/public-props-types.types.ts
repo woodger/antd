@@ -1,16 +1,16 @@
 import type { Snippet } from 'svelte';
 import { expectTypeOf } from 'vitest';
 import type {
-  Alert, CascaderAutoProps, CascaderPanelAutoProps, CheckableTag, CheckableTagGroup,
-  CheckboxOptionType, DraggerProps,
-  ErrorBoundaryProps, GetProp, GetProps, Image, LayoutSider, MentionProps, Mentions,
+  AlertErrorBoundary, CascaderAutoProps, CascaderPanelAutoProps, CheckableTag, CheckableTagGroup,
+  CheckableTagGroupProps, CheckableTagProps, CheckboxOptionType,
+  DraggerProps, ErrorBoundaryProps, GetProp, GetProps, Image, LayoutSider, MentionProps, Mentions,
   Menu, MenuItemProps, MessageArgsProps, MessageInstance, Modal, ModalFuncProps, ModalLocale,
-  NotificationArgsProps, NotificationInstance, PlaceholderType, SiderProps, SubMenuProps,
-  Table, TableColumnProps, Tag, TagType, Timeline, TimelineItemProps, Tree, TreeNodeProps,
+  NotificationArgsProps, NotificationInstance, PlaceholderType, SiderProps, SubMenuProps, Table,
+  TableColumnProps, Tag, TagType, Timeline, TimelineItemProps, Tree, TreeNodeProps,
   TreeUseTreeConfig, UploadDragger, createTree
 } from '@woodger/antd';
 
-expectTypeOf<ErrorBoundaryProps>().toEqualTypeOf<GetProps<typeof Alert.ErrorBoundary>>();
+expectTypeOf<ErrorBoundaryProps>().toEqualTypeOf<GetProps<typeof AlertErrorBoundary>>();
 expectTypeOf<SiderProps>().toEqualTypeOf<GetProps<typeof LayoutSider>>();
 expectTypeOf<MentionProps>().toEqualTypeOf<GetProps<typeof Mentions>>();
 expectTypeOf<PlaceholderType>().toEqualTypeOf<GetProp<typeof Image, 'placeholder'>>();
@@ -50,8 +50,10 @@ expectTypeOf<DraggerProps<{ url: string }>>()
   .toEqualTypeOf<GetProps<typeof UploadDragger<{ url: string }>>>();
 expectTypeOf<Tag>().toEqualTypeOf<ReturnType<typeof Tag>>();
 expectTypeOf<TagType>().toEqualTypeOf<typeof Tag>();
-expectTypeOf<TagType['CheckableTag']>().toEqualTypeOf<typeof CheckableTag>();
-expectTypeOf<TagType['CheckableTagGroup']>().toEqualTypeOf<typeof CheckableTagGroup>();
+expectTypeOf<Extract<keyof TagType, 'CheckableTag' | 'CheckableTagGroup'>>().toBeNever();
+expectTypeOf<GetProps<typeof CheckableTag>>().toEqualTypeOf<CheckableTagProps>();
+expectTypeOf<GetProps<typeof CheckableTagGroup<number, true>>>()
+  .toEqualTypeOf<CheckableTagGroupProps<number, true>>();
 
 type Region = { value: number; label: string; code: string };
 type Path = readonly (string | number)[];
