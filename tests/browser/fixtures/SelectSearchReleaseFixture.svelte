@@ -13,6 +13,7 @@
   const settings = $derived<SearchReleaseSettings>(searchReleaseProfiles[profile]);
   let query = $state<string | undefined>(untrack(() => settings.initialQuery));
   let open = $state(untrack(() => settings.initialOpen ?? true));
+  let searchMode = $state<'enabled' | 'disabled' | 'unfiltered'>('enabled');
   let events = $state<unknown[][]>([]);
 
   /** Records proposed edits and exercises release within the callback when requested. */
@@ -23,8 +24,11 @@
     }
   }
 
-  const showSearch = $derived({
-    searchValue: query, autoClearSearchValue: settings.autoClearSearchValue, onSearch
+  const showSearch = $derived(searchMode !== 'disabled' && {
+    searchValue: query,
+    autoClearSearchValue: settings.autoClearSearchValue,
+    filterOption: searchMode === 'unfiltered' ? false : undefined,
+    onSearch
   });
 
   /** Records every request, including those the parent declines. */
@@ -37,7 +41,9 @@
 {#snippet prompt()}<strong>Choose an option</strong>{/snippet}
 <ConfigProvider select={settings.inherited ? { showSearch } : undefined}
   theme={{ token: { motion: false } }}>
-  <Field id="search-release-editor" options={searchReleaseOptions} {open}
+  <Field id="search-release-editor" options={searchReleaseOptions}
+    open={settings.defaultOpen ? undefined : open}
+    defaultOpen={settings.defaultOpen} autoFocus={settings.defaultOpen}
     style={{ width: 260 }} transitionName="" virtual={false}
     mode={settings.mode} defaultValue={settings.mode && !settings.withPlaceholder ? ['cedar'] : undefined}
     placeholder={settings.withPlaceholder ? prompt : undefined}
@@ -48,6 +54,15 @@
     onChange={next => events.push(['change', next])}
     {onOpenChange} />
 </ConfigProvider>
+<button type="button" data-search-command="disable" onclick={() => searchMode = 'disabled'}>
+  Disable search
+</button>
+<button type="button" data-search-command="enable" onclick={() => searchMode = 'enabled'}>
+  Enable search
+</button>
+<button type="button" data-search-command="unfilter" onclick={() => searchMode = 'unfiltered'}>
+  Show all options
+</button>
 <button type="button" data-search-command="hold:al" onclick={() => query = 'al'}>
   Control query
 </button>

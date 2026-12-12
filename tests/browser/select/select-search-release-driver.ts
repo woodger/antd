@@ -5,11 +5,13 @@ export const searchReleaseOptions = ['alpha', 'alpine', 'beta', 'beryl', 'cedar'
   .map(value => ({ value, label: value }));
 
 type Step = 'focus' | 'blur' | 'refocus' | 'arrow' | 'escape' | 'release' | 'close' | 'reopen'
+  | 'disable' | 'enable' | 'unfilter' | 'enter' | 'clickBeryl'
   | `hold:${string}` | `type:${string}`;
 
 export interface SearchReleaseSettings {
   steps: readonly Step[];
   initialOpen?: boolean;
+  defaultOpen?: boolean;
   withPlaceholder?: boolean;
   mode?: 'multiple' | 'tags';
   inherited?: boolean;
@@ -23,6 +25,8 @@ const blurAndReopen = ['type:be', 'blur', 'reopen'] as const;
 const acceptMultiple = { mode: 'multiple', acceptOpenChange: true } as const;
 const closedMultiple = { mode: 'multiple', initialOpen: false } as const;
 const typeWhileClosed = ['type:be', 'reopen'] as const;
+const toggleSearch = ['type:be', 'disable', 'enable', 'enter'] as const;
+const confirmAndReopen = ['type:be', 'arrow', 'enter', 'reopen'] as const;
 
 export const searchReleaseProfiles = {
   single: {
@@ -70,7 +74,24 @@ export const searchReleaseProfiles = {
   escapePlaceholder: {
     ...acceptMultiple, withPlaceholder: true, steps: ['focus', ...escapeAndReopen]
   },
-  declinePlaceholder: { ...closedMultiple, withPlaceholder: true, steps: typeWhileClosed }
+  declinePlaceholder: { ...closedMultiple, withPlaceholder: true, steps: typeWhileClosed },
+  toggleSingle: { withPlaceholder: true, steps: toggleSearch },
+  toggleCustom: { withPlaceholder: true, inherited: true, steps: toggleSearch },
+  toggleMultiple: { mode: 'multiple', withPlaceholder: true, steps: toggleSearch },
+  toggleProvider: { mode: 'multiple', inherited: true, steps: toggleSearch },
+  toggleTags: { mode: 'tags', steps: toggleSearch },
+  toggleControlled: {
+    mode: 'multiple', initialQuery: 'al', steps: ['focus', 'disable', 'enable', 'enter']
+  },
+  toggleSelection: { mode: 'multiple', steps: ['type:be', 'arrow', 'disable', 'enter', 'enable'] },
+  toggleFilter: { mode: 'multiple', steps: ['type:be', 'arrow', 'unfilter', 'enable', 'enter'] },
+  confirmAccepted: { acceptOpenChange: true, steps: confirmAndReopen },
+  confirmCustomAccepted: { inherited: true, acceptOpenChange: true, steps: confirmAndReopen },
+  confirmDefault: { defaultOpen: true, steps: ['type:be', 'arrow', 'enter'] },
+  confirmRefused: { steps: ['type:be', 'arrow', 'enter', 'enter'] },
+  confirmMouse: { steps: ['type:be', 'clickBeryl'] },
+  confirmUnfiltered: { steps: ['type:be', 'unfilter', 'arrow', 'enter'] },
+  confirmControlled: { steps: ['focus', 'hold:al', 'arrow', 'enter'] }
 } as const satisfies Record<string, SearchReleaseSettings>;
 
 export type SearchReleaseProfile = keyof typeof searchReleaseProfiles;
@@ -96,6 +117,12 @@ export async function actOnSearchRelease(page: Page, step: Step) {
   else if (step === 'arrow') {
     await editor.press('ArrowDown');
   }
+  else if (step === 'enter') {
+    await editor.press('Enter');
+  }
+  else if (step === 'clickBeryl') {
+    await page.getByRole('option', { name: 'beryl', exact: true }).click();
+  }
   else if (step.startsWith('type:')) {
     await editor.fill(step.slice('type:'.length));
   }
@@ -119,6 +146,7 @@ export function readSearchRelease(page: Page) {
 
     return {
       query: editor.value,
+      ...(editor.readOnly && { readOnly: true }),
       open,
       focused: document.activeElement === editor,
       options: rows.map(row => row.textContent?.trim() ?? ''),

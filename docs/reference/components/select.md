@@ -399,6 +399,13 @@ value. After an uncontrolled search with no matches, this calls
 `onOpenChange(false)`, `onSearch('')`, then `onActive(null)`.
 [React keyboard measurements](../../../tests/reference/ant-design-select-active-keys-reference.json)
 
+Choosing a single option clears local search. Select reports activation
+against the filtered rows before requesting that the parent close the list.
+If the parent keeps it open and the row count changes, activation resets
+on the full list. A second Enter selects the newly active option.
+If the parent accepts the request, reopening targets the selected option.
+[Selection and activation measurements](../../../tests/reference/ant-design-select-search-release-reference.json)
+
 On macOS, `Ctrl+N` and `Ctrl+P` move through enabled options in an open list.
 They keep focus on the editor and leave the browser's default key handling
 available. The shortcuts also apply to AutoComplete and custom editors.
@@ -1394,6 +1401,14 @@ filtering, and `true` retains label search. A
 nonempty query. In the same `showSearch` object, set
 `optionFilterProp` for explicit upstream fields and
 `autoClearSearchValue` for selection behavior.
+
+Switching `showSearch` to `false` during a local search makes the
+single or multiple editor read-only. It hides the query and restores
+the placeholder when nothing is selected. The query still filters the
+options and returns to the editor when search is enabled again.
+To keep the text editable while showing all options, use
+`showSearch={{ filterOption: false }}`. Changing the result count
+resets the active row.
 
 An explicit search field concatenates top-level array entries and
 uses commas inside nested arrays. Implicit label search in single

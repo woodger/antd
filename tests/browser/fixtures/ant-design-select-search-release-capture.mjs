@@ -33,6 +33,7 @@ function mount({ profile, options, settings }) {
   function Fixture() {
     const [query, setQuery] = useState(settings.initialQuery);
     const [open, setOpen] = useState(settings.initialOpen ?? true);
+    const [searchMode, setSearchMode] = useState('enabled');
 
     /** Exercises release from inside the callback while the edit is running. */
     function onSearch(text) {
@@ -43,9 +44,14 @@ function mount({ profile, options, settings }) {
     }
 
     const { mode, inherited, autoClearSearchValue, acceptOpenChange } = settings;
-    const showSearch = { searchValue: query, autoClearSearchValue, onSearch };
+    const showSearch = searchMode !== 'disabled' && {
+      searchValue: query, autoClearSearchValue, onSearch,
+      filterOption: searchMode === 'unfiltered' ? false : undefined
+    };
     const field = h(Select, {
-      id: 'search-release-editor', options, open, style: { width: 260 }, transitionName: '',
+      id: 'search-release-editor', options, style: { width: 260 }, transitionName: '',
+      open: settings.defaultOpen ? undefined : open,
+      defaultOpen: settings.defaultOpen, autoFocus: settings.defaultOpen,
       virtual: false, mode, defaultValue: mode && !settings.withPlaceholder ? ['cedar'] : undefined,
       placeholder: settings.withPlaceholder ? h('strong', null, 'Choose an option') : undefined,
       components: inherited ? { input: Textarea } : undefined,
@@ -63,6 +69,9 @@ function mount({ profile, options, settings }) {
       h(ConfigProvider, {
         select: inherited ? { showSearch } : undefined, theme: { token: { motion: false } }
       }, field),
+      h('button', { 'data-search-command': 'disable', onClick: () => setSearchMode('disabled') }),
+      h('button', { 'data-search-command': 'enable', onClick: () => setSearchMode('enabled') }),
+      h('button', { 'data-search-command': 'unfilter', onClick: () => setSearchMode('unfiltered') }),
       h('button', { 'data-search-command': 'hold:al', onClick: () => setQuery('al') }),
       h('button', { 'data-search-command': 'hold:', onClick: () => setQuery('') }),
       h('button', { 'data-search-command': 'release', onClick: () => setQuery(undefined) }),

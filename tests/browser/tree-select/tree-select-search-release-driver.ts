@@ -1,7 +1,7 @@
 // Shares the query handoff gestures and visible tree observations with the React capture.
 import type { Page } from '@playwright/test';
 
-type Step = 'focus' | 'blur' | 'ArrowDown' | 'ArrowUp' | 'Enter'
+type Step = 'focus' | 'blur' | 'ArrowDown' | 'ArrowUp' | 'Enter' | 'disable' | 'enable' | 'unfilter'
   | 'hold' | 'release' | 'reopen' | `type:${string}`;
 
 export interface SearchReleaseCase {
@@ -17,6 +17,7 @@ export interface SearchReleaseCase {
 
 const closedMultiple = { multiple: true, initialOpen: false } as const;
 const typeWhileClosed = ['type:be', 'reopen', 'Enter'] as const;
+const toggleSearch = ['type:be', 'ArrowDown', 'disable', 'enable', 'Enter'] as const;
 
 export const searchReleaseCases = {
   synchronous: {
@@ -39,7 +40,18 @@ export const searchReleaseCases = {
   declineCheckable: { checkable: true, initialOpen: false, steps: typeWhileClosed },
   declineThenBlur: { ...closedMultiple, steps: ['type:be', 'blur', 'reopen'] },
   declineControlled: { ...closedMultiple, initialQuery: 'al', steps: typeWhileClosed },
-  declineKeep: { ...closedMultiple, autoClearSearchValue: false, steps: typeWhileClosed }
+  declineKeep: { ...closedMultiple, autoClearSearchValue: false, steps: typeWhileClosed },
+  toggleSingle: { steps: toggleSearch },
+  toggleMultiple: { multiple: true, steps: toggleSearch },
+  toggleControlled: {
+    multiple: true, initialQuery: 'al', steps: ['focus', 'disable', 'enable', 'Enter']
+  },
+  toggleCheckable: {
+    checkable: true, steps: ['type:be', 'ArrowDown', 'disable', 'Enter', 'enable']
+  },
+  toggleFilter: {
+    multiple: true, steps: ['type:be', 'ArrowDown', 'unfilter', 'enable', 'Enter']
+  }
 } as const satisfies Record<string, SearchReleaseCase>;
 
 export type SearchReleaseProfile = keyof typeof searchReleaseCases;
@@ -62,14 +74,14 @@ export async function actOnSearchRelease(page: Page, step: Step) {
   else if (step === 'blur') {
     await editor.blur();
   }
-  else if (step === 'hold' || step === 'release' || step === 'reopen') {
-    await page.locator(`[data-tree-release="${step}"]`).dispatchEvent('click');
+  else if (step === 'ArrowDown' || step === 'ArrowUp' || step === 'Enter') {
+    await editor.press(step);
   }
   else if (step.startsWith('type:')) {
     await editor.fill(step.slice('type:'.length));
   }
   else {
-    await editor.press(step);
+    await page.locator(`[data-tree-release="${step}"]`).dispatchEvent('click');
   }
 }
 
@@ -84,6 +96,7 @@ export function readSearchRelease(page: Page) {
 
     return {
       query: editor.value,
+      ...(editor.readOnly && { readOnly: true }),
       open,
       focused: document.activeElement === editor,
       options,

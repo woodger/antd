@@ -17,6 +17,10 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Restore the Select placeholder when search is turned off during editing.
+  Turning it back on shows the local query again.
+- Keep the filtered Select options through single selection. If the parent
+  keeps the list open, the next Enter follows the active row in the updated list.
 - Hide the search text in multiple Select and TreeSelect when the parent
   declines to open the popup. Reopening before blur restores the filter.
   Hidden text no longer takes space away from responsive tags.

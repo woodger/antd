@@ -27,6 +27,7 @@ function mount({ settings, treeData, defaultValue }) {
   function Fixture() {
     const [query, setQuery] = useState(settings.initialQuery);
     const [open, setOpen] = useState(settings.initialOpen ?? true);
+    const [searchMode, setSearchMode] = useState('enabled');
 
     /** Exercises a synchronous release from an input event. */
     function onSearch(next) {
@@ -39,11 +40,17 @@ function mount({ settings, treeData, defaultValue }) {
     const field = h(TreeSelect, {
       id: 'tree-release-editor', treeData, defaultValue, multiple: settings.multiple,
       open, treeCheckable: settings.checkable, virtual: false, transitionName: '', style: { width: 260 },
-      showSearch: { searchValue: query, autoClearSearchValue: settings.autoClearSearchValue, onSearch },
+      showSearch: searchMode !== 'disabled' && {
+        searchValue: query, autoClearSearchValue: settings.autoClearSearchValue, onSearch,
+        filterTreeNode: searchMode === 'unfiltered' ? false : undefined
+      },
       onChange: value => record('change', value), onOpenChange: value => record('open', value)
     });
     return h(React.Fragment, null,
       h(ConfigProvider, { theme: { token: { motion: false } } }, field),
+      h('button', { 'data-tree-release': 'disable', onClick: () => setSearchMode('disabled') }),
+      h('button', { 'data-tree-release': 'enable', onClick: () => setSearchMode('enabled') }),
+      h('button', { 'data-tree-release': 'unfilter', onClick: () => setSearchMode('unfiltered') }),
       h('button', { 'data-tree-release': 'reopen', onClick: () => setOpen(true) }, 'Open tree'),
       h('button', { 'data-tree-release': 'hold', onClick: () => setQuery('') }, 'Control query'),
       h('button', { 'data-tree-release': 'release', onClick: () => setQuery(undefined) },

@@ -482,6 +482,12 @@ Design docs. Raw React 6.6.8 with `undefined` leaves the multiple
 input readonly. Independent observations and a case with explicit
 `true` are recorded separately.
 
+Setting `showSearch={false}` during local search hides the text while
+keeping the filter and keyboard target. Enabling search again restores
+the text. Setting `showSearch={{ filterTreeNode: false }}` shows the
+whole tree while the query stays editable. The active node remains
+the Enter target when it is still present.
+
 The default filter prop is literal `value`, even with
 `fieldNames.value='code'`. For a custom schema, set
 `treeNodeFilterProp`. Title or label fields can contain nested arrays.

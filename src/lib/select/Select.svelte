@@ -304,11 +304,11 @@
   let inputContext = $derived(inputSlot ? componentInputContext() : undefined);
   const componentInputStyle = createSelectComponentInputStyle();
   let componentInputWidth = $state<number>();
-  // The closed multiple editor hides the query. Blur and selection own its reset.
+  // Disabling search hides the local draft without dropping the filter or moving the active row.
   const hideMultipleQuery = $derived(mode === 'multiple' && autoClearSearch && !(hydrated && isOpen));
   const componentInputValue = $derived.by(() => !canSearch || hideMultipleQuery ? '' : search);
   // The standard editor exposes a supplied query in server markup until hydration.
-  const nativeEditorQuery = $derived(hydrated && hideMultipleQuery ? '' : search);
+  const nativeEditorQuery = $derived(hydrated ? componentInputValue : search);
   function componentInputLifetime(): SelectComponentInputLifetime {
     return rootSlot ? undefined : multiple ? 'multiple' : 'single';
   }
@@ -878,7 +878,7 @@
       onDismiss: reason => {
         if (reason === 'outside') {
           // Если нажатие переводит фокус, закрытие выполнит путь blur.
-          scheduleComponentClose(false, true);
+          scheduleComponentClose('dismiss', true);
         }
         else if (rootSlot || inputSlot) {
           scheduleComponentClose();
@@ -992,14 +992,14 @@
         ? getEnabledIndex(rows, -1, 'first') : -1)));
     }
   });
-  let holdBlurOptions = $state(false);
+  let holdClosingOptions = $state(false);
   const optionList = createSelectOptionList<Row>({
     items: () => listItems,
     height: () => listHeight,
     estimate: () => itemHeight,
     realVirtual: () => realVirtual,
     open: () => expanded && (!customPopup || Boolean(menuElement)),
-    lockOptions: () => holdBlurOptions,
+    lockOptions: () => holdClosingOptions,
     searchValue: () => search,
     selectedIndex: (): number => openingKeyboardActivation?.index ?? (multiple || selectedRaw === undefined
       ? -1 : optionList.items.findIndex(row =>
@@ -1102,7 +1102,7 @@
     finishEditorBlurQuery(state);
     if (state.expanded && !disabled && popupPress?.pressRegion(list) !== 'content'
       && !(event.relatedTarget instanceof Node && list?.contains(event.relatedTarget))) {
-      scheduleComponentClose(true);
+      scheduleComponentClose('blur');
     }
     if (!disabled) {
       field?.onBlur();
@@ -1129,7 +1129,7 @@
     });
   }
   function cancelComponentClose() {
-    holdBlurOptions = false;
+    holdClosingOptions = false;
     if (componentCloseTimer !== undefined) clearTimeout(componentCloseTimer);
     componentCloseTimer = undefined;
     componentCloseChannel?.port1.close();
@@ -1141,17 +1141,22 @@
     cancelComponentClose();
     searchKeyLock.clear();
   });
-  function scheduleComponentClose(fromBlur = false, useMessageChannel = false) {
+  function scheduleComponentClose(
+    reason: 'dismiss' | 'blur' | 'selection' = 'dismiss',
+    useMessageChannel = false
+  ) {
     if (componentDestroyed) {
       return;
     }
     cancelComponentClose();
+    const fromBlur = reason === 'blur';
     const blurOwner = fromBlur ? committedBlurState.reference : undefined;
-    // Multiple blur clears the query immediately. Keep the filtered options until the owner
-    // can close the list, so activation during blur still refers to the previous rows.
-    holdBlurOptions = fromBlur && committedBlurState.deferQueryClose && committedBlurState.multiple;
+    // A single selection or multiple blur can clear the query before dismissal.
+    // Activation still belongs to the filtered rows until the owner responds.
+    holdClosingOptions = reason === 'selection'
+      || fromBlur && committedBlurState.deferQueryClose && committedBlurState.multiple;
     const close = () => {
-      holdBlurOptions = false;
+      holdClosingOptions = false;
       const selector = reference;
       if (!selector?.isConnected) {
         return;
@@ -1869,6 +1874,7 @@
     const closeOnRemoval = chosenValue !== undefined && !usesCustomComponent && expanded;
     const notifyCloseOnRemoval = closeOnRemoval ? onOpenChange : undefined;
     const previousCloseRevision = closeRequestRevision;
+    const clearsLocalQuery = hasOption && Boolean(search) && controlledSearch === undefined;
     if (!hasOption && selected) {
       onClear?.();
     }
@@ -1909,14 +1915,17 @@
       void semantics;
     }
     void resolvedSuffix;
-    if (usesCustomComponent) {
+    if (clearsLocalQuery) {
+      scheduleComponentClose('selection', true);
+    }
+    else if (usesCustomComponent) {
       scheduleComponentClose();
     }
     else {
       setOpen(false);
-      if (restoreEditorFocus) {
-        control?.focus();
-      }
+    }
+    if (restoreEditorFocus) {
+      control?.focus();
     }
   }
 
@@ -1989,7 +1998,7 @@
     event.stopPropagation();
     // Upstream useOpen defers false. The legacy default tag path is retained.
     if (inputSlot && expanded) {
-      scheduleComponentClose(false, true);
+      scheduleComponentClose('dismiss', true);
     }
     else {
       setOpen(!expanded);
@@ -2513,7 +2522,7 @@
       // A controlled owner can restore focus in onBlur before the close request runs.
       const waitForOwner = state.deferQueryClose && !clearingSelection && !editorBlurDisabled;
       if (press === 'padding' || origin === 'popup' || waitForOwner) {
-        scheduleComponentClose(true, true);
+        scheduleComponentClose('blur', true);
         return;
       }
     }
@@ -2963,11 +2972,15 @@
     style={initialRootStyle} {...selectStyleAttributes(semantics.styles.root)} {@attach rootStyle.attach}
   >
     {#if leading}{@const initialPrefixStyle = untrack(() => serializeSelectStyle(semantics.styles.prefix))}<div class={[`${prefix}-prefix`, semantics.classes.prefix]} style={initialPrefixStyle} {...selectStyleAttributes(semantics.styles.prefix)} {@attach selectStyle(() => semantics.styles.prefix)}><RenderContent value={leading} /></div>{/if}{#if inputSlot && inputContext && !multiple}
-      <div class={[`${prefix}-content`, selected && selectedHasValue && `${prefix}-content-has-value`, canSearch && search && `${prefix}-content-has-search-value`, hasSelectedStyle && `${prefix}-content-has-option-style`, semantics.classes.content]}
+      <div class={[`${prefix}-content`, selected && selectedHasValue && `${prefix}-content-has-value`, componentInputValue && `${prefix}-content-has-search-value`, hasSelectedStyle && `${prefix}-content-has-option-style`, semantics.classes.content]}
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)} title={hasSelectedStyle ? undefined : selectedTitle}>
-        {#if selected}{#if hasSelectedStyle}<div class={[`${prefix}-content-value`, selectedClass]} style={serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, selectedStyle))} title={selectedTitle}><RenderContent value={selected.label as RenderEmptyContent} /></div>
+        {#if selected}{#if hasSelectedStyle}<div class={[`${prefix}-content-value`, selectedClass]}
+          style={serializeSelectStyle(mergeSelectStyle(
+            componentInputValue ? { visibility: 'hidden' } : undefined, selectedStyle
+          ))}
+          title={selectedTitle}><RenderContent value={selected.label as RenderEmptyContent} /></div>
           {:else}<RenderContent value={selected.label as RenderEmptyContent} />{/if}
-        {:else}<div class={`${prefix}-placeholder`} style={search ? 'visibility:hidden' : undefined}><RenderContent value={placeholder} /></div>{/if}<SelectComponent component={inputSlot} context={inputContext} />
+        {:else}<div class={`${prefix}-placeholder`} style={componentInputValue ? 'visibility:hidden' : undefined}><RenderContent value={placeholder} /></div>{/if}<SelectComponent component={inputSlot} context={inputContext} />
       </div>
     {:else if inputSlot && inputContext && multiple}{@const multipleInputValue = componentInputValue}<div data-ant-select-content class={[`${prefix}-content`, semantics.classes.content]}
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)}
