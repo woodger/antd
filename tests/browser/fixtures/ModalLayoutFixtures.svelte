@@ -33,7 +33,9 @@
 </script>
 
 {#snippet editor()}<input id="layout-editor" aria-label="Layout editor" value="Seed" />{/snippet}
-{#if profile.startsWith('local-')}
+{#if profile === 'local-motion'}
+  <ModalLocalLayoutFixture profile="viewport" motion />
+{:else if profile.startsWith('local-')}
   <ModalLocalLayoutFixture profile={profile.slice('local-'.length)} />
 {:else}
 <div id="layout-host" style="width:280px"></div>

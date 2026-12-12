@@ -1,7 +1,7 @@
 // Keeps the physical inputs shared by the React capture and the Svelte regression.
 import type { Page } from '@playwright/test';
 
-interface ModalLocalLayoutCase {
+export interface ModalLocalLayoutCase {
   name: string;
   hostStyle?: string;
   frameStyle?: string;
@@ -10,6 +10,7 @@ interface ModalLocalLayoutCase {
   portal?: boolean;
   customMask?: boolean;
   autoHeight?: boolean;
+  svgClip?: string;
   liveHostStyle?: string;
   maskPoint: [number, number];
 }
@@ -67,6 +68,12 @@ export function readModalLocalLayout() {
 
 /** Samples the mask at neutral background points without keeping any images on disk. */
 export async function readModalMaskPaint(page: Page, points: readonly (readonly [number, number])[]) {
+  const colors = await readModalPixels(page, points);
+  return colors.map(([red]) => red < 200);
+}
+
+/** Samples the actual painted surfaces independently of the overlay's DOM composition. */
+export async function readModalPixels(page: Page, points: readonly (readonly [number, number])[]) {
   const screenshot = await page.screenshot({ scale: 'css' });
   const png = screenshot.toString('base64');
   return page.evaluate(async ({ png, points }) => {
@@ -81,6 +88,6 @@ export async function readModalMaskPaint(page: Page, points: readonly (readonly 
     if (!context) throw new Error('Modal paint sampling requires a Canvas2D context');
 
     context.drawImage(image, 0, 0);
-    return points.map(([x, y]) => context.getImageData(x, y, 1, 1).data[0] < 200);
+    return points.map(([x, y]) => Array.from(context.getImageData(x, y, 1, 1).data));
   }, { png, points });
 }

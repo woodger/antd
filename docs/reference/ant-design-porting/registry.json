@@ -33835,7 +33835,7 @@
         },
         {
           "id": "modal-local-container-layout",
-          "title": "Additional ancestor clipping and scrolling in a transformed container",
+          "title": "Tall content scrolling and opaque SVG clips in a local Modal",
           "state": "partial",
           "requiredForV1": false,
           "evidence": [
@@ -33847,7 +33847,23 @@
             "tests/browser/modal/modal-layout-hydration.spec.ts",
             "tests/reference/ant-design-modal-local-layout-reference.json"
           ],
-          "note": "Two matching React 6.6.8 captures compare the panel box, mask paint and physical dismissal for viewport, inline and portaled containers, top placement, rotation, perspective, CSS zoom, and intrinsic height. The native dialog projects into the fixed containing block. A live host move and resize update percentage widths and the mask, and removing the transform returns the panel to the viewport. The browser checks retain the same editor, focus and selection, including a strictly hydrated portal. A separate repeated probe used a 640px host at (110, 130) and then applied clip-path: inset(0 0 0 160px). React clipped mask paint and dismissal at (125, 145). The Svelte mask still painted and dismissed there. Overflow scrolling also remains to be compared."
+          "note": "Two matching React 6.6.8 captures compare the panel box, mask paint and physical dismissal for viewport, inline and portaled containers, top placement, rotation, perspective, CSS zoom, and intrinsic height. The native dialog projects into the fixed containing block. A live host move and resize update percentage widths and the mask, and removing the transform returns the panel to the viewport. The browser checks retain the same editor, focus and selection, including a strictly hydrated portal. Ancestor clipping and scrollports have separate evidence. Two repeated probes open the natural-height profile in a 1200 by 780 viewport and set the input height to 480px. The 340px React wrapper clips the 552px panel and scrolls 212px. The 558px Svelte panel paints below the host and its scroll range remains zero. Projected SVG outlines opaque to the shared clip reader retain the same limits as Drawer."
+        },
+        {
+          "id": "modal-ancestor-clipping",
+          "title": "Ancestor clipping of the local Modal panel and mask",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/modal.md",
+            "src/lib/modal/modal-local-layout.dom.ts",
+            "src/lib/dialog/dialog-ancestor-clip.dom.ts",
+            "src/lib/dialog/dialog-overflow.dom.ts",
+            "tests/browser/fixtures/ant-design-modal-ancestor-clip-capture.mjs",
+            "tests/browser/modal/modal-ancestor-clip.spec.ts",
+            "tests/reference/ant-design-modal-ancestor-clip-reference.json"
+          ],
+          "note": "Two matching React 6.6.8 captures compare 47 paint samples across five inline or portaled cases, with a clip on a viewport-fixed host, combined perspective and CSS shapes, an SVG hole, or an overflow ancestor. Svelte uses the browser's hit testing for the physical mask surface. Clicks in the clipped area leave the dialog open and keep the editor focused. Changes to CSS and SVG, removal of a clip, and scrolling a parent preserve the dialog, draft and selection. A captured pointer release outside the clip leaves the Modal open. A transform on the dialog retains the ordinary viewport backdrop. The projected mask and viewport backdrop keep the same opacity when a clip is added or removed during fade."
         },
         {
           "id": "modal-visibility-lifecycle",

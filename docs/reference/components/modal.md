@@ -122,11 +122,24 @@ When a configured host or its ancestor establishes a fixed containing
 block, the panel and mask follow that block. Percentage widths resolve
 there, and the backdrop paints and dismisses within the projected mask.
 Moving or resizing the block preserves the native dialog, editor, and
-focus. A host `clip-path` can leave the mask visible and clickable in the
-clipped area. Overflow scrolling within the block still needs comparison.
+focus.
 [React measurements](../../../tests/reference/ant-design-modal-local-layout-reference.json) ·
 [Chromium](../../../tests/browser/modal/modal-local-layout.spec.ts) ·
 [Hydration](../../../tests/browser/modal/modal-layout-hydration.spec.ts)
+
+Local ancestors can clip the panel and mask, including for a viewport-fixed
+host. Modal shares Drawer’s CSS shape, SVG and overflow calculations. It
+projects a mask element to clip paint and pointer hits together. The native
+backdrop carries the default mask when the dialog follows the viewport.
+Both mask surfaces keep the same fade as the host changes. Editing a clip
+or scrolling a parent preserves the dialog and its editor. The native focus
+barrier remains active until close.
+[React measurements](../../../tests/reference/ant-design-modal-ancestor-clip-reference.json) ·
+[Chromium](../../../tests/browser/modal/modal-ancestor-clip.spec.ts)
+
+A tall panel can still extend beyond a short local wrapper. In a 340px host
+with a 480px input, the React wrapper scrolls 212px. The Svelte panel keeps
+its full height and a zero scroll range.
 
 If the host disappears during close, Modal releases modality and finishes the
 close callbacks in their usual order. Changing a connected target during an

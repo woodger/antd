@@ -10,7 +10,8 @@ import { createDialogClipShapeReader } from './dialog-clip-shape.dom';
 import {
   dialogCSSClipLayer,
   readDialogAuthoredClip,
-  type DialogClipLayer
+  type DialogClipLayer,
+  type DialogClipping
 } from './dialog-clip-style.dom';
 import {
   dialogClipBounds,
@@ -183,4 +184,21 @@ export function getDialogClipCoverage(document: Document, plane: readonly number
   });
   const local = corners.map(point => unprojectDialogClipPoint(plane, point));
   if (local.every(point => point !== undefined)) return dialogClipBounds(local);
+}
+
+/** Сохраняет clip-path самого диалога при добавлении отсечения от предков. */
+export function withAuthoredDialogClip(
+  clipping: DialogClipping, view: DialogWindow, css: CSSStyleDeclaration,
+  { width, height }: { width: number; height: number }, screen: readonly number[]
+): DialogClipping {
+  const { overflow, layers } = clipping;
+  if (!overflow && !layers.length) return clipping;
+
+  const authored = readDialogAuthoredClip(view, css, width, height);
+  if (!authored) return clipping;
+
+  const border = { left: 0, top: 0, right: width, bottom: height };
+  const extent = overflow ? dialogClipBounds(overflow) : getDialogClipCoverage(view.document, screen);
+  const layer = dialogCSSClipLayer(authored, border, extent ?? border);
+  return { overflow, layers: [...layers, layer] };
 }

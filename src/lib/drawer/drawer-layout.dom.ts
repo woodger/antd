@@ -7,21 +7,15 @@ import type { InlineStyleLayer } from '../style/inline-style.engine';
 import {
   createDialogAncestorClipReader,
   findDialogAncestorClips,
-  getDialogClipCoverage
+  withAuthoredDialogClip
 } from '../dialog/dialog-ancestor-clip.dom';
 import {
   createDialogClipPlaneReader,
   dialogScreenPlane,
   getDialogBorderBox
 } from '../dialog/dialog-clip-plane.dom';
-import {
-  createDialogClipStyle,
-  dialogCSSClipLayer,
-  readDialogAuthoredClip,
-  type DialogClipping
-} from '../dialog/dialog-clip-style.dom';
+import { createDialogClipStyle } from '../dialog/dialog-clip-style.dom';
 import { createDialogOverflowReader } from '../dialog/dialog-overflow.dom';
-import { dialogClipBounds } from '../dialog/dialog-overflow.engine';
 
 const sampleUnit = 100;
 
@@ -258,33 +252,11 @@ function createDrawerLayoutProbe(
         width: css.width,
         height: css.height,
         transform: `matrix3d(${matrix.join(',')})`,
-        clipping: collectClipping(overflow, layers, css, screen, width, height)
+        clipping: withAuthoredDialogClip({ overflow, layers }, view, css, { width, height }, screen)
       };
     }
     finally {
       probe.remove();
     }
-  }
-
-  /** Includes the root clip when an ancestor clip replaces the authored CSS declaration. */
-  function collectClipping(
-    overflow: DialogClipping['overflow'],
-    layers: ReturnType<typeof readAncestorClips>,
-    css: CSSStyleDeclaration,
-    screen: readonly number[],
-    width: number,
-    height: number
-  ): DialogClipping {
-    if (!overflow && !layers.length) return { layers };
-
-    const authored = readDialogAuthoredClip(view, css, width, height);
-    if (authored) {
-      const border = { left: 0, top: 0, right: width, bottom: height };
-      const extent = overflow
-        ? dialogClipBounds(overflow)
-        : getDialogClipCoverage(document, screen);
-      layers.push(dialogCSSClipLayer(authored, border, extent ?? border));
-    }
-    return { overflow, layers };
   }
 }

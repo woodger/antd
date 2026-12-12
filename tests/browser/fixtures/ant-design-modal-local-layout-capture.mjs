@@ -8,38 +8,7 @@ import {
   modalLocalLayoutOutsidePoint, modalLocalLayoutViewport, readModalLocalLayout, readModalMaskPaint
 } from './modal-local-layout-cases.ts';
 
-/** Mounts the authored host separately from the Modal's resolved portal. */
-function mountFixture({ sample, hostStyle, height }) {
-  const { React, ReactDOM, antd } = window;
-  const { createElement: h, useState } = React;
-
-  /** Keeps the portaled and inline cases under the same positioned host. */
-  function Fixture() {
-    const [open, setOpen] = useState(false);
-    const host = h('div', { id: 'local-modal-host', ref: node => {
-      if (node) node.style.cssText = hostStyle + (sample.hostStyle ?? '');
-    } }, h(antd.ConfigProvider, { theme: { token: { motion: false } } }, h(antd.Modal, {
-      open, title: 'Local Modal', width: sample.width, centered: sample.centered, footer: null,
-      style: { height: sample.autoHeight ? undefined : height, paddingBottom: 0, boxSizing: 'border-box' },
-      getContainer: sample.portal ? () => document.getElementById('local-modal-host') : false,
-      classNames: sample.customMask ? { mask: 'local-modal-mask' } : undefined,
-      onCancel: () => setOpen(false)
-    }, h('input', { 'aria-label': 'Local draft', defaultValue: 'Original draft' }))));
-
-    return h(React.Fragment, null,
-      h('button', {
-        id: 'local-modal-opener', style: { position: 'relative', zIndex: 1 },
-        onClick: () => setOpen(true)
-      }, 'Open local Modal'),
-      h('div', { ref: node => {
-        if (node && sample.frameStyle) node.style.cssText = sample.frameStyle;
-      } }, host)
-    );
-  }
-
-  const root = ReactDOM.createRoot(document.getElementById('fixture'));
-  ReactDOM.flushSync(() => root.render(h(Fixture)));
-}
+import { mountReactModalLayout } from './modal-local-layout-react.mjs';
 
 /** Reads layout before dismissal and checks the same physical points for each case. */
 async function observe(page, sample) {
@@ -93,7 +62,7 @@ async function capture(browser, scripts) {
       for (const content of scripts) await page.addScriptTag({ content });
       assert.equal(await page.evaluate(() => antd.version), version);
       const args = { sample, hostStyle: modalLocalLayoutHost, height: modalLocalLayoutHeight };
-      await page.addScriptTag({ content: `(${mountFixture})(${JSON.stringify(args)});` });
+      await page.addScriptTag({ content: `(${mountReactModalLayout})(${JSON.stringify(args)});` });
       frames.push(await observe(page, sample));
       assert.deepEqual(errors, [], sample.name);
     }
