@@ -29,7 +29,7 @@ test.afterAll(async () => {
   if (cache) await rm(cache, { recursive: true, force: true });
 });
 
-for (const name of ['link-close', 'icon-snippet', 'reactive-aria']) {
+for (const name of ['link-close', 'icon-snippet', 'reactive-aria', 'close-description']) {
   test(`Tag preserves SSR DOM and focused close control for ${name}`, async ({ page }) => {
     const module = await server.ssrLoadModule(fileURLToPath(new URL(
       '../fixtures/tag-close-hydration.server.ts', import.meta.url
@@ -40,9 +40,17 @@ for (const name of ['link-close', 'icon-snippet', 'reactive-aria']) {
       document.head.insertAdjacentHTML('beforeend', head);
       document.getElementById('root')!.innerHTML = body;
     }, { head: rendered.head, body: rendered.body });
+    const close = page.locator('[data-ant-tag-close]');
+    if (name === 'close-description') {
+      await expect(close).toHaveAccessibleDescription('Keeps the draft');
+    }
+
     await page.addScriptTag({ type: 'module', url: '/tag-close-hydration.client.ts' });
     await page.waitForFunction(() => window.tagCloseHydration?.ready);
 
+    if (name === 'close-description') {
+      await expect(close).toHaveAccessibleDescription('Keeps the draft');
+    }
     expect(await page.evaluate(() => {
       const state = window.tagCloseHydration!;
       return {

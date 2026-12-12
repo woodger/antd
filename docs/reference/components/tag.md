@@ -97,17 +97,21 @@ Omitted props inherit context.
 or `null` hides it unless `closable` is enabled. Explicit
 `closable=true` retains the inherited or default icon.
 
-`closable` also accepts an object with `closeIcon` and ARIA attributes.
+`closable` also accepts an object with `closeIcon`, `role`, and ARIA attributes.
 Inside this object, `closeIcon=null` hides the control and booleans
 leave its graphic empty. `undefined` preserves the context field.
-Only ARIA attributes pass through, as in `useClosable`. Tag uses
-`Tag.disabled` for blocking and leaves this object's `disabled` and
-`afterClose` unused. `closeLabel` takes precedence over
-`closable['aria-label']`, followed by `locale.closeText`. By default,
-the button description references tag content. It can be overridden
-with `closable['aria-describedby']` so buttons with the same
-“Close” label keep their context. `disabled` inherits
-`ConfigProvider.componentDisabled` and explicit `false` overrides it.
+Tag uses `Tag.disabled` and ignores the close object’s `disabled` and
+`afterClose`. `closeLabel` takes precedence over
+`closable['aria-label']`, followed by `locale.closeText`.
+
+By default, the button references the tag content to distinguish controls
+with the same “Close” label. Set `closable['aria-description']` to describe
+the action directly or `closable['aria-describedby']` to reference other
+elements. An explicit ID reference takes precedence over the inline description.
+[React comparison](../../../tests/reference/ant-design-close-description-reference.json)
+
+`disabled` inherits `ConfigProvider.componentDisabled`. An explicit
+`false` overrides it.
 Disabled blocks closing and callbacks while leaving content intact.
 
 `onClose` receives a native `MouseEvent`. `event.preventDefault()`

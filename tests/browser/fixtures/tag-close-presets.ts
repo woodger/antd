@@ -1,4 +1,6 @@
 import type { TagConfig, TagProps } from '@woodger/antd';
+import reference from './ant-design-tag-close-reference.json';
+import { closeProvider } from './close-description-cases';
 
 export interface TagCloseValues extends Pick<
   TagProps, 'closeIcon' | 'closable' | 'href' | 'target' | 'disabled' | 'color'
@@ -26,4 +28,19 @@ export interface TagCloseCase extends TagCloseValues {
   direction?: 'ltr' | 'rtl';
   patch?: TagCloseValues;
   steps: TagCloseStep[];
+}
+
+/** The server and client must use the same close configuration during hydration. */
+export function getTagHydrationCase(name: string | null): TagCloseCase {
+  if (name === 'close-description') {
+    return { name, provider: closeProvider, closable: true, steps: [] };
+  }
+
+  const sample = reference.cases.find(entry => entry.name === name);
+  if (!sample) {
+    throw new Error(`Unknown Tag hydration case: ${name}`);
+  }
+
+  // JSON imports widen the recorded step kinds and direction to string.
+  return sample as TagCloseCase;
 }

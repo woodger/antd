@@ -1,3 +1,16 @@
+// Close controls share ARIA fields. Each component decides whether to forward data attributes.
+import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
+
+/** Includes the ARIA fields supported by React 19.2 that Svelte's AriaAttributes omits. */
+export interface CloseButtonAria extends AriaAttributes {
+  role?: HTMLAttributes<HTMLButtonElement>['role'];
+  'aria-braillelabel'?: string | null;
+  'aria-brailleroledescription'?: string | null;
+  'aria-colindextext'?: string | null;
+  'aria-description'?: string | null;
+  'aria-rowindextext'?: string | null;
+}
+
 type CloseAttributeName = 'role' | `aria-${string}` | `data-${string}`;
 type CloseButtonAttributes<Options> = {
   [Name in keyof Options as Name extends CloseAttributeName ? Name : never]?: Options[Name];

@@ -352,6 +352,10 @@ options still apply. [ConfigProvider.useConfig](../config-provider.md#reading-si
 
 `closable` accepts a boolean or an object with `closeIcon`,
 `disabled`, ARIA attributes, `role`, `onClose`, and `afterClose`.
+Use `closable['aria-description']` to describe the close action. An
+explicit `aria-describedby` reference takes precedence.
+[React comparison](../../../tests/reference/ant-design-close-description-reference.json)
+
 `closeIcon` accepts nested arrays, including through ConfigProvider.
 `disabled` applies to the close button. Escape and backdrop
 dismissal use `keyboard` and `mask.closable`. If `closable` is

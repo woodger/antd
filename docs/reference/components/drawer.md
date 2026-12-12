@@ -67,12 +67,15 @@ Closing, disabling resize, and changing sides cancel an active
 gesture.
 
 `closable` controls the close button. `false` hides it. An object
-accepts `placement: 'start' | 'end'`, `disabled`, `closeIcon`, and ARIA
+accepts `placement: 'start' | 'end'`, `disabled`, `closeIcon`, `role`, and ARIA
 attributes. By default, the button is before the title.
 `placement: 'end'` puts it after `extra`, accounting for RTL.
 Local `closable` determines placement as a whole. Icon, disabled
 state, and ARIA attributes can inherit individually. The locale
-supplies the default button name.
+supplies the default button name. Set `closable['aria-description']`
+for a description of the close action. An explicit `aria-describedby`
+reference takes precedence.
+[React comparison](../../../tests/reference/ant-design-close-description-reference.json)
 
 The icon can be a string, number, or Snippet. At the top level,
 `closeIcon={false}` or `closeIcon={null}` hides the button when

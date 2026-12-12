@@ -29898,9 +29898,16 @@
             "tests/browser/tag/tag-hydration.spec.ts",
             "tests/browser/fixtures/tag-close-hydration.server.ts",
             "tests/browser/fixtures/tag-close-hydration.client.ts",
-            "tests/browser/fixtures/tag-close-hydration.html"
+            "tests/browser/fixtures/tag-close-hydration.html",
+            "src/lib/close-button-attributes.ts",
+            "tests/package/close-description.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-close-description-capture.mjs",
+            "tests/reference/ant-design-close-description-reference.json",
+            "tests/browser/fixtures/close-description-cases.ts",
+            "tests/browser/fixtures/CloseDescriptionFixture.svelte",
+            "tests/browser/close-description.spec.ts"
           ],
-          "note": "Перенесены native href/target, HTMLAttributes и bind:nativeElement, source props/context/fallback приоритеты closeIcon/closable, scalar/Snippet/blank glyphs и ARIA-only поля. Closable.disabled/afterClose у Tag игнорируются, как upstream; Tag.disabled управляет native control. Keyboard keydown/repeat/cancellation и предотвращение навигации при закрытии сверены с 55 UMD-случаями и семью обратимыми обновлениями. Hover/active/keyboard focus проверяются для root и descendant ссылок, включая disabled. Четыре link rules и scoped общий reset из 14 rules извлекаются из закреплённого архива. Явные a/span branches сохраняют SSR DOM/focus; постоянные browser hydration cases используют свежий SSR output. Сохранены прежние native removal/ref cleanup, описанная closeLabel/description граница, focus recovery, inert Snippet и guard уже отменённого close click; отличия React DOM описаны в native-boundaries."
+          "note": "Перенесены native href/target, HTMLAttributes и bind:nativeElement, source props/context/fallback приоритеты closeIcon/closable, scalar/Snippet/blank glyphs и ARIA-only поля. Closable.disabled/afterClose у Tag игнорируются, как upstream; Tag.disabled управляет native control. Keyboard keydown/repeat/cancellation и предотвращение навигации при закрытии сверены с 55 UMD-случаями и семью обратимыми обновлениями. Hover/active/keyboard focus проверяются для root и descendant ссылок, включая disabled. Четыре link rules и scoped общий reset из 14 rules извлекаются из закреплённого архива. Явные a/span branches сохраняют SSR DOM/focus; постоянные browser hydration cases используют свежий SSR output. Сохранены прежние native removal/ref cleanup, описанная closeLabel/description граница, focus recovery, inert Snippet и guard уже отменённого close click; отличия React DOM описаны в native-boundaries. Two React 6.6.8 runs compare the accessibility tree and DOM attributes for inherited and local descriptions, explicit ID references, Braille labels and provider removal. The Svelte button retains focus across all four frames. A native Tag uses its content as the fallback description only when no description is supplied. Hydration retains the explicitly described button."
         },
         {
           "id": "checkable-group-type-inference",
@@ -32907,9 +32914,16 @@
             "tests/browser/fixtures/ant-design-drawer-dom-reference.json",
             "tests/browser/drawer/drawer-dom.spec.ts",
             "tests/browser/drawer/drawer-dom-hydration.spec.ts",
-            "tests/package/drawer/drawer-dom.ssr.test.ts"
+            "tests/package/drawer/drawer-dom.ssr.test.ts",
+            "src/lib/close-button-attributes.ts",
+            "tests/package/close-description.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-close-description-capture.mjs",
+            "tests/reference/ant-design-close-description-reference.json",
+            "tests/browser/fixtures/close-description-cases.ts",
+            "tests/browser/fixtures/CloseDescriptionFixture.svelte",
+            "tests/browser/close-description.spec.ts"
           ],
-          "note": "Два совпавших прогона UMD Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) и @rc-component/drawer 1.4.2. Восемь вариантов title/extra/footer сохраняют ноль, строки, массивы и исходную проверку присутствия слота. Два кадра ARIA/data измеряют role, ложные и удаляемые значения, класс maskClassName и semantic mask. ARIA и id принадлежат native dialog, data-* — wrapper. Пять профилей событий проверяют currentTarget, смену обработчика, порядок click/onClose, границу маски и вложенные порталы. DrawerPopup заменяет публичный React onFocus обработчиком ignoreElement. В Svelte onfocusin сообщает о фокусе потомков. React закрывается по Escape и при preventDefault в onKeyDown, Svelte учитывает отмену. События используют нативный DOM-маршрут, включая target mouseenter/mouseleave и границы отдельного портала. SSR и строгая hydration сохраняют атрибуты и идентичность узлов."
+          "note": "Два совпавших прогона UMD Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) и @rc-component/drawer 1.4.2. Восемь вариантов title/extra/footer сохраняют ноль, строки, массивы и исходную проверку присутствия слота. Два кадра ARIA/data измеряют role, ложные и удаляемые значения, класс maskClassName и semantic mask. ARIA и id принадлежат native dialog, data-* — wrapper. Пять профилей событий проверяют currentTarget, смену обработчика, порядок click/onClose, границу маски и вложенные порталы. DrawerPopup заменяет публичный React onFocus обработчиком ignoreElement. В Svelte onfocusin сообщает о фокусе потомков. React закрывается по Escape и при preventDefault в onKeyDown, Svelte учитывает отмену. События используют нативный DOM-маршрут, включая target mouseenter/mouseleave и границы отдельного портала. SSR и строгая hydration сохраняют атрибуты и идентичность узлов. Two React 6.6.8 runs compare the accessibility tree and DOM attributes for inherited and local descriptions, explicit ID references, Braille labels and provider removal. The Svelte button retains focus across all four frames."
         },
         {
           "id": "compact-isolation",
@@ -33978,9 +33992,16 @@
             "tests/browser/dialog/dialog-close-owner.spec.ts",
             "tests/browser/fixtures/ant-design-dialog-close-owner-capture.mjs",
             "tests/reference/ant-design-dialog-close-owner-reference.json",
-            "tests/package/modal/modal-actions.ssr.test.ts"
+            "tests/package/modal/modal-actions.ssr.test.ts",
+            "src/lib/close-button-attributes.ts",
+            "tests/package/close-description.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-close-description-capture.mjs",
+            "tests/reference/ant-design-close-description-reference.json",
+            "tests/browser/fixtures/close-description-cases.ts",
+            "tests/browser/fixtures/CloseDescriptionFixture.svelte",
+            "tests/browser/close-description.spec.ts"
           ],
-          "note": "Два независимых прогона 41 профиля UMD 6.6.8 проверяют okType, подписи, button props, порядок действий, футер, aria и disabled закрытия, настройки иконок и локальные close callbacks. Svelte использует snippets для штатной группы и отдельных кнопок, сохраняет вызовы onOk/onCancel без аргумента у обычного Modal и разрешает handle при запросе закрытия. Сохранён нативный disabled при loading. Наследуемый componentDisabled в футере обычного Modal сбрасывается. Проверены update действий и фокуса, ссылка с нативным событием, повторное нажатие при Promise, SSR и гидратация. Two repeated UMD captures verify that the initiating onCancel and closable.onClose finish in order through synchronous owner replacement or removal. The native profiles apply the owner change in the open binding setter and verify both handlers after its write."
+          "note": "Два независимых прогона 41 профиля UMD 6.6.8 проверяют okType, подписи, button props, порядок действий, футер, aria и disabled закрытия, настройки иконок и локальные close callbacks. Svelte использует snippets для штатной группы и отдельных кнопок, сохраняет вызовы onOk/onCancel без аргумента у обычного Modal и разрешает handle при запросе закрытия. Сохранён нативный disabled при loading. Наследуемый componentDisabled в футере обычного Modal сбрасывается. Проверены update действий и фокуса, ссылка с нативным событием, повторное нажатие при Promise, SSR и гидратация. Two repeated UMD captures verify that the initiating onCancel and closable.onClose finish in order through synchronous owner replacement or removal. The native profiles apply the owner change in the open binding setter and verify both handlers after its write. Two React 6.6.8 runs compare the accessibility tree and DOM attributes for inherited and local descriptions, explicit ID references, Braille labels and provider removal. The Svelte button retains focus across all four frames."
         },
         {
           "id": "computed-modal-render",
@@ -34402,9 +34423,10 @@
             "tests/browser/fixtures/ant-design-notification-close-capture.mjs",
             "tests/reference/ant-design-notification-close-reference.json",
             "tests/browser/notification/notification-api.spec.ts",
-            "tests/package/notification/notification-api.ssr.test.ts"
+            "tests/package/notification/notification-api.ssr.test.ts",
+            "tests/package/close-description.ssr.test.ts"
           ],
-          "note": "Two matching React 6.6.8 captures start with closable: null and a provider icon, apply role and ARIA attributes, then replace the same key. The focused button loses stale attributes and regains the provider icon. Enter calls only the latest button and notice callbacks in that order. Package SSR also checks that the button attributes stay separate from the notice."
+          "note": "Two matching React 6.6.8 captures start with closable: null and a provider icon, apply role and ARIA attributes, then replace the same key. The focused button loses stale attributes and regains the provider icon. Enter calls only the latest button and notice callbacks in that order. Package SSR also checks that the button attributes stay separate from the notice. Public types and package SSR also cover aria-braillelabel and aria-brailleroledescription on the native button."
         },
         {
           "id": "native-notification-close-controls",

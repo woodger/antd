@@ -74,7 +74,8 @@ The close button is visible by default. `closable: null` uses the default
 control and `closable: false` removes it. An object accepts `disabled`,
 `closeIcon`, `onClose`, `role`, and ARIA attributes for the button.
 For example, use `closable: { 'aria-controls': 'report' }` to identify
-the region it controls. The button's `aria-label` defaults to
+the region it controls. Use `aria-description` for the action description
+and `aria-braillelabel` for its Braille label. The button's `aria-label` defaults to
 `locale.closeText`. Updating a notice with the same key and placement
 replaces the button's attributes and callbacks. If the button stays
 visible and enabled, it retains keyboard focus.

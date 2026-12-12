@@ -10,9 +10,13 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 ### Added
 
 - Support `closable: null` and pass `role` and ARIA attributes to the Notification close button.
+- Extend the ARIA types of Tag, Modal, Drawer, and Notification close buttons,
+  including `aria-description` and Braille labels.
 
 ### Fixed
 
+- Let an explicit `aria-description` describe the Tag close button when no
+  `aria-describedby` is supplied.
 - Update local Drawer and Modal clips when reused SVG shapes change, including
   ellipses and rectangles rotated by 45° and corners styled with CSS variables.
 - Scroll tall Modal panels inside their local container and keep keyboard focus visible.

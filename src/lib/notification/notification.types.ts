@@ -1,4 +1,5 @@
-import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes } from 'svelte/elements';
+import type { CloseButtonAria } from '../close-button-attributes';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 import type { createNotification } from './notification.model.svelte.js';
@@ -48,12 +49,10 @@ export interface NotificationStackConfig {
 }
 
 /** Accessibility attributes belong to the native close button, independently of the notice. */
-export interface NotificationClosable extends AriaAttributes {
-  role?: HTMLAttributes<HTMLButtonElement>['role'];
+export interface NotificationClosable extends CloseButtonAria {
   'aria-label'?: string;
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
-  'aria-description'?: string | null;
   disabled?: boolean;
   closeIcon?: NotificationContent;
   /** Runs before the notice onClose for a button or timer dismissal. */

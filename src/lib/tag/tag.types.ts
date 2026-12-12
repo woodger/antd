@@ -1,4 +1,5 @@
 import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
+import type { CloseButtonAria } from '../close-button-attributes';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 
@@ -21,8 +22,8 @@ export type TagColor = TagPresetColor | TagStatusColor | (string & {});
 export type TagVariant = 'filled' | 'outlined' | 'solid';
 export type TagCloseIcon = Exclude<RenderEmptyContent, undefined>;
 
-/** ARIA-configuration close control; disabled/afterClose at Tag is not used as upstream. */
-export interface TagCloseConfig extends AriaAttributes {
+/** Tag uses its own disabled state and ignores the close control's afterClose callback. */
+export interface TagCloseConfig extends CloseButtonAria {
   closeIcon?: TagCloseIcon;
   disabled?: boolean;
   afterClose?: () => unknown;

@@ -370,6 +370,11 @@
     "root": "dialog-icon-prefix-fixture"
   },
   {
+    "id": "close-description",
+    "module": "./CloseDescriptionFixture.svelte",
+    "root": "close-description-fixture"
+  },
+  {
     "id": "dialog-close-owner",
     "module": "./DialogCloseOwnerFixture.svelte",
     "root": "dialog-close-owner-fixture"
