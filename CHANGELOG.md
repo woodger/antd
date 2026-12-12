@@ -17,6 +17,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Apply flat Table filters in column order. Each column receives shallow
+  copies of the surviving records, so top-level edits in `onFilter` no
+  longer modify the source rows.
 - Keep the same row objects in Transfer when only `targetKeys` changes.
   Moving or reordering rows no longer calls `rowKey` again for every record.
 - Restore the `-list-body-with-search` class on searchable Transfer lists

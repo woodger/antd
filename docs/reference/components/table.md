@@ -1417,6 +1417,14 @@ and boolean values keep their types, including numeric `0`
 and `false`. Values within one column combine with OR, and
 filters from different columns combine with AND.
 
+For flat data, Table finishes one column before applying the next
+to the remaining rows. Each column gets a shallow copy of each record.
+Its selected values share that copy. A top-level edit is visible to
+later filters and the rendered cells, while selection callbacks still
+receive the original records. Nested objects remain shared. Use row
+keys to match filtered rows to source records.
+[React SSR comparison](../../../tests/package/table/table-filter-records.ssr.test.ts)
+
 ```svelte
 <script lang="ts">
   import { Table, type TableColumn, type TableFilters } from '@woodger/antd';

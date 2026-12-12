@@ -100,7 +100,10 @@ export function sortTableTree<Row extends object>(
   });
 }
 
-/** The parent's predicate receives descendants after the use of all active filters. */
+/**
+ * Each column filters shallow copies of the previous pass. Values within a column share a copy.
+ * Filter descendants once so each parent sees its surviving children without repeating that work.
+ */
 export function filterTableTree<Row extends object>(
   rows: TableRow<Row>[],
   columns: readonly TableColumn<Row>[],
@@ -114,7 +117,6 @@ export function filterTableTree<Row extends object>(
     const values = filters[column.key];
     for (const row of current) {
       let children = row.children;
-      // After the first criterion, the string already keeps the filtered branch.
       if (filterIndex === 0 && children) {
         children = filterTableTree(children, columns, filters, childrenColumnName);
       }

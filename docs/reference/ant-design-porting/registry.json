@@ -29386,9 +29386,13 @@
             "tests/browser/table/table-filter-state.spec.ts",
             "tests/browser/table/table-filter-state-hydration.spec.ts",
             "tests/package/table/table-filter-state.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-table-filter-records-capture.mjs",
+            "tests/reference/ant-design-table-filter-records-reference.json",
+            "tests/package/table/table-filter-records.ts",
+            "tests/package/table/table-filter-records.ssr.test.ts",
             "tests/package/table/table-filter-state.types.ts"
           ],
-          "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона девяти профилей дают 29 состояний и девять SSR-снимков. Проверены filteredValue с null, переходы к управлению и обратно, начальный defaultFilteredValue, forced filtered и восстановление черновика при reset с подтверждением. Скрытые и responsive колонки сохраняют участие в обработке данных. При управлении только колонками учитываются заданные владельцем критерии. При сочетании с filters или defaultFilters карты Table задают остальные колонки, bind:filters передаёт запрос. onChange получает нормализованные активные критерии и запрошенные строки, включая server mode с переданной страницей. Строгая гидратация сохраняет кнопку и фокус, клавиатура подтверждает один запрос, обновление владельца закрывает устаревший черновик."
+          "note": "Ant Design 6.6.8 и rc-table 1.11.1. Два одинаковых UMD-прогона девяти профилей дают 29 состояний и девять SSR-снимков. Проверены filteredValue с null, переходы к управлению и обратно, начальный defaultFilteredValue, forced filtered и восстановление черновика при reset с подтверждением. Скрытые и responsive колонки сохраняют участие в обработке данных. При управлении только колонками учитываются заданные владельцем критерии. При сочетании с filters или defaultFilters карты Table задают остальные колонки, bind:filters передаёт запрос. onChange получает нормализованные активные критерии и запрошенные строки, включая server mode с переданной страницей. Строгая гидратация сохраняет кнопку и фокус, клавиатура подтверждает один запрос, обновление владельца закрывает устаревший черновик. Two React SSR runs confirm nine predicate calls on four flat records. Each column receives fresh shallow copies of survivors. Flat Svelte tables retain their documented filter-before-sort order."
         },
         {
           "id": "filter-callback-owner",
