@@ -1,10 +1,10 @@
 import { render } from 'svelte/server';
 import { expect, test } from 'vitest';
-import Standalone from './Standalone.svelte';
+import RootImports from './RootImports.svelte';
 
-test('standalone controls inherit scoped prefixes and Grid media without leaking into the next render', () => {
-  const custom = render(Standalone, { props: { prefix: 'suite' } });
-  const standard = render(Standalone);
+test('scopes control prefixes and responsive Grid styles to a single render', () => {
+  const custom = render(RootImports, { props: { prefix: 'suite' } });
+  const standard = render(RootImports);
 
   for (const slot of ['input', 'checkbox', 'select', 'btn', 'col']) {
     expect(custom.body).toContain('suite-' + slot);

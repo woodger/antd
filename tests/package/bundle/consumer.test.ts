@@ -1,4 +1,4 @@
-// Build the README example with the public package exports. Measure the entire production
+// Build real consumers of the public package entry. Measure the entire production
 // output so moving code between chunks cannot conceal a regression.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -10,34 +10,31 @@ import { afterEach, expect, test, vi } from 'vitest';
 const entry = normalizePath(fileURLToPath(new URL('client.js', import.meta.url)));
 const component = normalizePath(fileURLToPath(new URL('Example.svelte', import.meta.url)));
 
-/** Use the same Quick start markup and bindings for both package entries. */
-function consumerSources(standalone: boolean) {
+/** Exercise the published Quick start verbatim, including its imports and bindings. */
+function readQuickStart() {
   const readme = readFileSync(new URL('../../../readme.md', import.meta.url), 'utf8');
   const example = /## Quick start\s+```svelte\s+([\s\S]*?)```/.exec(readme)?.[1];
   if (!example) {
     throw new Error('Missing README Quick start example');
   }
 
-  const app = standalone ? example.replace('@woodger/antd', '@woodger/antd/standalone') : example;
+  return example;
+}
+
+/** Virtual sources leave dist untouched and resolve imports through the package manifest. */
+async function buildConsumer(app: string) {
   const client = [
-    standalone ? "import '@woodger/antd/styles/controls.css';" : '',
     "import { hydrate } from 'svelte';",
     "import App from './Example.svelte';",
     "hydrate(App, { target: document.querySelector('#app'), recover: false });"
   ].join('\n');
 
-  return { app, client };
-}
-
-/** Virtual sources leave dist untouched and resolve imports through the package manifest. */
-async function buildConsumer(standalone: boolean) {
-  const { app, client } = consumerSources(standalone);
   const result = await build({
     configFile: false,
     logLevel: 'warn',
     plugins: [
       {
-        name: 'readme-example',
+        name: 'package-consumer',
         enforce: 'pre',
         resolveId(id) {
           if (id === entry) return entry;
@@ -60,43 +57,70 @@ async function buildConsumer(standalone: boolean) {
   return result.output;
 }
 
+const input = `<script>
+  import { Input } from '@woodger/antd';
+</script>
+
+<Input />`;
+
+/** Aggregate all emitted assets, including any chunks loaded asynchronously. */
+function measure(files: Awaited<ReturnType<typeof buildConsumer>>) {
+  const modules = [];
+  let js = 0;
+  let gzipJs = 0;
+  let css = '';
+  let gzipCss = 0;
+
+  for (const file of files) {
+    if (file.type === 'chunk') {
+      modules.push(...Object.keys(file.modules));
+      js += Buffer.byteLength(file.code);
+      gzipJs += gzipSync(file.code).length;
+    }
+    else if (file.fileName.endsWith('.css')) {
+      css += Buffer.from(file.source).toString('utf8');
+      gzipCss += gzipSync(file.source).length;
+    }
+  }
+
+  return { modules, js, gzipJs, css, gzipCss };
+}
+
 afterEach(() => {
   vi.unstubAllEnvs();
 });
 
 for (const profile of [
-  { name: 'default', js: 500_000, gzipJs: 175_000, css: 1_200_000, gzipCss: 120_000 },
-  { name: 'standalone', js: 455_000, gzipJs: 158_000, css: 410_000, gzipCss: 48_000 }
+  {
+    name: 'Input without a provider',
+    app: input,
+    js: 250_000,
+    gzipJs: 90_000,
+    css: 350_000,
+    gzipCss: 42_000
+  },
+  {
+    name: 'README quick start',
+    app: readQuickStart(),
+    js: 500_000,
+    gzipJs: 175_000,
+    css: 380_000,
+    gzipCss: 44_000
+  }
 ]) {
-  test(`keeps the ${profile.name} consumer within its size budget`, { timeout: 120_000 }, async () => {
+  test(`keeps ${profile.name} within its size budget`, { timeout: 120_000 }, async () => {
     // Vite otherwise inherits Vitest's development conditions and bundles Svelte debug code.
     vi.stubEnv('NODE_ENV', 'production');
-    const standalone = profile.name === 'standalone';
 
-    const files = await buildConsumer(standalone);
-    const modules = [];
-    let js = 0;
-    let gzipJs = 0;
-    let css = '';
-    let gzipCss = 0;
-    for (const file of files) {
-      if (file.type === 'chunk') {
-        modules.push(...Object.keys(file.modules));
-        js += Buffer.byteLength(file.code);
-        gzipJs += gzipSync(file.code).length;
-      }
-      else if (file.fileName.endsWith('.css')) {
-        css += Buffer.from(file.source).toString('utf8');
-        gzipCss += gzipSync(file.source).length;
-      }
-    }
+    const files = await buildConsumer(profile.app);
+    const { modules, js, gzipJs, css, gzipCss } = measure(files);
 
-    expect(modules.some(id => id.endsWith('/select/Select.svelte'))).toBe(true);
-    for (const sibling of ['InputOTP', 'InputSearch', 'InputPassword', 'TextArea']) {
-      expect(modules.some(id => id.endsWith('/input/' + sibling + '.svelte'))).toBe(!standalone);
-    }
-    expect(css).toContain('.ant-btn');
-    expect(css.includes('.ant-col-xxxl-24')).toBe(!standalone);
+    expect(modules.some(id => id.endsWith('/input/Input.svelte'))).toBe(true);
+    expect(modules.some(id => id.endsWith('/select/Select.svelte'))).toBe(profile.app !== input);
+    expect(css).toContain('.ant-input{');
+    expect(css).toContain('.ant-svelte-theme{');
+    expect(css).not.toContain('.ant-col-xxxl-24');
+    expect(css).not.toContain('.ant-steps-item');
 
     expect(js).toBeLessThanOrEqual(profile.js);
     expect(gzipJs).toBeLessThanOrEqual(profile.gzipJs);
@@ -104,3 +128,15 @@ for (const profile of [
     expect(gzipCss).toBeLessThanOrEqual(profile.gzipCss);
   });
 }
+
+test('includes responsive column rules when using Grid', { timeout: 120_000 }, async () => {
+  vi.stubEnv('NODE_ENV', 'production');
+  const app = readFileSync(new URL('RootImports.svelte', import.meta.url), 'utf8');
+
+  const files = await buildConsumer(app);
+  const { css } = measure(files);
+
+  expect(css).toContain('.ant-btn');
+  expect(css).toContain('.ant-col-xxxl-24');
+  expect(css).not.toContain('.ant-steps-item');
+});

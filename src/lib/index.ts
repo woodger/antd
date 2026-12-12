@@ -1,3 +1,6 @@
+// Load shared resets before component rules. Theme overrides follow the component imports.
+import './style/base.css';
+
 export { version } from './version';
 export type { GetProp, GetProps, GetRef } from './component.types';
 export type {
@@ -1496,3 +1499,5 @@ export type { TreeSelectConfig } from './tree-select/tree-select.types';
 export type { DatePickerConfig } from './picker/date-picker.types';
 export type { CardConfig } from './card/card.types';
 export type { MentionsComponentConfig } from './mentions/mentions.types';
+
+import './theme.css';

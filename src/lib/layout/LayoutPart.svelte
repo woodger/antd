@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/layout.css';
   import { useConfig } from '../config-provider/config-context';
   import { useLayout } from './layout-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';

@@ -1,6 +1,8 @@
 <script lang="ts" generics="ValueType extends TreeSelectValue = TreeSelectValue, Data extends object = TreeSelectNode, RootElement extends HTMLElement = HTMLDivElement, EditorElement extends TreeSelectEditorElement = HTMLInputElement">
   // Manages tree selection, the search editor, and the TreeSelect popup. Checked state and visible
   // tags are computed separately for each strategy.
+  import '../vendor/tree-select.css';
+  import '../vendor/tree-select-popup-motion.css';
   import { onMount, tick, untrack, type Snippet } from 'svelte';
   import { on } from 'svelte/events';
   import type {

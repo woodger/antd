@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/steps.css';
   import { useStepsComposition } from './steps-composition-context';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';

@@ -1,5 +1,7 @@
 <script lang="ts">
   // Owns the panel, its positioning, and its focus from first open through the end of the animation.
+  import '../vendor/dropdown.css';
+  import '../vendor/dropdown-motion.css';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import DropdownMenu from './DropdownMenu.svelte';
   import DropdownPopupContent from './DropdownPopupContent.svelte';

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Registers images and ties the viewer index to the group's current list. Selection events go to
   // the same owner.
+  import '../vendor/image.css';
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { getImagePrefixCss } from './image-prefix.engine';

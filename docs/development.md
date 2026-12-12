@@ -45,16 +45,17 @@ check keeps the same strict settings and covers the same files.
 
 ### Consumer bundle sizes
 
-The package suite builds the README quick start with Vite in production mode, once with
-the default entry and once with standalone controls. It checks the total sizes of minified JavaScript
-and CSS across all chunks, both before and after gzip compression. It also checks that unused Input
-variants and Grid styles stay out of the standalone controls build.
+The package suite builds the README quick start, a single Input and a form with Grid
+using only the root package entry. Vite production builds must include the shared styles
+without a provider and include Grid rules only when Grid is used. The size checks cover
+all JavaScript and CSS chunks before and after gzip compression. Compound components
+keep their synchronous members, including `Input.Password`.
 
 ```sh
 npm run cli -- test package -- --maxWorkers=1 tests/package/bundle
 ```
 
-The [size budgets](../tests/package/bundle/consumer.test.ts) apply to this example with
+The [size budgets](../tests/package/bundle/consumer.test.ts) apply to these examples with
 the repository's toolchain. Applications using other components will have different sizes.
 
 ### Browser checks

@@ -1,5 +1,6 @@
 <script lang="ts" generics="OkHref extends string | undefined = undefined, CancelHref extends string | undefined = undefined">
   // Passes through Popover visibility and handles actions for the current confirmation.
+  import '../vendor/popconfirm.css';
   import { onDestroy, untrack } from 'svelte';
   import type { MouseEventHandler } from 'svelte/elements';
   import RenderContent from '../RenderContent.svelte';

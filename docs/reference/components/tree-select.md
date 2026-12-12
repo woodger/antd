@@ -900,7 +900,7 @@ namespaces are independent. The consumer supplies CSS for a
 custom name. The `tree-select-popup-motion` recipe ports 110
 rules and eight slide and move keyframes from the pinned
 bundle. Its selectors target TreeSelect and Cascader popup
-owners. Canonical CSS is in `styles.css`.
+owners. The components import the default motion styles automatically.
 `tree-select-popup-motion-prefix` generates a custom namespace
 template without new canonical SSR head scopes.
 

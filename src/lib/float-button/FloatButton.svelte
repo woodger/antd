@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/float-button.css';
   import Button from '../button/Button.svelte';
   import ButtonLabel from '../button/ButtonLabel.svelte';
   import Badge from '../badge/Badge.svelte';

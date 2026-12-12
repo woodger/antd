@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/affix.css';
   import { createAffixRuntime } from './affix.dom';
   import { connectFeedbackFocus } from '../feedback.dom';
   import { useComponentTheme } from '../theme/theme-component.svelte';

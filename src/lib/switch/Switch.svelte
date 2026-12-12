@@ -5,6 +5,7 @@
 <script lang="ts">
   // Connects native accessibility and toggling to the current checked state. The form and keyboard
   // use the same element.
+  import '../vendor/switch.css';
   import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';

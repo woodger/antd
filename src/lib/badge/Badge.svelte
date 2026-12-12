@@ -1,4 +1,8 @@
 <script lang="ts">
+  import '../vendor/badge.css';
+  import '../vendor/badge-custom-count.css';
+  import '../vendor/badge-count-digits.css';
+  import '../vendor/badge-zoom.css';
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';

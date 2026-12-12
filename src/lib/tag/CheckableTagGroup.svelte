@@ -1,5 +1,6 @@
 <script lang="ts" generics="Value extends CheckableTagValue = CheckableTagValue,
   Multiple extends boolean = false">
+  import '../vendor/tag-group.css';
   import { untrack } from 'svelte';
   import CheckableTag from './CheckableTag.svelte';
   import { useConfig } from '../config-provider/config-context';

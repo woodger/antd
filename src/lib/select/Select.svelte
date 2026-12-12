@@ -1,6 +1,7 @@
 <script lang="ts" generics="Value extends string | number = string, Mode extends 'multiple' | 'tags' | undefined = undefined, OptionType extends object = SelectOption<Mode extends 'tags' ? Value | string : Value>, LabelInValue extends boolean = false, RootElement extends HTMLElement = HTMLDivElement, EditorElement extends HTMLElement = HTMLInputElement">
   // Connects selection, search, and list visibility to the Select editor and popup. The label cache
   // is separate from options, and handlers emit events.
+  import '../vendor/tree-select-popup-motion.css';
   import { onMount, onDestroy, tick, untrack, type Snippet } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';

@@ -1,6 +1,7 @@
 <script lang="ts" generics="Data extends object = TreeDataNode">
   // Coordinates visible nodes, expansion, checked state, and keyboard focus. Events get node data
   // from the current index.
+  import '../vendor/tree.css';
   import { onDestroy, tick, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';

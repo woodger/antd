@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/avatar.css';
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/float-button.css';
   import { untrack } from 'svelte';
   import FloatButton from './FloatButton.svelte';
   import FloatButtonIcon from './FloatButtonIcon.svelte';

@@ -1,5 +1,6 @@
 <script lang="ts">
   // Owns the semantic slots and number formatting. Loading replaces the value and keeps its title.
+  import '../vendor/statistic.css';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { componentThemeVariables } from '../theme/theme-component-style.engine';

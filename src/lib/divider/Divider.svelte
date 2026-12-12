@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/divider.css';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';

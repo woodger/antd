@@ -15,15 +15,7 @@ Run this command to use `@woodger/antd` in your project.
 npm install @woodger/antd
 ```
 
-## Styles
-
-`ConfigProvider` loads the library styles. If you use components without it, import the styles
-once in your application entry point or root component. In SvelteKit, you can do this in the
-`<script>` block of the root layout at `src/routes/+layout.svelte`.
-
-```ts
-import '@woodger/antd/styles.css';
-```
+Component styles load automatically, with or without `ConfigProvider`.
 
 ## Quick start
 
@@ -54,23 +46,6 @@ import '@woodger/antd/styles.css';
   <Button type="primary" onclick={() => console.log(name, role)}>Save</Button>
 </ConfigProvider>
 ```
-
-## Smaller bundles
-
-For the example above, replace the component import with these two imports.
-
-```ts
-import { Button, ConfigProvider, Input, Select } from '@woodger/antd/standalone';
-import '@woodger/antd/styles/controls.css';
-```
-
-The standalone entry exports individual components. Import `InputPassword`
-directly when you need it. Use the main entry for compound APIs such as
-`Input.Password` and `ConfigProvider.config`.
-
-The standalone provider leaves stylesheet selection to the application.
-Use `@woodger/antd/styles/grid.css` for `Row` and `Col`. You can load both
-stylesheets together. For the full component set, keep the default imports.
 
 ## Documentation
 

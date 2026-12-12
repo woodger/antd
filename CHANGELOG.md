@@ -7,14 +7,10 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
-### Added
-
-- Import individual controls and Grid components from `@woodger/antd/standalone`.
-  Choose `styles/controls.css` and `styles/grid.css` independently. The main entry
-  keeps its compound components and automatic ConfigProvider styles.
-
 ### Changed
 
+- Load styles automatically when importing components from `@woodger/antd`, including
+  without `ConfigProvider`. Production builds can omit styles for unused components.
 - Expand the CSS templates for custom Grid breakpoints, Button, Input, Select
   and select popup motion on first use, reducing client JavaScript size.
 

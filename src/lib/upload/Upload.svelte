@@ -1,6 +1,8 @@
 <script lang="ts" generics="T = unknown">
   // Connects file selection, drag, and paste to the Upload controller. The controller prepares
   // batches, invokes callbacks, and cancels transport.
+  import '../vendor/upload-link-reset.css';
+  import '../vendor/upload.css';
   import { onDestroy, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';

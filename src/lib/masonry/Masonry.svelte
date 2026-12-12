@@ -1,4 +1,5 @@
 <script lang="ts" generics="Data = unknown">
+  import '../vendor/masonry.css';
   import { tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';

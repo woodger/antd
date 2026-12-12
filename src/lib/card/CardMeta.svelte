@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/card.css';
   import { cardHasContent } from './card.engine';
   import { cardMetaSemantics } from './card-semantic.engine';
   import { useConfig } from '../config-provider/config-context';

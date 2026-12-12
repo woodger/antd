@@ -1,7 +1,6 @@
 <script lang="ts">
   // Хранит контекст темы в скрытом корне, откуда панель переносится в портал.
   import { untrack } from 'svelte';
-  import '../styles.css';
   import ConfigProvider from '../config-provider/ConfigProvider.svelte';
   import ModalConfirmation from './ModalConfirmation.svelte';
   import { provideConfig, useConfig, type ConfigContext } from '../config-provider/config-context';

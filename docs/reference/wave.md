@@ -99,8 +99,8 @@ holder DOM are cleaned up. Each repeated effect has its own lifecycle.
 Changing `prefixCls` updates the next scheduled effect. Running default effects
 keep their original class and stylesheet until they finish. Runtime rules for a
 custom prefix share a stylesheet per DOM root, prefix, and CSP nonce. Unmounting
-the last control removes those rules once its effects are gone. Canonical Wave
-styles come from `styles.css`. With `theme.zeroRuntime`, matching custom styles
+the last control removes those rules once its effects are gone. The root entry
+loads the default Wave styles. With `theme.zeroRuntime`, matching custom styles
 come from the application's precompiled CSS.
 
 ## Sources and checks

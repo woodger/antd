@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/grid.css';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useDesignTokenContext, useRuntimeStyles } from '../theme/theme-context.svelte';

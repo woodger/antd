@@ -1,5 +1,6 @@
 <script lang="ts">
   // Applies the same overflow boundary to data items and authored children.
+  import '../vendor/avatar-group.css';
   import Avatar from './Avatar.svelte';
   import AvatarGroupOverflow from './AvatarGroupOverflow.svelte';
   import RenderContent from '../RenderContent.svelte';

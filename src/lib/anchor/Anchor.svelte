@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../vendor/anchor.css';
   import { tick, untrack } from 'svelte';
   import Affix from '../affix/Affix.svelte';
   import AnchorItems from './AnchorItems.svelte';

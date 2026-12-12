@@ -5,6 +5,7 @@
 <script lang="ts">
   // Coordinates the page, page size, and quick jump editors. Draft text may differ from the current
   // page until committed.
+  import '../vendor/pagination.css';
   import { onDestroy, tick, untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import { createBoundValue } from '../bound-value.model.svelte';

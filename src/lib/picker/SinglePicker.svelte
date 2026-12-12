@@ -1,6 +1,7 @@
 <script lang="ts" generics="DateType extends object">
   // Coordinates editor text, the selected date, and the current panel. Navigation, draft input, and
   // commit are separate operations.
+  import '../vendor/date-picker.css';
   import { onDestroy, tick, untrack } from 'svelte';
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import type {

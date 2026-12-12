@@ -1,6 +1,7 @@
 <script lang="ts">
   // Coordinates Drawer's native dialog, mask, and content visibility. Close requests go through the
   // owner's callbacks.
+  import '../vendor/drawer.css';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import DialogPanelContent from '../dialog/DialogPanelContent.svelte';

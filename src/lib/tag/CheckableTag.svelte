@@ -1,4 +1,7 @@
 <script lang="ts">
+  import '../vendor/tag.css';
+  import '../vendor/tag-link-reset.css';
+  import '../vendor/tag-links.css';
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';

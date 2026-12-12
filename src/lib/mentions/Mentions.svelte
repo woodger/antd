@@ -1,6 +1,7 @@
 <script lang="ts">
   // Connects the word at the caret to suggestions and mention insertion. The current editor keeps
   // keyboard control.
+  import '../vendor/mentions.css';
   import { onDestroy, tick, untrack } from 'svelte';
   import type { HTMLTextareaAttributes } from 'svelte/elements';
   import RenderContent from '../RenderContent.svelte';

@@ -1,6 +1,8 @@
 <script lang="ts">
   // Manages the color value, format, and panel visibility. Editing and completing a selection emit
   // separate events.
+  import '../vendor/popover.css';
+  import '../vendor/color-picker.css';
   import { createRawSnippet, onDestroy, tick, untrack } from 'svelte';
   import { createAttachmentKey } from 'svelte/attachments';
   import RenderContent from '../RenderContent.svelte';

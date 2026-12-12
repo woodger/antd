@@ -1,5 +1,3 @@
-// The default provider includes the full stylesheet. Standalone imports use explicit CSS.
-import '../styles.css';
 import ConfigProvider from './ConfigProvider.svelte';
 import { useConfig as useConfigContext } from './config-context';
 import { configureGlobal } from './config-provider-global';
