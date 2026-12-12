@@ -33038,19 +33038,30 @@
           "note": "Two identical Ant Design 6.6.8 captures add eight profiles and 57 hit tests. They check same-document use with x/y translation, transforms and inherited even-odd winding, reference boxes on reused geometry and its instance, nested child clipping before union, a chain of whole-resource clips with mixed units, and a CSS inset in an SVG fill box. The clipPath transform acts on the coordinates resolved from objectBoundingBox. SVG transform attributes and individual CSS transforms cover both forms. Removing a nested clip while open exposes the expected mask and keeps the modal, focus, selection, and draft until the newly visible mask is clicked."
         },
         {
-          "id": "popup-container-svg-clip-opaque",
-          "title": "Projected SVG clips with glyphs, external resources or instance CSS geometry",
-          "state": "partial",
+          "id": "popup-container-svg-instance-bounds",
+          "title": "Projected SVG instances with measured rectangle, circle, and ellipse geometry",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/drawer.md",
-            "src/lib/dialog/dialog-ancestor-clip.dom.ts",
             "src/lib/dialog/dialog-svg-clip.dom.ts",
             "tests/browser/fixtures/ant-design-drawer-svg-instance-capture.mjs",
             "tests/reference/ant-design-drawer-svg-instance-reference.json",
             "tests/browser/drawer/drawer-ancestor-clip.spec.ts"
           ],
-          "note": "The browser still resolves authored SVG clips in affine planes. Two matching captures reuse the ancestor-svg-perspective layout with a userSpaceOnUse text clip at (97, 210), font size 150px, text Drawer. The React mask excludes (234, 247), where the native mask is still hit. Two matching captures verify unrounded rectangles whose SVG use changes x and width through CSS variables, including a rotated referenced rectangle with an instance offset. Svelte reads the used bounds and recovers the outline in the referenced coordinate space. Both clips match the reference at seven points each before and after a live variable update. Paint and pointer dismissal follow the updated mask while the editor retains its node, draft, selection, and focus. SVG text, instance outlines that cannot be inferred from rectangular bounds, and external outlines remain opaque to the projection."
+          "note": "Two matching React 6.6.8 captures compare 28 points before and after a CSS variable edit in four projected SVG use profiles. The rectangle cases retain the measured x and width, including a rotated shape with an instance offset. A circle rotated 45 degrees uses its equal sides to recover the radius. A rotated, scaled ellipse uses the two independent dimensions of its bounding box. The reader keeps the used center and the shape's reference box. Chromium checks paint, outside clicks, dismissal and the same editor, draft, selection and focus through each update."
+        },
+        {
+          "id": "popup-container-svg-clip-opaque",
+          "title": "Projected SVG clips with glyphs, external resources, or ambiguous instance bounds",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/drawer.md",
+            "src/lib/dialog/dialog-ancestor-clip.dom.ts",
+            "src/lib/dialog/dialog-svg-clip.dom.ts"
+          ],
+          "note": "The browser resolves authored SVG clips in affine planes. Two matching captures reuse the ancestor-svg-perspective layout with a userSpaceOnUse text clip at (97, 210), font size 150px, text Drawer. The React mask excludes (234, 247), where the native mask is still hit. SVG text, external outlines, instance corner radii and dimensions that cannot be recovered from ambiguous bounds remain open under perspective."
         },
         {
           "id": "component-theme",
@@ -33878,7 +33889,7 @@
             "tests/browser/modal/modal-ancestor-clip.spec.ts",
             "tests/reference/ant-design-modal-ancestor-clip-reference.json"
           ],
-          "note": "Two matching React 6.6.8 captures compare 47 paint samples across five inline or portaled cases, with a clip on a viewport-fixed host, combined perspective and CSS shapes, an SVG hole, or an overflow ancestor. Svelte uses the browser's hit testing for the physical mask surface. Clicks in the clipped area leave the dialog open and keep the editor focused. Changes to CSS and SVG, removal of a clip, and scrolling a parent preserve the dialog, draft and selection. A captured pointer release outside the clip leaves the Modal open. A transform on the dialog retains the ordinary viewport backdrop. The projected mask and viewport backdrop keep the same opacity when a clip is added or removed during fade."
+          "note": "Two matching React 6.6.8 captures compare 61 paint samples across six inline or portaled cases, with a clip on a viewport-fixed host, combined perspective and CSS shapes, an SVG hole, a reused ellipse whose CSS center and radii change, or an overflow ancestor. Svelte uses the browser's hit testing for the physical mask surface. Clicks in the clipped area leave the dialog open and keep the editor focused. Changes to CSS and SVG, removal of a clip, and scrolling a parent preserve the dialog, draft and selection. A captured pointer release outside the clip leaves the Modal open. A transform on the dialog retains the ordinary viewport backdrop. The projected mask and viewport backdrop keep the same opacity when a clip is added or removed during fade."
         },
         {
           "id": "modal-visibility-lifecycle",

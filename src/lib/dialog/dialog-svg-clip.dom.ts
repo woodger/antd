@@ -23,7 +23,7 @@ interface ClipTarget {
 interface ClipGeometry {
   node: SVGGeometryElement;
   matrix: DOMMatrix;
-  rectangle?: DialogClipBox;
+  instanceBox?: DialogClipBox;
   evenOdd: boolean;
   targets: readonly ClipTarget[];
 }
@@ -154,8 +154,8 @@ export function createDialogSVGClipReader(view: DialogWindow) {
         const value = view.getComputedStyle(element).clipPath;
         if (value === 'none') continue;
 
-        const box = element === shape.node && shape.rectangle
-          ? shape.rectangle : geometryBounds(element);
+        const box = element === shape.node && shape.instanceBox
+          ? shape.instanceBox : geometryBounds(element);
         const nested = readNestedClip(element, value, { box, matrix });
         if (nested === undefined) return;
         if (nested) clips.push(nested);
@@ -230,8 +230,8 @@ function projectContours(contours: readonly (readonly PopupPlanePoint[])[], proj
 }
 
 /** Preserves browser clipping for a silhouette contained in the native affine rectangle. */
-function isWithinBorder({ node, matrix, rectangle }: ClipGeometry, border: DialogClipBox) {
-  const corners = dialogClipCorners(rectangle ?? geometryBounds(node));
+function isWithinBorder({ node, matrix, instanceBox }: ClipGeometry, border: DialogClipBox) {
+  const corners = dialogClipCorners(instanceBox ?? geometryBounds(node));
   return corners.map(point => mapPoint(matrix, point)).every(point =>
     point.x >= border.left && point.x <= border.right
     && point.y >= border.top && point.y <= border.bottom);
@@ -381,46 +381,42 @@ function readUseGeometry(
   const useOffset = new view.DOMMatrix([1, 0, 0, 1, x, y]);
   const sourceToUse = useOffset.multiply(owner.inverse()).multiply(measured);
   const instance = matrix.multiply(sourceToUse);
-  const rectangle = source instanceof view.SVGRectElement
-    ? readInstanceRectangle(use, sourceStyle, sourceToUse) : undefined;
+  const instanceBox = readInstanceFillBox(view, use, source, sourceStyle, sourceToUse);
   const rule = instanceStyle(source, sourceStyle, parentStyle, style, 'clip-rule');
   return {
     node: source,
     matrix: instance,
-    rectangle,
+    instanceBox,
     evenOdd: rule === 'evenodd',
     targets: [{ element: source, matrix: instance }, { element: use, matrix }]
   };
 }
 
-/** Recovers the rectangle's used dimensions from the browser's bounds in the use's coordinate space. */
-function readInstanceRectangle(
+/** Recovers the actual fill box of a rectangle, circle or ellipse from the bounds of its use. */
+function readInstanceFillBox(
+  view: DialogWindow,
   use: SVGUseElement,
+  source: SVGGeometryElement,
   sourceStyle: CSSStyleDeclaration,
   sourceToUse: DOMMatrix
 ) {
-  const radii = ['rx', 'ry'].map(name => sourceStyle.getPropertyValue(name));
-  if (radii.some(value => value !== 'auto' && Number.parseFloat(value) !== 0)) {
-    return;
-  }
+  const circular = source instanceof view.SVGCircleElement;
+  const oval = circular || source instanceof view.SVGEllipseElement;
+  if (!isInvertible(sourceToUse)) return;
+  if (!oval) {
+    if (!(source instanceof view.SVGRectElement)) return;
 
-  // Both rectangle edges contribute to the measured width and height regardless of direction.
-  const a = Math.abs(sourceToUse.a);
-  const b = Math.abs(sourceToUse.b);
-  const c = Math.abs(sourceToUse.c);
-  const d = Math.abs(sourceToUse.d);
-  const determinant = a * d - b * c;
-  // A bounding box cannot distinguish the two sides when their absolute projections coincide.
-  if (Math.abs(determinant) <= Math.max(a * d, b * c) * 1e-7) {
-    return;
+    // The box cannot recover an instance's rounded corners.
+    const radii = ['rx', 'ry'].map(name => sourceStyle.getPropertyValue(name));
+    if (radii.some(value => value !== 'auto' && Number.parseFloat(value) !== 0)) return;
   }
 
   const bounds = use.getBBox();
-  const width = (d * bounds.width - c * bounds.height) / determinant;
-  const height = (a * bounds.height - b * bounds.width) / determinant;
-  if (!Number.isFinite(width) || !Number.isFinite(height) || width < 0 || height < 0) {
-    return;
-  }
+  const size = recoverInstanceSize(sourceToUse, bounds, circular);
+  if (!size) return;
+
+  const { width, height } = size;
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width < 0 || height < 0) return;
 
   const center = mapPoint(sourceToUse.inverse(), {
     x: bounds.x + bounds.width / 2,
@@ -432,6 +428,32 @@ function readInstanceRectangle(
     right: center.x + width / 2,
     bottom: center.y + height / 2
   };
+}
+
+/** Recovers the sides of the fill box from its transformed axis-aligned envelope. */
+function recoverInstanceSize(sourceToUse: DOMMatrix, bounds: DOMRect, circular: boolean) {
+  const a = Math.abs(sourceToUse.a);
+  const b = Math.abs(sourceToUse.b);
+  const c = Math.abs(sourceToUse.c);
+  const d = Math.abs(sourceToUse.d);
+  if (circular) {
+    // Equal sides determine a circle even when both transformed axes see the same sum.
+    const horizontalScale = a + c;
+    const verticalScale = b + d;
+    const diameter = horizontalScale >= verticalScale
+      ? bounds.width / horizontalScale : bounds.height / verticalScale;
+    return { width: diameter, height: diameter };
+  }
+
+  const determinant = a * d - b * c;
+  // A bounding box cannot distinguish the two sides when their absolute projections coincide.
+  if (Math.abs(determinant) <= Math.max(a * d, b * c) * 1e-7) {
+    return;
+  }
+
+  const width = (d * bounds.width - c * bounds.height) / determinant;
+  const height = (a * bounds.height - b * bounds.width) / determinant;
+  return { width, height };
 }
 
 /** Retains explicit shape styles and takes inherited values from the use's context. */
@@ -487,11 +509,13 @@ function mapPoint({ a, b, c, d, e, f }: DOMMatrix, { x, y }: PopupPlanePoint) {
 }
 
 /** Retains exact polygon vertices and samples native curves and compound paths. */
-function readContours(view: DialogWindow, { node, matrix, rectangle }: ClipGeometry) {
+function readContours(view: DialogWindow, { node, matrix, instanceBox }: ClipGeometry) {
   const transform = (point: PopupPlanePoint) => mapPoint(matrix, point);
-  if (rectangle) {
-    if (rectangle.right <= rectangle.left || rectangle.bottom <= rectangle.top) return [];
-    return [dialogClipCorners(rectangle).map(transform)];
+  if (instanceBox) {
+    if (instanceBox.right <= instanceBox.left || instanceBox.bottom <= instanceBox.top) return [];
+    if (node instanceof view.SVGRectElement) return [dialogClipCorners(instanceBox).map(transform)];
+
+    return readInstanceOval(instanceBox, matrix);
   }
 
   if (node instanceof view.SVGPolygonElement || node instanceof view.SVGPolylineElement) {
@@ -515,5 +539,23 @@ function readContours(view: DialogWindow, { node, matrix, rectangle }: ClipGeome
   catch (error) {
     // Browsers can expose a geometry node whose CSS path is currently non-renderable.
     if (!(error instanceof view.DOMException && error.name === 'InvalidStateError')) throw error;
+  }
+}
+
+/** Samples the curve in ancestor pixels using the instance's center and radii. */
+function readInstanceOval({ left, top, right, bottom }: DialogClipBox, matrix: DOMMatrix) {
+  const radiusX = (right - left) / 2;
+  const radiusY = (bottom - top) / 2;
+  const centerX = left + radiusX;
+  const centerY = top + radiusY;
+
+  return sampleDialogClipContours(pointAt);
+
+  /** Maps a point on the used fill outline before applying perspective clipping. */
+  function pointAt(progress: number) {
+    const angle = progress * Math.PI * 2;
+    const x = centerX + Math.cos(angle) * radiusX;
+    const y = centerY + Math.sin(angle) * radiusY;
+    return mapPoint(matrix, { x, y });
   }
 }

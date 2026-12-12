@@ -1,8 +1,10 @@
 import type { DrawerPortalCase } from './drawer-portal-cases';
+import { roundClipInstance } from './dialog-svg-round-instance.ts';
 
 interface DrawerAncestorClipCase extends DrawerPortalCase {
   points: readonly (readonly [number, number])[];
   svgClip?: string;
+  instanceUpdate?: Readonly<Record<string, string>>;
 }
 
 const frame = 'position:fixed;left:150px;top:115px;width:705px;height:420px';
@@ -59,9 +61,11 @@ function instanceRectDefinition(transform: string, translation = '') {
 }
 
 /** Changes the instance without editing or replacing its referenced rectangle. */
-export function updateDrawerSVGInstance(node: SVGUseElement) {
-  node.style.setProperty('--rect-x', '.17px');
-  node.style.setProperty('--rect-width', '.31px');
+export function updateDrawerSVGInstance(node: SVGUseElement, declarations?: Readonly<Record<string, string>>) {
+  const update = declarations ?? { '--rect-x': '.17px', '--rect-width': '.31px' };
+  for (const [property, value] of Object.entries(update)) {
+    node.style.setProperty(property, value);
+  }
 }
 
 const nestedChildDefinition = '<svg width="0" height="0" aria-hidden="true"><defs>'
@@ -303,6 +307,30 @@ export const drawerAncestorClipCases: readonly DrawerAncestorClipCase[] = [
     svgClip: instanceRectDefinition('rotate(18 .50 .42)', 'x=".05" y=".02"'),
     size: 238,
     points: [[315, 233], [370, 240], [420, 243], [480, 238], [535, 245], [550, 310], [615, 265]]
+  },
+  {
+    name: 'ancestor-svg-instance-circle',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: roundClipInstance('drawer-portal', 'circle', 'rotate(45 .53 .47)',
+      '--clip-x:.52px;--clip-y:.42px;--clip-rx:.23px'),
+    instanceUpdate: { '--clip-x': '.36px', '--clip-y': '.52px', '--clip-rx': '.26px' },
+    size: 238,
+    points: [[300, 233], [404, 212], [451, 232], [486, 268], [549, 252], [605, 244], [525, 307]]
+  },
+  {
+    name: 'ancestor-svg-instance-ellipse',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: roundClipInstance('drawer-portal', 'ellipse', 'rotate(-24 .54 .44) scale(.92 .84)',
+      '--clip-x:.61px;--clip-y:.51px;--clip-rx:.27px;--clip-ry:.12px'),
+    instanceUpdate: { '--clip-x': '.38px', '--clip-y': '.47px', '--clip-rx': '.22px', '--clip-ry': '.19px' },
+    size: 238,
+    points: [[315, 252], [378, 237], [436, 254], [515, 272], [554, 257], [618, 238], [549, 292]]
   },
   {
     name: 'ancestor-perspective-inset',

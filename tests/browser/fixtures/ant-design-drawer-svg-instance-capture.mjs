@@ -1,4 +1,4 @@
-// Records reusable SVG rectangle clips in Ant Design React under the same projected container.
+// Records SVG instance clips in Ant Design React under the same projected container.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -49,7 +49,7 @@ async function observe(page, sample) {
   const root = (await page.evaluate(readDrawerPortalGeometry)).root;
   const hits = await hitTest();
   const instance = page.locator('#drawer-portal-use');
-  await instance.evaluate(updateDrawerSVGInstance);
+  await instance.evaluate(updateDrawerSVGInstance, sample.instanceUpdate);
 
   return { name: sample.name, root, hits, updatedHits: await hitTest() };
 }

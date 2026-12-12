@@ -1,10 +1,12 @@
 // Describes the shared screen points and live edits for the React and Svelte clipping fixtures.
 import type { Page } from '@playwright/test';
+import { roundClipInstance } from './dialog-svg-round-instance.ts';
 import { readModalPixels, type ModalLocalLayoutCase } from './modal-local-layout-cases.ts';
 
 type Point = readonly [number, number];
 type ClipEdit = { target: string; clip: string }
   | { target: string; path: string }
+  | { target: string; variables: Record<string, string> }
   | { target: string; scrollLeft: number };
 
 interface ModalAncestorClipCase extends ModalLocalLayoutCase {
@@ -49,6 +51,20 @@ export const modalAncestorClipCases: readonly ModalAncestorClipCase[] = [
     edit: { target: '#local-modal-clip-shape', path: 'M0,0 H1 V1 H0 Z M.8,.03 H.91 V.35 H.8 Z' }
   },
   {
+    name: 'clip-svg-instance-ellipse', width: 280, centered: true, portal: true,
+    maskPoint: [315, 252],
+    frameStyle: 'position:fixed;left:150px;top:115px;width:650px;height:290px;perspective:740px;'
+      + 'clip-path:url(#local-modal-clip)',
+    hostStyle: 'left:15px;top:14px;width:650px;height:290px;transform:rotateY(32deg) rotateX(12deg)',
+    svgClip: roundClipInstance('local-modal', 'ellipse', 'rotate(-24 .54 .44) scale(.92 .84)',
+      '--clip-x:.61px;--clip-y:.51px;--clip-rx:.27px;--clip-ry:.12px'),
+    points: [[315, 252], [378, 237], [436, 254], [515, 272], [554, 257], [618, 238], [549, 292]],
+    edit: {
+      target: '#local-modal-use',
+      variables: { '--clip-x': '.38px', '--clip-y': '.47px', '--clip-rx': '.22px', '--clip-ry': '.19px' }
+    }
+  },
+  {
     name: 'clip-overflow', width: 280, centered: true, maskPoint: [125, 145],
     frameStyle: 'position:fixed;left:0;top:0;width:490px;height:420px;overflow:hidden;transform:translateZ(0)',
     hostStyle: 'transform:translateZ(0)',
@@ -59,7 +75,7 @@ export const modalAncestorClipCases: readonly ModalAncestorClipCase[] = [
 
 /** Updates the authored geometry without touching the modal, its portal, or its contents. */
 export function editModalAncestorClip(edit: ClipEdit) {
-  const target = document.querySelector<HTMLElement>(edit.target);
+  const target = document.querySelector<HTMLElement | SVGElement>(edit.target);
   if (!target) throw new Error(`Missing clip fixture ${edit.target}`);
 
   if ('clip' in edit) {
@@ -67,6 +83,11 @@ export function editModalAncestorClip(edit: ClipEdit) {
   }
   else if ('path' in edit) {
     target.setAttribute('d', edit.path);
+  }
+  else if ('variables' in edit) {
+    for (const [property, value] of Object.entries(edit.variables)) {
+      target.style.setProperty(property, value);
+    }
   }
   else {
     target.scrollLeft = edit.scrollLeft;

@@ -102,6 +102,28 @@
       "close": 0
     },
     {
+      "name": "clip-svg-instance-ellipse",
+      "before": [
+        "outside",
+        "outside",
+        "outside",
+        "panel",
+        "outside",
+        "mask",
+        "outside"
+      ],
+      "after": [
+        "mask",
+        "panel",
+        "outside",
+        "panel",
+        "outside",
+        "outside",
+        "outside"
+      ],
+      "close": 0
+    },
+    {
       "name": "clip-overflow",
       "before": [
         "outside",
