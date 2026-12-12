@@ -9,8 +9,8 @@ import {
 const { viewport, locale, timeZone } = reference.reference;
 test.use({ viewport, locale, timezoneId: timeZone });
 
-for (const [profile, steps] of Object.entries(searchReleaseProfiles)) {
-  test(`Select clears the released query in ${profile}`, async ({ page }) => {
+for (const [profile, { steps }] of Object.entries(searchReleaseProfiles)) {
+  test(`Select matches query and popup ownership in ${profile}`, async ({ page }) => {
     expect(reference.reference).toMatchObject({
       version: registry.upstream.version, revision: registry.upstream.revision, repeat: 2
     });

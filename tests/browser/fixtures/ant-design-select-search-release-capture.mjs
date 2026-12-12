@@ -4,13 +4,13 @@ import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 import {
-  actOnSearchRelease, initialSearch, readSearchRelease, searchReleaseOptions, searchReleaseProfiles
+  actOnSearchRelease, readSearchRelease, searchReleaseOptions, searchReleaseProfiles
 } from '../select/select-search-release-driver.ts';
 
 const viewport = { width: 980, height: 640 };
 
 /** Mounts the published selector with separate owner and editor actions. */
-function mount({ profile, options, initialQuery }) {
+function mount({ profile, options, settings }) {
   const { createElement: h, forwardRef, useState } = React;
   const { ConfigProvider, Select } = antd;
   const events = [];
@@ -31,7 +31,7 @@ function mount({ profile, options, initialQuery }) {
 
   /** Updates search ownership and popup visibility independently of typing. */
   function Fixture() {
-    const [query, setQuery] = useState(initialQuery);
+    const [query, setQuery] = useState(settings.initialQuery);
     const [open, setOpen] = useState(true);
 
     /** Exercises release from inside the callback while the edit is running. */
@@ -42,16 +42,20 @@ function mount({ profile, options, initialQuery }) {
       }
     }
 
-    const showSearch = { searchValue: query, autoClearSearchValue: false, onSearch };
-    const inherited = profile === 'tags';
-    const mode = profile === 'multiple' || profile === 'tags' ? profile : undefined;
+    const { mode, inherited, autoClearSearchValue, acceptOpenChange } = settings;
+    const showSearch = { searchValue: query, autoClearSearchValue, onSearch };
     const field = h(Select, {
       id: 'search-release-editor', options, open, style: { width: 260 }, transitionName: '',
       virtual: false, mode, defaultValue: mode ? ['cedar'] : undefined,
       components: inherited ? { input: Textarea } : undefined,
       showSearch: inherited ? undefined : showSearch,
       onActive: next => record('active', next), onChange: next => record('change', next),
-      onOpenChange: next => record('open', next)
+      onBlur: () => record('blur'),
+      // Only the accepting parent updates the controlled popup.
+      onOpenChange(next) {
+        record('open', next);
+        if (acceptOpenChange) setOpen(next);
+      }
     });
 
     return h(React.Fragment, null,
@@ -75,7 +79,7 @@ function mount({ profile, options, initialQuery }) {
 async function capture(browser, scripts) {
   const { locale, timeZone: timezoneId, version } = antDesignReactReference;
   const cases = {};
-  for (const [profile, steps] of Object.entries(searchReleaseProfiles)) {
+  for (const [profile, settings] of Object.entries(searchReleaseProfiles)) {
     const page = await browser.newPage({ viewport, locale, timezoneId });
     page.setDefaultTimeout(7500);
     const errors = [];
@@ -89,12 +93,12 @@ async function capture(browser, scripts) {
         <output id="search-release-events">[]</output>`);
       for (const script of scripts) await page.addScriptTag({ content: script });
       const actual = await page.evaluate(mount, {
-        profile, options: searchReleaseOptions, initialQuery: initialSearch(profile)
+        profile, options: searchReleaseOptions, settings
       });
       assert.equal(actual, version);
 
       cases[profile] = [];
-      for (const step of steps) {
+      for (const step of settings.steps) {
         await actOnSearchRelease(page, step);
         await page.evaluate(async () => {
           for (let frame = 0; frame < 5; frame++) {

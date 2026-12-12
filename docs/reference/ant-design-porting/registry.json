@@ -16628,7 +16628,7 @@
             "tests/browser/select/select-open.spec.ts",
             "tests/package/select/select-open.ssr.test.ts"
           ],
-          "note": "DefaultOpen initial snapshot; explicit open follows owner, onOpenChange request can be rejected or accepted by callback/bind. External/default transitions do not notify or steal focus; controlled handoff to undefined closes. Native preserves input identity, selected values, focus and existing ArrowUp last-option behavior. External single close clears internal search; controlled query remains owned. Disabled clears uncontrolled raw state silently; controlled true can reopen after enable. Null/false/empty-string notFoundContent hides empty popup without discarding raw query/open; zero and arrays remain content. SSR always closed, lazy renderer/getter; client hydrates actual open. Native reset closes bind:open without callbacks. Source 25 client/ReactDOMServer cases, rc-select 1.10.1 useOpen and util 1.14.0 useControlledState studied."
+          "note": "DefaultOpen initial snapshot; explicit open follows owner, onOpenChange request can be rejected or accepted by callback/bind. External/default transitions do not notify or steal focus; controlled handoff to undefined closes. Native preserves input identity, selected values, focus and existing ArrowUp last-option behavior. External single close clears internal search; controlled query remains owned. Disabled clears uncontrolled raw state silently; controlled true can reopen after enable. Null/false/empty-string notFoundContent hides empty popup without discarding raw query/open; zero and arrays remain content. SSR always closed, lazy renderer/getter; client hydrates actual open. Native reset closes bind:open without callbacks. Source 25 client/ReactDOMServer cases, rc-select 1.10.1 useOpen and util 1.14.0 useControlledState studied. With bind:open in multiple mode, ArrowDown restores the query hidden by Escape until blur clears it."
         },
         {
           "id": "native-empty-zero-and-close",
@@ -17066,17 +17066,21 @@
         },
         {
           "id": "controlled-query-release",
-          "title": "Local search after releasing the controlled query",
+          "title": "Search ownership across query release and popup dismissal",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/select/Select.svelte",
+            "src/lib/select/select-option-list.model.svelte.ts",
+            "tests/browser/fixtures/SelectSearchReleaseFixture.svelte",
+            "tests/browser/select/select-search-release-driver.ts",
+            "tests/package/select/select-remote.ssr.test.ts",
             "tests/browser/fixtures/ant-design-select-search-release-capture.mjs",
             "tests/reference/ant-design-select-search-release-reference.json",
             "tests/browser/select/select-search-release.spec.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Two matching captures from Ant Design 6.6.8 cover four profiles across single, multiple and tags. Releasing the query discards a rejected edit or a pre-takeover draft. Releasing an explicit empty query preserves activation when its owner made no rejected edit. A rejected edit resets the active option at release, including a synchronous release in onSearch. The tags profile exercises inherited showSearch, a custom textarea, release while closed, and reopening. The browser comparison includes the editor, focus, active option, visible candidates, selected labels, and activation, search, selection and visibility events."
+          "note": "Two matching captures from Ant Design 6.6.8 cover 18 profiles (77 observations) across single, multiple and tags. Releasing the query discards a rejected edit or a pre-takeover draft. Releasing an explicit empty query preserves activation when its owner made no rejected edit. A rejected edit resets the active option at release, including a synchronous release in onSearch. The tags profile exercises inherited showSearch, a custom textarea, release while closed, and reopening. The browser comparison includes the editor, focus, active option, visible candidates, selected labels, and activation, search, selection and visibility events. Declining Escape preserves the filter and activation. Accepted Escape hides the default multiple query until reopening, including controlled search and inherited settings with a textarea. Multiple blur clears local search and activates against the filtered list before the close request. Single blur retains the query on refusal, and immediate refocus cancels the request."
         },
         {
           "id": "keyboard-dispatch",

@@ -17,6 +17,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the Select query and active option when the parent declines an Escape
+  request to close the popup. In multiple mode, reopening before blur restores
+  the filter that Escape hid.
 - Honor `locale.global.close` in partial ConfigProvider locales. Open notifications
   keep their close label until the next update with the same key.
 - Forward an item's `role` to the default Breadcrumb link or text element.

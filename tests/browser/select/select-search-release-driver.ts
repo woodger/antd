@@ -4,32 +4,79 @@ import type { Page } from '@playwright/test';
 export const searchReleaseOptions = ['alpha', 'alpine', 'beta', 'beryl', 'cedar']
   .map(value => ({ value, label: value }));
 
-type Step = 'focus' | 'arrow' | 'release' | 'close' | 'reopen' | `hold:${string}` | `type:${string}`;
+type Step = 'focus' | 'blur' | 'refocus' | 'arrow' | 'escape' | 'release' | 'close' | 'reopen'
+  | `hold:${string}` | `type:${string}`;
+
+export interface SearchReleaseSettings {
+  steps: readonly Step[];
+  mode?: 'multiple' | 'tags';
+  inherited?: boolean;
+  initialQuery?: string;
+  autoClearSearchValue?: boolean;
+  acceptOpenChange?: boolean;
+}
+
+const escapeAndReopen = ['type:be', 'escape', 'reopen'] as const;
+const blurAndReopen = ['type:be', 'blur', 'reopen'] as const;
+const acceptMultiple = { mode: 'multiple', acceptOpenChange: true } as const;
 
 export const searchReleaseProfiles = {
-  single: [
-    'focus', 'type:ce', 'hold:', 'arrow', 'release',
-    'hold:al', 'type:be', 'release', 'type:ce', 'hold:', 'type:be', 'release', 'type:al'
-  ],
-  multiple: ['focus', 'type:be', 'hold:al', 'release', 'type:ce'],
-  tags: ['focus', 'type:be', 'close', 'release', 'reopen', 'type:ce'],
-  synchronous: ['focus', 'arrow', 'type:be', 'type:ce']
-} as const satisfies Record<string, readonly Step[]>;
+  single: {
+    autoClearSearchValue: false,
+    steps: [
+      'focus', 'type:ce', 'hold:', 'arrow', 'release',
+      'hold:al', 'type:be', 'release', 'type:ce', 'hold:', 'type:be', 'release', 'type:al'
+    ]
+  },
+  multiple: {
+    mode: 'multiple', autoClearSearchValue: false,
+    steps: ['focus', 'type:be', 'hold:al', 'release', 'type:ce']
+  },
+  tags: {
+    mode: 'tags', inherited: true, initialQuery: 'al', autoClearSearchValue: false,
+    steps: ['focus', 'type:be', 'close', 'release', 'reopen', 'type:ce']
+  },
+  synchronous: {
+    initialQuery: '', autoClearSearchValue: false, steps: ['focus', 'arrow', 'type:be', 'type:ce']
+  },
+  rejectSingle: { steps: ['type:be', 'arrow', 'escape', 'blur', 'focus', 'type:al'] },
+  rejectProvider: {
+    inherited: true,
+    steps: ['type:be', 'escape', 'blur', 'focus', 'hold:al', 'escape', 'release']
+  },
+  rejectMultiple: { mode: 'multiple', steps: ['type:be', 'escape', 'blur'] },
+  rejectTags: { mode: 'tags', steps: ['type:be', 'escape', 'type:al'] },
+  acceptSingle: { acceptOpenChange: true, steps: escapeAndReopen },
+  acceptBlur: { acceptOpenChange: true, steps: blurAndReopen },
+  acceptMultiple: { ...acceptMultiple, steps: blurAndReopen },
+  rejectCustomMultiple: { mode: 'multiple', inherited: true, steps: ['type:be', 'blur'] },
+  refocusSingle: { steps: ['type:be', 'refocus', 'type:al'] },
+  escapeMultiple: { ...acceptMultiple, steps: escapeAndReopen },
+  escapeCustomMultiple: { ...acceptMultiple, inherited: true, steps: escapeAndReopen },
+  escapeKeepMultiple: { ...acceptMultiple, autoClearSearchValue: false, steps: escapeAndReopen },
+  escapeControlledMultiple: { ...acceptMultiple, steps: ['focus', 'hold:al', 'escape', 'reopen'] },
+  escapeTags: { mode: 'tags', acceptOpenChange: true, steps: escapeAndReopen }
+} as const satisfies Record<string, SearchReleaseSettings>;
 
 export type SearchReleaseProfile = keyof typeof searchReleaseProfiles;
-
-/** Controls the initial query for the provider and synchronous handoff profiles. */
-export function initialSearch(profile: SearchReleaseProfile) {
-  if (profile === 'tags') return 'al';
-  if (profile === 'synchronous') return '';
-  return undefined;
-}
 
 /** Separates user edits from owner updates that leave the editor focused. */
 export async function actOnSearchRelease(page: Page, step: Step) {
   const editor = page.locator('#search-release-editor');
   if (step === 'focus') {
     await editor.focus();
+  }
+  else if (step === 'blur') {
+    await editor.blur();
+  }
+  else if (step === 'refocus') {
+    await editor.evaluate((node: HTMLElement) => {
+      node.blur();
+      node.focus();
+    });
+  }
+  else if (step === 'escape') {
+    await editor.press('Escape');
   }
   else if (step === 'arrow') {
     await editor.press('ArrowDown');

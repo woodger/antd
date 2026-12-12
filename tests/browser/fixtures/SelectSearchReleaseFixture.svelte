@@ -2,12 +2,16 @@
   import { flushSync, untrack } from 'svelte';
   import { ConfigProvider, Select } from '@woodger/antd';
   import {
-    initialSearch, searchReleaseOptions, type SearchReleaseProfile
+    searchReleaseOptions,
+    searchReleaseProfiles,
+    type SearchReleaseProfile,
+    type SearchReleaseSettings
   } from '../select/select-search-release-driver';
 
   let { profile }: { profile: SearchReleaseProfile } = $props();
   const Field = Select<string, 'multiple' | 'tags' | undefined, { value: string; label: string }>;
-  let query = $state<string | undefined>(untrack(() => initialSearch(profile)));
+  const settings = $derived<SearchReleaseSettings>(searchReleaseProfiles[profile]);
+  let query = $state<string | undefined>(untrack(() => settings.initialQuery));
   let open = $state(true);
   let events = $state<unknown[][]>([]);
 
@@ -19,20 +23,28 @@
     }
   }
 
-  const mode = $derived(profile === 'multiple' || profile === 'tags' ? profile : undefined);
-  const showSearch = $derived({ searchValue: query, autoClearSearchValue: false, onSearch });
+  const showSearch = $derived({
+    searchValue: query, autoClearSearchValue: settings.autoClearSearchValue, onSearch
+  });
+
+  /** Records every request, including those the parent declines. */
+  function onOpenChange(next: boolean) {
+    events.push(['open', next]);
+    if (settings.acceptOpenChange) open = next;
+  }
 </script>
 
-<ConfigProvider select={profile === 'tags' ? { showSearch } : undefined}
+<ConfigProvider select={settings.inherited ? { showSearch } : undefined}
   theme={{ token: { motion: false } }}>
   <Field id="search-release-editor" options={searchReleaseOptions} {open}
     style={{ width: 260 }} transitionName="" virtual={false}
-    {mode} defaultValue={mode ? ['cedar'] : undefined}
-    components={profile === 'tags' ? { input: 'textarea' } : undefined}
-    showSearch={profile === 'tags' ? undefined : showSearch}
+    mode={settings.mode} defaultValue={settings.mode ? ['cedar'] : undefined}
+    components={settings.inherited ? { input: 'textarea' } : undefined}
+    showSearch={settings.inherited ? undefined : showSearch}
     onActive={next => events.push(['active', next])}
+    onBlur={() => events.push(['blur'])}
     onChange={next => events.push(['change', next])}
-    onOpenChange={next => events.push(['open', next])} />
+    {onOpenChange} />
 </ConfigProvider>
 <button type="button" data-search-command="hold:al" onclick={() => query = 'al'}>
   Control query

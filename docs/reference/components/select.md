@@ -519,6 +519,12 @@ single value when choosing the active option. ArrowUp on
 user opening keeps the existing native behavior of moving
 to the last enabled option.
 
+If the parent keeps `open=true` after Escape, the query, filtered
+options and active option stay in place. Select sends no empty
+`onSearch` event. With a nonempty single-mode query, the same applies
+when the parent declines a close request after blur. Returning focus
+to the editor synchronously during that blur cancels the request.
+
 Up and Down with Ctrl, Alt, or Meta stay with the closed
 editor. They move the active option while the list is open.
 [Closed editor comparison](../../../tests/reference/ant-design-select-closed-editor-reference.json)
@@ -1176,10 +1182,16 @@ ordinary blur after re-enabling the editor submits it. Ant Design 6.6.8
 submits the tag during the disabling blur.
 [React comparison](../../../tests/reference/ant-design-choice-disabled-focus-reference.json)
 
+In multiple mode, Escape hides the query by default. Reopening before
+blur restores the text and filtered options. The standard editor keeps
+a supplied query in the server markup until hydration. With
+`showSearch.autoClearSearchValue=false` or in tags mode, the query
+stays visible after Escape.
+
 `showSearch.autoClearSearchValue=false` preserves search on selection
-and Escape in multiple and tags modes. Multiple blur clears local
-search without a callback. Tags blur finishes input. Other selection,
-blur, and reset paths skip `onSearch`.
+in multiple and tags modes. Multiple blur clears local search without
+calling `onSearch`, even if the parent keeps the popup open. Tags blur
+finishes input.
 
 ## Input separators
 
@@ -1392,12 +1404,16 @@ input. The owner can reject an update by keeping `searchValue`
 unchanged. External text changes skip `onSearch`. Removing
 `searchValue` starts local search with an empty query, including
 when control comes from `ConfigProvider`. An explicit empty string
-keeps the query controlled. Selection, closing, and reset clear local
-search by default without `onSearch`, subject to the tags and
-`autoClearSearchValue` rules above. The owner clears controlled search
-when needed. Search text is excluded from FormData and leaves selected
+keeps the query controlled. The owner clears controlled search when
+needed. Search text is excluded from FormData and leaves selected
 values intact. `onSearch` has no built-in debounce.
-[Query release measurements](../../../tests/reference/ant-design-select-search-release-reference.json)
+
+In single mode with a nonempty local query, closing the popup with
+Escape calls `onOpenChange(false)` before `onSearch('')`. A parent
+that closes the popup directly clears local search silently. Selection
+and reset clear local search by default, subject to the tags and
+`autoClearSearchValue` rules above.
+[Query and popup ownership measurements](../../../tests/reference/ant-design-select-search-release-reference.json)
 
 An editing key that opens the list requests opening before the input
 event. Inserting text into a closed single editor starts a query in
