@@ -40,6 +40,30 @@ render the same markup share the same stylesheet, even when they use different s
 Keep CSS in `sideEffects` so bundlers retain styles for the views in use. The optional
 `styles.css` entry includes every family for applications that request the full sheet.
 
+## Component dependencies
+
+Keep independently usable views as named exports. An import of a component also retains
+the implementations reachable from its static methods and the views it can render when
+its props change. The [consumer builds](../development.md#consumer-bundle-sizes) check
+these boundaries on the compiled package.
+
+| Public API | Dependencies retained by the component |
+| --- | --- |
+| `App.useApp`, `ConfigProvider.config` and `useConfig` | Context and configuration. App itself renders the message, notification and modal holders. |
+| `Form.useForm`, `useFormInstance`, `useWatch`, `FormItem.useStatus` | Form model, subscriptions and context. The field and list components have separate exports. |
+| `Mentions.getMentions`, `Tree.useTree`, `Spin.setDefaultIndicator` | Text parsing, the tree model and the indicator setting, respectively. |
+| `Calendar.generateCalendar` | CalendarCore, also used by the default calendar. |
+| `DatePicker.generatePicker` | The adapter factory creates a family synchronously, including range and time editors. Importing DatePicker therefore retains these editors. |
+| `Modal.confirm`, status methods and `destroyAll` | Static holder, confirmation actions and cleanup for independently mounted dialogs. |
+| Constants on Cascader, Empty, Table, TreeSelect and Upload | Selection strategies, image identifiers, column markers and upload flags. |
+
+Table's optional features also affect the initial bundle. Pagination uses Select. The filter
+panel uses Dropdown, Menu and Tree. These imports support server rendering and later changes
+to the columns and pagination props, even when a table starts empty. Removing a feature from
+the initial props does not remove its implementation from the compiled component.
+
+## Implementation boundaries
+
 Tabs follows upstream's split between Tabs and TabNavList. `Tabs.svelte` owns selection and panels,
 and `TabsNav.svelte` owns headers, the indicator, overflow, and keyboard interaction. The private
 navigation API lets callers restore focus from a panel being hidden to its header. Panel content stays
