@@ -67,16 +67,16 @@ describe('CSS extraction', () => {
     expect(module.content).toContain('/* Test source */');
   });
 
-  it('preserves sibling selectors, quoted markers and repeated rules in lazy templates', async () => {
+  it('preserves sibling selectors, quoted markers and repeated rules in exported CSS strings', async () => {
     const rule = '.ant-test ~ .ant-test{content:"~~$&";color:var(--ant-test-color);}';
     const css = rule.repeat(12);
     const options = recipe({ expectedRules: 12 });
     const plain = extractCss(css, options);
-    const lazy = extractCss(css, { ...options, format: 'template' });
+    const exported = extractCss(css, { ...options, format: 'module' });
 
-    const module = await import(`data:text/javascript,${encodeURIComponent(lazy.content)}`);
+    const module = await import(`data:text/javascript,${encodeURIComponent(exported.content)}`);
 
-    expect(module.default()).toBe(plain.content);
+    expect(module.default).toBe(plain.content);
   });
 
   it('only reuses Grid columns when the media block matches every declaration', async () => {
@@ -87,7 +87,7 @@ describe('CSS extraction', () => {
       id: 'grid-responsive',
       include: ['ant-col-'],
       expectedRules: 2,
-      format: 'template'
+      format: 'grid'
     });
 
     const lazy = extractCss(css, options);

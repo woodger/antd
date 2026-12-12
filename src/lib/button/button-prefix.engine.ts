@@ -1,5 +1,5 @@
 import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
-import getTemplate from '../vendor/button-prefix.css.js';
+import template from '../vendor/button-prefix.css.js';
 
 // Only custom icon namespaces need the glyph alignment rules from the full template.
 let iconRules: string | undefined;
@@ -16,9 +16,9 @@ export function getButtonPrefixCss(prefix: string, rootPrefix = 'ant', iconPrefi
     ? `[data-ant-button-prefix=${JSON.stringify(prefix)}][data-ant-button-global=${JSON.stringify(rootPrefix)}]`
     : '[data-ant-button-root]';
   const namespace = rootPrefix.replaceAll('.', '');
-  let css = customComponent ? renderRules(getTemplate(), prefix, namespace, `:where(${owner})`) : '';
+  let css = customComponent ? renderRules(template, prefix, namespace, `:where(${owner})`) : '';
   if (customIcons) {
-    iconRules ??= (getTemplate().match(/[^{}]* \.anticon(?![-\w])[^{}]*\{[^{}]*\}/g)?.join('') ?? '')
+    iconRules ??= (template.match(/[^{}]* \.anticon(?![-\w])[^{}]*\{[^{}]*\}/g)?.join('') ?? '')
       .replaceAll(':where(.ant-btn-css-var)', '');
     const scope = `:where(${owner}[data-ant-button-icon-prefix=${JSON.stringify(iconPrefix)}])`;
     css += renderRules(iconRules, prefix, namespace, scope, iconClassSelector(iconPrefix));

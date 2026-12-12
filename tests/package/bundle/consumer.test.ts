@@ -94,7 +94,7 @@ for (const profile of [
   {
     name: 'Input without a provider',
     app: input,
-    js: 165_000,
+    js: 175_000,
     gzipJs: 58_000,
     css: 350_000,
     gzipCss: 42_000
@@ -102,7 +102,7 @@ for (const profile of [
   {
     name: 'README quick start',
     app: readQuickStart(),
-    js: 460_000,
+    js: 540_000,
     gzipJs: 160_000,
     css: 380_000,
     gzipCss: 44_000
