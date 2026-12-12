@@ -336,6 +336,10 @@ test('Cascader keeps search disabled branches unselectable and renders empty res
   await input(page).press('Enter');
 
   await expect(owner(page)).toHaveText('[]');
+
+  // The empty menu can cover the style switch when the popup opens above the field.
+  await input(page).press('Escape');
+  await expect(popup(page)).toHaveCount(0);
   await control(page, 'Styled cascader').check();
   await input(page).fill('no-such-path');
 
@@ -739,15 +743,23 @@ test('Cascader custom tagRender also receives the non-closable maxTagCount summa
 });
 
 test('Cascader Backspace protects selected paths briefly after removing search text', async ({ page }) => {
-  await page.clock.install();
+  const start = new Date('2026-01-01T00:00:00Z');
+  const paused = new Date('2026-01-01T00:00:01Z');
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(paused);
+
   await control(page, 'Multiple paths').check();
   await button(page, 'Set owner path').click();
   await control(page, 'Search paths').check();
   await input(page).fill('x');
   await input(page).press('Backspace');
-  await input(page).press('Backspace');
+  await expect(input(page)).toHaveValue('');
 
+  // Keep the two presses inside the guard even when the browser worker runs slowly.
+  await page.clock.runFor(249);
+  await input(page).press('Backspace');
   await expect(owner(page)).toHaveText('[["asia"]]');
+
   await page.clock.runFor(251);
   await input(page).press('Backspace');
 
