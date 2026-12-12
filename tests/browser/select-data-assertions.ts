@@ -21,7 +21,7 @@ export async function settleSelectData(page: Page) {
   }
   throw Error('Select data inputs, physical list or complete callback ledger did not settle');
 }
-// Keep a receipt of the original graph before the comparison mutates its working data.
+// Verify the compatibility getter separately from the copied option's own data.
 function rawCopyReceipt(value: unknown) {
   if (!value || typeof value !== 'object') {
     throw Error('Missing actual raw option receipt');
@@ -43,7 +43,7 @@ function rawCopyReceipt(value: unknown) {
     ownProperties: receipt.ownProperties.filter(property => property.key !== 'props')
   };
 }
-// Verify the public arguments available to the close handler.
+// Compare callback arguments, including the descriptors of copied options.
 function verifyArguments(
   actual: ReturnType<typeof readSelectData>,
   source: SelectDataSnapshot,

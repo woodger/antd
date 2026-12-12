@@ -19,9 +19,9 @@ export function snapshotColorPickerPrefix() {
     'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
     'background-color', 'border-radius', 'border-top-color', 'border-top-width', 'box-shadow'];
   const both = [...font, ...box];
-  // Resolve the color observation for the requested part.
+  // Locate the picker's own slots by its component prefix.
   const color = (part: string) => popup?.querySelector(`.${prefix}-${part}`);
-  // Locate a nested swatch control using the active prefix.
+  // Nested controls use the provider's root prefix instead of the picker prefix.
   const child = (part: string) => popup?.querySelector(`.${rootPrefix}-${part}`);
   const format = popup?.querySelector(`.${prefix}-format-select.${rootPrefix}-select`)
     ?? color('format-select')?.querySelector(`.${rootPrefix}-select`);

@@ -20,7 +20,7 @@ export function encodeQRCode(
   return QrCode.encodeSegments(segments, errorLevels[level], 1, undefined, undefined, boostLevel);
 }
 
-/** Algorithms of paths/imaginations rc-qrcode 2.0.0 and qrcode.react (ISC). */
+/** Combine adjacent dark modules into SVG runs as in rc-qrcode 2.0.0 and qrcode.react (ISC). */
 export function qrCodePath(modules: boolean[][], margin = 0) {
   const operations: string[] = [];
 

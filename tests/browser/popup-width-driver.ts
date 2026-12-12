@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import type { PopupWidthAction } from './fixtures/popup-width-cases';
 
-// Collect the requested field's rendered presentation.
+// Locate the actual trigger inside each composite control before measuring popup width.
 async function field(page: Page, target?: 'year' | 'month' | 'format') {
   const family = await page.locator('[data-width-case]').getAttribute('data-width-family');
   if (family === 'calendar') return page.locator(`.ant-picker-calendar-${target ?? 'year'}-select`).first();

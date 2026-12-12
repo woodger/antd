@@ -127,7 +127,7 @@ export function resolveSelectStyleFrame(
   const properties: Record<string, SelectStyleValue> = {};
   const priorities: Record<string, '' | 'important'> = {};
   const authored = new Set<string>();
-  // Apply successive layers in order so later declarations can override earlier ones.
+  // Track which declarations survive the cascade, including earlier !important values.
   function append(layers: readonly InlineStyleLayer[], owner: boolean) {
     for (const { property, value, priority } of getInlineStyleDeclarations(layers)) {
       const key = logicalName(property);

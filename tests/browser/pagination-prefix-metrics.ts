@@ -16,7 +16,7 @@ export function snapshotPaginationPrefix() {
   }
   // He chooses a part of the complete CSS class of the current prefix, regardless of the neighboring classes.
   const part = (suffix: string) => root.querySelector(`[class~="${prefix}${suffix}"]`);
-  // Capture a pagination control with its current dimensions.
+  // Find the interactive child independently of the pagination item's wrapper.
   const control = (node: Element | null) => node?.querySelector('button,a') ?? null;
   const select = root.querySelector('[role="combobox"]');
   let selectRoot: Element | null = select ?? null;

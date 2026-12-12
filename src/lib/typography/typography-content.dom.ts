@@ -27,7 +27,7 @@ export function connectTypographyContent(
   return () => observer?.disconnect();
 }
 
-// Probe native truncation support in the element's owning document.
+// Detect actual clipping by comparing a temporary end marker with the element bounds.
 export function isTypographyNativeEllipsis(element: HTMLElement) {
   const probe = element.ownerDocument.createElement('em');
   element.appendChild(probe);

@@ -1,5 +1,5 @@
-// BackTop owns one scroll target at a time. Measurements and animation frames must stop when the
-// target changes or the component is destroyed.
+// BackTop rebinds measurements to the configured target. An animated scroll retains its original
+// target until completion, cancellation by a new scroll, or teardown.
 
 import { backTopProgress } from './float-button.engine';
 import { scrollFrame } from '../scroll.engine';
@@ -39,7 +39,7 @@ export function createBackTopRuntime(
     const element = 'documentElement' in node ? node.documentElement : node;
     return { top: element.scrollTop, height: element.scrollHeight, client: element.clientHeight };
   }
-  // Suppress notifications from a disposed target and unchanged measurements.
+  // Keep visibility and progress together so a resize can reuse the latest visibility.
   function publish(nextVisible: boolean, nextProgress: number) {
     if (!active) {
       return;
