@@ -101,6 +101,8 @@ for (const source of [selectSurfaceReference, selectSurfaceSSRReference]) {
     ),
     'ordered owners'
   );
+  // The shared surface driver, metrics and producers are frozen inputs. Local style
+  // rules for comments and statement layout cannot change their recorded bytes.
   for (const [path, hash] of Object.entries(header.inputPins)) {
     if (path.startsWith('.upstream/')) continue;
     const fixtureUrl = new URL(`../../${path}`, import.meta.url);

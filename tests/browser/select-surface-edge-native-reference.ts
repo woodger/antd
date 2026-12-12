@@ -81,6 +81,8 @@ assert(
 );
 assert.deepEqual(reference.errors, [], 'original browser errors');
 assert.deepEqual(reference.diagnostics, [], 'original diagnostics');
+// The edge driver and paint reader retain their original branch and statement
+// layout because the source run pins the complete scripts, including whitespace.
 for (const [path, pin] of Object.entries(reference.inputPins)) if (!path.startsWith('.upstream/')) {
   const fixtureUrl = new URL(`../../${path}`, import.meta.url);
   assert.equal(

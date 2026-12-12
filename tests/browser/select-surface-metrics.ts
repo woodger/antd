@@ -8,8 +8,7 @@ export function readSelectSurface() {
   const popups = [...document.querySelectorAll<HTMLElement>('.ant-select-dropdown')];
   const popup = popups.find(node => getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 0) ?? popups.at(-1);
   const box = (node: Element) => {
-    const r = node.getBoundingClientRect();
-    return { x: r.x, y: r.y, width: r.width, height: r.height };
+    const r = node.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height };
   };
   const css = (node: Element) => {
     const style = getComputedStyle(node);
