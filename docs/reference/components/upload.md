@@ -262,10 +262,13 @@ or disabled color to authored icons in a `p` with the component's
 the same list row, file input, and focused action.
 [React icon and request measurements](../../../tests/reference/ant-design-upload-icon-prefix.json)
 
-In styles shared with upstream, `pictureCardSize: 0` overlaps
-cards. The first card's center can hit the next card's preview.
-The reference retains the observation under
-`zero-metrics.interactions`. This edge case is open.
+Picture cards and circles reserve room for preview, download and remove
+plus both borders. This sets a minimum side of 74px with default tokens,
+including when `pictureCardSize` is zero or explicitly undefined.
+A larger size or trigger variable still applies. In Ant Design 6.6.8 a click
+at the first card's center can preview its neighbor when the size is zero.
+The reference retains that result under `zero-metrics.interactions`.
+[Pointer and keyboard checks](../../../tests/browser/upload/upload-theme.spec.ts) ·
 [Theme reference](../../../tests/browser/fixtures/ant-design-upload-theme-reference.json)
 
 Error Tooltip text uses the upstream order: nonempty string

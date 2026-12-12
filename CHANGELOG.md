@@ -12,6 +12,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Rate accepts ordered transform alternatives and CSSObject wrappers for
   `theme.components.Rate.starHoverScale` on hover and keyboard focus.
 
+### Fixed
+
+- Upload keeps actions on the intended file when a picture card or circle is
+  too small to fit its controls.
+
 ## [0.2.1]
 
 ### Fixed

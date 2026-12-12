@@ -5,6 +5,10 @@ import { snapshotUploadTheme } from '../upload-theme-metrics';
 test.use({ viewport: reference.viewport });
 test.beforeEach(async ({ page }) => { await page.goto('/?fixture=upload-theme'); });
 
+const cardModes = [
+  'picture-card', 'picture-circle', 'card-hover', 'card-disabled', 'trigger-variables'
+] as const;
+
 for (const sample of reference.cases) {
   for (const [scope, expected] of Object.entries(sample.scopes)) {
     test(`Upload ${scope} theme matches source areas and file rows for ${sample.name}`,
@@ -18,7 +22,10 @@ for (const sample of reference.cases) {
   }
 
   for (const [mode, expected] of Object.entries(sample.modes)) {
-    test(`Upload ${mode} theme matches source areas and file rows for ${sample.name}`,
+    const minimum = (sample.name === 'zero-metrics' || sample.name === 'undefined-metrics')
+      && cardModes.find(name => name === mode);
+    const comparison = minimum ? 'reserves the action row' : 'matches source areas and file rows';
+    test(`Upload ${mode} theme ${comparison} for ${sample.name}`,
       async ({ page }) => {
         await page.getByLabel('Upload theme preset', { exact: true }).selectOption(sample.name);
         await page.getByLabel('Upload theme mode', { exact: true }).selectOption(mode);
@@ -29,10 +36,33 @@ for (const sample of reference.cases) {
           await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
           const hovered = await page.locator('.ant-upload-list-item').evaluateAll(nodes =>
             nodes.flatMap((node, index) => node.matches(':hover') ? [index] : []));
-          expect(hovered).toEqual(sample.interactions[mode].hoveredIndices);
+          const original = sample.interactions[mode].hoveredIndices;
+          if (minimum) {
+            expect(original).toEqual(sample.name === 'zero-metrics' ? [1] : [0]);
+          }
+          expect(hovered).toEqual(minimum ? [0] : original);
         }
         if (mode === 'progress') {
           await expect(page.locator('.ant-upload-list-item-progress')).toBeVisible();
+        }
+
+        if (minimum) {
+          // The default React control has the correct hover target and identical card colors.
+          // Keep its full snapshot, changing only the 74px square and 56px thumbnail.
+          const normal = reference.cases.find(item => item.name === 'default');
+          if (!normal) throw new Error('Missing default Upload measurements');
+
+          const card = structuredClone(normal.modes[minimum]);
+          const side = { width: '74px', height: '74px' };
+          if (mode !== 'trigger-variables') Object.assign(card.area, side);
+          for (const item of card.items) {
+            Object.assign(item.container, side);
+            Object.assign(item.row, side);
+            Object.assign(item.thumbnail, { width: '56px', height: '56px' });
+          }
+
+          await expect.poll(() => page.evaluate(snapshotUploadTheme)).toEqual(card);
+          return;
         }
 
         await expect.poll(() => page.evaluate(snapshotUploadTheme)).toEqual(expected);
@@ -127,3 +157,30 @@ test('Upload returns to native styling without replacing files and releases its 
     await expect(page.locator('.ant-tooltip')).toHaveCount(0);
     expect(await originalInput!.evaluate(node => node.isConnected)).toBe(false);
   });
+
+for (const mode of ['picture-card', 'picture-circle']) {
+  test(`Upload ${mode} keeps pointer and keyboard actions on their own file at zero size`,
+    async ({ page }) => {
+      await page.getByLabel('Upload theme preset', { exact: true }).selectOption('zero-metrics');
+      await page.getByLabel('Upload theme mode', { exact: true }).selectOption(mode);
+      const rows = page.locator('.ant-upload-list-item');
+      const events = page.getByLabel('Upload theme events', { exact: true });
+      const first = rows.first();
+      const box = await first.boundingBox();
+      if (!box) {
+        throw new Error('The first file card is missing');
+      }
+
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(events).toHaveText('["download:note.txt"]');
+
+      await first.locator('.ant-upload-list-item-actions > a').click();
+      await rows.nth(1).locator('.ant-upload-list-item-actions > a').click();
+      const download = first.getByRole('button', { name: 'Download file' });
+      await download.press('Enter');
+
+      await expect(events).toHaveText(JSON.stringify([
+        'download:note.txt', 'preview:note.txt', 'preview:broken.txt', 'download:note.txt'
+      ]));
+    });
+}

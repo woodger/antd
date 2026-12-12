@@ -7,3 +7,21 @@
   --ant-upload-actions-color: var(--ant-color-icon, var(--ant-color-text-description));
   --ant-upload-picture-card-size: calc(var(--ant-control-height-lg) * 2.55);
 }
+
+/* Keep the preview, download and remove targets inside their own card.
+   The trigger shares the same floor so its contents cannot cover the last file. */
+.ant-upload-css-var[data-ant-upload-root] [data-ant-upload-list]:is(
+  [data-ant-upload-list-type="picture-card"],
+  [data-ant-upload-list-type="picture-circle"]
+) > :is([data-ant-upload-item-container], [data-ant-upload-control]) {
+  --ant-upload-action-space: max(
+    var(--ant-control-height-sm),
+    var(--ant-font-size-lg) + 2 * var(--ant-margin-xxs)
+  );
+  --ant-upload-card-side: max(
+    var(--ant-upload-picture-card-size, 0px),
+    3 * var(--ant-upload-action-space) + 2 * var(--ant-line-width)
+  );
+  width: var(--ant-upload-card-side);
+  height: var(--ant-upload-card-side);
+}

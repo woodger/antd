@@ -22495,13 +22495,15 @@
         {
           "id": "zero-card-overlap",
           "title": "Upstream action overlap when pictureCardSize is zero",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "tests/browser/fixtures/ant-design-upload-theme-reference.json",
-            "docs/reference/components/upload.md"
+            "docs/reference/components/upload.md",
+            "src/lib/upload/upload.css",
+            "tests/browser/upload/upload-theme.spec.ts"
           ],
-          "note": "В закреплённом UMD при pictureCardSize:0 несколько карточек перекрывают область действий: реальный указатель в центре первой строки попадает на preview второй. В zero-metrics.interactions сохранены фактические hoveredIndices [1], обычный hover даёт [0]. Это крайний случай уже общих извлечённых CSS, не отдельный алгоритм Svelte; минимум размера и обработка наложения требуют отдельного решения."
+          "note": "The unmodified 6.6.8 zero-metrics capture records hover on the second file at the first card’s center. Card and circle lists reserve three standard action slots plus borders, including the add trigger. The first card now receives hover and download. The test also checks previews on both files, keyboard activation, explicit undefined and the independent trigger variable."
         },
         {
           "id": "extended-api",
