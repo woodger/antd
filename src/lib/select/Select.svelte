@@ -304,11 +304,11 @@
   let inputContext = $derived(inputSlot ? componentInputContext() : undefined);
   const componentInputStyle = createSelectComponentInputStyle();
   let componentInputWidth = $state<number>();
-  // In multiple mode Escape hides the query until reopening. Blur and selection own its reset.
+  // The closed multiple editor hides the query. Blur and selection own its reset.
   const hideMultipleQuery = $derived(mode === 'multiple' && autoClearSearch && !(hydrated && isOpen));
   const componentInputValue = $derived.by(() => !canSearch || hideMultipleQuery ? '' : search);
   // The standard editor exposes a supplied query in server markup until hydration.
-  const nativeMultipleValue = $derived(hydrated && hideMultipleQuery ? '' : search);
+  const nativeEditorQuery = $derived(hydrated && hideMultipleQuery ? '' : search);
   function componentInputLifetime(): SelectComponentInputLifetime {
     return rootSlot ? undefined : multiple ? 'multiple' : 'single';
   }
@@ -585,7 +585,7 @@
     void maxTagTextLength;
     void tagPlaceholder;
     void renderTag;
-    void search;
+    void nativeEditorQuery;
     const host = contentElement;
     let disposed = false;
     let disconnect: (() => void) | undefined;
@@ -661,7 +661,7 @@
         measuredInputWidth = undefined;
         return;
       }
-      void search;
+      void nativeEditorQuery;
       measuredInputWidth = sourceWidth ? measureSelectSourceInput(input) : measureSelectInput(input);
     });
   }
@@ -2264,26 +2264,31 @@
     }
   }
 
-  function restoreControlledSearch(input: HTMLInputElement, wasControlled = false) {
+  function restoreEditorValue(input: HTMLInputElement, wasControlled = false) {
     if (inputSlot) {
       restoreComponentInput(input);
       return;
     }
-    // A controlled edit can release its query during the current callback.
-    if (!wasControlled && controlledSearch === undefined) {
+    // A rejected opening leaves the displayed value empty even after the DOM received text.
+    // A controlled edit can also release its query during the current callback.
+    if (!wasControlled && controlledSearch === undefined && !hideMultipleQuery) {
       return;
     }
 
     void tick().then(() => {
-      if (input === control && input.isConnected && (multiple || expanded) && canSearch)
-        input.value = multiple ? nativeMultipleValue : search;
+      if (componentDestroyed || input !== control || !input.isConnected || !canSearch) {
+        return;
+      }
+      if (multiple || expanded) {
+        if (input.value !== nativeEditorQuery) input.value = nativeEditorQuery;
+      }
     });
   }
 
   function updateSearch(next: string, input: HTMLInputElement, compositionEnd = false) {
     if (countReached) {
-      input.value = search;
-      restoreControlledSearch(input);
+      input.value = nativeEditorQuery;
+      restoreEditorValue(input);
       return;
     }
 
@@ -2318,7 +2323,7 @@
       return;
     }
 
-    restoreControlledSearch(input, wasControlled);
+    restoreEditorValue(input, wasControlled);
     if (next) setOpen(true);
   }
 
@@ -2362,7 +2367,7 @@
 
     if (!componentDestroyed && input.isConnected) {
       input.value = controlledSearch ?? '';
-      restoreControlledSearch(input);
+      restoreEditorValue(input);
     }
     return true;
   }
@@ -2370,7 +2375,7 @@
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
     const input = event.currentTarget;
     if (multiple && (!canSearch || resolvedDisabled)) {
-      input.value = search;
+      input.value = nativeEditorQuery;
       editorPaste = undefined;
       return;
     }
@@ -3027,7 +3032,7 @@
         !multiple && expanded && canSearch && Boolean(search) && `${prefix}-content-has-search-value`, semantics.classes.content]}
       style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)}
       title={hasSelectedStyle ? undefined : selectedTitle}
-      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{selectValueText(placeholder)}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !search)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div>{/if}{#if selectedLayer && selected}
+      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{selectValueText(placeholder)}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !nativeEditorQuery)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div>{/if}{#if selectedLayer && selected}
         {@const initialSelectedStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(
           hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle)))}
         <div data-ant-select-value class={[hasSelectedStyle && `${prefix}-content-value`, selectedClass]}
@@ -3122,7 +3127,7 @@
           ? false : attributes.required}
         disabled={resolvedDisabled}
         value={multiple
-            ? nativeMultipleValue
+            ? nativeEditorQuery
             : expanded && canSearch ? search : selectedText}
         placeholder={editorPlaceholder}
         onkeydown={handleKeydown}

@@ -90,6 +90,33 @@ test('TreeSelect hidden tags remain in FormData, Backspace and clear while callb
   await expect(input(page)).toBeFocused();
 });
 
+test('TreeSelect reserves tag space only for a visible query', async ({ page }) => {
+  await mount(page, 'responsive-400');
+  const editor = input(page);
+  const query = 'long search text takes space';
+  const tags = page.locator('[data-tree-tag-control] .ant-select-selection-item:not([inert])');
+  const summary = page.locator('[data-tree-choice-rest]:not([inert])');
+  const initial = reference.cases.find(entry => entry.sample.id === 'responsive-400');
+  const labels = initial?.initial.view.tags.map(tag => tag.text);
+  if (!labels?.length) {
+    throw new Error('Missing responsive tag sample');
+  }
+  await expect(tags).toHaveText(labels);
+
+  await editor.fill(query);
+  await expect(summary).toBeVisible();
+  await expect(tags).not.toHaveText(labels);
+
+  await editor.press('Escape');
+  await expect(editor).toHaveValue('');
+  await expect(tags).toHaveText(labels);
+
+  await editor.press('ArrowDown');
+  await expect(editor).toHaveValue(query);
+  await expect(summary).toBeVisible();
+  await expect(tags).not.toHaveText(labels);
+});
+
 test('TreeSelect responsive hiding transfers remove focus and preserves explicit outside focus', async ({ page }) => {
   await mount(page, 'responsive-400');
 

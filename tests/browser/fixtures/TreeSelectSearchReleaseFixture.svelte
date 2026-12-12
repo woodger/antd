@@ -10,6 +10,7 @@
   const settings: SearchReleaseCase = $derived(searchReleaseCases[profile]);
   const Field = TreeSelect<TreeSelectValue, (typeof searchReleaseNodes)[number]>;
   let query = $state<string | undefined>(untrack(() => settings.initialQuery));
+  let open = $state(untrack(() => settings.initialOpen ?? true));
   let events = $state<unknown[][]>([]);
 
   /** Commits the controlled-to-local transition during the input event when requested. */
@@ -22,12 +23,14 @@
 </script>
 
 <ConfigProvider theme={{ token: { motion: false } }}>
-  <Field id="tree-release-editor" open virtual={false} transitionName="" style={{ width: 260 }}
-    treeData={searchReleaseNodes} multiple={settings.multiple}
-    defaultValue={initialSelection(settings)} showSearch={{ searchValue: query, onSearch }}
+  <Field id="tree-release-editor" {open} virtual={false} transitionName="" style={{ width: 260 }}
+    treeData={searchReleaseNodes} multiple={settings.multiple} treeCheckable={settings.checkable}
+    defaultValue={initialSelection(settings)}
+    showSearch={{ searchValue: query, autoClearSearchValue: settings.autoClearSearchValue, onSearch }}
     onChange={value => events.push(['change', value])}
     onOpenChange={value => events.push(['open', value])} />
 </ConfigProvider>
+<button data-tree-release="reopen" type="button" onclick={() => open = true}>Open tree</button>
 <button data-tree-release="hold" type="button" onclick={() => query = ''}>Control query</button>
 <button data-tree-release="release" type="button" onclick={() => query = undefined}>
   Release query

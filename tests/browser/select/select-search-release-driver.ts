@@ -9,6 +9,8 @@ type Step = 'focus' | 'blur' | 'refocus' | 'arrow' | 'escape' | 'release' | 'clo
 
 export interface SearchReleaseSettings {
   steps: readonly Step[];
+  initialOpen?: boolean;
+  withPlaceholder?: boolean;
   mode?: 'multiple' | 'tags';
   inherited?: boolean;
   initialQuery?: string;
@@ -19,6 +21,8 @@ export interface SearchReleaseSettings {
 const escapeAndReopen = ['type:be', 'escape', 'reopen'] as const;
 const blurAndReopen = ['type:be', 'blur', 'reopen'] as const;
 const acceptMultiple = { mode: 'multiple', acceptOpenChange: true } as const;
+const closedMultiple = { mode: 'multiple', initialOpen: false } as const;
+const typeWhileClosed = ['type:be', 'reopen'] as const;
 
 export const searchReleaseProfiles = {
   single: {
@@ -55,7 +59,18 @@ export const searchReleaseProfiles = {
   escapeCustomMultiple: { ...acceptMultiple, inherited: true, steps: escapeAndReopen },
   escapeKeepMultiple: { ...acceptMultiple, autoClearSearchValue: false, steps: escapeAndReopen },
   escapeControlledMultiple: { ...acceptMultiple, steps: ['focus', 'hold:al', 'escape', 'reopen'] },
-  escapeTags: { mode: 'tags', acceptOpenChange: true, steps: escapeAndReopen }
+  escapeTags: { mode: 'tags', acceptOpenChange: true, steps: escapeAndReopen },
+  declineOpen: { ...closedMultiple, steps: typeWhileClosed },
+  declineAfterClose: { mode: 'multiple', steps: ['type:be', 'close', 'type:al', 'reopen'] },
+  declineThenBlur: { ...closedMultiple, steps: ['type:be', 'blur', 'reopen'] },
+  declineCustom: { ...closedMultiple, inherited: true, steps: typeWhileClosed },
+  declineControlled: { ...closedMultiple, initialQuery: 'al', steps: typeWhileClosed },
+  declineKeep: { ...closedMultiple, autoClearSearchValue: false, steps: typeWhileClosed },
+  declineTags: { mode: 'tags', initialOpen: false, steps: typeWhileClosed },
+  escapePlaceholder: {
+    ...acceptMultiple, withPlaceholder: true, steps: ['focus', ...escapeAndReopen]
+  },
+  declinePlaceholder: { ...closedMultiple, withPlaceholder: true, steps: typeWhileClosed }
 } as const satisfies Record<string, SearchReleaseSettings>;
 
 export type SearchReleaseProfile = keyof typeof searchReleaseProfiles;
@@ -99,6 +114,7 @@ export function readSearchRelease(page: Page) {
     const rows = open && popup ? [...popup.querySelectorAll('[role="option"]')] : [];
     const active = rows.find(row => row.classList.contains('ant-select-item-option-active'));
     const selection = document.querySelectorAll('.ant-select-selection-item[title]');
+    const prompt = document.querySelector('.ant-select-placeholder strong');
     const log = document.getElementById('search-release-events');
 
     return {
@@ -108,6 +124,7 @@ export function readSearchRelease(page: Page) {
       options: rows.map(row => row.textContent?.trim() ?? ''),
       active: active?.textContent?.trim() ?? null,
       selected: [...selection].map(item => item.getAttribute('title')),
+      ...(prompt?.checkVisibility({ visibilityProperty: true }) && { placeholder: prompt.textContent }),
       events: JSON.parse(log?.textContent ?? '[]') as unknown[][]
     };
   });

@@ -459,6 +459,357 @@
           ]
         ]
       }
+    ],
+    "declineOpen": [
+      {
+        "step": "type:be",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "Enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "unavailable",
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "change",
+            [
+              "beta"
+            ]
+          ]
+        ]
+      }
+    ],
+    "declineCheckable": [
+      {
+        "step": "type:be",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "Enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "unavailable",
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "change",
+            [
+              "beta"
+            ]
+          ]
+        ]
+      }
+    ],
+    "declineThenBlur": [
+      {
+        "step": "type:be",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            ""
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "",
+        "open": true,
+        "focused": false,
+        "options": [
+          "unavailable",
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            ""
+          ]
+        ]
+      }
+    ],
+    "declineControlled": [
+      {
+        "step": "type:be",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "Enter",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "change",
+            [
+              "alpha"
+            ]
+          ]
+        ]
+      }
+    ],
+    "declineKeep": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "Enter",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "change",
+            [
+              "beta"
+            ]
+          ]
+        ]
+      }
     ]
   }
 }

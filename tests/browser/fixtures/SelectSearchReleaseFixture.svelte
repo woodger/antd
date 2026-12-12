@@ -12,7 +12,7 @@
   const Field = Select<string, 'multiple' | 'tags' | undefined, { value: string; label: string }>;
   const settings = $derived<SearchReleaseSettings>(searchReleaseProfiles[profile]);
   let query = $state<string | undefined>(untrack(() => settings.initialQuery));
-  let open = $state(true);
+  let open = $state(untrack(() => settings.initialOpen ?? true));
   let events = $state<unknown[][]>([]);
 
   /** Records proposed edits and exercises release within the callback when requested. */
@@ -34,11 +34,13 @@
   }
 </script>
 
+{#snippet prompt()}<strong>Choose an option</strong>{/snippet}
 <ConfigProvider select={settings.inherited ? { showSearch } : undefined}
   theme={{ token: { motion: false } }}>
   <Field id="search-release-editor" options={searchReleaseOptions} {open}
     style={{ width: 260 }} transitionName="" virtual={false}
-    mode={settings.mode} defaultValue={settings.mode ? ['cedar'] : undefined}
+    mode={settings.mode} defaultValue={settings.mode && !settings.withPlaceholder ? ['cedar'] : undefined}
+    placeholder={settings.withPlaceholder ? prompt : undefined}
     components={settings.inherited ? { input: 'textarea' } : undefined}
     showSearch={settings.inherited ? undefined : showSearch}
     onActive={next => events.push(['active', next])}

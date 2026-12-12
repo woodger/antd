@@ -390,7 +390,8 @@
   let internalOpen = $state(untrack(() => defaultOpen));
   let rawOpen = $derived(Boolean(open ?? internalOpen));
   let visible = $derived(rawOpen && !blocked);
-  let editorQuery = $derived(canSearch && (!isMultiple || rawOpen || !autoClear) ? search : '');
+  const hideMultipleQuery = $derived(isMultiple && !rawOpen && autoClear);
+  let editorQuery = $derived(canSearch && !hideMultipleQuery ? search : '');
   let inputValue = $derived(
     isMultiple || visible && canSearch ? editorQuery
       : titleSnippet || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
@@ -642,7 +643,7 @@
     if (!editor || !responsiveTags || inputSlot) {
       return;
     }
-    void search;
+    void editorQuery;
     const input = editor;
     const previous = input.style.width;
     input.style.width = `${measureSelectInput(input)}px`;
@@ -682,7 +683,7 @@
     void maxTagTextLength;
     void maxTagPlaceholder;
     void renderTag;
-    void search;
+    void editorQuery;
     const host = tagContent;
     const suffix = inputSlot ? componentInputSuffix : ':scope > input';
     let disposed = false;
@@ -1244,20 +1245,27 @@
     if (decision.notifySearch) state.config.onSearch?.(decision.search);
     if (decision.open === true) openFromSearch();
 
-    if (!componentDestroyed && input && (decision.split || inputSlot || searchConfig.searchValue !== undefined)) {
-      void tick().then(() => {
-        if (componentDestroyed || !input.isConnected || input !== editor) {
-          return;
-        }
-        if (inputSlot) {
-          const value = inputContext.attributes.value;
-          if (value != null) input.value = String(value);
-        }
-        else {
-          input.value = inputValue;
-        }
-      });
+    if (componentDestroyed || !input) {
+      return;
     }
+    // A rejected opening leaves the displayed value empty even after the DOM received text.
+    if (decision.split || inputSlot || controlledSearch !== undefined || hideMultipleQuery) {
+      restoreEditorValue(input);
+    }
+  }
+
+  function restoreEditorValue(input: NonNullable<typeof editor>) {
+    void tick().then(() => {
+      if (componentDestroyed || !input.isConnected || input !== editor) {
+        return;
+      }
+      const value = inputSlot ? inputContext.attributes.value : inputValue;
+      if (value == null) {
+        return;
+      }
+      const text = String(value);
+      if (input.value !== text) input.value = text;
+    });
   }
   function openFromSearch() {
     if (!componentDestroyed) {

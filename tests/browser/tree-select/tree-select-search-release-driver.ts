@@ -1,15 +1,22 @@
 // Shares the query handoff gestures and visible tree observations with the React capture.
 import type { Page } from '@playwright/test';
 
-type Step = 'focus' | 'ArrowDown' | 'ArrowUp' | 'Enter' | 'hold' | 'release' | `type:${string}`;
+type Step = 'focus' | 'blur' | 'ArrowDown' | 'ArrowUp' | 'Enter'
+  | 'hold' | 'release' | 'reopen' | `type:${string}`;
 
 export interface SearchReleaseCase {
   multiple?: boolean;
+  checkable?: boolean;
+  initialOpen?: boolean;
+  autoClearSearchValue?: boolean;
   initialQuery?: string;
   selected?: string;
   releaseInSearch?: boolean;
   steps: readonly Step[];
 }
+
+const closedMultiple = { multiple: true, initialOpen: false } as const;
+const typeWhileClosed = ['type:be', 'reopen', 'Enter'] as const;
 
 export const searchReleaseCases = {
   synchronous: {
@@ -27,7 +34,12 @@ export const searchReleaseCases = {
   selected: {
     initialQuery: '', selected: 'cedar', releaseInSearch: true,
     steps: ['focus', 'ArrowUp', 'type:be', 'Enter']
-  }
+  },
+  declineOpen: { ...closedMultiple, steps: typeWhileClosed },
+  declineCheckable: { checkable: true, initialOpen: false, steps: typeWhileClosed },
+  declineThenBlur: { ...closedMultiple, steps: ['type:be', 'blur', 'reopen'] },
+  declineControlled: { ...closedMultiple, initialQuery: 'al', steps: typeWhileClosed },
+  declineKeep: { ...closedMultiple, autoClearSearchValue: false, steps: typeWhileClosed }
 } as const satisfies Record<string, SearchReleaseCase>;
 
 export type SearchReleaseProfile = keyof typeof searchReleaseCases;
@@ -47,7 +59,10 @@ export async function actOnSearchRelease(page: Page, step: Step) {
   if (step === 'focus') {
     await editor.focus();
   }
-  else if (step === 'hold' || step === 'release') {
+  else if (step === 'blur') {
+    await editor.blur();
+  }
+  else if (step === 'hold' || step === 'release' || step === 'reopen') {
     await page.locator(`[data-tree-release="${step}"]`).dispatchEvent('click');
   }
   else if (step.startsWith('type:')) {

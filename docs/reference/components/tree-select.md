@@ -499,7 +499,10 @@ moves to another element, the search callback precedes `onBlur`.
 Without a focus destination, the default editor emits `onBlur` and
 checks that the field is still mounted before resetting search.
 A controlled owner can keep the query. With automatic clearing enabled,
-the closed multiple editor hides that query until reopening. An initially open Svelte
+the closed multiple or checkable editor hides the query, including
+when the parent keeps `open=false` after typing. Hidden text takes no
+space away from responsive tags. Opening before blur restores the query
+and targets the first enabled match for Enter. An initially open Svelte
 editor includes the query in server markup with the hidden panel.
 React applies its initial open state at mount. Node loading is disabled
 during search. [Search measurements](../../../tests/reference/ant-design-option-content-search.json) ·
@@ -508,7 +511,7 @@ during search. [Search measurements](../../../tests/reference/ant-design-option-
 Removing `searchValue` resumes local search with an empty query.
 When the handoff discards an edit, TreeSelect updates the keyboard target.
 In single mode it gives the selected node priority when search is empty.
-[Query release measurements](../../../tests/reference/ant-design-tree-select-search-release-reference.json)
+[Query and popup ownership measurements](../../../tests/reference/ant-design-tree-select-search-release-reference.json)
 
 `tokenSeparators` accepts an array of delimiters or a function
 returning an array of strings. As in the pinned TreeSelect,

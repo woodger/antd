@@ -16,7 +16,7 @@ function mount({ profile, options, settings }) {
   const events = [];
   const output = document.getElementById('search-release-events');
 
-  /** Supplies a measurable custom editor to the tags profile. */
+  /** Supplies a measurable custom editor to profiles with inherited search. */
   function editor(props, ref) {
     return h('textarea', { ...props, ref, style: { ...props.style, width: 245, height: 38 } });
   }
@@ -32,7 +32,7 @@ function mount({ profile, options, settings }) {
   /** Updates search ownership and popup visibility independently of typing. */
   function Fixture() {
     const [query, setQuery] = useState(settings.initialQuery);
-    const [open, setOpen] = useState(true);
+    const [open, setOpen] = useState(settings.initialOpen ?? true);
 
     /** Exercises release from inside the callback while the edit is running. */
     function onSearch(text) {
@@ -46,7 +46,8 @@ function mount({ profile, options, settings }) {
     const showSearch = { searchValue: query, autoClearSearchValue, onSearch };
     const field = h(Select, {
       id: 'search-release-editor', options, open, style: { width: 260 }, transitionName: '',
-      virtual: false, mode, defaultValue: mode ? ['cedar'] : undefined,
+      virtual: false, mode, defaultValue: mode && !settings.withPlaceholder ? ['cedar'] : undefined,
+      placeholder: settings.withPlaceholder ? h('strong', null, 'Choose an option') : undefined,
       components: inherited ? { input: Textarea } : undefined,
       showSearch: inherited ? undefined : showSearch,
       onActive: next => record('active', next), onChange: next => record('change', next),

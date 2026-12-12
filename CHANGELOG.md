@@ -17,6 +17,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Hide the search text in multiple Select and TreeSelect when the parent
+  declines to open the popup. Reopening before blur restores the filter.
+  Hidden text no longer takes space away from responsive tags.
 - Keep the Select query and active option when the parent declines an Escape
   request to close the popup. In multiple mode, reopening before blur restores
   the filter that Escape hid.

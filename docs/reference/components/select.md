@@ -1182,9 +1182,12 @@ ordinary blur after re-enabling the editor submits it. Ant Design 6.6.8
 submits the tag during the disabling blur.
 [React comparison](../../../tests/reference/ant-design-choice-disabled-focus-reference.json)
 
-In multiple mode, Escape hides the query by default. Reopening before
-blur restores the text and filtered options. The standard editor keeps
-a supplied query in the server markup until hydration. With
+In multiple mode, the closed editor hides the query by default. This
+applies both after Escape and when the parent keeps `open=false` after
+typing. In the latter case, `onSearch` still receives the text. Opening
+before blur restores the text and filtered options. With no selection,
+the placeholder returns while the query is hidden. The standard editor
+keeps a supplied query in the server markup until hydration. With
 `showSearch.autoClearSearchValue=false` or in tags mode, the query
 stays visible after Escape.
 
@@ -1301,7 +1304,8 @@ shared with Cascader. Hidden tags remain measurable out of flow
 with `aria-hidden` and `inert`. Before browser measurement, SSR shows
 all selections. The overflow producer receives the entries after the
 first tag until measurement establishes how many fit. Width, text,
-and search changes preserve values and input DOM. Resources are
+and search changes preserve values and input DOM. Hiding the query
+returns its space to the tags until the editor shows it again. Resources are
 released on leaving responsive mode or unmounting. Measurement
 uses only the content's own elements.
 Controls inside `maxTagPlaceholder` do not replace the search field

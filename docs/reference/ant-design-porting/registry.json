@@ -17078,9 +17078,10 @@
             "tests/browser/fixtures/ant-design-select-search-release-capture.mjs",
             "tests/reference/ant-design-select-search-release-reference.json",
             "tests/browser/select/select-search-release.spec.ts",
+            "tests/browser/select/select-responsive-tags.spec.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Two matching captures from Ant Design 6.6.8 cover 18 profiles (77 observations) across single, multiple and tags. Releasing the query discards a rejected edit or a pre-takeover draft. Releasing an explicit empty query preserves activation when its owner made no rejected edit. A rejected edit resets the active option at release, including a synchronous release in onSearch. The tags profile exercises inherited showSearch, a custom textarea, release while closed, and reopening. The browser comparison includes the editor, focus, active option, visible candidates, selected labels, and activation, search, selection and visibility events. Declining Escape preserves the filter and activation. Accepted Escape hides the default multiple query until reopening, including controlled search and inherited settings with a textarea. Multiple blur clears local search and activates against the filtered list before the close request. Single blur retains the query on refusal, and immediate refocus cancels the request."
+          "note": "Two matching captures from Ant Design 6.6.8 cover 27 profiles (100 observations) across single, multiple and tags. Releasing the query discards a rejected edit or a pre-takeover draft. Releasing an explicit empty query preserves activation when its owner made no rejected edit. A rejected edit resets the active option at release, including a synchronous release in onSearch. The tags profile exercises inherited showSearch, a custom textarea, release while closed, and reopening. The browser comparison includes the editor, focus, active option, visible candidates, selected labels, and activation, search, selection and visibility events. Declining Escape preserves the filter and activation. Accepted Escape hides the default multiple query until reopening, including controlled search and inherited settings with a textarea. Multiple blur clears local search and activates against the filtered list before the close request. Single blur retains the query on refusal, and immediate refocus cancels the request. When the owner declines to open a multiple Select, the default editor hides a local or controlled query until reopening. The placeholder returns if selection is empty. Tags mode and autoClearSearchValue=false keep the text visible. Native responsive tags reclaim the hidden query width."
         },
         {
           "id": "keyboard-dispatch",
@@ -21598,17 +21599,20 @@
         },
         {
           "id": "controlled-query-release",
-          "title": "Keyboard target after releasing the controlled query",
+          "title": "Keyboard target after query release and declined opening",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/tree-select/TreeSelectControl.svelte",
+            "tests/browser/fixtures/TreeSelectSearchReleaseFixture.svelte",
+            "tests/browser/tree-select/tree-select-search-release-driver.ts",
+            "tests/browser/tree-select/tree-select-tags-native.spec.ts",
             "tests/browser/fixtures/ant-design-tree-select-search-release-capture.mjs",
             "tests/reference/ant-design-tree-select-search-release-reference.json",
             "tests/browser/tree-select/tree-select-search-release.spec.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "Two captures from Ant Design React 6.6.8 verify the displayed query, keyboard target and Enter selection for release inside onSearch, delayed release in multiple mode, release without a rejected edit and release with a selected single node. Discarding an edit selects the first available node as the target, with priority for the selected single node. A clean release of an empty query retains the manually navigated node. Search, value and visibility callbacks follow the captured order."
+          "note": "Two captures from Ant Design React 6.6.8 cover 9 profiles (35 observations). They verify the displayed query, keyboard target and Enter selection for release inside onSearch, delayed release in multiple mode, release without a rejected edit and release with a selected single node. Discarding an edit selects the first available node as the target, with priority for the selected single node. A clean release of an empty query retains the manually navigated node. Search, value and visibility callbacks follow the captured order. A declined opening in multiple and checkable modes hides the query by default. Opening before blur restores the filter and Enter selects the first enabled match. Blur resets local search while controlled search remains with the owner. Native responsive tags reclaim the hidden query width."
         },
         {
           "id": "closed-editor-keys",

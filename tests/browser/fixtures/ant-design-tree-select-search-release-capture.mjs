@@ -26,6 +26,7 @@ function mount({ settings, treeData, defaultValue }) {
   /** Keeps the original query until the owner releases it. */
   function Fixture() {
     const [query, setQuery] = useState(settings.initialQuery);
+    const [open, setOpen] = useState(settings.initialOpen ?? true);
 
     /** Exercises a synchronous release from an input event. */
     function onSearch(next) {
@@ -37,12 +38,13 @@ function mount({ settings, treeData, defaultValue }) {
 
     const field = h(TreeSelect, {
       id: 'tree-release-editor', treeData, defaultValue, multiple: settings.multiple,
-      open: true, virtual: false, transitionName: '', style: { width: 260 },
-      showSearch: { searchValue: query, onSearch },
+      open, treeCheckable: settings.checkable, virtual: false, transitionName: '', style: { width: 260 },
+      showSearch: { searchValue: query, autoClearSearchValue: settings.autoClearSearchValue, onSearch },
       onChange: value => record('change', value), onOpenChange: value => record('open', value)
     });
     return h(React.Fragment, null,
       h(ConfigProvider, { theme: { token: { motion: false } } }, field),
+      h('button', { 'data-tree-release': 'reopen', onClick: () => setOpen(true) }, 'Open tree'),
       h('button', { 'data-tree-release': 'hold', onClick: () => setQuery('') }, 'Control query'),
       h('button', { 'data-tree-release': 'release', onClick: () => setQuery(undefined) },
         'Release query')
