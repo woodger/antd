@@ -1,6 +1,6 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
-  import { ConfigProvider, DatePicker, TimeRangePicker, enUS } from '@woodger/antd';
+  import { ConfigProvider, DatePicker, TimeRangePicker, enUS, RangePicker } from '@woodger/antd';
   import {
     pickerCurrentTimeClock, pickerCurrentTimeDefaults, pickerCurrentTimeFormats,
     pickerCurrentTimeProfiles, pickerCurrentTimeRestrictions
@@ -52,9 +52,9 @@
     {#if profile.standalone}
       <TimeRangePicker {...inputs} {...handlers} {...pickerCurrentTimeClock} defaultValue={initial} />
     {:else if profile.mode === 'time'}
-      <DatePicker.RangePicker {...inputs} {...handlers} picker="time" {showTime} defaultValue={initial} />
+      <RangePicker {...inputs} {...handlers} picker="time" {showTime} defaultValue={initial} />
     {:else if profile.range}
-      <DatePicker.RangePicker {...inputs} {...handlers} {showTime} defaultValue={initial} />
+      <RangePicker {...inputs} {...handlers} {showTime} defaultValue={initial} />
     {:else}
       <DatePicker {...inputs} {...handlers} {showTime} defaultValue={initial[0]} />
     {/if}

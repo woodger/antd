@@ -1,6 +1,8 @@
 <script lang="ts">
-  import { Cascader, ConfigProvider, type CascaderOmittedTag, type CascaderPanelProps,
-    type CascaderPath, type CascaderProps, type RenderEmptyContent } from '@woodger/antd';
+  import {
+    Cascader, ConfigProvider, CascaderPanel, type CascaderOmittedTag, type CascaderPanelProps,
+    type CascaderPath, type CascaderProps, type RenderEmptyContent
+  } from '@woodger/antd';
   import {
     cascaderProducerFields, cascaderProducerOptions, cascaderProducerPhases,
     type CascaderProducerMode, type ProducerPlace
@@ -101,7 +103,7 @@
   <button type="button" onclick={() => { step += 1; }}>Advance Cascader renderer</button>
   <ConfigProvider {theme}>
     {#if mode === 'panel'}
-      <Cascader.Panel {...common} {onChange} />
+      <CascaderPanel {...common} {onChange} />
     {:else if mode === 'multiple'}
       <Cascader {...common} {...selector} multiple defaultValue={multiple}
         maxTagCount={1} maxTagTextLength={5} maxTagPlaceholder={rest} onChange={onChangeMultiple} />

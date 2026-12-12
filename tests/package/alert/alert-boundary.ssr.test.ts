@@ -1,22 +1,22 @@
 import { createRawSnippet } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import { Alert } from '@woodger/antd';
+import { AlertErrorBoundary } from '@woodger/antd';
 import AlertBoundaryCase from '../../browser/fixtures/AlertBoundaryCase.svelte';
 
-describe('Alert.ErrorBoundary public package SSR', () => {
-  it('exports the compound Svelte component and leaves healthy content unwrapped', () => {
+describe('AlertErrorBoundary public package SSR', () => {
+  it('exports the error boundary and leaves healthy content unwrapped', () => {
     const children = createRawSnippet(() => ({ render: () => '<span>Healthy child</span>' }));
-    const { body } = render(Alert.ErrorBoundary, { props: { id: 'ignored', children } });
+    const { body } = render(AlertErrorBoundary, { props: { id: 'ignored', children } });
 
-    expect(typeof Alert.ErrorBoundary).toBe('function');
+    expect(typeof AlertErrorBoundary).toBe('function');
     expect(body).toContain('<span>Healthy child</span>');
     expect(body).not.toContain('ant-alert');
     expect(body).not.toContain('id="ignored"');
   });
 
   it('renders and escapes healthy scalar/array children without a fallback', () => {
-    const { body } = render(Alert.ErrorBoundary, { props: {
+    const { body } = render(AlertErrorBoundary, { props: {
       children: ['<em>First</em>', 0, false, ['Last']], title: 'Unused title'
     } });
 

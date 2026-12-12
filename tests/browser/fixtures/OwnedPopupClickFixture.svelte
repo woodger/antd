@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider, Popconfirm, Popover, Select, Tabs, Tooltip,
+    ConfigProvider, Popconfirm, Popover, Select, Tabs, Tooltip, TooltipUniqueProvider,
     type TabsMoreProps
   } from '@woodger/antd';
   import { flushSync } from 'svelte';
@@ -120,9 +120,9 @@
           <button type="button">Popover</button>
         </Popover>
       {:else if profile === 'shared-popconfirm'}
-        <Tooltip.UniqueProvider>
+        <TooltipUniqueProvider>
           {@render confirmation()}
-        </Tooltip.UniqueProvider>
+        </TooltipUniqueProvider>
       {:else if profile === 'popconfirm'}
         {@render confirmation()}
       {:else}

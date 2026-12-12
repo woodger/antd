@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Tree } from '@woodger/antd';
+  import { ConfigProvider, Tree, DirectoryTree } from '@woodger/antd';
 
   const treeData = [
     { key: 'alpha', title: 'Alpha' },
@@ -11,7 +11,7 @@
   let useNativeIndex = $state(false);
   let useNativeEvents = $state(false);
   let events = $state<unknown[][]>([]);
-  const Subject = $derived(kind === 'Tree' ? Tree : Tree.DirectoryTree);
+  const Subject = $derived(kind === 'Tree' ? Tree : DirectoryTree);
   const tabIndex = $derived(sample === 'negative' ? -1 : sample === 'canceled' ? undefined : 4);
 
   /** Keeps the callback ledger in native dispatch order. */

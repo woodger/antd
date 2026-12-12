@@ -264,11 +264,10 @@ resources. [Unit tests](../../../src/lib/theme/theme-transfer-tokens-reference.t
 
 ## Standalone components
 
-Import `Transfer` to use its lists, search fields, and move controls in a
-custom layout. The three members share their implementation with the two-list
-component.
+Use the following named exports to compose a custom layout with the same
+list, search, and move controls as `Transfer`.
 
-- `Transfer.List` takes `TransferListComponentProps<RecordType>`. Pass records
+- `TransferList` takes `TransferListComponentProps<RecordType>`. Pass records
   with keys in `dataSource`, maintain `checkedKeys` through `onItemSelect` and
   `onItemSelectAll`, and use `handleFilter` and `handleClear` to observe its
   local search. `renderList` and `footer` accept Snippets and `render` objects.
@@ -278,13 +277,13 @@ component.
   `styles.section` takes precedence over `style`. The list uses the supplied
   `prefixCls` and semantic slots. Full Transfer layout styles are scoped to the
   Transfer root, so a custom layout supplies its own container styles.
-- `Transfer.Search` takes `TransferSearchProps`. `prefixCls` adds a class to
+- `TransferSearch` takes `TransferSearchProps`. `prefixCls` adds a class to
   the outer Input. The placeholder defaults to an empty string.
   `onChange` receives an `InputChangeEvent` on edits.
   Clearing calls `handleClear` and restores editor focus. Supply `value` to
   control the query, or omit it to let the search field manage the draft.
   `aria-label` can name the editor independently of its placeholder.
-- `Transfer.Operation` takes `TransferOperationProps`. The first and second
+- `TransferOperation` takes `TransferOperationProps`. The first and second
   entries in `actions` move right and left. `rightActive` and `leftActive`
   enable those moves. `moveToRight` and `moveToLeft` receive the original
   mouse event. The other entries render as additional content. With `oneWay`,
@@ -293,12 +292,12 @@ component.
 
 ```svelte
 <script lang="ts">
-  import { Transfer } from '@woodger/antd';
+  import { TransferSearch } from '@woodger/antd';
 
   let query = $state('');
 </script>
 
-<Transfer.Search
+<TransferSearch
   aria-label="Filter records"
   value={query}
   onChange={event => { query = event.target.value; }}

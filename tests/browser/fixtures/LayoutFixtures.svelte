@@ -1,9 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider,
-    Layout,
-    type GridBreakpoint,
-    type LayoutCollapseType
+    ConfigProvider, Layout, LayoutSider, LayoutHeader, LayoutContent, LayoutFooter,
+    type GridBreakpoint, type LayoutCollapseType
   } from '@woodger/antd';
 
   let collapsed = $state<boolean>();
@@ -77,7 +75,7 @@
         style={'min-height:280px;'
           + 'transform:translateZ(0)'}
       >
-        {#if mounted}<Layout.Sider
+        {#if mounted}<LayoutSider
           id="fixture-sider"
           aria-label="Workspace sidebar"
           bind:collapsed
@@ -93,14 +91,14 @@
           styles={{ body: 'padding:8px' }}
         >
           <label>Sidebar draft<input /></label><button type="button">Sidebar action</button>
-        </Layout.Sider>{/if}
-        <Layout id="nested-layout"><Layout.Header id="fixture-header" style="color:white">Header</Layout.Header><Layout.Content
+        </LayoutSider>{/if}
+        <Layout id="nested-layout"><LayoutHeader id="fixture-header" style="color:white">Header</LayoutHeader><LayoutContent
           id="fixture-content"
         ><button
           type="button"
-        >Content action</button></Layout.Content><Layout.Footer
+        >Content action</button></LayoutContent><LayoutFooter
           id="fixture-footer"
-        >Footer</Layout.Footer></Layout>
+        >Footer</LayoutFooter></Layout>
       </Layout>
     </form>
   </ConfigProvider>

@@ -175,6 +175,13 @@ Ant Design 6.6.8 throws when it tries to focus an editor removed during
 that update. Svelte completes the clear notification after closing.
 [Clear callback measurements](../../../tests/reference/ant-design-picker-clear-owner-observation.json)
 
+## Named pickers
+
+Import `WeekPicker`, `MonthPicker`, `YearPicker` or `RangePicker` for their
+respective Day.js editors. `DatePickerTimePicker` uses the date picker's time
+mode defaults. For the standalone time controls, use `TimePicker` and
+`TimeRangePicker`.
+
 ## Custom date type
 
 `DatePicker.generatePicker(adapter)` creates a picker family for a

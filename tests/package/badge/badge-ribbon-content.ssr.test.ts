@@ -3,7 +3,7 @@ import { render } from 'svelte/server';
 import { expect, expectTypeOf, it } from 'vitest';
 import Fixture from '../../browser/fixtures/BadgeRibbonContentFixtures.svelte';
 
-it('renders authored children and a separate structured Badge.Ribbon caption', () => {
+it('renders authored children and a separate structured BadgeRibbon caption', () => {
   expectTypeOf<readonly RenderEmptyContent[]>().toExtend<BadgeRibbonContent>();
 
   const { body } = render(Fixture, { props: { id: 'start-rtl' } });

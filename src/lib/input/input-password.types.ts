@@ -32,8 +32,8 @@ export interface InputPasswordConfig {
 }
 
 /**
- * Svelte-export React Input.Password. Saves string bind:value, events and refs Input; type is
- * determined by visibility. bind:this provides focus and selection methods Input.
+ * InputPassword shares the string binding, events and refs of Input. Visibility determines
+ * the input type. Use bind:this to access focus and selection methods.
  */
 export interface InputPasswordProps extends Omit<InputProps, 'classNames' | 'styles'> {
   /** CSS prefix Password and toggle icon; empty/undefined inherits ConfigProvider. */

@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, Transfer, type TransferConfig, type TransferDirection, type TransferKey,
-    type TransferListBodyProps, type TransferListProps
+    ConfigProvider, Transfer, TransferList, TransferOperation, type TransferConfig,
+    type TransferDirection, type TransferKey, type TransferListBodyProps, type TransferListProps
   } from '@woodger/antd';
   import source from './ant-design-transfer-css-object-reference.json';
 
@@ -61,14 +61,14 @@
       targetKeys = keys;
     }} />
 
-  <Transfer.List prefixCls="ant-transfer" dataSource={standaloneRows} titleText="Standalone"
+  <TransferList prefixCls="ant-transfer" dataSource={standaloneRows} titleText="Standalone"
     style={current.listStyle} styles={current.listSlots}
     classNames={{ section: 'probe-standalone' }} direction="left"
     checkedKeys={[]} showSelectAll={false} {render} {renderList} footer={standaloneFooter}
     handleClear={ignore} handleFilter={ignore} onScroll={ignore}
     onItemSelect={ignore} onItemSelectAll={ignore} />
 
-  <Transfer.Operation class="probe-operation" style={current.operation} actions={['A', 'B']}
+  <TransferOperation class="probe-operation" style={current.operation} actions={['A', 'B']}
     rightActive />
   <output id="probe-events">{JSON.stringify(events)}</output>
 </ConfigProvider>

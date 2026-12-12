@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, Popover, Slider, Tooltip, TypographyParagraph } from '@woodger/antd';
+  import {
+    ConfigProvider, Popover, Slider, Tooltip, TypographyParagraph, TooltipUniqueProvider
+  } from '@woodger/antd';
   import type reference from '../../reference/ant-design-tooltip-popup-click.json';
 
   let { profile }: { profile: (typeof reference.cases)[number]['profile']; } = $props();
@@ -90,7 +92,7 @@
 <output id="probe-events" hidden>{JSON.stringify(events)}</output>
 <div style="margin:180px 150px 100px">
   <ConfigProvider {theme}>
-    {#if profile.shared}<Tooltip.UniqueProvider>{@render control()}</Tooltip.UniqueProvider>
+    {#if profile.shared}<TooltipUniqueProvider>{@render control()}</TooltipUniqueProvider>
     {:else}{@render control()}{/if}
   </ConfigProvider>
 </div>

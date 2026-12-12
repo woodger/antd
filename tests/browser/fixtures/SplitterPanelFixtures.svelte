@@ -1,6 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Splitter, type SplitterContent, type SplitterPanelProps } from '@woodger/antd';
+  import {
+    Splitter, SplitterPanel, type SplitterContent, type SplitterPanelProps
+  } from '@woodger/antd';
 
   type Source = 'panels' | 'positions' | 'items' | 'empty';
   interface Definition {
@@ -91,8 +93,8 @@
     defaultValue={`${label} draft`}
   />{#if nested && panel.id === 'alpha'}
     <Splitter class="nested-splitter">
-      <Splitter.Panel defaultSize="25%">Inner start</Splitter.Panel>
-      <Splitter.Panel>Inner end</Splitter.Panel>
+      <SplitterPanel defaultSize="25%">Inner start</SplitterPanel>
+      <SplitterPanel>Inner end</SplitterPanel>
     </Splitter>
   {/if}
 {/snippet}
@@ -142,11 +144,11 @@
   >
     {#each order as panel, index (source === 'positions' ? index : panel.id)}
       {#if composed}
-        <Splitter.Panel {...panelProps(panel, index)} children={panelContent(panel.id)} />
+        <SplitterPanel {...panelProps(panel, index)} children={panelContent(panel.id)} />
       {:else}
-        <Splitter.Panel {...panelProps(panel, index)}>
+        <SplitterPanel {...panelProps(panel, index)}>
           {@render content(panel)}
-        </Splitter.Panel>
+        </SplitterPanel>
       {/if}
     {/each}
   </Splitter>

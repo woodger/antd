@@ -25,8 +25,9 @@
 <script lang="ts">
   import dayjs from 'dayjs';
   import { flushSync, type Snippet } from 'svelte';
-  import { ConfigProvider, DatePicker, RangePicker, TimePicker, TimeRangePicker, enUS }
-    from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, DatePickerTimePicker, RangePicker, TimePicker, TimeRangePicker, enUS
+  } from '@woodger/antd';
   import type {
     DatePickerEditorContext, DatePickerFormatConfig, RangePickerPart, RangePickerValue
   } from '@woodger/antd';
@@ -172,7 +173,7 @@
       {#if profile.range && profile.time}
         {#if mounted}
           {#if profile.dateMode}
-            <DatePicker.RangePicker {...common} picker="time" {panelRender}
+            <RangePicker {...common} picker="time" {panelRender}
               id={{ start: 'probe-start', end: 'probe-end' }} defaultValue={clockPair}
               needConfirm={profile.needConfirm}
               components={profile.textarea ? { input: textarea } : undefined}
@@ -202,7 +203,7 @@
             <DatePicker {...common} picker="time" {panelRender} id="probe-start"
               defaultValue={clockPair[0]} />
           {:else if profile.dateMember}
-            <DatePicker.TimePicker {...common} {panelRender} id="probe-start"
+            <DatePickerTimePicker {...common} {panelRender} id="probe-start"
               defaultValue={clockPair[0]} />
           {:else}
             <TimePicker {...common} {panelRender} id="probe-start" defaultValue={clockPair[0]}

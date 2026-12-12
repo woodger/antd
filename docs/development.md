@@ -48,8 +48,9 @@ check keeps the same strict settings and covers the same files.
 The package suite builds the README quick start, a single Input and a form with Grid
 using only the root package entry. Vite production builds must include the shared styles
 without a provider and include Grid rules only when Grid is used. The size checks cover
-all JavaScript and CSS chunks before and after gzip compression. Compound components
-keep their synchronous members, including `Input.Password`.
+all JavaScript and CSS chunks before and after gzip compression. The bundle tests
+also check that importing `Input` leaves out the other input variants and that an
+explicit `InputPassword` import includes only the requested variant.
 
 ```sh
 npm run cli -- test package -- --maxWorkers=1 tests/package/bundle

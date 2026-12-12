@@ -6,47 +6,106 @@ The `version` export reads the installed package version from its manifest.
 
 ## Compose component families
 
-Use a parent import to access its related components. For example, `Layout.Sider`
-and `LayoutSider` refer to the same Svelte component.
+Import the components you use by name. A production build can then leave out
+unrelated components from the same family.
 
 ```svelte
 <script lang="ts">
-  import { Layout } from '@woodger/antd';
+  import { Layout, LayoutContent, LayoutSider } from '@woodger/antd';
 </script>
 
 <Layout>
-  <Layout.Sider>Navigation</Layout.Sider>
-  <Layout.Content>Main content</Layout.Content>
+  <LayoutSider>Navigation</LayoutSider>
+  <LayoutContent>Main content</LayoutContent>
 </Layout>
 ```
 
-| Family | Members |
+### Migrating from 0.1.x
+
+In 0.2.0, replace each dotted component name in markup and in TypeScript with
+the named import in the second column. Remove the parent import if you no longer
+use it. Props, bindings and snippets stay on the same component.
+
+```svelte
+<script lang="ts">
+  import { Input, InputPassword } from '@woodger/antd';
+</script>
+
+<Input name="email" />
+<InputPassword name="password" />
+```
+
+| Previous component | Import from `@woodger/antd` |
 | --- | --- |
-| Avatar | `Group` |
-| Badge | `Ribbon` |
-| Calendar | `generateCalendar` |
-| Card | `Grid`, `Meta` |
-| Cascader | `Panel`, `SHOW_PARENT`, `SHOW_CHILD` |
-| Checkbox | `Group` |
-| FloatButton | `BackTop`, `Group` |
-| Form | `Item`, `Item.useStatus`, `List`, `ErrorList`, `Provider`, `useForm`, `useFormInstance`, `useWatch` |
-| Image | `PreviewGroup` |
-| Layout | `Header`, `Footer`, `Content`, `Sider` |
-| Mentions | `getMentions` |
-| Radio | `Button`, `Group` |
-| Space | `Compact`, `Addon` |
-| Splitter | `Panel` |
-| Statistic | `Timer` |
-| Table | `Column`, `ColumnGroup`, `Summary`, `Summary.Row`, `Summary.Cell` |
-| TimePicker | `RangePicker` |
-| Transfer | `List`, `Search`, `Operation` |
-| Tree | `DirectoryTree`, `useTree` |
-| Typography | `Text`, `Link`, `Title`, `Paragraph` |
-| Upload | `Dragger`, `LIST_IGNORE` |
+| `Alert.ErrorBoundary` | `AlertErrorBoundary` |
+| `Avatar.Group` | `AvatarGroup` |
+| `Badge.Ribbon` | `BadgeRibbon` |
+| `Card.Grid` | `CardGrid` |
+| `Card.Meta` | `CardMeta` |
+| `Cascader.Panel` | `CascaderPanel` |
+| `Checkbox.Group` | `CheckboxGroup` |
+| `DatePicker.WeekPicker` | `WeekPicker` |
+| `DatePicker.MonthPicker` | `MonthPicker` |
+| `DatePicker.YearPicker` | `YearPicker` |
+| `DatePicker.TimePicker` | `DatePickerTimePicker` |
+| `DatePicker.RangePicker` | `RangePicker` |
+| `FloatButton.BackTop` | `FloatButtonBackTop` |
+| `FloatButton.Group` | `FloatButtonGroup` |
+| `Form.Item` | `FormItem` |
+| `Form.List` | `FormList` |
+| `Form.ErrorList` | `FormErrorList` |
+| `Form.Provider` | `FormProvider` |
+| `Image.PreviewGroup` | `ImagePreviewGroup` |
+| `Input.Search` | `InputSearch` |
+| `Input.TextArea` | `TextArea` |
+| `Input.Password` | `InputPassword` |
+| `Input.OTP` | `InputOTP` |
+| `Layout.Header` | `LayoutHeader` |
+| `Layout.Footer` | `LayoutFooter` |
+| `Layout.Content` | `LayoutContent` |
+| `Layout.Sider` | `LayoutSider` |
+| `Radio.Button` | `RadioButton` |
+| `Radio.Group` | `RadioGroup` |
+| `Result.PRESENTED_IMAGE_403` | `ResultImage403` |
+| `Result.PRESENTED_IMAGE_404` | `ResultImage404` |
+| `Result.PRESENTED_IMAGE_500` | `ResultImage500` |
+| `Skeleton.Button` | `SkeletonButton` |
+| `Skeleton.Avatar` | `SkeletonAvatar` |
+| `Skeleton.Input` | `SkeletonInput` |
+| `Skeleton.Image` | `SkeletonImage` |
+| `Skeleton.Node` | `SkeletonNode` |
+| `Space.Compact` | `SpaceCompact` |
+| `Space.Addon` | `SpaceAddon` |
+| `Splitter.Panel` | `SplitterPanel` |
+| `Statistic.Timer` | `StatisticTimer` |
+| `Table.Column` | `TableColumn` |
+| `Table.ColumnGroup` | `TableColumnGroup` |
+| `Table.Summary` | `TableSummary` |
+| `Table.Summary.Row` | `TableSummaryRow` |
+| `Table.Summary.Cell` | `TableSummaryCell` |
+| `Tag.CheckableTag` | `CheckableTag` |
+| `Tag.CheckableTagGroup` | `CheckableTagGroup` |
+| `TimePicker.RangePicker` | `TimeRangePicker` |
+| `Tooltip.UniqueProvider` | `TooltipUniqueProvider` |
+| `Transfer.List` | `TransferList` |
+| `Transfer.Search` | `TransferSearch` |
+| `Transfer.Operation` | `TransferOperation` |
+| `Tree.DirectoryTree` | `DirectoryTree` |
+| `TreeSelect.TreeNode` | `TreeSelectTreeNode` |
+| `Typography.Text` | `TypographyText` |
+| `Typography.Link` | `TypographyLink` |
+| `Typography.Title` | `TypographyTitle` |
+| `Typography.Paragraph` | `TypographyParagraph` |
+| `Upload.Dragger` | `UploadDragger` |
+
+Use `FormItem.useStatus()` in place of `Form.Item.useStatus()`.
+Methods such as `Modal.confirm` and constants such as `Upload.LIST_IGNORE`
+remain on their owners. A [custom picker family](date-picker.md#custom-date-type)
+returned by `generatePicker(adapter)` still exposes its own adapter-bound components.
 
 `Form.useForm` returns a tuple with the new or supplied form model.
 `Form.useWatch` uses the reactive value returned by `useFormWatch`.
-`Form.useFormInstance` and `Form.Item.useStatus` read Svelte context during
+`Form.useFormInstance` and `FormItem.useStatus` read Svelte context during
 initialization. `Tree.useTree` accepts the same data and getter options as
 `createTree`. See [Forms](../forms.md#watching-values) and
 [Tree data utilities](tree.md#data-utilities).

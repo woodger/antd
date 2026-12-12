@@ -36,8 +36,8 @@ including false. Their container is aria-hidden and inert, so the icon neither
 duplicates the heading nor adds focus stops. A custom icon owns its resources
 and animation. Put interactive elements in extra or children.
 
-Result.PRESENTED_IMAGE_403, 404, and 500 are Svelte components for the upstream
-illustrations, for example `<Result.PRESENTED_IMAGE_404 />`. Standalone images
+ResultImage403, ResultImage404, and ResultImage500 render the upstream
+illustrations, for example `<ResultImage404 />`. Standalone images
 keep the upstream SVG geometry, colors, and titles (Unauthorized / No Found /
 Server Error). Their original viewBox and ARIA behavior are preserved. Inside
 an exception Result, the viewBox illustrations are decorative and have no title.

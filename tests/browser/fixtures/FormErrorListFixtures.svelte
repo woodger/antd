@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider, Form, FormItem, FormList, createForm, type FormErrorListProps
+    ConfigProvider, Form, FormItem, FormList, createForm, FormErrorList, type FormErrorListProps
   } from '@woodger/antd';
   import { onDestroy, untrack } from 'svelte';
 
@@ -36,7 +36,7 @@
           <FormItem name="feedback" label="Messages">
             <div class={prefix === 'ant-form' ? undefined : `${prefix}-item`}>
               {#if mounted}
-                <Form.ErrorList {...messages} class="custom-help"
+                <FormErrorList {...messages} class="custom-help"
                   onVisibleChanged={(visible) => { callbacks.push(visible); }} />
               {/if}
             </div>

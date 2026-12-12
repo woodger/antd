@@ -221,11 +221,11 @@ export interface TableColumnInput<Row extends object>
 /** Column definition as accepted in Table's columns array. */
 export type TableColumnProps<Row extends object = Record<string, unknown>> = TableColumnInput<Row>;
 
-/** Leaf definition supplied through Table.Column. */
+/** Leaf definition supplied through TableColumn. */
 export type TableColumnDeclarationProps<Row extends object = Record<string, unknown>> =
   Omit<TableColumnInput<Row>, 'children'>;
 
-/** A declarative group with nested Table.Column or Table.ColumnGroup components. */
+/** A declarative group with nested TableColumn or TableColumnGroup components. */
 export interface TableColumnGroupProps<Row extends object = Record<string, unknown>>
   extends TableColumnDeclarationProps<Row> {
   children: Snippet;
@@ -466,7 +466,7 @@ export interface TableSummaryConfig<Row extends object> {
   render: Snippet<[data: readonly Row[]]>;
 }
 
-/** Authored rows for tfoot. Put cell contents inside a Table.Summary.Cell. */
+/** Authored rows for tfoot. Put cell contents inside a TableSummaryCell. */
 export type TableSummaryContent = Snippet | boolean | null | undefined | readonly TableSummaryContent[];
 
 /** Produces summary rows while Table owns their placement. */

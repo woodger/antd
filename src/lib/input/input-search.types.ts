@@ -45,8 +45,8 @@ export interface InputSearchConfig {
 }
 
 /**
- * Svelte-export Input.Search from bind:value and events Input. Class/style/hidden and data-* refer
- * to Compact root; inputElement/nativeElement and methods bind:this belong to Input.
+ * InputSearch shares bind:value and events with Input. Class, style, hidden and data-* apply
+ * to the Compact root. The element refs and bind:this methods belong to Input.
  */
 export interface InputSearchProps extends Omit<InputProps, 'classNames' | 'styles'> {
   /** CSS prefix root Search and its button states; empty/undefined inherit ConfigProvider. */

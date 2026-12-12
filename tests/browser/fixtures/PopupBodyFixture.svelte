@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText,
+    ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText, TooltipUniqueProvider,
     type SliderTooltipConfig, type TooltipProps
   } from '@woodger/antd';
   import type { PopupBodyProfile, PopupBodyServerState } from '../popup/popup-body-driver';
@@ -108,7 +108,7 @@
       <TypographyText id="popup-body-trigger" style={{ width: '100px' }}
         ellipsis={{ tooltip: { ...options, title } }}>Text that overflows the available width</TypographyText>
     {:else if shared}
-      <Tooltip.UniqueProvider><Tooltip {...options} {title} children={triggerButton} /></Tooltip.UniqueProvider>
+      <TooltipUniqueProvider><Tooltip {...options} {title} children={triggerButton} /></TooltipUniqueProvider>
     {:else}
       <Tooltip {...options} {title} children={triggerButton} />
     {/if}

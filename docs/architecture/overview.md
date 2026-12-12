@@ -28,6 +28,11 @@ and subsystem boundaries. The browser Vite test app uses `tests/browser/fixtures
 and `styles.css`. The porting registry lives in this repository for CLI commands and checks.
 Library components are independent of SvelteKit APIs, application routes, and application models.
 
+The root entry exports component variants independently. Use `InputPassword` and
+`FormItem` directly so a parent import does not retain the entire family. Methods
+and constants remain on their owners. The components returned by `generatePicker`
+share a caller-provided adapter and stay on that factory result.
+
 The root entry imports shared CSS before the components and theme overrides after them.
 Component views import their own styles so a production build can drop unused rules along
 with their owners. Keep the root entry and CSS in `sideEffects` so bundlers retain these

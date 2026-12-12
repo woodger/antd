@@ -53,7 +53,7 @@
           changes.push({ value, labels: options?.map(option => option?.caption) });
         }} />
     {:else if profile === 'panel'}
-      <Cascader.Panel multiple options={regions} fieldNames={{ value: 'code' }}
+      <CascaderPanel multiple options={regions} fieldNames={{ value: 'code' }}
         value={namedPaths}
         onChange={(value, options) => {
           namedPaths = value;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Layout, type LayoutCollapseType } from '@woodger/antd';
+  import { ConfigProvider, Layout, LayoutSider, type LayoutCollapseType } from '@woodger/antd';
   import {
     siderIconCases, siderIconFrameStyle, siderIconGridStyle, siderIconProfiles, siderIconTheme
   } from '../layout/sider-icon-prefix-driver';
@@ -36,12 +36,12 @@
       style:gap={siderIconGridStyle.gap}>
       {#each siderIconCases as { id, width, collapsedWidth, reverseArrow, defaultCollapsed } (id)}
         <Layout style={siderIconFrameStyle}>
-          <Layout.Sider {prefixCls} id={`sider-icon-${id}`} collapsible
+          <LayoutSider {prefixCls} id={`sider-icon-${id}`} collapsible
             {width} {collapsedWidth} {reverseArrow} {defaultCollapsed}
             trigger={id === 'authored' ? authoredTrigger : undefined}
             onCollapse={(next, type) => record(id, next, type)}>
             {#if id === 'normal'}<input id="sider-icon-draft" aria-label="Sidebar draft" />{/if}
-          </Layout.Sider>
+          </LayoutSider>
         </Layout>
       {/each}
     </div>

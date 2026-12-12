@@ -2,8 +2,9 @@
   // Compares the attributes of the container, tables and their labels before and after the update.
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, Table, type TableBodyRenderInfo, type TableColumn, type TableElementRenderInfo,
-    type TableProps, type TableSummaryConfig
+    ConfigProvider, Table, TableSummary, TableSummaryRow, TableSummaryCell,
+    type TableBodyRenderInfo, type TableColumn, type TableElementRenderInfo, type TableProps,
+    type TableSummaryConfig
   } from '@woodger/antd';
   import enUS from '@woodger/antd/locale/en_US';
   import source from './ant-design-table-dom-attributes-reference.json';
@@ -91,11 +92,11 @@
 {/snippet}
 
 {#snippet summaryRows()}
-  <Table.Summary>
-    <Table.Summary.Row>
-      <Table.Summary.Cell index={0}>Summary</Table.Summary.Cell>
-    </Table.Summary.Row>
-  </Table.Summary>
+  <TableSummary>
+    <TableSummaryRow>
+      <TableSummaryCell index={0}>Summary</TableSummaryCell>
+    </TableSummaryRow>
+  </TableSummary>
 {/snippet}
 
 <section id="table-dom-attributes-fixture" data-native-root={nativeRoot?.dataset.antTablePart}>

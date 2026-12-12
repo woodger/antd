@@ -37,8 +37,8 @@ it.each(reference.ssr)('matches server separator content for $id', ({ id, length
     return parts[index];
   };
   const props = id === 'omitted' ? { length } : { length, separator };
-  expect(Input.OTP).toBe(InputOTP);
-  const { body } = render(Input.OTP, { props });
+  expect(Input).not.toHaveProperty('OTP');
+  const { body } = render(InputOTP, { props });
   const spans = body.matchAll(/<span class="ant-otp-separator"[^>]*>(.*?)<\/span>/gs);
   const content = Array.from(spans, match => match[1].replace(/<!--[\s\S]*?-->/g, ''));
 

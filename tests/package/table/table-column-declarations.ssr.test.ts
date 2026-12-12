@@ -1,4 +1,4 @@
-import { Table } from '@woodger/antd';
+import { Table, TableColumn, TableColumnGroup } from '@woodger/antd';
 import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
 import TableColumnDeclarationFixtures from '../../browser/fixtures/TableColumnDeclarationFixtures.svelte';
@@ -13,9 +13,10 @@ it('pins the current Table declaration members to the published Ant Design archi
     bundle: 'package/dist/antd.min.js'
   });
 
+  const views = { Column: TableColumn, ColumnGroup: TableColumnGroup };
   for (const member of reference.members) {
-    expect(Object.hasOwn(Table, member)).toBe(true);
-    expect(Reflect.get(Table, member)).toBeTypeOf('function');
+    expect(Object.hasOwn(Table, member)).toBe(false);
+    expect(Reflect.get(views, member)).toBeTypeOf('function');
   }
 });
 

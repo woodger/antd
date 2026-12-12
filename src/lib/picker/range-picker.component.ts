@@ -1,9 +1,27 @@
-import type { Component } from 'svelte';
-import DatePicker from './date-picker.component';
+// Templates support both picker modes. Keep dates last in both signatures so mount, render
+// and ComponentProps infer calendar props when the caller omits the picker mode.
+import type { Component, ComponentConstructorOptions, SvelteComponent } from 'svelte';
+import type { Dayjs } from 'dayjs';
+import { createRangePickerComponent, type PickerTimeRangeProps } from './date-picker';
+import { dayjsPickerDates } from './picker-date-operations.engine';
+import type RangePickerRoot from './RangePicker.svelte';
 import type { RangePickerProps } from './range-picker.types';
+import { parseTimeRangeInput } from './time-range-picker.engine';
 
-const RangePicker: Component<
-  RangePickerProps, ReturnType<typeof DatePicker.RangePicker>, 'nativeElement' | 'startInput' | 'endInput'
-> = DatePicker.RangePicker;
+type TimeMode = PickerTimeRangeProps<Dayjs>;
+type RangeBindings = 'nativeElement' | 'startInput' | 'endInput';
+type RangeHandle = ReturnType<typeof RangePickerRoot>;
+type RangeInstance<Props extends RangePickerProps | TimeMode> = SvelteComponent<Props, {}, {}>
+  & RangeHandle & { $$bindings?: RangeBindings };
 
-export default RangePicker;
+interface RangeTemplate {
+  new (options: ComponentConstructorOptions<TimeMode>): RangeInstance<TimeMode>;
+  new (options: ComponentConstructorOptions<RangePickerProps>): RangeInstance<RangePickerProps>;
+}
+
+type RangeControl = RangeTemplate & ReturnType<typeof createRangePickerComponent<Dayjs>>
+  & Component<RangePickerProps, RangeHandle, RangeBindings>;
+
+const RangePicker = createRangePickerComponent(dayjsPickerDates, parseTimeRangeInput);
+
+export default RangePicker as RangeControl;

@@ -1,6 +1,6 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
-  import { ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS } from '@woodger/antd';
+  import { ConfigProvider, TimePicker, TimeRangePicker, enUS, RangePicker } from '@woodger/antd';
   import {
     pickerPresetValueFormats, pickerPresetValueInitial, pickerPresetValueMonths,
     pickerPresetValuePairs, pickerPresetValueProfiles
@@ -77,10 +77,10 @@
       <TimeRangePicker {...options} {...callbacks} {previewValue}
         defaultValue={initial} presets={ranges} />
     {:else if profile.mode === 'time'}
-      <DatePicker.RangePicker {...options} {...callbacks} {previewValue}
+      <RangePicker {...options} {...callbacks} {previewValue}
         picker="time" defaultValue={initial} presets={ranges} />
     {:else}
-      <DatePicker.RangePicker {...options} {...callbacks} {previewValue} {showTime} {open}
+      <RangePicker {...options} {...callbacks} {previewValue} {showTime} {open}
         picker={isMonth ? 'month' : undefined} defaultValue={isMonth ? undefined : initial}
         presets={ranges} />
     {/if}

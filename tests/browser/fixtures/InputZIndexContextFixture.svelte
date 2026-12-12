@@ -2,7 +2,7 @@
   import { untrack } from 'svelte';
   import {
     AutoComplete, Cascader, ConfigProvider, DatePicker, Dropdown, Mentions, Modal, Select,
-    TimePicker, TimeRangePicker, Tooltip, TreeSelect, type ThemeConfig
+    TimePicker, TimeRangePicker, Tooltip, TreeSelect, RangePicker, type ThemeConfig
   } from '@woodger/antd';
   import source from './ant-design-input-z-index-context-reference.json';
 
@@ -58,7 +58,7 @@
       classNames={{ popup: { root: 'zi-cascader' } }} />
     <Mentions aria-label="Layer mentions" {options} popupClassName="zi-mentions-popup" />
     <DatePicker open styles={popupStyles} classNames={{ popup: { root: 'zi-date' } }} />
-    <DatePicker.RangePicker open styles={popupStyles}
+    <RangePicker open styles={popupStyles}
       classNames={{ popup: { root: 'zi-range' } }} />
     <TimePicker open styles={popupStyles} classNames={{ popup: { root: 'zi-time' } }} />
     <TimeRangePicker open styles={popupStyles}

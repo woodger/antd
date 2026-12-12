@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, FloatButton, type ThemeConfig } from '@woodger/antd';
+  import {
+    ConfigProvider, FloatButton, FloatButtonGroup, FloatButtonBackTop, type ThemeConfig
+  } from '@woodger/antd';
   import {
     floatMotionProfiles, type FloatMotionProfile
   } from '../float-button/float-button-motion-theme-driver';
@@ -30,14 +32,14 @@
   <div style="height:900px">Scroll target</div>
 </div>
 <ConfigProvider prefixCls={settings.prefixCls} {theme}>
-  <FloatButton.Group {open} trigger="hover" aria-label="Circle actions"
+  <FloatButtonGroup {open} trigger="hover" aria-label="Circle actions"
     classNames={{ list: 'motion-circle-list' }} styles={{ list: settings.listStyle }}>
     <FloatButton aria-label="Circle action" />
-  </FloatButton.Group>
-  <FloatButton.Group {open} shape="square" trigger="hover" aria-label="Square actions"
+  </FloatButtonGroup>
+  <FloatButtonGroup {open} shape="square" trigger="hover" aria-label="Square actions"
     classNames={{ list: 'motion-square-list' }}>
     <FloatButton aria-label="Square action" />
-  </FloatButton.Group>
-  <FloatButton.BackTop aria-label="Back to top" class="motion-back-top"
+  </FloatButtonGroup>
+  <FloatButtonBackTop aria-label="Back to top" class="motion-back-top"
     target={() => scroller ?? null} visibilityHeight={50} />
 </ConfigProvider>

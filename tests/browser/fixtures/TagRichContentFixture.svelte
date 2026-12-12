@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, Tag, enUS, type CheckableTagValue } from '@woodger/antd';
+  import {
+    ConfigProvider, Tag, enUS, CheckableTag, CheckableTagGroup, type CheckableTagValue
+  } from '@woodger/antd';
   import type { TagRichContentProfile } from '../tag/tag-rich-content-driver';
 
   let { profile }: { profile: TagRichContentProfile } = $props();
@@ -42,10 +44,10 @@
         children={['Build ', [tagLabel, null, false, 0]]} icon={['#', [tagGraphic, true, 0]]}
         onClose={handleClose} onClick={() => events.push(['click'])} />
     </ConfigProvider>
-    <Tag.CheckableTag id="tag-rich-checkable" {checked}
+    <CheckableTag id="tag-rich-checkable" {checked}
       children={['Task ', [checkLabel, false, 0]]} icon={profile.contextClose ? 0 : ['!', [checkIcon, 0]]}
       onChange={next => { checked = next; events.push(['checked', next]); }} />
-    <Tag.CheckableTagGroup id="tag-rich-group" multiple value={groupValue} {options}
+    <CheckableTagGroup id="tag-rich-group" multiple value={groupValue} {options}
       onChange={next => { groupValue = next; events.push(['group', next]); }} />
     <div>
       <Tag data-tag-edge="zero" {classNames} icon={0} children={0} />

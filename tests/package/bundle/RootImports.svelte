@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { Button, Checkbox, Col, ConfigProvider, Input, Row, Select } from '@woodger/antd';
+  import {
+    Button, Checkbox, Col, ConfigProvider, Input, Row, Select, InputPassword
+  } from '@woodger/antd';
 
   let { prefix = 'ant' }: { prefix?: string } = $props();
   let name = $state('Ada');
@@ -9,7 +11,7 @@
   <Row>
     <Col span={24} md={12}>
       <Input bind:value={name} />
-      <Input.Password placeholder="Password" />
+      <InputPassword placeholder="Password" />
       <Checkbox defaultChecked>Keep selection</Checkbox>
       <Select value="one" options={[{ value: 'one', label: 'First' }]} />
       <Button type="primary">Save</Button>

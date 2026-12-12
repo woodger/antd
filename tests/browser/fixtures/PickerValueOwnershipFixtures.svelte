@@ -1,7 +1,7 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
   import {
-    ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS,
+    ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS, RangePicker,
     type DatePickerMultipleProps, type DatePickerProps
   } from '@woodger/antd';
   import {
@@ -84,9 +84,9 @@
       {#if profile.standalone}
         <TimeRangePicker {...range} />
       {:else if picker === 'time'}
-        <DatePicker.RangePicker {...range} picker="time" />
+        <RangePicker {...range} picker="time" />
       {:else}
-        <DatePicker.RangePicker {...range} picker="date" {showTime} />
+        <RangePicker {...range} picker="date" {showTime} />
       {/if}
     {:else if profile.standalone}
       {#if selectsMultiple}

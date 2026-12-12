@@ -1,6 +1,9 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
-  import { ConfigProvider, DatePicker, Input, Mentions, TimePicker, enUS } from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, Input, Mentions, TimePicker, enUS, TextArea, InputPassword,
+    InputSearch, RangePicker, TimeRangePicker
+  } from '@woodger/antd';
   import type { InputContent } from '@woodger/antd';
   import type { AffixGroup } from '../input/input-affix-content-driver';
 
@@ -48,22 +51,22 @@
           onClear={() => record('input:clear')} />
       </section>
       <section data-affix-case="textarea">
-        <Input.TextArea defaultValue="Area draft" {allowClear} onClear={() => record('area:clear')} />
+        <TextArea defaultValue="Area draft" {allowClear} onClear={() => record('area:clear')} />
       </section>
       <section data-affix-case="mentions">
         <Mentions defaultValue="Mention draft" onClear={() => record('mentions:clear')} />
       </section>
       <section data-affix-case="password">
-        <Input.Password defaultValue="Password draft" {prefix} {suffix}
+        <InputPassword defaultValue="Password draft" {prefix} {suffix}
           iconRender={visible => adorn(visible ? 'Hide' : 'Show')}
           visibilityToggle={{ onVisibleChange: visible => record(`password:${visible}`) }} />
       </section>
       <section data-affix-case="search">
-        <Input.Search defaultValue="Search draft" {prefix}
+        <InputSearch defaultValue="Search draft" {prefix}
           onSearch={(value, _, info) => record(`search:${info?.source}:${value}`)} />
       </section>
       <section data-affix-case="search-button">
-        <Input.Search defaultValue="Button draft" enterButton={adorn('Submit')}
+        <InputSearch defaultValue="Button draft" enterButton={adorn('Submit')}
           onSearch={(value, _, info) => record(`search-button:${info?.source}:${value}`)} />
       </section>
     {:else}
@@ -74,7 +77,7 @@
           onChange={value => record(`date:${value?.format('YYYY-MM-DD')}`)} />
       </section>
       <section data-affix-case="range">
-        <DatePicker.RangePicker defaultValue={dates} {prefix} suffixIcon={suffix} {allowClear}
+        <RangePicker defaultValue={dates} {prefix} suffixIcon={suffix} {allowClear}
           separator={adorn('Local separator')} open={false} onClear={() => record('range:clear')} />
       </section>
       <section data-affix-case="time">
@@ -82,7 +85,7 @@
           onClear={() => record('time:clear')} />
       </section>
       <section data-affix-case="time-range">
-        <TimePicker.RangePicker defaultValue={dates} format="HH:mm" {prefix} open={false}
+        <TimeRangePicker defaultValue={dates} format="HH:mm" {prefix} open={false}
           onClear={() => record('time-range:clear')} />
       </section>
       <section data-affix-case="multiple">

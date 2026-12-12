@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    TreeSelect, ConfigProvider, enUS, type TreeSelectLabel, type TreeSelectNode,
+    TreeSelect, ConfigProvider, enUS, TreeSelectTreeNode, type TreeSelectLabel, type TreeSelectNode,
     type TreeSelectTreeNodeProps, type TreeSelectProps, type TreeSelectRef, type TreeEventNode
   } from '@woodger/antd';
   import { treeSelectNodeSpecs, type TreeSelectNodesSample } from './tree-select-nodes-cases';
@@ -102,7 +102,7 @@
 {#snippet unusedIcon()}<i data-unused-tree-icon>Unexpected icon callback</i>{/snippet}
 {#snippet declarations(nodes: typeof specs)}
   {#each nodes as spec (spec.value)}
-    <TreeSelect.TreeNode {...nodeProps(spec)}>{@render declarations(spec.children ?? [])}</TreeSelect.TreeNode>
+    <TreeSelectTreeNode {...nodeProps(spec)}>{@render declarations(spec.children ?? [])}</TreeSelectTreeNode>
   {/each}
 {/snippet}
 

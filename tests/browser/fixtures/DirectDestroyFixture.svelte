@@ -1,6 +1,9 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { AvatarGroup, ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText } from '@woodger/antd';
+  import {
+    AvatarGroup, ConfigProvider, Popconfirm, Popover, Slider, Tooltip, TypographyText,
+    TooltipUniqueProvider
+  } from '@woodger/antd';
   import {
     describeDirectDestroy, directDestroyMotionOptions, directDestroyOptions, reportNamedDestroyMotion,
     type DirectDestroyProfile
@@ -53,7 +56,7 @@
 
 <ConfigProvider theme={{ token: { motion: sample.motion } }}>
   <main style:padding="120px">
-    <Tooltip.UniqueProvider>
+    <TooltipUniqueProvider>
       {#if sample.family === 'popover'}
         <Popover {...options} title={label} content={editor} children={trigger} />
       {:else if sample.family === 'popconfirm'}
@@ -71,7 +74,7 @@
       {:else}
         <Tooltip {...options} title={payload} children={trigger} />
       {/if}
-    </Tooltip.UniqueProvider>
+    </TooltipUniqueProvider>
     <button type="button" id="direct-destroy-toggle" onclick={() => { open = !open; }}>Toggle</button>
     <button type="button" id="direct-destroy-dispose" onclick={dispose}>Dispose</button>
     <button type="button" id="direct-destroy-force" onclick={() => { force = true; }}>Force render</button>

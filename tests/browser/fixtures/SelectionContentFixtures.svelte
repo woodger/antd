@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    Checkbox, ConfigProvider, Radio, Switch, type CheckboxGroupOption, type RadioOption
+    Checkbox, ConfigProvider, Switch, CheckboxGroup, RadioGroup, type CheckboxGroupOption,
+    type RadioOption
   } from '@woodger/antd';
 
   let { direction }: { direction: 'ltr' | 'rtl'; } = $props();
@@ -33,9 +34,9 @@
 <ConfigProvider {direction}>
   <form id="probe-selection" onsubmit={event => event.preventDefault()}>
     <Checkbox id="single" children={phase ? ['Confirm ', [false, caption, ' ', 0]] : 0} />
-    <Checkbox.Group name="checks" options={checkboxOptions}
+    <CheckboxGroup name="checks" options={checkboxOptions}
       onChange={value => record(`checks:${value.join('|')}`)} />
-    <Radio.Group name="plan" defaultValue="base" optionType="button" options={radioOptions}
+    <RadioGroup name="plan" defaultValue="base" optionType="button" options={radioOptions}
       onChange={event => record(`plan:${event.target.value}`)} />
     <Switch id="status" aria-label="Notifications"
       checkedChildren={['On ', [caption, ' ', null, 0]]} unCheckedChildren={['Off ', [false, 0]]}

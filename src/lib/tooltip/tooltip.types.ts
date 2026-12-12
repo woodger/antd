@@ -105,7 +105,7 @@ export interface TooltipProps extends PopupMaskOptions, PopupTriggerEvents, Popu
   disabled?: boolean;
   /** Maintenances bind:open. */
   open?: boolean | undefined;
-  /** Participates in the nearest Tooltip.UniqueProvider. false leaves its own panel. */
+  /** Participates in the nearest TooltipUniqueProvider. false leaves its own panel. */
   unique?: boolean;
   /** @defaultValue false */
   defaultOpen?: boolean;
@@ -194,7 +194,7 @@ export interface SliderTooltipConfig
   mouseLeaveDelay?: TooltipProps['mouseLeaveDelay'];
   focusDelay?: TooltipProps['focusDelay'];
   blurDelay?: TooltipProps['blurDelay'];
-  /** Disables the participation of handle prompts in Tooltip.UniqueProvider. */
+  /** Disables the participation of handle prompts in TooltipUniqueProvider. */
   unique?: TooltipProps['unique'];
   /** Forwarded to each Slider tooltip. The hidden ID follows fresh. */
   id?: TooltipProps['id'];

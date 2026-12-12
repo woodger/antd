@@ -197,7 +197,7 @@ while its former container stays mounted.
 
 Configuration updates preserve popup DOM, input, selection, and focus.
 The ellipsis tooltip uses the nearest
-`Tooltip.UniqueProvider`. `ellipsis.tooltip.unique=false` keeps its own
+`TooltipUniqueProvider`. `ellipsis.tooltip.unique=false` keeps its own
 panel. Tooltip also defines the animation and lifecycle, the limits of
 `fresh` for opaque Snippets, and the behavior with CSS transforms and
 scroll containers. [Tooltip contract](tooltip.md#shared-tooltip-for-multiple-triggers)
@@ -231,7 +231,7 @@ The ellipsis Tooltip still opens according to text truncation. [Direct popup bod
 is released on close. [Direct popup disposal](tooltip.md#direct-popup-disposal)
 
 `ellipsis.tooltip.uniqueContainerClassName` and `uniqueContainerStyle`
-configure the background inside `Tooltip.UniqueProvider`.
+configure the background inside `TooltipUniqueProvider`.
 [Shared background overrides](tooltip.md#direct-shared-background-overrides)
 
 Upstream Ellipsis memoization overlooks prefix and semantic style changes.

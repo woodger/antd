@@ -1,5 +1,4 @@
 import CascaderRoot from './Cascader.svelte';
-import Panel from './CascaderPanel.svelte';
 import type { ComponentConstructorOptions } from 'svelte';
 import { CASCADER_SHOW_CHILD, CASCADER_SHOW_PARENT } from './cascader.engine';
 import type { CascaderOption, CascaderOptionData, CascaderProps } from './cascader.types';
@@ -23,11 +22,9 @@ interface NativeCascader {
 const Cascader: typeof CascaderRoot & NativeCascader & {
   SHOW_PARENT: typeof CASCADER_SHOW_PARENT;
   SHOW_CHILD: typeof CASCADER_SHOW_CHILD;
-  Panel: typeof Panel;
 } = Object.assign(CascaderRoot, {
   SHOW_PARENT: CASCADER_SHOW_PARENT,
-  SHOW_CHILD: CASCADER_SHOW_CHILD,
-  Panel
+  SHOW_CHILD: CASCADER_SHOW_CHILD
 } as const);
 type Cascader<
   OptionType extends CascaderOptionData = CascaderOption,

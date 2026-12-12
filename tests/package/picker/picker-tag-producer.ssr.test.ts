@@ -1,7 +1,7 @@
 import dayjs, { type Dayjs } from 'dayjs';
 import {
-  DatePicker, generatePicker, TimePicker, type DatePickerMultipleProps, type DatePickerTagContext,
-  type TimePickerMultipleProps
+  DatePicker, generatePicker, TimePicker, MonthPicker, DatePickerTimePicker,
+  type DatePickerMultipleProps, type DatePickerTagContext, type TimePickerMultipleProps
 } from '@woodger/antd';
 import { createRawSnippet, type Snippet } from 'svelte';
 import { render } from 'svelte/server';
@@ -29,9 +29,9 @@ function renderPicker(profile: typeof reference.profiles[number], tagRender: Pro
     multiple: true, defaultValue: values, disabled, format, maxTagCount: limit, tagRender
   } satisfies DatePickerMultipleProps;
   switch (id) {
-    case 'month': return render(DatePicker.MonthPicker<true>, { props });
+    case 'month': return render(MonthPicker<true>, { props });
     case 'root-time': return render(DatePicker<true>, { props: { ...props, picker: 'time' } });
-    case 'child-time': return render(DatePicker.TimePicker<true>, { props });
+    case 'child-time': return render(DatePickerTimePicker<true>, { props });
     case 'time': return render(TimePicker<true>, { props });
     default: return render(DatePicker<true>, { props });
   }

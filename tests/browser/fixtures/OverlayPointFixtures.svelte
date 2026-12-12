@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, Popconfirm, Popover, Tooltip, TypographyText,
+    ConfigProvider, Popconfirm, Popover, Tooltip, TypographyText, TooltipUniqueProvider,
     type PopoverRef, type TooltipRef, type TooltipTrigger
   } from '@woodger/antd';
   import reference from './ant-design-overlay-point-reference.json';
@@ -127,7 +127,7 @@
   <output data-testid="point-events" hidden>{JSON.stringify(events)}</output>
   {#key selected}
     <ConfigProvider theme={{ token: { motion: false } }}>
-      {#if sample.shared}<Tooltip.UniqueProvider>{@render surface()}</Tooltip.UniqueProvider>
+      {#if sample.shared}<TooltipUniqueProvider>{@render surface()}</TooltipUniqueProvider>
       {:else}{@render surface()}{/if}
     </ConfigProvider>
   {/key}

@@ -1,6 +1,8 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
-  import { createForm, Form, FormItem, Input, type FormProviderProps } from '@woodger/antd';
+  import {
+    createForm, Form, FormItem, Input, FormProvider, type FormProviderProps
+  } from '@woodger/antd';
 
   const search = new URLSearchParams(window.location.search);
   const event = search.get('event') === 'finish' ? 'finish' : 'change';
@@ -66,8 +68,8 @@
 </script>
 
 <section id="form-provider-events-fixture">
-  <Form.Provider {...outer}>
-    <Form.Provider {...inner}>
+  <FormProvider {...outer}>
+    <FormProvider {...inner}>
       <Form {name} {form} {...callbacks}>
         <FormItem name="value">
           <Input
@@ -78,10 +80,10 @@
         </FormItem>
         <button type="submit">Submit</button>
       </Form>
-    </Form.Provider>
+    </FormProvider>
     {#if revision === 0}
       <Form name="peer"><p>Peer form</p></Form>
     {/if}
-  </Form.Provider>
+  </FormProvider>
   <pre id="form-provider-events">{JSON.stringify(events)}</pre>
 </section>

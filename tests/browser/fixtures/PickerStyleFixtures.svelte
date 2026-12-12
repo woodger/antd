@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, DatePicker, RangePicker, TimePicker, TimeRangePicker } from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, RangePicker, TimePicker, TimeRangePicker, DatePickerTimePicker
+  } from '@woodger/antd';
   import dayjs from 'dayjs';
   import reference from './ant-design-picker-style-reference.json' with { type: 'json' };
 
@@ -50,7 +52,7 @@
     {:else if owner === 'time-range'}
       <TimeRangePicker {...common} defaultValue={range} format="HH:mm" />
     {:else if owner === 'generated-time'}
-      <DatePicker.TimePicker {...common} defaultValue={start} format="HH:mm" />
+      <DatePickerTimePicker {...common} defaultValue={start} format="HH:mm" />
     {:else if owner === 'date-clock'}
       <DatePicker {...common} picker="time" defaultValue={start} format="HH:mm" />
     {:else}

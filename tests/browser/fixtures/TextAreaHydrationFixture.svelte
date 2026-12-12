@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Input, type TextAreaChangeEvent, type TextAreaProps } from '@woodger/antd';
+  import { TextArea, type TextAreaChangeEvent, type TextAreaProps } from '@woodger/antd';
 
   let { initial, bound, counted, nativeReset }: {
     initial: string;
@@ -28,10 +28,10 @@
 
 <form>
   {#if bound}
-    <Input.TextArea {...editorProps} bind:value />
+    <TextArea {...editorProps} bind:value />
     <output id="hydration-model">{value}</output>
   {:else}
-    <Input.TextArea {...editorProps} defaultValue={initial} />
+    <TextArea {...editorProps} defaultValue={initial} />
   {/if}
   <output id="hydration-events">{JSON.stringify(events)}</output>
 </form>

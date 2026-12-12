@@ -1,7 +1,8 @@
 <script lang="ts">
   import { createRawSnippet } from 'svelte';
   import {
-    ConfigProvider, enUS, Table, type TableColumn, type TablePanelRender, type TableSummaryContentConfig
+    ConfigProvider, enUS, Table, TableSummaryRow, TableSummaryCell, type TableColumn,
+    type TablePanelRender, type TableSummaryContentConfig
   } from '@woodger/antd';
   import {
     tablePanelProducerPageSizes, tablePanelProducerRows, type TablePanelProducerProfile,
@@ -59,9 +60,9 @@
 
 {#snippet titleLabel()}<strong>Page</strong>{/snippet}
 {#snippet editor()}
-  <Table.Summary.Row>
-    <Table.Summary.Cell index={0} colSpan={2}><input aria-label="Summary draft" /></Table.Summary.Cell>
-  </Table.Summary.Row>
+  <TableSummaryRow>
+    <TableSummaryCell index={0} colSpan={2}><input aria-label="Summary draft" /></TableSummaryCell>
+  </TableSummaryRow>
 {/snippet}
 
 <section id="table-panel-render-producer" style:width="560px">

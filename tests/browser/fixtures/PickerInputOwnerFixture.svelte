@@ -114,7 +114,7 @@
       <RangePicker {...common} id={rangeId} value={dates}
         allowEmpty={profile.allowEmpty} showTime={profile.kind === 'datetime-range'} />
     {:else if profile.kind === 'clock-range'}
-      <DatePicker.RangePicker {...common} id={rangeId} picker="time" value={dates} />
+      <RangePicker {...common} id={rangeId} picker="time" value={dates} />
     {:else if profile.kind === 'time-range'}
       <TimeRangePicker {...common} id={rangeId} value={dates} allowEmpty={profile.allowEmpty} />
     {:else if profile.kind === 'time'}

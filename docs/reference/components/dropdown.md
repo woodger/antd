@@ -346,7 +346,7 @@ retain their draft and focus across the update.
 A `Menu` added through `popupRender` uses the Dropdown
 prefix and `ConfigProvider.menu` settings. Dropdown's item slots
 apply to the built-in menu. Panel controls receive the
-`Form.Item` status and icon and keep their own values and field
+`FormItem` status and icon and keep their own values and field
 names.
 
 With custom content, a click leaves focus on the trigger when

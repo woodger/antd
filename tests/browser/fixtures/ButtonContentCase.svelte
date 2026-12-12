@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    Button, ConfigProvider, FloatButton, Popconfirm, type ButtonContent, type ButtonLoading
+    Button, ConfigProvider, FloatButton, Popconfirm, FloatButtonGroup, FloatButtonBackTop,
+    type ButtonContent, type ButtonLoading
   } from '@woodger/antd';
   import type { ButtonContentProfile } from './button-content.types';
 
@@ -99,12 +100,12 @@
         badge={sample.badge ? { count: 3 } : undefined}
         tooltip={sample.tooltip ? ['Hint ', [0, ' ', emphasis]] : undefined} />
     {:else if sample.family === 'float-group'}
-      <FloatButton.Group trigger="click" open closeIcon={[icon, [0]]}
+      <FloatButtonGroup trigger="click" open closeIcon={[icon, [0]]}
         classNames={{ trigger: 'array-group-trigger' }}>
         <FloatButton content="Other" />
-      </FloatButton.Group>
+      </FloatButtonGroup>
     {:else if sample.family === 'float-back-top'}
-      <FloatButton.BackTop id="array-action" target={() => scroll ?? null} visibilityHeight={20} />
+      <FloatButtonBackTop id="array-action" target={() => scroll ?? null} visibilityHeight={20} />
     {:else}
       <Popconfirm title="Review changes" icon={[icon, sample.variant === 'state' ? phase : [0]]}
         okText={label} cancelText={['Back ', [phase, ' ', emphasis]]}

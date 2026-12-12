@@ -19,7 +19,7 @@ export interface PopupSurfaceOverrides {
   popupClassName?: string | undefined;
   /** Replaces the composed root styles when supplied, including an empty value. */
   popupStyle?: CSSStyle | undefined;
-  /** Replaces the authored classes on the background in Tooltip.UniqueProvider. */
+  /** Replaces the authored classes on the background in TooltipUniqueProvider. */
   uniqueContainerClassName?: string | undefined;
   /** Replaces author styles on the shared background above measured size and phase styles. */
   uniqueContainerStyle?: CSSStyle | undefined;

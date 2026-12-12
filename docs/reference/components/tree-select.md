@@ -34,18 +34,22 @@ references are preserved. `loadData` gets the same custom fields
 with computed key and state as in Tree. A custom `props` field stays
 intact without the deprecated React wrapper.
 
-`TreeSelect.TreeNode` declares nodes in a nested `children` Snippet.
-It is also exported as `TreeSelectTreeNode`, with props type
+`TreeSelectTreeNode` declares nodes in a nested `children` Snippet.
+Its props type is
 `TreeSelectTreeNodeProps`. `TreeSelectNode` describes a data record.
 `treeData` takes precedence over declarations, including an empty
 array. Simple mode applies to `treeData`. Both forms of node
 accept CSS text or a CSS object in `style`.
 
 ```svelte
+<script lang="ts">
+  import { TreeSelect, TreeSelectTreeNode } from '@woodger/antd';
+</script>
+
 <TreeSelect defaultValue={0} treeDefaultExpandAll treeIcon>
-  <TreeSelect.TreeNode value="docs" title="Documents">
-    <TreeSelect.TreeNode value={0} title="Introduction" icon="📄" />
-  </TreeSelect.TreeNode>
+  <TreeSelectTreeNode value="docs" title="Documents">
+    <TreeSelectTreeNode value={0} title="Introduction" icon="📄" />
+  </TreeSelectTreeNode>
 </TreeSelect>
 ```
 
@@ -398,7 +402,7 @@ on the server. A new result takes effect when the popup opens again.
 Nested fields can receive focus. Clicking the background of authored
 content keeps the panel and query. In multiple mode,
 moving focus into a control inside the popup clears uncontrolled search.
-The panel boundary clears outer FormItem binding and status and Space.Compact context.
+The panel boundary clears outer FormItem binding and status and SpaceCompact context.
 Content mounts on first open and retains state between openings.
 Escape also closes the panel with a replaced or empty menu. With
 initial `open` or `defaultOpen`, Svelte renders a hidden panel in SSR
@@ -407,7 +411,7 @@ and moves that same DOM to `getPopupContainer` at hydration.
 The comparisons cover slot order, precedence, callbacks, and
 lifecycle in 29 UMD scenarios and 29 server renders. React 6.6.8
 keeps an empty panel open after Escape and creates the open panel
-DOM on the client. The separate Form.Item feedback icon remains
+DOM on the client. The separate FormItem feedback icon remains
 part of the Form port. [UMD reference](../../../tests/browser/fixtures/ant-design-tree-select-surface-reference.json) · [Upstream SSR](../../../tests/browser/fixtures/ant-design-tree-select-surface-ssr-reference.json)
 · [Browser tests](../../../tests/browser/tree-select/tree-select-surface.spec.ts) · [SSR tests](../../../tests/package/tree-select/tree-select-surface.ssr.test.ts) ·
 [Hydration](../../../tests/browser/tree-select/tree-select-surface-hydration.spec.ts) ·

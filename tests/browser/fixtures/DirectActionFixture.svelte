@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
     AvatarGroup, ConfigProvider, FloatButton, Form, FormItem, Menu, Popconfirm, Popover, Rate,
-    Slider, Table, Tooltip, TypographyText, type TableColumn
+    Slider, Table, Tooltip, TypographyText, TooltipUniqueProvider, type TableColumn
   } from '@woodger/antd';
   import { directActionOptions, type DirectActionProfile } from '../popup/direct-action-driver';
 
@@ -62,7 +62,7 @@
     {:else if family === 'table'}
       <Table dataSource={rows} {columns} showSorterTooltip={tooltip} pagination={false} />
     {:else if profile === 'tooltip-shared'}
-      <Tooltip.UniqueProvider><Tooltip {...tooltip} children={button} /></Tooltip.UniqueProvider>
+      <TooltipUniqueProvider><Tooltip {...tooltip} children={button} /></TooltipUniqueProvider>
     {:else}
       <Tooltip {...tooltip} children={button} />
     {/if}

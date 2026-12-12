@@ -31,7 +31,7 @@ or leave an eligible tooltip empty. The direct value `title={0}` takes
 precedence over an `overlay` function.
 [React measurements](../../../tests/reference/ant-design-overlay-producer-reference.json)
 
-The trigger keeps its `FormItem` and `Space.Compact` context. Fields
+The trigger keeps its `FormItem` and `SpaceCompact` context. Fields
 inside the popup use their own native associations and validation
 styles. They inherit the owner's Form size and variant. This also
 applies to the shared panel when its provider is outside the Form.
@@ -346,10 +346,14 @@ to an already open shared popup.
 ## Shared tooltip for multiple triggers
 
 ```svelte
-<Tooltip.UniqueProvider>
+<script lang="ts">
+  import { Tooltip, TooltipUniqueProvider } from '@woodger/antd';
+</script>
+
+<TooltipUniqueProvider>
   <Tooltip title="Copy link"><button type="button">Copy</button></Tooltip>
   <Tooltip title="Open in a new window"><button type="button">Open</button></Tooltip>
-</Tooltip.UniqueProvider>
+</TooltipUniqueProvider>
 ```
 
 `<ConfigProvider tooltip={{ unique: true }}>` also creates a group.
@@ -527,7 +531,7 @@ Strings, numbers, and rich Snippets are supported. Use the
 provider for a shared panel. `autoAdjustOverflow` also accepts
 `{ adjustX?: 0 | 1, adjustY?: 0 | 1 }`. Numeric 0 still allows
 flipping, as in rc-trigger. Boolean `false` disables both
-adjustments. [Tooltip.UniqueProvider](#shared-tooltip-for-multiple-triggers)
+adjustments. [TooltipUniqueProvider](#shared-tooltip-for-multiple-triggers)
 
 ```svelte
 <Tooltip title="Tooltip" placement="topLeft"
@@ -560,7 +564,7 @@ into the native top layer. The chosen alignment keeps its existing gap,
 flip rules, and `align` settings. Scrolling and changing a transform update
 position while retaining the open content, draft, and focus.
 
-The shared Tooltip.UniqueProvider surface continues to use the provider's
+The shared TooltipUniqueProvider surface continues to use the provider's
 portal. The comparisons use separate popups, including the pointer anchor
 and authored `position: fixed`. [React measurements](../../../tests/reference/ant-design-overlay-portal-geometry-reference.json) · [Browser comparison](../../../tests/browser/popup/overlay-portal-geometry.spec.ts)
 
@@ -581,7 +585,7 @@ trigger as well.
 Click and context-menu close actions request closure on viewport resize or
 scroll in an ancestor of the trigger or the current popup container. Set
 `hideAction={[]}` to keep the popup open and let another context-menu event
-move it in place. A popup shared by `Tooltip.UniqueProvider` tracks the
+move it in place. A popup shared by `TooltipUniqueProvider` tracks the
 trigger element. This option also reaches Typography ellipsis and the
 Form label tooltip. [Ant Design 6.6.8 observations](../../../tests/browser/fixtures/ant-design-overlay-point-reference.json)
 
@@ -609,7 +613,7 @@ An explicit `undefined` uses the preset's alignment. Omit the direct
 options to use `placement` and `align` again. The placement class
 follows the final alignment, including overflow flips.
 
-A standalone popup responds to changes while open. `Tooltip.UniqueProvider`
+A standalone popup responds to changes while open. `TooltipUniqueProvider`
 captures the direct options and placement table when the shared panel
 acquires its owner. [React comparison](../../../tests/browser/fixtures/ant-design-direct-placement-reference.json) ·
 [Browser and hydration checks](../../../tests/browser/popup/direct-placement.spec.ts)
@@ -642,7 +646,7 @@ The same sizing rules apply to standalone Tooltip, Popover, and Popconfirm
 panels opened through other components. They include `FormItem.tooltip`,
 `Segmented.options[].tooltip`, `Rate.tooltips`, `FloatButton.tooltip`,
 the collapsed Menu's `tooltip`, and Table's `showSorterTooltip`.
-The shared panel from `Tooltip.UniqueProvider` takes its size from its own
+The shared panel from `TooltipUniqueProvider` takes its size from its own
 styles and content. Dropdown and Tabs More control trigger-width matching through
 `minOverlayWidthMatchTrigger`.
 [React comparison](../../../tests/browser/fixtures/ant-design-popup-stretch-reference.json) ·
@@ -657,7 +661,7 @@ The semantic container and arrow slots retain their own classes and styles.
 An explicit `undefined` or empty value clears the corresponding root layer.
 Omitting the option restores the normal semantic composition.
 
-Standalone panels apply updates while open. `Tooltip.UniqueProvider`
+Standalone panels apply updates while open. `TooltipUniqueProvider`
 reads the direct overrides when it opens the panel for an owner and keeps
 them for that opening. Replacing the root class in React 6.6.8 also removes
 the CSS scope that hides the closed panel. Svelte keeps the closed panel
@@ -688,7 +692,7 @@ In React 6.6.8, replacing the body can leave the trigger's
 ### Direct shared background overrides
 
 `uniqueContainerClassName` replaces the composed classes on the background
-in `Tooltip.UniqueProvider`. The background keeps its base, placement, and
+in `TooltipUniqueProvider`. The background keeps its base, placement, and
 motion classes. `uniqueContainerStyle` replaces the authored background
 styles from the container slot. The content keeps its own classes and styles.
 The options take effect when the open panel acquires an owner.
@@ -714,7 +718,7 @@ and enter preparation. `onLeavePrepare` receives the popup node. Returning
 that node.
 
 The direct `onVisibleChanged` callback runs before `afterOpenChange`. Under
-`Tooltip.UniqueProvider`, the background runs its own phases and preparation
+`TooltipUniqueProvider`, the background runs its own phases and preparation
 hooks, and the foreground calls `onVisibleChanged` once. The group's background
 is inside the native popover, so a transform or opacity on the foreground
 root affects the background as well. Theme motion and reduced motion still
@@ -738,7 +742,7 @@ and its completion callbacks. The next opening renders the current content
 and starts a new appear phase. The native popup keeps its ID and root ref.
 
 `forceRender` keeps the body mounted while closed. With `autoDestroy: true`,
-turning off `forceRender` while closed releases it. In `Tooltip.UniqueProvider`,
+turning off `forceRender` while closed releases it. In `TooltipUniqueProvider`,
 the group owns the shared panel's lifetime.
 [React comparison](../../../tests/browser/fixtures/ant-design-direct-destroy-reference.json) ·
 [Browser and hydration checks](../../../tests/browser/popup/direct-destroy.spec.ts) ·

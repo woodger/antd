@@ -1,6 +1,6 @@
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import { Tree } from '@woodger/antd';
+import { Tree, DirectoryTree } from '@woodger/antd';
 import TreeFixtures from '../../browser/fixtures/TreeFixtures.svelte';
 
 describe('Tree SSR', () => {
@@ -92,7 +92,7 @@ describe('Tree SSR', () => {
       onMouseDown: notify, onContextMenu: notify
     };
 
-    for (const Component of [Tree, Tree.DirectoryTree]) {
+    for (const Component of [Tree, DirectoryTree]) {
       const body = render(Component, { props }).body;
       const surface = body.match(/<div\b[^>]*role="tree"[^>]*>/)?.[0];
 

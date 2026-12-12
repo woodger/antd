@@ -91,7 +91,7 @@
   {#if mounted}
     {#if kind === 'range' || kind === 'clock-range'}
       {#if kind === 'clock-range'}
-        <DatePicker.RangePicker {...common} id={rangeId} picker="time" value={dates} />
+        <RangePicker {...common} id={rangeId} picker="time" value={dates} />
       {:else}
         <RangePicker {...common} id={rangeId} value={dates} />
       {/if}

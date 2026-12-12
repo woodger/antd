@@ -1,6 +1,6 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
-  import { ConfigProvider, Image, enUS } from '@woodger/antd';
+  import { ConfigProvider, Image, enUS, ImagePreviewGroup } from '@woodger/antd';
   import { imageOne, imageTwo } from './image-data';
 
   type PreviewEvent =
@@ -47,11 +47,11 @@
       {@const listeners = createListeners(revision)}
       {@const preview = { open, onOpenChange: listeners.open }}
       {#if group}
-        <Image.PreviewGroup {preview}>
+        <ImagePreviewGroup {preview}>
           <Image src={imageOne} alt="First photo" width={96} height={64} />
           <Image src={imageTwo} alt="Second photo" width={96} height={64}
             onClick={listeners.click} />
-        </Image.PreviewGroup>
+        </ImagePreviewGroup>
       {:else}
         <Image src={imageTwo} alt="Second photo" width={96} height={64}
           {preview} onClick={listeners.click} />

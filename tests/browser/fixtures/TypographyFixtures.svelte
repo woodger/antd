@@ -1,11 +1,8 @@
 <script lang="ts">
   import {
-    ConfigProvider,
-    Typography,
-    type TypographyContent,
-    type TypographyEditConfig,
-    type TypographyEllipsisConfig,
-    type TypographyType
+    ConfigProvider, Typography, TypographyText, TypographyTitle, TypographyLink,
+    TypographyParagraph, type TypographyContent, type TypographyEditConfig,
+    type TypographyEllipsisConfig, type TypographyType
   } from '@woodger/antd';
 
   let variant = $state('paragraph');
@@ -251,16 +248,16 @@
             <h2>Article heading</h2><p>Article body</p>
           </Typography>
         {:else if variant === 'text'}
-          <Typography.Text {...props} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
+          <TypographyText {...props} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
             bind:nativeElement={native} />
         {:else if variant === 'title'}
-          <Typography.Title {...props} {level} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
+          <TypographyTitle {...props} {level} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
             bind:nativeElement={native} />
         {:else if variant === 'link'}
-          <Typography.Link {...props} ellipsis={Boolean(clip)} href="#destination" target="_blank"
+          <TypographyLink {...props} ellipsis={Boolean(clip)} href="#destination" target="_blank"
             children={contentMode === 'snippet' || contentMode === 'rich' ? body : data} bind:nativeElement={native} />
         {:else}
-          <Typography.Paragraph {...props} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
+          <TypographyParagraph {...props} children={contentMode === 'snippet' || contentMode === 'rich' ? body : data}
             bind:nativeElement={native} />
         {/if}
       {/if}

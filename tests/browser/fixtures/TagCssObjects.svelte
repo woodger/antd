@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Tag } from '@woodger/antd';
+  import { ConfigProvider, Tag, CheckableTag, CheckableTagGroup } from '@woodger/antd';
   import source from './ant-design-tag-css-object-reference.json';
 
   const { settings } = source;
@@ -47,11 +47,11 @@
   <Tag class="probe-no-icon" classNames={{ content: 'probe-content' }} styles={styles.slots}>
     Plain tag
   </Tag>
-  <Tag.CheckableTag class="probe-checkable" {checked} style={styles.checkable}
+  <CheckableTag class="probe-checkable" {checked} style={styles.checkable}
     onChange={changeFavorite} onClick={() => events.push('checkable:click')}>
     Favorite
-  </Tag.CheckableTag>
-  <Tag.CheckableTagGroup classNames={groupClassNames} {options} defaultValue="a"
+  </CheckableTag>
+  <CheckableTagGroup classNames={groupClassNames} {options} defaultValue="a"
     styles={() => styles.group} style={styles.direct}
     onChange={value => events.push('group:' + value)} />
   <output id="probe-events">{JSON.stringify(events)}</output>

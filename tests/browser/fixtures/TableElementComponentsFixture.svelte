@@ -2,8 +2,8 @@
   // Marks the boundaries of the replaced elements, transmitting full-time attrs and ref.
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, Table, type TableColumn, type TableComponents,
-    type TableElementRenderInfo, type TableRef, type TableSummaryConfig
+    ConfigProvider, Table, TableSummary, TableSummaryRow, TableSummaryCell, type TableColumn,
+    type TableComponents, type TableElementRenderInfo, type TableRef, type TableSummaryConfig
   } from '@woodger/antd';
   import enUS from '@woodger/antd/locale/en_US';
   import source from './ant-design-table-element-components-reference.json';
@@ -113,11 +113,11 @@
 {/snippet}
 
 {#snippet summaryRows()}
-  <Table.Summary>
-    <Table.Summary.Row>
-      <Table.Summary.Cell index={0} colSpan={2}>Sum</Table.Summary.Cell>
-    </Table.Summary.Row>
-  </Table.Summary>
+  <TableSummary>
+    <TableSummaryRow>
+      <TableSummaryCell index={0} colSpan={2}>Sum</TableSummaryCell>
+    </TableSummaryRow>
+  </TableSummary>
 {/snippet}
 
 <section data-table-elements-fixture data-root-part={root?.dataset.antTablePart}>

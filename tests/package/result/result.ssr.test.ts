@@ -1,6 +1,6 @@
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import { Result } from '@woodger/antd';
+import { Result, ResultImage403, ResultImage404, ResultImage500 } from '@woodger/antd';
 import ResultSourceCase from '../../browser/fixtures/ResultSourceCase.svelte';
 
 describe('Result public package SSR', () => {
@@ -9,7 +9,10 @@ describe('Result public package SSR', () => {
     status => {
       const width = { '403': 251, '404': 252, '500': 254 }[status];
       const title = { '403': 'Unauthorized', '404': 'No Found', '500': 'Server Error' }[status];
-      const { body } = render(Result[`PRESENTED_IMAGE_${status}`]);
+      const image = { '403': ResultImage403, '404': ResultImage404, '500': ResultImage500 }[status];
+      const { body } = render(image);
+
+      expect(Result).not.toHaveProperty(`PRESENTED_IMAGE_${status}`);
 
       expect(body).toContain(`width="${width}" height="294"`);
       expect(body).toContain(`<title>${title}</title>`);

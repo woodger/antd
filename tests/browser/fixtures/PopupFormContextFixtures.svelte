@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { ConfigProvider, Form, Input, Popconfirm, Popover, Space, Tooltip } from '@woodger/antd';
+  import {
+    ConfigProvider, Form, Input, Popconfirm, Popover, Tooltip, FormItem, SpaceCompact,
+    TooltipUniqueProvider
+  } from '@woodger/antd';
   import reference from './ant-design-popup-form-context-reference.json' with { type: 'json' };
 
   let { profile }: { profile: string; } = $props();
@@ -27,9 +30,9 @@
 {/snippet}
 
 {#snippet field()}
-  <Form.Item name="probe-owner" htmlFor="probe-trigger" label="Owner"
+  <FormItem name="probe-owner" htmlFor="probe-trigger" label="Owner"
     validateStatus={status} {help} {rules} hasFeedback>
-    <Space.Compact {size}>
+    <SpaceCompact {size}>
       {#if kind === 'tooltip'}
         <Tooltip {...options} unique={shared} title={editor} children={trigger} />
       {:else if kind === 'popover'}
@@ -38,14 +41,14 @@
         <Popconfirm {...options} unique={shared} title="Confirm draft" description={editor}
           children={trigger} />
       {/if}
-    </Space.Compact>
-  </Form.Item>
+    </SpaceCompact>
+  </FormItem>
 {/snippet}
 
 {#snippet form()}
   <Form id="probe-form" size="large" variant="filled">
     {#if shared && !outside}
-      <Tooltip.UniqueProvider>{@render field()}</Tooltip.UniqueProvider>
+      <TooltipUniqueProvider>{@render field()}</TooltipUniqueProvider>
     {:else}
       {@render field()}
     {/if}
@@ -56,7 +59,7 @@
 <output id="probe-phase">{Number(updated)}</output>
 <ConfigProvider {theme}>
   {#if outside}
-    <Tooltip.UniqueProvider>{@render form()}</Tooltip.UniqueProvider>
+    <TooltipUniqueProvider>{@render form()}</TooltipUniqueProvider>
   {:else}
     {@render form()}
   {/if}

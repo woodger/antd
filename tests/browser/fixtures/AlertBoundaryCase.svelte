@@ -12,7 +12,7 @@
 </script>
 
 <script lang="ts">
-  import { Alert, ConfigProvider } from '@woodger/antd';
+  import { Alert, ConfigProvider, AlertErrorBoundary } from '@woodger/antd';
   import type { AlertConfig } from '@woodger/antd';
   import BrokenChild from './BrokenChild.svelte';
 
@@ -40,7 +40,7 @@
 {#snippet brokenDescription()}<BrokenChild />{/snippet}
 {#snippet content()}<BrokenChild fail={!sample.healthy && !sample.effect}
   effectFailure={sample.effect} />{/snippet}
-{#snippet boundary()}<Alert.ErrorBoundary {...boundaryProps} children={content} />{/snippet}
+{#snippet boundary()}<AlertErrorBoundary {...boundaryProps} children={content} />{/snippet}
 
 <ConfigProvider theme={{ cssVar: { key: 'boundary-source' },
   components: { Alert: sample.theme ? { fontSize: 17, fontSizeLG: 21 } : {} } }}
@@ -48,9 +48,9 @@
   <div data-boundary-frame style={'width:600px;'
     + 'max-width:100%'}>
     {#if mounted}
-      {#if nested}<Alert.ErrorBoundary title="Outer boundary" description="Outer fallback">
+      {#if nested}<AlertErrorBoundary title="Outer boundary" description="Outer fallback">
         {@render boundary()}
-      </Alert.ErrorBoundary>
+      </AlertErrorBoundary>
       {:else}{@render boundary()}{/if}
     {/if}
   </div>

@@ -1,11 +1,6 @@
 <script lang="ts">
   import {
-    Upload,
-    Button,
-    Form,
-    createForm,
-    type UploadFile,
-    type UploadChangeParam,
+    Upload, Button, Form, createForm, UploadDragger, type UploadFile, type UploadChangeParam,
     type UploadRequestOptions
   } from '@woodger/antd';
 
@@ -93,7 +88,7 @@
       <Button disabled={readonly || undefined}>Choose files</Button>
     </Upload>
   {/if}
-  <Upload.Dragger
+  <UploadDragger
     aria-label="Drop files"
     multiple
     accept=".txt"
@@ -105,7 +100,7 @@
     class="ant-upload-text"
   >Drop or select files</p><p
     class="ant-upload-hint"
-  >Text files</p></Upload.Dragger>
+  >Text files</p></UploadDragger>
   <Upload
     aria-label="Default upload"
     defaultFileList={[{ uid: 'initial', name: 'initial.txt', status: 'done' }]}

@@ -1,14 +1,10 @@
-// The default public family uses the Dayjs calendar.
+// Only the adapter factory needs to bind a family of pickers to a single calendar.
 import type { Dayjs } from 'dayjs';
-import { createPickerFamily, generatePicker } from './date-picker';
+import { createDatePickerComponent, generatePicker } from './date-picker';
 import { dayjsPickerDates } from './picker-date-operations.engine';
-import { parseTimeRangeInput } from './time-range-picker.engine';
 
-const DatePicker: ReturnType<typeof createPickerFamily<Dayjs>> & {
+const DatePicker: ReturnType<typeof createDatePickerComponent<Dayjs>> & {
   generatePicker: typeof generatePicker;
-} = Object.assign(
-  createPickerFamily(dayjsPickerDates, parseTimeRangeInput),
-  { generatePicker }
-);
+} = Object.assign(createDatePickerComponent(dayjsPickerDates), { generatePicker });
 
 export default DatePicker;

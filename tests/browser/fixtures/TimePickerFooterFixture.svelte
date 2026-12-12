@@ -1,6 +1,8 @@
 <script lang="ts">
   import dayjs from 'dayjs';
-  import { ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS } from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS, DatePickerTimePicker
+  } from '@woodger/antd';
   import type { DatePickerMode } from '@woodger/antd';
 
   let { kind }: { kind: string } = $props();
@@ -21,7 +23,7 @@
   {:else if kind === 'root-clock'}
     <DatePicker picker="time" {value} renderExtraFooter={footer} />
   {:else if kind === 'root-alias'}
-    <DatePicker.TimePicker {value} renderExtraFooter={footer} />
+    <DatePickerTimePicker {value} renderExtraFooter={footer} />
   {:else}
     <TimePicker {value} renderExtraFooter={footer} />
   {/if}

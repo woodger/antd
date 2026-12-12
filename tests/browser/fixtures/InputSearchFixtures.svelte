@@ -1,15 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider,
-    Input,
-    InputSearch,
-    Button,
-    SpaceCompact,
-    Form,
-    FormItem,
-    createForm,
-    type InputSearchButtonContext,
-    type InputVariant
+    ConfigProvider, InputSearch, Button, SpaceCompact, Form, FormItem, createForm,
+    type InputSearchButtonContext, type InputVariant
   } from '@woodger/antd';
 
   let value = $state('query');
@@ -141,7 +133,7 @@
     }}
   >
     <form onsubmit={event => event.preventDefault()} style="max-width:420px">
-      {#if mounted}<Input.Search
+      {#if mounted}<InputSearch
         aria-label="Search query"
         name="query"
         class="search-field"

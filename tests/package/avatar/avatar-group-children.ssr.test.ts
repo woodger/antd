@@ -1,9 +1,9 @@
-import { Avatar, type AvatarGroupProps, type RenderEmptyContent } from '@woodger/antd';
+import { AvatarGroup, type AvatarGroupProps, type RenderEmptyContent } from '@woodger/antd';
 import { render } from 'svelte/server';
 import { expect, expectTypeOf, it } from 'vitest';
 import Fixture from '../../browser/fixtures/AvatarGroupChildrenFixtures.svelte';
 
-it('renders authored Avatar.Group entries and the count in server markup', () => {
+it('renders authored AvatarGroup entries and the count in server markup', () => {
   expectTypeOf<readonly RenderEmptyContent[]>().toExtend<AvatarGroupProps['children']>();
 
   const { body } = render(Fixture, { props: { id: 'group-ltr' } });
@@ -15,7 +15,7 @@ it('renders authored Avatar.Group entries and the count in server markup', () =>
 });
 
 it('uses explicit items in preference to the authored content', () => {
-  const { body } = render(Avatar.Group, {
+  const { body } = render(AvatarGroup, {
     props: {
       items: [{ key: 'data', label: 'Data entry', text: 'DE' }],
       children: ['Authored entry', 0]

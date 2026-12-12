@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, TreeSelect, enUS, type TreeEventNode, type TreeSelectNodeIcon, type TreeSelectProps
+    ConfigProvider, TreeSelect, enUS, TreeSelectTreeNode, type TreeEventNode,
+    type TreeSelectNodeIcon, type TreeSelectProps
   } from '@woodger/antd';
 
   interface GraphicRow {
@@ -78,7 +79,7 @@
     return { key: value, value, title, caption, 'data-graphics-row': value, ...props };
   }
 
-  /** Supplies the same rows through treeData or TreeSelect.TreeNode. */
+  /** Supplies the same rows through treeData or TreeSelectTreeNode. */
   function rows(): GraphicRow[] {
     if (lazy) {
       return [node('wait', 'Wait', 'W', {
@@ -125,9 +126,9 @@
 
 {#snippet declarations(rows: readonly GraphicRow[])}
   {#each rows as { children, ...row } (row.key)}
-    <TreeSelect.TreeNode {...row}>
+    <TreeSelectTreeNode {...row}>
       {@render declarations(children ?? [])}
-    </TreeSelect.TreeNode>
+    </TreeSelectTreeNode>
   {/each}
 {/snippet}
 

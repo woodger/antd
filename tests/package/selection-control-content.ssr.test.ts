@@ -1,6 +1,7 @@
 import {
-  Checkbox, Radio, type CheckboxContent, type CheckboxGroupProps, type CheckboxProps,
-  type RadioContent, type RadioGroupProps, type RadioProps, type SwitchContent, type SwitchProps
+  Checkbox, Radio, CheckboxGroup, RadioGroup, type CheckboxContent, type CheckboxGroupProps,
+  type CheckboxProps, type RadioContent, type RadioGroupProps, type RadioProps, type SwitchContent,
+  type SwitchProps
 } from '@woodger/antd';
 import { createRawSnippet } from 'svelte';
 import { render } from 'svelte/server';
@@ -41,8 +42,8 @@ it('renders authored group children after empty options and retains nonempty opt
   const text = createRawSnippet(() => ({ render: () => '<strong>Group title</strong>' }));
   const children = [false, [text, ' ', 0]] as const;
 
-  const checkbox = render(Checkbox.Group, { props: { options: [], children } });
-  const radio = render(Radio.Group, { props: { options: ['Base'], children } });
+  const checkbox = render(CheckboxGroup, { props: { options: [], children } });
+  const radio = render(RadioGroup, { props: { options: ['Base'], children } });
 
   expect(checkbox.body.replace(/<!--.*?-->/g, '')).toContain('<strong>Group title</strong> 0');
   expect(radio.body).toContain('Base');

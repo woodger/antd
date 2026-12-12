@@ -88,7 +88,7 @@ export interface PopoverProps extends PopupMaskOptions, PopupTriggerEvents, Popu
   afterOpenChange?: TooltipProps['afterOpenChange'];
   /** Name CSSMotion; an empty string disables animation. By default zoom-big. */
   motion?: TooltipProps['motion'];
-  /** The explicit true uses a shared panel of the nearest Tooltip.UniqueProvider. @defaultValue false */
+  /** The explicit true uses a shared panel of the nearest TooltipUniqueProvider. @defaultValue false */
   unique?: TooltipProps['unique'];
   /** Removes title/content after afterOpenChange(false); shell native is saved. */
   destroyOnHidden?: boolean;

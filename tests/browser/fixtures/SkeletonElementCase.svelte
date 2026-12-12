@@ -32,8 +32,8 @@
     image: SkeletonImage, node: SkeletonNode
   };
   const compound = {
-    avatar: Skeleton.Avatar, button: Skeleton.Button, input: Skeleton.Input,
-    image: Skeleton.Image, node: Skeleton.Node
+    avatar: SkeletonAvatar, button: SkeletonButton, input: SkeletonInput,
+    image: SkeletonImage, node: SkeletonNode
   };
   let Widget = $derived((sample.named ? named : compound)[sample.kind] as Component<
     SkeletonElementSample['props'] & { children?: import('svelte').Snippet; }

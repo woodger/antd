@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { Button, ConfigProvider, Form, FormItem, Input, InputNumber } from '@woodger/antd';
+  import {
+    Button, ConfigProvider, Form, FormItem, Input, InputNumber, InputPassword, InputSearch, TextArea
+  } from '@woodger/antd';
   import {
     feedbackStatuses, formIconProfiles, formIconTheme
   } from '../config-provider/form-icon-prefix-driver';
@@ -16,14 +18,14 @@
 {#snippet authoredIcon()}<span class="authored-icon" aria-hidden="true">+</span>{/snippet}
 
 <main id="form-icon-prefix-fixture">
-  <section id="outside" data-form-icon-field><Input.Password /></section>
+  <section id="outside" data-form-icon-field><InputPassword /></section>
   <button id="rename-form-icons" type="button" data-icon-prefix={iconPrefix}
     onclick={() => { iconPrefix = 'moved'; }}>Rename icons</button>
   <ConfigProvider prefixCls={componentPrefix} iconPrefixCls={iconPrefix} {theme} {csp}>
-    <section id="password" data-form-icon-field><Input.Password defaultValue="secret" /></section>
-    <section id="search" data-form-icon-field data-form-icon-button><Input.Search /></section>
+    <section id="password" data-form-icon-field><InputPassword defaultValue="secret" /></section>
+    <section id="search" data-form-icon-field data-form-icon-button><InputSearch /></section>
     <section id="search-loading" data-form-icon-field data-form-icon-button>
-      <Input.Search enterButton loading />
+      <InputSearch enterButton loading />
     </section>
     <section id="stepper" data-form-icon-field><InputNumber defaultValue={2} /></section>
     <section id="spinner" data-form-icon-field><InputNumber mode="spinner" /></section>
@@ -34,7 +36,7 @@
     <section id="button-small" data-form-icon-field data-form-icon-button><Button loading size="small" /></section>
     <section id="button-large" data-form-icon-field data-form-icon-button><Button loading size="large" /></section>
     <section id="clear" data-form-icon-field><Input allowClear defaultValue="Clear me" /></section>
-    <section id="textarea-clear" data-form-icon-field><Input.TextArea allowClear defaultValue="Clear me" /></section>
+    <section id="textarea-clear" data-form-icon-field><TextArea allowClear defaultValue="Clear me" /></section>
     <Form layout="vertical">
       {#each feedbackStatuses as status (status)}
         <section id={`feedback-${status}`} data-form-icon-field>
@@ -53,19 +55,19 @@
       </section>
     </Form>
     <section id="authored" data-form-icon-field>
-      <Input.Password iconRender={() => authoredIcon} />
-      <Input.Search searchIcon={authoredIcon} />
+      <InputPassword iconRender={() => authoredIcon} />
+      <InputSearch searchIcon={authoredIcon} />
       <InputNumber controls={{ upIcon: authoredIcon }} />
       <Button loading={{ icon: authoredIcon }} />
     </section>
     <ConfigProvider iconPrefixCls="">
-      <section id="inherit" data-form-icon-field><Input.Password /></section>
+      <section id="inherit" data-form-icon-field><InputPassword /></section>
     </ConfigProvider>
     <ConfigProvider iconPrefixCls="local">
-      <section id="override" data-form-icon-field><Input.Password /></section>
+      <section id="override" data-form-icon-field><InputPassword /></section>
     </ConfigProvider>
     <ConfigProvider iconPrefixCls="anticon">
-      <section id="reset" data-form-icon-field><Input.Password /></section>
+      <section id="reset" data-form-icon-field><InputPassword /></section>
     </ConfigProvider>
   </ConfigProvider>
 </main>

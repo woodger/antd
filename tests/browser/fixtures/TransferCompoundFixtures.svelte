@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { Transfer, type TransferActionInfo, type TransferKey } from '@woodger/antd';
+  import {
+    TransferSearch, TransferList, TransferOperation, type TransferActionInfo, type TransferKey
+  } from '@woodger/antd';
 
   const rows = [
     { key: 0, title: 'Alpha' },
@@ -32,7 +34,7 @@
 
 <form id="transfer-compound-fixture">
   <div id="transfer-compound-search">
-    <Transfer.Search
+    <TransferSearch
       prefixCls="standalone-search"
       placeholder="Find text"
       value={controlled ? query : undefined}
@@ -47,7 +49,7 @@
       }}
     />
   </div>
-  <Transfer.List
+  <TransferList
     prefixCls="ant-transfer"
     direction="left"
     titleText="Records"
@@ -76,7 +78,7 @@
     }}
     onScroll={() => {}}
   />
-  <Transfer.Operation
+  <TransferOperation
     class="standalone-operation"
     style="margin-top:7px"
     actions={[

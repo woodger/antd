@@ -2,7 +2,7 @@
 
 ```svelte
 <script lang="ts">
-  import { ConfigProvider, Tag } from '@woodger/antd';
+  import { CheckableTag, ConfigProvider, Tag } from '@woodger/antd';
   let checked = $state(false);
 </script>
 
@@ -10,9 +10,9 @@
 <Tag closeIcon closeLabel="Remove required tag"
   onClose={event => event.preventDefault()}>Required tag</Tag>
 <Tag href="#tag-help" closable>Closable link</Tag>
-<Tag.CheckableTag {checked} onChange={value => { checked = value; }}>
+<CheckableTag {checked} onChange={value => { checked = value; }}>
   Show completed tasks
-</Tag.CheckableTag>
+</CheckableTag>
 
 <ConfigProvider tag={{ variant: 'outlined', style: 'letter-spacing:1px' }}>
   <Tag color="#2db7f5" styles={{ root: 'font-weight:600' }}>CSS color</Tag>
@@ -133,7 +133,7 @@ one. Hiding `closeIcon` also restores focus. Explicit focus chosen
 by the owner is preserved. Closing produces no additional
 announcement.
 
-Use `Tag.CheckableTag` or import `CheckableTag` directly. `children` and
+Use `CheckableTag` for a toggle button. `children` and
 `icon` accept the same composed content as Tag. A numeric `0` also renders
 in the CheckableTag icon. It uses a native `type=button` button with
 `aria-pressed`. It does not act as a form field. `checked` defaults
@@ -160,8 +160,8 @@ and `aria-pressed`. The owner manages selected filters, combining
 them, and integrating with Form and Table. There are no hidden
 FormData fields or automatic FormItem integration.
 
-Use `Tag.CheckableTagGroup` or import `CheckableTagGroup` directly. `TagType`
-describes the `Tag` component value with both members. `options` accepts
+Use `CheckableTagGroup` for a group of options. `TagType` describes
+the `Tag` component value. `options` accepts
 strings, numbers, or records with `value`, `label`, `className`, and `style`.
 Each `label` accepts text, numbers, snippets, or nested arrays. Values
 preserve type and must be unique stable keys. Without options, the group

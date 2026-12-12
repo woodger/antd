@@ -2,7 +2,8 @@ import type { Component, ComponentProps, createContext } from 'svelte';
 import { expectTypeOf } from 'vitest';
 import type {
   Breakpoint, Button, GetProp, GetProps, GetRef, Grid, GridBreakpoint, GridScreenMap, Input,
-  InputOTP, InputPassword, InputSearch, Select, Slider, SliderProps, TextArea, Tooltip, TooltipRef
+  InputOTP, InputPassword, InputSearch, Select, Slider, SliderProps, TextArea, Tooltip, TooltipRef,
+  InputSearchProps, TextAreaProps, InputPasswordProps, InputOTPProps
 } from '@woodger/antd';
 
 type Callback = (count: number) => 'done';
@@ -39,11 +40,12 @@ type ButtonElement = HTMLButtonElement | HTMLAnchorElement;
 
 expectTypeOf<GetRef<typeof Tooltip>>().toEqualTypeOf<TooltipRef>();
 expectTypeOf<GetRef<typeof Input>>().toEqualTypeOf<InputExports>();
+expectTypeOf<Extract<keyof typeof Input, 'OTP' | 'Password' | 'Search' | 'TextArea'>>().toBeNever();
 expectTypeOf<Input>().toEqualTypeOf<ReturnType<typeof Input>>();
-expectTypeOf<typeof Input.OTP>().toEqualTypeOf<typeof InputOTP>();
-expectTypeOf<typeof Input.Password>().toEqualTypeOf<typeof InputPassword>();
-expectTypeOf<typeof Input.Search>().toEqualTypeOf<typeof InputSearch>();
-expectTypeOf<typeof Input.TextArea>().toEqualTypeOf<typeof TextArea>();
+expectTypeOf<GetProps<typeof InputOTP>>().toEqualTypeOf<InputOTPProps>();
+expectTypeOf<GetProps<typeof InputPassword>>().toEqualTypeOf<InputPasswordProps>();
+expectTypeOf<GetProps<typeof InputSearch>>().toEqualTypeOf<InputSearchProps>();
+expectTypeOf<GetProps<typeof TextArea>>().toEqualTypeOf<TextAreaProps>();
 expectTypeOf<GetRef<typeof Button<'/settings'>>>().toEqualTypeOf<ButtonElement>();
 expectTypeOf<GetRef<typeof Tooltip | typeof Button<'/settings'>>>()
   .toEqualTypeOf<TooltipRef | ButtonElement>();

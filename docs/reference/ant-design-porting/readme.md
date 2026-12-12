@@ -83,7 +83,7 @@ with their Avatar and AvatarGroup export mappings. The same applies to
 Checkbox.Group, Radio.Group, Tag.CheckableTag, and Form.Item. The createForm,
 createMessage, and createNotification factories count toward the API and leave
 the component count unchanged. Default exports from *.component are Svelte
-component facades with static APIs and count like direct *.svelte exports.
+component facades and count like direct *.svelte exports.
 Theme API and useToken belong to ConfigProvider and add no Svelte component.
 
 The pinned 6.6.8 catalog has 73 entries, including Icon, Util, and deprecated
@@ -123,8 +123,9 @@ The `version` supporting export follows the installed package's manifest.
 
 The `compound-members` feature records selected properties of parent component
 exports. The reference retains the names observed in the published 6.6.8 browser
-bundle and maps them to named Svelte exports. Package tests check that both
-paths return the same component, helper, or constant.
+bundle and maps them to named Svelte exports. Package tests check that component
+variants are independent exports. Helpers and constants keep their owners, including
+`FormItem.useStatus` on the named form field.
 [Reference](../../../tests/reference/ant-design-compound-components-reference.json) ·
 [Package test](../../../tests/package/compound-components.test.ts)
 
@@ -185,7 +186,7 @@ These names from the 6.6.8 package entry point describe existing Svelte APIs.
 
 | Published name | Svelte contract |
 | --- | --- |
-| `ErrorBoundaryProps` | Props of `Alert.ErrorBoundary` and `AlertErrorBoundary` |
+| `ErrorBoundaryProps` | Props of `AlertErrorBoundary` |
 | `CascaderAutoProps`, `CascaderPanelAutoProps` | Configuration union discriminated by `multiple` for each component |
 | `CheckboxOptionType` | `CheckboxGroupOption` with a string, number, or boolean value |
 | `PlaceholderType` | The Image placeholder, including custom snippets and owner-supplied progress |
@@ -195,7 +196,7 @@ These names from the 6.6.8 package entry point describe existing Svelte APIs.
 | `MessageArgsProps`, `NotificationArgsProps` | Per-entry options for the `open` methods of `createMessage` and `createNotification` |
 | `ModalFuncProps`, `ModalLocale` | Static confirmation options and the complete set of labels used in the flattened Svelte locale |
 | `TableColumnProps` | Input definition for `Table.columns`, including inferred keys and grouped columns |
-| `TagType` | The `Tag` component with `Tag.CheckableTag` and `Tag.CheckableTagGroup` |
+| `TagType` | The `Tag` component value |
 | `TimelineItemProps` | Timeline item with the current `title`, `content`, `placement`, and `icon` fields |
 | `TreeNodeProps`, `TreeUseTreeConfig` | Tree callback payload and `createTree` options |
 | `DraggerProps` | Generic `UploadDraggerProps` |

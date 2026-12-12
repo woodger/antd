@@ -138,7 +138,7 @@
       <RangePicker {...common} id={rangeId} value={pair}
         showTime={profile.kind === 'datetime-range'} />
     {:else if profile.kind === 'clock-range'}
-      <DatePicker.RangePicker {...common} id={rangeId} picker="time" value={pair} />
+      <RangePicker {...common} id={rangeId} picker="time" value={pair} />
     {:else if profile.kind === 'time-range'}
       <TimeRangePicker {...common} id={rangeId} value={pair} />
     {:else if profile.kind === 'time'}

@@ -7,7 +7,7 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
   import {
-    ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS,
+    ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS, RangePicker,
     type DatePickerFormat, type DatePickerProps
   } from '@woodger/antd';
 
@@ -68,9 +68,9 @@
   <div id="format-fields">
     {#if profile.owner === 'range'}
       {#if picker === 'time'}
-        <DatePicker.RangePicker {...common} {id} {picker} value={pair} />
+        <RangePicker {...common} {id} {picker} value={pair} />
       {:else}
-        <DatePicker.RangePicker {...common} {id} {picker} value={pair}
+        <RangePicker {...common} {id} {picker} value={pair}
           showTime={profile.showTime} />
       {/if}
     {:else if profile.owner === 'time-range'}

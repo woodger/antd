@@ -72,7 +72,7 @@ selection, focus, and style precedence.
 
 ## SpaceCompact and SpaceAddon
 
-SpaceCompact corresponds to Space.Compact. It accepts the same `items` and
+SpaceCompact corresponds to React's Space.Compact. It accepts the same `items` and
 `children` and uses one div without item wrappers. Each flattened entry
 supplies its own context for first and last flags and size. Null, undefined,
 and booleans are removed. Empty strings and 0 count as positions, as in
@@ -85,7 +85,7 @@ Block sets width=100% and display=flex. Otherwise, it uses inline-flex.
 Orientation and vertical follow Space. Native attributes, class, rootClassName,
 style, and bind:nativeElement apply to the root. Compact supports Button, Input,
 Password, TextArea, Search, InputNumber, Select, AutoComplete, TreeSelect,
-Cascader, single and range date and time pickers, ColorPicker, and Space.Addon.
+Cascader, single and range date and time pickers, ColorPicker, and SpaceAddon.
 Horizontal joins use logical corners and overlap by lineWidth. Vertical joins
 support Button, as upstream does. Select keeps its outer container and the inner
 border inherits the radii. Keyed DOM and focus are preserved on reorder.
@@ -96,7 +96,7 @@ matching Compact.tsx 6.6.8. Context stays on popup triggers and resets inside
 Modal and Drawer and Tooltip, Popover, and Dropdown contents. Shared
 ConfigProvider and Form contexts are preserved.
 
-SpaceAddon corresponds to Space.Addon with a div around its authored content.
+SpaceAddon wraps its authored content in a div.
 Variant accepts outlined, filled, borderless, and underlined, defaulting to outlined.
 Addon uses its own `status`. `error` and `warning` change border, background,
 and text. `success` and `validating` add status classes, and `''` leaves

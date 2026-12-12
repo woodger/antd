@@ -52,7 +52,7 @@ Cascader(undefined, {
   defaultValue: ['west']
 });
 
-Cascader.Panel(undefined, {
+CascaderPanel(undefined, {
   options: regions,
   fieldNames: { value: 'code' },
   multiple: true,
@@ -104,7 +104,7 @@ Cascader(undefined, {
 expectTypeOf<CascaderPath>().toEqualTypeOf<readonly (string | number)[]>();
 expectTypeOf<CascaderOption['value']>().toEqualTypeOf<string | number | undefined>();
 expectTypeOf<CascaderProps<Region>['value']>().toEqualTypeOf<CascaderPath | undefined>();
-expectTypeOf<GetProps<typeof Cascader.Panel<Region, true>>>()
+expectTypeOf<GetProps<typeof CascaderPanel<Region, true>>>()
   .toEqualTypeOf<CascaderPanelProps<Region, true>>();
 expectTypeOf<GetProps<typeof Cascader<Region, true, 'code'>>>()
   .toEqualTypeOf<CascaderProps<Region, true, 'code'>>();
@@ -129,4 +129,4 @@ const multiple = {
 } satisfies CascaderPanelAutoProps<Region, 'code'>;
 
 Cascader(undefined, single);
-Cascader.Panel(undefined, multiple);
+CascaderPanel(undefined, multiple);

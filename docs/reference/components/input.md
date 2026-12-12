@@ -1,9 +1,8 @@
 # Input
 
 Input is a text field with a value binding, prefix, suffix, and clear control.
-`Input.Search`, `Input.TextArea`, `Input.Password`, and `Input.OTP` expose
-the same components as the named imports `InputSearch`, `TextArea`,
-`InputPassword`, and `InputOTP`.
+Import `InputSearch`, `TextArea`, `InputPassword`, and `InputOTP` by name
+from `@woodger/antd` when you need those variants.
 
 ```svelte
 <script lang="ts">
@@ -18,7 +17,7 @@ The string bind:value and defaultValue, onValueChange, native oninput, onchange,
 and onblur, attributes, and FormItem associations keep their contracts. External
 updates leave change callbacks untouched. DefaultValue is captured on creation.
 Removing a previously supplied `value` clears the editor, including in TextArea,
-Input.Password, and Input.Search.
+InputPassword, and InputSearch.
 [React measurements](../../../tests/reference/ant-design-input-value-release-reference.json)
 
 With an omitted value, the draft survives parent updates to props supplied
@@ -34,7 +33,7 @@ Password, Search, or TextArea clears its visual status class while keeping
 FormItem's error accessibility. OTP resolves an empty status from FormItem.
 [Pinned status comparison](../../../tests/browser/form/form-status.spec.ts)
 
-In a native form, Input and Input.Search use the current text as the browser's
+In a native form, Input and InputSearch use the current text as the browser's
 reset value. `form.reset()` keeps that text available to `FormData` in the same
 call. When a number input has focus, reset uses the last committed default.
 Blurring the number input records its displayed value for subsequent resets.
@@ -156,8 +155,7 @@ wrapper, value, refs, selection, focus, and FormData. TextArea keeps vertical
 resize, autoSize, and the existing semantic style precedence. Compare with the
 official UMD at `?fixture=input-prefix`. [Browser](../../../tests/browser/input/input-prefix.spec.ts) · [SSR](../../../tests/package/input/input-prefix.ssr.test.ts)
 
-Input.Password, Input.Search, and Input.OTP are available as InputPassword,
-InputSearch, and InputOTP. Local and shared prefixCls and component tokens apply
+Local and shared prefixCls and component tokens apply
 to all five exports. SpaceCompact and the variant prop cover the deprecated
 Group, addon, and bordered patterns.
 

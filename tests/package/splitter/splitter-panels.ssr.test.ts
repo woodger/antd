@@ -1,21 +1,21 @@
-import { Splitter } from '@woodger/antd';
+import { Splitter, SplitterPanel } from '@woodger/antd';
 import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
 import SplitterPanelFixtures from '../../browser/fixtures/SplitterPanelFixtures.svelte';
 import registry from '../../porting-registry';
 import reference from '../../reference/ant-design-splitter-panels-reference.json';
 
-it('exposes the pinned Panel member and renders a standalone declaration without panel content', () => {
+it('exports SplitterPanel and renders a standalone declaration without panel content', () => {
   expect(reference.source).toMatchObject({
     version: registry.upstream.version,
     revision: registry.upstream.revision,
     archiveSha256: registry.upstream.archiveSha256,
     bundle: 'package/dist/antd.min.js'
   });
-  expect(Object.hasOwn(Splitter, 'Panel')).toBe(true);
-  expect(typeof Splitter.Panel).toBe(reference.api.panel);
+  expect(Splitter).not.toHaveProperty('Panel');
+  expect(typeof SplitterPanel).toBe(reference.api.panel);
 
-  const { body } = render(Splitter.Panel, { props: { children: 'Standalone' } });
+  const { body } = render(SplitterPanel, { props: { children: 'Standalone' } });
 
   expect(body.replaceAll(/<!--[\s\S]*?-->/g, '')).toBe(reference.api.standalone);
 });

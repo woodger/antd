@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge, ConfigProvider, theme } from '@woodger/antd';
+  import { Badge, ConfigProvider, theme, BadgeRibbon } from '@woodger/antd';
   import type { BadgeRibbonProps } from '@woodger/antd';
   import type { BadgeRibbonCase } from './badge-ribbon-presets';
   import BadgeRibbonState from './BadgeRibbonState.svelte';
@@ -60,7 +60,7 @@
         + 'color:rgb(12,34,56);'
         + 'line-height:22px;'
         + '--ribbon-custom:#4682b4'}>
-      <Badge.Ribbon {text} {children} {placement} {color} bind:nativeElement
+      <BadgeRibbon {text} {children} {placement} {color} bind:nativeElement
         class={sample.class} style={sample.style} rootClassName={sample.rootClassName}
         prefixCls={sample.prefixCls}
         classNames={sample.functions ? classes : sample.classNames}

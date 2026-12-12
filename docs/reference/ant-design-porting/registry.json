@@ -400,13 +400,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/float-button/float-button.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/float-button/float-button.spec.ts"
           ],
-          "note": "BackTop is the current member of FloatButton in 6.6.8. Both members use the existing Svelte components."
+          "note": "FloatButtonBackTop and FloatButtonGroup are independent exports for the two React members."
         },
         {
           "id": "core-v1",
@@ -820,13 +820,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/typography/typography.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/typography/typography.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports TypographyText, TypographyTitle, TypographyParagraph, TypographyLink independently of Typography."
         },
         {
           "id": "core-v1",
@@ -2208,13 +2208,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/layout/layout.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/layout/layout.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports LayoutHeader, LayoutContent, LayoutFooter, LayoutSider independently of Layout."
         },
         {
           "id": "structure",
@@ -2825,13 +2825,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/space/space.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/space/space-compact.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports SpaceCompact, SpaceAddon independently of Space."
         },
         {
           "id": "layout",
@@ -3015,6 +3015,12 @@
           "local": [
             "Splitter"
           ]
+        },
+        {
+          "upstream": "Splitter.Panel",
+          "local": [
+            "SplitterPanel"
+          ]
         }
       ],
       "typeExports": [
@@ -3168,7 +3174,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/splitter/splitter.component.ts",
+            "src/lib/index.ts",
             "src/lib/splitter/SplitterRoot.svelte",
             "src/lib/splitter/SplitterPanelDeclaration.svelte",
             "src/lib/utils/declaration-order.svelte.ts",
@@ -8044,6 +8050,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/index.ts",
             "src/lib/cascader/cascader.component.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
@@ -8051,7 +8058,7 @@
             "tests/package/compound-component-types.types.ts",
             "tests/browser/cascader/cascader.spec.ts"
           ],
-          "note": "Panel and both strategy constants use the existing Svelte exports. Panel preserves the option and selection generics."
+          "note": "CascaderPanel preserves the option and selection generics. Cascader retains both strategy constants."
         },
         {
           "id": "z-index-context",
@@ -9029,13 +9036,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/checkbox/checkbox.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/checkbox/checkbox-group.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports CheckboxGroup independently of Checkbox."
         },
         {
           "id": "native-core",
@@ -9775,6 +9782,30 @@
           "local": [
             "generatePicker"
           ]
+        },
+        {
+          "upstream": "DatePicker.WeekPicker",
+          "local": [
+            "WeekPicker"
+          ]
+        },
+        {
+          "upstream": "DatePicker.MonthPicker",
+          "local": [
+            "MonthPicker"
+          ]
+        },
+        {
+          "upstream": "DatePicker.YearPicker",
+          "local": [
+            "YearPicker"
+          ]
+        },
+        {
+          "upstream": "DatePicker.TimePicker",
+          "local": [
+            "DatePickerTimePicker"
+          ]
         }
       ],
       "dependencies": [
@@ -9898,7 +9929,11 @@
         "tests/browser/fixtures/date-picker-preset-transitions-native-boundaries.json",
         "tests/package/picker/date-picker-preset-transitions-source.test.ts",
         "tests/package/picker/date-picker-preset-transitions-boundaries.test.ts",
-        "tests/package/picker/date-picker-preset-transitions.ssr.test.ts"
+        "tests/package/picker/date-picker-preset-transitions.ssr.test.ts",
+        "src/lib/picker/week-picker.component.ts",
+        "src/lib/picker/month-picker.component.ts",
+        "src/lib/picker/year-picker.component.ts",
+        "src/lib/picker/date-picker-time-picker.component.ts"
       ],
       "features": [
         {
@@ -11846,7 +11881,9 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/index.ts",
             "src/lib/form/form.component.ts",
+            "src/lib/form/form-item.component.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
@@ -11857,7 +11894,7 @@
             "tests/browser/form/form-watch.spec.ts",
             "tests/browser/form/form-use-status.spec.ts"
           ],
-          "note": "The member components keep their named exports. useFormInstance, useWatch and Item.useStatus use the documented Svelte context contracts."
+          "note": "FormItem, FormList, FormErrorList and FormProvider are separate components. Form.useFormInstance, Form.useWatch and FormItem.useStatus keep the Svelte context contracts."
         },
         {
           "id": "use-form",
@@ -13676,16 +13713,17 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/input/input.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/input.md",
             "tests/package/input/input-compound.test.ts",
             "tests/package/public-component-types.types.ts",
             "tests/browser/input/input-search.spec.ts",
             "tests/browser/input/textarea.spec.ts",
             "tests/browser/input/input-password.spec.ts",
-            "tests/browser/input/input-otp.spec.ts"
+            "tests/browser/input/input-otp.spec.ts",
+            "tests/package/bundle/consumer.test.ts"
           ],
-          "note": "Опубликованный Input в 6.6.8 объединяет четыре актуальных варианта. Свойства Svelte ссылаются на те же компоненты, что отдельные импорты, и сохраняют их props, bindings и методы. Input.Group исключён по deprecation в components/input/index.tsx."
+          "note": "InputSearch, TextArea, InputPassword and InputOTP are independent Svelte exports. The default Input does not retain those modules. Input.Group is deprecated upstream."
         },
         {
           "id": "core-v1",
@@ -15309,13 +15347,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/radio/radio.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/radio/radio-button.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports RadioGroup, RadioButton independently of Radio."
         },
         {
           "id": "native-core",
@@ -19056,6 +19094,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/index.ts",
             "src/lib/picker/time-picker.component.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
@@ -19063,7 +19102,7 @@
             "tests/package/compound-component-types.types.ts",
             "tests/browser/picker/time-range-picker.spec.ts"
           ],
-          "note": "RangePicker references TimeRangePicker with its existing props and bindings."
+          "note": "TimeRangePicker is a separate component with the time range props and bindings."
         },
         {
           "id": "z-index-context",
@@ -19994,6 +20033,24 @@
           "local": [
             "Transfer"
           ]
+        },
+        {
+          "upstream": "Transfer.List",
+          "local": [
+            "TransferList"
+          ]
+        },
+        {
+          "upstream": "Transfer.Search",
+          "local": [
+            "TransferSearch"
+          ]
+        },
+        {
+          "upstream": "Transfer.Operation",
+          "local": [
+            "TransferOperation"
+          ]
         }
       ],
       "typeExports": [
@@ -20236,7 +20293,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/transfer/transfer.component.ts",
+            "src/lib/index.ts",
             "src/lib/transfer/TransferList.svelte",
             "src/lib/transfer/TransferSearch.svelte",
             "src/lib/transfer/TransferOperation.svelte",
@@ -20246,7 +20303,7 @@
             "tests/browser/transfer/transfer-compound.spec.ts",
             "docs/reference/components/transfer.md"
           ],
-          "note": "Independent members reuse Transfer's list, search, and move controls. The 6.6.8 UMD reference covers member names, SSR state, controlled and uncontrolled search, clear focus, list filter and selection, disabled actions, RTL icons, and custom/move callback order. List and Operation accept CSS text and objects. Body and footer renderers receive resolved CSS text."
+          "note": "Independent components reuse Transfer's list, search, and move controls. The 6.6.8 UMD reference covers member names, SSR state, controlled and uncontrolled search, clear focus, list filter and selection, disabled actions, RTL icons, and custom/move callback order. List and Operation accept CSS text and objects. Body and footer renderers receive resolved CSS text."
         },
         {
           "id": "css-object-styles",
@@ -21473,7 +21530,7 @@
             "tests/package/tree-select/tree-select-nodes.ssr.test.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "TreeSelect.TreeNode и TreeSelectTreeNode собирают объявления до рендера поля, включая SSR. Скрытый контейнер и template markers учитывают порядок keyed each, добавление, удаление и обновление props. TreeData, включая [], имеет приоритет, simple mode применяется только к данным. Namespace сохраняет SHOW_ALL/SHOW_PARENT/SHOW_CHILD. Literal/array/Snippet icon/switcherIcon, className и Native class/style, data/aria props работают в данных и объявлениях. Renderers получают Native TreeEventNode<Data>, исходный payload и вычисленный isLeaf у switcher. Внутренний TreeSelect очищает active при mousemove над строкой, как rc-tree. Tree применяет исходный icon__customize. 23 неизменённых UMD6.6.8 сценария, 39 действий, 9 DOM-free SSR случаев, строгая гидратация и typed generic declarations проверяют API. Два raw наблюдения сохраняют отличия представления title и повторную загрузку. В Source6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d раскрытие пустого узла вызывает loadData дважды и публикует два onTreeLoad после одного Promise. Native сохраняет один pending Promise и callback. React literal title сохраняет текст на момент callback, реактивный Svelte snippet читает текущий контекст. Source counterpart использует React Context consumer. TreeIcon, включая truthy function, служит флагом отображения, global renderer из него не вызывается в Ant wrapper. Deprecated Tree.TreeNode composition к этому актуальному API не относится."
+          "note": "TreeSelectTreeNode собирает объявления до рендера поля, включая SSR. Скрытый контейнер и template markers учитывают порядок keyed each, добавление, удаление и обновление props. TreeData, включая [], имеет приоритет, simple mode применяется только к данным. Namespace сохраняет SHOW_ALL/SHOW_PARENT/SHOW_CHILD. Literal/array/Snippet icon/switcherIcon, className и Native class/style, data/aria props работают в данных и объявлениях. Renderers получают Native TreeEventNode<Data>, исходный payload и вычисленный isLeaf у switcher. Внутренний TreeSelect очищает active при mousemove над строкой, как rc-tree. Tree применяет исходный icon__customize. 23 неизменённых UMD6.6.8 сценария, 39 действий, 9 DOM-free SSR случаев, строгая гидратация и typed generic declarations проверяют API. Два raw наблюдения сохраняют отличия представления title и повторную загрузку. В Source6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d раскрытие пустого узла вызывает loadData дважды и публикует два onTreeLoad после одного Promise. Native сохраняет один pending Promise и callback. React literal title сохраняет текст на момент callback, реактивный Svelte snippet читает текущий контекст. Source counterpart использует React Context consumer. TreeIcon, включая truthy function, служит флагом отображения, global renderer из него не вызывается в Ant wrapper. Deprecated Tree.TreeNode composition к этому актуальному API не относится."
         },
         {
           "id": "computed-node-graphics",
@@ -22365,6 +22422,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/index.ts",
             "src/lib/upload/upload.component.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
@@ -23182,13 +23240,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/avatar/avatar.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/avatar/avatar-group.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports AvatarGroup independently of Avatar."
         },
         {
           "id": "images",
@@ -24019,13 +24077,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/badge/badge.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/badge/badge-ribbon.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports BadgeRibbon independently of Badge."
         },
         {
           "id": "core-v1",
@@ -24764,13 +24822,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/card/card.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/card/card.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports CardGrid, CardMeta independently of Card."
         },
         {
           "id": "structure",
@@ -25977,13 +26035,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/image/image.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/image/image-preview-group.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports ImagePreviewGroup independently of Image."
         },
         {
           "id": "z-index-context",
@@ -28364,13 +28422,13 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/statistic/statistic.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
             "tests/package/compound-components.test.ts",
             "tests/browser/statistic/statistic-timer.spec.ts"
           ],
-          "note": "The published 6.6.8 member names refer to the same Svelte values as the corresponding named imports."
+          "note": "The Svelte entry exports StatisticTimer independently of Statistic."
         },
         {
           "id": "number",
@@ -28570,6 +28628,36 @@
           "local": [
             "Table"
           ]
+        },
+        {
+          "upstream": "Table.Column",
+          "local": [
+            "TableColumn"
+          ]
+        },
+        {
+          "upstream": "Table.ColumnGroup",
+          "local": [
+            "TableColumnGroup"
+          ]
+        },
+        {
+          "upstream": "Table.Summary",
+          "local": [
+            "TableSummary"
+          ]
+        },
+        {
+          "upstream": "Table.Summary.Row",
+          "local": [
+            "TableSummaryRow"
+          ]
+        },
+        {
+          "upstream": "Table.Summary.Cell",
+          "local": [
+            "TableSummaryCell"
+          ]
         }
       ],
       "typeExports": [
@@ -28658,7 +28746,8 @@
         "tests/browser/table/table-prefix.spec.ts",
         "tests/package/table/table-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
-        "tools/ant-design-css-recipes.json"
+        "tools/ant-design-css-recipes.json",
+        "src/lib/table/table-column.component.ts"
       ],
       "features": [
         {
@@ -29875,7 +29964,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
-            "src/lib/tag/tag.component.ts",
+            "src/lib/index.ts",
             "docs/reference/components/tag.md",
             "tests/package/public-props-types.types.ts",
             "tests/package/tag/checkable-tag-api.ssr.test.ts",
@@ -29883,7 +29972,7 @@
             "tests/browser/tag/checkable-tag-api.spec.ts",
             "tests/browser/tag/tag-group.spec.ts"
           ],
-          "note": "Вложенные имена из Ant Design 6.6.8 ссылаются на те же Svelte-компоненты, что именованные импорты. TagType включает оба свойства с исходными сигнатурами Svelte, в том числе generic группы. Шаблоны со свойствами Tag проходят проверки SSR, DOM, событий и клавиатуры на данных закреплённого эталона."
+          "note": "CheckableTag and CheckableTagGroup are separate Svelte exports. TagType describes Tag. The group retains its value and multiple generics."
         },
         {
           "id": "core-v1",
@@ -30382,6 +30471,12 @@
           "local": [
             "Tooltip"
           ]
+        },
+        {
+          "upstream": "Tooltip.UniqueProvider",
+          "local": [
+            "TooltipUniqueProvider"
+          ]
         }
       ],
       "dependencies": [
@@ -30529,7 +30624,6 @@
         "tests/browser/fixtures/ant-design-overlay-motion-reference.json",
         "tests/browser/popup/overlay-motion.spec.ts",
         "tests/package/popup/overlay-motion.ssr.test.ts",
-        "src/lib/tooltip/tooltip.component.ts",
         "src/lib/tooltip/TooltipUniqueProvider.svelte",
         "src/lib/tooltip/TooltipUniquePopup.svelte",
         "src/lib/tooltip/TooltipUniqueContent.svelte",
@@ -31257,7 +31351,7 @@
             "tests/browser/fixtures/ant-design-popup-mount-host-capture.mjs",
             "tests/reference/ant-design-popup-mount-host-observation.json",
             "docs/reference/components/tooltip.md",
-            "src/lib/tooltip/tooltip.component.ts",
+            "src/lib/index.ts",
             "src/lib/tooltip/TooltipUniqueProvider.svelte",
             "src/lib/tooltip/TooltipUniquePopup.svelte",
             "src/lib/tooltip/TooltipUniqueContent.svelte",
@@ -31957,6 +32051,7 @@
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
+            "src/lib/index.ts",
             "src/lib/tree/tree.component.ts",
             "docs/reference/components/readme.md",
             "tests/reference/ant-design-compound-components-reference.json",
@@ -32673,6 +32768,12 @@
           "local": [
             "Alert"
           ]
+        },
+        {
+          "upstream": "Alert.ErrorBoundary",
+          "local": [
+            "AlertErrorBoundary"
+          ]
         }
       ],
       "typeExports": [
@@ -32806,14 +32907,14 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/alert/AlertErrorBoundary.svelte",
-            "src/lib/alert/alert.component.ts",
+            "src/lib/index.ts",
             "src/lib/alert/alert-error-boundary.types.ts",
             "tests/package/alert/alert-boundary.ssr.test.ts",
             "tests/browser/alert/alert-boundary.spec.ts",
             "tests/browser/alert/alert-boundary-hydration.spec.ts",
             "tests/browser/fixtures/ant-design-alert-boundary-reference.json"
           ],
-          "note": "Alert.ErrorBoundary — Svelte component с scalar/array/snippet children, title ?? Error.toString и description ?? stack внутри source pre. Healthy children без wrapper/id; failure остаётся при props/children updates до remount/key. Fallback находится вне собственной boundary, поэтому его ошибку ловит родитель. Onerror-only boundary сохраняет исходный SSR throw; реальная hydration сохраняет DOM/focus/selection и последующий recovery. 16 Source UMD-сценариев и отдельные SSR, retained-root и nesting probes фиксируют public API; обычный Alert API/namespace сохраняется."
+          "note": "AlertErrorBoundary — Svelte component с scalar/array/snippet children, title ?? Error.toString и description ?? stack внутри source pre. Healthy children без wrapper/id; failure остаётся при props/children updates до remount/key. Fallback находится вне собственной boundary, поэтому его ошибку ловит родитель. Onerror-only boundary сохраняет исходный SSR throw; реальная hydration сохраняет DOM/focus/selection и последующий recovery. 16 Source UMD-сценариев и отдельные SSR, retained-root и nesting probes фиксируют public API; обычный Alert API/namespace сохраняется."
         },
         {
           "id": "shared-config",
@@ -35947,6 +36048,24 @@
           "local": [
             "Result"
           ]
+        },
+        {
+          "upstream": "Result.PRESENTED_IMAGE_403",
+          "local": [
+            "ResultImage403"
+          ]
+        },
+        {
+          "upstream": "Result.PRESENTED_IMAGE_404",
+          "local": [
+            "ResultImage404"
+          ]
+        },
+        {
+          "upstream": "Result.PRESENTED_IMAGE_500",
+          "local": [
+            "ResultImage500"
+          ]
         }
       ],
       "dependencies": [
@@ -35969,7 +36088,7 @@
       "evidence": [
         "src/lib/result/Result.svelte",
         "src/lib/result/result.types.ts",
-        "src/lib/result/result.component.ts",
+        "src/lib/index.ts",
         "src/lib/result/result.ssr.test.ts",
         "tests/package/result/result.ssr.test.ts",
         "tests/browser/result/result.spec.ts",
@@ -35984,7 +36103,10 @@
         "integration:result",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "src/lib/result/ResultImage403.svelte",
+        "src/lib/result/ResultImage404.svelte",
+        "src/lib/result/ResultImage500.svelte"
       ],
       "features": [
         {
@@ -36007,7 +36129,7 @@
             "tests/package/result/result.ssr.test.ts",
             "tests/browser/fixtures/ant-design-result-reference.json"
           ],
-          "note": "Presence повторяет isReactRenderable 1.14.0: null/undefined/false/empty string исключаются; 0, true и массивы создают контейнер, boolean не печатается. Icon null/false скрывает обычный glyph; empty string/undefined выбирает default. PRESENTED_IMAGE_403/404/500 — Svelte components с исходными geometry/paint/title и без native ARIA/viewBox; внутренние иллюстрации Result сохраняют прежний decorative/viewBox contract. Эти static members не добавляют named exports в счётчик. Exception объединяет icon/image classes на одном wrapper, как source."
+          "note": "Presence повторяет isReactRenderable 1.14.0: null/undefined/false/empty string исключаются; 0, true и массивы создают контейнер, boolean не печатается. Icon null/false скрывает обычный glyph; empty string/undefined выбирает default. ResultImage403, ResultImage404 и ResultImage500 — Svelte components с исходными geometry/paint/title и без native ARIA/viewBox; внутренние иллюстрации Result сохраняют прежний decorative/viewBox contract. Эти static members не добавляют named exports в счётчик. Exception объединяет icon/image classes на одном wrapper, как source."
         },
         {
           "id": "semantic-config",
@@ -36176,14 +36298,14 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/skeleton/SkeletonElement.svelte",
-            "src/lib/skeleton/skeleton.component.ts",
+            "src/lib/index.ts",
             "tests/browser/skeleton/skeleton-element.spec.ts",
             "tests/package/skeleton/skeleton-element.ssr.test.ts",
             "tests/browser/fixtures/ant-design-skeleton-css-object-reference.json",
             "tests/browser/style/inline-css-object.spec.ts",
             "tests/package/style/inline-css-object.ssr.test.ts"
           ],
-          "note": "Skeleton.Avatar/Button/Input/Image/Node и одинаковые named Svelte exports. Исходные Element/Node div/span/SVG, size context с локальным приоритетом и 0, текущий medium, shapes/block, active и object root/content semantic styles. Style относится к content и идёт после styles.content; styles.root отдельный. Node поддерживает исходный internalClassName, принимает Svelte snippet и сохраняет его native/local state при theme/prefix changes. Primitives не создают controls/live status и поддерживают native reduced motion. CSS objects применяются к root/content всех пяти primitives. Три кадра React UMD 6.6.8 проверяют очистку поверх числового размера и сохранение Snippet DOM, draft, focus и selection."
+          "note": "SkeletonAvatar, SkeletonButton, SkeletonInput, SkeletonImage и SkeletonNode — отдельные экспорты. Исходные Element/Node div/span/SVG, size context с локальным приоритетом и 0, текущий medium, shapes/block, active и object root/content semantic styles. Style относится к content и идёт после styles.content; styles.root отдельный. Node поддерживает исходный internalClassName, принимает Svelte snippet и сохраняет его native/local state при theme/prefix changes. Primitives не создают controls/live status и поддерживают native reduced motion. CSS objects применяются к root/content всех пяти primitives. Три кадра React UMD 6.6.8 проверяют очистку поверх числового размера и сохранение Snippet DOM, draft, focus и selection."
         },
         {
           "id": "component-theme-prefix",

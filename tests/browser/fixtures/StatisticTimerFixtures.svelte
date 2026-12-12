@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Statistic, type StatisticTimerType } from '@woodger/antd';
+  import { Statistic, StatisticTimer, type StatisticTimerType } from '@woodger/antd';
 
   let target = $state<number | undefined>(Date.now() + 10000);
   let type = $state<StatisticTimerType>('countdown');
@@ -26,7 +26,7 @@
   <button type="button" onclick={() => { target = undefined; }}>Omit timer target</button>
   <button type="button">Before timer</button>
   {#if mounted}
-    <Statistic.Timer
+    <StatisticTimer
       id="fixture-timer"
       title="Time"
       value={target}

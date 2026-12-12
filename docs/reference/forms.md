@@ -38,17 +38,17 @@ Destructure it in the component's script and pass the model to `Form`.
 
 ```svelte
 <script lang="ts">
-  import { Form, Input } from '@woodger/antd';
+  import { Form, FormItem, Input } from '@woodger/antd';
 
   const [form] = Form.useForm<{ title: string }>();
 </script>
 
 <Form {form} initialValues={{ title: 'Draft' }}>
-  <Form.Item name="title" label="Title">
+  <FormItem name="title" label="Title">
     {#snippet control(editor)}
       <Input {...editor.props} onChange={event => editor.emit('onChange', event)} />
     {/snippet}
-  </Form.Item>
+  </FormItem>
 </Form>
 ```
 

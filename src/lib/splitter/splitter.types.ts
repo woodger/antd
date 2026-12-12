@@ -7,7 +7,7 @@ export type SplitterSize = number | string;
 export type SplitterContent = Exclude<RenderEmptyContent, undefined>;
 export type SplitterIconVisibility = boolean | 'auto';
 
-/** Panel settings for both items and Splitter.Panel. Panels retain their state by position. */
+/** Panel settings for both items and SplitterPanel. Panels retain their state by position. */
 export interface SplitterPanelProps {
   children?: SplitterContent;
   /** Monitors the entire group, if at least one panel size is not null/undefined. */
@@ -64,7 +64,7 @@ export interface SplitterProps {
   prefixCls?: string;
   /** When supplied, the array takes precedence over child panel declarations. */
   items?: SplitterPanelProps[];
-  /** Panel declarations written as Splitter.Panel children. */
+  /** Panel declarations written as SplitterPanel children. */
   children?: Snippet;
   /** Priority: orientation, boolean vertical, horizontal. */
   orientation?: SplitterOrientation;

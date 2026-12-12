@@ -10,7 +10,7 @@
 </BadgeRibbon>
 ```
 
-BadgeRibbon is the separate Svelte export for Badge.Ribbon in 6.6.8. The wrapper
+BadgeRibbon corresponds to React's `Badge.Ribbon` in 6.6.8. The wrapper
 contains children followed by the absolutely positioned ribbon with text and a
 decorative corner. Placement defaults to end. Start and end follow RTL. Color
 accepts 13 preset colors or an arbitrary CSS color. A preset uses the theme palette

@@ -1,7 +1,9 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
   import { flushSync } from 'svelte';
-  import { ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS } from '@woodger/antd';
+  import {
+    ConfigProvider, DatePicker, TimePicker, TimeRangePicker, enUS, RangePicker
+  } from '@woodger/antd';
   import {
     pickerOpenOwnershipOptions, pickerOpenOwnershipPresets, pickerOpenOwnershipProfiles
   } from '../picker/picker-open-ownership-driver';
@@ -82,9 +84,9 @@
       {#if profile.standalone}
         <TimeRangePicker {...range} />
       {:else if picker === 'time'}
-        <DatePicker.RangePicker {...range} picker="time" />
+        <RangePicker {...range} picker="time" />
       {:else}
-        <DatePicker.RangePicker {...range} picker="date" {showTime} />
+        <RangePicker {...range} picker="date" {showTime} />
       {/if}
     {:else if profile.selection === 'multiple'}
       {#if profile.standalone}

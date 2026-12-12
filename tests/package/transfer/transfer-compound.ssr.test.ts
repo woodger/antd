@@ -1,4 +1,4 @@
-import { Transfer } from '@woodger/antd';
+import { Transfer, TransferList, TransferSearch, TransferOperation } from '@woodger/antd';
 import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
 import TransferCompoundFixtures from '../../browser/fixtures/TransferCompoundFixtures.svelte';
@@ -13,9 +13,10 @@ it('exports the three Transfer members from the package entry point', () => {
     bundle: 'package/dist/antd.min.js'
   });
 
+  const views = { List: TransferList, Search: TransferSearch, Operation: TransferOperation };
   for (const member of reference.api) {
-    expect(Object.hasOwn(Transfer, member)).toBe(true);
-    expect(Reflect.get(Transfer, member)).toBeTypeOf('function');
+    expect(Object.hasOwn(Transfer, member)).toBe(false);
+    expect(Reflect.get(views, member)).toBeTypeOf('function');
   }
 });
 

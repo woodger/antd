@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Tag } from '@woodger/antd';
+  import { ConfigProvider, Tag, CheckableTag } from '@woodger/antd';
   import { tagIconProfiles, tagIconTheme } from '../tag/tag-icon-prefix-driver';
 
   const params = typeof location === 'undefined' ? undefined : new URLSearchParams(location.search);
@@ -43,8 +43,8 @@
         onClose={close}>Preview</Tag>
       <Tag id="tag-icon-wrapped" {prefixCls} icon={wrapped}>Wrapped icon</Tag>
       <Tag id="tag-icon-bare" {prefixCls} icon={bare}>Bare SVG</Tag>
-      <Tag.CheckableTag id="tag-icon-checkable" {prefixCls} icon={bare} {checked}
-        onChange={value => { checked = value; }}>Checked tag</Tag.CheckableTag>
+      <CheckableTag id="tag-icon-checkable" {prefixCls} icon={bare} {checked}
+        onChange={value => { checked = value; }}>Checked tag</CheckableTag>
     </ConfigProvider>
   </ConfigProvider>
 </main>

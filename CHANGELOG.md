@@ -7,6 +7,13 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Breaking changes
+
+- Import component variants directly from `@woodger/antd`. Replace `Input.Password`
+  with `InputPassword`, `Form.Item` with `FormItem`, and `Form.Item.useStatus()`
+  with `FormItem.useStatus()`. Unused variants can now drop out of a production build.
+  [Migration table](docs/reference/components/readme.md#migrating-from-01x)
+
 ### Changed
 
 - Load styles automatically when importing components from `@woodger/antd`, including

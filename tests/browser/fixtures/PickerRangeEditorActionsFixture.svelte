@@ -129,7 +129,7 @@
           <TimeRangePicker {...shared} value={accepted}
             disabledTime={profile.restricted ? disabledTime : undefined} />
         {:else if profile.mode === 'clock-alias'}
-          <DatePicker.RangePicker {...shared} picker="time" value={accepted} />
+          <RangePicker {...shared} picker="time" value={accepted} />
         {:else if profile.mode === 'generated'}
           <Generated.RangePicker {...shared} value={generatedValue}
             disabledDate={profile.restricted ? disabledDate : undefined} />

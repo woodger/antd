@@ -7,9 +7,11 @@ import reference from '../../browser/fixtures/ant-design-checkable-tag-api-refer
 import type { CheckableTagApiCase as Sample } from '../../browser/fixtures/checkable-tag-api-presets';
 
 describe('CheckableTag callbacks and DOM SSR', () => {
-  it('exports the same checkable components from Tag and the package entry point', () => {
-    expect(Tag.CheckableTag).toBe(CheckableTag);
-    expect(Tag.CheckableTagGroup).toBe(CheckableTagGroup);
+  it('exports both checkable components independently of Tag', () => {
+    expect(Tag).not.toHaveProperty('CheckableTag');
+    expect(typeof CheckableTag).toBe('function');
+    expect(Tag).not.toHaveProperty('CheckableTagGroup');
+    expect(typeof CheckableTagGroup).toBe('function');
   });
 
   it('pins callback evidence to the official archive', () => {

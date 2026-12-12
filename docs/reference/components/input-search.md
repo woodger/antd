@@ -1,4 +1,4 @@
-# InputSearch (Input.Search)
+# InputSearch
 
 InputSearch combines Input and a search button in SpaceCompact.
 [Public source declarations](../../../src/lib/input/input-search.types.ts)

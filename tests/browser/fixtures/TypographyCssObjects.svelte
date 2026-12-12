@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { ConfigProvider, Typography, type TypographyConfig } from '@woodger/antd';
+  import {
+    ConfigProvider, Typography, TypographyText, TypographyLink, TypographyTitle,
+    TypographyParagraph, type TypographyConfig
+  } from '@woodger/antd';
   import source from './ant-design-typography-css-object-reference.json';
 
   const { profiles, provider, phases, content } = source.settings;
@@ -29,14 +32,14 @@
       children: profile === 'clamp' ? content : profile
     }}
     {#if profile === 'article'}<Typography {...props} />
-    {:else if profile === 'text'}<Typography.Text {...props} />
-    {:else if profile === 'link'}<Typography.Link {...props} href="#probe-link" />
-    {:else if profile === 'title'}<Typography.Title {...props} />
+    {:else if profile === 'text'}<TypographyText {...props} />
+    {:else if profile === 'link'}<TypographyLink {...props} href="#probe-link" />
+    {:else if profile === 'title'}<TypographyTitle {...props} />
     {:else if profile === 'actions'}
-      <Typography.Paragraph {...props} editable={{ tooltip: false }} copyable={{ tooltips: false }} />
-    {:else if profile === 'clamp'}<Typography.Paragraph {...props} ellipsis={{ rows: 2 }} />
+      <TypographyParagraph {...props} editable={{ tooltip: false }} copyable={{ tooltips: false }} />
+    {:else if profile === 'clamp'}<TypographyParagraph {...props} ellipsis={{ rows: 2 }} />
     {:else}
-      <Typography.Paragraph {...props} editable={{
+      <TypographyParagraph {...props} editable={{
         editing, text: 'Original', autoSize: false,
         onChange: value => { events.push('save:' + value); },
         onCancel: () => {

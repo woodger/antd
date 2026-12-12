@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Masonry, Splitter } from '@woodger/antd';
+  import { ConfigProvider, Masonry, Splitter, SplitterPanel } from '@woodger/antd';
   import splitterCase from './ant-design-splitter-css-object-reference.json';
   import masonryCase from './ant-design-masonry-css-object-reference.json';
 
@@ -49,9 +49,9 @@
       onResize={sizes => events.push(['resize', sizes])}
       onResizeEnd={sizes => events.push(['end', sizes])}
       onCollapse={(flags, sizes) => events.push(['collapse', flags, sizes])}>
-      <Splitter.Panel class="probe-first" defaultSize={160} style={splitter.panel}
+      <SplitterPanel class="probe-first" defaultSize={160} style={splitter.panel}
         collapsible={{ end: true, showCollapsibleIcon: true }} children={editor} />
-      <Splitter.Panel class="probe-second" collapsible={{ start: true, showCollapsibleIcon: true }}
+      <SplitterPanel class="probe-second" collapsible={{ start: true, showCollapsibleIcon: true }}
         children="Second" />
     </Splitter>
     <output id="probe-events">{JSON.stringify(events)}</output>

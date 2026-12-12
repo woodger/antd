@@ -9,7 +9,7 @@ export function cardSemantics(context: CardConfig | undefined, props: CardProps)
     ['root', 'header', 'body', 'title', 'extra', 'actions', 'cover']);
 }
 
-// Merges classes and styles for the five Card.Meta slots from context and local props.
+// Merges classes and styles for the five CardMeta slots from context and local props.
 export function cardMetaSemantics(context: CardMetaConfig | undefined, props: CardMetaProps) {
   return mergeComponentSemantics<keyof CardMetaSlots, CardMetaProps>(context, props,
     ['root', 'section', 'avatar', 'title', 'description']);

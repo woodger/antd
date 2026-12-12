@@ -375,7 +375,7 @@ visible top-level column's setting, then the previous one's.
 A preceding expansion column with no resolved side takes the
 selection side. Explicit `fixed: false` disables fixing. The
 order applies to the header, spans, virtual window, and physical
-`Table.Summary.Cell` indices.
+`TableSummaryCell` indices.
 
 `rowSelection.columnTitle` accepts a string, number, nested array,
 Snippet, or object with a `render(checkbox)` method. Direct values
@@ -620,20 +620,21 @@ active editor and selection. [Browser tests](../../../tests/browser/table/table-
 
 ## Declarative columns
 
-Use `Table.Column` and `Table.ColumnGroup` as children of `Table`.
+Use `TableColumn` and `TableColumnGroup` as children of `Table`.
 A group accepts nested declarations. Leaf props follow the column
 definitions used in `columns`, including the same rendering snippets,
 sort and filter options, and inferred keys. In Svelte, specialize a
-component in the script block to type its row callbacks.
+component in the script block to type its row callbacks. The same import
+also provides the `TableColumn<Row>` type for column definitions.
 
 ```svelte
 <script lang="ts">
-  import { Table } from '@woodger/antd';
+  import { Table, TableColumn, TableColumnGroup } from '@woodger/antd';
 
   interface Person { id: number; name: string; score: number; tasks: number; }
   let { people }: { people: Person[]; } = $props();
-  const Column = Table.Column<Person>;
-  const ColumnGroup = Table.ColumnGroup<Person>;
+  const Column = TableColumn<Person>;
+  const ColumnGroup = TableColumnGroup<Person>;
 </script>
 
 <Table dataSource={people} rowKey="id">
@@ -1030,28 +1031,32 @@ and emit no extra `onChange`. The comparison uses
 and `footer`. In virtual mode, it receives the whole page.
 The Snippet or `summary.renderContent(data)` result renders in `tfoot`.
 The method can return row Snippets, including nested arrays of rows.
-Put text and numbers inside `Table.Summary.Cell` to keep valid table markup.
+Put text and numbers inside `TableSummaryCell` to keep valid table markup.
 A result of `null`, `undefined`, or `false` omits the summary.
-`Table.Summary` groups rows, and `Table.Summary.Row` passes
+`TableSummary` groups rows, and `TableSummaryRow` passes
 attributes and events to its `tr`.
 
 ```svelte
+<script lang="ts">
+  import { Table, TableSummary, TableSummaryCell, TableSummaryRow } from '@woodger/antd';
+</script>
+
 {#snippet totals(page: readonly Person[])}
-  <Table.Summary>
-    <Table.Summary.Row>
-      <Table.Summary.Cell index={0}>Total</Table.Summary.Cell>
-      <Table.Summary.Cell index={1} align="right">
+  <TableSummary>
+    <TableSummaryRow>
+      <TableSummaryCell index={0}>Total</TableSummaryCell>
+      <TableSummaryCell index={1} align="right">
         {page.reduce((total, person) => total + person.score, 0)}
-      </Table.Summary.Cell>
-    </Table.Summary.Row>
-  </Table.Summary>
+      </TableSummaryCell>
+    </TableSummaryRow>
+  </TableSummary>
 {/snippet}
 
 <Table dataSource={people} {columns} rowKey="id"
   scroll={{ y: 320 }} summary={{ fixed: 'bottom', render: totals }} />
 ```
 
-`Table.Summary.Cell` accepts `colSpan`, `rowSpan`, `align`, and
+`TableSummaryCell` accepts `colSpan`, `rowSpan`, `align`, and
 HTML cell attributes. `index` is zero-based among visible columns
 including selection and expansion. A spanning cell is fixed to
 the side shared by both outer columns of its `colSpan`.

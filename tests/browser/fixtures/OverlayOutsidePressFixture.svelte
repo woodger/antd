@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, Dropdown, Popconfirm, Popover, Slider, Tabs, Tooltip, TypographyText
+    ConfigProvider, Dropdown, Popconfirm, Popover, Slider, Tabs, Tooltip, TypographyText,
+    TooltipUniqueProvider
   } from '@woodger/antd';
   import type { OutsidePressProfile } from '../popup/overlay-outside-press-driver';
 
@@ -61,7 +62,7 @@
   tooltip={profile.family === 'tooltip' || profile.family === 'typography' ? config : undefined}
   popover={profile.family === 'popover' ? config : undefined}
   popconfirm={profile.family === 'popconfirm' ? config : undefined}>
-  <Tooltip.UniqueProvider>
+  <TooltipUniqueProvider>
     <div style:margin="130px 120px">
       {#if profile.family === 'tooltip'}
         <Tooltip {...options} title={body} bind:open={() => open, setOpen} children={trigger} />
@@ -106,5 +107,5 @@
       <button type="button" id="outside-press-focusable">Focusable outside</button>
     {/if}
     <output id="outside-press-requests">{JSON.stringify(requests)}</output>
-  </Tooltip.UniqueProvider>
+  </TooltipUniqueProvider>
 </ConfigProvider>

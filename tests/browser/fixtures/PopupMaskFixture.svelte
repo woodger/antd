@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider, Dropdown, Popconfirm, Popover, Tabs, Tooltip,
+    ConfigProvider, Dropdown, Popconfirm, Popover, Tabs, Tooltip, TooltipUniqueProvider,
     type TabsMoreProps, type TooltipProps
   } from '@woodger/antd';
   import {
@@ -99,7 +99,7 @@
   <div class="probe-stage">
     {#if attached}
       {#if sample.shared}
-        <Tooltip.UniqueProvider>{@render owner()}</Tooltip.UniqueProvider>
+        <TooltipUniqueProvider>{@render owner()}</TooltipUniqueProvider>
       {:else}
         {@render owner()}
       {/if}

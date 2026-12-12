@@ -94,16 +94,16 @@ for (const profile of [
   {
     name: 'Input without a provider',
     app: input,
-    js: 250_000,
-    gzipJs: 90_000,
+    js: 165_000,
+    gzipJs: 58_000,
     css: 350_000,
     gzipCss: 42_000
   },
   {
     name: 'README quick start',
     app: readQuickStart(),
-    js: 500_000,
-    gzipJs: 175_000,
+    js: 460_000,
+    gzipJs: 160_000,
     css: 380_000,
     gzipCss: 44_000
   }
@@ -117,6 +117,10 @@ for (const profile of [
 
     expect(modules.some(id => id.endsWith('/input/Input.svelte'))).toBe(true);
     expect(modules.some(id => id.endsWith('/select/Select.svelte'))).toBe(profile.app !== input);
+    for (const variant of ['InputOTP', 'InputPassword', 'InputSearch', 'TextArea']) {
+      expect(modules.some(id => id.endsWith(`/input/${variant}.svelte`)), variant).toBe(false);
+    }
+    expect(css).not.toContain('.ant-otp');
     expect(css).toContain('.ant-input{');
     expect(css).toContain('.ant-svelte-theme{');
     expect(css).not.toContain('.ant-col-xxxl-24');
@@ -134,7 +138,10 @@ test('includes responsive column rules when using Grid', { timeout: 120_000 }, a
   const app = readFileSync(new URL('RootImports.svelte', import.meta.url), 'utf8');
 
   const files = await buildConsumer(app);
-  const { css } = measure(files);
+  const { css, modules } = measure(files);
+
+  expect(modules.some(id => id.endsWith('/input/InputPassword.svelte'))).toBe(true);
+  expect(modules.some(id => id.endsWith('/input/InputSearch.svelte'))).toBe(false);
 
   expect(css).toContain('.ant-btn');
   expect(css).toContain('.ant-col-xxxl-24');

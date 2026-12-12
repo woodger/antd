@@ -25,7 +25,8 @@ it('exports an adapter-bound picker family with opaque values at every public bo
   const Picker = DatePicker.generatePicker(opaquePickerAdapter);
 
   expect(DatePicker.generatePicker).toBe(generatePicker);
-  expect(DatePicker.RangePicker).toBe(RangePicker);
+  expect(DatePicker).not.toHaveProperty('RangePicker');
+  expect(typeof RangePicker).toBe('function');
   expect(typeof Picker.WeekPicker).toBe('function');
   expect(typeof Picker.MonthPicker).toBe('function');
   expect(typeof Picker.YearPicker).toBe('function');

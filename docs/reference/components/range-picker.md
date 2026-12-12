@@ -1,4 +1,4 @@
-# RangePicker (DatePicker.RangePicker)
+# RangePicker
 
 RangePicker selects a date and time range. Draft selection, confirmed endpoints,
 and the value accepted by the owner are stored separately.
