@@ -1,5 +1,5 @@
 // Снимает вычисленные заголовки и подписи выбора в официальном Ant Design.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';

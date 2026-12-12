@@ -6,6 +6,7 @@ import type { SelectDataSample } from './fixtures/select-data-cases';
 import type { SelectDataSnapshot } from './select-data-reference';
 import { selectDataMappedAriaFields, selectDataNativeView } from './select-data-native';
 
+// Wait for the option and selection observations to stop changing.
 export async function settleSelectData(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -20,6 +21,7 @@ export async function settleSelectData(page: Page) {
   }
   throw Error('Select data inputs, physical list or complete callback ledger did not settle');
 }
+// Verify the compatibility getter separately from the copied option's own data.
 function rawCopyReceipt(value: unknown) {
   if (!value || typeof value !== 'object') {
     throw Error('Missing actual raw option receipt');
@@ -41,6 +43,7 @@ function rawCopyReceipt(value: unknown) {
     ownProperties: receipt.ownProperties.filter(property => property.key !== 'props')
   };
 }
+// Compare callback arguments, including the descriptors of copied options.
 function verifyArguments(
   actual: ReturnType<typeof readSelectData>,
   source: SelectDataSnapshot,
@@ -58,6 +61,7 @@ function verifyArguments(
     expect(current[index], `${label}: shallow raw option ${index}`).toEqual([event[0], event[1], argument]);
   }
 }
+// Compare the Select data projection with its recorded source result.
 export function verifySelectData(
   actual: ReturnType<typeof readSelectData>,
   source: SelectDataSnapshot,

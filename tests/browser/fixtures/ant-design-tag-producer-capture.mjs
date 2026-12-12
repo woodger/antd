@@ -1,5 +1,5 @@
 // Replays tag render callbacks against Ant Design React's pinned distribution.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';
@@ -66,7 +66,10 @@ async function mount(page, scripts, family, profile) {
         return [h('button', {
           key: 'remove', type: 'button', 'aria-label': 'Remove selected tag', 'data-produced-tag': 'item',
           disabled: !info.closable,
-          onMouseDown: event => { event.preventDefault(); event.stopPropagation(); },
+          onMouseDown: event => {
+            event.preventDefault();
+            event.stopPropagation();
+          },
           onClick: info.onClose
         }, 'Remove '), [label]];
       }
@@ -78,7 +81,10 @@ async function mount(page, scripts, family, profile) {
           'aria-label': 'Tag producer', classNames: { root: 'tag-producer-control' },
           maxTagPlaceholder: profile === 'rich' ? () => h('i', { 'data-rich-tag-label': '' }, 'Omitted paths') : 0,
           tagRender,
-          onChange: next => { setEvents(previous => [...previous, ['change', next]]); setValue(next); },
+          onChange: next => {
+            setEvents(previous => [...previous, ['change', next]]);
+            setValue(next);
+          },
           onDeselect: family === 'cascader' ? undefined
             : next => setEvents(previous => [...previous, ['deselect', next]])
         })),

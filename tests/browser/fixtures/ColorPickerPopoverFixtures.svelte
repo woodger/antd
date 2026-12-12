@@ -71,6 +71,19 @@
   };
 </script>
 
+<style>
+  .anchor {
+    position: absolute;
+    left: 320px;
+    top: 258px;
+  }
+  .outside {
+    position: absolute;
+    left: 870px;
+    top: 40px;
+  }
+</style>
+
 <ConfigProvider {popover} {tooltip} {theme} colorPicker={{
   arrow: sample.colorArrow, class: 'cp-config', style: css.colorTrigger,
   classNames: { popup: { root: 'cp-popup-provider' } },
@@ -90,16 +103,3 @@
     <output data-color-provider-requests>{JSON.stringify(requests)}</output>
   </section>
 </ConfigProvider>
-
-<style>
-  .anchor {
-    position: absolute;
-    left: 320px;
-    top: 258px;
-  }
-  .outside {
-    position: absolute;
-    left: 870px;
-    top: 40px;
-  }
-</style>

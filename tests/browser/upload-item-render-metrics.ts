@@ -1,3 +1,4 @@
+// Compare custom row content and the original nodes retained by the renderer.
 export function snapshotUploadItemRender() {
   return [...document.querySelectorAll('[data-upload-item-host] .ant-upload-list-item-container')]
     .map(container => {

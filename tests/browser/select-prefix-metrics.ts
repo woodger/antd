@@ -1,3 +1,4 @@
+// Check classes and computed styles across the prefixed Select surfaces.
 export function snapshotSelectPrefix() {
   const host = document.querySelector<HTMLElement>('.fixture-select-prefix')!;
   const root = host.querySelector<HTMLElement>('[data-ant-select-control]') ?? host;

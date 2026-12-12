@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { readSelectComponentsModesKeyedCase } from './select-components-modes-keyed-reference';
 import { verifySelectComponentsModesKeyedSourcePair } from './select-components-modes-keyed-source-proof';
 import type { ModesCase, ModesPoint } from './select-components-modes-reference';

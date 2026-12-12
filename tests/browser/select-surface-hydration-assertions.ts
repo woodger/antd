@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { readSelectSurface } from './select-surface-metrics';
 import { readSelectSurfaceStyleHistoryHydration } from './select-surface-hydration-metrics.mjs';
@@ -9,6 +9,7 @@ import { verifyBorder, type NativeStyleHistoryOwner, type NativeStyleHistoryPoin
 import type { SelectSurfaceHydrationSourceCase } from './select-surface-hydration-reference';
 import { selectSurfaceHydrationSemanticSample } from './fixtures/select-surface-hydration-cases';
 
+// Wait for hydration effects to settle before checking the editor surface.
 export async function settleSelectSurfaceHydration(page: Page): Promise<NativeStyleHistoryPoint> {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -25,6 +26,7 @@ export async function settleSelectSurfaceHydration(page: Page): Promise<NativeSt
   }
   throw Error('Hydrated surface styles and public owner did not settle');
 }
+// Check the hydrated surface against the server and source observations.
 export function verifySelectSurfaceHydrationPoint(
   actual: NativeStyleHistoryPoint,
   original: SelectSurfaceHydrationSourceCase['initial'] | SelectSurfaceHydrationSourceCase['steps'][number],

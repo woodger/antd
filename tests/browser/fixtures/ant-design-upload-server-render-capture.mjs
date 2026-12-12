@@ -1,5 +1,5 @@
 // Records the effective Upload flag and file control from the official React server renderer.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import {

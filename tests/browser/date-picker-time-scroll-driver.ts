@@ -1,6 +1,6 @@
 // Performs time column scrolling scenarios through real input Playwright. The pictures distinguish
 // the position before the gesture, after the wheel and after the removal of the component.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Locator, Page } from '@playwright/test';
 import type { ScrollAction, ScrollSample } from './date-picker-time-scroll-native-types';
 import { readNativeTimeScroll } from './date-picker-time-scroll-metrics.mjs';

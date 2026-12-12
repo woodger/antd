@@ -77,6 +77,13 @@
   function popupContainer(trigger: HTMLElement) { return trigger; }
 </script>
 
+<style>
+  :global(#replacement) {
+    width: 240px;
+    height: 32px;
+  }
+</style>
+
 <div style="width:240px;">
   {#if mounted}
     <Field id="source-search" {options} {components} virtual={false} transitionName=""
@@ -87,10 +94,3 @@
   {/if}
 </div>
 <output id="press-events">{JSON.stringify(events)}</output>
-
-<style>
-  :global(#replacement) {
-    width: 240px;
-    height: 32px;
-  }
-</style>

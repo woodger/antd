@@ -24,6 +24,13 @@
   });
 </script>
 
+<style>
+  section {
+    margin: 32px;
+    width: 240px;
+  }
+</style>
+
 <section>
   {#if field === 'select'}
     <Select {...shared} virtual={false} />
@@ -35,10 +42,3 @@
 </section>
 <button id="padding-outside" type="button">Outside</button>
 <output id="padding-events">{JSON.stringify(events)}</output>
-
-<style>
-  section {
-    margin: 32px;
-    width: 240px;
-  }
-</style>

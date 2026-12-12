@@ -1,3 +1,4 @@
+// Record selected and expanded directory nodes alongside their icon paths.
 export function readDirectoryTree(prefix: string) {
   const host = document.querySelector('[data-directory-host]')!;
   const tree = host.querySelector(`.${prefix}`)!;

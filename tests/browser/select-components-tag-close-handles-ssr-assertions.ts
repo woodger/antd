@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
 import { readSelectIconsSSR } from './select-icons-ssr-metrics';
 import { verifySelectComponentsResponsiveSSRLayout } from './select-components-responsive-ssr-assertions';
@@ -7,6 +7,7 @@ import { normalizedSelectSurfaceAuthoredProps } from './select-surface-assertion
 import { verifySelectComponentsAttributes } from './select-components-assertions';
 import { readTagCloseHandleSourceInfo, type TagCloseHandleSSRSerialization, type TagCloseHandleSample } from './select-components-tag-close-handles-reference';
 import { verifyNormalTagCalls, verifyTagCloseHandleBodyAliases, type NativeOwner } from './select-components-tag-close-handles-assertions';
+// Check server tag output before any interactive handle is used.
 export function verifyTagCloseHandleSSR(
   body: string,
   actual: NativeOwner,

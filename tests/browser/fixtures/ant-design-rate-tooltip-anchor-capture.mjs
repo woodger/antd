@@ -1,5 +1,5 @@
 // Records Rate star structure and tooltip actions from the verified React UMD build.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

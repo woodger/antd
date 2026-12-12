@@ -1,3 +1,4 @@
+// Read the current drag target and expansion state for every tree row.
 export function readTreeDrag(prefix: string) {
   const root = document.querySelector(`.${prefix}`);
   return [...root?.querySelectorAll<HTMLElement>('[role="treeitem"]') ?? []].map(row => {
@@ -32,6 +33,7 @@ export function readTreeDrag(prefix: string) {
   });
 }
 
+// Project row observations into ordered key sets for drag comparisons.
 export function treeDragView(nodes: ReturnType<typeof readTreeDrag>) {
   return {
     keys: nodes.map(node => node.key),

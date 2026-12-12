@@ -1,5 +1,9 @@
+// Overlay tokens align arrow geometry and stacking offsets across popups. The placement engine
+// consumes these values at runtime.
+
 import type { AliasToken } from './theme-token.types';
 
+// Size the popup arrow against both the popup and small corner radii.
 export function prepareArrowTokens(token: AliasToken) {
   const { sizePopupArrow, borderRadiusXS, borderRadiusOuter } = token;
   const unitWidth = sizePopupArrow / 2;
@@ -23,6 +27,7 @@ export function prepareArrowTokens(token: AliasToken) {
   };
 }
 
+// Offset the arrow so it clears the content's rounded corners.
 export function prepareArrowOffsets(contentRadius: number) {
   return {
     arrowOffsetHorizontal: contentRadius > 12 ? contentRadius + 2 : 12,
@@ -30,6 +35,7 @@ export function prepareArrowOffsets(contentRadius: number) {
   };
 }
 
+// Apply the tooltip's stacking offset and surface defaults.
 export function prepareTooltipTokens(token: AliasToken) {
   return {
     zIndexPopup: token.zIndexPopupBase + 70,
@@ -39,6 +45,7 @@ export function prepareTooltipTokens(token: AliasToken) {
   };
 }
 
+// Derive popover title spacing from the control and text heights.
 export function preparePopoverTokens(token: AliasToken) {
   const titlePaddingBlock = (token.controlHeight - token.fontHeight) / 2;
 
@@ -58,10 +65,12 @@ export function preparePopoverTokens(token: AliasToken) {
   };
 }
 
+// Set the confirmation layer relative to the shared popup stack.
 export function preparePopconfirmTokens(token: AliasToken) {
   return { zIndexPopup: token.zIndexPopupBase + 60 };
 }
 
+// Derive dropdown layer and menu spacing defaults from the theme.
 export function prepareDropdownTokens(token: AliasToken) {
   return {
     zIndexPopup: token.zIndexPopupBase + 50,

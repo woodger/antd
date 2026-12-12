@@ -1,3 +1,4 @@
+// Record required markers and label visibility under the configured policy.
 export function formRequiredMarkMetrics() {
   const form = document.querySelector('[data-required-mark-case] form')!;
 

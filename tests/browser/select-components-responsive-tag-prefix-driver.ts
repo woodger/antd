@@ -10,6 +10,7 @@ export interface ResponsiveTagPrefixNativePoint {
     eventCount: number; rawEventCount: number; producerCount: number; lifecycleCount: number; bodyActivityCount: number; componentObservationCount: number;
   };
 }
+// Require repeated matching points before comparing tag overflow.
 export async function settleNativeResponsiveTagPrefix(page: Page): Promise<ResponsiveTagPrefixNativePoint> {
   let previous = '', stable = 0, prior: ResponsiveTagPrefixNativePoint | null = null, latest: ResponsiveTagPrefixNativePoint | null = null;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -35,6 +36,7 @@ export async function settleNativeResponsiveTagPrefix(page: Page): Promise<Respo
     { observation: { prior, latest } }
   );
 }
+// Load the responsive sample with its prescribed initial prefix.
 export async function openNativeResponsiveTagPrefix(
   page: Page,
   sample: SelectCustomTagPrefixSample
@@ -48,6 +50,7 @@ export async function openNativeResponsiveTagPrefix(
   await page.evaluate(() => document.fonts.ready);
   await prepareSelectSurface(page);
 }
+// Apply caller-controlled dimensions or replay the next editor interaction.
 export async function actNativeResponsiveTagPrefix(
   page: Page,
   sample: SelectCustomTagPrefixSample,
@@ -78,6 +81,7 @@ export async function actNativeResponsiveTagPrefix(
   }
   await page.mouse.move(0, 0);
 }
+// Collect the owner's recorded prefix and tag interactions from the page.
 export function readNativeResponsiveTagPrefixLedger(page: Page) {
   return page.evaluate(() => {
     const { events, rawEvents, calls, lifecycle, bodyActivity, componentObservations } = window.customTagPrefixNative.read();
@@ -92,6 +96,7 @@ export function readNativeResponsiveTagPrefixLedger(page: Page) {
   });
 }
 export type ResponsiveTagPrefixNativeLedger = Awaited<ReturnType<typeof readNativeResponsiveTagPrefixLedger>>;
+// Read the remaining references after responsive controls are removed.
 export function readNativeResponsiveTagPrefixCleanup(page: Page) {
   return page.evaluate(() => {
     const observer = (globalThis as unknown as { raw: { iconsObserver: { retained: Map<number, Node> } } }).raw.iconsObserver;
@@ -115,6 +120,7 @@ export function readNativeResponsiveTagPrefixCleanup(page: Page) {
 }
 export type ResponsiveTagPrefixNativeCleanup = Awaited<ReturnType<typeof readNativeResponsiveTagPrefixCleanup>>;
 export type ResponsiveTagPrefixPhysicalNode = SelectCustomTagPrefixNode;
+// Listen for focus leaving the editor while visible tags are replaced.
 export async function installNativeResponsiveTagPrefixFocusoutProbe(page: Page) {
   await page.evaluate(() => {
     const initial = window.customTagPrefixNative.readRefs();
@@ -122,8 +128,10 @@ export async function installNativeResponsiveTagPrefixFocusoutProbe(page: Page) 
       throw Error('Readonly focusout probe needs actual initial public bindings');
     }
     const initialRoot = initial.root, initialEditor = initial.editor, events: unknown[] = [];
+    // Describe the node's attachment and current relationship to the owner.
     const describe = (node: EventTarget | null) => node instanceof Node ? { nodeType: node.nodeType, name: node.nodeName,
       connected: node.isConnected, initialRoot: node === initialRoot, initialEditor: node === initialEditor } : null;
+    // Record focus leaving the editor during responsive layout changes.
     const listener = (event: FocusEvent) => {
       if (event.target !== initialEditor && !(event.target instanceof Node && initialRoot.contains(event.target))) {
         return;
@@ -141,14 +149,17 @@ export async function installNativeResponsiveTagPrefixFocusoutProbe(page: Page) 
       window,
       { responsiveTagPrefixFocusoutProbe: {
         events,
+        // Stop listening before discarding the installed probe.
         release: () => document.removeEventListener('focusout', listener, true)
       } }
     );
   });
 }
+// Read the recorded focus transitions before releasing the probe.
 export function readNativeResponsiveTagPrefixFocusoutProbe(page: Page) {
   return page.evaluate(() => (window as unknown as { responsiveTagPrefixFocusoutProbe?: { events: unknown[] } }).responsiveTagPrefixFocusoutProbe?.events ?? []);
 }
+// Detach the focusout probe from its current owner.
 export function releaseNativeResponsiveTagPrefixFocusoutProbe(page: Page) {
   return page.evaluate(() => (window as unknown as { responsiveTagPrefixFocusoutProbe?: { release(): void } }).responsiveTagPrefixFocusoutProbe?.release());
 }

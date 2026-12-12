@@ -36,6 +36,10 @@
     onOpenChange={next => events.push(['open', next])}
     onChange={next => events.push(['change', next ?? null])} />
 {/if}
-<button id="outside" type="button" style="position:fixed;top:180px;left:380px">Outside</button>
+<button id="outside" type="button" style="
+  position:fixed;
+  top:180px;
+  left:380px
+">Outside</button>
 <output id="token-events">{JSON.stringify(events)}</output>
 <output id="token-splits">{JSON.stringify(splits)}</output>

@@ -1,3 +1,4 @@
+// Compare the styles of all controls sharing the configured variant.
 export function snapshotConfigVariants(
   kinds: readonly { id: string; prefix: string; selector: string; }[]
 ) {

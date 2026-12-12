@@ -65,6 +65,21 @@
   function popupContainer(trigger: HTMLElement) { return trigger; }
 </script>
 
+<style>
+  .field {
+    width: 240px;
+  }
+  :global(#replacement) {
+    width: 240px;
+    height: 32px;
+  }
+  #outside {
+    position: fixed;
+    left: 420px;
+    top: 10px;
+  }
+</style>
+
 {#snippet root(context: TreeSelectRootContext<HTMLButtonElement>)}
   <button {...context.attributes} {@attach context.register}>Choose</button>
 {/snippet}
@@ -87,18 +102,3 @@
 </div>
 {#if hover}<button id="outside" type="button">Outside</button>{/if}
 <output id="press-events" hidden>{JSON.stringify(events)}</output>
-
-<style>
-  .field {
-    width: 240px;
-  }
-  :global(#replacement) {
-    width: 240px;
-    height: 32px;
-  }
-  #outside {
-    position: fixed;
-    left: 420px;
-    top: 10px;
-  }
-</style>

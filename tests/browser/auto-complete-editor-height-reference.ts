@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import reference from './fixtures/ant-design-auto-complete-editor-height-reference.json' with { type: 'json' };
 
 assert.equal(reference.version, '6.6.8');

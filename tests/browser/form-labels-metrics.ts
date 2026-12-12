@@ -1,3 +1,4 @@
+// Compare label alignment, wrapping and colon visibility.
 export function formLabelsMetrics() {
   const host = document.querySelector('[data-label-case]')!;
   const box = host.querySelector('.ant-form-item-label')!;

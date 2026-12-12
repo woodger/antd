@@ -26,7 +26,10 @@
           event.stopPropagation();
         });
         const remove = on(node, 'click', info.onClose);
-        return () => { stop(); remove(); };
+        return () => {
+          stop();
+          remove();
+        };
       }
     }));
 

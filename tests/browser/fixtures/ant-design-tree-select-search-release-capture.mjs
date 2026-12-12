@@ -1,5 +1,5 @@
 // Captures active nodes and Enter selection after the query owner releases control.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';

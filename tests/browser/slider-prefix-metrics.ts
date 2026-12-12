@@ -1,10 +1,13 @@
+// Compare prefixed slider rail, track and handle presentation.
 export function snapshotSliderPrefix({ prefix, tip }: { prefix: string; tip: string }) {
   const frame = document.querySelector<HTMLElement>('[data-slider-prefix-case]')!;
   const root = frame.firstElementChild!;
+  // Locate the rendered slider element by its expected class.
   const find = (name: string) => root.querySelector(`.${CSS.escape(`${prefix}-${name}`)}`)!;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1;
   const context = canvas.getContext('2d', { willReadFrequently: true })!;
+  // Resolve the color observation for the requested part.
   const color = (value: string) => {
     context.clearRect(0, 0, 1, 1);
     context.fillStyle = value;

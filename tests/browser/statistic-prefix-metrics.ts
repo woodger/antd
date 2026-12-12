@@ -1,3 +1,4 @@
+// Check prefix substitution and number parts independently of direction.
 export function snapshotStatisticPrefix() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-statistic-config]')]
     .map(root => {

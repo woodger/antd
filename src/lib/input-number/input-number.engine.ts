@@ -1,3 +1,6 @@
+// InputNumber keeps incomplete text separate from committed numbers. Decimal arithmetic stays here
+// so formatting and stepping use the same scale.
+
 export interface InputNumberOptions {
   min: number;
   max: number;
@@ -5,10 +8,12 @@ export interface InputNumberOptions {
   precision?: number;
 }
 
+// Keep finite numeric values and represent the absence of a number explicitly.
 export function normalizeInputNumber(value: number | null | undefined): number | null {
   return typeof value === 'number' && Number.isFinite(value) ? value || 0 : null;
 }
 
+// Distinguish an empty edit (null) from an incomplete or invalid number (undefined).
 export function parseInputNumber(text: string): number | null | undefined {
   const trimmed = text.trim();
 
@@ -24,6 +29,7 @@ export function parseInputNumber(text: string): number | null | undefined {
   return Number.isFinite(value) ? value || 0 : undefined;
 }
 
+// Set numeric bounds and stepping defaults before applying an edit.
 export function resolveInputNumberOptions(
   options: Partial<InputNumberOptions> = {}
 ): InputNumberOptions {
@@ -39,10 +45,12 @@ export function resolveInputNumberOptions(
   };
 }
 
+// Test both inclusive bounds and reject non-finite input.
 export function isInputNumberInRange(value: number, options: InputNumberOptions): boolean {
   return Number.isFinite(value) && value >= options.min && value <= options.max;
 }
 
+// Split a number into integer digits and scale for exact decimal arithmetic.
 function getDecimal(value: number): { integer: bigint; scale: number; } {
   const [mantissa, exponent = '0'] = String(value).split('e');
   const fraction = mantissa.split('.')[1]?.length ?? 0;
@@ -52,6 +60,7 @@ function getDecimal(value: number): { integer: bigint; scale: number; } {
   return scale >= 0 ? { integer, scale } : { integer: integer * 10n ** BigInt(-scale), scale: 0 };
 }
 
+// Round at the requested scale before converting back to a JavaScript number.
 function quantize(
   value: number,
   precision: number,
@@ -80,10 +89,12 @@ function quantize(
   return remainder * 2n >= divisor ? quotient + (integer < 0n ? -1n : 1n) : quotient;
 }
 
+// Reapply the decimal scale to the integer result.
 function decimalToNumber(integer: bigint, scale: number): number {
   return Number(`${integer}e-${scale}`) || 0;
 }
 
+// Render an empty field for null and apply precision only when requested.
 export function formatInputNumber(value: number | null, precision?: number): string {
   if (value === null) {
     return '';
@@ -101,6 +112,7 @@ export function formatInputNumber(value: number | null, precision?: number): str
     : `${sign}${digits}`;
 }
 
+// Apply the configured bounds and precision to a completed edit.
 export function commitInputNumber(
   value: number | null,
   options: InputNumberOptions
@@ -129,6 +141,7 @@ export function commitInputNumber(
   return isInputNumberInRange(rounded, options) ? rounded : undefined;
 }
 
+// Advance from the current value while respecting the bounds and step direction.
 export function stepInputNumber(
   value: number | null,
   direction: 1 | -1,

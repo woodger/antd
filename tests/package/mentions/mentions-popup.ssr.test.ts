@@ -90,7 +90,10 @@ describe('Mentions popup source contract SSR', () => {
     const { body } = render(Mentions, {
       props: {
         defaultValue: '@beta',
-        popupRender: { render: () => { calls++; return 'Computed popup'; } }
+        popupRender: { render: () => {
+          calls++;
+          return 'Computed popup';
+        } }
       }
     });
 

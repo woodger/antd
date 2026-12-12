@@ -10,10 +10,12 @@ export function appendBits(val: number, len: number, bb: number[]): void {
   }
 }
 
+// Read a bit by unsigned shift so the sign bit never propagates.
 export function getBit(x: number, i: number): boolean {
   return ((x >>> i) & 1) != 0;
 }
 
+// Stop QR encoding if an internal arithmetic invariant fails.
 export function assert(cond: boolean): void {
   if (!cond) {
     throw new Error('Assertion error');

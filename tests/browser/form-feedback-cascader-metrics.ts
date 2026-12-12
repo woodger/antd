@@ -1,3 +1,4 @@
+// Inspect Cascader feedback content alongside its suffix and field state.
 export function readFormFeedbackCascader() {
   const host = document.querySelector<HTMLElement>('[data-feedback-case]')!;
   const prefix = host.dataset.feedbackPrefix!;

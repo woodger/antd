@@ -19,12 +19,21 @@ it.each(reference.ssr)('matches React when preview.open is $open on the server',
   const calls: string[] = [];
   const preview: ImagePreviewConfig = {
     open,
-    imageRender: { render() { calls.push('image'); return 'Authored viewer'; } },
-    actionsRender: { render() { calls.push('actions'); return 'Authored toolbar'; } }
+    imageRender: { render() {
+      calls.push('image');
+      return 'Authored viewer';
+    } },
+    actionsRender: { render() {
+      calls.push('actions');
+      return 'Authored toolbar';
+    } }
   };
   const groupPreview: ImagePreviewGroupConfig = {
     ...preview,
-    countRender: { render() { calls.push('count'); return 'Authored counter'; } }
+    countRender: { render() {
+      calls.push('count');
+      return 'Authored counter';
+    } }
   };
 
   const single = render(Image, { props: { preview } });

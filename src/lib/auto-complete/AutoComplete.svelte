@@ -61,7 +61,7 @@
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { connectPopup, isNativeOutsidePress, isPopupFocusWithin } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
@@ -703,7 +703,7 @@
     activate(autoCompleteNext(entries, index, offset), true);
   }
 
-  function reservePointerUpdate() {
+  function handleReservePointerUpdate() {
     if (pendingPointerUpdate) {
       return;
     }
@@ -756,7 +756,7 @@
     publishOpen(next, previousVisible, onOpenChange);
   }
   const componentClearMouseDowns = new WeakSet<MouseEvent>();
-  function clearMouseDown(event: MouseEvent) {
+  function handleClearMouseDown(event: MouseEvent) {
     event.preventDefault();
     if (inputSlot) {
       componentClearMouseDowns.add(event);
@@ -767,7 +767,7 @@
     }
     scheduleClose();
   }
-  function clearKeyDown(event: KeyboardEvent) {
+  function handleClearKeyDown(event: KeyboardEvent) {
     if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
   }
   function suffixMouseDown(event: MouseEvent) {
@@ -947,7 +947,7 @@
     scheduleClose(Boolean(pendingPointerUpdate));
     if (!overridden) editor?.focus({ preventScroll: true });
   }
-  function clear() {
+  function handleClear() {
     if (blocked || readonly) {
       return;
     }
@@ -1770,13 +1770,13 @@
           const callback = physical.onpointermove;
           if (typeof callback === 'function') callback(event);
           if (!entry.data.disabled && index !== active) {
-            reservePointerUpdate();
+            handleReservePointerUpdate();
             activate(index);
           }
         }}
       onmousemove={() => {
           if (!entry.data.disabled && index !== active) {
-            reservePointerUpdate();
+            handleReservePointerUpdate();
             activate(index);
           }
         }}
@@ -1813,7 +1813,7 @@
       data-ant-select-popup-motion
       data-ant-auto-complete-source-popup={Boolean(componentTheme.className) && entries.length > 0 || undefined}
       data-ant-auto-complete-custom-popup={customPopup || undefined}
-      bind:this={popup} popover="manual" hidden={!popupVisible || !shown} onclick={notifyPopupClick}
+      bind:this={popup} popover="manual" hidden={!popupVisible || !shown} onclick={handlePopupClick}
       class={[`popup ${prefix}-dropdown ant-select-css-var`, componentTheme.className,
           componentTheme.className && entries.length > 0 && `${prefix}-source-popup`,
           componentTheme.className && direction === 'rtl' && `${prefix}-dropdown-rtl`,
@@ -1822,7 +1822,7 @@
           rootClassName, semantics.classes.popup.root]} dir={direction}
       {...selectStyleAttributes(popupRootStyle)} {...popupPortalAttributes} style={initialPopupStyle}
       onfocusout={handlePopupFocusOut}
-      onmouseenter={reservePointerUpdate}
+      onmouseenter={handleReservePointerUpdate}
       {@attach popupStyle.attach}
       {@attach popupMotion.attach}
       {@attach portal}
@@ -1889,7 +1889,7 @@
       {/if}<input {...nativeAttributes} {...input.attributes} use:register data-ant-auto-complete-input
         class={[`${prefix}-input`, semantics.classes.input]} type="text" />
     {/if}
-  </div>{#if resolvedSuffix.visible}{@const suffixStyle = createSelectStyle(() => semantics.styles.suffix)}{@const initialSuffixStyle = untrack(suffixStyle.initialStyle)}<div class={[`${prefix}-suffix`, 'feedback-suffix', loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} {...selectStyleAttributes(semantics.styles.suffix)} style={initialSuffixStyle} {@attach suffixStyle.attach} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</div>{/if}{#if showClear}{@const clearStyle = createSelectStyle(() => semantics.styles.clear)}{@const initialClearStyle = untrack(clearStyle.initialStyle)}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} {...selectStyleAttributes(semantics.styles.clear)} style={initialClearStyle} {@attach clearStyle.attach} aria-label={clearIcon.label} onmousedown={clearMouseDown} onkeydown={clearKeyDown} onclick={clear}>
+  </div>{#if resolvedSuffix.visible}{@const suffixStyle = createSelectStyle(() => semantics.styles.suffix)}{@const initialSuffixStyle = untrack(suffixStyle.initialStyle)}<div class={[`${prefix}-suffix`, 'feedback-suffix', loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} {...selectStyleAttributes(semantics.styles.suffix)} style={initialSuffixStyle} {@attach suffixStyle.attach} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</div>{/if}{#if showClear}{@const clearStyle = createSelectStyle(() => semantics.styles.clear)}{@const initialClearStyle = untrack(clearStyle.initialStyle)}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} {...selectStyleAttributes(semantics.styles.clear)} style={initialClearStyle} {@attach clearStyle.attach} aria-label={clearIcon.label} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClear}>
     <RenderContent value={clearIcon.content} />
   </button>{/if}{@render componentPopup(view)}
 </div>{/if}

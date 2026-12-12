@@ -85,6 +85,16 @@
   });
 </script>
 
+<style>
+  :global(body) {
+    margin: 0;
+    padding: 24px;
+  }
+  :global([data-owner-prefix]) {
+    pointer-events: auto;
+  }
+</style>
+
 {#snippet prefixContent()}<span data-owner-prefix>Trigger pad</span>{/snippet}
 
 <ConfigProvider {theme} locale={enUS}>
@@ -111,13 +121,3 @@
   <output id="owner-events">{JSON.stringify(events)}</output>
   <output id="owner-revision">{revision}</output>
 </ConfigProvider>
-
-<style>
-  :global(body) {
-    margin: 0;
-    padding: 24px;
-  }
-  :global([data-owner-prefix]) {
-    pointer-events: auto;
-  }
-</style>

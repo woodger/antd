@@ -1,5 +1,5 @@
 // Measures empty suggestions in the published AutoComplete and Mentions UMD components.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { snapshotRenderEmpty } from '../render-empty-metrics.ts';

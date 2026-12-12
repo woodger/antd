@@ -1,4 +1,6 @@
+// Compare disabled state on form controls and independently configured fields.
 export function formDisabledMetrics() {
+  // Capture the field state for one named example.
   function capture(kind: string) {
     const node = document.querySelector(`[data-disabled-scope="${kind}"]`)!;
 

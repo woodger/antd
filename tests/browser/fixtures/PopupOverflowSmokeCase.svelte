@@ -96,6 +96,14 @@
   export function readGetterCalls() { return getterCalls; }
 </script>
 
+<style>
+  :global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:2000px;
+  }
+</style>
+
 <section data-overflow-case={sample.id} data-overflow-family={sample.family}
   data-overflow-reader={sample.reader} data-overflow-bound={Boolean(host)} bind:this={host}
   style={'font-family:initial;'
@@ -167,11 +175,3 @@
     };
   }}></div>
 </section>
-
-<style>
-  :global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:2000px;
-  }
-</style>

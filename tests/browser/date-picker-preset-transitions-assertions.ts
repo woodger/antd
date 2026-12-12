@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
 import {
   datePickerPresetTransitionsEncodedArray as encodedArray,
@@ -67,9 +67,11 @@ export interface DatePickerPresetTransitionProof {
   nativeBlur?: number;
   nativeControlOwnKeys?: string[];
 }
+// Preserve the two-way correspondence of returned dates across preset transitions.
 export function createDatePickerPresetTransitionProof(): DatePickerPresetTransitionProof {
   return { sourceToNativeDate: new Map(), nativeToSourceDate: new Map() };
 }
+// Require an object before inspecting the recorded preset fields.
 function record(value: unknown): Dictionary {
   assert(value !== null && typeof value === 'object' && !Array.isArray(value));
   return value as Dictionary;
@@ -100,9 +102,11 @@ function attr(node: Pick<AnyNode, 'attributes'> | null, name: string) {
   const matchingAttribute = node?.attributes.find(([key]) => key === name);
   return matchingAttribute?.[1] ?? null;
 }
+// Check a complete class token without matching a longer class name.
 function hasClass(node: AnyNode, name: string) {
   return attr(node, 'class')?.split(' ').includes(name) ?? false;
 }
+// Validate the date's serialized fields before checking aliases.
 function dateSnapshot(value: NativeDate | SourceDate) {
   assert.deepEqual(
     Object.keys(value),
@@ -131,6 +135,7 @@ function dateSnapshot(value: NativeDate | SourceDate) {
   assert.equal(rawRoot(value.raw).id, value.identity);
   assert(Number.isSafeInteger(value.identity) && value.identity! > 0);
 }
+// Check a preset date against its source value and previously recorded identity.
 export function verifyDatePickerPresetTransitionDate(
   native: NativeDate,
   source: SourceDate,
@@ -179,6 +184,7 @@ export function verifyDatePickerPresetTransitionDate(
   proof.sourceToNativeDate.set(source.identity, native.identity);
   proof.nativeToSourceDate.set(native.identity, source.identity);
 }
+// Reconstruct relationships between native dates and preset results.
 function nativeDateAliases(value: NativeDate, owner: NativeOwner) {
   dateSnapshot(value);
   for (const name of authoredNames) {
@@ -189,6 +195,7 @@ function nativeDateAliases(value: NativeDate, owner: NativeOwner) {
     assert.equal(value.sameAsAuthoredDates[name], expected, 'Native actual authored alias: ' + name);
   }
 }
+// Check the owner's recorded state independently of the physical picker.
 function validateNativeOwner(owner: NativeOwner) {
   assert.deepEqual(Object.keys(owner.authoredDates), authoredNames);
   for (const value of [owner.value, owner.pickerValue, owner.minDate, ...Object.values(owner.authoredDates)])
@@ -340,6 +347,7 @@ function validateNativeOwner(owner: NativeOwner) {
       assert.deepEqual(context, nativeReceiver, 'Measured Native CSR producer receiver boundary');
   }
 }
+// Collect editor hook observations for the current preset phase.
 function inputHooks(owner: NativeOwner | SourceOwner, native: boolean, sample: Sample) {
   const prefix = sample.prefixCls ?? 'ant-picker';
   let nonFocus = 0, panelFocused = false;
@@ -385,6 +393,7 @@ function inputHooks(owner: NativeOwner | SourceOwner, native: boolean, sample: S
     return [];
   });
 }
+// Match authored commands with the changes observed by each owner.
 function compareOwnerActions(
   native: NativeOwner,
   source: SourceOwner,
@@ -418,6 +427,7 @@ function compareOwnerActions(
     assert.equal(mouse.currentTargetMatchesTarget, true);
   }
 }
+// Validate both owners before comparing callback and selection state.
 export function verifyDatePickerPresetTransitionOwner(
   native: NativeOwner,
   source: SourceOwner,
@@ -487,9 +497,11 @@ export function verifyDatePickerPresetTransitionOwner(
       inputHooks(source, false, sample), label + '/actual input hooks and position');
   }
 }
+// Ignore hidden elements when comparing the open panel.
 function visibleElements(point: NativePoint | SourcePoint): AnyNode[] {
   return point.popups.filter(popup => popup.visible).flatMap(popup => popup.allElements);
 }
+// Read the rendered calendar headers in panel order.
 function headers(point: NativePoint | SourcePoint, prefix: string) {
   const elements = visibleElements(point);
   const views = elements.filter(node => hasClass(node, prefix + '-header-view'));
@@ -512,6 +524,7 @@ function headers(point: NativePoint | SourcePoint, prefix: string) {
     return { kind: 'time', text: node.text };
   });
 }
+// Keep cell state and displayed date content together.
 function calendarCells(point: NativePoint | SourcePoint, prefix: string) {
   return point.cells.map(node => ({
     title: attr(node, 'title'), selected: hasClass(node, prefix + '-cell-selected'),
@@ -522,6 +535,7 @@ function calendarCells(point: NativePoint | SourcePoint, prefix: string) {
     inView: hasClass(node, prefix + '-cell-in-view'), today: hasClass(node, prefix + '-cell-today')
   }));
 }
+// Group time choices by column for row and scroll comparisons.
 function timeRows(point: NativePoint | SourcePoint, prefix: string, native: boolean) {
   const elements = visibleElements(point);
   const columns = elements.filter(node => node.tag === 'UL' && hasClass(
@@ -577,6 +591,7 @@ function timeRows(point: NativePoint | SourcePoint, prefix: string, native: bool
     }) };
   });
 }
+// Locate the actual focused node independently of the model.
 function physicalFocus(point: NativePoint | SourcePoint, prefix: string) {
   const node = point.activeElement;
   assert(node && node.connected);
@@ -600,6 +615,7 @@ function physicalFocus(point: NativePoint | SourcePoint, prefix: string) {
     value: attr(node, 'data-transition-value')
   };
 }
+// Compare selection endpoints independently of the displayed preset text.
 export function verifyDatePickerPresetTransitionCaret(
   native: Pick<NativePoint, 'owner' | 'input' | 'activeElement'>,
   source: Pick<SourcePoint, 'owner' | 'input' | 'activeElement'>,
@@ -636,6 +652,7 @@ export function verifyDatePickerPresetTransitionCaret(
     assert.deepEqual(actual.selection, original.selection, label + '/complete actual caret');
   }
 }
+// Match one preset transition across the owner, rendered control and calendar.
 export function verifyDatePickerPresetTransitionPoint(
   native: NativePoint,
   source: SourcePoint,
@@ -732,10 +749,12 @@ export function verifyDatePickerPresetTransitionPoint(
     assert.equal(native.timeColumns.length, source.timeColumns.length);
   }
 }
+// Check the observations that identify which action produced the transition.
 export function verifyDatePickerPresetTransitionActionEvidence(native: unknown, source: unknown) {
   // Authored button click evidence is a real DOM observation, not an afterCall settled-state claim.
   assert.deepEqual(native, source);
 }
+// Check whether the previously retained node survived removal.
 function removed(value: NativeCleanup | SourceCleanup) {
   assert.equal(value.owner.alive, false);
   assert.deepEqual(value.refs, { control: true, root: true, owner: true });
@@ -745,6 +764,7 @@ function removed(value: NativeCleanup | SourceCleanup) {
   assert(value.retained.filter(node => node.owned).every(node => !node.connected));
   assert.deepEqual(value.browserOwnedResourceCounters, counters);
 }
+// Compare the checkpoints on both sides of preset removal.
 export function verifyDatePickerPresetTransitionRemoval(
   nativeBefore: NativePoint,
   native: NativeCleanup,
@@ -821,12 +841,14 @@ export interface DatePickerPresetTransitionSSRRendered {
   refs: Record<'control' | 'root' | 'owner', boolean>;
   domFree: boolean;
 }
+// Isolate one editor from the closed server-rendered picker.
 function oneSSRInput(body: string) {
   const matches = [...body.matchAll(/<input\b[^>]*>/g)];
   assert.equal(matches.length, 1, 'One real closed public DatePicker SSR input');
   const html = matches[0][0];
   const attributes = [...html.matchAll(/([A-Za-z_:][-A-Za-z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)]
     .map(match => [match[1], match[2] ?? match[3]] as const);
+  // Read the requested attribute without conflating absence and empty text.
   const attribute = (name: string) => {
     // The one observed spelling boundary: React SSR writes autoComplete.
     // No other attribute name/value or raw HTML is changed or normalized.
@@ -837,6 +859,7 @@ function oneSSRInput(body: string) {
   };
   return { html, attributes, attribute };
 }
+// Inspect the closed server render before client events can open a panel.
 export function verifyDatePickerPresetTransitionClosedSSR(
   native: DatePickerPresetTransitionSSRRendered,
   source: SourceSSR,
@@ -888,6 +911,7 @@ export interface DatePickerPresetTransitionDisposalTrace {
     alive?: boolean;
   }>;
 }
+// Verify the order of lifecycle observations during preset disposal.
 export function verifyDatePickerPresetTransitionDisposalTrace(trace: DatePickerPresetTransitionDisposalTrace) {
   assert.deepEqual(trace.operations.map(row => row.operation), [
     'beforeUnmount-read', 'dispose-start', 'dispose-finished', 'cleanup-read', 'late-1000-read'
@@ -896,6 +920,7 @@ export function verifyDatePickerPresetTransitionDisposalTrace(trace: DatePickerP
   assert.equal(trace.operations[3].alive, false);
   assert.equal(trace.operations[4].alive, false);
 }
+// Confirm that unmount releases the preset surface and its owner state.
 export function verifyDatePickerPresetTransitionDisposal(
   native: {
     beforeUnmount: NativePoint;

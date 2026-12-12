@@ -1,4 +1,6 @@
+// Collect nested popup text and classes independently of wrapper depth.
 export function snapshotPopupPrefix() {
+  // Collect descendant text without relying on a fixed wrapper depth.
   function textNodes(node: Node): string[] {
     return [...node.childNodes].flatMap(child => {
       if (child.nodeType !== Node.TEXT_NODE) {
@@ -12,6 +14,7 @@ export function snapshotPopupPrefix() {
   const classes = (node: Element) => [...node.classList].filter(name =>
     !/^(css-|s-[\w-]{12}$)/.test(name) && !name.endsWith('-css-var')
       && !name.endsWith('-source-theme') && name !== 'range-root').sort();
+  // Record the colors actually painted on this overlay part.
   const paint = (node: Element) => {
     const css = getComputedStyle(node);
     return {

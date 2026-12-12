@@ -68,7 +68,7 @@
   }
 
   /** Checks the event path for the icon while retaining keyboard clicks on the button. */
-  function activate(event: MouseEvent) {
+  function handleActivate(event: MouseEvent) {
     if (disabled) {
       return;
     }
@@ -100,7 +100,7 @@
       }
     }
 
-    activate(event);
+    handleActivate(event);
   }
 
   function connectHeading(element: HTMLDivElement) {
@@ -185,7 +185,7 @@
     aria-label={accessibleLabel}
     aria-labelledby={labelledby}
     aria-describedby={popupDescriptionId ?? (description ? descriptionId : undefined)}
-    onclick={activate}
+    onclick={handleActivate}
   >
     {#if !iconOnly}<span class={`${prefix}-column-title`}>{label ?? ''}</span>{/if}
     <span bind:this={icon} data-ant-table-part="sorter" class={[

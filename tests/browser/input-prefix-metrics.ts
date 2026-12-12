@@ -1,3 +1,4 @@
+// Inspect the live input value and clear control beneath the prefixed wrapper.
 export function snapshotInputPrefix() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const style = (node: Element, properties: string[]) => {
@@ -7,6 +8,7 @@ export function snapshotInputPrefix() {
       property, computed.getPropertyValue(property)
     ]));
   };
+  // Measure one input and its surrounding control slots.
   const control = (root: Element, leafSelector: string) => {
     const leaf = root.matches(leafSelector) ? root : root.querySelector(leafSelector)!;
     const clear = root.querySelector('.fixture-input-clear');

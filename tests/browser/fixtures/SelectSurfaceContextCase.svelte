@@ -77,6 +77,12 @@
   }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 {#snippet customPopup(origin: Snippet)}
   <div data-surface-context-popup>{@render origin()}
     <SelectSurfaceContextProbe side="inside" {recorder} />
@@ -145,9 +151,3 @@
     };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

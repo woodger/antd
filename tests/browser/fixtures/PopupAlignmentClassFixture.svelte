@@ -43,6 +43,21 @@
   });
 </script>
 
+<style>
+  .probe-align-controls {
+    position: fixed;
+    left: 500px;
+    top: 0;
+  }
+  #probe-align-stage {
+    position: absolute;
+    left: 148px;
+  }
+  .probe-align-content {
+    min-height: 72px;
+  }
+</style>
+
 {#snippet content()}
   <div class="probe-align-content">Alignment label</div>
 {/snippet}
@@ -93,18 +108,3 @@
   </div>
   <div id="probe-align-portal" bind:this={portal}></div>
 </ConfigProvider>
-
-<style>
-  .probe-align-controls {
-    position: fixed;
-    left: 500px;
-    top: 0;
-  }
-  #probe-align-stage {
-    position: absolute;
-    left: 148px;
-  }
-  .probe-align-content {
-    min-height: 72px;
-  }
-</style>

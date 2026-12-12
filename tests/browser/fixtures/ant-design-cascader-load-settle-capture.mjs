@@ -1,5 +1,5 @@
 // Captures Cascader loading settlement through the verified Ant Design React runtime.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';

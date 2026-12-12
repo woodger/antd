@@ -1,6 +1,6 @@
 // Checks saved endpoint dates against the archived range-time-mask session. The Source
 // captures stay intact and still determine the clock fields, events, and object identities.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { samples } from './date-picker-mask-cases.mjs';
 import type { MaskAction } from './date-picker-mask-cases.mjs';
 import type {
@@ -152,9 +152,7 @@ function encodedAt(
 }
 
 /** Preserves the property order and descriptors recorded for the edited Dayjs value. */
-function changedFields(
-  properties: readonly Property[], fields: SavedDate['fields']
-): Property[] {
+function changedFields(properties: readonly Property[], fields: SavedDate['fields']): Property[] {
   return properties.map(entry => typeof entry.key === 'string' && fields.has(entry.key)
     ? { ...entry, value: fields.get(entry.key) } : entry);
 }

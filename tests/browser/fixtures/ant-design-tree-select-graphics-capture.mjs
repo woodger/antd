@@ -1,5 +1,5 @@
 // Records TreeSelect branch, leaf, and row renderers in the published React build.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -116,8 +116,15 @@ async function mount(page, scripts, profile) {
       }, field)));
     }
 
-    document.getElementById('update').onclick = () => { updated = true; render(); };
-    document.getElementById('resolve').onclick = () => { loaded = true; render(); request.resolve(); };
+    document.getElementById('update').onclick = () => {
+      updated = true;
+      render();
+    };
+    document.getElementById('resolve').onclick = () => {
+      loaded = true;
+      render();
+      request.resolve();
+    };
     render();
     return antd.version;
   }, profile);

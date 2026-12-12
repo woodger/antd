@@ -66,6 +66,11 @@
   }
 </script>
 
+<style>
+  section { width: 420px; }
+  input { max-width: 100%; }
+</style>
+
 {#snippet draft(record: Row)}
   <input aria-label={'Editor ' + record.rank} defaultValue={record.name} />
 {/snippet}
@@ -102,8 +107,3 @@
   {/if}
   <output aria-label="Table config events">{JSON.stringify(events)}</output>
 </section>
-
-<style>
-  section { width: 420px; }
-  input { max-width: 100%; }
-</style>

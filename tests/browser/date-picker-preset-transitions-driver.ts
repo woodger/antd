@@ -11,6 +11,7 @@ import type {
 // Runs the same shared cleanup reader against the ordinary Svelte fixture.
 const readDatePickerPresetsCleanup = readSharedCleanup as unknown as () => Cleanup;
 
+// Load the preset sample before recording its first transition.
 export async function openDatePickerPresetTransitions(page: Page, sample: Sample) {
   await page.goto('/date-picker-preset-transitions.html?sample=' + encodeURIComponent(sample.id));
   const ready = await page.waitForFunction(() => window.datePickerPresetTransitionsNative?.ready === true);
@@ -62,6 +63,7 @@ export async function settleDatePickerPresetTransitions(page: Page): Promise<Poi
     observation: settled.observation
   });
 }
+// Drive one indexed preset action in the mounted example.
 export async function actDatePickerPresetTransitions(
   page: Page,
   sample: Sample,
@@ -136,6 +138,7 @@ export async function actDatePickerPresetTransitions(
   }
   return null;
 }
+// Preserve the last mounted state alongside cleanup and late observations.
 export async function disposeDatePickerPresetTransitions(
   page: Page,
   beforeUnmount: Point,

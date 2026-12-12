@@ -1,3 +1,4 @@
+// Measure the themed star colors and spacing.
 export function snapshotRateTheme() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-rate-theme]')]
     .map(host => {
@@ -31,6 +32,7 @@ export function snapshotRateTheme() {
     }));
 }
 
+// Read the star presentation after a pointer or keyboard action.
 export function snapshotRateThemeInteraction(id = 'normal') {
   const root = document.querySelector(`[data-rate-theme="${id}"] .ant-rate`)!;
   const control = root.querySelectorAll('[role="radio"]')[3];

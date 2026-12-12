@@ -78,6 +78,12 @@
   });
 </script>
 
+<style>
+  .stage {
+    margin: 140px;
+  }
+</style>
+
 {#snippet nestedContent(origin: import('svelte').Snippet)}
   {@render origin()}
   {#each actions as action (action)}
@@ -134,9 +140,3 @@
   {/if}
   <output id="owned-click-events" hidden>{JSON.stringify(events)}</output>
 </ConfigProvider>
-
-<style>
-  .stage {
-    margin: 140px;
-  }
-</style>

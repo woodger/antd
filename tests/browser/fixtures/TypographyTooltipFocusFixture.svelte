@@ -38,11 +38,18 @@
 >
   {#if profile.css}
     <TypographyText id="ellipsis-focus-text" tabindex={0}
-      style="display:inline-block;width:88px;margin:150px 80px"
+      style="
+        display:inline-block;
+        width:88px;
+        margin:150px 80px
+      "
       ellipsis={{ tooltip }} children={focusText} />
   {:else}
     <TypographyParagraph id="ellipsis-focus-text" tabindex={0}
-      style="width:88px;margin:150px 80px"
+      style="
+        width:88px;
+        margin:150px 80px
+      "
       ellipsis={{ suffix: '…', tooltip }} children={focusText} />
   {/if}
 </ConfigProvider>

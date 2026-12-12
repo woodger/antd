@@ -1,10 +1,12 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { verifySelectSurfaceEventGraph } from './select-surface-assertions';
 import type { ModalLoadingCleanup, ModalLoadingNode, ModalLoadingPoint } from './modal-loading-metrics.mjs';
 import type { ModalLoadingSourceCase } from './modal-loading-reference';
 type Mode = 'native' | 'source';
 type Skeleton = Pick<ModalLoadingPoint, 'nodes' | 'skeletonRows'>;
+// Read the requested attribute without conflating absence and empty text.
 const attribute = (node: ModalLoadingNode, name: string) => node.attributes?.find(([key]) => key === name)?.[1];
+// Express the node position relative to the comparison origin.
 const relative = (node: ModalLoadingNode, root: ModalLoadingNode) => {
   assert(node.box && root.box);
   return {
@@ -14,6 +16,7 @@ const relative = (node: ModalLoadingNode, root: ModalLoadingNode) => {
     height: node.box.height
   };
 };
+// Compare computed declarations for the current modal surface.
 function computed(
   actual: ModalLoadingNode,
   source: ModalLoadingNode,
@@ -124,6 +127,7 @@ export function verifyModalLoadingSkeleton(
     computed(observed, row, 'row', label + '/row' + index, applied, mode);
   });
 }
+// Inspect loading callbacks independently of the DOM state.
 function callbacks(
   actual: ModalLoadingPoint['owner'],
   source: ModalLoadingPoint['owner'],
@@ -139,6 +143,7 @@ function callbacks(
     );
   }
 }
+// Match the dialog's mount and removal observations.
 function lifecycle(
   actual: ModalLoadingPoint['owner'],
   source: ModalLoadingPoint['owner'],
@@ -173,6 +178,7 @@ function lifecycle(
   }
   assert(actual.activity.every(row => ['body-render', 'footer-render'].includes(row.kind)));
 }
+// Compare the loading dialog and owner state at the same observation point.
 export function verifyModalLoadingPoint(
   actual: ModalLoadingPoint,
   source: ModalLoadingPoint,
@@ -183,6 +189,7 @@ export function verifyModalLoadingPoint(
   mode: Mode = 'native'
 ): string[] {
   const failures: string[] = [];
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (part: string, fn: () => void) => {
     try {
     fn();
@@ -289,6 +296,7 @@ export function verifyModalLoadingPoint(
   check('skeleton', () => verifyModalLoadingSkeleton(actual, source, label, applied, mode));
   return failures;
 }
+// Check for retained controls and refs after closing the loading dialog.
 export function verifyModalLoadingCleanup(
   actual: ModalLoadingCleanup,
   late: ModalLoadingCleanup,
@@ -318,6 +326,7 @@ export function verifyModalLoadingCleanup(
   }
   catch (error) { return [label + ': ' + String(error)]; }
 }
+// Separate expected loading diagnostics from unexpected browser messages.
 export function verifyModalLoadingDiagnostics(
   errors: readonly unknown[],
   diagnostics: ReadonlyArray<{ type: string }>,

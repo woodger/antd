@@ -1,6 +1,9 @@
+// Slider tokens link handle dimensions and rail geometry to the control scale.
+
 import type { AliasToken } from './theme-token.types';
 import { FastColor } from '../color/fast-color.engine';
 
+// Derive track, handle and hit area dimensions from the control scale.
 export function prepareSliderTokens(token: AliasToken) {
   const controlSize = token.controlHeightLG / 4;
   const handleActiveColor = token.colorPrimary;

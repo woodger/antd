@@ -1,8 +1,10 @@
+// Capture form and item class overrides with their computed CSS.
 export function formRootMetrics() {
   const host = document.querySelector('[data-root-case]')!;
   const item = host.querySelector('.ant-form-item')!;
   const input = item.querySelector('input')!;
 
+  // Read computed presentation for a single rendered element.
   function metrics(node: Element | null) {
     if (!node) {
       return null;

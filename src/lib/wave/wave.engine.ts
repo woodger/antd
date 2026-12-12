@@ -1,3 +1,5 @@
+// Wave picks a usable computed color before the component starts its visual feedback.
+
 import type { WaveColorSource } from './wave.types';
 
 /** The list of exceptions repeats the upstream, including the original sensitivity to the register. */
@@ -10,6 +12,7 @@ export function isValidWaveColor(color: unknown): color is string {
     && color !== 'transparent' && color !== 'canvastext';
 }
 
+// Choose a valid ripple color from the preferred property and computed fallbacks.
 export function getWaveColor(
   style: Pick<CSSStyleDeclaration, 'color' | 'borderTopColor' | 'borderColor' | 'backgroundColor'>,
   source?: WaveColorSource

@@ -1,3 +1,4 @@
+// Capture the button element, icon and content styles under a custom prefix.
 export function snapshotButtonPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

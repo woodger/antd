@@ -1,3 +1,4 @@
+// Read the computed list geometry and colors for the selected theme.
 export function snapshotListyTheme() {
   // Fixes computed declarations. The missing node remains null in the picture.
   function properties(node: Element | null, names: string[]) {
@@ -35,6 +36,7 @@ export function snapshotListyTheme() {
   );
 }
 
+// Measure the virtual viewport and rendered items together.
 export function snapshotListyVirtualSizes() {
   return Object.fromEntries(
     [...document.querySelectorAll<HTMLElement>('[data-listy-theme]')].map(host => [

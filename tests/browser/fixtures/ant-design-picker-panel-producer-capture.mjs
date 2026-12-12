@@ -1,5 +1,5 @@
 // Records actual panel and extra footer callback output from the verified React distribution.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { observePickerPanelProducer } from '../picker-panel-producer-driver.ts';
@@ -63,7 +63,10 @@ async function mount(page, profile) {
       return h(React.Fragment, null,
         h('button', { id: 'panel-producer-open', onClick: () => setOpen(true) }, 'Open'),
         h('button', { id: 'panel-producer-close', onClick: () => setOpen(false) }, 'Close'),
-        h('button', { id: 'panel-producer-update', onClick: () => { revision = 1; setVersion(1); } }, 'Update'),
+        h('button', { id: 'panel-producer-update', onClick: () => {
+          revision = 1;
+          setVersion(1);
+        } }, 'Update'),
         h('button', { id: 'panel-producer-read', onClick: () => {
           document.querySelector('#panel-producer-log').textContent = JSON.stringify([...new Set(calls.splice(0))]);
         } }, 'Read'),

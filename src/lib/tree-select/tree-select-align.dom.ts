@@ -194,7 +194,8 @@ export function createTreeSelectAlign(
 
     dirty = false;
     forced = false;
-    // Rule 2: the first watchScrollTargets fills the record before calling the position.
+    // Non-null lookup is safe because watchScrollTargets populates this popup before
+    // the first measurement and refreshes the entry on each container change.
     const clippingEntry = clipping.get(popup)!;
     const geometry = surface.geometry(anchor, clippingEntry.nodes);
     if (geometry.scaleX && geometry.scaleY) {

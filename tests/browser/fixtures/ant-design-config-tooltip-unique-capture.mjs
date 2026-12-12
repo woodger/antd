@@ -1,5 +1,5 @@
 // Compares ConfigProvider's shared-tooltip option with the published Ant Design bundle.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { observeConfigTooltipUnique } from '../config-provider/tooltip-unique-driver.ts';

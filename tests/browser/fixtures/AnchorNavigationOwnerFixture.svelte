@@ -46,8 +46,14 @@
       onClick={callbacks.click} onChange={callbacks.change} />
   {/if}
   <div id="anchor-navigation-scroll" bind:this={scroller}
-    style="height:120px; overflow:auto">
-    <div style="height:1000px; position:relative">
+    style="
+      height:120px;
+      overflow:auto
+    ">
+    <div style="
+      height:1000px;
+      position:relative
+    ">
       {#each anchorNavigationSections as { id, top } (id)}<div {id}
         style={`position:absolute; top:${top}px; height:24px`}>{id}</div>{/each}
     </div>

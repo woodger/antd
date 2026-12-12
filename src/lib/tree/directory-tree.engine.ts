@@ -1,3 +1,5 @@
+// Directory selection computes ranges in tree traversal order using the configured key field.
+
 import { getTreeChildren } from './tree.engine';
 import type { TreeFieldNames, TreeKey } from './tree.types';
 
@@ -12,12 +14,14 @@ function traverse<Data extends object>(
   }
 }
 
+// Look up the configured key without treating zero as absent.
 function nodeKey(node: object, fieldNames?: TreeFieldNames): TreeKey | undefined {
   const key: unknown = Reflect.get(node, fieldNames?.key || 'key');
   return typeof key === 'string' || typeof key === 'number' || typeof key === 'bigint'
     ? key : undefined;
 }
 
+// Collect the directory range between both endpoints in traversal order.
 export function getDirectoryRangeKeys<Data extends object>(
   treeData: readonly Data[],
   expandedKeys: readonly TreeKey[],

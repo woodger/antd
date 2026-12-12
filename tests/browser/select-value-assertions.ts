@@ -8,6 +8,7 @@ import type { SelectValueSnapshot } from './select-value-reference';
 import type { SelectValueSample } from './fixtures/select-value-cases';
 import { selectValueNativeView, selectValuePublicClasses } from './select-value-native';
 
+// Wait for the selection and displayed labels to stabilize.
 export async function settleSelectValue(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -23,6 +24,7 @@ export async function settleSelectValue(page: Page) {
   throw Error('Select value DOM, public owner and complete callback ledger did not settle');
 }
 
+// Compare the selected values and labels with the recorded reference state.
 export function verifySelectValue(
   actual: ReturnType<typeof readSelectValue>,
   source: SelectValueSnapshot,

@@ -104,6 +104,12 @@
   }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 <section data-surface-case={sampleId} data-surface-bound={Boolean(control)} style={'font-family:initial;'
   + 'font-size:16px;'
   + 'line-height:normal'}>
@@ -134,9 +140,3 @@
     };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

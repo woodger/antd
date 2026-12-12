@@ -1,3 +1,6 @@
+// Watermark coordinates tile rendering and managed overlays. Async image callbacks must respect the
+// lifetime of their owner.
+
 import { drawWatermark, measureWatermark } from './watermark.draw';
 import {
   equalWatermarkKeys,
@@ -16,6 +19,7 @@ export interface WatermarkRuntimeOptions extends Pick<
   defaults?: Pick<Required<WatermarkFont>, 'color' | 'fontSize'> & { zIndex: number; };
 }
 
+// Manage the watermark layer and its observers in the root's document.
 export function createWatermarkRuntime(
   root: HTMLDivElement,
   getOnRemove: () => WatermarkProps['onRemove']
@@ -40,6 +44,7 @@ export function createWatermarkRuntime(
   const intendedStyle = document.createElement('div').style;
   const pendingImages = new Set<HTMLImageElement>();
 
+  // Attach the current tile only to holders still owned by this runtime.
   function append(holder: HTMLElement) {
     if (!active || !data || !targets.has(holder)) {
       return;
@@ -69,6 +74,7 @@ export function createWatermarkRuntime(
     }
   }
 
+  // Avoid overlapping canvas renders when several inputs change together.
   function render() {
     if (!active || busy) {
       return;
@@ -95,6 +101,7 @@ export function createWatermarkRuntime(
     const [gapX, gapY] = gap;
     const rotate = current.rotate ?? -22;
 
+    // Paint text or the resolved image into the repeated tile.
     function draw(content: readonly WatermarkContentLine[] | HTMLImageElement) {
       if (!active) {
         return;
@@ -122,6 +129,7 @@ export function createWatermarkRuntime(
     if (current.image) {
       const image = new view.Image();
       pendingImages.add(image);
+      // Release image callbacks before choosing the loaded image or fallback.
       const finish = (valid: boolean) => {
         image.onload = null;
         image.onerror = null;
@@ -142,6 +150,7 @@ export function createWatermarkRuntime(
   const observer = typeof view.MutationObserver === 'function'
     ? new view.MutationObserver(records => {
       for (const record of records) {
+        // Recognize a managed mark even when a containing subtree was removed.
         const owned = (node: Node) => [...marks.values()].includes(node as HTMLDivElement);
         if ([...record.removedNodes].some(owned)
           || record.type === 'attributes'
@@ -167,6 +176,7 @@ export function createWatermarkRuntime(
     })
     : undefined;
 
+  // Discard self-generated mutation records before resuming observation.
   function observe() {
     observer?.takeRecords();
     observer?.disconnect();
@@ -178,6 +188,7 @@ export function createWatermarkRuntime(
     }
   }
 
+  // Detach the mark associated with a single holder.
   function remove(holder: HTMLElement) {
     const mark = marks.get(holder);
     if (mark?.parentElement === holder)
@@ -188,6 +199,7 @@ export function createWatermarkRuntime(
   observe();
 
   return {
+    // Refresh the target set and image settings for the current owner.
     configure(next: WatermarkRuntimeOptions, panels: ReadonlySet<HTMLElement>) {
       if (!active) {
         return;
@@ -195,6 +207,7 @@ export function createWatermarkRuntime(
       options = next;
       intendedStyle.cssText = next.containerStyle;
       const computed = view.getComputedStyle(root);
+      // Read a numeric CSS value with the configured fallback.
       const number = (name: string, fallback: number) => {
         const value = Number.parseFloat(computed.getPropertyValue(name));
         return Number.isFinite(value) ? value : fallback;
@@ -258,10 +271,12 @@ export function createWatermarkRuntime(
         render();
       }
     },
+    // Release a holder only while the runtime still owns its targets.
     remove(holder: HTMLElement) {
       if (active)
         remove(holder);
     },
+    // Stop observers and release every mark created by this runtime.
     destroy() {
       if (!active) {
         return;

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
 import type { ModesCase } from './select-components-modes-reference';
 import type { SelectComponentsModesNode } from './select-components-modes-metrics.mjs';

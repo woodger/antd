@@ -1,3 +1,4 @@
+// Read configured layout direction, spacing and border declarations.
 export function snapshotLayoutConfig() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-layout-config]')]
     .map(host => [host.dataset.layoutConfig, Object.fromEntries(

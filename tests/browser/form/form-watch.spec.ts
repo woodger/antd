@@ -36,11 +36,7 @@ async function readSnapshot(page: Page, includeEffects: boolean) {
   }, includeEffects);
 }
 
-async function check(
-  page: Page,
-  stage: Stage,
-  corrections?: WatchCorrections
-) {
+async function check(page: Page, stage: Stage, corrections?: WatchCorrections) {
   const sample = observation.cases[stage];
   const expected = { ...sample, outer: { ...sample.outer, ...corrections } };
   const includeEffects = 'effects' in sample;

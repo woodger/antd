@@ -1,5 +1,8 @@
+// Skeleton derives placeholder geometry from component options without measuring the page.
+
 import type { SkeletonProps, SkeletonWidth } from './skeleton.types';
 
+// Convert numeric skeleton widths to CSS lengths while retaining authored strings.
 export function normalizeSkeletonWidth(
   value: SkeletonWidth | undefined,
   fallback?: string
@@ -11,12 +14,14 @@ export function normalizeSkeletonWidth(
   return typeof value === 'string' && value.trim() ? value.trim() : fallback;
 }
 
+// Normalize the number of paragraph lines before creating placeholders.
 export function normalizeSkeletonRows(rows: number | undefined, fallback: number): number {
   return typeof rows === 'number' && Number.isFinite(rows) && rows >= 0
     ? Math.min(1000, Math.floor(rows))
     : fallback;
 }
 
+// Resolve title and paragraph defaults in relation to the avatar.
 export function resolveSkeletonLayout(
   { avatar = false, title = true, paragraph = true }: Pick<
     SkeletonProps,

@@ -1,21 +1,28 @@
+// Progress normalizes sizes, status and percentages before the line and circle renderers consume
+// them.
+
 import type { ProgressCircleSize, ProgressLineSize, ProgressStatus } from './progress.types';
 
+// Restrict the painted percentage to the interval from zero to one hundred.
 export function normalizeProgressPercent(percent: number | undefined): number {
   return typeof percent === 'number' && Number.isFinite(percent)
     ? Math.max(0, Math.min(100, percent))
     : 0;
 }
 
+// Honor an explicit status before deriving one from completion.
 export function resolveProgressStatus(percent: number, status?: ProgressStatus): ProgressStatus {
   return status && ['normal', 'active', 'exception', 'success'].includes(status)
     ? status
     : normalizeProgressPercent(percent) === 100 ? 'success' : 'normal';
 }
 
+// Reject non-finite and nonpositive dimensions before computing geometry.
 function positive(value: number | undefined, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : fallback;
 }
 
+// Resolve line dimensions with size-specific defaults for the stroke.
 export function resolveProgressLineSize(size?: ProgressLineSize) {
   const fallback = size === 'small' ? 6 : 8;
   const width = typeof size === 'number'
@@ -32,6 +39,7 @@ export function resolveProgressLineSize(size?: ProgressLineSize) {
   };
 }
 
+// Choose a single diameter from a named, scalar or paired size.
 export function resolveProgressCircleSize(size?: ProgressCircleSize): number {
   if (Array.isArray(size)) {
     const value = size[0] ?? size[1];
@@ -40,6 +48,7 @@ export function resolveProgressCircleSize(size?: ProgressCircleSize): number {
   return typeof size === 'number' ? positive(size, 120) : size === 'small' ? 60 : 120;
 }
 
+// Keep the stroke within the circle when deriving radius and path lengths.
 export function getProgressCircleGeometry(percent: number, diameter: number, strokeWidth?: number) {
   const width = Math.min(
     99.9,

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import {
   readQuarterSourceProducerChunks, readQuarterSourceProducerChunk
 } from './date-picker-quarter-reference.mjs';
@@ -65,6 +65,7 @@ function rawAt(graph: unknown, path: Array<string | number>) {
 const attr = (surface: QuarterSourceSurface, name: string) =>
   surface.attributes.find(row => row[0] === name)?.[1] ?? null;
 
+// Validate the shape of the browser observation before using it in a typed comparison.
 export function readNativeQuarterPoint(value: unknown): NativeQuarterPoint {
   const point = object(value), owner = object(point.owner);
   assert.equal(owner.picker, 'quarter');
@@ -84,6 +85,7 @@ interface IdentityProof {
   dates: Map<number, number>; nativeDates: Map<number, number>;
   modes: Map<number, number>; nativeModes: Map<number, number>;
 }
+// Keep identity bindings local to one picker case across its successive observations.
 export function createQuarterProof() {
   return { root: null as number | null, control: null as number | null,
     focus: null as number | null, blur: null as number | null, inputs: [] as number[],
@@ -104,6 +106,7 @@ function bindIdentity(
   forward.set(source, actual);
   reverse.set(actual, source);
 }
+// Validate the temporal fields before comparing date identities.
 function validateDate(value: QuarterSourceDate, owner: QuarterSourceOwner) {
   assert.equal(value.temporal.valid, true);
   const inputDate = new Date(value.temporal.epoch);
@@ -118,6 +121,7 @@ function validateDate(value: QuarterSourceDate, owner: QuarterSourceOwner) {
       'Actual authored date alias ' + role);
   }
 }
+// Compare a date pair with the case's rules for absent values.
 function sameDate(
   actual: QuarterSourceDate,
   source: QuarterSourceDate,
@@ -135,6 +139,7 @@ function sameDate(
   assert.deepEqual(actual.encoded, source.encoded);
   bindIdentity(actual.identity, source.identity, proof.dates, proof.nativeDates, 'Dayjs');
 }
+// Keep the order and length of date arguments significant.
 function sameDates(
   actual: QuarterSourceDatePath[],
   source: QuarterSourceDatePath[],
@@ -149,6 +154,7 @@ function sameDates(
     assert.equal(object(rawAt(raw, date.path)).ref, date.value.identity);
   }
 }
+// Check the callback receiver independently of the serialized date arguments.
 export function verifyQuarterReceiverBoundary(
   actual: QuarterSourceInvocation,
   source: QuarterSourceInvocation
@@ -161,6 +167,7 @@ export function verifyQuarterReceiverBoundary(
   assert.equal(actual.receiver.isNull, false);
   assert(Number.isSafeInteger(actual.receiver.identity) && actual.receiver.identity! > 0);
 }
+// Check the extra calendar information passed to a single picker callback.
 export function verifyQuarterSingleCalendarInfoBoundary(
   actual: QuarterSourceInvocation,
   source: QuarterSourceInvocation
@@ -170,6 +177,7 @@ export function verifyQuarterSingleCalendarInfoBoundary(
     $: 'object', properties: [{ key: 'source', value: 'date' }]
   });
 }
+// Compare empty calendar arguments without assuming that a date is present.
 export function verifyQuarterSingleEmptyCalendarBoundary(
   actual: QuarterSourceInvocation,
   source: QuarterSourceInvocation
@@ -183,6 +191,7 @@ export function verifyQuarterSingleEmptyCalendarBoundary(
   assert.equal(property(actual.encodedArguments, '1'), '');
   verifyQuarterSingleCalendarInfoBoundary(actual, source);
 }
+// Expose the panel modes in a form that preserves range order.
 function modeArray(call: QuarterSourceInvocation) {
   const path = call.name === 'panel' ? [1] : call.name === 'picker-value' ? [1, 'mode'] : null;
   if (!path) {
@@ -196,6 +205,7 @@ function modeArray(call: QuarterSourceInvocation) {
   assert.equal(node.array, true);
   return node;
 }
+// Compare callback payloads and dispatch order for the current point.
 function sameCallbacks(
   actual: NativeQuarterPoint,
   source: QuarterSourcePoint,
@@ -239,6 +249,7 @@ function sameCallbacks(
     }
   }
 }
+// Restrict panel comparisons to the surfaces currently visible.
 function visiblePanels(point: Pick<QuarterSourcePoint, 'popups'>) {
   return point.popups.filter(popup => popup.visible).map(popup => ({
     count: popup.panels.length,
@@ -254,9 +265,11 @@ function visiblePanels(point: Pick<QuarterSourcePoint, 'popups'>) {
     timeColumns: popup.columns
   }));
 }
+// Read the requested state from the calendar cell.
 function cellFlag(surface: QuarterSourceSurface, name: string) {
   return (attr(surface, 'class') ?? '').split(/\s+/).includes('ant-picker-cell-' + name);
 }
+// Identify the view represented by the current calendar panel.
 function panelMode(className: string) {
   const names = ['date', 'quarter', 'month', 'year', 'decade'];
   const tokens = className.split(/\s+/);
@@ -264,6 +277,7 @@ function panelMode(className: string) {
   assert.equal(modes.length, 1, 'One actual calendar mode class token');
   return modes[0];
 }
+// Share the picker comparison between the immediate and settled phases.
 function verifyPoint(
   actual: NativeQuarterPoint,
   source: QuarterSourcePoint,
@@ -343,6 +357,7 @@ function verifyPoint(
     sourceCaret: source.inputs.map(input => [input.selectionStart, input.selectionEnd, input.selectionDirection]),
     nativeCaret: actual.inputs.map(input => [input.selectionStart, input.selectionEnd, input.selectionDirection]) });
 }
+// Compare the settled picker state with its source checkpoint using the case's identity map.
 export function verifyQuarterPoint(
   actual: NativeQuarterPoint,
   source: QuarterSourcePoint,
@@ -352,6 +367,7 @@ export function verifyQuarterPoint(
 ) {
   verifyPoint(actual, source, proof, variant, label, true);
 }
+// Compare the immediate input phase before the picker has settled.
 export function verifyQuarterInputPhase(
   actual: NativeQuarterPoint,
   source: QuarterSourcePoint,
@@ -368,6 +384,7 @@ export interface QuarterProducerProof {
   witnesses: Map<QuarterSourceVariant, Set<string>>;
   matchedInvocations: number;
 }
+// Identify matching producer calls by their observed arguments.
 function producerSignature(call: Record<string, unknown>) {
   const dates = array(call.dates) as QuarterSourceDatePath[];
   const info = object(property(call.encodedArguments, '1'));
@@ -395,6 +412,7 @@ function producerSignature(call: Record<string, unknown>) {
     returned: call.returned
   });
 }
+// Track producer boundaries across chunks belonging to the same sample.
 export function createQuarterProducerProof(sample: QuarterSample): QuarterProducerProof {
   const witnesses = new Map<QuarterSourceVariant, Set<string>>();
   for (const variant of ['first', 'repeat'] as const) {
@@ -414,6 +432,7 @@ export function createQuarterProducerProof(sample: QuarterSample): QuarterProduc
   }
   return { cursor: 0, boundary: 0, chunks: 0, witnesses, matchedInvocations: 0 };
 }
+// Validate the next producer window against the previous cursor and action boundaries.
 export function verifyQuarterProducerChunk(
   value: unknown,
   proof: QuarterProducerProof,

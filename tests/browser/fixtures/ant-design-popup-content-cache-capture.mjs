@@ -1,5 +1,5 @@
 // Measures retained content and forced mounting using the official Ant Design React UMD.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {
@@ -32,15 +32,34 @@ function mountFixture(profile, options) {
     /** Changes the bound owner fields together for the close-and-edit case. */
     function update(action) {
       switch (action) {
-        case 'edit': setRevision(previous => previous + 1); break;
-        case 'open': setOpen(true); break;
-        case 'close': setOpen(false); break;
-        case 'close-edit': setRevision(previous => previous + 1); setOpen(false); break;
-        case 'replace': setReplaced(true); break;
-        case 'fresh': setFresh(true); break;
-        case 'cached': setFresh(false); break;
-        case 'force': setForce(true); break;
-        case 'unforce': setForce(false); break;
+        case 'edit':
+          setRevision(previous => previous + 1);
+          break;
+        case 'open':
+          setOpen(true);
+          break;
+        case 'close':
+          setOpen(false);
+          break;
+        case 'close-edit':
+          setRevision(previous => previous + 1);
+          setOpen(false);
+          break;
+        case 'replace':
+          setReplaced(true);
+          break;
+        case 'fresh':
+          setFresh(true);
+          break;
+        case 'cached':
+          setFresh(false);
+          break;
+        case 'force':
+          setForce(true);
+          break;
+        case 'unforce':
+          setForce(false);
+          break;
       }
     }
 

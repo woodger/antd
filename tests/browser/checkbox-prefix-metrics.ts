@@ -1,3 +1,4 @@
+// Record the prefixed check mark and label with their computed styles.
 export function snapshotCheckboxPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>
@@ -11,6 +12,7 @@ export function snapshotCheckboxPrefix() {
       property, computed.getPropertyValue(property)
     ]));
   };
+  // Record mark and label state for a single checkbox.
   const checkbox = (node: Element) => {
     const input = node.querySelector<HTMLInputElement>('input')!;
     const icon = input.parentElement!;

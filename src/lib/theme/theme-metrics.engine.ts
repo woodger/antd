@@ -1,3 +1,5 @@
+// Theme metrics expand seed values into reusable typography, control, spacing and radius scales.
+
 import type {
   CommonMapToken,
   FontMapToken,
@@ -7,10 +9,12 @@ import type {
   SizeMapToken
 } from './theme-token.types';
 
+// Keep eight pixels of leading when converting a font size to a unitless line height.
 export function getLineHeight(fontSize: number) {
   return (fontSize + 8) / fontSize;
 }
 
+// Build the type scale around the supplied base size.
 export function getFontSizes(base: number) {
   const fontSizes = Array.from({ length: 10 }).map((_, index) => {
     const i = index - 1;
@@ -28,6 +32,7 @@ export function getFontSizes(base: number) {
   }));
 }
 
+// Combine the font scale with the matching line heights.
 const genFontMapToken = (fontSize: number): FontMapToken => {
   const fontSizePairs = getFontSizes(fontSize);
   const fontSizes = fontSizePairs.map((pair) => pair.size);
@@ -70,6 +75,7 @@ const genFontMapToken = (fontSize: number): FontMapToken => {
 
 export { genFontMapToken };
 
+// Expand the size unit and step into the standard spacing scale.
 export function genSizeMapToken(token: SeedToken): SizeMapToken {
   const { sizeUnit, sizeStep } = token;
 
@@ -86,6 +92,7 @@ export function genSizeMapToken(token: SeedToken): SizeMapToken {
   };
 }
 
+// Scale the other control variants from the base height.
 const genControlHeight = (token: SeedToken): HeightMapToken => {
   const { controlHeight } = token;
 
@@ -98,6 +105,7 @@ const genControlHeight = (token: SeedToken): HeightMapToken => {
 
 export { genControlHeight };
 
+// Derive corner sizes with the theme's rounding and threshold rules.
 const genRadius = (radiusBase: number,): Pick<
   MapToken,
   'borderRadiusXS' | 'borderRadiusSM' | 'borderRadiusLG' | 'borderRadius' | 'borderRadiusOuter'
@@ -157,6 +165,7 @@ const genRadius = (radiusBase: number,): Pick<
 };
 
 export { genRadius };
+// Derive shared motion, radius and control metrics from the seed.
 export function genCommonMapToken(token: SeedToken): CommonMapToken {
   const { motionUnit, motionBase, borderRadius, lineWidth } = token;
 
@@ -172,6 +181,7 @@ export function genCommonMapToken(token: SeedToken): CommonMapToken {
   };
 }
 
+// Apply the compact spacing steps to the same base unit.
 export function genCompactSizeMapToken(token: SeedToken): SizeMapToken {
   const { sizeUnit, sizeStep } = token;
 

@@ -41,7 +41,10 @@
               {@render contents()}
             </div>
           {:else}
-            <div bind:this={container} id="geometry-portal" style="position:absolute;inset:0;">
+            <div bind:this={container} id="geometry-portal" style="
+              position:absolute;
+              inset:0;
+            ">
               {@render contents()}
             </div>
           {/if}

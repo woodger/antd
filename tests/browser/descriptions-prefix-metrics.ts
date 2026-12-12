@@ -1,3 +1,4 @@
+// Resolve description slots by the active prefix and record their visible styles.
 export function snapshotDescriptionsPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

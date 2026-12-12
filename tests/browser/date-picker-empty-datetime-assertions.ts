@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { actions } from './date-picker-empty-datetime-cases.mjs';
 import type {
   EmptyDatetimeSourceCallback,
@@ -29,6 +29,7 @@ const array = (value: unknown): unknown[] => {
   assert(Array.isArray(value));
   return value;
 };
+// Read an argument field from the encoded callback graph.
 const encodedProperty = (value: unknown, key: string) => {
   const properties = array(object(value).properties).map(object);
   const property = properties.find(row => row.key === key);
@@ -36,6 +37,7 @@ const encodedProperty = (value: unknown, key: string) => {
   return property.value;
 };
 
+// Validate the shape of the browser observation before using it in a typed comparison.
 export function readNativeEmptyDatetimePoint(value: unknown): NativeEmptyDatetimePoint {
   const point = object(value);
   const owner = object(point.owner);
@@ -51,11 +53,13 @@ export function readNativeEmptyDatetimePoint(value: unknown): NativeEmptyDatetim
   return value as NativeEmptyDatetimePoint;
 }
 
+// Keep identity bindings local to one picker case across its successive observations.
 export function createEmptyDatetimeProof() {
   return { root: null as number | null, inputs: [] as number[], points: 0,
     callbackBoundaries: [] as unknown[] };
 }
 
+// Compare a date pair with the case's rules for absent values.
 function sameDate(actual: EmptyDatetimeSourceDate, source: EmptyDatetimeSourceDate) {
   assert.deepEqual(Object.keys(actual.temporal), Object.keys(source.temporal));
   for (const key of ['valid', 'epoch', 'iso', 'fields', 'locale'] as const) {
@@ -68,6 +72,7 @@ function sameDate(actual: EmptyDatetimeSourceDate, source: EmptyDatetimeSourceDa
   assert.equal(object(object(actual.raw).root).ref, actual.identity);
 }
 
+// Keep the order and length of date arguments significant.
 function sameDates(actual: EmptyDatetimeSourceCallback, source: EmptyDatetimeSourceCallback) {
   assert.equal(actual.actualArgumentCount, source.actualArgumentCount);
   assert.equal(actual.dates.length, source.dates.length);
@@ -77,6 +82,7 @@ function sameDates(actual: EmptyDatetimeSourceCallback, source: EmptyDatetimeSou
   }
 }
 
+// Collect visible time choices by column without merging their disabled states.
 function timeColumns(point: { popups: unknown[] }, side: 'native' | 'source') {
   return point.popups.map(object).filter(popup => popup.visible === true).map(popup =>
     array(popup.columns).map(value => {
@@ -100,6 +106,7 @@ export const emptyDatetimeCallbackBoundaries = Object.freeze({
   singleEmptyCalendar: 'Source Single cancellation passes undefined/undefined/{}; Native preserves null/empty-string/{source:"date"}.'
 });
 
+// Check the callback receiver independently of the serialized date arguments.
 export function verifyEmptyDatetimeCallbackReceiverBoundary(
   actual: EmptyDatetimeSourceCallback,
   source: EmptyDatetimeSourceCallback
@@ -113,6 +120,7 @@ export function verifyEmptyDatetimeCallbackReceiverBoundary(
   assert(Number.isSafeInteger(actual.receiver.identity) && actual.receiver.identity! > 0);
 }
 
+// Check the extra calendar information passed to a single picker callback.
 export function verifyEmptyDatetimeSingleCalendarInfoBoundary(
   actual: EmptyDatetimeSourceCallback,
   source: EmptyDatetimeSourceCallback
@@ -127,6 +135,7 @@ export function verifyEmptyDatetimeSingleCalendarInfoBoundary(
   });
 }
 
+// Compare empty calendar arguments without assuming that a date is present.
 export function verifyEmptyDatetimeSingleEmptyCalendarBoundary(
   actual: EmptyDatetimeSourceCallback,
   source: EmptyDatetimeSourceCallback
@@ -141,6 +150,7 @@ export function verifyEmptyDatetimeSingleEmptyCalendarBoundary(
   verifyEmptyDatetimeSingleCalendarInfoBoundary(actual, source);
 }
 
+// Resolve the original date identity from the serialized invocation.
 function rawArgumentDateIdentity(call: EmptyDatetimeSourceCallback, path: number[]) {
   const graph = object(call.rawArguments);
   let value = object(graph.root);
@@ -154,6 +164,7 @@ function rawArgumentDateIdentity(call: EmptyDatetimeSourceCallback, path: number
   return value.ref;
 }
 
+// Compare callback order, receivers and date arguments through empty-value transitions.
 export function verifyEmptyDatetimeCallbacks(
   actual: NativeEmptyDatetimePoint,
   source: EmptyDatetimeSourcePoint
@@ -163,6 +174,7 @@ export function verifyEmptyDatetimeCallbacks(
   assert.equal(actualCalls.length, originalCalls.length, 'Full public callback ledger length');
   const sourceToNative = new Map<number, number>();
   const nativeToSource = new Map<number, number>();
+  // Record the correspondence between native and source date objects.
   const bindDate = (date: EmptyDatetimeSourceDate, original: EmptyDatetimeSourceDate) => {
     if (sourceToNative.has(original.identity)) {
       assert.equal(date.identity, sourceToNative.get(original.identity),
@@ -209,6 +221,7 @@ export function verifyEmptyDatetimeCallbacks(
   }
 }
 
+// Match the input, calendar and owner state at one empty date-time checkpoint.
 export function verifyEmptyDatetimePoint(
   actual: NativeEmptyDatetimePoint,
   source: EmptyDatetimeSourcePoint,
@@ -248,6 +261,7 @@ export function verifyEmptyDatetimePoint(
   proof.points++;
 }
 
+// Check that the disposed owner has no surviving control or popup activity.
 export function verifyEmptyDatetimeDisposal(
   disposal: { beforeUnmount: NativeEmptyDatetimePoint; cleanup: NativeEmptyDatetimePoint;
     late: NativeEmptyDatetimePoint; trace: string[] },

@@ -13,6 +13,7 @@ export interface TreeSelectSuffixContainerSnapshot {
 export function projectTreeSelectSuffixContainer(snapshot: TreeSelectSuffixContainerSnapshot) {
   // Rounds the fractional dimension to the thousandth for comparing images.
   const round = (value: number) => Math.round(value * 1000) / 1000;
+  // Express the node position relative to the comparison origin.
   const relative = (node: PositionedBox) => ({
     x: round(node.rect.left - snapshot.host.rect.left),
     y: round(node.rect.top - snapshot.host.rect.top)
@@ -32,6 +33,7 @@ export function projectTreeSelectSuffixContainer(snapshot: TreeSelectSuffixConta
   };
 }
 
+// Measure the popup and its scroll container relative to the suffix.
 export function readTreeSelectSuffixContainer(): TreeSelectSuffixContainerSnapshot {
   const host = document.querySelector<HTMLElement>('[data-suffix-layout-case]')!;
   const root = host.querySelector<HTMLElement>('.ant-select')!;

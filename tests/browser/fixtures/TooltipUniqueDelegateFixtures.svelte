@@ -52,6 +52,14 @@
   }
 </script>
 
+<style>
+  .triggers {
+    display: flex;
+    gap: 160px;
+    margin: 160px 0 120px 90px;
+  }
+</style>
+
 {#snippet item(id: 'a' | 'b')}
   {@const click = mode === 'keyboard' || mode === 'pending' || mode === 'default-open'}
   {@const controlled = mode === 'controlled'}
@@ -97,14 +105,6 @@
       children={trigger} />
   {/if}
 {/snippet}
-
-<style>
-  .triggers {
-    display: flex;
-    gap: 160px;
-    margin: 160px 0 120px 90px;
-  }
-</style>
 
 <section id="tooltip-unique-delegate-fixture">
   <label>Delegate case <select value={mode} onchange={event => select(event.currentTarget.value)}>

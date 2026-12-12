@@ -27,13 +27,28 @@
 
     const next = { ...owner, revision: 1 };
     switch (scenario.update) {
-      case 'step': next.step = scenario.stringMode ? '0.2' : 2; break;
-      case 'mode': next.stringMode = true; next.step = '2'; break;
-      case 'remove': next.mounted = false; break;
-      case 'wheel': next.wheel = false; break;
-      case 'keyboard': next.keyboard = false; break;
-      case 'drop': next.notify = false; break;
-      case 'value': next.value = 7; break;
+      case 'step':
+        next.step = scenario.stringMode ? '0.2' : 2;
+        break;
+      case 'mode':
+        next.stringMode = true;
+        next.step = '2';
+        break;
+      case 'remove':
+        next.mounted = false;
+        break;
+      case 'wheel':
+        next.wheel = false;
+        break;
+      case 'keyboard':
+        next.keyboard = false;
+        break;
+      case 'drop':
+        next.notify = false;
+        break;
+      case 'value':
+        next.value = 7;
+        break;
     }
     flushSync(() => { owner = next; });
   }

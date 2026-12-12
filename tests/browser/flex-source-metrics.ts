@@ -1,3 +1,4 @@
+// Measure the flex children and container as laid out by the browser.
 export function snapshotFlexSource(prefix: string) {
   const frame = document.querySelector('[data-flex-source]')!;
   const root = frame.firstElementChild!;

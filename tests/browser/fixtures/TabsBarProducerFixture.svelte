@@ -49,6 +49,15 @@
   };
 </script>
 
+<style>
+  #tabs-bar-producer-fixture {
+    width: 280px;
+  }
+  #tabs-bar-producer-fixture :global(.ant-tabs-tab) {
+    width: 100px;
+  }
+</style>
+
 {#snippet panelOne()}<input aria-label="Panel one draft" defaultValue="First panel" />{/snippet}
 {#snippet panelSix()}<input aria-label="Panel six draft" defaultValue="Last panel" />{/snippet}
 {#snippet surround(bar: Snippet)}
@@ -73,12 +82,3 @@
   <button type="button" onclick={() => { replacement = 'bar'; }}>Restore bar</button>
   <output data-bar-events>{JSON.stringify(events)}</output>
 </section>
-
-<style>
-  #tabs-bar-producer-fixture {
-    width: 280px;
-  }
-  #tabs-bar-producer-fixture :global(.ant-tabs-tab) {
-    width: 100px;
-  }
-</style>

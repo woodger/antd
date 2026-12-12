@@ -2,6 +2,7 @@
 export function initializeModalLoadingProbe() {
   const identities = new WeakMap(), retained = new Map();
   let next = 0;
+  // Assign a stable identity on the first observation of a DOM node.
   const identity = node => {
     if (!node) return null;
     if (!identities.has(node)) identities.set(node, ++next);
@@ -13,6 +14,7 @@ export function initializeModalLoadingProbe() {
     'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'justify-content', 'align-items',
     'font-family', 'font-size', 'line-height', 'color', 'background-color', 'border-radius',
     'opacity', 'visibility', 'animation-name', 'animation-duration'];
+  // Describe a retained dialog node using its original identity.
   const describe = (node, html = true) => {
     if (!node) return null;
     const element = node.nodeType === 1, shallow = element && ['BODY', 'HTML'].includes(node.tagName);
@@ -33,9 +35,11 @@ export function initializeModalLoadingProbe() {
   };
   raw.modalLoadingProbe = { describe, retained, initial: new Map() };
 }
+// Read the live modal and associate its visible elements with the owner's refs.
 export function readModalLoading() {
   const probe = raw.modalLoadingProbe, refs = raw.current.readRefs(), owner = refs.owner;
   const prefix = raw.current.read().prefixCls;
+  // Locate the requested element within the active dialog.
   const find = selector => owner?.querySelector(selector) ?? null;
   const roles = { owner, dialog: find('.' + prefix), header: find('.' + prefix + '-header'),
     title: find('.' + prefix + '-title'), close: find('.' + prefix + '-close'), body: find('.' + prefix + '-body'),
@@ -51,6 +55,7 @@ export function readModalLoading() {
     activeElement: probe.describe(document.activeElement, false),
     browserOwnedResourceCounters: { measured: false, observers: null, mutations: null, frames: null, timers: null, ports: null } };
 }
+// Inspect retained dialog references after the owner is removed.
 export function readModalLoadingCleanup() {
   return { owner: raw.current.read(),
     refs: Object.fromEntries(Object.entries(raw.current.readRefs()).map(([name, node]) => [name, node == null])),

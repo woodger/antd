@@ -90,15 +90,15 @@
   });
 
   /** CSSMotion checks whether the finished transition belongs to the icon wrapper. */
-  function end(event: TransitionEvent | AnimationEvent) {
+  function handleMotionEnd(event: TransitionEvent | AnimationEvent) {
     motion?.end(event);
   }
 
   /** The old transition can report cancellation after the new one has started. */
-  function cancel(event: TransitionEvent | AnimationEvent) {
+  function handleCancel(event: TransitionEvent | AnimationEvent) {
     const node = span;
     if (node && event.target === node && node.getAnimations().length === 0) {
-      end(event);
+      handleMotionEnd(event);
     }
   }
 </script>
@@ -108,9 +108,9 @@
     bind:this={span}
     class={[`${prefixCls}-icon`, `${prefixCls}-loading-icon`, classNames, painted.className]}
     style={serializeInlineStyleLayers([style, painted.style])}
-    ontransitionend={end}
-    ontransitioncancel={cancel}
-    onanimationend={end}
-    {@attach node => on(node, 'animationcancel', cancel)}
+    ontransitionend={handleMotionEnd}
+    ontransitioncancel={handleCancel}
+    onanimationend={handleMotionEnd}
+    {@attach node => on(node, 'animationcancel', handleCancel)}
   ><Icon name="loading" iconName="loading" /></span>
 {/if}

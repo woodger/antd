@@ -627,7 +627,7 @@
     return motion.phase === 'leave' ? undefined : 'before';
   }
 
-  function endPanelMotion(event: CssMotionEvent) {
+  function handleEndPanelMotion(event: CssMotionEvent) {
     runtime?.end('panel', event);
   }
 
@@ -647,7 +647,7 @@
     if (event.currentTarget === dialog) runtime?.closed();
   }
 
-  function cancel() {
+  function handleCancelRequest() {
     if (confirmLoading) {
       return;
     }
@@ -666,7 +666,7 @@
     event.preventDefault();
 
     if (keyboard) {
-      cancel();
+      handleCancelRequest();
     }
   }
 
@@ -722,7 +722,7 @@
     }
 
     if (start === event.pointerId && interaction.mask.closable && isBackdrop(event)) {
-      cancel();
+      handleCancelRequest();
     }
   }
 
@@ -989,7 +989,7 @@
     options={sections.cancelButtonProps}
     disabled={confirmLoading}
     text={sections.cancelText === undefined ? config.locale.cancelText : sections.cancelText}
-    action={cancel}
+    action={handleCancelRequest}
   />
 {/snippet}
 
@@ -1018,7 +1018,7 @@
         class={[`${componentPrefix}-close`, classes.close]}
         style={inlineStyleText(styles.close) || undefined}
         aria-label={config.locale.closeText} {...sections.close.attributes}
-        disabled={confirmLoading || sections.close.disabled} onclick={cancel}>
+        disabled={confirmLoading || sections.close.disabled} onclick={handleCancelRequest}>
         {#if sections.close.icon !== null}
           {#if designTheme.enabled}
             <span data-ant-modal-close-x class={`${componentPrefix}-close-x`}>
@@ -1138,8 +1138,8 @@
     style={panelStyle}
     {@attach bindPanel}
     {@attach listenForAnimationCancel}
-    onanimationend={endPanelMotion}
-    ontransitionend={endPanelMotion} ontransitioncancel={endPanelMotion}>
+    onanimationend={handleEndPanelMotion}
+    ontransitionend={handleEndPanelMotion} ontransitioncancel={handleEndPanelMotion}>
     {#if panel.renderer}
       <div data-ant-modal-render class={`${componentPrefix}-render`} {@attach watermarkPanel}>
         {#if typeof panel.renderer === 'function'}{@render panel.renderer(modalContent)}

@@ -1,3 +1,4 @@
+// Inspect prefixed tour section, title and description slots.
 export function snapshotTourPrefix() {
   const section = document.querySelector('.fixture-tour-section')!;
   const root = section.closest('.fixture-tour-prefix')!;

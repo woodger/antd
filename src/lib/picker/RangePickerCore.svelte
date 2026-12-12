@@ -44,7 +44,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import {
     createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
@@ -803,7 +803,7 @@
       preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
       onOwnedFocus: recordPickerFocus,
-      onOwnedBlur: blurWithin,
+      onOwnedBlur: handleBlurWithin,
       onPlacement: next => {
         alignedPlacement = next;
       },
@@ -1420,10 +1420,7 @@
       });
     }
   }
-  function blurInput(
-    index: number,
-    event: PickerEditorEvent<FocusEvent>
-  ) {
+  function blurInput(index: number, event: PickerEditorEvent<FocusEvent>) {
     if (editorBecameInactive(index, event.relatedTarget)) restoreInvalidEditorText(index);
 
     if (time) {
@@ -1435,7 +1432,7 @@
       }
       onBlur?.(event, { range: index === 1 ? 'end' : 'start' });
     }
-    blurWithin(event);
+    handleBlurWithin(event);
   }
 
   /** Internal blur can leave the same endpoint active when moving to the panel or a locked peer. */
@@ -1479,7 +1476,7 @@
     return texts[index] === '' || parsedInputs[index] === null;
   }
 
-  function blurWithin(event: FocusEvent) {
+  function handleBlurWithin(event: FocusEvent) {
     if (destroyed || isPickerFocusWithin(rootElement, popup, event.relatedTarget)) {
       return;
     }
@@ -2052,7 +2049,7 @@
       if (isPickerInputEvent(event)) context.native?.(event);
       context.calendar?.(event, info);
     }
-    if (!destroyed) blurWithin(event);
+    if (!destroyed) handleBlurWithin(event);
   }
 
   /** Only the first enabled endpoint receives the component autofocus request. */
@@ -2108,10 +2105,7 @@
       onkeydown: event => keyboard(event, index)
     };
   }
-  function keyboard(
-    event: PickerEditorEvent<KeyboardEvent>,
-    index: number
-  ) {
+  function keyboard(event: PickerEditorEvent<KeyboardEvent>, index: number) {
     const shared = (_event: KeyboardEvent, maskKey?: PickerMaskSharedKey) => {
       return time ? clockEditorKey(time, event, index, maskKey)
         : calendarEditorKey(event, index, maskKey);
@@ -2332,7 +2326,7 @@
   }
 
   /** Clearing the selection cannot reopen the panel through the selector. */
-  function clear(event: MouseEvent) {
+  function handleClear(event: MouseEvent) {
     event.stopPropagation();
     const close = captureClose();
     const notifyClear = onClear?.bind(callbackOwner);
@@ -2363,7 +2357,7 @@
   }
 
   /** Leaves any cell preview intact if the pointer reached that cell before this leave. */
-  function clearPresetPreview() {
+  function handleClearPresetPreview() {
     if (previewValue === 'hover') {
       presetHover = null;
     }
@@ -2571,7 +2565,7 @@
   }
 
   /** Aligns Now to the active endpoint's clock rules before confirming it. */
-  function confirmCurrentEndpoint() {
+  function handleConfirmCurrentEndpoint() {
     const index = active;
     const current = adapter.getNow();
     const restrictions = time || showTime ? timeRestriction : undefined;
@@ -2633,7 +2627,7 @@
   }
 
   /** In the popup, the event belongs to the current range endpoint. */
-  function panelFocusIn(event: DatePickerFocusEvent) {
+  function handlePanelFocusIn(event: DatePickerFocusEvent) {
     recordPickerFocus();
     if (time) {
       requestOpen(true);
@@ -2645,7 +2639,7 @@
   }
 
   /** Snapshot the active endpoint before restoring focus can dispatch another callback. */
-  function panelFocusOut(event: DatePickerFocusEvent) {
+  function handlePanelFocusOut(event: DatePickerFocusEvent) {
     if (publishingOwnerAction || destroyed) {
       // Removing a focused authored control can blur it after derived props are disposed.
       const context = committedBlur;
@@ -2656,7 +2650,7 @@
     }
     if (time) {
       if (!restoreDisabledPickerPanelFocus(event)) {
-        blurWithin(event);
+        handleBlurWithin(event);
       }
       (time.onblur ?? time.onBlur)?.(event, { range: active === 1 ? 'end' : 'start' });
       return;
@@ -2798,7 +2792,7 @@
         {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>{#each renderedPanel.presets as preset, index (index)}<li><button
             type="button"
             onpointerenter={() => previewPreset(preset)}
-            onpointerleave={clearPresetPreview}
+            onpointerleave={handleClearPresetPreview}
             onclick={() => selectPreset(preset)}
           >{#if typeof preset.label === 'function'}{@render preset.label()}
             {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
@@ -2860,7 +2854,7 @@
           {#if panelConfirm || showCurrentDate}<ul class={`${prefix}-ranges`}>{#if showCurrentDate}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(
             renderedPanel.now,
             renderedPanel.calendarRestrictions
-          )} onclick={confirmCurrentEndpoint}>{withTime ? lang.now : lang.today}</button></li>{/if}
+          )} onclick={handleConfirmCurrentEndpoint}>{withTime ? lang.now : lang.today}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}>
               <PickerConfirmButton component={components?.button}
                 disabled={readConfirmDisabled()} onclick={confirmField} children={lang.ok} />
@@ -2876,7 +2870,7 @@
       {#each renderedPanel.presets as preset, index (index)}<li><button
         type="button"
         onmouseenter={() => previewPreset(preset)}
-        onmouseleave={clearPresetPreview}
+        onmouseleave={handleClearPresetPreview}
         onclick={() => selectPreset(preset)}
       >{#if typeof preset.label === 'function'}{@render preset.label()}
       {:else if Array.isArray(preset.label)}<RenderContent value={preset.label} />
@@ -2916,7 +2910,7 @@
               type="button"
               data-picker-current class={`${prefix}-now-btn`}
               disabled={timeNowDisabled(now)}
-              onclick={confirmCurrentEndpoint}
+              onclick={handleConfirmCurrentEndpoint}
             >{lang.now}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={readConfirmDisabled()}
@@ -2956,7 +2950,7 @@
   role={time ? 'presentation' : 'group'}
   style={rootStyle}
   dir={config.direction}
-  onfocusout={blurWithin}
+  onfocusout={handleBlurWithin}
   onclick={handleRootClick}
   onmousedown={handleRootMouseDown}
   onmouseenter={onMouseEnter}
@@ -3037,7 +3031,7 @@
       type="button"
       data-picker-clear class={`${prefix}-clear`}
       aria-label={lang.clear}
-      onclick={clear}
+      onclick={handleClear}
     >{#if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
     {:else if clearContent !== undefined}<RenderContent value={clearContent} />
@@ -3048,7 +3042,7 @@
     {@const panelContainerSlots = readPanelContainer()}
     {@const panelPicker = renderedPanel.clockEditor ? 'time' : renderedPanel.picker}
     {@const panelHidden = !shown || !container.present}
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={popupId} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin}
+    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={popupId} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={handleBlurWithin}
       class={[
           `${prefix}-dropdown ant-picker-css-var`,
           panelHidden && `${prefix}-dropdown-hidden`,
@@ -3065,7 +3059,7 @@
       {@attach container.attachMotion}
       {@attach container.portal}
       {@attach container.attachFormBoundary}
-      onclick={notifyPopupClick}
+      onclick={handlePopupClick}
       onkeydown={event => {
           if (visible && event.key === 'Escape') {
             event.preventDefault();
@@ -3097,8 +3091,8 @@
           ].filter(Boolean).join(';')}
           tabindex="-1"
           data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
-          onfocusin={panelFocusIn}
-          onfocusout={panelFocusOut}
+          onfocusin={handlePanelFocusIn}
+          onfocusout={handlePanelFocusOut}
         >
           {#if renderedPanel.clockEditor}
             {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(timePanelLayout)}

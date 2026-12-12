@@ -37,6 +37,15 @@
   }
 </script>
 
+<style>
+  .input-layer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: min(100%, 760px);
+  }
+</style>
+
 {#snippet selectPopup(menu: import('svelte').Snippet)}
   <div>
     {@render menu()}
@@ -101,12 +110,3 @@
     {/if}
   </ConfigProvider>
 </section>
-
-<style>
-  .input-layer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-    width: min(100%, 760px);
-  }
-</style>

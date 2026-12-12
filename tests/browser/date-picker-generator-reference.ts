@@ -47,9 +47,7 @@ interface ServerPass {
 }
 
 /** Checks the hash of the original bytes before parsing the measurements. */
-function readReference<Pass>(
-  kind: string, sha256: string
-) {
+function readReference<Pass>(kind: string, sha256: string) {
   const path = `./fixtures/ant-design-generated-picker-${kind}-reference.json.gz`;
   const fixtureUrl = new URL(path, import.meta.url);
   const capture = gunzipSync(readFileSync(fixtureUrl));

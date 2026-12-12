@@ -102,9 +102,15 @@
   function setPanel(event: MouseEvent & { currentTarget: HTMLButtonElement; }) {
     const { action } = event.currentTarget.dataset;
     switch (action) {
-      case 'release': suppliedPanel = undefined; break;
-      case 'null': suppliedPanel = null; break;
-      case 'scalar': suppliedPanel = replacement[0]; break;
+      case 'release':
+        suppliedPanel = undefined;
+        break;
+      case 'null':
+        suppliedPanel = null;
+        break;
+      case 'scalar':
+        suppliedPanel = replacement[0];
+        break;
       default: suppliedPanel = range ? replacement : replacement[0];
     }
   }

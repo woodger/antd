@@ -1,3 +1,4 @@
+// Relate the first invalid field's position to scrolling and active focus.
 export function formScrollFirstMetrics() {
   const host = document.querySelector('[data-scroll-case]')!;
   const viewport = host.querySelector('[data-scroll-viewport]')!;

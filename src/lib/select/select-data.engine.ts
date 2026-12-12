@@ -133,6 +133,7 @@ export function copySelectData<Data extends object>(data: Data): Data;
 export function copySelectData<Data extends object>(
   data: Data | undefined
 ): SelectOptionSnapshot<Data>;
+// Give callbacks a shallow copy and represent an absent option with an empty object.
 export function copySelectData<Data extends object>(
   data: Data | undefined
 ): SelectOptionSnapshot<Data> {

@@ -1,3 +1,4 @@
+// Inspect standalone and grouped floating button slots with the configured prefix.
 export function snapshotFloatButtonPrefix() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const style = (node: Element, properties: string[]) => {
@@ -7,6 +8,7 @@ export function snapshotFloatButtonPrefix() {
       property, computed.getPropertyValue(property)
     ]));
   };
+  // Capture one floating button independently of its surrounding group.
   const button = (node: Element) => ({
     root: style(node, ['width', 'height', 'min-height', 'position', 'padding-top', 'padding-bottom',
       'padding-inline-start', 'padding-inline-end', 'flex-direction', 'gap', 'direction',

@@ -1,5 +1,5 @@
 // Captures Carousel slide changes with grouped and separately committed commands.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -59,7 +59,10 @@ async function capture(browser, scripts, grouped) {
     const next = page.locator('.slick-next');
 
     if (grouped) {
-      await next.evaluate(button => { button.click(); button.click(); });
+      await next.evaluate(button => {
+        button.click();
+        button.click();
+      });
     }
     else {
       await next.evaluate(button => button.click());

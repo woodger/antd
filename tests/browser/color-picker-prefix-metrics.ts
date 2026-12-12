@@ -1,3 +1,4 @@
+// Check the color swatch, text and root against the selected prefix.
 export function snapshotColorPickerPrefix() {
   const host = document.querySelector<HTMLElement>('[data-color-prefix-host]')!;
   const prefix = host.dataset.colorPrefix!;
@@ -18,7 +19,9 @@ export function snapshotColorPickerPrefix() {
     'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
     'background-color', 'border-radius', 'border-top-color', 'border-top-width', 'box-shadow'];
   const both = [...font, ...box];
+  // Locate the picker's own slots by its component prefix.
   const color = (part: string) => popup?.querySelector(`.${prefix}-${part}`);
+  // Nested controls use the provider's root prefix instead of the picker prefix.
   const child = (part: string) => popup?.querySelector(`.${rootPrefix}-${part}`);
   const format = popup?.querySelector(`.${prefix}-format-select.${rootPrefix}-select`)
     ?? color('format-select')?.querySelector(`.${rootPrefix}-select`);

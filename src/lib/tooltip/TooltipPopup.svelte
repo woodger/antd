@@ -42,7 +42,7 @@
     connectPopup, isNativeOutsidePress, isPopupFocusWithin, watchPortaledPopupLeave,
     type PopupConnection
   } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupAlignmentClass } from '../popup/popup-alignment-class.model.svelte';
@@ -579,7 +579,7 @@
         && !isPopupFocusWithin(event.currentTarget, event.relatedTarget)) {
         onHoverChange?.(false);
       }
-    }} onclick={notifyPopupClick}
+    }} onclick={handlePopupClick}
   onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<span data-ant-tooltip-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={arrowStyle} aria-hidden="true"></span>{/if}

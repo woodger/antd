@@ -334,6 +334,12 @@
   }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 {#snippet rendered(value: RenderEmptyContent)}{#if Array.isArray(value)}{#each value as item}{@render rendered(item)}{/each}{:else if typeof value === 'function'}{@render value()}{:else if typeof value !== 'boolean'}{value}{/if}{/snippet}
 {#snippet rich(option: Option, info: { index: number })}{@const result = optionValue('rich', option, info)}{@render rendered(result)}{/snippet}
 {#snippet array(option: Option, info: { index: number })}{@const result = optionValue('array', option, info)}{@render rendered(result)}{/snippet}
@@ -395,9 +401,3 @@
     };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

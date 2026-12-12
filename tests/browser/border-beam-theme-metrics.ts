@@ -1,3 +1,4 @@
+// Read the themed beam surface and pseudo-element independently.
 export function snapshotBorderBeamTheme(prefix = 'ant-border-beam') {
   // Readers computed declarations of a node or a pseudo-element on a list of measured properties.
   const properties = (node: Element, names: string[], pseudo?: string) => {

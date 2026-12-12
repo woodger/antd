@@ -1,3 +1,6 @@
+// Tabs observes navigation geometry, scrolling and indicator placement. The owner decides which key
+// is selected.
+
 import type { TabsIndicatorOffset } from './tabs-indicator.engine';
 import type { TabsScrollInfo } from './tabs.types';
 
@@ -26,7 +29,9 @@ export function getTabsClickEvent(
     view
   });
   Object.defineProperties(click, {
+    // Expose the original dispatch target through the forwarded event.
     target: { get: () => event.target },
+    // Preserve the current tab target while the event is being handled.
     currentTarget: { get: () => event.currentTarget }
   });
   click.getModifierState = event.getModifierState.bind(event);
@@ -43,6 +48,7 @@ export function getTabsClickEvent(
   return click;
 }
 
+// Scroll the viewport just enough to bring the active tab into view.
 export function revealTab(viewport: HTMLElement, tab: HTMLElement, vertical: boolean) {
   const view = viewport.getBoundingClientRect();
   const bounds = tab.getBoundingClientRect();
@@ -71,6 +77,7 @@ export function revealTab(viewport: HTMLElement, tab: HTMLElement, vertical: boo
   }
 }
 
+// Watch tab and viewport geometry and release the navigation observers on teardown.
 export function connectTabsNav(
   root: HTMLElement,
   viewport: HTMLElement,
@@ -86,10 +93,12 @@ export function connectTabsNav(
   const selected = tabs.find((tab) => tab.dataset.tabsKey === options.key);
   let previous: string | undefined;
 
+  // Publish the indicator offset for the currently measured tab.
   function update() {
     let offset: TabsIndicatorOffset | undefined;
     if (selected) {
       const listBox = list.getBoundingClientRect();
+      // Read a tab's bounds relative to its navigation container.
       function measure(tab: HTMLElement) {
         const cell = options.measureCells
           ? tab.closest<HTMLElement>('[data-tabs-cell]') ?? tab : tab;
@@ -121,6 +130,7 @@ export function connectTabsNav(
     }
   }
 
+  // Bring the selected tab back into the visible viewport after layout.
   function reveal() {
     const focused = list.ownerDocument.activeElement;
     let control: HTMLElement | undefined = options.measureCells
@@ -159,6 +169,7 @@ export function connectTabsNav(
     attributeFilter: ['class', 'dir']
   });
 
+  // Disconnect navigation observers and discard pending measurements.
   return () => {
     resize.disconnect();
     attributes.disconnect();
@@ -173,6 +184,7 @@ export function connectTabsScroll(
 ): () => void {
   let previous = vertical ? viewport.scrollTop : viewport.scrollLeft;
 
+  // Compare the active scroll axis with the previous position.
   function handleScroll() {
     const next = vertical ? viewport.scrollTop : viewport.scrollLeft;
     if (next === previous) {
@@ -186,5 +198,6 @@ export function connectTabsScroll(
   }
 
   viewport.addEventListener('scroll', handleScroll, { passive: true });
+  // Release the viewport listener when the navigation changes.
   return () => viewport.removeEventListener('scroll', handleScroll);
 }

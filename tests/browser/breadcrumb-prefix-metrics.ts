@@ -1,3 +1,4 @@
+// Inspect the authored link targets alongside the prefixed breadcrumb slots.
 export function snapshotBreadcrumbPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

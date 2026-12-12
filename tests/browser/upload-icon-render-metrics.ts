@@ -1,3 +1,4 @@
+// Associate rendered file icons with list type and upload status.
 export function snapshotUploadIconRender() {
   const root = document.querySelector('[data-upload-icon-host]');
   if (!root) {

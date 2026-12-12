@@ -1,5 +1,5 @@
 // Records how the published picker resolves its portal when the visible panel changes.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {
@@ -213,7 +213,9 @@ const scripts = loadAntDesignReactScripts();
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 try {
   const cases = [];
-  for (const profile of profiles) {
+
+  // Record only reproducible results and identify the failing profile on error.
+  async function recordProfile(profile) {
     try {
       const sample = await capture(browser, scripts, profile);
       assert.deepEqual(await capture(browser, scripts, profile), sample);
@@ -222,6 +224,10 @@ try {
     catch (error) {
       throw new Error(`Picker capture failed for ${profile.join('/')}`, { cause: error });
     }
+  }
+
+  for (const profile of profiles) {
+    await recordProfile(profile);
   }
   const reference = { ...antDesignReactReference, browser: browser.version(), viewport, repeat: 2 };
   writeFileSync(output, JSON.stringify({ reference, cases }, null, 2) + '\n');

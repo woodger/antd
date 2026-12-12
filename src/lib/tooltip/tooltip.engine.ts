@@ -1,3 +1,6 @@
+// Tooltip resolves arrow, timing and placement from supplied options. The DOM owner measures
+// trigger and popup geometry.
+
 import {
   getPopupPlacements,
   getPopupPosition,
@@ -128,7 +131,9 @@ export interface TooltipSourcePlacement {
   radius: number;
 }
 
+// Resolve local and provider arrow options, including explicit disabling.
 export function getTooltipArrow(arrow?: TooltipArrow, contextArrow?: TooltipArrow) {
+  // Normalize boolean arrow settings before merging object options.
   const toConfig = (value: TooltipArrow | undefined): { show?: boolean; pointAtCenter?: boolean } =>
     typeof value === 'boolean' ? { show: value } : value || {};
   const config = toConfig(arrow);
@@ -174,6 +179,7 @@ export function getTooltipDefaultPlacements(
 
 type TooltipCornerPlacement = Exclude<TooltipPlacement, 'top' | 'bottom' | 'left' | 'right'>;
 
+// Identify compound placements that align the tooltip to a corner.
 export function isTooltipCorner(placement: TooltipPlacement): placement is TooltipCornerPlacement {
   return placement.length > 6;
 }
@@ -284,6 +290,7 @@ function getSourcePosition(
   return getTooltipAlignedPosition(result, insets, options.placement, context);
 }
 
+// Convert the requested delay to a nonnegative browser timer interval.
 export function getTooltipDelay(seconds: number | undefined, fallback = 0.1): number {
   return Math.min(
     2_147_483_647,
@@ -291,6 +298,7 @@ export function getTooltipDelay(seconds: number | undefined, fallback = 0.1): nu
   );
 }
 
+// Use source-compatible geometry for corner placements and configured overflow behavior.
 export function getTooltipPosition(
   anchor: TooltipRect,
   popup: { width: number; height: number; },

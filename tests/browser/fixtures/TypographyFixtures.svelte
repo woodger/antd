@@ -141,10 +141,6 @@
   });
 </script>
 
-{#snippet word()}<b>atomic</b>{/snippet}
-{#snippet confirm(className: string)}<span class={className}>OK</span>{/snippet}
-{#snippet body()}{#if contentMode === 'rich'}Before <b>atomic</b> after{:else}{text}{/if}{/snippet}
-
 <style>
   .controls {
     display: flex;
@@ -153,6 +149,10 @@
   }
   .surface { background: var(--ant-color-bg-container); }
 </style>
+
+{#snippet word()}<b>atomic</b>{/snippet}
+{#snippet confirm(className: string)}<span class={className}>OK</span>{/snippet}
+{#snippet body()}{#if contentMode === 'rich'}Before <b>atomic</b> after{:else}{text}{/if}{/snippet}
 
 <section id="typography-fixture">
   <div class="controls">

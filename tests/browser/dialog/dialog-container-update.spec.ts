@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { ElementHandle, Locator } from '@playwright/test';
 import observation from '../../reference/ant-design-dialog-container-update-observation.json'
   with { type: 'json' };

@@ -114,6 +114,12 @@
   export function readGetterCalls() { return getterCalls; }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 {#snippet field()}
   {#if sample.family === 'tree-select'}
     <TreeSelect {...localProps.value} id="width-field" class="popup-width-control" style="width:100%" {name}
@@ -177,9 +183,3 @@
     };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

@@ -126,11 +126,11 @@
   const triggerEvents = usePopupTriggerEvents(
     () => external && !external.enabled() ? undefined : host, () => props, !external
   );
-  const triggerClick = triggerEvents.forward(handleClick);
-  const triggerContextMenu = triggerEvents.forward(handleContextMenu);
-  const triggerTouch = triggerEvents.forward(handleTouchStart);
-  const triggerFocus = triggerEvents.forward(handleFocus);
-  const triggerBlur = triggerEvents.forward(handleBlur);
+  const handleTriggerClick = triggerEvents.forward(handleClick);
+  const handleTriggerContextMenu = triggerEvents.forward(handleContextMenu);
+  const handleTriggerTouch = triggerEvents.forward(handleTouchStart);
+  const handleTriggerFocusIn = triggerEvents.forward(handleFocus);
+  const handleTriggerFocusOut = triggerEvents.forward(handleBlur);
   let popupController = $state<{
     getPopupElement: () => HTMLSpanElement | undefined;
     forceAlign: () => void;
@@ -227,11 +227,11 @@
     const disconnect = [
       on(element, 'pointerenter', handleEnter),
       on(element, 'pointerleave', handleLeave),
-      on(element, 'focusin', triggerFocus),
+      on(element, 'focusin', handleTriggerFocusIn),
       on(element, 'focusout', triggerEvents.forward(event => handleBlur(event, element))),
       external.connectClick(triggerEvents.forward(handleClick, element)),
-      on(element, 'contextmenu', triggerContextMenu),
-      on(element, 'touchstart', triggerTouch),
+      on(element, 'contextmenu', handleTriggerContextMenu),
+      on(element, 'touchstart', handleTriggerTouch),
       on(element, 'mouseover', triggerEvents.deliver),
       on(element, 'mouseout', triggerEvents.deliver),
       on(element, 'mousedown', triggerEvents.deliver)
@@ -487,8 +487,8 @@
   class={['ant-tooltip-trigger', className]} {style}
   onpointerenter={handleEnter} onpointerleave={handleLeave}
   onmouseover={triggerEvents.deliver} onmouseout={triggerEvents.deliver}
-  onmousedown={triggerEvents.deliver} onfocusin={triggerFocus} onfocusout={triggerBlur}
-  onclick={triggerClick} oncontextmenu={triggerContextMenu} ontouchstart={triggerTouch}
+  onmousedown={triggerEvents.deliver} onfocusin={handleTriggerFocusIn} onfocusout={handleTriggerFocusOut}
+  onclick={handleTriggerClick} oncontextmenu={handleTriggerContextMenu} ontouchstart={handleTriggerTouch}
 >{@render children()}</span>{/if}{#if popupContent}<TooltipPopup bind:this={popupController}
   observeContainerInputs={() => { void openState.localOpen; }}
   title={popupContent.title} contentAvailable={popupAvailable} color={props.color} {portalAnchor}

@@ -70,9 +70,15 @@
   function command(event: MouseEvent & { currentTarget: HTMLButtonElement; }) {
     const [action, name] = event.currentTarget.value.split(':', 2);
     switch (action) {
-      case 'control': files = ownerList; return;
-      case 'release': files = undefined; return;
-      case 'abort': upload?.upload?.abort(); return;
+      case 'control':
+        files = ownerList;
+        return;
+      case 'release':
+        files = undefined;
+        return;
+      case 'abort':
+        upload?.upload?.abort();
+        return;
     }
 
     const transport = requests.get(name);
@@ -80,8 +86,12 @@
       throw new Error('Missing upload request callbacks for ' + name);
     }
     switch (action) {
-      case 'progress': transport.onProgress({ percent: 35 }); break;
-      case 'success': transport.onSuccess({ ok: true }); break;
+      case 'progress':
+        transport.onProgress({ percent: 35 });
+        break;
+      case 'success':
+        transport.onSuccess({ ok: true });
+        break;
       default: throw new Error('Unknown upload release command ' + action);
     }
   }

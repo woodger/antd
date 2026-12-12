@@ -4,10 +4,16 @@ export function readSelectTagCloseHandleDOM() {
   raw.handlesDOM ??= { identities: new WeakMap(), next: 0, retained: new Map(), ownedAtFirstObservation: new Map(), original: {} };
   const observer = raw.handlesDOM;
   const ownerRoot = document.querySelector('[data-handles-case]');
-  const identity = node => { if (!node) return null; if (!observer.identities.has(node)) {
-    const id = ++observer.next; observer.identities.set(node, id); observer.retained.set(id, node);
-    observer.ownedAtFirstObservation.set(id, Boolean(ownerRoot && (node === ownerRoot || ownerRoot.contains(node))));
-  } return observer.identities.get(node); };
+  const identity = node => {
+    if (!node) return null;
+    if (!observer.identities.has(node)) {
+      const id = ++observer.next;
+      observer.identities.set(node, id);
+      observer.retained.set(id, node);
+      observer.ownedAtFirstObservation.set(id, Boolean(ownerRoot && (node === ownerRoot || ownerRoot.contains(node))));
+    }
+    return observer.identities.get(node);
+  };
   const describe = node => {
     if (!node) return null;
     const css = getComputedStyle(node), box = node.getBoundingClientRect();

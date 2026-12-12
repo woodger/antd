@@ -20,11 +20,13 @@ export async function actTreeSelectCheckable(page: Page, action: TreeSelectCheck
     const content = row.locator('.ant-select-tree-node-content-wrapper,.ant-tree-node-content-wrapper');
     // Source uses disabled spans, while Native uses real disabled buttons; both receive the same physical probe.
     await (await checkbox.count() ? checkbox : content).click({ force: true });
-  } else if (action.type === 'value' || action.type === 'props' || action.type === 'open') {
+  }
+  else if (action.type === 'value' || action.type === 'props' || action.type === 'open') {
     await page.locator('[data-checkable-command]').evaluate((node, detail) => {
       node.dispatchEvent(new CustomEvent('checkableupdate', { detail }));
     }, action);
-  } else if (action.type === 'fill') await (await field(page)).fill(action.text);
+  }
+  else if (action.type === 'fill') await (await field(page)).fill(action.text);
   else if (action.type === 'caret') await (await field(page)).evaluate((node, range) => {
     if (!(node instanceof HTMLInputElement)) throw Error('Expected a searchable TreeSelect editor');
     node.setSelectionRange(range.start, range.end);
@@ -32,7 +34,8 @@ export async function actTreeSelectCheckable(page: Page, action: TreeSelectCheck
   else if (action.type === 'clear') {
     await page.locator('.checkable-audit-root,[data-checkable-root]').first().hover();
     await page.locator('.checkable-audit-root .ant-select-clear,[data-checkable-root] .ant-select-clear').click();
-  } else throw Error(`Unexpected TreeSelect checkable action: ${JSON.stringify(action)}`);
+  }
+  else throw Error(`Unexpected TreeSelect checkable action: ${JSON.stringify(action)}`);
   // A mode update can replace rows under the pointer; leave them before observing the next public state.
   await page.mouse.move(0, 0);
 }

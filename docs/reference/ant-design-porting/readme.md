@@ -37,9 +37,10 @@ against the pinned Ant Design and its dependencies.
 
 ## Registry
 
-The development CLI lives in `tools/cli.mjs`. It uses the dev dependency
-`icore` to parse command paths, positional arguments, and option schemas.
-Project handlers validate the registry and extract CSS.
+The development CLI starts in `tools/cli.mjs`. The `icore` terminal app parses arguments,
+runs the selected command, writes output and returns the exit code. Project handlers
+validate the registry and extract CSS. Diagnostics go to stderr. When piping JSON
+or CSS, use `npm run --silent cli --` to keep npm's script banner out of stdout.
 
 ```sh
 npm run cli -- --help

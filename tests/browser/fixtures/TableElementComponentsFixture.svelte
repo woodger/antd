@@ -61,6 +61,11 @@
   }
 </script>
 
+<style>
+  section { width: 420px; }
+  input { max-width: 100%; }
+</style>
+
 {#snippet stringEditor(row: Row)}
   {#if row.key === 0}<input aria-label="Row editor" value="Initial draft" />{:else}{row.key}{/if}
 {/snippet}
@@ -136,8 +141,3 @@
   <button type="button" onclick={() => { compact = true; }}>Resize viewport</button>
   <output data-table-element-events>{JSON.stringify(events)}</output>
 </section>
-
-<style>
-  section { width: 420px; }
-  input { max-width: 100%; }
-</style>

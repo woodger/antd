@@ -1,3 +1,4 @@
+// Compare the button surface, icon and expanded list under the same theme.
 export function snapshotFloatButtonTheme() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   function properties(node: Element, names: readonly string[]) {
@@ -5,6 +6,7 @@ export function snapshotFloatButtonTheme() {
     return Object.fromEntries(names.map(name => [name, style.getPropertyValue(name)]));
   }
 
+  // Capture one floating button independently of its surrounding group.
   function button(node: Element) {
     const icon = node.querySelector('.anticon');
     const content = [...node.querySelectorAll('.ant-float-btn-content')].find(element =>

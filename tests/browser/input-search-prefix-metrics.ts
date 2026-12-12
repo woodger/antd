@@ -1,3 +1,4 @@
+// Compare the Search field and its button under the same prefix.
 export function snapshotInputSearchPrefix() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const style = (node: Element, properties: string[]) => {

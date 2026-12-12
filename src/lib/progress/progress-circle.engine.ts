@@ -10,6 +10,7 @@ type CircleGapPosition = 'top' | 'bottom' | 'left' | 'right';
 const transition = 'stroke-dashoffset .3s ease 0s, stroke-dasharray .3s ease 0s, '
   + 'stroke .3s, stroke-width .06s ease .3s, opacity .3s ease 0s';
 
+// Use the dashboard's gap default unless the caller specified a placement.
 export function progressGapPosition(
   type: 'circle' | 'dashboard',
   direction: 'ltr' | 'rtl',
@@ -20,6 +21,7 @@ export function progressGapPosition(
     : value === 'end' ? direction === 'rtl' ? 'left' : 'right' : value;
 }
 
+// Convert the arc offset and gap into the SVG stroke's rotation and dash geometry.
 export function progressCircleStyle(
   perimeter: number,
   available: number,
@@ -51,7 +53,9 @@ export function progressCircleStyle(
   };
 }
 
+// Place gradient stops along the visible portion of the circle.
 export function progressCircleGradient(color: ProgressGradient, gap: number) {
+  // Rescale gradient stops to the painted portion of the arc.
   const colors = (scale: number) => Object.entries(color).map(([key, value]) =>
     `${value} ${Math.floor(Number.parseFloat(key) * scale)}%`).join(', ');
 
@@ -61,6 +65,7 @@ export function progressCircleGradient(color: ProgressGradient, gap: number) {
   };
 }
 
+// Lay out the success and remaining arcs using the same circle geometry.
 export function progressCircleLayout(options: {
   percent: number;
   success?: ProgressSuccess;
@@ -87,6 +92,7 @@ export function progressCircleLayout(options: {
   const stepGap = typeof steps === 'object' ? steps.gap : 2;
   const successPercent = progressSuccessPercent(success);
   const remainder = Math.max(0, Math.min(100, percent - successPercent));
+  // Use the same stroke geometry for each segment's offset and length.
   const style = (offset: number, value: number, stroke: typeof color, linecap = cap, space = 0) =>
     progressCircleStyle(perimeter, available, offset, value, rotation, gap, position,
       stroke, linecap, strokeWidth, space);

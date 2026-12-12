@@ -1,3 +1,4 @@
+// Compare the list viewport and row classes after prefix substitution.
 export function snapshotListyPrefix() {
   // Fixes computed declarations. The missing node remains null in the picture.
   function properties(node: Element | null, names: string[]) {

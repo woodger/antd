@@ -7,6 +7,13 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.1]
+
+### Fixed
+
+- Upload keeps the file URL or icon when thumbnail generation fails and releases temporary
+  image URLs even if the browser cannot encode the preview.
+
 ## [0.2.0]
 
 ### Breaking changes

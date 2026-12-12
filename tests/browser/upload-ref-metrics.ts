@@ -1,5 +1,6 @@
 import type { UploadChangeParam, UploadFile } from '@woodger/antd';
 
+// Preserve file identity and transport metadata in a serializable observation.
 export function describeUploadRefFile(file: UploadFile) {
   return {
     uid: file.uid,
@@ -17,6 +18,7 @@ export function describeUploadRefFile(file: UploadFile) {
   };
 }
 
+// Record the changed file, list snapshot and optional progress event together.
 export function describeUploadRefChange(info: UploadChangeParam) {
   return {
     file: describeUploadRefFile(info.file),
@@ -25,7 +27,9 @@ export function describeUploadRefChange(info: UploadChangeParam) {
   };
 }
 
+// Compare public ref actions with the request, abort and change traces.
 export function readUploadRefTransport() {
+  // Count matching operations in the public ref trace.
   const count = (name: string) => Number(document.querySelector(`[data-ref-${name}]`)!.textContent);
 
   return {

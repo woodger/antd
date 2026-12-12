@@ -7,7 +7,8 @@
   const fallback = image('gray'), explicit = image('gold');
   let ready = $state(false), mounted = $state(false), deferred = $state(false);
   let listType = $state<'picture' | 'text'>('picture');
-  let callback = $state(0), calls = $state(0), resolutions = $state(0);
+  let callback = $state<'A' | 'B' | 'reject' | 'native'>('A');
+  let calls = $state(0), resolutions = $state(0);
   let thumbMode = $state('generated');
   let file = $state<UploadFile>({ uid: 'preview', name: 'alpha.png', type: 'image/png',
     status: 'done', url: fallback });
@@ -20,44 +21,95 @@
     if (!value) {
       return null;
     }
-    if (!ids.has(value)) ids.set(value, ++nextId);
-    return ids.get(value)!;
+
+    const known = ids.get(value);
+    if (known !== undefined) {
+      return known;
+    }
+
+    nextId++;
+    ids.set(value, nextId);
+    return nextId;
   };
   const ledger: Array<{ callback: string; file: string; originalIdentity: number | null }> = [];
-  const pending: Array<{ resolve: (value: string) => void; result: string; resolved: boolean }> = [];
+  const pending: Array<{
+    resolve: (value: string) => void;
+    reject: (error: Error) => void;
+    result: string;
+    resolved: boolean;
+  }> = [];
+
+  // A distinct color identifies the owner of each result after a file or callback change.
+  function previewColor(name: 'A' | 'B', fileName: string) {
+    if (name === 'B') return 'blue';
+    if (fileName === 'beta.png') return 'green';
+    return fileName === 'gamma.png' ? 'purple' : 'red';
+  }
+
+  // Keep each callback's identity stable across updates of the reactive counter.
   function generator(name: 'A' | 'B'): NonNullable<UploadProps['previewFile']> {
+    // Bound the reactive writes so an accidental dependency cannot loop indefinitely.
     return function previewFile(original) {
       actualCalls++;
-      // Increment limit allows you to check the number of calls without an infinite cycle. Callback
-      // reads and changes the reactive state without untrack in the consumer.
       if (calls < 4) calls++;
       const fileName = original instanceof File ? original.name : 'blob';
       ledger.push({ callback: name, file: fileName, originalIdentity: identity(original) });
-      const result = image(name === 'B' ? 'blue'
-        : fileName === 'beta.png' ? 'green' : fileName === 'gamma.png' ? 'purple' : 'red');
-      return deferred ? new Promise<string>(resolve => {
-        pending.push({ resolve, result, resolved: false });
-      }) : Promise.resolve(result);
+
+      const result = image(previewColor(name, fileName));
+      if (!deferred) {
+        return Promise.resolve(result);
+      }
+
+      return new Promise<string>((resolve, reject) => {
+        pending.push({ resolve, reject, result, resolved: false });
+      });
     };
   }
-  const callbacks = [generator('A'), generator('B')];
+  const callbacks = {
+    A: generator('A'),
+    B: generator('B'),
+    reject: async () => {
+      calls++;
+      throw new Error('Preview unavailable');
+    },
+    native: undefined
+  };
   const previewFile = $derived(callbacks[callback]);
   const pendingCount = $derived.by(() => {
     void calls;
     void resolutions;
     return pending.filter(entry => !entry.resolved).length;
   });
-  function resolvePreview(newest: boolean) {
-    const entry = newest ? pending.findLast(value => !value.resolved)
+
+  // The queue outlives the row so a test can release an old request after remount.
+  function finishPreview(action: 'oldest' | 'newest' | 'reject') {
+    const entry = action === 'newest' ? pending.findLast(value => !value.resolved)
       : pending.find(value => !value.resolved);
     if (!entry) {
       return;
     }
+
     entry.resolved = true;
-    entry.resolve(entry.result);
+    if (action === 'reject') {
+      const failure = new Error('Late preview failure');
+      entry.reject(failure);
+    }
+    else {
+      entry.resolve(entry.result);
+    }
+
     resolutions++;
   }
   function replaceOrigin() { file.originFileObj = origins[1]; }
+  function handleNativeFile(event: Event & { currentTarget: HTMLInputElement }) {
+    const original = event.currentTarget.files?.[0];
+    if (!original) {
+      return;
+    }
+
+    file.originFileObj = Object.assign(original, { uid: original.name });
+    callback = 'native';
+  }
   function replaceFile() {
     file = { ...file, name: 'gamma.png', originFileObj: origins[2] };
   }
@@ -99,11 +151,14 @@
   </select></label>
   <button type="button" disabled={!ready || mounted} onclick={() => { mounted = true; }}>Mount preview Upload</button>
   <button type="button" disabled={!mounted} onclick={() => { mounted = false; }}>Unmount preview Upload</button>
-  <button type="button" onclick={() => { callback = callback === 0 ? 1 : 0; }}>Replace preview callback</button>
+  <button type="button" onclick={() => { callback = callback === 'A' ? 'B' : 'A'; }}>Replace preview callback</button>
+  <button type="button" onclick={() => { callback = 'reject'; }}>Reject preview</button>
+  <input type="file" aria-label="Native preview file" onchange={handleNativeFile} />
   <button type="button" disabled={!ready} onclick={replaceOrigin}>Replace origin file</button>
   <button type="button" disabled={!ready} onclick={replaceFile}>Replace owner file</button>
-  <button type="button" onclick={() => resolvePreview(false)}>Resolve oldest preview</button>
-  <button type="button" onclick={() => resolvePreview(true)}>Resolve newest preview</button>
+  <button type="button" onclick={() => finishPreview('oldest')}>Resolve oldest preview</button>
+  <button type="button" onclick={() => finishPreview('newest')}>Resolve newest preview</button>
+  <button type="button" onclick={() => finishPreview('reject')}>Reject oldest preview</button>
   <output aria-label="Preview reactive counter">{calls}</output>
   <output aria-label="Pending preview results">{pendingCount}</output>
   <ConfigProvider locale={enUS}>

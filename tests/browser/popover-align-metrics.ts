@@ -1,5 +1,6 @@
 import type { PopoverAlignmentHost } from './fixtures/popover-align.types';
 
+// Compare trigger and popup geometry in the alignment fixture.
 export function snapshotPopoverAlignment() {
   const root = document.querySelector<PopoverAlignmentHost>('#popover-align-case');
   const popup = document.querySelector<HTMLElement>('[data-ant-popover]:not([hidden])');

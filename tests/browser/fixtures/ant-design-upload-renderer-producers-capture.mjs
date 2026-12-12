@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';
@@ -55,7 +55,10 @@ async function mount(page) {
           },
           onDownload: file => record('download:' + file.uid),
           onPreview: file => record('preview:' + file.uid + ':' + file.response?.caption),
-          onRemove: file => { record('remove:' + file.uid); return false; }
+          onRemove: file => {
+            record('remove:' + file.uid);
+            return false;
+          }
         }, h('button', { type: 'button' }, 'Choose file')))));
     }
 

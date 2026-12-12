@@ -36,7 +36,7 @@
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
   import { getPopupActiveElement } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import {
     createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
@@ -749,7 +749,7 @@
       preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
         !time && Boolean(cellRender || panelRender || renderExtraFooter)),
       onOwnedFocus: recordPickerFocus,
-      onOwnedBlur: blurWithin,
+      onOwnedBlur: handleBlurWithin,
       onVisibilityChange: next => {
         shown = next;
       },
@@ -1278,11 +1278,7 @@
     }
     publishMode(next, date);
   }
-  function selectPanelMode(
-    next: DatePickerMode,
-    date: DateType,
-    event: PanelSnapshot
-  ) {
+  function selectPanelMode(next: DatePickerMode, date: DateType, event: PanelSnapshot) {
     // PickerPanel.triggerModeChange(viewDate) sets the view again before the mode event.
     setDatePanel(date, 'panel', event);
     publishMode(next, picker === 'date' && providedMode === undefined ? panel : date);
@@ -1905,15 +1901,15 @@
   }
   function editorBlur(event: PickerEditorEvent<FocusEvent>) {
     maskInput.blur();
-    notifyEditorBlur(event);
+    handleNotifyEditorBlur(event);
   }
-  function notifyEditorBlur(event: PickerEditorEvent<FocusEvent>) {
+  function handleNotifyEditorBlur(event: PickerEditorEvent<FocusEvent>) {
     // Removal can fire native blur while the props of the connected editor are paused.
     if (isPickerInputEvent(event)) {
       committedNativeBlur?.(event);
     }
     committedEditorBlur?.(event, {});
-    blurWithin(event);
+    handleBlurWithin(event);
   }
 
   /** Returns focus to the picker's scope before a pending close can run. */
@@ -1923,13 +1919,13 @@
   }
 
   /** Panel descendants use the container as currentTarget, including a custom panel. */
-  function panelFocusIn(event: DatePickerFocusEvent) {
+  function handlePanelFocusIn(event: DatePickerFocusEvent) {
     recordPickerFocus();
     onFocus?.(event, {});
   }
 
   /** Report the actual blur even if focus transfers to another element in the picker. */
-  function panelFocusOut(event: DatePickerFocusEvent) {
+  function handlePanelFocusOut(event: DatePickerFocusEvent) {
     if (publishingOwnerAction || destroyed) {
       committedPanelBlur?.(event, {});
       return;
@@ -1978,7 +1974,7 @@
       onblur: editorBlur
     };
   }
-  function blurWithin(event?: FocusEvent) {
+  function handleBlurWithin(event?: FocusEvent) {
     if (destroyed || isPickerFocusWithin(rootElement, popup, event?.relatedTarget ?? null)) {
       return;
     }
@@ -2189,7 +2185,7 @@
     onMouseDown?.(event);
   }
   /** Refocuses a surviving editor before reporting the original clear action. */
-  function clearSelection(event: MouseEvent) {
+  function handleClearSelection(event: MouseEvent) {
     event.stopPropagation();
     const close = captureClose();
     const notifyClear = onClear?.bind(callbackOwner);
@@ -2233,7 +2229,7 @@
   }
 
   /** Preserves keyboard confirmation and panel access in a field with tags. */
-  async function multipleKeyboard(
+  async function handleMultipleKeyDown(
     event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement; }
   ) {
     const notify = captureEditorKey(event);
@@ -2328,7 +2324,7 @@
     }
   }
   /** Applies Now with the clock settings before the draft callback can update them. */
-  function selectCurrentTime() {
+  function handleSelectCurrentTime() {
     if (!time) {
       return;
     }
@@ -2557,7 +2553,7 @@
               type="button"
               data-picker-current class={`${prefix}-now-btn`}
               disabled={time && timePickerDateDisabled(now, time)}
-              onclick={selectCurrentTime}
+              onclick={handleSelectCurrentTime}
             >{actualLocale.now}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
               disabled={readConfirmDisabled()}
@@ -2598,7 +2594,7 @@
       type="button"
       data-picker-clear class={`${prefix}-clear`}
       aria-label={actualLocale.clear}
-      onclick={clearSelection}
+      onclick={handleClearSelection}
     >{#if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
     {:else if clearContent !== undefined}<RenderContent value={clearContent} />
@@ -2620,7 +2616,7 @@
   bind:this={rootElement} {@attach container.preparePortal}
   data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
   role={time ? 'presentation' : 'group'} style={rootStyle}
-  dir={config.direction} onfocusout={blurWithin}
+  dir={config.direction} onfocusout={handleBlurWithin}
   onclick={handleRootClick}
   onmousedown={handleRootMouseDown}
   onmouseenter={onMouseEnter}
@@ -2691,12 +2687,12 @@
       disabled={blocked}
       readonly
       {onclick}
-      onkeydown={multipleKeyboard}
+      onkeydown={handleMultipleKeyDown}
       onfocus={event => {
         focused = true;
         notifyEditorFocus(event);
       }}
-      onblur={notifyEditorBlur}
+      onblur={handleNotifyEditorBlur}
     />
     {@render pickerSuffix()}
   {:else}
@@ -2717,7 +2713,7 @@
     {@const panelContainer = readPanelContainer()}
     {@const panelHidden = !shown || !container.present}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus (The panel observes descendant clicks. The input and panel controls own focus and keyboard activation.) -->
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={popupId} popover="manual" role="dialog" aria-label={attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={blurWithin} class={[
+    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={popupId} popover="manual" role="dialog" aria-label={attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={handleBlurWithin} class={[
         `${prefix}-dropdown ant-picker-css-var`,
         panelHidden && `${prefix}-dropdown-hidden`,
         componentTheme.className,
@@ -2728,7 +2724,7 @@
         time && rootClassName
       ]} style={initialPopupStyle}
       {@attach container.attachStyle} {@attach container.attachMotion} {@attach container.portal}
-      {@attach container.attachFormBoundary} onclick={notifyPopupClick}>
+      {@attach container.attachFormBoundary} onclick={handlePopupClick}>
       {#if renderedPanel.clockEditor}
         <div
           class={[`${prefix}-panel-container`,
@@ -2738,8 +2734,8 @@
           style={panelContainer.style}
           tabindex="-1"
           data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
-          onfocusin={rootTimeProps ? panelFocusIn : undefined}
-          onfocusout={panelFocusOut}
+          onfocusin={rootTimeProps ? handlePanelFocusIn : undefined}
+          onfocusout={handlePanelFocusOut}
         >
           {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(timePanelLayout)}
           {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
@@ -2752,7 +2748,7 @@
           panelContainer.className]}
         style={panelContainer.style} tabindex="-1"
         data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
-        onfocusin={panelFocusIn} onfocusout={panelFocusOut}>
+        onfocusin={handlePanelFocusIn} onfocusout={handlePanelFocusOut}>
         {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(datePanelLayout)}
         {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
         {:else}{@render datePanelLayout()}{/if}

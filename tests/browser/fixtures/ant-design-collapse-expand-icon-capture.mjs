@@ -1,5 +1,5 @@
 // Записывает результаты expandIcon из закреплённого Ant Design React 6.6.8.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';
@@ -109,7 +109,10 @@ async function mount(page, scripts) {
         h(antd.ConfigProvider, { theme, direction: 'rtl', collapse: { expandIcon: inherited } },
           h(antd.Collapse, { prefixCls: prefix, items, activeKey: keys,
             expandIcon: mode === 'context' ? undefined : expandIcon,
-            onChange(next) { setKeys(next); record(`change:${next.join(',')}`); } })),
+            onChange(next) {
+              setKeys(next);
+              record(`change:${next.join(',')}`);
+            } })),
         h('output', null, JSON.stringify(events)));
     }
 

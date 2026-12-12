@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { projectPath, reportFile, writeAtomic } from './ant-design-common.mjs';
 import { inspectRegistry, renderReport, coverage } from './ant-design-registry-core.mjs';
 
-// Prints the validation report or one entry after checking the full registry.
-export async function runRegistry(command, { component, upstream }, { root, stdout }) {
+// Returns the validation report or one entry after checking the full registry.
+export async function runRegistry(command, { component, upstream }, { root }) {
   const result = await inspectRegistry(root, { requireUpstream: upstream === true });
   if (result.errors.length) {
     throw new Error(result.errors.join('\n'));
@@ -15,7 +15,7 @@ export async function runRegistry(command, { component, upstream }, { root, stdo
   if (command === 'report') {
     const outputPath = projectPath(root, reportFile);
     await writeAtomic(outputPath, report);
-    stdout.write(`Updated ${reportFile}\n`);
+    return `Updated ${reportFile}\n`;
   }
   else if (command === 'show') {
     const item = result.data.components.find(item => item.id === component);
@@ -26,7 +26,7 @@ export async function runRegistry(command, { component, upstream }, { root, stdo
     const componentCoverage = coverage(item, result.data.upstream.revision);
     const record = { ...item, coverage: componentCoverage };
     const json = JSON.stringify(record, null, 2);
-    stdout.write(`${json}\n`);
+    return `${json}\n`;
   }
   else {
     const outputPath = projectPath(root, reportFile);
@@ -38,8 +38,6 @@ export async function runRegistry(command, { component, upstream }, { root, stdo
 
     const familyCount = result.data.components.length;
     const { componentExports, upstream, integrationEvidence } = result;
-    stdout.write(
-      `Local registry valid: ${familyCount} families, ${componentExports} Svelte component exports. Upstream: ${upstream}. Integration evidence (${integrationEvidence.length} contracts) must be checked by the consuming project. Test execution was not checked.\n`
-    );
+    return `Local registry valid: ${familyCount} families, ${componentExports} Svelte component exports. Upstream: ${upstream}. Integration evidence (${integrationEvidence.length} contracts) must be checked by the consuming project. Test execution was not checked.\n`;
   }
 }

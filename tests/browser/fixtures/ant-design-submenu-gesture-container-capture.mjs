@@ -1,5 +1,5 @@
 // Снимает разрешение контейнера удерживаемого подменю при жестах заголовка и смене фокуса.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -97,8 +97,8 @@ async function record(browser, scripts, profile, move) {
     if (['warning', 'error'].includes(message.type())) messages.push(message.text());
   });
 
-  try {
-    await mount(page, scripts, profile);
+  // Retain the panel, draft and item for the entire gesture.
+  async function observeGesture() {
     const panel = page.locator('.submenu-gesture-panel:visible');
     const { title, item, nodes } = await prepareSubmenuGesture(page, panel, profile);
     try {
@@ -121,6 +121,11 @@ async function record(browser, scripts, profile, move) {
       await nodes.item.dispose();
       await nodes.draft.dispose();
     }
+  }
+
+  try {
+    await mount(page, scripts, profile);
+    return await observeGesture();
   }
   finally {
     await page.close();

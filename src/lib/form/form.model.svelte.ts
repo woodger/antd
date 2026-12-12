@@ -636,10 +636,7 @@ export function createForm<Values extends FormValues>({
   }
 
   // Build both arguments from one field snapshot, including current indexed paths in lists.
-  function publishFieldsChange(
-    names: readonly NamePath[],
-    owner = currentCallbackProvider()
-  ) {
+  function publishFieldsChange(names: readonly NamePath[], owner = currentCallbackProvider()) {
     if (!names.length || !owner) {
       return;
     }

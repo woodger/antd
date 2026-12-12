@@ -1,5 +1,8 @@
+// Select defaults keep option and selection item sizes consistent with the control box.
+
 import type { AliasToken } from './theme-token.types';
 
+// Fit selection items within the available control height.
 export function prepareSelectTokens(token: AliasToken) {
   const padding = token.paddingXXS * 2;
   const border = token.lineWidth * 2;

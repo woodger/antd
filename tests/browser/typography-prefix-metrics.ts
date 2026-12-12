@@ -1,3 +1,4 @@
+// Inspect typography decorations and actions under the current prefix.
 export function snapshotTypographyPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

@@ -1,9 +1,13 @@
+// Timeline maps its layout and items into the shared Steps representation before rendering.
+
 import type { StepsDataItem } from '../steps/steps-data.engine';
 import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
 import type { TimelineContent, TimelineItem, TimelineMode } from './timeline.types';
+// Fall back to the start side for omitted or unsupported timeline modes.
 export function timelineMode(mode?: TimelineMode): 'start' | 'end' | 'alternate' {
   return mode === 'alternate' || mode === 'end' ? mode : 'start';
 }
+// Translate timeline items into step data while retaining their side and marker content.
 export function timelineItems(
   items: readonly TimelineItem[],
   mode: 'start' | 'end' | 'alternate',
@@ -51,6 +55,7 @@ export function timelineItems(
   });
   return reverse ? result.reverse() : result;
 }
+// Reserve both sides for alternating entries or vertical timelines with titles.
 export function timelineLayoutAlternate(
   mode: 'start' | 'end' | 'alternate',
   orientation: 'horizontal' | 'vertical',

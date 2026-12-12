@@ -100,7 +100,7 @@
   import { hasSelectDisplayContent } from '../select/select-semantic.engine';
   import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
     from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
@@ -981,12 +981,12 @@
   const composingEditors = new WeakSet<HTMLElement>();
   const editorPastes = new WeakMap<HTMLElement, SelectEditorPaste>();
 
-  function startEditorComposition(event: CompositionEvent) {
+  function handleStartEditorComposition(event: CompositionEvent) {
     const input = editor;
     if (input && acceptsInputEvent(event)) composingEditors.add(input);
   }
 
-  function rememberEditorPaste(event: ClipboardEvent) {
+  function handleRememberEditorPaste(event: ClipboardEvent) {
     const input = editor;
     if (input && isEditable(input) && acceptsInputEvent(event)) {
       const paste = captureSelectEditorPaste(event, input);
@@ -1080,7 +1080,7 @@
     // The registered editor can blur while Svelte is tearing down its reactive branch.
     const registered = committedControl?.editor;
     if (!disposed && registered?.isConnected && event.currentTarget === registered) {
-      blurEditor(event);
+      handleBlurEditor(event);
     }
   }
 
@@ -1125,7 +1125,7 @@
     handleKeyDown(event, { textarea, cancelled }, started);
   }
 
-  function defaultKeyDown(event: KeyboardEvent) {
+  function handleDefaultKeyDown(event: KeyboardEvent) {
     if (disposed) {
       return;
     }
@@ -1145,7 +1145,7 @@
     return !ignoredCodes.includes(code);
   }
   type EditorFocusEvent = FocusEvent & { currentTarget: EditorElement | HTMLInputElement; };
-  function focusEditor(event: EditorFocusEvent) {
+  function handleFocusEditor(event: EditorFocusEvent) {
     if (blocked) {
       return;
     }
@@ -1157,7 +1157,7 @@
 
   // Clearing a multiple query on blur can restore the menu before focusout reaches the root.
   let editorHiddenAtBlur = false;
-  function blurEditor(event: EditorFocusEvent) {
+  function handleBlurEditor(event: EditorFocusEvent) {
     const state = committedControl;
     editorHiddenAtBlur = state?.visible === false;
     enterHeld = false;
@@ -1185,11 +1185,11 @@
       autocomplete: 'new-password', disabled: blocked, readonly: !canSearch,
       autofocus: nativeAutofocus, ...selectEditorAutofocusAttributes(editorAutoFocus),
       tabindex: tabIndex ?? attributes.tabindex, inputmode: attributes.inputmode, value: inputValue,
-      oninput: searchFromComponent, oncompositionstart: startEditorComposition,
-      oncompositionend: searchFromComponent, onpaste: rememberEditorPaste,
+      oninput: searchFromComponent, oncompositionstart: handleStartEditorComposition,
+      oncompositionend: searchFromComponent, onpaste: handleRememberEditorPaste,
       onkeydown: componentKeyDown,
       onkeyup: (event: KeyboardEvent) => { if (acceptsInputEvent(event)) handleKeyUp(event); },
-      onfocus: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) focusEditor(event); },
+      onfocus: (event: EditorFocusEvent) => { if (acceptsInputEvent(event)) handleFocusEditor(event); },
       onblur: componentBlur
     };
     const merged = mergeSelectComponentAttributes<Record<string, unknown>>({}, generated,
@@ -1279,7 +1279,7 @@
   }
 
   /** Keeps native press cancellation, then reports the selector press after opening logic. */
-  function controlMouseDown(event: ControlMouseEvent) {
+  function handleControlMouseDown(event: ControlMouseEvent) {
     pressedToggle = false;
     onmousedown?.(event);
     if (disposed || children || isPopupEvent(event)) {
@@ -1329,7 +1329,7 @@
   }
 
   /** Allows the clear click to reach the public listener while keeping native bubbling scoped. */
-  function clickClear(event: MouseEvent) {
+  function handleClickClear(event: MouseEvent) {
     if (onClick) {
       clearClicks.add(event);
     }
@@ -1340,7 +1340,7 @@
   }
 
   /** A pointer press may already have toggled the selector. Programmatic clicks still open it. */
-  function controlClick(event: ControlMouseEvent) {
+  function handleControlClick(event: ControlMouseEvent) {
     const pressed = pressedToggle && event.detail > 0;
     pressedToggle = false;
     if (clearClicks.delete(event)) {
@@ -1431,7 +1431,7 @@
     if (isMultiple) internalSearch = '';
   }
 
-  function blurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
+  function handleBlurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
     const element = root;
     if (!element) {
       return;
@@ -1954,13 +1954,13 @@
       context?.class, className, rootClassName, classes.root
     ]} style={inlineStyleText(componentStyle, css.root)}
     {...selectComponentHydrationAttributes(Boolean(inputSlot))}
-    onmousedown={controlMouseDown} onclick={controlClick} onfocusin={event => {
+    onmousedown={handleControlMouseDown} onclick={handleControlClick} onfocusin={event => {
       onfocusin?.(event);
       if (!blocked) focused = true;
     }} onfocusout={event => {
       const disabled = editorBlurBlocked;
       onfocusout?.(event);
-      blurWithin(event, disabled);
+      handleBlurWithin(event, disabled);
     }}>
     {#if children}
       {@render children({
@@ -2081,8 +2081,8 @@
             {...{ autofocus: nativeAutofocus }} {...selectEditorAutofocusAttributes(editorAutoFocus)}
             tabindex={tabIndex ?? attributes.tabindex} inputmode={attributes.inputmode} value={inputValue}
             oninput={handleSearch} oncompositionend={handleSearch}
-            oncompositionstart={startEditorComposition} onpaste={rememberEditorPaste}
-            onkeydown={defaultKeyDown} onkeyup={handleKeyUp} onfocus={focusEditor} onblur={blurEditor} />{/if}
+            oncompositionstart={handleStartEditorComposition} onpaste={handleRememberEditorPaste}
+            onkeydown={handleDefaultKeyDown} onkeyup={handleKeyUp} onfocus={handleFocusEditor} onblur={handleBlurEditor} />{/if}
         </div>
       </div>
       {#if authoredSuffix?.visible}
@@ -2093,7 +2093,7 @@
       {/if}
       {#if hasClear}<button bind:this={clearButton} type="button" class={`clear ${selectPrefix}-clear`}
         aria-label={clearLabel} onmousedown={event => event.preventDefault()}
-        onclick={clickClear}>
+        onclick={handleClickClear}>
         {#if clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
         {:else}<RenderContent value={clearIcon} />{/if}
       </button>{/if}
@@ -2112,7 +2112,7 @@
         data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}
         data-ant-cascader-motion=""
         {...popupPortalAttributes} bind:this={popup} popover="manual" hidden={!popupPresent || !shown}
-        onclick={notifyPopupClick}
+        onclick={handlePopupClick}
         class={[
           `popup ${selectPrefix}-dropdown ant-select-css-var ${cascaderPrefix}-dropdown ant-cascader-css-var`,
           cascaderTheme.className,
@@ -2127,7 +2127,7 @@
         {@attach popupOverlay.attach}
         {@attach popupMotion.attach}
         {@attach portal}
-        onfocusout={blurWithin}>
+        onfocusout={handleBlurWithin}>
         <SelectPopupContent value={popupView.value} origin={menus} active={popupView.active}
           isolate={popupView.isolate} cacheWhenClosed={popupView.cacheWhenClosed} />
       </div>

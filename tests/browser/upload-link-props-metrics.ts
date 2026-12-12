@@ -1,3 +1,4 @@
+// Read link attributes from the actual file-name element.
 export function snapshotUploadLinkProps() {
   const host = document.querySelector('[data-upload-link-host]');
   const name = host?.querySelector('.ant-upload-list-item-name, [data-file-link]');

@@ -1,3 +1,4 @@
+// Inspect trigger and list styling with the effective file input attributes.
 export function snapshotUploadConfig() {
   return [...document.querySelectorAll('[data-upload-config-host]')].map(host => {
     const root = host.querySelector('.ant-upload-wrapper')!;

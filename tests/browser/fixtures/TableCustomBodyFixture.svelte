@@ -87,6 +87,21 @@
   }
 </script>
 
+<style>
+  section {
+    width: 430px;
+    position: relative;
+  }
+  .custom-scrollport {
+    height: 135px;
+    overflow: auto;
+  }
+  .custom-scrollport[data-gutter]::-webkit-scrollbar {
+    width: 12px;
+    height: 9px;
+  }
+</style>
+
 {#snippet summaryRows()}
   <TableSummary>
     <TableSummaryRow>
@@ -145,18 +160,3 @@
   <output data-probe-changes>{JSON.stringify(changes)}</output>
   <output data-probe-callbacks>{callbackCount}</output>
 </section>
-
-<style>
-  section {
-    width: 430px;
-    position: relative;
-  }
-  .custom-scrollport {
-    height: 135px;
-    overflow: auto;
-  }
-  .custom-scrollport[data-gutter]::-webkit-scrollbar {
-    width: 12px;
-    height: 9px;
-  }
-</style>

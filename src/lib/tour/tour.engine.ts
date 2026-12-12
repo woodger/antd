@@ -27,6 +27,7 @@ export interface TourHighlight extends TourRect {
   radius: number;
 }
 
+// Expand the target rectangle independently along each axis using the configured gap.
 export function getTourHighlight(rect: TourRect, gap?: TourGap): TourHighlight {
   const offset = gap?.offset;
   const x = (typeof offset === 'number' ? offset : offset?.[0]) ?? 6;
@@ -40,12 +41,14 @@ export function getTourHighlight(rect: TourRect, gap?: TourGap): TourHighlight {
   };
 }
 
+// Resolve the effective close control from step and tour settings.
 export function getTourClosable(
   stepClosable: TourClosable | undefined,
   stepIcon: TourContent,
   closable: TourClosable | undefined,
   icon: TourContent
 ): Exclude<TourClosable, boolean> | null {
+  // Normalize boolean and object close settings for precedence resolution.
   function resolve(value: TourClosable | undefined, closeIcon: TourContent) {
     const object = typeof value === 'object' && value !== null;
     if (value === false || closeIcon === false && (!object || !value.closeIcon)) {
@@ -66,11 +69,14 @@ export function getTourClosable(
   return root === 'empty' ? { closeIcon: typeof icon === 'boolean' ? undefined : icon } : root;
 }
 
+// Distinguish missing content from renderable values such as zero.
 export function hasTourContent(value: TourContent) {
   return value !== null && value !== undefined && value !== false && value !== '';
 }
 
+// Evaluate and combine semantic slots against the current tour state.
 export function getTourSemantics(context: TourConfig | undefined, props: TourProps) {
+  // Evaluate a slot callback against the same props as static slots.
   const resolve = <Value>(value: TourSemantic<Value> | undefined) =>
     (typeof value === 'function' ? value({ props }) : value) ?? {};
   const contextClasses = resolve(context?.classNames);
@@ -97,6 +103,7 @@ export function getTourSemantics(context: TourConfig | undefined, props: TourPro
   return { classes, styles };
 }
 
+// Distinguish ready-to-use CSS text from a style object.
 function isTextStyle(style: CSSStyle | undefined): style is string | undefined {
   return style === undefined || typeof style === 'string';
 }
@@ -106,20 +113,24 @@ export function tourStyleText(style: CSSStyle | undefined): string | undefined {
   return isTextStyle(style) ? style : inlineStyleText(style);
 }
 
+// Check whether every panel slot can pass through unchanged.
 function hasTextSlots(styles: TourSlots<CSSStyle>): styles is TourSlots {
   return Object.values(styles).every(isTextStyle);
 }
 
+// Check the optional style without copying the surrounding options.
 function hasTextStyle<Options extends { style?: CSSStyle; }>(
   options: Options
 ): options is Options & { style?: string; } {
   return isTextStyle(options.style);
 }
 
+// Preserve the options object when its style already contains CSS text.
 function serializeStyleOptions<Options extends { style?: CSSStyle; }>(options: Options) {
   return hasTextStyle(options) ? options : { ...options, style: tourStyleText(options.style) };
 }
 
+// Avoid copying the panel when slots, mask and buttons already use text.
 function hasTextPanelStyles(panel: TourPanelInfo<CSSStyle>): panel is TourPanelInfo {
   const { styles, mask, nextButtonProps, prevButtonProps } = panel;
   return hasTextStyle(panel)

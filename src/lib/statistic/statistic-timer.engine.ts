@@ -1,3 +1,6 @@
+// Statistic formats elapsed time by consuming the requested units. Timer scheduling stays with the
+// component.
+
 const timeUnits: [string, number][] = [
   ['Y', 1000 * 60 * 60 * 24 * 365],
   ['M', 1000 * 60 * 60 * 24 * 30],
@@ -8,6 +11,7 @@ const timeUnits: [string, number][] = [
   ['S', 1]
 ];
 
+// Consume duration units in format order and preserve escaped text.
 export function formatStatisticTime(duration: number, format: string): string {
   let remaining = duration;
   const escapeRegex = /\[[^\]]*]/g;

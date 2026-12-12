@@ -64,6 +64,12 @@
   });
 </script>
 
+<style>
+  .probe-stage {
+    margin: 160px;
+  }
+</style>
+
 {#snippet content()}
   <button type="button" onclick={() => { events.push(['inside']); }}>Inside mask probe</button>
 {/snippet}
@@ -109,9 +115,3 @@
   <div id="probe-mask-alternate" bind:this={alternateTarget}></div>
   <output id="probe-mask-events" hidden>{JSON.stringify(events)}</output>
 </ConfigProvider>
-
-<style>
-  .probe-stage {
-    margin: 160px;
-  }
-</style>

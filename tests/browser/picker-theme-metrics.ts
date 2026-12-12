@@ -1,3 +1,4 @@
+// Compare themed editor typography and dimensions across picker variants.
 export function snapshotPickerThemeInputs() {
   const names = ['font-size', 'line-height', 'font-family', 'color', 'height',
     'background-color', 'border-top-color', 'border-top-width', 'border-radius',
@@ -21,6 +22,7 @@ export function snapshotPickerThemeInputs() {
     )]));
 }
 
+// Read the active picker panel without including retained hidden panels.
 export function snapshotPickerThemePopup() {
   const popup = document.querySelector('.theme-picker-popup:not(.ant-picker-dropdown-hidden)')!;
   // Fixes computed declarations. The missing node remains null in the picture.
@@ -33,6 +35,7 @@ export function snapshotPickerThemePopup() {
   }
   const font = ['font-size', 'line-height', 'font-family', 'color'];
   const padding = ['padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
+  // Read the date field's presentation inside the supplied picker root.
   function date(node: Element | null) {
     return css(node?.querySelector('.ant-picker-cell-inner') ?? null,
       [...font, 'width', 'height', 'background-color', 'border-radius']);
@@ -74,6 +77,7 @@ export function snapshotPickerThemePopup() {
   };
 }
 
+// Capture the visible panel's scroll state alongside its themed dimensions.
 export function snapshotPickerThemeScroll() {
   const popup = document.querySelector('.theme-picker-popup:not(.ant-picker-dropdown-hidden)')!;
   return [...popup.querySelectorAll<HTMLElement>('.ant-picker-time-panel-column')].map(column => {

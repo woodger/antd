@@ -1,15 +1,19 @@
+// Measure control heights and typography for each configured form size.
 export function formSizeMetrics() {
   const host = document.querySelector('[data-size-case]')!;
   const item = host.querySelector('.ant-form-item')!;
   const label = item.querySelector('label')!;
   const form = host.querySelector('form');
+  // Locate the field used for a size comparison.
   const find = (key: string, selector: string) =>
     host.querySelector(`[data-size-control="${key}"] ${selector}`)!;
 
+  // Measure actual control height after layout.
   function height(node: Element) {
     return Math.round(node.getBoundingClientRect().height * 100) / 100;
   }
 
+  // Collect the requested field's rendered presentation.
   function field(node: Element) {
     return { height: height(node), fontSize: getComputedStyle(node).fontSize };
   }

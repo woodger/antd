@@ -92,20 +92,48 @@
   async function run(action: Action) {
     pending = [];
     switch (action) {
-      case 'reject': replaceA('A1'); break;
-      case 'reject-again': replaceA('A2'); break;
-      case 'move': records = [...records].reverse(); break;
-      case 'new-renderer': useSecondRenderer = true; break;
-      case 'accept': replaceA('A3', 1); break;
-      case 'content-only': replaceA('A4'); break;
-      case 'ungate': gated = false; break;
-      case 'gate': gated = true; break;
-      case 'new-key': replaceA('A5', undefined, 'next'); break;
-      case 'local-state': editorVersion += 1; break;
-      case 'leave': table?.scrollTo({ key: 'row-32', align: 'start' }); break;
-      case 'return': table?.scrollTo({ key: 'a', align: 'start' }); break;
-      case 'no-title': titleMode = 'none'; break;
-      case 'empty-title': titleMode = 'empty'; break;
+      case 'reject':
+        replaceA('A1');
+        break;
+      case 'reject-again':
+        replaceA('A2');
+        break;
+      case 'move':
+        records = [...records].reverse();
+        break;
+      case 'new-renderer':
+        useSecondRenderer = true;
+        break;
+      case 'accept':
+        replaceA('A3', 1);
+        break;
+      case 'content-only':
+        replaceA('A4');
+        break;
+      case 'ungate':
+        gated = false;
+        break;
+      case 'gate':
+        gated = true;
+        break;
+      case 'new-key':
+        replaceA('A5', undefined, 'next');
+        break;
+      case 'local-state':
+        editorVersion += 1;
+        break;
+      case 'leave':
+        table?.scrollTo({ key: 'row-32', align: 'start' });
+        break;
+      case 'return':
+        table?.scrollTo({ key: 'a', align: 'start' });
+        break;
+      case 'no-title':
+        titleMode = 'none';
+        break;
+      case 'empty-title':
+        titleMode = 'empty';
+        break;
     }
 
     await tick();
@@ -113,6 +141,11 @@
     completed = action;
   }
 </script>
+
+<style>
+  section { width: 400px; }
+  input { max-width: 100%; }
+</style>
 
 {#snippet first(row: Row, index: number, value?: unknown)}
   first/{String(value)}/{index}{#if editor && row.key === 'a'}
@@ -136,8 +169,3 @@
   <output aria-label="Compared records" data-action={completed}>{JSON.stringify(comparisons)}</output>
   <output aria-label="Clicked record">{lastClick}</output>
 </section>
-
-<style>
-  section { width: 400px; }
-  input { max-width: 100%; }
-</style>

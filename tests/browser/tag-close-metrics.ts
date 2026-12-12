@@ -1,3 +1,4 @@
+// Capture close-control semantics and disabled link behavior.
 export function snapshotTagClose(host: HTMLElement) {
   const root = host.querySelector<HTMLElement>('[data-tag-api-root]');
   if (!root || root.classList.contains('ant-tag-hidden')) {
@@ -36,6 +37,7 @@ export function snapshotTagClose(host: HTMLElement) {
   };
 }
 
+// Compare link focus styling with the surrounding tag.
 export function snapshotTagLink(host: HTMLElement) {
   const root = host.querySelector<HTMLElement>('[data-tag-api-root]')!;
   const link = root.tagName === 'A' ? root : root.querySelector<HTMLAnchorElement>('a')!;

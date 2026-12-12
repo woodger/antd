@@ -1,3 +1,4 @@
+// Read trigger swatches and label styles independently of the popup.
 export function snapshotColorPickerThemeTriggers() {
   // Fixes computed declarations. The missing node remains null in the picture.
   function colorThemeCSS(node: Element | null, names: string[]) {
@@ -26,6 +27,7 @@ export function snapshotColorPickerThemeTriggers() {
       })
     )]));
 }
+// Measure the palette, inner container and handles on the mounted color panel.
 export function snapshotColorPickerThemePopup() {
   // Fixes computed declarations. The missing node remains null in the picture.
   function colorThemeCSS(node: Element | null, names: string[]) {

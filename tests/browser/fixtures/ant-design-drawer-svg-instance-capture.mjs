@@ -1,5 +1,5 @@
 // Records SVG instance clips in Ant Design React under the same projected container.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { readDrawerPortalGeometry } from '../drawer-portal-metrics.ts';

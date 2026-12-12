@@ -1,3 +1,4 @@
+// Capture extra content and its association with the current field.
 export function formExtraMetrics() {
   const root = document.querySelector<HTMLElement>('#form-extra-fixture')!;
   const item = root.querySelector('.ant-form-item')!;

@@ -1,10 +1,13 @@
+// Inspect slide geometry and directional spacing under the current theme.
 export function snapshotCarouselTheme() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-carousel-theme]')]
     .map(host => {
       const root = host.querySelector<HTMLElement>('.ant-carousel')!;
+      // Read slide styles without changing the carousel position.
       const style = (selector: string, pseudo?: string) => getComputedStyle(
         root.querySelector(selector)!, pseudo
       );
+      // Measure physical slide dimensions after layout.
       const dimensions = (node: CSSStyleDeclaration) => ({ width: node.width, height: node.height });
       const dot = style('.slick-dots li:not(.slick-active)');
       const active = style('.slick-dots li.slick-active');

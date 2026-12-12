@@ -29,6 +29,14 @@
   }
 </script>
 
+<style>
+  .motion-anchor {
+    position: absolute;
+    left: 360px;
+    top: 472px;
+  }
+</style>
+
 {#snippet draftPanel(panel: Snippet)}
   <input data-color-motion-draft aria-label="Palette draft" defaultValue="Initial draft" />
   {@render panel()}
@@ -48,11 +56,3 @@
     <output data-color-motion-requests>{JSON.stringify(requests)}</output>
   </section>
 </ConfigProvider>
-
-<style>
-  .motion-anchor {
-    position: absolute;
-    left: 360px;
-    top: 472px;
-  }
-</style>

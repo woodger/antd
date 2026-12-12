@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { MonthYearSample, MonthYearAuthoredDateName } from './date-picker-month-year-cases.mjs';
 import type {
   MonthYearSourcePoint, MonthYearSourceOwner, MonthYearSourceDate,
@@ -62,6 +62,7 @@ function rawAt(graph: unknown, path: Array<string | number>) {
 const attr = (surface: MonthYearSourceSurface, name: string) =>
   surface.attributes.find(row => row[0] === name)?.[1] ?? null;
 
+// Validate the shape of the browser observation before using it in a typed comparison.
 export function readNativeMonthYearPoint(value: unknown): NativeMonthYearPoint {
   const point = object(value), owner = object(point.owner);
   assert(['month', 'year'].includes(String(owner.picker)));
@@ -80,6 +81,7 @@ interface IdentityProof {
   dates: Map<number, number>; nativeDates: Map<number, number>;
   modes: Map<number, number>; nativeModes: Map<number, number>;
 }
+// Keep identity bindings local to one picker case across its successive observations.
 export function createMonthYearProof() {
   return { root: null as number | null, control: null as number | null,
     focus: null as number | null, blur: null as number | null, inputs: [] as number[],
@@ -100,6 +102,7 @@ function bindIdentity(
   forward.set(source, actual);
   reverse.set(actual, source);
 }
+// Validate the temporal fields before comparing date identities.
 function validateDate(value: MonthYearSourceDate, owner: MonthYearSourceOwner) {
   assert.equal(value.temporal.valid, true);
   const inputDate = new Date(value.temporal.epoch);
@@ -111,6 +114,7 @@ function validateDate(value: MonthYearSourceDate, owner: MonthYearSourceOwner) {
       'Actual authored date alias ' + role);
   }
 }
+// Compare a date pair with the case's rules for absent values.
 function sameDate(
   actual: MonthYearSourceDate,
   source: MonthYearSourceDate,
@@ -128,6 +132,7 @@ function sameDate(
   assert.deepEqual(actual.encoded, source.encoded);
   bindIdentity(actual.identity, source.identity, proof.dates, proof.nativeDates, 'Dayjs');
 }
+// Keep the order and length of date arguments significant.
 function sameDates(
   actual: MonthYearSourceDatePath[],
   source: MonthYearSourceDatePath[],
@@ -142,6 +147,7 @@ function sameDates(
     assert.equal(object(rawAt(raw, date.path)).ref, date.value.identity);
   }
 }
+// Check the callback receiver independently of the serialized date arguments.
 export function verifyMonthYearReceiverBoundary(
   actual: MonthYearSourceInvocation,
   source: MonthYearSourceInvocation
@@ -154,6 +160,7 @@ export function verifyMonthYearReceiverBoundary(
   assert.equal(actual.receiver.isNull, false);
   assert(Number.isSafeInteger(actual.receiver.identity) && actual.receiver.identity! > 0);
 }
+// Check the extra calendar information passed to a single picker callback.
 export function verifyMonthYearSingleCalendarInfoBoundary(
   actual: MonthYearSourceInvocation,
   source: MonthYearSourceInvocation
@@ -163,6 +170,7 @@ export function verifyMonthYearSingleCalendarInfoBoundary(
     $: 'object', properties: [{ key: 'source', value: 'date' }]
   });
 }
+// Compare empty calendar arguments without assuming that a date is present.
 export function verifyMonthYearSingleEmptyCalendarBoundary(
   actual: MonthYearSourceInvocation,
   source: MonthYearSourceInvocation
@@ -176,6 +184,7 @@ export function verifyMonthYearSingleEmptyCalendarBoundary(
   assert.equal(property(actual.encodedArguments, '1'), '');
   verifyMonthYearSingleCalendarInfoBoundary(actual, source);
 }
+// Expose the panel modes in a form that preserves range order.
 function modeArray(call: MonthYearSourceInvocation) {
   const path = call.name === 'panel' ? [1] : call.name === 'picker-value' ? [1, 'mode'] : null;
   if (!path) {
@@ -189,6 +198,7 @@ function modeArray(call: MonthYearSourceInvocation) {
   assert.equal(node.array, true);
   return node;
 }
+// Compare callback payloads and dispatch order for the current point.
 function sameCallbacks(
   actual: NativeMonthYearPoint,
   source: MonthYearSourcePoint,
@@ -232,6 +242,7 @@ function sameCallbacks(
     }
   }
 }
+// Restrict panel comparisons to the surfaces currently visible.
 function visiblePanels(point: Pick<MonthYearSourcePoint, 'popups'>) {
   return point.popups.filter(popup => popup.visible).map(popup => ({
     count: popup.panels.length,
@@ -247,9 +258,11 @@ function visiblePanels(point: Pick<MonthYearSourcePoint, 'popups'>) {
     timeColumns: popup.columns
   }));
 }
+// Read the requested state from the calendar cell.
 function cellFlag(surface: MonthYearSourceSurface, name: string) {
   return (attr(surface, 'class') ?? '').split(/\s+/).includes('ant-picker-cell-' + name);
 }
+// Identify the view represented by the current calendar panel.
 function panelMode(className: string) {
   const names = ['date', 'month', 'year', 'decade'];
   const tokens = className.split(/\s+/);
@@ -257,6 +270,7 @@ function panelMode(className: string) {
   assert.equal(modes.length, 1, 'One actual calendar mode class token');
   return modes[0];
 }
+// Share the picker comparison between the immediate and settled phases.
 function verifyPoint(
   actual: NativeMonthYearPoint,
   source: MonthYearSourcePoint,
@@ -336,6 +350,7 @@ function verifyPoint(
     sourceCaret: source.inputs.map(input => [input.selectionStart, input.selectionEnd, input.selectionDirection]),
     nativeCaret: actual.inputs.map(input => [input.selectionStart, input.selectionEnd, input.selectionDirection]) });
 }
+// Compare the settled picker state with its source checkpoint using the case's identity map.
 export function verifyMonthYearPoint(
   actual: NativeMonthYearPoint,
   source: MonthYearSourcePoint,
@@ -345,6 +360,7 @@ export function verifyMonthYearPoint(
 ) {
   verifyPoint(actual, source, proof, variant, label, true);
 }
+// Compare the immediate input phase before the picker has settled.
 export function verifyMonthYearInputPhase(
   actual: NativeMonthYearPoint,
   source: MonthYearSourcePoint,
@@ -355,9 +371,11 @@ export function verifyMonthYearInputPhase(
   verifyPoint(actual, source, proof, variant, label, false);
 }
 export interface MonthYearProducerProof { cursor: number; boundary: number; chunks: number; }
+// Track producer boundaries across chunks belonging to the same sample.
 export function createMonthYearProducerProof(): MonthYearProducerProof {
   return { cursor: 0, boundary: 0, chunks: 0 };
 }
+// Validate the next producer window against the previous cursor and action boundaries.
 export function verifyMonthYearProducerChunk(
   value: unknown,
   proof: MonthYearProducerProof,

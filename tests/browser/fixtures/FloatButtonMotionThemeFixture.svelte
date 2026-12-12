@@ -28,7 +28,10 @@
 
 <button id="motion-actions" type="button" onclick={changeVisibility}>Show or hide the actions</button>
 <button id="motion-enable" type="button" onclick={() => { enabled = true; }}>Enable motion</button>
-<div bind:this={scroller} style="height:100px;overflow:auto">
+<div bind:this={scroller} style="
+  height:100px;
+  overflow:auto
+">
   <div style="height:900px">Scroll target</div>
 </div>
 <ConfigProvider prefixCls={settings.prefixCls} {theme}>

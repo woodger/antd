@@ -1,5 +1,5 @@
 // Measure shared semantic callback arguments using the unmodified Ant Design server bundle.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import {
   antDesignReactReference, antDesignReactServerRecord, createAntDesignReactServerContext

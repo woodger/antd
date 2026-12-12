@@ -1,5 +1,5 @@
 // Записывает хосты видимых и скрытых подменю из опубликованной сборки React.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -125,8 +125,8 @@ async function sample(browser, scripts, profile, move) {
     if (['warning', 'error'].includes(message.type())) messages.push(message.text());
   });
 
-  try {
-    await mount(page, scripts, profile);
+  // Keep both surfaces available through disclosure and any reentry.
+  async function observeDisclosure() {
     const surfaces = await prepareDisclosureContainer(page, profile);
     try {
       const before = await readDisclosureContainer(page, surfaces);
@@ -148,6 +148,11 @@ async function sample(browser, scripts, profile, move) {
     finally {
       await disposeDisclosureSurfaces(surfaces);
     }
+  }
+
+  try {
+    await mount(page, scripts, profile);
+    return await observeDisclosure();
   }
   finally {
     await page.close();

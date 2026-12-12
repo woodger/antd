@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -157,6 +157,8 @@ export function readSelectComponentsHydrationOwnershipManifest() {
     const { storageBytes, storageSha256, decodedBytes, decodedSha256 } = copy;
     assert.deepEqual({ storageBytes, storageSha256, decodedBytes, decodedSha256 }, frozen[variant]);
   }
+  // Keep the observation helpers byte-identical to the captured inputs. Formatting
+  // and helper comments belong outside the pinned files.
   for (const input of manifest.portableInputs) {
     assert.equal(input.byteEqual, true);
     const fixtureUrl = new URL(input.path, import.meta.url);

@@ -5,8 +5,11 @@ import { treeSelectChecks, treeSelectIndex, treeSelectLabeled, treeSelectStrateg
 import type { TreeSelectRawValue } from './tree-select.types';
 import type { TreeSelectMaxCountSample } from '../../../tests/browser/fixtures/tree-select-max-count-cases';
 import reference from '../../../tests/browser/fixtures/ant-design-tree-select-max-count-reference.json';
+import { distinctCases } from '../../../tests/reference/distinct-cases';
 
-function limits(sample: TreeSelectMaxCountSample, data = sample.data) {
+type LimitSample = Omit<TreeSelectMaxCountSample, 'id' | 'actions'>;
+
+function limits(sample: LimitSample, data = sample.data) {
   const index = treeSelectIndex(treeSelectData(data, sample.simple), sample.aliases
     ? { value: 'code', label: 'caption', children: 'nodes' } : undefined);
   const config = { maxCount: sample.maxCount, multiple: sample.multiple ?? true,
@@ -22,20 +25,37 @@ function limits(sample: TreeSelectMaxCountSample, data = sample.data) {
     treeSelectStrategy(checks.checked, strategy, index).length) };
 }
 
-function rows(sample: TreeSelectMaxCountSample, data = sample.data) {
+function rows(sample: LimitSample, data = sample.data) {
   const { index, disabled } = limits(sample, data);
   return index.ordered.map(entry => ({ value: String(entry.key),
     disabled: Boolean(entry.node.disabled) || disabled.has(entry.key as TreeSelectRawValue) }));
 }
 
 describe('TreeSelect selection limits', () => {
-  for (const entry of reference.cases) {
-    it(`preserves Source initial row restrictions for ${entry.sample.id}`, () => {
-      const sample = entry.sample as TreeSelectMaxCountSample;
+  const initialCases = reference.cases.map(entry => {
+    const sample = entry.sample as TreeSelectMaxCountSample;
+    const input = {
+      data: sample.data,
+      value: sample.value,
+      simple: sample.simple,
+      aliases: sample.aliases,
+      maxCount: sample.maxCount,
+      multiple: sample.multiple ?? true,
+      checkable: sample.checkable,
+      strict: sample.strict,
+      strategy: sample.strategy
+    };
+    const expected = entry.steps[0].view.nodes.map(node => ({
+      value: node.value,
+      disabled: node.disabled
+    }));
 
-      expect(rows(sample)).toEqual(entry.steps[0].view.nodes.map(node => ({
-        value: node.value, disabled: node.disabled
-      })));
+    return { id: sample.id, input, expected };
+  });
+
+  for (const { id, input, expected } of distinctCases(initialCases)) {
+    it(`preserves Source initial row restrictions for ${id}`, () => {
+      expect(rows(input)).toEqual(expected);
     });
   }
 

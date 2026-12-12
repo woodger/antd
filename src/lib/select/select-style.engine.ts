@@ -1,3 +1,5 @@
+// Select maps option style layers into CSS properties while keeping custom property names intact.
+
 import { getInlineStyleDeclarations, serializeInlineStyleLayers, type InlineStyleLayer } from '../style/inline-style.engine';
 import { serializeSelectDataStyle } from './select-data-style.engine';
 import { mergeSelectStyle } from './select-semantic.engine';
@@ -55,6 +57,7 @@ export function resolveSelectPopupRootStyle(
   return style;
 }
 
+// Preserve custom properties when converting JavaScript names to CSS names.
 export function selectStyleName(property: string): string {
   return property.startsWith('--') ? property : property.replace(/[A-Z]/g, '-$&')
     .toLowerCase().replace(/^ms-/, '-ms-');
@@ -66,6 +69,7 @@ export function selectStyleValue(property: string, value: SelectStyleValue): str
   return serialized?.slice(selectStyleName(property).length + 1) ?? '';
 }
 
+// Capture the current style values before a later owner update can mutate them.
 export function snapshotSelectStyle(style: unknown): SelectStyleProperties {
   const result: Record<string, SelectStyleValue> = {};
   if (style == null) {
@@ -103,6 +107,7 @@ export function diffSelectStyle(
   return patches;
 }
 
+// Convert CSS property names to JavaScript style keys without touching custom properties.
 function logicalName(property: string): string {
   if (property.startsWith('--')) {
     return property;
@@ -122,6 +127,7 @@ export function resolveSelectStyleFrame(
   const properties: Record<string, SelectStyleValue> = {};
   const priorities: Record<string, '' | 'important'> = {};
   const authored = new Set<string>();
+  // Track which declarations survive the cascade, including earlier !important values.
   function append(layers: readonly InlineStyleLayer[], owner: boolean) {
     for (const { property, value, priority } of getInlineStyleDeclarations(layers)) {
       const key = logicalName(property);

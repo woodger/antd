@@ -1,5 +1,5 @@
 // Measures Typography's delegated portal placement without enabling onPopupAlign.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { readOverlayPortalGeometry } from '../overlay-portal-geometry-metrics.ts';

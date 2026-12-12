@@ -128,6 +128,20 @@
   }
 </script>
 
+<style>
+  :global(body) {
+    margin: 0;
+    padding: 24px;
+  }
+  :global([data-probe-part]) {
+    pointer-events: auto;
+  }
+  #probe-outside {
+    display: block;
+    margin-top: 560px;
+  }
+</style>
+
 {#snippet prefixContent()}
   {#if profile.prefixButton}
     <button type="button" data-probe-part="prefix-button"
@@ -175,17 +189,3 @@
     <output id="probe-events">{JSON.stringify(events)}</output>
   </main>
 </ConfigProvider>
-
-<style>
-  :global(body) {
-    margin: 0;
-    padding: 24px;
-  }
-  :global([data-probe-part]) {
-    pointer-events: auto;
-  }
-  #probe-outside {
-    display: block;
-    margin-top: 560px;
-  }
-</style>

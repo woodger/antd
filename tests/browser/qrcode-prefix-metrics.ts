@@ -1,3 +1,4 @@
+// Inspect the QR surface and generated classes after prefix substitution.
 export function snapshotQRCodePrefix() {
   // Fixes computed declarations. The missing node remains null in the picture.
   const style = (node: Element | null, fields: readonly string[]) => node

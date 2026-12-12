@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { describeOwnershipNode, initializeHydrationOwnershipProbe, readHydrationOwnership,
   type HydrationOwnershipPoint } from './select-components-hydration-ownership-metrics.mjs';
@@ -8,6 +8,7 @@ import { verifyHydrationOwnershipPoint } from './select-components-hydration-own
 import { verifyHydrationOwnershipSSR, type HydrationOwnershipNativeSSR } from './select-components-hydration-ownership-ssr-assertions';
 import { drainSelectSurface } from './select-surface-driver';
 
+// Collect server output and client ownership observations for the same case.
 export async function captureHydrationOwnership(
   page: Page,
   source: HydrationOwnershipSourceCase,
@@ -26,6 +27,7 @@ export async function captureHydrationOwnership(
   };
   const servers: Partial<Record<HydrationOwnershipOwnerKey, HydrationOwnershipNativeSSR>> = {};
   let fatal: { name: string; message: string; stack?: string } | null = null, completedActions = 0, peerCleanups = 0;
+  // Preserve the phase label with the corresponding ownership evidence.
   const record = (phase: string, actual: HydrationOwnershipPoint, action?: unknown) => {
     const boundaries = new Set<string>();
     const expected = source.trace.find(row => row.phase === phase);
@@ -42,11 +44,13 @@ export async function captureHydrationOwnership(
     }
     trace.push({ phase, actual, ...(action ? { action } : {}), boundaries: [...boundaries] });
   };
+  // Combine the owner and browser readings at the same lifecycle boundary.
   const snapshot = async (phase: string, action?: unknown) => record(
     phase,
     await page.evaluate(readHydrationOwnership),
     action
   );
+  // Drain pending updates before recording the settled point.
   const settled = async (phase: string, action?: unknown) => {
     await drainSelectSurface(page);
     await snapshot(phase, action);

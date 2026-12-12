@@ -1,3 +1,4 @@
+// Relate target scroll position to the affixed placeholder and focused field.
 export function snapshotTargetContainer() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-target-consumer]')]
     .map(host => {

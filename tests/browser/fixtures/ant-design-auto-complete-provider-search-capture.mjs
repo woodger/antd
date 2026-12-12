@@ -1,5 +1,5 @@
 // Measures AutoComplete with inherited Select search settings in the pinned React bundle.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -71,13 +71,27 @@ async function mount(page, scripts, profile) {
     /** Applies an owner update independently of the field's event handlers. */
     function update(command) {
       switch (command) {
-        case 'ascending': order = 1; break;
-        case 'local': local = 'filter'; break;
-        case 'inherit': local = 'inherit'; break;
-        case 'no-filter': local = 'off'; break;
-        case 'empty-query': searchValue = ''; break;
-        case 'gold-query': searchValue = 'gold'; break;
-        case 'release': searchValue = undefined; break;
+        case 'ascending':
+          order = 1;
+          break;
+        case 'local':
+          local = 'filter';
+          break;
+        case 'inherit':
+          local = 'inherit';
+          break;
+        case 'no-filter':
+          local = 'off';
+          break;
+        case 'empty-query':
+          searchValue = '';
+          break;
+        case 'gold-query':
+          searchValue = 'gold';
+          break;
+        case 'release':
+          searchValue = undefined;
+          break;
       }
       render();
     }

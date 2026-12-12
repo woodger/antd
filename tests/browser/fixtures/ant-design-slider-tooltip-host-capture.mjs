@@ -1,5 +1,5 @@
 // Captures Slider tooltip hosts and state from the independently verified React bundle.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -109,8 +109,8 @@ async function sample(browser, scripts, profile, move) {
     if (['warning', 'error'].includes(message.type())) messages.push(message.text());
   });
 
-  try {
-    await mount(page, scripts, profile);
+  // Track tooltip identity through the host change and release the handles.
+  async function observeTooltip() {
     const elements = await prepareSliderTooltipHost(page, profile);
     try {
       const before = await readSliderTooltipHost(page, elements);
@@ -127,6 +127,11 @@ async function sample(browser, scripts, profile, move) {
     finally {
       await disposeSliderTooltipElements(elements);
     }
+  }
+
+  try {
+    await mount(page, scripts, profile);
+    return await observeTooltip();
   }
   finally {
     await page.close();

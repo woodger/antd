@@ -1,3 +1,4 @@
+// Observe the Cascader input, tags and clear control under the selected prefix.
 export function snapshotCascaderPrefix() {
   const root = document.querySelector<HTMLElement>('.fixture-cascader-prefix')!;
   const input = root.querySelector<HTMLElement>('input:not([type="hidden"])');
@@ -9,6 +10,7 @@ export function snapshotCascaderPrefix() {
     : [...root.classList].find(name => name.endsWith('-cascader')) ?? selectPrefix)!;
   const popup = panel ? root
     : document.querySelector(`[class~="${selectPrefix}-dropdown"]`);
+  // Locate Cascader parts under the configured prefix.
   const part = (suffix: string) => root.querySelector(`[class~="${selectPrefix}${suffix}"]`);
   const font = ['font-size', 'line-height', 'font-family', 'color'];
   const padding = ['padding-top', 'padding-right', 'padding-bottom', 'padding-left'];

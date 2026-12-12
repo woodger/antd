@@ -1,3 +1,4 @@
+// Capture switch classes and handle styles with the current checked state.
 export function snapshotSwitchPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

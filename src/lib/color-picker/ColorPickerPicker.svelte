@@ -185,7 +185,7 @@
     onChange(color, 'delete');
   }
 
-  function clear() {
+  function handleClear() {
     const current = props;
     if (value.cleared || current.disabled) {
       return;
@@ -224,7 +224,7 @@
       {/if}
       {#if props.allowClear}
         <button type="button" class={[`${prefixCls}-clear`, 'color-picker-clear']}
-          aria-label="Clear color" disabled={props.disabled} onclick={clear}></button>
+          aria-label="Clear color" disabled={props.disabled} onclick={handleClear}></button>
       {/if}
     </div>
   {/if}

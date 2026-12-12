@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import observation from '../../reference/ant-design-select-mode-observation.json' with { type: 'json' };
 import { selectModeProfiles } from '../fixtures/select-mode-profiles';

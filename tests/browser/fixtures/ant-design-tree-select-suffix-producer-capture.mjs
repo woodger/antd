@@ -1,5 +1,5 @@
 // Measures the suffix producer from the published TreeSelect in Chromium and without a DOM.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';
@@ -22,7 +22,10 @@ function installFixture() {
   let info = null;
   const events = [];
   globalThis.readSuffixReport = () => ({ info, events: [...events] });
-  globalThis.resetSuffixReport = () => { info = null; events.length = 0; };
+  globalThis.resetSuffixReport = () => {
+    info = null;
+    events.length = 0;
+  };
 
   /** Measures each defined property, including the own properties whose values are undefined. */
   function record(fields) {
@@ -91,7 +94,10 @@ async function mount(page, scripts, profile) {
     const show = stage => ReactDOM.flushSync(() => root.render(makeSuffixProbe(profile, stage)));
     document.getElementById('hide').onclick = () => show('hide');
     document.getElementById('restore').onclick = () => show('');
-    document.getElementById('fallback').onclick = () => { resetSuffixReport(); show('fallback'); };
+    document.getElementById('fallback').onclick = () => {
+      resetSuffixReport();
+      show('fallback');
+    };
     show('');
     return antd.version;
   }, profile);

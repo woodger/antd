@@ -1,3 +1,4 @@
+// Record canvas text and font choices for subsequent watermark comparisons.
 export function traceWatermarkTheme() {
   const trace = { text: [] as { text: string; font: string; color: string; align: string; }[] };
   Object.assign(window, { watermarkThemeTrace: trace });
@@ -13,6 +14,7 @@ export function traceWatermarkTheme() {
   };
 }
 
+// Compare the drawing trace and rendered watermark surface under the current theme.
 export async function snapshotWatermarkTheme() {
   const trace = (window as unknown as {
     watermarkThemeTrace: { text: { text: string; font: string; color: string; align: string; }[] };

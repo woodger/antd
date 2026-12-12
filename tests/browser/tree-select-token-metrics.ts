@@ -1,3 +1,4 @@
+// Collect search and selection events with the current controlled values.
 export function readTreeSelectTokens() {
   const host = document.querySelector('[data-tree-select-token-case]')!;
   const input = host.querySelector<HTMLInputElement>('input[role="combobox"]')!;

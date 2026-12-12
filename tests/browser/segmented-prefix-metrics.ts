@@ -1,9 +1,11 @@
+// Compare the prefixed group and its individual segments.
 export function snapshotSegmentedPrefix(prefix: string) {
   return Object.fromEntries(
     [...document.querySelectorAll<HTMLElement>('[data-segmented-prefix-case]')].map(host => {
       const ownPrefix = host.dataset.segmentedPrefixCase === 'outside' ? 'ant-segmented' : prefix;
       const root = host.querySelector<HTMLElement>('[role="radiogroup"]')!;
       const group = root.querySelector<HTMLElement>(`.${CSS.escape(`${ownPrefix}-group`)}`)!;
+      // Collect styles for a single prefixed segmented control part.
       const style = (node: Element) => getComputedStyle(node);
       const rootStyle = style(root);
       const bounds = root.getBoundingClientRect();
@@ -71,6 +73,7 @@ export function snapshotSegmentedPrefix(prefix: string) {
   );
 }
 
+// Inspect the selected segment after interacting with the prefixed control.
 export function snapshotSegmentedPrefixInteraction() {
   const item = document.querySelector('[data-segmented-prefix-case="normal"]')!
     .querySelectorAll('label')[1];

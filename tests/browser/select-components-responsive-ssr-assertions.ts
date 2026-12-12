@@ -1,7 +1,9 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { readSelectComponentsResponsiveSSR } from './select-components-responsive-ssr-metrics';
 type Element = ReturnType<typeof readSelectComponentsResponsiveSSR>['contents'][number];
+// Collect class tokens for comparison independently of attribute order.
 const classes = (element: Element) => element.attributes.find(([key]) => key === 'class')?.[1].split(/\s+/) ?? [];
+// Extract the DOM attributes relevant to the source comparison.
 function attributes(element: Element) {
   return element.attributes.flatMap(([key, value]) => {
     if (key === 'class') value = value.split(/\s+/).filter(name => name && !/^(?:svelte-[\w-]+|s-[\w-]+)$/.test(name)).join(' ');
@@ -16,6 +18,7 @@ function attributes(element: Element) {
     return key === 'class' && !value ? [] : [[key, value]];
   });
 }
+// Check responsive layout in the server markup before browser measurements.
 export function verifySelectComponentsResponsiveSSRLayout(
   actualHTML: string,
   sourceHTML: string,
@@ -28,6 +31,7 @@ export function verifySelectComponentsResponsiveSSRLayout(
     source.contents.length,
     label + ' complete content subtree count'
   );
+  // Compare the corresponding source and native tag state.
   const compare = (
     actual: Element,
     source: Element,
@@ -37,6 +41,7 @@ export function verifySelectComponentsResponsiveSSRLayout(
     assert.equal(actual.tag, source.tag, label + ' tag');
     let left = attributes(actual);
     const right = attributes(source), names = classes(source);
+    // Exclude the specified implementation field from the cross-runtime comparison.
     const drop = (key: string, expected: string) => {
       assert.equal(
         left.find(([name]) => name === key)?.[1],

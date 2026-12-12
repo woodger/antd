@@ -1,5 +1,5 @@
 // Captures direct CSSMotion delegation using the verified Ant Design React browser build.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -81,6 +81,18 @@ function mountFixture(profile) {
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 const cases = {};
+
+// Include the last visible motion state if the observation fails.
+async function captureMotion(page, profile) {
+  try {
+    return await observePopupMotion(page, profile);
+  }
+  catch (error) {
+    const state = await readPopupMotion(page, profile);
+    throw new Error(`Could not record ${profile}: ${JSON.stringify(state)}`, { cause: error });
+  }
+}
+
 try {
   const page = await browser.newPage({ viewport, locale, timezoneId: timeZone });
   page.setDefaultTimeout(10000);
@@ -96,13 +108,7 @@ try {
       await page.addScriptTag({ content: `globalThis.${fn.name} = ${fn.toString()}` });
     }
     await page.evaluate(mountFixture, profile);
-    try {
-      cases[profile] = await observePopupMotion(page, profile);
-    }
-    catch (error) {
-      const state = await readPopupMotion(page, profile);
-      throw new Error(`Could not record ${profile}: ${JSON.stringify(state)}`, { cause: error });
-    }
+    cases[profile] = await captureMotion(page, profile);
   }
 }
 finally {

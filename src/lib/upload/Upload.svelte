@@ -248,7 +248,7 @@
     boundInputElement = node;
   }
 
-  function openDialog(event: MouseEvent | KeyboardEvent) {
+  function handleOpenDialog(event: MouseEvent | KeyboardEvent) {
     if (blocked || !openFileDialogOnClick || event.defaultPrevented) {
       return;
     }
@@ -260,7 +260,7 @@
     }
     inputElement?.click();
   }
-  function changed(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
+  function handleFileChange(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
     const selected = [...event.currentTarget.files ?? []].filter(
       file => filterUploadFile(file, accept, directory)
     );
@@ -300,7 +300,7 @@
     event.preventDefault();
     void uploadTransfer(transfer);
   }
-  function drag(event: DragEvent) {
+  function handleDrag(event: DragEvent) {
     event.preventDefault();
     dragState = !blocked && event.type === 'dragover';
     if (event.type !== 'drop') {
@@ -326,9 +326,9 @@
       type === 'drag' && `${componentPrefix}-btn`,
       blocked && `${componentPrefix}-disabled`
     ]} role={hasControlInside ? undefined : 'button'} tabindex={!blocked && !hasControlInside ? 0 : undefined} aria-disabled={blocked || undefined}
-    onclick={openDialog} onkeydown={openDialog} ondrop={event => {
+    onclick={handleOpenDialog} onkeydown={handleOpenDialog} ondrop={event => {
         if (type === 'select')
-          drag(event);
+          handleDrag(event);
       }} ondragover={event => event.preventDefault()}>
     <input
       {...attributes}
@@ -345,7 +345,7 @@
       aria-invalid={field?.invalid || attributes['aria-invalid']}
       aria-describedby={describedBy}
       style="display:none"
-      onchange={changed}
+      onchange={handleFileChange}
       onclick={event => event.stopPropagation()}
     />{#if type === 'drag'}
       <div class={`${componentPrefix}-drag-container`}><RenderContent value={children} /></div>
@@ -385,7 +385,7 @@
     semanticClasses.root
   ]}>
   {#if type === 'drag'}
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <!-- svelte-ignore a11y_no_static_element_interactions (Drop target only. The inner trigger handles keyboard input.) -->
     <div data-ant-upload-control data-ant-upload-prefix={componentPrefix} class={[
         `${componentPrefix} ${componentPrefix}-drag`,
         files.some(file => file.status === 'uploading') && `${componentPrefix}-drag-uploading`,
@@ -394,7 +394,7 @@
         config.direction === 'rtl' && `${componentPrefix}-rtl`,
         sharedClasses.trigger,
         semanticClasses.trigger
-      ]} style={triggerStyle} ondrop={drag} ondragover={drag} ondragleave={drag}>{@render trigger()}</div>
+      ]} style={triggerStyle} ondrop={handleDrag} ondragover={handleDrag} ondragleave={handleDrag}>{@render trigger()}</div>
     {@render list()}
   {:else}
     {#if !card || !showUploadList}{@render selectTrigger()}{/if}{@render list()}

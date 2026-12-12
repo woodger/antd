@@ -1,5 +1,5 @@
 // Measures the closed and open Cascader affix and its inherited icons in the verified React build.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';

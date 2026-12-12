@@ -1,5 +1,5 @@
 // Records the published picker geometry at document, portal, and local CSS zoom scales.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

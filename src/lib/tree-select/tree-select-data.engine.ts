@@ -1,15 +1,18 @@
 // @rc-component/tree-select 1.16.1; MIT, vendor/LICENSE.rc-tree-select.
 import type { TreeSelectFieldNames, TreeSelectLabel, TreeSelectRawValue, TreeSelectSimpleMode } from './tree-select.types';
 
+// Resolve the field names used to read values, children and candidate titles.
 export function treeSelectFields(fields?: TreeSelectFieldNames) {
   return { value: fields?.value || 'value', children: fields?.children || 'children',
     titles: fields?.label ? [fields.label] : ['title', 'label'] };
 }
 
+// Read the configured value field without coercing the node key.
 export function treeSelectNodeValue(node: object, fields: ReturnType<typeof treeSelectFields>) {
   return Reflect.get(node, fields.value) as TreeSelectRawValue;
 }
 
+// Prefer the requested label property before trying the configured titles.
 export function treeSelectNodeLabel(
   node: object,
   fields: ReturnType<typeof treeSelectFields>,
@@ -26,6 +29,7 @@ export function treeSelectNodeLabel(
   }
 }
 
+// Return child data only when the configured field contains a list.
 export function treeSelectChildren<Data extends object>(
   node: Data,
   fields: ReturnType<typeof treeSelectFields>

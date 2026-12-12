@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
 import { decodeSelectSurface } from './select-surface-receipts';
 import { normalizedSelectSurfaceAuthoredProps, verifySelectSurfaceEventGraph } from './select-surface-assertions';
@@ -16,6 +16,7 @@ import { verifyResponsiveTagPrefixLabel, verifyResponsiveTagPrefixSingleTag, typ
 const keys = ['label', 'value', 'index', 'disabled', 'closable', 'onClose', 'isMaxTag'];
 const undefinedValue = { $: 'undefined' };
 export interface ResponsiveTagPrefixPointScope { id: string; index: number; path: 'csr'; renderer?: ResponsiveTagPrefixRenderer; applied?: Set<string> }
+// Compare editor selection while responsive tags and prefixes change.
 export function verifyResponsiveTagPrefixSelection(
   actual: SelectCustomTagPrefixNode,
   source: SelectCustomTagPrefixNode,
@@ -46,19 +47,23 @@ export function verifyResponsiveTagPrefixSelection(
   assert.deepEqual(actual.selection, [0, 0, 'none']);
   scope.applied?.add('empty-unfocused-input-createElement-vs-template-constructor-direction');
 }
+// Require an object before inspecting the serialized label.
 function object(value: unknown): Record<string, unknown> {
   assert(value && typeof value === 'object');
   return value as Record<string, unknown>;
 }
+// Collect the encoded properties of the supplied label node.
 function properties(value: unknown) {
   const item = object(value);
   assert(Array.isArray(item.properties));
   return item.properties as Array<{ key: string; value: unknown }>;
 }
+// Distinguish encoded callbacks from ordinary label values.
 function functionValue(value: unknown) {
   const item = object(value);
   assert.equal(item.$, 'function');
 }
+// Resolve the renderer arguments associated with a tag.
 function tagInfo(call: SelectSurfaceProducerCall) {
   const args = properties(call.argument);
   assert.deepEqual(args.map(p => p.key), ['0', 'length']);
@@ -204,6 +209,7 @@ export function verifyResponsiveTagPrefixPhysicalNode(
       label + ' literal authored HTML before any new framework boundary review'
     );
   }
+  // Inspect the children supplied to the tag renderer.
   const children = (node: SelectCustomTagPrefixNode) => node.childNodes.map(({
     identity: _identity,
     ...child
@@ -214,20 +220,28 @@ export function verifyResponsiveTagPrefixPhysicalNode(
     label + ' every physical child type/tag/text including anchors'
   );
 }
+// Keep independent comparison failures in the order of the checks for this observation.
+function collectFailures(failures: string[], label: string) {
+  // Attach the observation and field names without stopping the remaining checks.
+  return (name: string, work: () => void) => {
+    try {
+      work();
+    }
+    catch (error) {
+      failures.push(label + '/' + name + ': ' + String(error));
+    }
+  };
+}
+
+// Match the control and tag layout at one responsive prefix checkpoint.
 export function verifyResponsiveTagPrefixPoint(
   actual: ResponsiveTagPrefixNativePoint | ResponsiveTagPrefixSourcePoint,
   source: ResponsiveTagPrefixSourcePoint,
   label: string,
   scope?: ResponsiveTagPrefixPointScope
 ): string[] {
-  const failures: string[] = [], check = (name: string, work: () => void) => {
-    try {
-    work();
-  }
-  catch (error) {
-    failures.push(label + '/' + name + ': ' + String(error));
-  }
-  };
+  const failures: string[] = [];
+  const check = collectFailures(failures, label);
   check('public-owner', () => {
     for (const key of ['model', 'open', 'query', 'alive', 'settings', 'context', 'authoredSample', 'authoredProvider', 'eventCount', 'rawEventCount'] as const)
       assert.deepEqual(actual.owner[key], source.owner[key], label + '/' + key);
@@ -335,6 +349,7 @@ export function verifyResponsiveTagPrefixPoint(
   });
   return failures;
 }
+// Check the accumulated owner trace rather than only its last entry.
 export function verifyResponsiveTagPrefixLedger(
   actual: ResponsiveTagPrefixNativeLedger,
   source: ResponsiveTagPrefixCSRCase,
@@ -342,14 +357,8 @@ export function verifyResponsiveTagPrefixLedger(
   label: string,
   applied?: Set<string>
 ): string[] {
-  const failures: string[] = [], check = (name: string, work: () => void) => {
-    try {
-    work();
-  }
-  catch (error) {
-    failures.push(label + '/' + name + ': ' + String(error));
-  }
-  };
+  const failures: string[] = [];
+  const check = collectFailures(failures, label);
   const calls = source.ledger.producerCalls.slice(0, point.owner.producerCount);
   check('all-public-events', () => {
     assert.deepEqual(
@@ -373,6 +382,7 @@ export function verifyResponsiveTagPrefixLedger(
   check('tag-info', () => verifyResponsiveTagPrefixTagCalls(actual.producerCalls, calls, label));
   check('complete-input-contexts', () => {
     const originals = calls.filter(call => call.kind === 'components.input'), observations = actual.componentObservations as ComponentsObservation[];
+    // Match the current observation with its recorded counterpart.
     const matches = (observation: ComponentsObservation, call: ResponsiveTagPrefixProducerCall) => {
       try {
         verifySelectComponentsAttributes(observation, call, label);
@@ -397,6 +407,7 @@ export function verifyResponsiveTagPrefixLedger(
   });
   check('actual-body-context-data', () => {
     const originals = source.ledger.bodyActivity.slice(0, point.owner.bodyActivityCount);
+    // Extract the semantic state used to compare the visible tag.
     const semantic = (value: unknown) => {
       const { rawContext: _raw, ...entry } = object(value);
       return entry;
@@ -420,6 +431,7 @@ export function verifyResponsiveTagPrefixLedger(
     }
   });
   check('semantic-style-producers', () => {
+    // Align the comparable fields of both responsive tag observations.
     const normalize = (call: SelectSurfaceProducerCall) => {
       const argument = decodeSelectSurface(call.argument) as { props: unknown };
       return { ...argument, props: normalizedSelectSurfaceAuthoredProps(argument.props) };
@@ -449,6 +461,7 @@ export function verifyResponsiveTagPrefixLedger(
   });
   return failures;
 }
+// Compare the server-rendered state before any width observer runs.
 export function verifyResponsiveTagPrefixSSRState(
   actual: SelectCustomTagPrefixOwner,
   source: { state: Omit<SelectCustomTagPrefixOwner, 'componentObservations'> },

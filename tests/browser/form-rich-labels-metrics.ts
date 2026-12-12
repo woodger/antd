@@ -1,3 +1,4 @@
+// Inspect rich label text and optional or required decorations separately.
 export function formRichLabelsMetrics() {
   const item = document.querySelector('[data-rich-label-case] .ant-form-item')!;
   const label = item.querySelector<HTMLLabelElement>('.ant-form-item-label > label');

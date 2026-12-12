@@ -1,3 +1,4 @@
+// Capture tooltip icon accessibility and the associated label geometry.
 export function formTooltipMetrics() {
   const host = document.querySelector('[data-tooltip-case]')!;
   const label = host.querySelector('.ant-form-item-label > label');

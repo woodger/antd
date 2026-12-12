@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import {
   readWeekSourceProducerChunks, readWeekSourceProducerChunk, readWeekSourceInitial,
   readWeekSourceStep, readWeekSourceClosed, readWeekSourceCleanup
@@ -66,6 +66,7 @@ function rawAt(graph: unknown, path: Array<string | number>) {
 const attr = (surface: WeekSourceSurface, name: string) =>
   surface.attributes.find(row => row[0] === name)?.[1] ?? null;
 
+// Validate the shape of the browser observation before using it in a typed comparison.
 export function readNativeWeekPoint(value: unknown): NativeWeekPoint {
   const point = object(value), owner = object(point.owner);
   assert.equal(owner.picker, 'week');
@@ -86,6 +87,7 @@ interface IdentityProof {
   dates: Map<number, number>; nativeDates: Map<number, number>;
   modes: Map<number, number>; nativeModes: Map<number, number>;
 }
+// Keep identity bindings local to one picker case across its successive observations.
 export function createWeekProof() {
   return { root: null as number | null, control: null as number | null,
     focus: null as number | null, blur: null as number | null, inputs: [] as number[],
@@ -106,6 +108,7 @@ function bindIdentity(
   forward.set(source, actual);
   reverse.set(actual, source);
 }
+// Validate the temporal fields before comparing date identities.
 function validateDate(value: WeekSourceDate, owner: WeekSourceOwner) {
   assert.equal(value.temporal.valid, true);
   const inputDate = new Date(value.temporal.epoch);
@@ -121,6 +124,7 @@ function validateDate(value: WeekSourceDate, owner: WeekSourceOwner) {
       'Actual authored date alias ' + role);
   }
 }
+// Compare a date pair with the case's rules for absent values.
 function sameDate(
   actual: WeekSourceDate,
   source: WeekSourceDate,
@@ -138,6 +142,7 @@ function sameDate(
   assert.deepEqual(actual.encoded, source.encoded);
   bindIdentity(actual.identity, source.identity, proof.dates, proof.nativeDates, 'Dayjs');
 }
+// Keep the order and length of date arguments significant.
 function sameDates(
   actual: WeekSourceDatePath[],
   source: WeekSourceDatePath[],
@@ -152,6 +157,7 @@ function sameDates(
     assert.equal(object(rawAt(raw, date.path)).ref, date.value.identity);
   }
 }
+// Check the callback receiver independently of the serialized date arguments.
 export function verifyWeekReceiverBoundary(
   actual: WeekSourceInvocation,
   source: WeekSourceInvocation
@@ -164,6 +170,7 @@ export function verifyWeekReceiverBoundary(
   assert.equal(actual.receiver.isNull, false);
   assert(Number.isSafeInteger(actual.receiver.identity) && actual.receiver.identity! > 0);
 }
+// Check the extra calendar information passed to a single picker callback.
 export function verifyWeekSingleCalendarInfoBoundary(
   actual: WeekSourceInvocation,
   source: WeekSourceInvocation
@@ -173,6 +180,7 @@ export function verifyWeekSingleCalendarInfoBoundary(
     $: 'object', properties: [{ key: 'source', value: 'date' }]
   });
 }
+// Compare empty calendar arguments without assuming that a date is present.
 export function verifyWeekSingleEmptyCalendarBoundary(
   actual: WeekSourceInvocation,
   source: WeekSourceInvocation
@@ -186,6 +194,7 @@ export function verifyWeekSingleEmptyCalendarBoundary(
   assert.equal(property(actual.encodedArguments, '1'), '');
   verifyWeekSingleCalendarInfoBoundary(actual, source);
 }
+// Expose the panel modes in a form that preserves range order.
 function modeArray(call: WeekSourceInvocation) {
   const path = call.name === 'panel' ? [1] : call.name === 'picker-value' ? [1, 'mode'] : null;
   if (!path) {
@@ -199,6 +208,7 @@ function modeArray(call: WeekSourceInvocation) {
   assert.equal(node.array, true);
   return node;
 }
+// Compare callback payloads and dispatch order for the current point.
 function sameCallbacks(actual: NativeWeekPoint, source: WeekSourcePoint, proof: IdentityProof) {
   const originals = source.owner.callbacks;
   assert.equal(actual.owner.callbacks.length, originals.length, 'Complete public callback count');
@@ -238,6 +248,7 @@ function sameCallbacks(actual: NativeWeekPoint, source: WeekSourcePoint, proof: 
     }
   }
 }
+// Restrict panel comparisons to the surfaces currently visible.
 function visiblePanels(point: Pick<WeekSourcePoint, 'popups'>) {
   return point.popups.filter(popup => popup.visible).map(popup => ({
     count: popup.panels.length,
@@ -272,9 +283,11 @@ function visiblePanels(point: Pick<WeekSourcePoint, 'popups'>) {
     timeColumns: popup.columns
   }));
 }
+// Read the requested state from the calendar cell.
 function cellFlag(surface: WeekSourceSurface, name: string) {
   return (attr(surface, 'class') ?? '').split(/\s+/).includes('ant-picker-cell-' + name);
 }
+// Identify the view represented by the current calendar panel.
 function panelMode(className: string) {
   const names = ['date', 'week', 'month', 'year', 'decade'];
   const tokens = className.split(/\s+/);
@@ -282,6 +295,7 @@ function panelMode(className: string) {
   assert.equal(modes.length, 1, 'One actual calendar mode class token');
   return modes[0];
 }
+// Share the picker comparison between the immediate and settled phases.
 function verifyPoint(
   actual: NativeWeekPoint,
   source: WeekSourcePoint,
@@ -330,6 +344,7 @@ function verifyPoint(
     if (call.name !== 'change') continue;
     const aValue = rawAt(call.rawArguments, [0]);
     const sValue = rawAt(source.owner.callbacks[index].rawArguments, [0]);
+    // Check whether a model observation links to the tracked identity.
     const linked = (model: unknown, value: unknown) => model !== null && value !== null
       && typeof model === 'object' && typeof value === 'object'
       && 'ref' in model && 'ref' in value && model.ref === value.ref;
@@ -382,6 +397,7 @@ function verifyPoint(
     sourceCaret: source.inputs.map(input => [input.selectionStart, input.selectionEnd, input.selectionDirection]),
     nativeCaret: actual.inputs.map(input => [input.selectionStart, input.selectionEnd, input.selectionDirection]) });
 }
+// Compare the settled picker state with its source checkpoint using the case's identity map.
 export function verifyWeekPoint(
   actual: NativeWeekPoint,
   source: WeekSourcePoint,
@@ -391,6 +407,7 @@ export function verifyWeekPoint(
 ) {
   verifyPoint(actual, source, proof, variant, label, true);
 }
+// Compare the immediate input phase before the picker has settled.
 export function verifyWeekInputPhase(
   actual: NativeWeekPoint,
   source: WeekSourcePoint,
@@ -408,6 +425,7 @@ export interface WeekProducerProof {
   matchedInvocations: number;
   lastOwner: WeekSourceOwner | null;
 }
+// Derive the comparison key for one version of the owner model.
 function modelSignature(owner: WeekSourceOwner) {
   return JSON.stringify({ encodedModel: owner.model,
     dates: owner.modelDates.map(date => ({ path: date.path,
@@ -415,6 +433,7 @@ function modelSignature(owner: WeekSourceOwner) {
       sameAsAuthored: date.value.sameAsAuthored })),
     aliases: owner.modelDates.map(a => owner.modelDates.map(b => a.value.identity === b.value.identity)) });
 }
+// Identify matching producer calls by their observed arguments.
 function producerSignature(call: Record<string, unknown>, model: WeekSourceOwner) {
   const dates = array(call.dates) as WeekSourceDatePath[];
   const info = object(property(call.encodedArguments, '1'));
@@ -447,6 +466,7 @@ function producerSignature(call: Record<string, unknown>, model: WeekSourceOwner
       : { own: fromOwn, encoded: fromValue },
     returned: call.returned });
 }
+// Identify model changes between adjacent producer observations.
 function changedModels(before: WeekSourceOwner | null, after: WeekSourceOwner): WeekSourceOwner[] {
   const changes = after.callbacks.slice(before?.callbacks.length ?? 0)
     .filter(call => call.name === 'change');
@@ -457,6 +477,7 @@ function changedModels(before: WeekSourceOwner | null, after: WeekSourceOwner): 
     modelDates: call.dates.filter(date => date.path[0] === 0)
       .map(date => ({ path: date.path.slice(1), value: date.value })) }));
 }
+// Bound the model search to the invocation's observation window.
 function invocationModelWindow(
   index: number,
   previous: WeekSourceOwner | null,
@@ -474,6 +495,7 @@ function invocationModelWindow(
   // public model. The original tail is retained; no unobserved model is invented.
   return [points.at(-1)!];
 }
+// Associate reference owners with the phases in which they were sampled.
 function sourcePhaseOwners(
   sample: WeekSample,
   phase: string,
@@ -500,6 +522,7 @@ function sourcePhaseOwners(
   assert(field === 'beforeUnmount' || field === 'cleanup' || field === 'late');
   return [readWeekSourceCleanup(sample.id, field, variant).owner];
 }
+// Track producer boundaries across chunks belonging to the same sample.
 export function createWeekProducerProof(sample: WeekSample): WeekProducerProof {
   const witnesses = new Map<WeekSourceVariant, Map<string, Set<string>>>();
   for (const variant of ['first', 'repeat'] as const) {
@@ -526,6 +549,7 @@ export function createWeekProducerProof(sample: WeekSample): WeekProducerProof {
   }
   return { cursor: 0, boundary: 0, chunks: 0, witnesses, matchedInvocations: 0, lastOwner: null };
 }
+// Validate the next producer window against the previous cursor and action boundaries.
 export function verifyWeekProducerChunk(
   value: unknown,
   proof: WeekProducerProof,

@@ -1,3 +1,5 @@
+// Inline styles retain layer order so duplicate declarations follow the CSS cascade.
+
 export type InlineStyleLayer = string | undefined
   | readonly (readonly [string, string, ('' | 'important')?])[];
 
@@ -48,6 +50,7 @@ export function cssPropertyValueText(property: string, value: unknown): string |
   return needsUnit ? `${value}px` : String(value).trim() || undefined;
 }
 
+// Serialize layers in cascade order, retaining authored CSS text.
 export function serializeInlineStyleLayers(layers: readonly InlineStyleLayer[]) {
   return layers.map(layer => typeof layer === 'string' ? layer
     : layer?.filter(([, value]) => value !== '')

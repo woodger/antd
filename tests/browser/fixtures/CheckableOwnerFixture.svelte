@@ -49,13 +49,27 @@
 
     const next = { ...owner, revision: 1 };
     switch (scenario.update) {
-      case 'replace-options': next.names = ['Gamma', 'Alpha', 'Delta']; break;
-      case 'remove-item': next.names = owner.names.filter(name => name !== 'Beta'); break;
-      case 'remove-group': next.mounted = false; break;
-      case 'drop-callback': next.notify = false; break;
-      case 'disable': next.disabled = true; break;
-      case 'new-selection': next.selection = checkbox ? [''] : false; break;
-      case 'skip': next.skip = true; break;
+      case 'replace-options':
+        next.names = ['Gamma', 'Alpha', 'Delta'];
+        break;
+      case 'remove-item':
+        next.names = owner.names.filter(name => name !== 'Beta');
+        break;
+      case 'remove-group':
+        next.mounted = false;
+        break;
+      case 'drop-callback':
+        next.notify = false;
+        break;
+      case 'disable':
+        next.disabled = true;
+        break;
+      case 'new-selection':
+        next.selection = checkbox ? [''] : false;
+        break;
+      case 'skip':
+        next.skip = true;
+        break;
     }
     flushSync(() => { owner = next; });
   }

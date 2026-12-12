@@ -1,3 +1,4 @@
+// Read labels, icons and selection state after applying custom field names.
 export function readTreeFields(prefix: string) {
   const host = document.querySelector('[data-tree-fields-host]')!;
   const nodes = [...host.querySelectorAll(`.${prefix}-node-content-wrapper`)].map(content => {

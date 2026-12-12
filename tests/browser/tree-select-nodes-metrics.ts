@@ -1,3 +1,4 @@
+// Capture selected tags together with the visible tree options.
 export function readTreeSelectNodes(treePrefix: string) {
   const root = document.querySelector('[data-tree-select-node-control]')!;
   const input = root.querySelector<HTMLInputElement>('[role="combobox"]')!;

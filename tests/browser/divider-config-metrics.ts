@@ -1,3 +1,4 @@
+// Check divider semantics and content overrides together with the configured classes.
 export function snapshotDividerConfig(prefix: string) {
   const frame = document.querySelector('[data-divider-config-case]')!;
   const root = frame.firstElementChild!;

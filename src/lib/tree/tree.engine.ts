@@ -1,3 +1,6 @@
+// Tree indexes nodes for expansion, selection and check propagation. It preserves source key
+// ordering independently of the rendered row window.
+
 import type {
   TreeCheckedKeys,
   TreeDataNode,
@@ -8,6 +11,7 @@ import type {
 } from './tree.types';
 import type { Snippet } from 'svelte';
 
+// Read the child field and reject non-array tree data.
 export function getTreeChildren<Data extends object>(
   node: Data,
   fieldNames?: TreeFieldNames
@@ -21,6 +25,7 @@ export function getTreeChildren<Data extends object>(
   return (children || []) as readonly Data[];
 }
 
+// Respect a node's title snippet before the tree-wide renderer.
 export function getTreeNodeTitle<Data extends object>(
   node: Data,
   fieldNames?: TreeFieldNames,
@@ -38,6 +43,7 @@ export function getTreeNodeTitle<Data extends object>(
     return titleRender.render(node);
   }
 
+  // Narrow title values to renderable tree content.
   function content(value: unknown): TreeTitleContent<Data> {
     if (value == null || typeof value === 'string' || typeof value === 'number'
       || typeof value === 'boolean') {
@@ -66,6 +72,7 @@ export interface TreeEntity<Data extends object = TreeDataNode> {
   siblings: number;
   ends: boolean[];
 }
+// Index parent and sibling relationships while preserving upstream object key order.
 export function buildTreeEntities<Data extends object = TreeDataNode>(
   nodes: readonly Data[],
   fieldNames?: TreeFieldNames
@@ -73,6 +80,7 @@ export function buildTreeEntities<Data extends object = TreeDataNode>(
   const entities = new Map<string, TreeEntity<Data>>();
   const keyField = fieldNames?.key || 'key';
 
+  // Build sibling positions together so each entity records its branch boundaries.
   function walk(list: readonly Data[], parent?: TreeEntity<Data>) {
     return list.map((node, index): TreeEntity<Data> => {
       const pos = `${parent?.pos ?? '0'}-${index}`;
@@ -99,15 +107,18 @@ export function buildTreeEntities<Data extends object = TreeDataNode>(
     });
   }
   const roots = walk(nodes);
-  // Entity index upstream - object: integer keys are circumvented before string.
-  const ordered = Object.keys(Object.fromEntries(entities)).map(key => entities.get(key)!);
+  // Match the upstream object index, where integer keys precede other strings.
+  const byKey = Object.fromEntries(entities);
+  const ordered = Object.values(byKey);
   return { entities, ordered, roots };
 }
 export type TreeIndex<Data extends object = TreeDataNode> =
   ReturnType<typeof buildTreeEntities<Data>>;
+// Visit descendants only through expanded ancestors when preparing visible rows.
 export function flattenTree<Data extends object>(index: TreeIndex<Data>, keys: readonly TreeKey[]) {
   const expanded = new Set(keys);
   const result: TreeEntity<Data>[] = [];
+  // Append visible rows in depth-first order through expanded nodes.
   function walk(entries: readonly TreeEntity<Data>[]) {
     for (const entry of entries) {
       result.push(entry);
@@ -118,11 +129,13 @@ export function flattenTree<Data extends object>(index: TreeIndex<Data>, keys: r
   walk(index.roots);
   return result;
 }
+// Include ancestor keys needed to expose the requested descendants.
 export function expandTreeParents<Data extends object>(
   keys: readonly TreeKey[],
   index: TreeIndex<Data>
 ): TreeKey[] {
   const expanded = new Set<TreeKey>();
+  // Stop at an already visited ancestor when expanding several branches.
   function up(key: TreeKey) {
     if (expanded.has(key)) {
       return;
@@ -138,6 +151,7 @@ export function expandTreeParents<Data extends object>(
   keys.forEach(up);
   return [...expanded];
 }
+// Reconcile explicit leaf flags with known children and lazy loading.
 export function treeLeaf(
   node: object,
   loadData: boolean,
@@ -158,10 +172,12 @@ export function treeLeaf(
     && !children.length
   );
 }
+// Exclude disabled and non-checkable nodes from checkbox propagation.
 export function treeCheckDisabled(node: object): boolean {
   return Boolean(Reflect.get(node, 'disabled') || Reflect.get(node, 'disableCheckbox')
     || Reflect.get(node, 'checkable') === false);
 }
+// Accept both flat checked keys and separately supplied half-checked keys.
 export function parseTreeChecked(keys: readonly TreeKey[] | TreeCheckedKeys): TreeCheckedKeys {
   return Array.isArray(keys) ? { checked: keys, halfChecked: [] } : keys as TreeCheckedKeys;
 }
@@ -250,6 +266,7 @@ export function conductTreeCheck<Data extends object>(
     cleanHalf
   );
 }
+// Propagate the toggle across eligible descendants and recompute parent states.
 export function toggleTreeCheck<Data extends object>(
   key: TreeKey,
   checked: readonly TreeKey[],
@@ -261,6 +278,7 @@ export function toggleTreeCheck<Data extends object>(
     ? filled
     : conductTreeCheck(filled.checked.filter(item => item !== key), index, filled.halfChecked);
 }
+// Derive the next selection from the node state captured before expansion.
 export function selectTreeKeys(
   keys: readonly TreeKey[],
   key: TreeKey,

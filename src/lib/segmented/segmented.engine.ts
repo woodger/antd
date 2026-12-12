@@ -1,5 +1,8 @@
+// Segmented resolves choices and navigation independently of thumb position and animation.
+
 import type { SegmentedOption, SegmentedValue } from './segmented.types';
 
+// Expand primitive choices without replacing explicit option descriptors.
 export function normalizeSegmentedOptions<Value extends SegmentedValue>(
   options: readonly (Value | SegmentedOption<Value>)[]
 ): SegmentedOption<Value>[] {
@@ -13,6 +16,7 @@ export function normalizeSegmentedOptions<Value extends SegmentedValue>(
   } : { value: option, label: String(option), title: String(option) });
 }
 
+// Skip disabled destinations while retaining the current option as the starting point.
 export function offsetSegmentedValue<Value extends SegmentedValue>(
   options: readonly SegmentedOption<Value>[],
   value: Value | undefined,

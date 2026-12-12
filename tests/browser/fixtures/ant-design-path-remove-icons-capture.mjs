@@ -1,5 +1,5 @@
 // Records the public removeIcon inputs of Cascader and TreeSelect in the verified React builds.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';
@@ -23,7 +23,10 @@ function installFixture() {
     { value: 'locked', label: 'Locked', disabled: true }
   ];
   globalThis.readReports = () => ({ calls: [...calls].sort(), events: [...events] });
-  globalThis.resetReports = () => { calls.clear(); events.length = 0; };
+  globalThis.resetReports = () => {
+    calls.clear();
+    events.length = 0;
+  };
 
   /** Records argument shape independently of React's render count. */
   function producer(owner, result) {

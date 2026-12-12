@@ -1,3 +1,4 @@
+// Capture popover content, arrow placement and the input rendered alongside the group.
 export function snapshotAvatarGroupPopover() {
   const popup = document.querySelector<HTMLElement>('.ant-avatar-group-popover');
   const open = Boolean(popup && getComputedStyle(popup).display !== 'none'

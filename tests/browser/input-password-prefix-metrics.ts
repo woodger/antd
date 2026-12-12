@@ -1,3 +1,4 @@
+// Record the password input type and visibility toggle after prefix substitution.
 export function snapshotInputPasswordPrefix() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const style = (node: Element, properties: string[]) => {

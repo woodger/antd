@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { readSelectIcons, type SelectComponentsACStyleDOM, type SelectComponentsACStyleNode } from './select-components-ac-style-metrics.mjs';
 import { drainSelectSurface } from './select-surface-driver';
@@ -22,6 +22,7 @@ export interface NativeACStylePopupTopology {
 export interface NativeACStylePoint {
   icons: SelectComponentsACStyleDOM; owner: NativeComponentsOwner; popupTopology: NativeACStylePopupTopology;
 }
+// Wait for the custom AutoComplete editor's style measurements to stabilize.
 export async function settleNativeSelectComponentsACStyle(page: Page): Promise<NativeACStylePoint> {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -66,7 +67,9 @@ export async function settleNativeSelectComponentsACStyle(page: Page): Promise<N
   }
   throw Error('Actual AC style owner/geometry/complete raw ledgers did not settle');
 }
+// Identify scope classes emitted by the Svelte compiler.
 const compilerClass = (value: string) => /^(?:svelte-[\w-]+|s-[\w-]+)$/.test(value);
+// Extract the DOM attributes relevant to the source comparison.
 function attributes(node: SelectComponentsACStyleNode) {
   return node.attributes.flatMap(([key, value]) => {
     if (key !== 'class') {
@@ -76,6 +79,7 @@ function attributes(node: SelectComponentsACStyleNode) {
     return classes.length ? [[key, classes.join(' ')]] : [];
   });
 }
+// Compare physical layout and the recorded state of one node.
 function verifyLayoutNode(
   actual: SelectComponentsACStyleNode,
   source: SelectComponentsACStyleNode,
@@ -121,6 +125,7 @@ function verifyLayoutNode(
   }
   verifySelectComponentMetrics(actual.metrics, source.metrics, source.tag, label + '/metrics');
 }
+// Locate the root that owns the observed editor surface.
 function surfaceRoot(node: SelectComponentsACStyleNode) {
   // This is the same public projection as readSelectSurface(). Private default
   // AC classes/data attributes already have an independent raw representation.
@@ -129,6 +134,7 @@ function surfaceRoot(node: SelectComponentsACStyleNode) {
     attributes: node.attributes.filter(([name]) => ['role', 'title', 'disabled', 'aria-label', 'aria-disabled', 'aria-selected', 'aria-expanded'].includes(name)),
     css: comparableSelectComponentCSS(node.css), box: node.box! };
 }
+// Check the root's layout before using it as the comparison origin.
 function verifiedRootLayout(actual: NativeACStylePoint, source: ACStylePoint) {
   const topology = actual.popupTopology, popup = actual.icons.current.popup;
   assert.equal(
@@ -184,6 +190,7 @@ function verifiedRootLayout(actual: NativeACStylePoint, source: ACStylePoint) {
   }
   return actual.icons.layout.filter(node => !excluded.has(node.identity));
 }
+// Compare the editor's inline and computed presentation at one style checkpoint.
 export function verifySelectComponentsACStylePoint(
   actual: NativeACStylePoint,
   source: ACStylePoint,
@@ -198,6 +205,7 @@ export function verifySelectComponentsACStylePoint(
     sample as never,
     label
   );
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, work: () => void) => {
     try {
     work();

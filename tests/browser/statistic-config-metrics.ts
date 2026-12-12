@@ -1,3 +1,4 @@
+// Record the configured title, number and surrounding statistic content.
 export function snapshotStatisticConfig() {
   const selectors = {
     root: null, header: '.ant-statistic-header', title: '.ant-statistic-title',

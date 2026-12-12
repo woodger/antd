@@ -44,11 +44,21 @@ export type ProviderSearchProfile = keyof typeof providerSearchProfiles;
 export async function performProviderSearchStep(page: Page, step: ProviderSearchStep) {
   const editor = page.locator('#provider-search-editor');
   switch (step) {
-    case 'focus': await editor.focus(); break;
-    case 'local-edit': await editor.fill('gold literal'); break;
-    case 'type': await editor.fill('typed'); break;
-    case 'select': await page.getByRole('option', { name: 'Amber', exact: true }).click(); break;
-    case 'free-edit': await editor.fill('blue'); break;
+    case 'focus':
+      await editor.focus();
+      break;
+    case 'local-edit':
+      await editor.fill('gold literal');
+      break;
+    case 'type':
+      await editor.fill('typed');
+      break;
+    case 'select':
+      await page.getByRole('option', { name: 'Amber', exact: true }).click();
+      break;
+    case 'free-edit':
+      await editor.fill('blue');
+      break;
     default: await page.locator(`[data-search-command="${step}"]`).dispatchEvent('click');
   }
 }

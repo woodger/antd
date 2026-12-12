@@ -80,6 +80,10 @@
   }
 </script>
 
+<style>
+  section { width: 400px; }
+</style>
+
 {#snippet richLabel()}<strong data-probe-label="node">{snippetText}</strong>{/snippet}
 {#snippet arrayPrefix()}<i data-probe-label="array">A</i>{/snippet}
 {#snippet groupPrefix()}<em data-probe-label="branch">Group</em>{/snippet}
@@ -94,7 +98,3 @@
   <output data-probe-searches>{JSON.stringify(searches)}</output>
   <output data-probe-changes>{JSON.stringify(changes)}</output>
 </section>
-
-<style>
-  section { width: 400px; }
-</style>

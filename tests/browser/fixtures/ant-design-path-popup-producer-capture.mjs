@@ -1,5 +1,5 @@
 // Records the popup renderer and row lifecycle on the pinned Ant Design React packages.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';

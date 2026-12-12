@@ -1,7 +1,11 @@
+// Watermark converts font, content and tile options into drawing geometry and layer styles without
+// owning the canvas.
+
 import type { WatermarkContent, WatermarkContentLine, WatermarkFont } from './watermark.types';
 
 export const watermarkFontGap = 3;
 
+// Overlay defined font properties without erasing inherited defaults.
 export function mergeWatermarkFont(
   base: Required<WatermarkFont>,
   override: WatermarkFont = {}
@@ -12,6 +16,7 @@ export function mergeWatermarkFont(
   };
 }
 
+// Normalize scalar and multiline content for canvas rendering.
 export function getWatermarkLines(
   content: WatermarkContent | readonly WatermarkContent[] | undefined,
   font: Required<WatermarkFont>
@@ -27,6 +32,7 @@ export function getWatermarkLines(
   );
 }
 
+// Express the resolved watermark font in the syntax expected by canvas.
 export function getWatermarkFont(
   font: Required<WatermarkFont>,
   ratio = 1,
@@ -40,6 +46,7 @@ export function getWatermarkFont(
           : `/${lineHeight}px`} ${font.fontFamily}`;
 }
 
+// Account for tile gaps when positioning the watermark layer.
 export function getWatermarkStyle(
   zIndex: number,
   gap: readonly [number, number],
@@ -72,6 +79,7 @@ export function getWatermarkStyle(
   return style;
 }
 
+// Convert the watermark layer properties to inline CSS.
 export function getWatermarkStyleText(style: Record<string, string | number>): string {
   return Object.entries(style).map(
     ([key, value]) => `${key.replace(/([A-Z])/g, '-$1').toLowerCase()}: ${value};`
@@ -80,6 +88,7 @@ export function getWatermarkStyleText(style: Record<string, string | number>): s
   );
 }
 
+// Calculate the tile area required by the rotated watermark.
 export function getWatermarkClip(
   rotate: number,
   ratio: number,
@@ -118,6 +127,7 @@ export function getWatermarkClip(
   };
 }
 
+// Compare nested render keys while guarding against repeated object references.
 export function equalWatermarkKeys(a: unknown, b: unknown, seen = new Set<unknown>()): boolean {
   if (seen.has(a)) {
     return false;

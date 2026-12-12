@@ -60,9 +60,7 @@ async function wheel(page: Page, wrap: Locator, step: WheelStep) {
 }
 
 /** Uses the measured final edge because the React and native layout sizes can differ. */
-function compareFrame(
-  { offset, atEnd, ...state }: Awaited<ReturnType<typeof read>>, end: boolean
-) {
+function compareFrame({ offset, atEnd, ...state }: Awaited<ReturnType<typeof read>>, end: boolean) {
   const position = end ? { atEnd, direction: Math.sign(offset) } : { offset };
   return { ...state, ...position };
 }

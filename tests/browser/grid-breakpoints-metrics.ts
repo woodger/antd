@@ -1,3 +1,4 @@
+// Measure row and column layout at the current viewport breakpoint.
 export function snapshotGridBreakpoints() {
   const root = document.querySelector('#grid-breakpoints-control');
   if (!root) {

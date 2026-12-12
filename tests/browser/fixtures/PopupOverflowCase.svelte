@@ -120,6 +120,14 @@
   export function readGetterCalls() { return getterCalls; }
 </script>
 
+<style>
+  :global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:2000px;
+  }
+</style>
+
 {#snippet trigger(info: CascaderTriggerInfo)}
   <button type="button" data-overflow-anchor style={'width:180px;'
     + 'height:40px'}
@@ -211,11 +219,3 @@
     };
   }}></div>
 </section>
-
-<style>
-  :global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:2000px;
-  }
-</style>

@@ -61,6 +61,31 @@
   });
 </script>
 
+<style>
+  [data-picker-measure-tag] {
+    position:absolute;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  [data-picker-tag-remove] {
+    background:transparent;
+    border:0;
+    padding:0;
+    font:inherit;
+  }
+  /* Upstream aligns the glyph using .anticon. Apply that alignment under any icon prefix. */
+  [data-picker-tag-remove] > :global(.ant-svelte-picker-tag-remove-glyph) {
+    vertical-align: -0.2em;
+  }
+  /* The field can receive focus. The selection wrapper displays its text and border. */
+  :global([data-ant-picker-prefix]) [data-picker-tag-selector] + :global(input[data-picker-multiple-input]) {
+    visibility:visible;
+    opacity:0;
+    z-index:0;
+    inset-inline-start:0;
+  }
+</style>
+
 <div class={`${prefix}-selector`} data-picker-tag-selector>
   <div bind:this={host} class={`${prefix}-selection-overflow`}>
     {#each rendered as tag, index (tag.key)}
@@ -124,28 +149,3 @@
     <span class={`${prefix}-selection-placeholder`}>{placeholder}</span>
   {/if}
 </div>
-
-<style>
-  [data-picker-measure-tag] {
-    position:absolute;
-    visibility:hidden;
-    pointer-events:none;
-  }
-  [data-picker-tag-remove] {
-    background:transparent;
-    border:0;
-    padding:0;
-    font:inherit;
-  }
-  /* Upstream aligns the glyph using .anticon. Apply that alignment under any icon prefix. */
-  [data-picker-tag-remove] > :global(.ant-svelte-picker-tag-remove-glyph) {
-    vertical-align: -0.2em;
-  }
-  /* The field can receive focus. The selection wrapper displays its text and border. */
-  :global([data-ant-picker-prefix]) [data-picker-tag-selector] + :global(input[data-picker-multiple-input]) {
-    visibility:visible;
-    opacity:0;
-    z-index:0;
-    inset-inline-start:0;
-  }
-</style>

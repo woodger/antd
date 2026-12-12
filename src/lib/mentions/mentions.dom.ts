@@ -35,6 +35,7 @@ function readAutoSizeProperties(style: CSSStyleDeclaration) {
   }));
 }
 
+// Follow the editor's measurement surface as the textarea changes.
 export function connectMentionsMeasure(
   textarea: HTMLTextAreaElement,
   mirror: HTMLElement,
@@ -72,6 +73,7 @@ export function connectMentionsMeasure(
     }
   }
 
+  // Align the measurement surface with the current textarea.
   function sync() {
     if (disposed || !textarea.isConnected) {
       return;
@@ -137,6 +139,7 @@ export function connectMentionsMeasure(
       onResize?.({ width, height });
     }
   }
+  // Coalesce measurement requests into the pending frame.
   function schedule() {
     if (!frame) {
       frame = view.requestAnimationFrame(() => {
@@ -151,6 +154,7 @@ export function connectMentionsMeasure(
   sync();
   return {
     sync,
+    // Release scheduled work and stop tracking editor geometry.
     destroy() {
       disposed = true;
       observer.disconnect();

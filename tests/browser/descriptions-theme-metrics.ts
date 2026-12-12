@@ -1,7 +1,10 @@
+// Measure direction, title colors and header spacing after applying the theme.
 export function snapshotDescriptionsTheme() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-descriptions-theme]')]
     .map(root => {
+      // Locate the requested part of the themed description table.
       const select = (selector: string) => root.querySelector<HTMLElement>(selector)!;
+      // Read the selected description slot's computed properties.
       const style = (selector: string, pseudo?: string) => getComputedStyle(
         select(selector),
         pseudo

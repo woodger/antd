@@ -10,6 +10,15 @@
     return {} as Capture;
   });
 </script>
+
+<style>#select-icons-fixture {
+    min-height: 1px;
+  }
+  :global(body) {
+    margin: 0;
+    min-width: 2200px;
+    min-height: 1800px;
+  }</style>
 <section id="select-icons-fixture">
   <label style={'position:fixed;'
     + 'left:0;'
@@ -28,12 +37,3 @@
     element.addEventListener('selecticonscapture', captured); return () => element.removeEventListener('selecticonscapture', captured);
   }}></div>
 </section>
-
-<style>#select-icons-fixture {
-    min-height: 1px;
-  }
-  :global(body) {
-    margin: 0;
-    min-width: 2200px;
-    min-height: 1800px;
-  }</style>

@@ -1,5 +1,5 @@
 // Measures count fragments using the published React Input, Input.TextArea, and Mentions.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { observeCountContent } from '../input/input-count-content-driver.ts';

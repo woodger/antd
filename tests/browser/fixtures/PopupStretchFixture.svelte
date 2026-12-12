@@ -74,6 +74,30 @@
   });
 </script>
 
+<style>
+  #probe-stretch-stage {
+    position: absolute;
+    left: 285px;
+    top: 158px;
+  }
+  #probe-stretch-portal {
+    position: absolute;
+    left: 100px;
+    top: 100px;
+    width: 522px;
+    height: 465px;
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+  button#probe-stretch-trigger {
+    box-sizing: border-box;
+  }
+  .probe-stretch-content {
+    width: 88px;
+    height: 34px;
+  }
+</style>
+
 {#snippet content()}
   <div class="probe-stretch-content">Popup content</div>
 {/snippet}
@@ -165,27 +189,3 @@
     style:transform={rescaled ? 'scale(1.12, 0.9)' : sample.transform}
     style:zoom={sample.zoom?.toString()}></div>
 </ConfigProvider>
-
-<style>
-  #probe-stretch-stage {
-    position: absolute;
-    left: 285px;
-    top: 158px;
-  }
-  #probe-stretch-portal {
-    position: absolute;
-    left: 100px;
-    top: 100px;
-    width: 522px;
-    height: 465px;
-    transform-origin: 0 0;
-    pointer-events: none;
-  }
-  button#probe-stretch-trigger {
-    box-sizing: border-box;
-  }
-  .probe-stretch-content {
-    width: 88px;
-    height: 34px;
-  }
-</style>

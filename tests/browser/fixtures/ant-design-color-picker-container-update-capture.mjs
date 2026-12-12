@@ -1,5 +1,5 @@
 // Records the published palette's container, identity and editor on color and host updates.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

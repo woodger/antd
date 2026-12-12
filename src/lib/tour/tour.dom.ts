@@ -1,3 +1,6 @@
+// Tour observes target geometry and clipping ancestors, then aligns the popup. Step selection stays
+// with the owner.
+
 import { getTourHighlight, type TourHighlight } from './tour.engine';
 import { getTourAlignment, type TourArea, type TourFlipCache } from './tour-position.engine';
 import type { TourGap, TourPlacement } from './tour.types';
@@ -15,10 +18,12 @@ interface TourLayoutOptions {
   scrollIntoViewOptions: boolean | ScrollIntoViewOptions;
 }
 
+// Read a CSS length with zero as the fallback for missing layout values.
 function number(value: string) {
   return Number.parseFloat(value) || 0;
 }
 
+// Identify ancestors that can change the target's visible position.
 function scrollParents(element: HTMLElement) {
   const parents: HTMLElement[] = [];
   const view = element.ownerDocument.defaultView!;
@@ -34,6 +39,7 @@ function scrollParents(element: HTMLElement) {
   return parents;
 }
 
+// Intersect the viewport with the target's clipping ancestors.
 function visibleArea(element: HTMLElement): TourArea {
   const document = element.ownerDocument;
   const view = document.defaultView!;
@@ -85,6 +91,7 @@ export function connectTourLayout(
   let queued = false;
   const scrollers = new Set<HTMLElement>();
 
+  // Apply popup placement only while the configured surface is attached.
   function align() {
     if (!active || !options || !popup.isConnected || !placeholder.isConnected) {
       return;
@@ -137,6 +144,7 @@ export function connectTourLayout(
     }
 
     const sourceStyle = view.getComputedStyle(popup);
+    // Read the current numeric theme value with the layout fallback.
     function token(name: string, fallback: number) {
       const value = Number.parseFloat(sourceStyle.getPropertyValue(name));
       return Number.isNaN(value) ? fallback : value;
@@ -159,6 +167,7 @@ export function connectTourLayout(
     onAlign(result);
   }
 
+  // Refresh the highlighted target and its position for the active step.
   function updateTarget() {
     if (!active || !options) {
       return;
@@ -192,6 +201,7 @@ export function connectTourLayout(
     align();
   }
 
+  // Coalesce repeated invalidations into one alignment pass.
   function scheduleAlign() {
     if (queued) {
       return;
@@ -203,10 +213,12 @@ export function connectTourLayout(
     });
   }
 
+  // Remeasure the target before repositioning the popup.
   function handleWindowChange() {
     updateTarget();
   }
 
+  // Replace the previous scroll subscriptions when the target changes.
   function watchScrollers() {
     for (const element of scrollers) element.removeEventListener('scroll', scheduleAlign);
     scrollers.clear();
@@ -223,11 +235,13 @@ export function connectTourLayout(
   view.addEventListener('resize', handleWindowChange);
   view.addEventListener('scroll', handleWindowChange);
   return {
+    // Reconcile the active step with the DOM and schedule alignment.
     configure(next: TourLayoutOptions) {
       options = next;
       watchScrollers();
       updateTarget();
     },
+    // Detach all layout listeners and suppress callbacks after disposal.
     destroy() {
       active = false;
       observer.disconnect();
@@ -239,12 +253,14 @@ export function connectTourLayout(
   };
 }
 
+// Exclude editable targets from tour navigation shortcuts.
 export function isTourEditableTarget(event: KeyboardEvent) {
   const element = event.target;
   return element instanceof HTMLElement
     && (['INPUT', 'TEXTAREA', 'SELECT'].includes(element.tagName) || element.isContentEditable);
 }
 
+// Position the tour anchor offscreen until a target rectangle is available.
 export function getTourOffsetStyle(position: TourAlignment | undefined) {
   if (!position) {
     return (

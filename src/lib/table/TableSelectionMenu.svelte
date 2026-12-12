@@ -36,15 +36,6 @@
   }
 </script>
 
-<div class={`${prefix}-selection-extra`}>
-  <Dropdown {disabled} {getPopupContainer} menu={{ items }} trigger={['hover', 'click']}
-    aria-label={label}>
-    <button type="button" {disabled} aria-label={label}>
-      <TableIcon name="down" class="table-selection-icon" />
-    </button>
-  </Dropdown>
-</div>
-
 <style>
   button {
     display: block;
@@ -64,3 +55,12 @@
     color: var(--ant-table-header-icon-hover-color);
   }
 </style>
+
+<div class={`${prefix}-selection-extra`}>
+  <Dropdown {disabled} {getPopupContainer} menu={{ items }} trigger={['hover', 'click']}
+    aria-label={label}>
+    <button type="button" {disabled} aria-label={label}>
+      <TableIcon name="down" class="table-selection-icon" />
+    </button>
+  </Dropdown>
+</div>

@@ -1,5 +1,5 @@
 // Записывает исходные рендеры панелей из Ant Design React 6.6.8.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';

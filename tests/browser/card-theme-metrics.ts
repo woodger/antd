@@ -1,7 +1,10 @@
+// Read card surface colors, typography and spacing after a theme update.
 export function snapshotCardTheme() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-card-theme]')]
     .map(root => {
+      // Scope the selector to the card under observation.
       const select = (selector: string) => root.querySelector<HTMLElement>(selector)!;
+      // Extract the card declarations relevant to the active slot.
       const style = (node: Element) => getComputedStyle(node);
       const head = style(select('.ant-card-head'));
       const body = style(select('.ant-card-body'));

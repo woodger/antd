@@ -1,3 +1,4 @@
+// Read the control and suffix from the same feedback-bearing form item.
 export function readFormFeedbackControl() {
   const host = document.querySelector<HTMLElement>('[data-feedback-case]')!;
   const kind = host.dataset.feedbackKind!;

@@ -1,3 +1,4 @@
+// Match trigger, popup and menu item classes across the portal boundary.
 export function snapshotDropdownPrefix() {
   const host = document.querySelector('[data-dropdown-prefix-scope]')!;
   const popup = document.querySelector<HTMLElement>('.fixture-dropdown-prefix-popup,[data-ant-dropdown-popup]')!;

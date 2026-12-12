@@ -1,3 +1,4 @@
+// Measure variant and disabled styles under the same provider.
 export function snapshotSelectVariants() {
   const root = document.querySelector<HTMLElement>('#select-variant-control .ant-select')!;
   const css = getComputedStyle(root);

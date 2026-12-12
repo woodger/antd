@@ -22,6 +22,7 @@ export function selectInputSsrAttributes(attributes: Record<string, unknown>) {
   return Object.fromEntries(htmlEntries);
 }
 
+// Merge editor attributes while keeping the caller's own property semantics.
 export function mergeSelectComponentAttributes<Attributes extends object>(
   target: Attributes,
   generated: object,
@@ -43,6 +44,7 @@ export function focusSelectComponent(
   registration?.focus?.(...args);
 }
 
+// Forward blur only when the custom editor registered a blur operation.
 export function blurSelectComponent(registration: ComponentRegistration | null | undefined) {
   registration?.blur?.();
 }

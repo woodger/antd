@@ -1,6 +1,9 @@
+// Picker panel defaults relate control height and panel spacing to cell dimensions.
+
 import { FastColor } from '../color/fast-color.engine';
 import type { AliasToken } from './theme-token.types';
 
+// Account for panel borders and padding when sizing picker cells and controls.
 export function preparePickerPanelTokens(token: AliasToken) {
   const padding = token.paddingXXS * 2;
   const border = token.lineWidth * 2;

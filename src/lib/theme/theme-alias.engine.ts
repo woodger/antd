@@ -1,11 +1,16 @@
+// Alias tokens connect the generated palette and metrics to component defaults. Explicit overrides
+// are applied at the alias boundary.
+
 import { FastColor } from '../color/fast-color.engine';
 import defaultSeed from './theme-seed';
 import type { AliasToken, MapToken, SeedToken } from './theme-token.types';
 
+// Test whether the reconstructed color channel is within the accepted range.
 function isStableColor(color: number): boolean {
   return color >= 0 && color <= 255;
 }
 
+// Find a translucent foreground that reproduces the requested color over its background.
 export function getAlphaColor(frontColor: string, backgroundColor: string): string {
   const foreground = new FastColor(frontColor);
   const { r: fR, g: fG, b: fB, a: originAlpha } = foreground.toRgb();
@@ -32,6 +37,7 @@ export function getAlphaColor(frontColor: string, backgroundColor: string): stri
 
 type RawMergedToken = MapToken & { override?: Partial<AliasToken>; };
 
+// Derive alias tokens from the palette and metrics, then apply the supplied overrides.
 export function formatAliasToken(derivativeToken: RawMergedToken): AliasToken {
   const { override, ...restToken } = derivativeToken;
   const overrideTokens = { ...override };
@@ -46,6 +52,7 @@ export function formatAliasToken(derivativeToken: RawMergedToken): AliasToken {
   };
   const shadowBaseColor = new FastColor(mergedToken.colorShadow);
   const shadowBaseAlpha = shadowBaseColor.a;
+  // Apply the requested opacity to the shared shadow base.
   const getShadowColor = (alpha: number) =>
     shadowBaseColor
       .clone()

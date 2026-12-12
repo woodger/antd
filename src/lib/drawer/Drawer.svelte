@@ -21,7 +21,7 @@
   import type { CssMotionState } from '../motion/css-motion.dom';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import {
-    DEFAULT_DRAWER_PUSH_DISTANCE, DEFAULT_DRAWER_SIZE,
+    defaultDrawerPushDistance, defaultDrawerSize,
     getDrawerPushDistance, getDrawerPushOffset, getDrawerSize, isDrawerHorizontal,
     resolveDrawerInteraction
   } from './drawer.engine';
@@ -42,7 +42,7 @@
     drawerRender,
     placement = 'right',
     size,
-    defaultSize = DEFAULT_DRAWER_SIZE,
+    defaultSize = defaultDrawerSize,
     maxSize,
     resizable = false,
     push,
@@ -91,7 +91,7 @@
     open,
     zIndex: layer.zIndex,
     defaultSize,
-    push: push ?? { distance: DEFAULT_DRAWER_PUSH_DISTANCE },
+    push: push ?? { distance: defaultDrawerPushDistance },
     mask: interaction.mask.enabled,
     focusable: { trap: interaction.trap, focusTriggerAfterClose: interaction.restoreFocus }
   });

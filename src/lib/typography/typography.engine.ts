@@ -1,3 +1,6 @@
+// Typography resolves content and action options for truncation, copying and editing. DOM
+// measurements and clipboard access belong to the caller.
+
 import type {
   TypographyBlockProps,
   TypographyContent,
@@ -7,12 +10,14 @@ import type {
 import type { TooltipProps } from '../tooltip/tooltip.types';
 import type { ContentRenderer } from '../types';
 
+// Distinguish tooltip configuration from renderable title content.
 function isTooltipConfig(
   value: TypographyEllipsisConfig['tooltip']
 ): value is Omit<TooltipProps, 'children'> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+// Resolve the tooltip title and options for truncated text.
 export function typographyTooltip(
   value: TypographyEllipsisConfig['tooltip'],
   fallback: TypographyContent
@@ -43,6 +48,7 @@ export function typographyNodes(value: TypographyContent): Exclude<
   return [];
 }
 
+// Measure text and opaque content in the units used for truncation.
 export function typographyNodeLength(value: TypographyContent): number {
   return typographyNodes(value).reduce<number>((length, node) => length + (
     typeof node === 'string' || typeof node === 'number' ? String(node).length : 1
@@ -69,7 +75,9 @@ export function typographySlice(value: TypographyContent, length: number): Typog
   return output;
 }
 
+// Derive clipboard text from content when the caller supplies no copy value.
 export function typographyCopyFallback(value: TypographyContent): string {
+  // Accumulate text from nested content for the default copy action.
   function stringify(node: TypographyContent): string {
     if (node == null) {
       return '';
@@ -88,6 +96,7 @@ export function typographyCopyFallback(value: TypographyContent): string {
   return Array.isArray(value) ? value.map(stringify).join('') : stringify(value);
 }
 
+// Resolve the idle and completed controls for the copy action.
 export function typographyCopyNodes(value: TypographyContent): readonly TypographyContent[] {
   if (value === false) {
     return [false, false];
@@ -95,6 +104,7 @@ export function typographyCopyNodes(value: TypographyContent): readonly Typograp
   return Array.isArray(value) ? value : [value];
 }
 
+// Select the configured action content or its built-in fallback.
 export function typographyActionNode(
   value: TypographyContent,
   fallback: TypographyContent,
@@ -106,10 +116,12 @@ export function typographyActionNode(
   return value || (icon ? fallback : false);
 }
 
+// Preserve scalar children that would be lost by a truthiness check.
 export function typographyHasChildren(value: TypographyContent) {
   return value !== null && value !== undefined && value !== false && value !== '';
 }
 
+// Order decoration tags consistently when multiple text styles are active.
 export function typographyDecorationTags(props: Pick<
   TypographyBlockProps, 'mark' | 'code' | 'underline' | 'delete' | 'strong' | 'keyboard' | 'italic'
 >) {
@@ -124,6 +136,7 @@ export function typographyDecorationTags(props: Pick<
   return tags.reverse();
 }
 
+// Extract ellipsis options only from an object configuration.
 export function typographyTextEllipsis(value: TypographyTextProps['ellipsis']) {
   if (!value || typeof value !== 'object') {
     return value;
@@ -134,6 +147,7 @@ export function typographyTextEllipsis(value: TypographyTextProps['ellipsis']) {
   return result;
 }
 
+// Determine when native CSS alone cannot render the requested truncation controls.
 export function typographyMeasureNeeded(
   enabled: boolean,
   config: TypographyEllipsisConfig,
@@ -144,10 +158,12 @@ export function typographyMeasureNeeded(
     || config.expandable || editable || copyable));
 }
 
+// Strip line breaks from a single-line edit.
 export function typographyEditValue(value: string) {
   return value.replace(/[\n\r]/g, '');
 }
 
+// Match key release to the preceding press and ignore composition input.
 export function typographyEditKey(
   previous: number | undefined,
   event: Pick<KeyboardEvent, 'keyCode' | 'ctrlKey' | 'altKey' | 'metaKey' | 'shiftKey'>,

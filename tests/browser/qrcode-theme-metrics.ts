@@ -1,3 +1,4 @@
+// Compare rendered QR colors and sizing under the current theme.
 export function snapshotQRCodeTheme() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-qrcode-theme]')]
     .map(host => {

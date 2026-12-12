@@ -1,6 +1,7 @@
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import registry from '../../porting-registry';
+import { distinctCases } from '../../reference/distinct-cases';
 import source from '../../browser/fixtures/ant-design-tree-select-data-reference.json';
 import reference from '../../browser/fixtures/ant-design-tree-select-data-ssr-reference.json';
 import TreeSelectDataScope from '../../browser/fixtures/TreeSelectDataScope.svelte';
@@ -33,22 +34,35 @@ describe('TreeSelect data schemas SSR', () => {
     expect(reference.cases).toHaveLength(32);
   });
 
-  it.each(reference.cases)('preserves Source initial selection and label content for $id', entry => {
-    vi.useFakeTimers();
-    try {
-      const sample = treeSelectDataSamples.find(sample => sample.id === entry.id)!;
-      const html = render(TreeSelectDataScope, { props: { sample } }).body;
+  const initialCases = reference.cases.map(({ id, ...expected }) => {
+    const sample = treeSelectDataSamples.find(item => item.id === id);
+    if (!sample) {
+      throw new Error(`Missing TreeSelect data sample: ${id}`);
+    }
 
-      expect(readSelection(html)).toEqual(entry.view);
-      expect(html).not.toContain('role="treeitem"');
-      expect(html).not.toMatch(/\b(?:fieldNames|treeDataSimpleMode)="/i);
-      expect(html).toMatch(/data-tree-select-data-events[^>]*>\[\]<\/output>/);
-      expect(entry.callbacks).toEqual([]);
-      expect(entry.timerCalls).toBe(0);
-      expect(entry.inputMutated).toBe(false);
-      expect(vi.getTimerCount()).toBe(0);
-    } finally { vi.useRealTimers(); }
+    // Browser actions such as switching to nested data run only after the initial render.
+    const { actions: _actions, ...initial } = sample;
+    return { ...initial, expected };
   });
+
+  it.each(distinctCases(initialCases))(
+    'preserves Source initial selection and label content for $id',
+    ({ expected, ...sample }) => {
+      vi.useFakeTimers();
+      try {
+        const html = render(TreeSelectDataScope, { props: { sample } }).body;
+
+        expect(readSelection(html)).toEqual(expected.view);
+        expect(html).not.toContain('role="treeitem"');
+        expect(html).not.toMatch(/\b(?:fieldNames|treeDataSimpleMode)="/i);
+        expect(html).toMatch(/data-tree-select-data-events[^>]*>\[\]<\/output>/);
+        expect(expected.callbacks).toEqual([]);
+        expect(expected.timerCalls).toBe(0);
+        expect(expected.inputMutated).toBe(false);
+        expect(vi.getTimerCount()).toBe(0);
+      } finally { vi.useRealTimers(); }
+    }
+  );
 
   it('renders typed generic payload snippets and keeps deferred loaders idle on the server', () => {
     vi.useFakeTimers();

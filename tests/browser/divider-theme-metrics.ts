@@ -1,3 +1,4 @@
+// Inspect both rails and the intervening content under the same theme.
 export function snapshotDividerTheme() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const css = (node: Element, fields: string[]) => {

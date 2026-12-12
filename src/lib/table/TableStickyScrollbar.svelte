@@ -14,7 +14,7 @@
   let drag = $state<{ pointerId: number; start: number; offset: number; }>();
   const scale = $derived(layout.size / layout.range);
 
-  function start(event: PointerEvent & { currentTarget: HTMLDivElement; }) {
+  function handlePointerDown(event: PointerEvent & { currentTarget: HTMLDivElement; }) {
     if (drag || event.button !== 0) {
       return;
     }
@@ -25,7 +25,7 @@
     onMoving(true);
   }
 
-  function move(event: PointerEvent) {
+  function handlePointerMove(event: PointerEvent) {
     if (drag?.pointerId !== event.pointerId) {
       return;
     }
@@ -35,13 +35,28 @@
     onScroll(Math.max(0, Math.min(layout.range - layout.size, offset)));
   }
 
-  function stop(event: PointerEvent) {
+  function handleLostPointerCapture(event: PointerEvent) {
     if (drag?.pointerId === event.pointerId) {
       drag = undefined;
       onMoving(false);
     }
   }
 </script>
+
+<style>
+  .sticky-track[aria-hidden] {
+    position: absolute;
+    inset-inline-start: 0;
+    z-index: 5;
+  }
+
+  .sticky-track .sticky-thumb {
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    transition-property: background-color;
+  }
+</style>
 
 <div
   aria-hidden="true"
@@ -58,23 +73,8 @@
     ]}
     style:inset-inline-start={`${layout.offset * scale}px`}
     style:width={`${layout.size * scale}px`}
-    onpointerdown={start}
-    onpointermove={move}
-    onlostpointercapture={stop}
+    onpointerdown={handlePointerDown}
+    onpointermove={handlePointerMove}
+    onlostpointercapture={handleLostPointerCapture}
   ></div>
 </div>
-
-<style>
-  .sticky-track[aria-hidden] {
-    position: absolute;
-    inset-inline-start: 0;
-    z-index: 5;
-  }
-
-  .sticky-track .sticky-thumb {
-    cursor: pointer;
-    touch-action: none;
-    user-select: none;
-    transition-property: background-color;
-  }
-</style>

@@ -1,3 +1,4 @@
+// Compare popup surface and arrow colors under the current overlay configuration.
 export function snapshotOverlayColors(component: string) {
   const prefix = component === 'tooltip' || component === 'slider' ? 'ant-tooltip' : 'ant-popover';
   const roots = [...document.querySelectorAll<HTMLElement>(`.${prefix}`)]
@@ -6,10 +7,12 @@ export function snapshotOverlayColors(component: string) {
     return null;
   }
 
+  // Record the colors actually painted on this overlay part.
   const paint = (node: HTMLElement, pseudo?: string) => {
     const style = getComputedStyle(node, pseudo);
     return { background: style.backgroundColor, image: style.backgroundImage, color: style.color };
   };
+  // Resolve the color observation for the requested part.
   const color = (node: HTMLElement | null) => node ? getComputedStyle(node).color : null;
 
   return roots.map(root => {

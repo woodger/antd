@@ -1,3 +1,4 @@
+// Inspect computed animation names and theme variables on the beam and its pseudo-element.
 export function snapshotBeamGlobal() {
   return Object.fromEntries(
     [...document.querySelectorAll<HTMLElement>('[data-beam-global-scope]')].map(scope => [

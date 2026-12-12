@@ -4,20 +4,36 @@ import { filterTreeSelect, treeSelectIndex, treeSelectLabels } from './tree-sele
 import { flattenTree } from '../tree/tree.engine';
 import reference from '../../../tests/browser/fixtures/ant-design-tree-select-data-reference.json';
 import { treeSelectData as sourceData, treeSelectDataSamples } from '../../../tests/browser/fixtures/tree-select-data-cases';
+import { distinctCases } from '../../../tests/reference/distinct-cases';
 
 describe('TreeSelect data fields and simple mode', () => {
-  for (const sample of treeSelectDataSamples) it(`preserves the Source visible hierarchy for ${sample.id}`, () => {
-    const nodes = sourceData(sample);
-    const prepared = treeSelectData(nodes, sample.simple);
-    const index = treeSelectIndex(prepared, sample.fields);
-    const open = reference.cases.find(entry => entry.id === sample.id)!.steps
-      .find(step => step.action.kind === 'open')!;
-    const expanded = index.ordered.filter(node => node.children.length).map(node => node.key);
+  const hierarchies = treeSelectDataSamples.map(sample => {
+    const entry = reference.cases.find(item => item.id === sample.id);
+    const open = entry?.steps.find(step => step.action.kind === 'open');
+    if (!open) {
+      throw new Error(`Missing open tree for ${sample.id}`);
+    }
 
-    expect(flattenTree(index, expanded).map(node => String(node.key)))
-      .toEqual(open.view.nodes.map(node => node.value));
-    expect(nodes).toEqual(sourceData(sample));
+    return {
+      id: sample.id,
+      nodes: sourceData(sample),
+      fields: sample.fields,
+      simple: sample.simple,
+      values: open.view.nodes.map(node => node.value)
+    };
   });
+
+  for (const { id, nodes, simple, fields, values } of distinctCases(hierarchies)) {
+    it(`preserves the Source visible hierarchy for ${id}`, () => {
+      const input = structuredClone(nodes);
+      const prepared = treeSelectData(input, simple);
+      const index = treeSelectIndex(prepared, fields);
+      const expanded = index.ordered.filter(node => node.children.length).map(node => node.key);
+
+      expect(flattenTree(index, expanded).map(node => String(node.key))).toEqual(values);
+      expect(input).toEqual(nodes);
+    });
+  }
 
   it('falls back for empty field names and does not expose the ignored internal title option', () => {
     expect(treeSelectFields({ value: '', label: '', children: '' }))

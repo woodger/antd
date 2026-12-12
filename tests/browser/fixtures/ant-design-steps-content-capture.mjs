@@ -1,5 +1,5 @@
 // Measures rich Steps and Timeline slots in the published Ant Design runtime.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { readStepsContent } from '../steps-content-metrics.ts';

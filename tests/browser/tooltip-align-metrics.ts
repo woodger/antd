@@ -1,5 +1,6 @@
 import type { TooltipAlignmentHost } from './fixtures/tooltip-align.types';
 
+// Compare the anchor and tooltip rectangles in the same coordinate system.
 export function snapshotTooltipAlignment() {
   const root = document.querySelector<TooltipAlignmentHost>('#tooltip-align-case')!;
   const popup = root.tooltipRef?.popupElement;

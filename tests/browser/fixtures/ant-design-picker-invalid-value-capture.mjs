@@ -1,5 +1,5 @@
 // Captures how the original pickers display and validate invalid adapter values.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { runInContext } from 'node:vm';

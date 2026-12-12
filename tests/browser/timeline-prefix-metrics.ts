@@ -1,3 +1,4 @@
+// Inspect the timeline's direction and prefixed item slots.
 export function snapshotTimelinePrefix() {
 
 

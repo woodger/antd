@@ -1,3 +1,4 @@
+// Inspect preview surface colors, typography and control spacing.
 export function snapshotImageTheme({ id, prefix = 'ant' }: { id: string; prefix?: string }) {
   const thumbnail = document.querySelector<HTMLElement>(`[data-image-theme="${id}"] .ant-image`)!;
   const viewer = document.querySelector<HTMLElement>(`.image-theme-preview-${id}.ant-image-preview`)!;
@@ -9,6 +10,7 @@ export function snapshotImageTheme({ id, prefix = 'ant' }: { id: string; prefix?
     '--ant-image-preview-operation-size',
     '--ant-image-progress-animation-duration'
   ];
+  // Read the theme variables visible to the preview surface.
   const variables = (node: HTMLElement) => Object.fromEntries(properties.map(name => [
     name,
     getComputedStyle(node).getPropertyValue(name.replace('--ant-', `--${prefix}-`)).trim().replace(
@@ -16,6 +18,7 @@ export function snapshotImageTheme({ id, prefix = 'ant' }: { id: string; prefix?
       ','
     )
   ]));
+  // Read computed presentation for a single rendered element.
   const metrics = (selector: string) => {
     const element = viewer.querySelector<HTMLElement>(selector);
     if (!element) {

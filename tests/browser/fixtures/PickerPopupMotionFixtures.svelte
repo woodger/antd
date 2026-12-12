@@ -71,6 +71,19 @@
   });
 </script>
 
+<style>
+  .motion-anchor {
+    position: absolute;
+    left: 140px;
+    top: 390px;
+  }
+  .motion-popup-host {
+    position: absolute;
+    left: 32px;
+    top: 60px;
+  }
+</style>
+
 <svelte:head>{@html `<style>${treeSelectMotionCss}</style>`}</svelte:head>
 
 {#snippet recordCell(_value: unknown, info: { originNode: Snippet })}
@@ -125,16 +138,3 @@
     <output>{JSON.stringify(requests)}</output>
   </section>
 </ConfigProvider>
-
-<style>
-  .motion-anchor {
-    position: absolute;
-    left: 140px;
-    top: 390px;
-  }
-  .motion-popup-host {
-    position: absolute;
-    left: 32px;
-    top: 60px;
-  }
-</style>

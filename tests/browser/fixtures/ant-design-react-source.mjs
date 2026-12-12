@@ -1,5 +1,5 @@
 // Verifies the official builds used for browser and server comparisons with Ant Design React.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';

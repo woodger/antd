@@ -23,7 +23,7 @@
     return () => clearTimeout(timer);
   });
 
-  function finish() {
+  function handleTransitionEnd() {
     previousValue = numericValue;
     previousCount = Math.abs(count);
   }
@@ -35,7 +35,7 @@
 
 <span class={`${prefixCls}-only`} data-ant-badge-digit
   style={plan.transform ? `transform:${plan.transform}` : 'transition:none'}
-  ontransitionend={finish}>{#each plan.units as unit (String(unit.key))}<span
+  ontransitionend={handleTransitionEnd}>{#each plan.units as unit (String(unit.key))}<span
     class={[`${prefixCls}-only-unit`, unit.current && 'current']}
     style={unit.offset ? `position:absolute;`
       + `top:${unit.offset}00%;`

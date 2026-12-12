@@ -1,5 +1,5 @@
 // Records the trigger action selection of the pinned Ant Design React public components.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -107,7 +107,9 @@ const scripts = loadAntDesignReactScripts();
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 const cases = {};
 try {
-  for (const profile of directActionProfiles) {
+
+  // Record only reproducible results and identify the failing profile on error.
+  async function recordProfile(profile) {
     try {
       const frames = await capture(browser, scripts, profile);
       assert.deepEqual(await capture(browser, scripts, profile), frames);
@@ -116,6 +118,10 @@ try {
     catch (error) {
       throw new Error(`Could not record trigger actions for ${profile}`, { cause: error });
     }
+  }
+
+  for (const profile of directActionProfiles) {
+    await recordProfile(profile);
   }
 }
 finally {

@@ -1,5 +1,5 @@
 // Records submenu and suggestion portal targets when their owner changes the visible items.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

@@ -135,36 +135,6 @@
   });
 </script>
 
-{#snippet first()}
-  <section class="slide first"><h3>Slide A</h3><input aria-label="Draft A" value="Alpha" />
-    <button type="button" onclick={() => { clicks++; }}>Action A</button></section>
-{/snippet}
-{#snippet second()}
-  <section class="slide second"><h3>Slide B</h3><input aria-label="Draft B" value="Beta" /></section>
-{/snippet}
-{#snippet third()}
-  <section class="slide third"><h3>Slide C</h3><input aria-label="Draft C" value="Gamma" /></section>
-{/snippet}
-{#snippet fourth()}
-  <section class="slide fourth"><h3>Slide D</h3><input aria-label="Draft D" value="Delta" /></section>
-{/snippet}
-{#snippet image()}
-  <img alt="Landscape" width="80" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Crect width='80' height='40' fill='%231677ff'/%3E%3C/svg%3E" />
-{/snippet}
-{#snippet customArrow(info: CarouselArrowProps)}
-  <button type="button" class={info.class} style={info.style} onclick={info.onClick}
-    aria-label={info.class.includes('slick-prev') ? 'Custom previous' : 'Custom next'}
-    data-current={info.currentSlide} data-count={info.slideCount}>Arrow</button>
-{/snippet}
-{#snippet paging(index: number, info: { onClick: (event: MouseEvent) => void; })}
-  <button type="button" onclick={info.onClick} aria-label={`Custom dot ${index + 1}`}>{index + 1}</button>
-{/snippet}
-{#snippet append(original: Snippet, info: CarouselDotsProps)}
-  <!-- svelte-ignore a11y_mouse_events_have_key_events (Tests the upstream pauseOnDotsHover callbacks.) -->
-  <ol class={info.class} onmouseenter={info.onMouseEnter} onmouseover={info.onMouseOver}
-    onmouseleave={info.onMouseLeave} data-append="custom">{@render original()}</ol>
-{/snippet}
-
 <style>
   .controls {
     display: flex;
@@ -205,6 +175,36 @@
     background: #6b4b6b;
   }
 </style>
+
+{#snippet first()}
+  <section class="slide first"><h3>Slide A</h3><input aria-label="Draft A" value="Alpha" />
+    <button type="button" onclick={() => { clicks++; }}>Action A</button></section>
+{/snippet}
+{#snippet second()}
+  <section class="slide second"><h3>Slide B</h3><input aria-label="Draft B" value="Beta" /></section>
+{/snippet}
+{#snippet third()}
+  <section class="slide third"><h3>Slide C</h3><input aria-label="Draft C" value="Gamma" /></section>
+{/snippet}
+{#snippet fourth()}
+  <section class="slide fourth"><h3>Slide D</h3><input aria-label="Draft D" value="Delta" /></section>
+{/snippet}
+{#snippet image()}
+  <img alt="Landscape" width="80" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Crect width='80' height='40' fill='%231677ff'/%3E%3C/svg%3E" />
+{/snippet}
+{#snippet customArrow(info: CarouselArrowProps)}
+  <button type="button" class={info.class} style={info.style} onclick={info.onClick}
+    aria-label={info.class.includes('slick-prev') ? 'Custom previous' : 'Custom next'}
+    data-current={info.currentSlide} data-count={info.slideCount}>Arrow</button>
+{/snippet}
+{#snippet paging(index: number, info: { onClick: (event: MouseEvent) => void; })}
+  <button type="button" onclick={info.onClick} aria-label={`Custom dot ${index + 1}`}>{index + 1}</button>
+{/snippet}
+{#snippet append(original: Snippet, info: CarouselDotsProps)}
+  <!-- svelte-ignore a11y_mouse_events_have_key_events (Tests the upstream pauseOnDotsHover callbacks.) -->
+  <ol class={info.class} onmouseenter={info.onMouseEnter} onmouseover={info.onMouseOver}
+    onmouseleave={info.onMouseLeave} data-append="custom">{@render original()}</ol>
+{/snippet}
 
 <section id="carousel-fixture">
   <div class="controls">

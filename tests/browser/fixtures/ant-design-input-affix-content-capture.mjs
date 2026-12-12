@@ -1,5 +1,5 @@
 // Compares authored editor and picker affixes with the published Ant Design bundle.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { observeAffixes } from '../input/input-affix-content-driver.ts';
@@ -120,7 +120,9 @@ const browser = await chromium.launch({
 
 try {
   const samples = {};
-  for (const group of ['editors', 'pickers']) {
+
+  // Use a fresh page for each group so editor state cannot cross groups.
+  async function recordGroup(group) {
     const page = await browser.newPage({ viewport: { width: 1100, height: 800 }, locale: 'en-US', timezoneId: 'UTC' });
     try {
       page.setDefaultTimeout(8000);
@@ -138,6 +140,10 @@ try {
     finally {
       await page.close();
     }
+  }
+
+  for (const group of ['editors', 'pickers']) {
+    await recordGroup(group);
   }
   writeFileSync(process.argv[2], JSON.stringify({ version, revision, samples }, null, 2) + '\n');
   console.log('Measured nested affixes, editor selection, and public picker and input actions.');

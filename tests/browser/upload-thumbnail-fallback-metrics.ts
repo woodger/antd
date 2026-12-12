@@ -1,3 +1,4 @@
+// Distinguish image, fallback icon and preview destination for each file.
 export function snapshotUploadThumbnailFallback() {
   const item = document.querySelector('[data-upload-thumbnail-host] .ant-upload-list-item')!;
   const thumbnail = item.querySelector('.ant-upload-list-item-thumbnail')!;

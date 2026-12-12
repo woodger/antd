@@ -1,5 +1,5 @@
 // Measures nested panel and icon contents in the published React Splitter.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { observeSplitterContent } from '../splitter/splitter-content-driver.ts';

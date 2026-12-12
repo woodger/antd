@@ -1,5 +1,5 @@
 // Снимает выбор и снятие выбора в Dropdown с переносом открытого меню между хостами.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -116,8 +116,8 @@ async function record(browser, scripts, profile, retarget) {
     if (['warning', 'error'].includes(message.type())) messages.push(message.text());
   });
 
-  try {
-    await mount(page, scripts, profile, retarget);
+  // Compare the panel and item across the command before releasing both handles.
+  async function observeCommand() {
     const panel = page.locator('.command-container-panel:visible');
     const { item, nodes } = await openDropdownCommand(page, panel);
     try {
@@ -137,6 +137,11 @@ async function record(browser, scripts, profile, retarget) {
       await nodes.panel.dispose();
       await nodes.item.dispose();
     }
+  }
+
+  try {
+    await mount(page, scripts, profile, retarget);
+    return await observeCommand();
   }
   finally {
     await page.close();

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { samples, counts, storage, expandAction } from './date-picker-mask-cases.mjs';
@@ -606,6 +606,8 @@ export function readMaskSourceSSR(id, formatProfile, method, variant = 'first') 
 export function verifyMaskSourceStoredParts() {
   for (const entry of [...Object.values(metadata.captures), ...Object.values(metadata.parts)])
     decodeStored(entry, fs.readFileSync(fixture(entry.fixture)));
+  // The archived mask scripts are byte-exact evidence. Formatting their statements or
+  // extracting nested try blocks would change the protocol inputs checked here.
   for (const name of Object.keys(metadata.documents)) readMaskSourceEvidence(name);
   for (const kind of ['csr', 'ssr']) {
     for (const variant of ['first', 'repeat']) {

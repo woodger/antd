@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -89,6 +89,8 @@ assert.equal(
   header.archives[0].archiveSha256,
   '8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa'
 );
+// The portable metrics module is part of the evidence. Formatting or annotating its
+// functions would change the browser input whose digest is verified below.
 for (const input of manifest.portableInputs) {
   const fixtureUrl = new URL('../../' + input.path, import.meta.url);
   const bytes = readFileSync(fixtureUrl);

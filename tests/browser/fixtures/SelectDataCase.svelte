@@ -224,6 +224,12 @@
   export function readQuery() { return query; }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 {#snippet optionRender(flat: SelectFlattenOption<string, RawOption>, info: { index: number })}
   <span data-select-data-render={rendered(flat, info)}>{flat.label}</span>
 {/snippet}
@@ -277,9 +283,3 @@
       node.removeEventListener('dataread', onRead); };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

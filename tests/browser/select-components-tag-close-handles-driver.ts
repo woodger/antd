@@ -3,6 +3,7 @@ import { prepareSelectSurface, drainSelectSurface } from './select-surface-drive
 import { readSelectTagCloseHandleDOM } from './select-components-tag-close-handles-metrics.mjs';
 import type { SelectTagCloseHandleSample } from './select-components-tag-close-handles-cases.mjs';
 import type { NativeOwner, NativePoint, NativeLedger } from './select-components-tag-close-handles-assertions';
+// Open the close-handle case with the appropriate cached or fresh owner.
 export async function openTagCloseHandles(page: Page, sample: SelectTagCloseHandleSample) {
   const cached = sample.id === 'select-close-handles-cached-option';
   await page.goto('/select-components-tag-close-handles.html?sample=' + encodeURIComponent(sample.id));
@@ -14,6 +15,7 @@ export async function openTagCloseHandles(page: Page, sample: SelectTagCloseHand
   await page.evaluate(() => document.fonts.ready);
   await prepareSelectSurface(page);
 }
+// Wait for consecutive matching tag and handle observations.
 export async function settleTagCloseHandles(page: Page): Promise<NativePoint> {
   let previous = '', stable = 0, prior: NativePoint | null = null, latest: NativePoint | null = null;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -49,12 +51,14 @@ export async function settleTagCloseHandles(page: Page): Promise<NativePoint> {
     { observation: { prior, latest } }
   );
 }
+// Activate the requested fixture button at its recorded index.
 export async function clickTagCloseHandleButton(page: Page, id: string, index: number) {
   await page.evaluate(
     ({ id, index }) => window.tagCloseHandlesNative.click(id, index),
     { id, index }
   );
 }
+// Collect the close-handle invocation trace in page order.
 export async function readTagCloseHandleLedger(page: Page): Promise<NativeLedger> {
   return await page.evaluate(() => {
     const {
@@ -95,6 +99,7 @@ export interface NativeCleanup {
     ports: null
   };
 }
+// Read the remaining close-handle state after owner disposal.
 export async function readTagCloseHandleCleanup(page: Page): Promise<NativeCleanup> {
   return await page.evaluate(() => {
     const state = window as unknown as { raw: { handlesDOM: {

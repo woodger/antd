@@ -1,9 +1,11 @@
+// Inspect themed rail, track and handle pseudo-elements.
 export function snapshotSliderTheme(id: string) {
   const root = document.querySelector<HTMLElement>(`[data-slider-theme="${id}"] .ant-slider`)!;
   const rail = root.querySelector<HTMLElement>('.ant-slider-rail')!;
   const track = root.querySelector<HTMLElement>('.ant-slider-track')!;
   const handle = root.querySelector<HTMLElement>('.ant-slider-handle')!;
   const vertical = root.classList.contains('ant-slider-vertical');
+  // Find the requested themed part within one slider.
   const select = (element: Element, keys: readonly string[], pseudo?: string) => {
     const style = getComputedStyle(element, pseudo);
     return Object.fromEntries(keys.map(key => [key, style.getPropertyValue(key)]));

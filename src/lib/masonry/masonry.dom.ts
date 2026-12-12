@@ -1,3 +1,6 @@
+// Masonry tracks live cell measurements and selection across keyed updates. Column assignment uses
+// the measured data independently of DOM registration.
+
 import { equalMasonryData, type MasonryHeight } from './masonry.engine';
 import type { MasonryItemType, MasonryKey } from './masonry.types';
 
@@ -35,6 +38,7 @@ export function captureMasonryFocus(root: HTMLDivElement) {
     }
   }
 
+  // Restore focus and selection only for the surviving element in this layout.
   return () => {
     if (!root.isConnected || !focused.isConnected || !root.contains(focused)) {
       return;
@@ -60,6 +64,7 @@ export function captureMasonryFocus(root: HTMLDivElement) {
       const [anchor, anchorOffset, end, endOffset] = editableSelection;
 
       if (focused.contains(anchor) && focused.contains(end)) {
+        // Clamp selection endpoints to the length of the updated node.
         const limit = (node: Node, offset: number) => Math.min(
           offset,
           node.nodeType === 3 ? node.nodeValue?.length ?? 0 : node.childNodes.length
@@ -76,6 +81,7 @@ export function captureMasonryFocus(root: HTMLDivElement) {
   };
 }
 
+// Track measured cell sizes and schedule column layout in the root's document.
 export function createMasonryRuntime<Data>(
   root: HTMLDivElement,
   publish: (heights: MasonryHeight[]) => void
@@ -91,6 +97,7 @@ export function createMasonryRuntime<Data>(
   let active = true;
   let frame: number | undefined;
 
+  // Read the currently registered items for the next layout pass.
   function collect() {
     if (!active) {
       return;
@@ -142,6 +149,7 @@ export function createMasonryRuntime<Data>(
     }
   });
 
+  // Refresh size observation for the elements that still participate in layout.
   function observe() {
     if (!active) {
       return;
@@ -176,6 +184,7 @@ export function createMasonryRuntime<Data>(
 
   return {
     collect,
+    // Reconcile item data before scheduling another measurement.
     configure(nextItems: MasonryItemType<Data>[], nextFresh: boolean, nextColumns: number) {
       if (!active) {
         return;
@@ -190,14 +199,17 @@ export function createMasonryRuntime<Data>(
       if (changed)
         collect();
     },
+    // Associate the current DOM element with its layout key until cleanup.
     register(key: MasonryKey, element: HTMLDivElement) {
       if (!active) {
+        // A skipped registration owns no element to remove.
         return () => {};
       }
 
       elements.set(key, element);
       observe();
 
+      // A stale attachment must not unregister its replacement.
       return () => {
         if (elements.get(key) === element) {
           elements.delete(key);
@@ -205,6 +217,7 @@ export function createMasonryRuntime<Data>(
         }
       };
     },
+    // Release layout observers and prevent queued work from publishing measurements.
     destroy() {
       active = false;
       observer.disconnect();
@@ -234,6 +247,7 @@ export function createMasonryMotion(
   let frame: number | undefined;
   let active = true;
 
+  // Discard pending motion callbacks before starting another transition.
   function cancel() {
     if (frame !== undefined)
       view.cancelAnimationFrame(frame);
@@ -241,6 +255,7 @@ export function createMasonryMotion(
     frame = undefined;
   }
 
+  // Complete the active transition once, regardless of the completion signal.
   function handleEnd(event?: Event) {
     if (!active || !status || !activated || event && event.target !== node) {
       return;
@@ -258,6 +273,7 @@ export function createMasonryMotion(
   node.addEventListener('animationend', handleEnd);
 
   return {
+    // Reconcile requested visibility with the current motion preference.
     sync(next: boolean, motionEnabled = true) {
       if (!active || previous === next && (motionEnabled || status === undefined)) {
         return;
@@ -307,6 +323,7 @@ export function createMasonryMotion(
         });
       });
     },
+    // Stop tracking motion when the item leaves the layout.
     destroy() {
       active = false;
       cancel();

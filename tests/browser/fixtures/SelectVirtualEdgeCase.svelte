@@ -80,6 +80,12 @@
   }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 <section data-select-virtual-case={sample.id} data-select-virtual-family="auto-complete"
   data-select-virtual-bound={Boolean(control)}
   style={'font-family:initial;'
@@ -119,9 +125,3 @@
     };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

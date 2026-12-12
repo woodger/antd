@@ -105,6 +105,11 @@
   }
 </script>
 
+<style>
+  section { width: 520px; }
+  input { max-width: 100%; }
+</style>
+
 {#snippet label(record: Row)}{record.label}{/snippet}
 
 {#snippet draft(record: Row)}
@@ -124,8 +129,3 @@
   <output data-probe-sorter>{JSON.stringify(sorter ?? null)}</output>
   <output data-probe-filters>{JSON.stringify(filters ?? {})}</output>
 </section>
-
-<style>
-  section { width: 520px; }
-  input { max-width: 100%; }
-</style>

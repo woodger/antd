@@ -1,3 +1,4 @@
+// Measure trigger and list slots after semantic overrides and theme sizing.
 export function snapshotUploadSemantics() {
   const host = document.querySelector('[data-upload-semantic-host]');
   const measureTokens = host?.hasAttribute('data-measure-tokens');

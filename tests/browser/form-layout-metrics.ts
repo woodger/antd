@@ -1,3 +1,4 @@
+// Measure field boxes in document order for the current layout.
 export function formLayoutMetrics() {
   const form = document.querySelector<HTMLElement>('[data-layout-root] form')!;
   const origin = form.getBoundingClientRect();
@@ -8,6 +9,7 @@ export function formLayoutMetrics() {
     return Object.fromEntries(names.map((name) => [name, style.getPropertyValue(name)]));
   }
 
+  // Measure a single form element in viewport coordinates.
   function bounds(node: Element) {
     const rect = node.getBoundingClientRect();
     return Object.fromEntries(Object.entries({

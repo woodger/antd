@@ -3,6 +3,7 @@
 // between measured points. Changing geometry or motion settings completes the transition.
 import { readMotionDuration } from '../motion/motion-duration.dom';
 
+// Move the thumb between the measured option bounds in the group's window.
 export function animateSegmentedThumb(
   group: HTMLElement,
   from: HTMLElement,
@@ -24,6 +25,7 @@ export function animateSegmentedThumb(
 
   const duration = readMotionDuration(group, style.getPropertyValue('--ant-motion-duration-slow'), 0);
   if (duration === 0) {
+    // Zero-duration motion needs no indicator or cleanup.
     return () => { };
   }
 

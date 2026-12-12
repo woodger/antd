@@ -1,5 +1,5 @@
-// Reuses DerivativeTheme according to an ordered chain of algorithms. The branches are indexed
-// functions, and the counter is updated at each reading.
+// Cache themes by algorithm identity and order. A node may hold both a complete
+// chain and the prefix of a longer chain. Evict only the least recently used entry.
 import { DerivativeTheme } from './theme-derivative';
 import type { MappingAlgorithm } from './theme-token.types';
 
@@ -12,7 +12,7 @@ const cache = new Map<MappingAlgorithm, ThemeCacheNode>();
 let keys: (readonly MappingAlgorithm[])[] = [];
 let callCount = 0;
 
-// Passes the nested cards before recording the full chain.
+// A partial match cannot supply the theme for a longer chain.
 function getEntry(algorithms: readonly MappingAlgorithm[]) {
   let node: ThemeCacheNode | undefined = { map: cache };
   algorithms.forEach(algorithm => {
@@ -22,41 +22,58 @@ function getEntry(algorithms: readonly MappingAlgorithm[]) {
   return node?.value;
 }
 
-// Removes chain recording and releases empty branches while the recursion returns.
+// Prune empty branches on the way back up, keeping shared prefixes and descendants.
 function deletePath(
   current: Map<MappingAlgorithm, ThemeCacheNode>,
   path: readonly MappingAlgorithm[]
 ) {
-  const node = current.get(path[0])!;
+  const algorithm = path[0];
+  const node = current.get(algorithm);
+  if (!node) {
+    throw new Error('Missing algorithm in cached theme path');
+  }
+
   if (path.length === 1) {
     if (!node.map) {
-      current.delete(path[0]);
+      current.delete(algorithm);
     }
     else {
-      current.set(path[0], { map: node.map });
+      current.set(algorithm, { map: node.map });
     }
     return;
   }
 
-  deletePath(node.map!, path.slice(1));
-  if ((!node.map || node.map.size === 0) && !node.value) current.delete(path[0]);
+  if (!node.map) {
+    throw new Error('Incomplete cached theme path');
+  }
+
+  deletePath(node.map, path.slice(1));
+  if (node.map.size === 0 && !node.value) current.delete(algorithm);
 }
 
-// Removes the chain with the smallest usage number, saving the other keys.
+// Only complete paths with a usage counter belong in the eviction index.
+function lastUsage(path: readonly MappingAlgorithm[]) {
+  const entry = getEntry(path);
+  if (!entry) {
+    throw new Error('Missing theme for indexed algorithm chain');
+  }
+
+  return entry[1];
+}
+
+// Each read advances the counter, so the smallest value identifies the oldest theme.
 function evictOldestTheme() {
   const oldest = keys.reduce((oldestKey, candidateKey) => {
-    const candidate = getEntry(candidateKey);
-    const oldestEntry = getEntry(oldestKey);
-    // Rule 2. Each key describes the saved node with the value.
-    const candidateUsage = candidate![1];
-    return candidateUsage < oldestEntry![1] ? candidateKey : oldestKey;
+    const candidateUsage = lastUsage(candidateKey);
+    const oldestUsage = lastUsage(oldestKey);
+    return candidateUsage < oldestUsage ? candidateKey : oldestKey;
   });
   keys = keys.filter(key => key.length !== oldest.length
     || key.some((algorithm, index) => algorithm !== oldest[index]));
   deletePath(cache, oldest);
 }
 
-/** Cache chains cssinjs 2.1.2. The new entry over 25 displaces the longest in use. */
+/** Match the 25-entry theme cache in cssinjs 2.1.2. */
 export function createDerivativeTheme(
   derivatives: MappingAlgorithm | readonly MappingAlgorithm[]
 ): DerivativeTheme | undefined {
@@ -64,7 +81,7 @@ export function createDerivativeTheme(
   let entry = getEntry(algorithms);
   if (!entry) {
     const theme = new DerivativeTheme(algorithms);
-    // The object of the theme stores the original array, and the displacement index stores a picture of the path.
+    // Keep the eviction path stable if the caller mutates the original array.
     const path = algorithms.slice();
     if (!path.length) {
       return undefined;

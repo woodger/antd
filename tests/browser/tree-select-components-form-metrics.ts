@@ -1,3 +1,4 @@
+// Inspect the registered TreeSelect editor's form and accessibility attributes.
 export function readTreeSelectComponentsForm() {
   const host = document.querySelector<HTMLElement>('[data-form-components-case]')!;
   const editor = host.querySelector<HTMLInputElement>('[data-form-components-editor]');

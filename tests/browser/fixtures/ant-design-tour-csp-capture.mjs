@@ -1,5 +1,5 @@
 // Measures the published Tour's scroll lock with ordinary and nonce-only stylesheets.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import cspReference from './ant-design-config-provider-csp-reference.json' with { type: 'json' };
@@ -47,9 +47,18 @@ async function mount(page, scripts, portal, strict) {
       }, React.createElement(antd.Tour, { open, steps, getPopupContainer }))));
     }
 
-    document.getElementById('open').addEventListener('click', () => { open = true; render(); });
-    document.getElementById('close').addEventListener('click', () => { open = false; render(); });
-    document.getElementById('rotate').addEventListener('click', () => { nonce = nonces[1]; render(); });
+    document.getElementById('open').addEventListener('click', () => {
+      open = true;
+      render();
+    });
+    document.getElementById('close').addEventListener('click', () => {
+      open = false;
+      render();
+    });
+    document.getElementById('rotate').addEventListener('click', () => {
+      nonce = nonces[1];
+      render();
+    });
     render();
     return antd.version;
   }, { portal, nonces });

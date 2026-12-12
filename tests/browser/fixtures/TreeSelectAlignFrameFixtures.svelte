@@ -70,6 +70,13 @@
   ].join(';'));
 </script>
 
+<style>
+  :global(body) {
+    margin:0;
+    min-height:1600px;
+  }
+</style>
+
 {#snippet buttonA(context: TreeSelectRootContext<HTMLButtonElement>)}
   <button {...context.attributes} type="button" data-align-frame-root="A"
     {@attach context.register}>Root A</button>
@@ -134,10 +141,3 @@
     + 'height:1600px;'
     + 'width:1px'} aria-hidden="true"></div>
 </div>
-
-<style>
-  :global(body) {
-    margin:0;
-    min-height:1600px;
-  }
-</style>

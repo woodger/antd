@@ -1,3 +1,6 @@
+// Palette generation derives semantic and neutral scales from the seed. Theme algorithms select the
+// light or dark generators.
+
 import { FastColor } from '../color/fast-color.engine';
 import { generatePalette } from './theme-palette.engine';
 import { presetColors } from './theme-token.types';
@@ -25,21 +28,25 @@ export type GenerateNeutralColorMap = (
   shadowColor?: string,
 ) => ColorNeutralMapToken;
 
+// Apply opacity to a palette color without changing its hue.
 function getAlphaColor(baseColor: string, alpha: number) {
   const color = new FastColor(baseColor);
   return color.setA(alpha).toRgbString();
 }
 
+// Darken the seed for solid accents on a light surface.
 function getLightSolidColor(baseColor: string, brightness: number) {
   const color = new FastColor(baseColor);
   return color.darken(brightness).toHexString();
 }
 
+// Lighten the seed for solid accents on a dark surface.
 function getDarkSolidColor(baseColor: string, brightness: number) {
   const color = new FastColor(baseColor);
   return color.lighten(brightness).toHexString();
 }
 
+// Build the light theme's numbered palette from the seed color.
 export const generateLightColorPalettes: GenerateColorMap = (baseColor: string) => {
   const colors = generatePalette(baseColor);
   return {
@@ -56,6 +63,7 @@ export const generateLightColorPalettes: GenerateColorMap = (baseColor: string) 
   };
 };
 
+// Derive light surfaces and text shades from the neutral seeds.
 export const generateLightNeutralColors: GenerateNeutralColorMap = (
   bgBaseColor: string,
   textBaseColor: string,
@@ -96,6 +104,7 @@ export const generateLightNeutralColors: GenerateNeutralColorMap = (
   };
 };
 
+// Build the dark theme's numbered palette against its background.
 export const generateDarkColorPalettes: GenerateColorMap = (baseColor: string) => {
   const colors = generatePalette(baseColor, { theme: 'dark' });
   return {
@@ -112,6 +121,7 @@ export const generateDarkColorPalettes: GenerateColorMap = (baseColor: string) =
   };
 };
 
+// Derive dark surfaces and text shades from the neutral seeds.
 export const generateDarkNeutralColors: GenerateNeutralColorMap = (
   bgBaseColor: string,
   textBaseColor: string,
@@ -157,6 +167,7 @@ interface PaletteGenerators {
   generateNeutralColorPalettes: GenerateNeutralColorMap;
 }
 
+// Generate semantic color scales from the seed palette.
 export function genColorMapToken(
   seed: SeedToken,
   { generateColorPalettes, generateNeutralColorPalettes }: PaletteGenerators,

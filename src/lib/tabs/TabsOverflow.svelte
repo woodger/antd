@@ -11,7 +11,7 @@
   import {
     connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin, watchPopupMouseLeave
   } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupContentCache } from '../popup/popup-content.model.svelte';
@@ -680,7 +680,7 @@
     }
 
     const root = portalTarget?.getRootNode() ?? surface.getRootNode();
-    const removeMouseOver = on(surface, 'mouseover', enterPopup);
+    const removeMouseOver = on(surface, 'mouseover', handleEnterPopup);
     const removeMouseOut = actions.hide.has('hover')
       ? watchPopupMouseLeave(
         surface, root, target => isMorePopupTarget(surface, target), event => hover(false, event)
@@ -1003,7 +1003,7 @@
     return target instanceof Element && isPopupFocusWithin(surface, target);
   }
 
-  function enterPopup(event: MouseEvent & { currentTarget: HTMLElement }) {
+  function handleEnterPopup(event: MouseEvent & { currentTarget: HTMLElement }) {
     const surface = event.currentTarget;
     if (!present || isMorePopupTarget(surface, event.relatedTarget)) {
       return;
@@ -1231,8 +1231,8 @@
             && `${dropdownPrefix}-rtl`,
           more && Object.hasOwn(more, 'overlayClassName') ? more.overlayClassName : popupClassName
         ]} style={initialStyle} {...portalAttributes}
-        onpointerenter={enterPopup}
-        onclick={notifyPopupClick}>
+        onpointerenter={handleEnterPopup}
+        onclick={handlePopupClick}>
         {#if contentRendered && more?.arrow}
           <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
         {/if}

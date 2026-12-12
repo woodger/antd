@@ -1,5 +1,5 @@
 // Captures the editor and form value when an owner stops supplying a text value.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
@@ -60,11 +60,21 @@ async function mount(page, scripts, scenario) {
       /** Replaces owner props or uses the public ref without focusing the command button. */
       function command(event) {
         switch (event.currentTarget.value) {
-          case 'control': setValue('New\nowner'); break;
-          case 'release': setValue(undefined); break;
-          case 'resize': setWidth(220); break;
-          case 'focus': editor.current.focus({ cursor: 'all' }); break;
-          case 'blur': editor.current.blur(); break;
+          case 'control':
+            setValue('New\nowner');
+            break;
+          case 'release':
+            setValue(undefined);
+            break;
+          case 'resize':
+            setWidth(220);
+            break;
+          case 'focus':
+            editor.current.focus({ cursor: 'all' });
+            break;
+          case 'blur':
+            editor.current.blur();
+            break;
           default: throw new Error('Unknown Input action ' + event.currentTarget.value);
         }
       }

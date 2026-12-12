@@ -92,20 +92,48 @@ export async function observeDropdownActions(page: Page, profile: DropdownAction
   /** Uses actual pointer and focus events, with direct control over the delayed timer steps. */
   async function perform(step: string) {
     switch (step) {
-      case 'hover': await trigger.hover(); return;
-      case 'leave': await page.mouse.move(610, 355); return;
-      case 'focus': await trigger.focus(); return;
-      case 'blur': await outside.focus(); return;
-      case 'focus-popup': await page.locator('#dropdown-action-input').focus(); return;
-      case 'click': await trigger.click(); return;
-      case 'outside-click': await outside.click(); return;
-      case 'context': await trigger.click({ button: 'right' }); return;
-      case 'context-key': await trigger.dispatchEvent('contextmenu', { button: 2 }); return;
-      case 'escape': await page.keyboard.press('Escape'); return;
-      case 'tap': await trigger.tap(); return;
-      case 'update': await page.locator('#dropdown-action-update').dispatchEvent('click'); return;
-      case 'remove': await page.locator('#dropdown-action-remove').dispatchEvent('click'); return;
-      case 'resize': await page.evaluate(() => window.dispatchEvent(new Event('resize'))); return;
+      case 'hover':
+        await trigger.hover();
+        return;
+      case 'leave':
+        await page.mouse.move(610, 355);
+        return;
+      case 'focus':
+        await trigger.focus();
+        return;
+      case 'blur':
+        await outside.focus();
+        return;
+      case 'focus-popup':
+        await page.locator('#dropdown-action-input').focus();
+        return;
+      case 'click':
+        await trigger.click();
+        return;
+      case 'outside-click':
+        await outside.click();
+        return;
+      case 'context':
+        await trigger.click({ button: 'right' });
+        return;
+      case 'context-key':
+        await trigger.dispatchEvent('contextmenu', { button: 2 });
+        return;
+      case 'escape':
+        await page.keyboard.press('Escape');
+        return;
+      case 'tap':
+        await trigger.tap();
+        return;
+      case 'update':
+        await page.locator('#dropdown-action-update').dispatchEvent('click');
+        return;
+      case 'remove':
+        await page.locator('#dropdown-action-remove').dispatchEvent('click');
+        return;
+      case 'resize':
+        await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+        return;
       case 'settle-blur': {
         await page.clock.runFor(90);
         // The browser releases focus when it applies display:none to the closed popup.

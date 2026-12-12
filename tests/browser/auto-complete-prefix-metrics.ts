@@ -1,3 +1,4 @@
+// Inspect the AutoComplete editor and its surrounding controls under the active prefix.
 export function snapshotAutoCompletePrefix() {
   const host = document.querySelector<HTMLElement>('.fixture-auto-complete-prefix')!;
   const root = host.querySelector<HTMLElement>('[data-ant-select-control]') ?? host;

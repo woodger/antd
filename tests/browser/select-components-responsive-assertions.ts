@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { readSelectIcons, readSelectResponsiveOverflow, type SelectComponentsResponsiveOverflowNode } from './select-components-responsive-metrics.mjs';
 import { drainSelectSurface } from './select-surface-driver';
@@ -9,6 +9,7 @@ import type { SelectComponentsModesNode } from './select-components-modes-metric
 import type { ResponsiveCase, ResponsivePoint, SelectComponentsResponsiveSample } from './select-components-responsive-reference';
 import type { NativeComponentsOwner } from './select-components-assertions';
 export interface NativeResponsivePoint extends NativeModesPoint { overflow: ResponsivePoint['overflow'] }
+// Wait for the responsive layout to converge after changing available space.
 export async function settleNativeSelectComponentsResponsive(page: Page): Promise<NativeResponsivePoint> {
   let previous = '', stable = 0;
   for (let index = 0; index < 90; index++) {
@@ -34,7 +35,9 @@ export async function settleNativeSelectComponentsResponsive(page: Page): Promis
   }
   throw Error('Complete responsive DOM/overflow/owner did not settle');
 }
+// Identify scope classes emitted by the Svelte compiler.
 const compilerClass = (name: string) => /^(?:svelte-[\w-]+|s-[\w-]+)$/.test(name);
+// Extract the DOM attributes relevant to the source comparison.
 function attributes(node: SelectComponentsModesNode) {
   return node.attributes.flatMap(([key, value]) => {
     if (key !== 'class') {
@@ -44,6 +47,7 @@ function attributes(node: SelectComponentsModesNode) {
     return classes.length ? [[key, classes.join(' ')]] : [];
   });
 }
+// Check the container around hidden tags separately from each visible tag.
 function verifyOverflowWrapper(
   actual: SelectComponentsModesNode,
   source: SelectComponentsModesNode,
@@ -52,6 +56,7 @@ function verifyOverflowWrapper(
   let current = attributes(actual);
   const original = attributes(source);
   const rest = source.classes.includes('ant-select-content-item-rest'), suffix = source.classes.includes('ant-select-content-item-suffix');
+  // Exclude the specified implementation field from the cross-runtime comparison.
   const drop = (key: string, value: string) => {
     assert.equal(
       current.find(([name]) => name === key)?.[1],
@@ -80,6 +85,7 @@ function verifyOverflowWrapper(
     );
   }
 }
+// Compare visible tags and control observations at the same width.
 export function verifySelectComponentsResponsivePoint(
   actual: NativeResponsivePoint,
   source: ResponsivePoint,
@@ -102,6 +108,7 @@ export function verifySelectComponentsResponsivePoint(
       verifyOverflowWrapper(current, original, label);
       return true;
     });
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, action: () => void) => {
     try {
     action();
@@ -114,6 +121,7 @@ export function verifySelectComponentsResponsivePoint(
     assert(actual.icons.current.root && source.icons.current.root);
     pairs.set(source.icons.current.root.identity, actual.icons.current.root.identity);
     const currentNodes = [actual.overflow.root!, ...actual.overflow.allRootDescendants];
+    // Inspect the rendered editor before checking responsive tag behavior.
     const inspect = (original: SelectComponentsResponsiveOverflowNode | null) => {
       if (!original) {
         return null;
@@ -197,6 +205,7 @@ export function verifySelectComponentsResponsivePoint(
   });
   check('owner-frame-and-form-typography', () => {
     for (const role of ['form', 'frame']) {
+      // Locate the requested field or form node in the current observation.
       const find = (point: NativeResponsivePoint | ResponsivePoint) => point.overflow.ancestors.find(node => role === 'form'
         ? node.tag === 'FORM' : node.tag === 'DIV' && node.css.position === 'absolute');
       const current = find(actual), original = find(source);

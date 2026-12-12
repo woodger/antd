@@ -32,7 +32,7 @@
     connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin,
     watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
@@ -200,11 +200,11 @@
   const rawOpen = $derived(openState.value);
   let host = $state<HTMLSpanElement>();
   const triggerEvents = usePopupTriggerEvents(() => host, () => props);
-  const triggerClick = triggerEvents.forward(handleClick);
-  const triggerContextMenu = triggerEvents.forward(handleContextMenu);
-  const triggerTouch = triggerEvents.forward(handleTouchStart);
-  const triggerFocus = triggerEvents.forward(handleFocus);
-  const triggerBlur = triggerEvents.forward(handleBlur);
+  const handleTriggerClick = triggerEvents.forward(handleClick);
+  const handleTriggerContextMenu = triggerEvents.forward(handleContextMenu);
+  const handleTriggerTouch = triggerEvents.forward(handleTouchStart);
+  const handleTriggerFocusIn = triggerEvents.forward(handleFocus);
+  const handleTriggerFocusOut = triggerEvents.forward(handleBlur);
   let popup = $state<HTMLDivElement>();
   usePopupClick(() => popup, () => popconfirm?.onPopupClick ?? props.onPopupClick);
   const initialStyle = untrack(() => rootStyle);
@@ -1059,8 +1059,8 @@
   bind:this={host} role="presentation" class={['ant-popover-trigger', className]} {style}
   onpointerenter={handleEnter} onpointerleave={handleLeave}
   onmouseover={triggerEvents.deliver} onmouseout={triggerEvents.deliver}
-  onmousedown={triggerEvents.deliver} onfocusin={triggerFocus} onfocusout={triggerBlur}
-  onclick={triggerClick} oncontextmenu={triggerContextMenu} ontouchstart={triggerTouch}
+  onmousedown={triggerEvents.deliver} onfocusin={handleTriggerFocusIn} onfocusout={handleTriggerFocusOut}
+  onclick={handleTriggerClick} oncontextmenu={handleTriggerContextMenu} ontouchstart={handleTriggerTouch}
 >{@render children()}</span>
 {#if !grouped}
 {#if props.mask && renderContent}
@@ -1090,7 +1090,7 @@
         handlePopupHover(false);
       }
     }} onfocusin={handlePopupFocus}
-    onfocusout={handlePopupBlur} onclick={notifyPopupClick}
+    onfocusout={handlePopupBlur} onclick={handlePopupClick}
     onanimationend={motion.end} ontransitionend={motion.end}>
   {#if arrowConfig.show}<div data-ant-popover-arrow="" class={[`${prefix}-arrow`, semantics.classNames.arrow]}
     style={inlineStyleText(arrowPositionStyle, semantics.styles.arrow) || undefined}

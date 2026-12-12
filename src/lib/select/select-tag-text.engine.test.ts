@@ -1,19 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import reference from '../../../tests/browser/fixtures/ant-design-select-tag-text-reference.json';
+import { getTagTextLimit } from '../../../tests/browser/fixtures/tag-text-cases';
+import { distinctCases } from '../../../tests/reference/distinct-cases';
 import { getSelectTagText } from './select-tag-text.engine';
 
 describe('Select and Cascader tag text source boundaries', () => {
-  for (const entry of reference.cases) {
-    it(`preserves source truncation and complete Unicode pairs for ${entry.sample.id}`, () => {
-      const sample = entry.sample;
-      const length = sample.length === 'nan' ? Number.NaN
-        : sample.length === 'infinity' ? Number.POSITIVE_INFINITY
-          : typeof sample.length === 'number' ? sample.length : undefined;
-      const expected = sample.id.endsWith('-emoji-split') ? '...'
-        : sample.id.endsWith('-middle-pair') ? 'A...' : entry.tags[0].text;
+  // Select and Cascader pass the same scalar values to the truncation function.
+  const cases = reference.cases.map(({ sample, tags }) => {
+    const { id, text, length } = sample;
+    let expected = tags[0].text;
+    if (id.endsWith('-emoji-split')) expected = '...';
+    if (id.endsWith('-middle-pair')) expected = 'A...';
 
-      expect(getSelectTagText(sample.text, length)).toBe(expected);
-      expect(entry.tags[0].title).toBe(sample.text);
+    return { id, text, length: getTagTextLimit(length), expected, title: tags[0].title };
+  });
+
+  for (const sample of distinctCases(cases)) {
+    it(`preserves source truncation and complete Unicode pairs for ${sample.id}`, () => {
+      expect(getSelectTagText(sample.text, sample.length)).toBe(sample.expected);
+      expect(sample.title).toBe(sample.text);
     });
   }
 

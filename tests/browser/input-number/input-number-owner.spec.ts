@@ -31,8 +31,12 @@ async function interact(page: Page, action: string): Promise<boolean | null> {
   const [kind, argument] = action.split(':', 2);
   const input = page.getByRole('spinbutton', { name: 'Owner number', exact: true });
   switch (kind) {
-    case 'press': await input.press(argument); break;
-    case 'fill': await input.fill(argument); break;
+    case 'press':
+      await input.press(argument);
+      break;
+    case 'fill':
+      await input.fill(argument);
+      break;
     case 'compose':
       await input.dispatchEvent('compositionstart');
       await input.fill(argument);
@@ -51,8 +55,12 @@ async function interact(page: Page, action: string): Promise<boolean | null> {
       await page.mouse.down();
       break;
     }
-    case 'release': await page.mouse.up(); break;
-    case 'advance': await page.clock.runFor(Number(argument)); break;
+    case 'release':
+      await page.mouse.up();
+      break;
+    case 'advance':
+      await page.clock.runFor(Number(argument));
+      break;
   }
   return null;
 }

@@ -1,3 +1,4 @@
+// Collect expanded content and header states in the order rendered by Collapse.
 export function snapshotCollapseSource(prefix = 'ant-collapse') {
   const root = document.querySelector('[data-collapse-source-frame]')!
     .querySelector<HTMLElement>(`.${prefix}`)!;
@@ -9,6 +10,7 @@ export function snapshotCollapseSource(prefix = 'ant-collapse') {
   const style = (node: Element, keys: string[]) => Object.fromEntries(keys.map(key =>
     [key, getComputedStyle(node).getPropertyValue(key)]
   ));
+  // Capture the rendered collapse part even when its content is empty.
   const slot = (node: Element | null) => node ? {
     classes: classes(node), text: node.textContent!.trim().replace(/\s+/g, ' '),
     style: style(node, ['color', 'font-size', 'line-height', 'padding-top', 'padding-right',

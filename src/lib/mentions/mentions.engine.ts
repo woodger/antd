@@ -10,12 +10,14 @@ export const mentionPopupPlacements = {
   topLeft: { points: ['br', 'tl'], offset: [0, -4], overflow: { adjustX: 1, adjustY: 1 } }
 } satisfies Record<string, PopupSourceAlign>;
 
+// Locate the last matching trigger when several mention prefixes are enabled.
 export function getMentionMeasure(text: string, prefixes: readonly string[]) {
   return prefixes.reduce((last, prefix) => {
     const location = text.lastIndexOf(prefix);
     return location > last.location ? { location, prefix } : last;
   }, { location: -1, prefix: '' });
 }
+// Disallow a separator inside the active mention query.
 export function validateMentionSearch(text: string, split = ' ') {
   return !split || !text.includes(split);
 }
@@ -105,6 +107,7 @@ export function replaceMention(
   return { text: head + rest, selection: head.length };
 }
 
+// Extract prefix and value pairs from the configured token boundaries.
 export function getMentions(value = '', {
   prefix = '@',
   split = ' '

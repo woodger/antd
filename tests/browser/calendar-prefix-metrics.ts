@@ -1,3 +1,4 @@
+// Compare calendar cell and container metrics after prefix substitution.
 export function snapshotCalendarPrefix() {
   const host = document.querySelector<HTMLElement>('[data-calendar-prefix-host]')!;
   const prefix = host.dataset.pickerPrefix!;
@@ -14,6 +15,7 @@ export function snapshotCalendarPrefix() {
   };
   const font = ['font-size', 'line-height', 'font-family', 'color'];
   const padding = ['padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
+  // Inspect a header control using the configured calendar prefix.
   const control = (name: string) => {
     const outer = root.querySelector(`.${calendar}-${name}-select`);
     if (!outer) {
@@ -26,6 +28,7 @@ export function snapshotCalendarPrefix() {
       style: css(node, [...font, 'height', ...padding, 'border-top-width', 'border-top-color'])
     };
   };
+  // Keep each cell's observable structure in table order.
   const cell = (node: Element | null) => {
     if (!node) {
       return null;

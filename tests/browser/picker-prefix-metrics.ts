@@ -1,3 +1,4 @@
+// Inspect the picker trigger and popup using the configured prefix.
 export function snapshotPickerPrefix() {
   const host = document.querySelector<HTMLElement>('[data-picker-prefix-host]')!;
   const prefix = host.dataset.pickerPrefix!;
@@ -18,6 +19,7 @@ export function snapshotPickerPrefix() {
   }
   const font = ['font-size', 'line-height', 'font-family', 'color'];
   const padding = ['padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
+  // Read the date field's presentation inside the supplied picker root.
   function date(node: Element | null | undefined) {
     return css(node?.querySelector(`.${prefix}-cell-inner`) ?? null,
       [...font, 'width', 'height', 'background-color', 'border-radius']);

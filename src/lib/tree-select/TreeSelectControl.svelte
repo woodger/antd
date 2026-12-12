@@ -92,7 +92,7 @@
   import { compactClasses } from '../space/space-compact.engine';
   import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
     from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
@@ -1038,7 +1038,7 @@
     customInput = current;
     return () => { if (customInput === current) customInput = undefined; };
   }
-  function rootFocus(event: FocusEvent & { currentTarget: EventTarget & (RootElement | HTMLDivElement); }) {
+  function handleRootFocus(event: FocusEvent & { currentTarget: EventTarget & (RootElement | HTMLDivElement); }) {
     if (event.target instanceof Node && popup?.contains(event.target)) {
       return;
     }
@@ -1050,7 +1050,7 @@
       onFocus?.(event);
     }
   }
-  function rootBlur(event: FocusEvent & { currentTarget: EventTarget & (RootElement | HTMLDivElement); }) {
+  function handleRootBlur(event: FocusEvent & { currentTarget: EventTarget & (RootElement | HTMLDivElement); }) {
     if (event.target instanceof Node && popup?.contains(event.target)) {
       return;
     }
@@ -1070,7 +1070,7 @@
 
     const notify = state.onBlur;
     if (!disabled) notify?.(event);
-    blurWithin(event, disabled);
+    handleBlurWithin(event, disabled);
   }
   function resetSearchOnBlur(state: ReturnType<typeof readControlState>, target: EventTarget | null) {
     if (!state.multiple || !state.query || clearingSelection) {
@@ -1143,8 +1143,8 @@
       ...(field?.invalid ? { 'aria-invalid': true } : {}),
       ...(Object.hasOwn(componentProps, 'name') ? { name } : {}),
       onclick: customRootClick,
-      onfocusin: rootFocus,
-      onfocusout: rootBlur,
+      onfocusin: handleRootFocus,
+      onfocusout: handleRootBlur,
       onkeydown: customRootKeyboard,
       onkeyup: (event: KeyboardEvent & { currentTarget: EventTarget & RootElement; }) => {
         if (event.key === 'Enter') enterLocked = false;
@@ -1154,12 +1154,12 @@
     return { attributes: mergeTreeSelectComponentAttributes(attrs, generated,
       own, 'root'), register: registerRoot };
   }
-  function editorInput(event: Event & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
+  function handleEditorInput(event: Event & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
     const next = readSelectEditorText(event.currentTarget, event, editorPaste, tokenSeparators);
     editorPaste = undefined;
     searchInput(next);
   }
-  function editorCompositionEnd(
+  function handleEditorCompositionEnd(
     event: CompositionEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }
   ) {
     composing = false;
@@ -1171,7 +1171,7 @@
     searchInput(showsSelection ? search : text, false);
     attributes.oncompositionend?.(event);
   }
-  function defaultBeforeInput(event: InputEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+  function handleDefaultBeforeInput(event: InputEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     const input = event.currentTarget;
     attributes.onbeforeinput?.call(input, event);
     if (event.defaultPrevented || componentDestroyed || isMultiple || showSingleQuery || !canSearch
@@ -1183,12 +1183,12 @@
     const label = inputValue;
     if (label && input.value === label) input.setSelectionRange(0, label.length);
   }
-  function editorFocus(event: FocusEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
+  function handleEditorFocus(event: FocusEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
     focused = true;
     editorFocused = true;
     onfocus?.(event);
   }
-  function editorBlur(event: FocusEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
+  function handleEditorBlur(event: FocusEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
     editorFocused = false;
     enterLocked = false;
     const notify = committedControl ? committedControl.onblur : componentDestroyed ? undefined : onblur;
@@ -1210,7 +1210,7 @@
       'aria-invalid': field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined,
       'aria-describedby': [attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined,
       'aria-required': attributes.required ?? field?.required ?? attributes['aria-required'], 'aria-busy': loading || undefined,
-      oninput: editorInput, onkeydown: inputKeyboard, onfocus: editorFocus, onblur: editorBlur,
+      oninput: handleEditorInput, onkeydown: handleInputKeyDown, onfocus: handleEditorFocus, onblur: handleEditorBlur,
       onpaste: (event: ClipboardEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) => {
         editorPaste = captureSelectEditorPaste(event, event.currentTarget);
         attributes.onpaste?.(event);
@@ -1219,7 +1219,7 @@
         composing = true;
         attributes.oncompositionstart?.(event);
       },
-      oncompositionend: editorCompositionEnd
+      oncompositionend: handleEditorCompositionEnd
     };
     if (typeof inputSlot === 'object') Object.assign(generated, { placeholder: placeholderText });
     return {
@@ -1421,7 +1421,7 @@
       requestOpen(true);
     }
   }
-  function clearMouseDown(event: MouseEvent) {
+  function handleClearMouseDown(event: MouseEvent) {
     event.preventDefault();
     if (!isMultiple && visible) scheduleClose({ source: 'clear' });
   }
@@ -1511,7 +1511,7 @@
     tagElements.set(value, node);
     return () => { if (tagElements.get(value) === node) tagElements.delete(value); };
   }
-  function clear() {
+  function handleClear() {
     if (blocked) {
       return;
     }
@@ -1685,7 +1685,7 @@
 
     requestOpen(false);
   }
-  function blurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
+  function handleBlurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
     if (componentDestroyed) {
       return;
     }
@@ -1722,7 +1722,7 @@
       }
     });
   }
-  function inputKeyboard(event: KeyboardEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
+  function handleInputKeyDown(event: KeyboardEvent & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
     if (componentDestroyed) {
       return;
     }
@@ -1768,7 +1768,7 @@
       requestOpen(true, Boolean(inputSlot));
     }
   }
-  function keyboard(event: KeyboardEvent & { currentTarget: EventTarget & (RootElement | HTMLDivElement); }) {
+  function handleKeyDown(event: KeyboardEvent & { currentTarget: EventTarget & (RootElement | HTMLDivElement); }) {
     if (forwardedKeys.has(event)) {
       return;
     }
@@ -2147,10 +2147,10 @@
   onclick={event => {
     if (!isPopupEvent(event)) onClick?.(event);
   }}
-  onkeydown={keyboard} onkeyup={event => {
+  onkeydown={handleKeyDown} onkeyup={event => {
     if (event.key === 'Enter') enterLocked = false;
     onKeyUp?.(event);
-  }} onfocusin={rootFocus} onfocusout={rootBlur} dir={config.direction}
+  }} onfocusin={handleRootFocus} onfocusout={handleRootBlur} dir={config.direction}
   style={serializeInlineStyleLayers([componentStyle, css.root])} class={[
       `${prefix} ant-select-css-var ant-tree-select-css-var`,
       selectTheme.className,
@@ -2272,14 +2272,14 @@
               ' '
             )
             || undefined} aria-required={attributes.required ?? field?.required} aria-busy={loading || undefined} autocomplete="off" disabled={blocked} readonly={!canSearch} placeholder={display.length ? '' : placeholderText} value={inputValue}
-          onbeforeinput={defaultBeforeInput} oninput={editorInput} onpaste={event => {
+          onbeforeinput={handleDefaultBeforeInput} oninput={handleEditorInput} onpaste={event => {
             editorPaste = captureSelectEditorPaste(event, event.currentTarget);
             attributes.onpaste?.(event);
           }} oncompositionstart={event => {
             composing = true;
             attributes.oncompositionstart?.(event);
-          }} oncompositionend={editorCompositionEnd}
-          onkeydown={inputKeyboard} onfocus={editorFocus} onblur={editorBlur} />
+          }} oncompositionend={handleEditorCompositionEnd}
+          onkeydown={handleInputKeyDown} onfocus={handleEditorFocus} onblur={handleEditorBlur} />
     {/if}
   </div>
   {#if showSuffix}
@@ -2300,7 +2300,7 @@
       onkeydown={event => {
         if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
       }}
-      onmousedown={clearMouseDown} onclick={clear}>
+      onmousedown={handleClearMouseDown} onclick={handleClear}>
       {#if allowClear === true}<Icon name="close-circle-filled" iconName="close-circle" />
       {:else}<RenderContent value={clearConfig?.clearIcon || '×'} />{/if}
     </button>
@@ -2312,7 +2312,7 @@
   data-ant-tree-select-prefix={treePrefix} data-ant-tree-select-root-prefix={rootPrefix}
   {...popupPortalAttributes} bind:this={popup} role="presentation" popover="manual"
   hidden={!popupPresent || !shown} dir={config.direction}
-  onclick={notifyPopupClick} class={[
+  onclick={handlePopupClick} class={[
     `popup ${prefix}-dropdown ant-select-css-var ${treePrefix}-dropdown ant-tree-select-css-var`,
     selectTheme.className,
     selectTheme.className && 'ant-tree-select-source-popup',
@@ -2325,7 +2325,7 @@
   {@attach popupStyle.attach}
   {@attach popupMotion.attach}
   {@attach portal}
-  onfocusout={blurWithin}>
+  onfocusout={handleBlurWithin}>
   <SelectPopupContent value={popupView.value} origin={menu} active={popupView.active}
     isolate={popupView.isolate} cacheWhenClosed={popupView.cacheWhenClosed} />
 </div>{/if}</NoCompactStyle>

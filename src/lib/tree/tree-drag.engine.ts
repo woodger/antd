@@ -27,6 +27,7 @@ export interface TreeDropOptions<Data extends object> {
   allowDrop?: TreeAllowDrop<Data>;
 }
 
+// Collect descendant keys to exclude invalid drop targets.
 export function getTreeDragChildren<Data extends object>(entry: TreeEntity<Data>): TreeKey[] {
   return entry.children.flatMap(child => [child.key, ...getTreeDragChildren(child)]);
 }
@@ -59,6 +60,7 @@ export function resolveTreeDrop<Data extends object>(options: TreeDropOptions<Da
       levelOffset += 1;
     }
   }
+  // Evaluate the caller's drop policy at the proposed insertion position.
   const allow = (dropPosition: TreeDropPosition) => options.allowDrop
     ? options.allowDrop({ dragNode, dropNode: target.node, dropPosition }) : true;
   let position: TreeDropPosition = 0;
@@ -102,6 +104,7 @@ export function resolveTreeDrop<Data extends object>(options: TreeDropOptions<Da
   };
 }
 
+// Place the indicator at the requested depth relative to the reading direction.
 export function treeDropIndicatorStyle(state: TreeDropState, indent: number, rtl: boolean) {
   const start = rtl ? 'right' : 'left';
   const end = rtl ? 'left' : 'right';

@@ -6,6 +6,8 @@
   let sample = $derived(treeSelectCheckableSamples.find(sample => sample.id === selected)!);
 </script>
 
+<style>:global(body) { margin:0; }</style>
+
 <label id="tree-select-checkable-fixture" style={'position:fixed;'
   + 'left:0;'
   + 'top:0;'
@@ -19,5 +21,3 @@
   {@const currentSample = untrack(() => sample)}
   <TreeSelectCheckableCase sample={currentSample} />
 {/key}
-
-<style>:global(body) { margin:0; }</style>

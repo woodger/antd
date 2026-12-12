@@ -4,6 +4,7 @@
  */
 export function getSelectTagText(text: string, maxLength?: number): string;
 export function getSelectTagText<Content>(text: Content, maxLength?: number): Content | string;
+// Truncate only text-like tag labels and keep rendered content intact.
 export function getSelectTagText(text: unknown, maxLength?: number): unknown {
   if (typeof text !== 'string' && typeof text !== 'number') {
     return text;

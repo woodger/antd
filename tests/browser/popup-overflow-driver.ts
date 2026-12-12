@@ -33,12 +33,14 @@ export async function actPopupOverflow(page: Page, action: PopupOverflowAction) 
       await target.pressSequentially('@');
     }
     else await target.click();
-  } else if (action.type === 'outside') await page.locator('[data-overflow-outside]').click();
+  }
+  else if (action.type === 'outside') await page.locator('[data-overflow-outside]').click();
   else if (action.type === 'context' || action.type === 'open') {
     await page.locator('[data-overflow-command]').evaluate((node, detail) => {
       node.dispatchEvent(new CustomEvent('overflowupdate', { detail }));
     }, action);
-  } else if (action.type === 'viewport') await page.setViewportSize({ width: action.width, height: action.height });
+  }
+  else if (action.type === 'viewport') await page.setViewportSize({ width: action.width, height: action.height });
   else if (action.type === 'scroll') await page.evaluate(detail => {
     const target = detail.target === 'window' ? window : document.querySelector('[data-overflow-clip]');
     if (!target) throw Error('Missing public fixture scroller');
@@ -53,7 +55,8 @@ export async function actPopupOverflow(page: Page, action: PopupOverflowAction) 
     const title = action.value === 'p' ? 'Parent' : 'Alpha';
     const item = page.locator('.ant-cascader-menu-item-content').filter({ hasText: new RegExp(`^${title}$`) }).last();
     await item.click();
-  } else throw Error(`Unknown popup overflow action: ${JSON.stringify(action)}`);
+  }
+  else throw Error(`Unknown popup overflow action: ${JSON.stringify(action)}`);
   await page.mouse.move(0, 0);
 }
 

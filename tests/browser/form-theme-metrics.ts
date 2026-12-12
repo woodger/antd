@@ -1,3 +1,4 @@
+// Measure themed labels, required markers and field layout together.
 export function snapshotFormTheme() {
   // Readers computed declarations of a node or a pseudo-element on a list of measured properties.
   function properties(node: Element, names: readonly string[], pseudo?: string) {

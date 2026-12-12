@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import type { MonthYearSample, MonthYearAction } from './date-picker-month-year-cases.mjs';
 import { readNativeMonthYear, readNativeMonthYearProducers }
@@ -6,16 +6,20 @@ import { readNativeMonthYear, readNativeMonthYearProducers }
 import { readNativeMonthYearPoint, type NativeMonthYearPoint }
   from './date-picker-month-year-assertions';
 
+// Read the live picker in its page context and validate the transferred observation.
 export async function readMonthYear(page: Page) {
   return readNativeMonthYearPoint(await page.evaluate(readNativeMonthYear));
 }
+// Read producer calls from the supplied cursor without reloading previous chunks.
 export const readMonthYearProducers = (page: Page, cursor: number) =>
   page.evaluate(readNativeMonthYearProducers, cursor);
+// Let pending frame and task callbacks run before the next picker observation.
 async function drainMonthYear(page: Page) {
   await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => {
     requestAnimationFrame(() => setTimeout(resolve, 25));
   })));
 }
+// Wait for consecutive identical picker observations within the bounded retry window.
 export async function settleMonthYear(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 70; attempt++) {
@@ -30,6 +34,7 @@ export async function settleMonthYear(page: Page) {
   }
   throw Error('Complete Native month/year observation did not settle');
 }
+// Establish the sample's viewport and page state before the first picker action.
 export async function openMonthYear(page: Page, sample: MonthYearSample) {
   await page.setViewportSize({ width: 1440, height: 1000 });
   const fixedTime = new Date('2024-06-10T08:23:45.678Z');
@@ -39,10 +44,12 @@ export async function openMonthYear(page: Page, sample: MonthYearSample) {
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(1200, 800);
 }
+// Mark the action index in the owner trace before driving the corresponding interaction.
 export async function actMonthYear(page: Page, action: MonthYearAction, index: number) {
   await page.evaluate(index => window.nativeMonthYear.setActionIndex(index), index);
   const before = await readMonthYear(page);
   const popup = page.locator('[data-picker-popup]:visible');
+  // Match the complete literal label, including regular expression characters.
   const exactText = (value: string) => new RegExp('^'
     + value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
   let target;
@@ -126,6 +133,7 @@ export async function actMonthYear(page: Page, action: MonthYearAction, index: n
   }
   return { index, action, before, actionEvidence, afterCall: await readMonthYear(page) };
 }
+// Collect observations around unmount so delayed callbacks remain visible to the test.
 export async function disposeMonthYear(page: Page, hooks?: {
   beforeUnmount?: (point: NativeMonthYearPoint) => void | Promise<void>;
   afterCleanup?: (point: NativeMonthYearPoint) => void | Promise<void>;

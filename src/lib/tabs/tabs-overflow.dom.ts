@@ -140,10 +140,14 @@ export function connectTabsOverflow(
     resize.observe(element);
   }
   const attributes = new view.MutationObserver(update);
-  attributes.observe(list.closest('[data-ant-tabs-root]')!, {
-    attributes: true,
-    attributeFilter: ['class', 'dir', 'style']
-  });
+  const root = list.closest('[data-ant-tabs-root]');
+  if (root) {
+    attributes.observe(root, {
+      attributes: true,
+      attributeFilter: ['class', 'dir', 'style']
+    });
+  }
+
   viewport.addEventListener('scroll', update, { passive: true });
 
   return () => {

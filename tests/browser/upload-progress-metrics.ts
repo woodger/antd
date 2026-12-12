@@ -1,3 +1,4 @@
+// Relate progress bar styling to the accessible name and reported value.
 export function snapshotUploadProgress() {
   const item = document.querySelector('[data-upload-progress-host] .ant-upload-list-item');
   const root = item?.querySelector('.ant-progress');
@@ -7,6 +8,7 @@ export function snapshotUploadProgress() {
   const rail = root.querySelector('.ant-progress-rail');
   const indicator = root.querySelector('.ant-progress-indicator');
   const icon = indicator?.querySelector('svg');
+  // Read only the progress declarations relevant to this slot.
   const read = (node: Element | null, keys: string[]) => node && Object.fromEntries(
     keys.map(key => [key, getComputedStyle(node).getPropertyValue(key)])
   );

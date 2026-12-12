@@ -1,5 +1,5 @@
 // Captures whether pending trigger actions observe the owner at their deadline.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';

@@ -1,3 +1,4 @@
+// Read circle paths and their computed strokes at the current progress.
 export function snapshotProgressCircle(prefix = 'ant-progress') {
   const root = document.querySelector('[data-progress-circle]')!
     .querySelector<HTMLElement>(`.${prefix}`)!;

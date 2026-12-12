@@ -1,5 +1,8 @@
+// Statistic separates integer and decimal output so the renderer can style them independently.
+
 import type { StatisticValue } from './statistic.types';
 
+// Apply grouping and precision to the numeric portions of the supplied value.
 export function formatStatisticValue(
   value: StatisticValue,
   precision?: number,

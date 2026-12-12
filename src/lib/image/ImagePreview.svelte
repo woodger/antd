@@ -202,7 +202,7 @@
       else if (event.key === 'Escape' && !focusTrap) {
         event.preventDefault();
         event.stopPropagation();
-        requestClose();
+        handleRequestClose();
       }
     }
     view.addEventListener('keydown', keydown);
@@ -235,7 +235,7 @@
     opener = undefined;
   }
 
-  function requestClose() {
+  function handleRequestClose() {
     if (open) container.notifyOwner(onClose);
   }
 
@@ -484,7 +484,7 @@
         cancelFrame();
         reset('reset');
       },
-      onClose: requestClose
+      onClose: handleRequestClose
     }
   });
   const computedImage = $derived.by(() => {
@@ -547,13 +547,13 @@
 {#snippet defaultImage()}
   <ImagePreviewPicture props={imageNode} {attachImage} />
 {/snippet}
-{#snippet actionButton(action: PreviewOperation, perform: () => void, disabled = false)}
+{#snippet actionButton(action: PreviewOperation, handleAction: () => void, disabled = false)}
   {@const glyph = artwork[action]}
   <button data-ant-image-preview-action type="button" aria-label={action} class={[
       `${previewPrefix}-actions-action`,
       `${previewPrefix}-actions-action-${action}`,
       disabled && `${previewPrefix}-actions-action-disabled`
-    ]} {disabled} onclick={perform}>
+    ]} {disabled} onclick={handleAction}>
     {#if glyph}{@render glyph()}{/if}
   </button>
 {/snippet}
@@ -602,7 +602,7 @@
       dir={context.direction} aria-label={image.alt || context.locale.image?.preview || 'Image preview'} aria-modal={focusTrap ? 'true' : undefined}
       style={dialogStyle} {...container.portalAttributes} oncancel={event => {
               event.preventDefault();
-              requestClose();
+              handleRequestClose();
             }}>
       <div class={[
           `${previewPrefix}-mask`,
@@ -612,7 +612,7 @@
         ]}
         style={inlineStyleText(styles?.mask) || undefined} role="presentation" onclick={() => {
             if (appearance.mask.closable)
-              requestClose();
+              handleRequestClose();
           }}></div>
       <div class={[`${previewPrefix}-body`, classNames?.body]} style={bodyStyle}>
         {#if typeof imageRender === 'function'}{@render imageRender(defaultImage, imageInfo)}
@@ -622,7 +622,7 @@
       {#if appearance.closeIcon !== false && appearance.closeIcon !== null}
         <button type="button" class={[`${previewPrefix}-close`, classNames?.close]}
           style={inlineStyleText(styles?.close) || undefined}
-          aria-label={context.locale.closeText} onclick={requestClose}>
+          aria-label={context.locale.closeText} onclick={handleRequestClose}>
           {#if appearance.closeIcon && appearance.closeIcon !== true}
             <RenderContent value={appearance.closeIcon} />
           {:else if artwork.close}

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { gzipSync } from 'node:zlib';
 import { test, expect } from '../test';
 import {

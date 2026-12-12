@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { DatePickerPresetSample } from './date-picker-presets-cases.mjs';
 import type {
   DatePickerPresetCallbackInvocation,
@@ -39,6 +39,7 @@ export type DatePickerPresetsRenderer = 'vite-hmr' | 'no-hmr';
 const counters = {
   measured: false, observers: null, mutations: null, frames: null, timers: null, ports: null
 };
+// Require an object before inspecting the recorded preset fields.
 function record(value: unknown): Dictionary {
   assert(value !== null && typeof value === 'object' && !Array.isArray(value));
   return value as Dictionary;
@@ -48,6 +49,7 @@ function array(value: unknown): unknown[] {
   assert(Array.isArray(value));
   return value;
 }
+// Find the requested property in the recorded object.
 function property(graph: unknown, key: string) {
   return array(rawRoot(graph).properties).map(record).find(row => row.key === key)?.value;
 }
@@ -55,12 +57,15 @@ function property(graph: unknown, key: string) {
 function attribute(node: Pick<DatePickerPresetNode, 'attributes'> | null, name: string) {
   return node?.attributes.find(([key]) => key === name)?.[1] ?? null;
 }
+// Check a complete class token without matching a longer class name.
 function hasClass(node: DatePickerPresetNode, name: string) {
   return attribute(node, 'class')?.split(' ').includes(name) ?? false;
 }
+// Track both directions of the identity mapping for a single preset run.
 export function createDatePickerPresetsIdentityProof(): DatePickerPresetsIdentityProof {
   return { sourceToNative: new Map(), nativeToSource: new Map() };
 }
+// Validate the date's serialized fields before checking aliases.
 function dateSnapshot(value: DatePickerPresetValue) {
   if (value.temporal === null) {
     assert(value.encoded === null || record(value.encoded).$ === 'undefined');
@@ -77,6 +82,7 @@ function dateSnapshot(value: DatePickerPresetValue) {
   assert.equal(value.temporal.fields.length, 7);
   assert.equal(rawRoot(value.raw).id, value.identity);
 }
+// Check the returned date value and its relationship to earlier returned objects.
 export function verifyDatePickerPresetsReturnedDate(
   native: DatePickerPresetValue,
   source: DatePickerPresetValue,
@@ -119,6 +125,7 @@ export function verifyDatePickerPresetsReturnedDate(
   proof.sourceToNative.set(source.identity, native.identity);
   proof.nativeToSource.set(native.identity, source.identity);
 }
+// Check the owner's recorded state independently of the physical picker.
 function validateNativeOwner(owner: DatePickerPresetOwner) {
   dateSnapshot(owner.value);
   assert.equal(owner.events.length, owner.rawEvents.length);
@@ -145,6 +152,7 @@ function validateNativeOwner(owner: DatePickerPresetOwner) {
     assert.equal(result.sameAsLazyReturns.at(-1), true);
   }
 }
+// Extract the arguments recorded for the current callback.
 function callbackArguments(call: DatePickerPresetCallbackInvocation, native: boolean) {
   const args = encodedArray(call.arguments);
   if (call.name === 'calendar') {
@@ -159,12 +167,14 @@ function callbackArguments(call: DatePickerPresetCallbackInvocation, native: boo
   }
   return args;
 }
+// Preserve callback arity and argument structure in comparisons.
 function callbackShape(owner: DatePickerPresetOwner, native: boolean) {
   return owner.callbackInvocations.filter(call => nonDOMCallbacks.has(call.name)).map(call => ({
     name: call.name, actionIndex: call.actionIndex, actualArgumentCount: call.actualArgumentCount,
     arguments: callbackArguments(call, native)
   }));
 }
+// Read the source input hook trace in invocation order.
 function sourceInputHooks(owner: Pick<DatePickerPresetOwner, 'callbackInvocations'>) {
   return owner.callbackInvocations.filter(call => ['focus', 'blur'].includes(call.name)).filter(call => {
     assert.equal(call.actualArgumentCount, 2);
@@ -182,6 +192,7 @@ function sourceInputHooks(owner: Pick<DatePickerPresetOwner, 'callbackInvocation
     return false;
   }).map(call => ({ name: call.name, actionIndex: call.actionIndex }));
 }
+// Extract the corresponding native input hook trace.
 function nativeInputHooks(owner: Pick<DatePickerPresetOwner, 'callbackInvocations'>) {
   return owner.callbackInvocations.filter(call => ['focus', 'blur'].includes(call.name)).map(call => {
     assert.equal(call.actualArgumentCount, 1);
@@ -189,6 +200,7 @@ function nativeInputHooks(owner: Pick<DatePickerPresetOwner, 'callbackInvocation
     return { name: call.name, actionIndex: call.actionIndex };
   });
 }
+// Match both owner states before comparing their rendered controls.
 function compareOwners(
   native: DatePickerPresetOwner,
   source: DatePickerPresetOwner,
@@ -245,6 +257,7 @@ function compareOwners(
   }
   if (compareFocus) assert.deepEqual(nativeInputHooks(native), sourceInputHooks(source));
 }
+// Locate the actual focused node independently of the model.
 function physicalFocus(point: DatePickerPresetPoint, prefix: string) {
   const node = point.activeElement;
   assert(node && node.connected);
@@ -261,6 +274,7 @@ function physicalFocus(point: DatePickerPresetPoint, prefix: string) {
   assert.notEqual(attribute(node, 'data-picker-outside'), null);
   return { kind: 'authored-outside', tag: 'BUTTON' };
 }
+// Collect the observable cells in their original order.
 function cells(point: DatePickerPresetPoint, prefix: string) {
   return point.cells.map(node => ({
     title: attribute(node, 'title'), selected: hasClass(node, prefix + '-cell-selected'),
@@ -271,6 +285,7 @@ function cells(point: DatePickerPresetPoint, prefix: string) {
     inView: hasClass(node, prefix + '-cell-in-view'), today: hasClass(node, prefix + '-cell-today')
   }));
 }
+// Associate a recorded node with its physical DOM observation.
 function physicalNode(native: DatePickerPresetNode, source: DatePickerPresetNode, label: string) {
   for (const key of ['css', 'box', 'metrics', 'styleAttribute', 'cssText', 'inlineProperties'] as const) {
     assert.deepEqual(native[key], source[key], label + '/' + key);
@@ -298,6 +313,7 @@ function presetScopeClass(
   return scopes[0];
 }
 
+// Compare actual mounted nodes and their ownership independently of callback data.
 export function verifyDatePickerPresetsPhysical(
   native: DatePickerPresetsPhysical,
   source: DatePickerPresetsPhysical,
@@ -364,6 +380,7 @@ export function verifyDatePickerPresetsPhysical(
     physicalNode(node, original, label + '/custom label' + index);
   }
 }
+// Check the order in which preset validation callbacks were observed.
 function validationOrder(
   owner: Pick<DatePickerPresetOwner, 'calls' | 'callbackInvocations'>,
   sample: DatePickerPresetSample
@@ -387,6 +404,7 @@ function validationOrder(
   }
   return results;
 }
+// Check the order of validation observations across preset evaluation.
 export function verifyDatePickerPresetsValidationOrder(
   native: Pick<DatePickerPresetOwner, 'calls' | 'callbackInvocations'>,
   source: Pick<DatePickerPresetOwner, 'calls' | 'callbackInvocations'>,
@@ -451,6 +469,7 @@ export function verifyDatePickerPresetsPoint(
   }
   assert.deepEqual(native.browserOwnedResourceCounters, counters);
 }
+// Check whether the previously retained node survived removal.
 function removed(value: Cleanup) {
   assert.equal(value.owner.alive, false);
   assert.deepEqual(value.refs, { control: true, root: true, owner: true });

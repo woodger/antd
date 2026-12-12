@@ -1,3 +1,4 @@
+// Read configured segment labels and the current selection.
 export function snapshotSegmentedConfig() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-segmented-config]')]
     .map(host => {
@@ -5,8 +6,10 @@ export function snapshotSegmentedConfig() {
       const item = root.querySelector('label')!;
       const label = item.querySelector('.ant-segmented-item-label')!;
       const icon = item.querySelector('.ant-segmented-item-icon')!;
+      // Collect class tokens for comparison independently of attribute order.
       const classes = (node: Element) => [...node.classList]
         .filter(name => name.startsWith('segcfg-') || name.startsWith('meta-'));
+      // Read configured segment styles at the element where they take effect.
       const style = (node: Element) => getComputedStyle(node);
 
       return [host.dataset.segmentedConfig, {

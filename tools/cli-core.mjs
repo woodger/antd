@@ -1,17 +1,18 @@
 // Defines tooling CLI arguments and routes validated input to commands. Help uses the same
 // definitions and can be printed without reading project files.
-import { createCommand, CliUsageError } from 'icore';
+import { CliUsageError, createCommand, createOutput, createTerminalApp } from 'icore';
 import { projectRoot } from './ant-design-common.mjs';
 import { runRegistry } from './ant-design-registry.mjs';
 import { runCss } from './ant-design-css.mjs';
 import { runCheck } from './cli-checks.mjs';
 
 const command = createCommand();
+// Command-local flags keep invalid operands subject to validation even with --help.
 const helpOption = { type: 'boolean', alias: 'h', syntax: 'flag' };
 const flag = { type: 'boolean', syntax: 'flag' };
 
-// Prints general help or the command subtree for a given prefix.
-function writeHelp(context, prefix = []) {
+// Builds general or section help from the same registry used for dispatch.
+function renderHelp(prefix = []) {
   const definitions = commands.definitions.filter(
     definition => prefix.every((part, index) => definition.path[index] === part)
   );
@@ -28,7 +29,7 @@ function writeHelp(context, prefix = []) {
     }
   }
   lines.push('', '  -h, --help                     Show command help', '');
-  context.stdout.write(lines.join('\n'));
+  return lines.join('\n');
 }
 
 // Registers help for a command section.
@@ -38,8 +39,8 @@ function sectionHelp(section, description) {
     options: { help: helpOption },
     metadata: { description },
     // Lists commands in the section from the shared CLI definitions.
-    handle({ context }) {
-      writeHelp(context, [section]);
+    handle() {
+      return renderHelp([section]);
     }
   });
 }
@@ -54,8 +55,7 @@ function registryCommand(action, description) {
     // Validates the required identifier before reading the registry.
     handle({ options, positionals, context }) {
       if (options.help) {
-        writeHelp(context, ['registry', action]);
-        return;
+        return renderHelp(['registry', action]);
       }
       if (action === 'show' && positionals.length !== 1) {
         throw new CliUsageError('registry show requires exactly one component identifier');
@@ -80,8 +80,7 @@ function checkCommand(path, kind, description) {
     // Forwards arguments after -- directly to the tool without parsing them again.
     handle({ options, positionals, context }) {
       if (options.help) {
-        writeHelp(context, path);
-        return;
+        return renderHelp(path);
       }
 
       return runCheck(kind, positionals, context);
@@ -95,8 +94,8 @@ const commands = command.registry([
     options: {},
     metadata: { description: 'Show all commands' },
     // Prints help for all commands from the shared registry.
-    handle({ context }) {
-      writeHelp(context);
+    handle() {
+      return renderHelp();
     }
   }),
   sectionHelp('registry', 'Show registry commands'),
@@ -126,8 +125,7 @@ const commands = command.registry([
     // Separates listing recipes from acting on the selected CSS recipe.
     handle({ options, provided, positionals, context }) {
       if (options.help) {
-        writeHelp(context, ['css']);
-        return;
+        return renderHelp(['css']);
       }
       if (options.list) {
         if (positionals.length
@@ -144,18 +142,21 @@ const commands = command.registry([
   })
 ]);
 
-// Runs the CLI with strict argument validation and replaceable input and output.
-export async function runCommands(
+// Bind each invocation to its own project and streams. icore supplies the exit code.
+export function runCommands(
   args,
-  {
-    root = projectRoot,
-    stdout = process.stdout,
-    stderr = process.stderr,
-    fetch = globalThis.fetch
-  } = {}
+  { root = projectRoot, stdout, stderr, fetch = globalThis.fetch } = {}
 ) {
-  const input = !args.length || args.length === 1 && ['--help', '-h'].includes(args[0])
-    ? ['help']
-    : args;
-  await commands.runFromArgs(input, { root, stdout, stderr, fetch }, { strict: true });
+  const output = createOutput({ stdout, stderr });
+  const app = createTerminalApp({
+    commands,
+    output,
+    // CSS previews and diagnostics share the terminal's ordered writers.
+    createContext() {
+      return { root, fetch, output };
+    }
+  });
+
+  const globalHelp = args.length === 0 || (args.length === 1 && ['--help', '-h'].includes(args[0]));
+  return app.run(globalHelp ? ['help'] : args);
 }

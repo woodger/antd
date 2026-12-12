@@ -1,5 +1,5 @@
 // Records focus, search, and callback order against the verified React TreeSelect bundle.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';

@@ -149,3 +149,128 @@ test('Upload stays unmounted when a pending preview resolves and starts fresh af
 
   await expect(image(page)).toHaveAttribute('src', /red/);
 });
+
+test('Upload keeps the file URL after a rejected preview and accepts a replacement', async ({ page }) => {
+  await button(page, 'Reject preview').click();
+  await button(page, 'Mount preview Upload').click();
+
+  await expect(page.getByLabel('Preview reactive counter')).toHaveText('1');
+  await settle(page);
+  await expect(image(page)).toHaveAttribute('src', /gray/);
+  await expect(page.locator('.ant-upload-list-item-done')).toBeVisible();
+
+  await button(page, 'Replace preview callback').click();
+
+  await expect(image(page)).toHaveAttribute('src', /red/);
+});
+
+test('Upload ignores a rejected preview from a row removed before remount', async ({ page }) => {
+  await page.getByLabel('Delay preview results').check();
+  await button(page, 'Mount preview Upload').click();
+  await expect(page.getByLabel('Pending preview results')).toHaveText('1');
+
+  await button(page, 'Unmount preview Upload').click();
+  await page.getByLabel('Delay preview results').uncheck();
+  await button(page, 'Mount preview Upload').click();
+  await expect(image(page)).toHaveAttribute('src', /red/);
+
+  await button(page, 'Reject oldest preview').click();
+  await settle(page);
+
+  await expect(page.getByLabel('Pending preview results')).toHaveText('0');
+  await expect(image(page)).toHaveAttribute('src', /red/);
+});
+
+const previewCases = [
+  { mode: 'missing context', type: 'png', urls: 0 },
+  { mode: 'aborted read', type: 'svg', urls: 0 },
+  { mode: 'aborted read', type: 'gif', urls: 0 },
+  { mode: 'failed encoding', type: 'png', urls: 1 },
+  { mode: 'successful encoding', type: 'png', urls: 1 }
+] as const;
+
+type PreviewCase = (typeof previewCases)[number];
+
+// Intercept only the stage under test. Keep real image decoding and URL ownership observable.
+function tracePreview(mode: PreviewCase['mode']) {
+  const trace = document.body.dataset;
+  const live = new Set<string>();
+  const create = URL.createObjectURL;
+  const revoke = URL.revokeObjectURL;
+  let created = 0;
+  let released = 0;
+  trace.created = '0';
+  trace.released = '0';
+
+  URL.createObjectURL = blob => {
+    const url = create(blob);
+    live.add(url);
+    created++;
+    trace.created = String(created);
+    return url;
+  };
+  URL.revokeObjectURL = url => {
+    if (!live.delete(url)) {
+      throw new Error('Unexpected preview URL release');
+    }
+    released++;
+    trace.released = String(released);
+    revoke(url);
+  };
+
+  if (mode === 'missing context') {
+    HTMLCanvasElement.prototype.getContext = () => {
+      trace.previewStage = mode;
+      return null;
+    };
+  }
+  else if (mode === 'aborted read') {
+    const read = FileReader.prototype.readAsDataURL;
+    FileReader.prototype.readAsDataURL = function (file) {
+      read.call(this, file);
+      this.abort();
+      trace.previewStage = mode;
+    };
+  }
+  else if (mode === 'failed encoding') {
+    HTMLCanvasElement.prototype.toDataURL = () => {
+      trace.previewStage = mode;
+      throw new Error('Preview encoding failed');
+    };
+  }
+}
+
+// The PNG reaches the encoder. The other two readers are aborted before decoding.
+function previewFile(type: PreviewCase['type']) {
+  const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aXasAAAAASUVORK5CYII=';
+  const buffer = type === 'png' ? Buffer.from(png, 'base64') : Buffer.from(type);
+  return {
+    name: 'preview.' + type,
+    mimeType: type === 'svg' ? 'image/svg+xml' : 'image/' + type,
+    buffer
+  };
+}
+
+for (const { mode, type, urls } of previewCases) {
+  test(`Upload releases ${type} preview resources after ${mode}`, async ({ page }) => {
+    const body = page.locator('body');
+    await page.getByLabel('Native preview file').setInputFiles(previewFile(type));
+    await page.evaluate(tracePreview, mode);
+
+    await button(page, 'Mount preview Upload').click();
+
+    if (mode === 'successful encoding') {
+      await expect(image(page)).toHaveAttribute('src', /^data:image\/png/);
+    }
+    else {
+      await expect(body).toHaveAttribute('data-preview-stage', mode);
+      await expect(image(page)).toHaveAttribute('src', /gray/);
+    }
+    await expect(body).toHaveAttribute('data-created', String(urls));
+    await expect(body).toHaveAttribute('data-released', String(urls));
+
+    await button(page, 'Unmount preview Upload').click();
+    await expect(page.locator('body > canvas')).toHaveCount(0);
+    await expect(body).toHaveAttribute('data-released', String(urls));
+  });
+}

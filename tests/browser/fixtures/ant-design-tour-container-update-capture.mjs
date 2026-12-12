@@ -1,5 +1,5 @@
 // Records the destinations of all three Tour layers and whether the panel retains its draft.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

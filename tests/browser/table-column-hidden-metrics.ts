@@ -1,5 +1,7 @@
+// Collect the remaining cells and spans after hidden columns are removed.
 export function snapshotTableColumnHidden() {
   const root = document.querySelector('#table-column-hidden-control')!;
+  // Keep each cell's observable structure in table order.
   const cell = (node: Element) => ({
     tagName: node.tagName,
     text: (node as HTMLElement).innerText.trim(),

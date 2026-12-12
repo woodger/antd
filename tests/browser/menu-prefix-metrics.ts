@@ -1,3 +1,4 @@
+// Inspect menu rows and popup classes after prefix substitution.
 export function snapshotMenuPrefix() {
   const host = document.querySelector('[data-menu-prefix-scope]')!;
   const root = host.querySelector<HTMLElement>('.fixture-menu-prefix')!;
@@ -18,6 +19,7 @@ export function snapshotMenuPrefix() {
     'background-color', 'border-radius'];
   // He chooses a part of the complete CSS class of the current prefix, regardless of the neighboring classes.
   const part = (host: Element, suffix: string) => host.querySelector(`[class~="${prefix}${suffix}"]`);
+  // Read a menu item's text and class state in rendered order.
   const row = (node: Element | null) => css(node, [...font, ...box, 'height', 'margin', 'cursor']);
   const nested = root.querySelector<HTMLElement>(`:scope > .sample-parent > [class~="${prefix}-sub"]`);
 

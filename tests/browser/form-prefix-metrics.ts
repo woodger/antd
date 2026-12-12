@@ -1,3 +1,4 @@
+// Measure the form, labels and controls after replacing their prefix.
 export function snapshotFormPrefix() {
   // Readers computed declarations of a node or a pseudo-element on a list of measured properties.
   const style = (node: Element, properties: string[], pseudo?: string) => {

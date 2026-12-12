@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { drainSelectSurface } from './select-surface-driver';
 import { readSelectSurface } from './select-surface-metrics';
@@ -22,6 +22,7 @@ export interface NativeInputWidthOwnPoint {
   owner: NativeInputWidthOwnOwner;
   bindings: { root: boolean; editor: boolean; methods: boolean; methodNativeElement: boolean };
 }
+// Read input width and its ownership from the active editor.
 export async function readNativeInputWidthOwn(page: Page): Promise<NativeInputWidthOwnPoint> {
   const dom = await page.evaluate(readSelectSurface), nodes = await page.evaluate(readSelectSurfaceOmission);
   const width = await page.evaluate(readInputWidthOwn), topology = await page.evaluate(readNativeSurfaceTopology);
@@ -37,6 +38,7 @@ export async function readNativeInputWidthOwn(page: Page): Promise<NativeInputWi
   });
   return { dom, nodes, width, topology, owner, bindings };
 }
+// Wait until repeated input width readings agree.
 export async function settleNativeInputWidthOwn(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -50,6 +52,7 @@ export async function settleNativeInputWidthOwn(page: Page) {
   }
   throw Error('Native input width owner, CSSOM, complete callbacks and actual DOM did not settle');
 }
+// Verify the measured width alongside the caller's own style settings.
 export function verifyNativeInputWidthOwn(
   actual: NativeInputWidthOwnPoint,
   source: SelectSurfaceInputWidthOwnPoint,
@@ -57,6 +60,7 @@ export function verifyNativeInputWidthOwn(
   label: string
 ) {
   const failures: string[] = [];
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, action: () => void) => {
     try { action(); }
     catch (error) { failures.push(`${label}/${name}: ${String(error)}`); }

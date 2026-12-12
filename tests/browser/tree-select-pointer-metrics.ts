@@ -1,3 +1,4 @@
+// Distinguish actual input focus from visual focus after a pointer action.
 export function readTreeSelectPointer() {
   const host = document.querySelector<HTMLElement>('[data-pointer-control]')!;
   const root = host.querySelector<HTMLElement>('.ant-select')!;

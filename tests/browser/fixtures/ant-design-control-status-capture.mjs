@@ -1,5 +1,5 @@
 // Records direct and inherited status classes in the published Ant Design controls.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { directControlStatusClasses } from '../form-status-metrics.ts';

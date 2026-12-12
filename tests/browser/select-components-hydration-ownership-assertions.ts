@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
 import { decodeSelectSurface } from './select-surface-receipts';
 import { verifySelectSurfaceEventGraph } from './select-surface-assertions';
@@ -20,11 +20,13 @@ interface GraphNode { id: number; ownProperties: Array<Record<string, unknown>>;
   value?: unknown
 }> }
 interface Graph { root: { ref: number }; objects: GraphNode[] }
+// Resolve a field inside the serialized hydration state.
 const encodedField = (value: Encoded, key: string) => {
   const field = value.properties.find(field => field.key === key);
   assert(field);
   return field;
 };
+// Locate a referenced node in the recorded object graph.
 const graphNode = (graph: Graph, value: unknown) => {
   assert(value && typeof value === 'object' && 'ref' in value);
   const node = graph.objects.find(node => node.id === value.ref);
@@ -117,6 +119,7 @@ export function verifyOwnershipCallbacks(
     verifySelectSurfaceEventGraph(nativeRaw, graph, label + '/raw/' + index);
   }
 }
+// Compare the exact commit tuple rather than only its final value.
 function exactCommitTuple(
   actual: HydrationOwnershipNode,
   source: HydrationOwnershipNode,
@@ -150,6 +153,7 @@ function exactCommitTuple(
   return true;
 }
 
+// Compare hydrated owners and their DOM nodes with the captured source point.
 export function verifyHydrationOwnershipPoint(
   actual: HydrationOwnershipPoint,
   source: HydrationOwnershipPoint,
@@ -158,6 +162,7 @@ export function verifyHydrationOwnershipPoint(
   boundaries?: Set<string>
 ) {
   const failures: string[] = [];
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, work: () => void) => {
     try {
     work();
@@ -291,6 +296,7 @@ export function verifyHydrationOwnershipPoint(
     });
     check(key + '/first-authored-ref', () => {
       type Row = { event: string; observation: HydrationOwnershipNode | null };
+      // Locate the first relevant observation of the registered control.
       const first = (point: typeof a) => (point.ownerState?.lifecycle as Row[] | undefined)?.find(row => row.event === 'attach')?.observation;
       const current = first(a), original = first(b);
       assert.equal(Boolean(current), Boolean(original));

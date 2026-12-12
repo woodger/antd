@@ -174,12 +174,14 @@ export function listyScrollStep(
   );
 }
 
+// Size the thumb in proportion to the visible portion of the list.
 export function listyScrollbar(size: number, range: number, offset: number) {
   const thumb = Math.floor(Math.max(size / range * size, 20));
   const top = offset === 0 || range === 0 ? 0 : offset / (range - size) * (size - thumb);
   return { thumb, top };
 }
 
+// Map thumb travel to a bounded scroll offset, including a stationary thumb.
 export function listyScrollbarOffset(
   thumbTop: number,
   thumbSize: number,

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';
@@ -91,8 +91,14 @@ async function mount(page) {
         h('output', { id: 'tour-renderer-arguments' }, JSON.stringify(argumentsSnapshot)),
         h(antd.ConfigProvider, { theme }, h(antd.Tour, {
           rootClassName: 'renderer-tour', open, current, mask: false, steps, indicatorsRender, actionsRender,
-          onChange: step => { setCurrent(step); record('change', step); },
-          onClose: step => { setOpen(false); record('close', step); },
+          onChange: step => {
+            setCurrent(step);
+            record('change', step);
+          },
+          onClose: step => {
+            setOpen(false);
+            record('close', step);
+          },
           onFinish: () => record('finish')
         })));
     }

@@ -1,3 +1,4 @@
+// Inspect the prefixed tab list, navigation wrapper and tab labels.
 export function snapshotTabsPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

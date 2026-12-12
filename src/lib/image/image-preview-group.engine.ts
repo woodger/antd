@@ -1,3 +1,5 @@
+// Preview groups resolve gallery membership separately from the open dialog and its gesture state.
+
 import type { ImageElementData } from './image.types';
 import type { ImageGroupEntry } from './image-group-context';
 import type { ImagePreviewGroupItem } from './image-preview-group.types';
@@ -18,6 +20,7 @@ export interface ImagePreviewEntry {
   id?: string;
   data: ImageElementData;
 }
+// Use the explicit gallery when supplied, otherwise collect registered images.
 export function getImagePreviewItems(
   items: readonly ImagePreviewGroupItem[] | undefined,
   registered: ReadonlyMap<string, ImageGroupEntry>
@@ -38,6 +41,7 @@ export function getImagePreviewItems(
     ([id, item]) => item.canPreview ? [{ id, data: { ...item.data } }] : []
   );
 }
+// Match explicit items by source and registered items by ID, falling back to the first slide.
 export function getImagePreviewIndex(
   items: readonly ImagePreviewEntry[],
   id: string,

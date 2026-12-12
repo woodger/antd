@@ -1,4 +1,6 @@
+// Compare control accessibility state, status colors and validation messages.
 export function formStatusMetrics() {
+  // Capture the field state for one named example.
   function capture(kind: string) {
     const item = document.querySelector(`.capture-${kind}`)!;
     const input = item.querySelector('input')!;

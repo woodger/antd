@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { test, expect } from '../test';
 import { readSelectSurface } from '../select-surface-metrics';
 import { readAutocompleteLabelTitle } from '../autocomplete-render-label-title-metrics.mjs';

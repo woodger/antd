@@ -21,6 +21,16 @@
   }
 </script>
 
+<style>
+  .probe-anchor {
+    margin: 100px;
+  }
+  .probe-content {
+    background: white;
+    padding: 12px;
+  }
+</style>
+
 <ConfigProvider {theme}>
   <button id="dropdown-action-update" type="button" onclick={() => { updated = true; }}>Update</button>
   <button id="dropdown-action-remove" type="button" onclick={() => { mounted = false; }}>Remove</button>
@@ -39,13 +49,3 @@
   {/if}
   <output id="dropdown-action-events" hidden>{JSON.stringify(events)}</output>
 </ConfigProvider>
-
-<style>
-  .probe-anchor {
-    margin: 100px;
-  }
-  .probe-content {
-    background: white;
-    padding: 12px;
-  }
-</style>

@@ -1,3 +1,4 @@
+// Inspect retained popover content across visibility changes.
 export function snapshotPopoverLifecycle(mode: string) {
   const popup = document.querySelector<HTMLElement>('[data-ant-popover]')!;
   const container = popup.querySelector<HTMLElement>('[data-ant-popover-container]')!;
@@ -5,6 +6,7 @@ export function snapshotPopoverLifecycle(mode: string) {
     ? '.ant-popconfirm-description' : '.ant-popover-content');
   const heading = popup.querySelector<HTMLElement>(mode === 'popconfirm'
     ? '.ant-popconfirm-title' : '.ant-popover-title');
+  // Preserve the content of each field across popover visibility changes.
   const fields = (node: HTMLElement | null) => node ? {
     text: node.textContent,
     color: node.style.color,

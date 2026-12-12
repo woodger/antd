@@ -1,3 +1,4 @@
+// Compare the editor and suggestion surface under the configured prefix.
 export function snapshotMentionsPrefix() {
   // page.evaluate transfers only this function to the browser; the helper must remain inside.
   /** Compares CSS control and popup, not tied to React/Svelte DOM-inch. */

@@ -1,10 +1,11 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { verifySelectComponentsResponsiveSSRLayout } from './select-components-responsive-ssr-assertions';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
 import { verifySelectComponentsAttributes, type ComponentsObservation } from './select-components-assertions';
 import { verifyResponsiveTagPrefixSSRState, verifyResponsiveTagPrefixTagCalls } from './select-components-responsive-tag-prefix-assertions';
 import type { SelectCustomTagPrefixOwner } from './select-components-responsive-tag-prefix-metrics.mjs';
 import type { ResponsiveTagPrefixSSRSerialization } from './select-components-responsive-tag-prefix-reference';
+// Match server-rendered tags and prefix content against the recorded sample.
 export function verifyResponsiveTagPrefixSSR(
   body: string,
   actual: SelectCustomTagPrefixOwner,

@@ -44,13 +44,23 @@ async function moveFocus(page: Page, editor: Locator, action: string) {
   switch (action) {
     case 'mount': return;
     case 'focus':
-    case 'return': await editor.focus(); return;
+    case 'return':
+      await editor.focus();
+      return;
     case 'outside':
-    case 'again-outside': await page.locator('#outside').focus(); return;
+    case 'again-outside':
+      await page.locator('#outside').focus();
+      return;
     case 'popup':
-    case 'again-popup': await page.locator('#popup-focus').focus(); return;
-    case 'clear': await page.locator('.ant-select-clear').focus(); return;
-    case 'replace': await page.locator('#replace-owner-editor').dispatchEvent('click'); return;
+    case 'again-popup':
+      await page.locator('#popup-focus').focus();
+      return;
+    case 'clear':
+      await page.locator('.ant-select-clear').focus();
+      return;
+    case 'replace':
+      await page.locator('#replace-owner-editor').dispatchEvent('click');
+      return;
     default: throw new Error('Unknown editor focus action ' + action);
   }
 }

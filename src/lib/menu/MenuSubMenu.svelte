@@ -12,7 +12,7 @@
   import {
     connectPopup, isPopupFocusWithin, watchPopupMouseLeave, type PopupConnection
   } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { getPopupEventPoint, type PopupPoint } from '../popup/popup-geometry.dom';
   import { getPopupPlacement, type PopupSourceAlign } from '../popup/popup-position.engine';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
@@ -430,12 +430,12 @@
     }
   }
 
-  function branchEnter(event: MouseEvent) {
+  function handleBranchEnter(event: MouseEvent) {
     if (!blocked) context.activate(entry.key);
     notifyBranchHover(event, true);
   }
 
-  function branchLeave(event: MouseEvent) {
+  function handleBranchLeave(event: MouseEvent) {
     if (context.active === entry.key) context.activate(null);
     notifyBranchHover(event, false);
   }
@@ -463,7 +463,7 @@
     }
   }
 
-  function titleClick(event: MouseEvent) {
+  function handleTitleClick(event: MouseEvent) {
     if (context.locked) return;
 
     cancel();
@@ -471,7 +471,7 @@
   }
 
   /** Requests the toggle before the tap delivers its native title click. */
-  function titleTouch(event: TouchEvent) {
+  function handleTitleTouch(event: TouchEvent) {
     if (context.mode === 'inline' || context.trigger !== 'hover' || blocked || context.locked
       || !ownerVisible || event.defaultPrevented || title?.closest('[inert]')) {
       return;
@@ -741,7 +741,7 @@
   style={inlineStyleText(item.style) || undefined}
   onpointerenter={event => pointerHover(event, true)}
   onpointerleave={event => pointerHover(event, false)}
-  onmouseenter={branchEnter} onmouseleave={branchLeave}>
+  onmouseenter={handleBranchEnter} onmouseleave={handleBranchLeave}>
   <button data-ant-menu-submenu-title type="button" disabled={blocked} bind:this={title}
     {@attach node => inactive || overflowHidden || context.locked
       ? undefined : context.register(entry.key, node)}
@@ -767,7 +767,7 @@
         context.mode === 'inline' && `padding-${context.direction === 'rtl'
           ? 'right' : 'left'}:${entry.level * context.inlineIndent}px`
       ].filter(Boolean).join(';') || undefined}
-    ontouchstart={titleTouch} onclick={titleClick} onkeydown={event => {
+    ontouchstart={handleTitleTouch} onclick={handleTitleClick} onkeydown={event => {
       if (event.key === ' ')
         event.preventDefault();
     }}
@@ -822,7 +822,7 @@
         data-menu-popup-path={popupPath} id={popupRender && !context.exiting ? surfaceId : undefined}
         data-ant-menu-motion={context.rootPrefixCls}
         {...popupPortalAttributes} bind:this={popup} role="presentation" popover="manual"
-        onclick={notifyPopupClick}
+        onclick={handlePopupClick}
         hidden={!popupPresented || !shown}
         inert={popupLeaving || context.locked || undefined}
         aria-hidden={popupLeaving || context.locked || undefined}

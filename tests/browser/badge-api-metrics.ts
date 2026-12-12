@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 
+// Measure badge offsets and dimensions relative to their displayed content.
 export async function snapshotBadgeApi(page: Page, includeText = false, prefixDetails = false) {
   const ref = await page.getByLabel('Badge API ref', { exact: true }).textContent();
   return page.locator('#badge-api-surface').evaluate((host, { ref, includeText, prefixDetails }) => {
@@ -13,6 +14,7 @@ export async function snapshotBadgeApi(page: Page, includeText = false, prefixDe
     ) ?? children.find(node => node.classList.contains(`${prefix}-status-dot`)) ?? null;
     const text = children.find(node => node.classList.contains(`${prefix}-status-text`)) ?? null;
     const base = root.getBoundingClientRect();
+    // Record badge placement relative to the measured element.
     const metric = (node: HTMLElement | null) => {
       if (!node) {
         return null;

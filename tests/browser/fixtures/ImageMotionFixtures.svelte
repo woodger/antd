@@ -62,6 +62,32 @@
   }
 </script>
 
+<style>
+  :global(.photo-motion-appear-active),
+  :global(.photo-motion-enter-active) {
+    animation: photo-show .32s linear both;
+  }
+  :global(.photo-motion-leave-active) {
+    animation: photo-hide .32s linear both;
+  }
+  @keyframes -global-photo-show {
+    from {
+      opacity: .2;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes -global-photo-hide {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: .2;
+    }
+  }
+</style>
+
 <section id="image-motion-fixture">
   <label>Preview motion case
     <select value={name} onchange={event => choose(event.currentTarget.value)}>
@@ -97,29 +123,3 @@
     </ConfigProvider>
   {/key}{/if}
 </section>
-
-<style>
-  :global(.photo-motion-appear-active),
-  :global(.photo-motion-enter-active) {
-    animation: photo-show .32s linear both;
-  }
-  :global(.photo-motion-leave-active) {
-    animation: photo-hide .32s linear both;
-  }
-  @keyframes -global-photo-show {
-    from {
-      opacity: .2;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes -global-photo-hide {
-    from {
-      opacity: 1;
-    }
-    to {
-      opacity: .2;
-    }
-  }
-</style>

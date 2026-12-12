@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
@@ -164,6 +164,8 @@ function readMetadata() {
   assert.deepEqual(portable.witnesses.source, { file: sourceBase + 'source-witnesses.json',
     ...protocol.inputPins[sourceBase + 'source-witnesses.json'] });
   readPinned(portable.witnesses.fixture, portable.witnesses.source);
+  // The shared reader is a source artifact. Even splitting adjacent statements
+  // would invalidate the byte count and digest of the original capture.
   for (const copy of portable.sharedCopies) {
     assert.equal(copy.transformation,
       'byte-exact complete Source module; no import or function-body rewrites');
