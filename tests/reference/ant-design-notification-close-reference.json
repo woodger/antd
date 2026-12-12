@@ -40,6 +40,20 @@
       "focused": true
     },
     {
+      "text": "Provider",
+      "attributes": {
+        "aria-label": "Fermer"
+      },
+      "focused": true
+    },
+    {
+      "text": "Provider",
+      "attributes": {
+        "aria-label": "Schließen"
+      },
+      "focused": true
+    },
+    {
       "text": "Dismiss",
       "attributes": {
         "aria-label": "Dismiss export",
@@ -55,6 +69,22 @@
       "attributes": {
         "aria-label": "Dismiss confirmation",
         "aria-keyshortcuts": "Enter"
+      },
+      "focused": true
+    }
+  ],
+  "beforeReopen": [
+    {
+      "text": "Provider",
+      "attributes": {
+        "aria-label": "Close"
+      },
+      "focused": true
+    },
+    {
+      "text": "Provider",
+      "attributes": {
+        "aria-label": "Fermer"
       },
       "focused": true
     }

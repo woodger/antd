@@ -88,6 +88,50 @@
             "name": "Close",
             "description": ""
           }
+        },
+        {
+          "attributes": {
+            "role": "button",
+            "aria-label": "Fermer"
+          },
+          "control": {
+            "role": "button",
+            "name": "Fermer",
+            "description": ""
+          }
+        },
+        {
+          "attributes": {
+            "role": "button",
+            "aria-label": "Dismiss draft"
+          },
+          "control": {
+            "role": "button",
+            "name": "Dismiss draft",
+            "description": ""
+          }
+        },
+        {
+          "attributes": {
+            "role": "button",
+            "aria-label": "Schließen"
+          },
+          "control": {
+            "role": "button",
+            "name": "Schließen",
+            "description": ""
+          }
+        },
+        {
+          "attributes": {
+            "role": "button",
+            "aria-label": "Close"
+          },
+          "control": {
+            "role": "button",
+            "name": "Close",
+            "description": ""
+          }
         }
       ]
     },
@@ -146,6 +190,46 @@
             "name": "Close",
             "description": ""
           }
+        },
+        {
+          "attributes": {
+            "aria-label": "Fermer"
+          },
+          "control": {
+            "role": "button",
+            "name": "Fermer",
+            "description": ""
+          }
+        },
+        {
+          "attributes": {
+            "aria-label": "Dismiss draft"
+          },
+          "control": {
+            "role": "button",
+            "name": "Dismiss draft",
+            "description": ""
+          }
+        },
+        {
+          "attributes": {
+            "aria-label": "Schließen"
+          },
+          "control": {
+            "role": "button",
+            "name": "Schließen",
+            "description": ""
+          }
+        },
+        {
+          "attributes": {
+            "aria-label": "Close"
+          },
+          "control": {
+            "role": "button",
+            "name": "Close",
+            "description": ""
+          }
         }
       ]
     },
@@ -193,6 +277,46 @@
             "role": "button",
             "name": "Dismiss",
             "description": "Shared hint"
+          }
+        },
+        {
+          "attributes": {
+            "aria-label": "Close"
+          },
+          "control": {
+            "role": "button",
+            "name": "Close",
+            "description": ""
+          }
+        },
+        {
+          "attributes": {
+            "aria-label": "Fermer"
+          },
+          "control": {
+            "role": "button",
+            "name": "Fermer",
+            "description": ""
+          }
+        },
+        {
+          "attributes": {
+            "aria-label": "Dismiss draft"
+          },
+          "control": {
+            "role": "button",
+            "name": "Dismiss draft",
+            "description": ""
+          }
+        },
+        {
+          "attributes": {
+            "aria-label": "Schließen"
+          },
+          "control": {
+            "role": "button",
+            "name": "Schließen",
+            "description": ""
           }
         },
         {

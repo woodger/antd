@@ -1,6 +1,8 @@
 // Each step updates one open notice. The close control must drop the preceding step's attributes.
 export const notificationCloseCases = [
   { title: 'Inherited', closable: null },
+  { title: 'First translation', closable: null, locale: { global: { close: 'Fermer' } } },
+  { title: 'Second translation', closable: null, locale: { global: { close: 'Schließen' } } },
   {
     title: 'Export ready',
     closable: {

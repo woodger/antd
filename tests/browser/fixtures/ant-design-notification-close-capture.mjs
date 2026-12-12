@@ -41,17 +41,25 @@ async function capture(browser, scripts) {
       }
 
       const root = ReactDOM.createRoot(document.querySelector('main'));
-      ReactDOM.flushSync(() => root.render(h(antd.ConfigProvider, {
+      // The holder must survive locale updates between calls to open.
+      window.changeLocale = locale => ReactDOM.flushSync(() => root.render(h(antd.ConfigProvider, {
+        locale,
         theme: { token: { motion: false } },
         notification: { closeIcon: 'Provider' }
       }, h(Notices))));
+      window.changeLocale({});
       return antd.version;
     });
     assert.equal(mountedVersion, version);
 
     const close = page.locator('.ant-notification-notice-close');
     const frames = [];
+    const beforeReopen = [];
     for (const sample of notificationCloseCases) {
+      if (sample.locale) {
+        await page.evaluate(locale => window.changeLocale(locale), sample.locale);
+        beforeReopen.push(await close.evaluate(readNotificationClose));
+      }
       await page.evaluate(item => window.openNotice(item), sample);
       await page.getByText(sample.title, { exact: true }).waitFor();
       if (!frames.length) await close.focus();
@@ -76,7 +84,7 @@ async function capture(browser, scripts) {
     }
 
     assert.deepEqual(errors, []);
-    return { frames, events, observations };
+    return { frames, beforeReopen, events, observations };
   }
   finally {
     await page.close();

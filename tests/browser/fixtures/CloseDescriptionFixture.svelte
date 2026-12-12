@@ -12,14 +12,16 @@
   <button type="button" id="advance-close" onclick={() => index += 1}
     disabled={index === closeDescriptionCases.length - 1}>Next</button>
   <span id="close-hint">Shared hint</span>
-  <ConfigProvider locale={enUS} {theme}
-    tag={frame.provider} modal={frame.provider} drawer={frame.provider}>
-    {#if component === 'Modal'}
-      <Modal open title="Modal" closable={frame.closable}>Draft</Modal>
-    {:else if component === 'Drawer'}
-      <Drawer open title="Drawer" closable={frame.closable}>Draft</Drawer>
-    {:else}
-      <Tag closable={frame.closable}>Draft</Tag>
-    {/if}
+  <ConfigProvider locale={enUS} {theme}>
+    <ConfigProvider locale={'locale' in frame ? frame.locale : undefined}
+      tag={frame.provider} modal={frame.provider} drawer={frame.provider}>
+      {#if component === 'Modal'}
+        <Modal open title="Modal" closable={frame.closable}>Draft</Modal>
+      {:else if component === 'Drawer'}
+        <Drawer open title="Drawer" closable={frame.closable}>Draft</Drawer>
+      {:else}
+        <Tag closable={frame.closable}>Draft</Tag>
+      {/if}
+    </ConfigProvider>
   </ConfigProvider>
 </section>

@@ -2,7 +2,7 @@
   import { onMount, tick, untrack } from 'svelte';
   import {
     App, ConfigProvider, NotificationHolder, createNotification, enUS,
-    type AppInstance, type NotificationOptions, type NotificationSemanticName,
+    type AppInstance, type Locale, type NotificationOptions, type NotificationSemanticName,
     type NotificationSemanticProps
   } from '@woodger/antd';
   import AppConsumer from './AppConsumer.svelte';
@@ -13,6 +13,7 @@
   const kind = untrack(() => scenario);
   const motionless = { token: { motion: false } };
   let target = $state('target-one');
+  let closeLocale = $state<Partial<Locale>>();
   let firstTarget = $derived(target === 'target-one');
   const slots: readonly NotificationSemanticName[] = [
     'list', 'listContent', 'root', 'wrapper', 'icon', 'section', 'title',
@@ -23,7 +24,7 @@
     top: kind === 'portal' ? 43 : undefined,
     bottom: kind === 'portal' ? 0 : undefined,
     prefixCls: kind === 'portal' ? 'portal-notification' : undefined,
-    getContainer: kind === 'portal' ? readTarget : undefined,
+    getContainer: kind === 'portal' || kind === 'queued-locale' ? readTarget : undefined,
     maxCount: kind === 'placement' ? 2 : undefined,
     showProgress: kind === 'progress' ? true : undefined,
     stack: kind === 'stack-disabled' ? false : undefined,
@@ -40,8 +41,17 @@
     move: () => { target = 'target-two'; }
   };
   window.notificationProbe = probe;
+  if (kind === 'queued-locale') {
+    api.open({ title: 'Queued' });
+    probe.move = async () => {
+      closeLocale = { global: { close: 'Fermer' } };
+      target = 'target-two';
+      await tick();
+      api.open({ title: 'New' });
+    };
+  }
   onMount(() => {
-    if (kind !== 'app') launch();
+    if (kind !== 'app' && kind !== 'queued-locale') launch();
   });
 
   /** Measures the arity of both ways to get a real DOM container. */
@@ -104,6 +114,10 @@
     }
     else if (kind === 'close-attributes') {
       let index = 0;
+      probe.changeLocale = async locale => {
+        closeLocale = locale;
+        await tick();
+      };
       probe.move = () => {
         const { title, closable } = notificationCloseCases[index++];
         api.open({
@@ -171,7 +185,7 @@
     </App>
   </ConfigProvider>
 {:else}
-  <ConfigProvider theme={motionless} locale={enUS} notification={provider}>
+  <ConfigProvider theme={motionless} locale={closeLocale ?? enUS} notification={provider}>
     <NotificationHolder notification={api} rtl={kind === 'portal' ? firstTarget : undefined} />
   </ConfigProvider>
 {/if}

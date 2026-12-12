@@ -17,6 +17,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Honor `locale.global.close` in partial ConfigProvider locales. Open notifications
+  keep their close label until the next update with the same key.
 - Forward an item's `role` to the default Breadcrumb link or text element.
 - Describe sortable Table headers with the provider's `global.sortable` translation.
   Restore the `aria-sort` supplied by `onHeaderCell` when sorting clears.

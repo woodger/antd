@@ -102,7 +102,8 @@ Inside this object, `closeIcon=null` hides the control and booleans
 leave its graphic empty. `undefined` preserves the context field.
 Tag uses `Tag.disabled` and ignores the close object’s `disabled` and
 `afterClose`. `closeLabel` takes precedence over
-`closable['aria-label']`, followed by `locale.closeText`.
+`closable['aria-label']`, followed by the
+[provider's close label](../themes.md#interface-language).
 
 By default, the button references the tag content to distinguish controls
 with the same “Close” label. Set `closable['aria-description']` to describe

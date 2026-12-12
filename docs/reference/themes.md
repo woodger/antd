@@ -105,5 +105,12 @@ strings stay in English.
 </ConfigProvider>
 ```
 
+Use `locale={{ global: { close: 'Dismiss' } }}` to name close buttons in Tag,
+Modal, Drawer, Notification, Alert, and Image preview. The nearest provider
+that supplies either `closeText` or `global.close` sets the default. If it
+supplies both, the Svelte `closeText` setting wins. An explicit button label
+takes precedence. [Notification](components/notification.md) reads the
+default when you open or update a notice.
+
 Set shared form error messages through `validateMessages` and the message for
 an individual rule through `message`. [Message templates](forms.md#message-templates)

@@ -6,9 +6,9 @@ import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design
 import { closeDescriptionCases } from './close-description-cases.ts';
 
 /** Keeps the React root alive across updates to observe attribute removal on the same control. */
-function renderFrame({ component, provider, closable }) {
+function renderFrame({ component, provider, closable, locale = {} }) {
   const h = React.createElement;
-  const config = { [component.toLowerCase()]: provider, theme: { token: { motion: false } } };
+  const config = { [component.toLowerCase()]: provider, locale, theme: { token: { motion: false } } };
   const props = component === 'Tag' ? { closable } : { closable, open: true, title: component };
   window.root ??= ReactDOM.createRoot(document.querySelector('main'));
   ReactDOM.flushSync(() => window.root.render(h(antd.ConfigProvider, config,

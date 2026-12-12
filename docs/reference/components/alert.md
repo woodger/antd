@@ -38,7 +38,7 @@ Snippet. Use `description` or `action` for interactive controls. Keep
 the Alert open and do not call close callbacks.
 
 Without `ConfigProvider.alert`, closing is disabled by default. `true`
-adds a `type=button` button named using `ConfigProvider.locale.closeText`.
+adds a `type=button` button with the [provider's close label](../themes.md#interface-language).
 An object also supports `disabled`, `closeIcon` as a string or Snippet,
 `aria-label`, `aria-labelledby`, `aria-describedby`,
 `onClose(MouseEvent)`, and `afterClose()`. Custom `closeIcon` text is

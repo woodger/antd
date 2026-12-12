@@ -81,7 +81,7 @@
 {#snippet providerClose()}<span>Provider close</span>{/snippet}
 
 <section id="image-semantics-fixture">
-  <ConfigProvider image={config}>
+  <ConfigProvider image={config} locale={updated ? { global: { close: 'Fermer' } } : undefined}>
     <section id="single">
       <Image src={photo} alt="Single" class="single-base" style="--rank:single-base"
         preview={singlePreview}

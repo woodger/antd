@@ -76,7 +76,12 @@ control and `closable: false` removes it. An object accepts `disabled`,
 For example, use `closable: { 'aria-controls': 'report' }` to identify
 the region it controls. Use `aria-description` for the action description
 and `aria-braillelabel` for its Braille label. The button's `aria-label` defaults to
-`locale.closeText`. Updating a notice with the same key and placement
+the [provider's close label](../themes.md#interface-language). Existing notices
+keep that label when the language or portal container changes. Each `open`
+reads the current label, including when you reuse a key. Notices queued
+before the holder mounts use its initial label.
+
+Updating a notice with the same key and placement
 replaces the button's attributes and callbacks. If the button stays
 visible and enabled, it retains keyboard focus.
 [React measurements](../../../tests/reference/ant-design-notification-close-reference.json)

@@ -170,13 +170,32 @@ for (const sample of reference.cases) {
   });
 }
 
+test('keeps a pre-mounted notice label when the portal moves', async ({ page }) => {
+  await page.goto('/notification-api.html?kind=queued-locale');
+  const first = page.locator('#target-one');
+  await expect(first.getByRole('button', { name: 'Close' })).toBeVisible();
+
+  await page.evaluate(() => window.notificationProbe.move?.());
+
+  const second = page.locator('#target-two');
+  const queued = second.getByRole('alert', { name: 'Queued' });
+  const added = second.getByRole('alert', { name: 'New' });
+  await expect(queued.getByRole('button')).toHaveAccessibleName('Close');
+  await expect(added.getByRole('button')).toHaveAccessibleName('Fermer');
+});
+
 test('updates a focused Notification close button and calls only the latest handlers', async ({ page }) => {
   await page.goto('/notification-api.html?kind=close-attributes');
   const close = page.locator('[data-ant-notification-notice-close]');
   await close.focus();
   const original = await close.elementHandle();
 
+  const beforeReopen = [];
   for (const [index, sample] of notificationCloseCases.entries()) {
+    if ('locale' in sample) {
+      await page.evaluate(locale => window.notificationProbe.changeLocale?.(locale), sample.locale);
+      beforeReopen.push(await close.evaluate(readNotificationClose));
+    }
     if (index) await page.evaluate(() => window.notificationProbe.move?.());
     await expect(page.getByText(sample.title, { exact: true })).toBeVisible();
     expect(await close.evaluate(readNotificationClose)).toEqual(closeReference.frames[index]);
@@ -184,6 +203,7 @@ test('updates a focused Notification close button and calls only the latest hand
     await expect(close).toHaveAccessibleName(closeReference.frames[index].attributes['aria-label']);
   }
 
+  expect(beforeReopen).toEqual(closeReference.beforeReopen);
   await page.keyboard.press('Enter');
 
   await expect(close).toHaveCount(0);

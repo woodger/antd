@@ -107,6 +107,7 @@ export interface Locale {
   justOkText?: string;
   /** Allows separate action labels for Popconfirm. */
   popconfirm?: { okText?: string; cancelText?: string; };
+  /** Overrides global.close for native close buttons within the same provider. */
   closeText: string;
   clearText: string;
   emptyText: string;

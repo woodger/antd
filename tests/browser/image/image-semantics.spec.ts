@@ -101,6 +101,8 @@ test('Image provider updates preserve the open viewer, transform, and focused ac
   const zoom = viewer.getByRole('button', { name: 'zoomIn', exact: true });
   const picture = viewer.locator('img');
   const mask = viewer.locator('.ant-image-preview-mask');
+  const close = viewer.locator('.ant-image-preview-close');
+  await expect(close).toHaveAccessibleName('Закрыть');
   await zoom.press('Enter');
   await expect(picture).toHaveCSS('transform', 'matrix(1.5, 0, 0, 1.5, 0, 0)');
   await expect(page.getByLabel('Transform callback receiver')).toHaveText('true');
@@ -110,6 +112,7 @@ test('Image provider updates preserve the open viewer, transform, and focused ac
   await page.locator('#update-image-config').dispatchEvent('click');
 
   await expect(mask).toHaveClass(/provider-updated-mask/);
+  await expect(close).toHaveAccessibleName('Fermer');
   await expect(mask).toHaveCSS('display', 'none');
   await expect(viewer.locator('.ant-image-preview-body')).toHaveCSS('--rank', 'mask-off');
   await expect(zoom).toBeFocused();

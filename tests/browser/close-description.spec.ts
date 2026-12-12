@@ -1,8 +1,10 @@
 import { expect, test } from './test';
+import { closeDescriptionCases } from './fixtures/close-description-cases';
 import reference from '../reference/ant-design-close-description-reference.json' with { type: 'json' };
 
 for (const { component, frames } of reference.cases) {
-  test(`${component} updates the focused close button's accessible description`, async ({ page }) => {
+  test(`${component} updates the focused close button's name and description`, async ({ page }) => {
+    expect(frames).toHaveLength(closeDescriptionCases.length);
     await page.goto(`/?fixture=close-description&component=${component}`);
     const fixture = page.locator('#close-description-fixture');
     const close = page.locator(`[data-ant-${component.toLowerCase()}-close]`);

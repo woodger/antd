@@ -80,6 +80,11 @@
   let ariaDescribedBy = $derived(notice['aria-describedby'] ?? notice.props?.['aria-describedby']
     ?? (hasDescription ? `${identity}-description` : undefined));
   let closeConfig = $derived(typeof notice.closable === 'object' ? notice.closable : undefined);
+  // During SSR and before the holder connects, only the provider has a label.
+  const closeLabel = $derived(
+    closeConfig?.['aria-label'] ?? notice.closeLabel ?? runtime.closeLabels?.queued
+      ?? untrack(() => config.locale.closeText)
+  );
   const closeAttributes = $derived(pickCloseButtonAttributes(closeConfig, 'aria'));
   let closeIcon = $derived(
     [closeConfig?.closeIcon, notice.closeIcon, holderCloseIcon, providerCloseIcon]
@@ -398,7 +403,7 @@
       <button {...closeAttributes} type="button" data-ant-notification-notice-close
         class={[`${prefixCls}-notice-close`, slotClasses('close')]} style={slotStyle('close')}
         disabled={notice.closing || closeConfig?.disabled}
-        aria-label={closeConfig?.['aria-label'] ?? config.locale.closeText}
+        aria-label={closeLabel}
         onclick={handleClose}
       >{#if customCloseIcon}<span aria-hidden="true"><RenderContent value={closeIcon} /></span>
         {:else}<CloseOutlined class={`${prefixCls}-notice-close-icon`} />{/if}</button>
