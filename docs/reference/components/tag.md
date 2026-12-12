@@ -209,7 +209,8 @@ component's props. As upstream, the context type remains Tag.
 Use local props for typed group callbacks.
 
 The root is a `div` without an automatic group or radiogroup role.
-It receives `id`, `role`, data and ARIA attributes. Other HTML props
+It receives `id`, `role`, data and ARIA attributes. A description or
+Braille label on the group applies to the group alone. Other HTML props
 are omitted as upstream. `bind:nativeElement` supplies the `div`
 after mount and clears on unmount. Group disabled state passes to
 tags. `undefined` inherits `componentDisabled`, and `false`

@@ -3628,9 +3628,19 @@
             "tests/browser/breadcrumb/breadcrumb-renderer.spec.ts",
             "tests/package/breadcrumb/breadcrumb-renderer.ssr.test.ts",
             "tests/package/breadcrumb/breadcrumb-renderer.types.ts",
-            "docs/reference/components/breadcrumb.md"
+            "docs/reference/components/breadcrumb.md",
+            "src/lib/breadcrumb/breadcrumb.types.ts",
+            "src/lib/breadcrumb/breadcrumb.engine.ts",
+            "src/lib/breadcrumb/BreadcrumbEntry.svelte",
+            "src/lib/aria.types.ts",
+            "tests/browser/fixtures/ant-design-aria-fields-capture.mjs",
+            "tests/reference/ant-design-aria-fields-reference.json",
+            "tests/browser/fixtures/aria-fields.ts",
+            "tests/browser/fixtures/AriaFieldsFixture.svelte",
+            "tests/browser/aria-fields.spec.ts",
+            "tests/package/aria-fields.ssr.test.ts"
           ],
-          "note": "Items replace the deprecated React children API. Item renderers receive the original item, params, and items, with a cumulative path snapshot. Custom rendering skips default title substitution. A nullish value removes the item and its automatic separator unless it has a menu. False, zero, empty text and arrays keep the item. Empty Snippets also keep the item. Passive computed menu content uses a native button, and authored Snippets use the existing custom focus handling. Two matching Ant Design React 6.6.8 runs capture seven browser states and three DOM-free SSR profiles, including literal parameter keys, live menu paths, and selection events. Strict hydration verifies keyboard access and focus across trigger changes. Item style stays on the semantic li layer. Dropdown baseline rules remain scoped to Breadcrumb."
+          "note": "Items replace the deprecated React children API. Item renderers receive the original item, params, and items, with a cumulative path snapshot. Custom rendering skips default title substitution. A nullish value removes the item and its automatic separator unless it has a menu. False, zero, empty text and arrays keep the item. Empty Snippets also keep the item. Passive computed menu content uses a native button, and authored Snippets use the existing custom focus handling. Two matching Ant Design React 6.6.8 runs capture seven browser states and three DOM-free SSR profiles, including literal parameter keys, live menu paths, and selection events. Strict hydration verifies keyboard access and focus across trigger changes. Item style stays on the semantic li layer. Dropdown baseline rules remain scoped to Breadcrumb. The default item renderer forwards role along with ARIA and data attributes. The pinned UMD retains the roles on the link and text span until they are removed on update."
         },
         {
           "id": "menu",
@@ -28641,9 +28651,16 @@
             "tests/browser/table/table-dom-attributes.spec.ts",
             "tests/browser/table/table-virtual-hydration.spec.ts",
             "tests/package/table/table-dom-attributes.ssr.test.ts",
-            "tests/package/table/table-dom-attributes.types.ts"
+            "tests/package/table/table-dom-attributes.types.ts",
+            "src/lib/aria.types.ts",
+            "tests/browser/fixtures/ant-design-aria-fields-capture.mjs",
+            "tests/reference/ant-design-aria-fields-reference.json",
+            "tests/browser/fixtures/aria-fields.ts",
+            "tests/browser/fixtures/AriaFieldsFixture.svelte",
+            "tests/browser/aria-fields.spec.ts",
+            "tests/package/aria-fields.ssr.test.ts"
           ],
-          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 и rc-table 1.11.1 дали 30 браузерных состояний и 15 SSR-снимков. Проверены id и data-* на внутреннем контейнере, role и aria-* на семантических таблицах, нулевые и пустые значения, обновление и снятие атрибутов, префикс caption и строка, число, snippet, boolean, null. В Source непустое виртуальное окно и пользовательское тело теряют caption. Svelte сохраняет подпись в штатном table или отдельной видимой шапке. Проверены доступное имя и описание, измерение сменённого caption, DOM редактора, фокус и выделение при строгой гидратации."
+          "note": "Два совпавших UMD-прогона Ant Design 6.6.8 и rc-table 1.11.1 дали 30 браузерных состояний и 15 SSR-снимков. Проверены id и data-* на внутреннем контейнере, role и aria-* на семантических таблицах, нулевые и пустые значения, обновление и снятие атрибутов, префикс caption и строка, число, snippet, boolean, null. В Source непустое виртуальное окно и пользовательское тело теряют caption. Svelte сохраняет подпись в штатном table или отдельной видимой шапке. Проверены доступное имя и описание, измерение сменённого caption, DOM редактора, фокус и выделение при строгой гидратации. The separate header and body tables retain ARIA text fields independently of the outer container. Row and cell callbacks can set and remove aria-rowindextext and aria-colindextext, including on headers."
         },
         {
           "id": "conditional-cell-update",
@@ -29393,9 +29410,17 @@
             "tests/browser/table/table-sorter.spec.ts",
             "tests/browser/table/table-sorter-hydration.spec.ts",
             "tests/package/table/table-sorter.ssr.test.ts",
-            "tests/package/table/table-sorter.types.ts"
+            "tests/package/table/table-sorter.types.ts",
+            "src/lib/types.ts",
+            "src/lib/aria.types.ts",
+            "tests/browser/fixtures/ant-design-aria-fields-capture.mjs",
+            "tests/reference/ant-design-aria-fields-reference.json",
+            "tests/browser/fixtures/aria-fields.ts",
+            "tests/browser/fixtures/AriaFieldsFixture.svelte",
+            "tests/browser/aria-fields.spec.ts",
+            "tests/package/aria-fields.ssr.test.ts"
           ],
-          "note": "Ant Design 6.6.8, rc-table 1.11.1. Два одинаковых UMD-прогона 15 профилей дают 63 состояния и 15 серверных снимков. Проверены sortDirections таблицы и колонки, повторы и пустой список, defaultSortOrder, sortOrder с null и снятием управления, приоритеты multiple включая ноль, порядок критериев события, дерево, responsive, удалённая сортировка и sortIcon. Компаратор получает направление. Событие передаёт запрошенные строки при управляемом sortOrder. Native сохраняет скалярный bind:sorter и кнопку с Enter и Space. Полный список доступен через onChange.sorters. Строгая гидратация сохраняет DOM и фокус."
+          "note": "Ant Design 6.6.8, rc-table 1.11.1. Два одинаковых UMD-прогона 15 профилей дают 63 состояния и 15 серверных снимков. Проверены sortDirections таблицы и колонки, повторы и пустой список, defaultSortOrder, sortOrder с null и снятием управления, приоритеты multiple включая ноль, порядок критериев события, дерево, responsive, удалённая сортировка и sortIcon. Компаратор получает направление. Событие передаёт запрошенные строки при управляемом sortOrder. Native сохраняет скалярный bind:sorter и кнопку с Enter и Space. Полный список доступен через onChange.sorters. Строгая гидратация сохраняет DOM и фокус. In two React 6.6.8 captures, Enter changes the authored aria-sort from other to ascending, descending and back to other. The header description follows global.sortable. The native Svelte button describes the next action independently. Locale updates retain the focused control and hydration retains the sortable description."
         },
         {
           "id": "sorter-callback-owner",
@@ -29938,9 +29963,16 @@
             "tests/browser/fixtures/ant-design-tag-group-reference.json",
             "tests/browser/fixtures/ant-design-tag-group-mode-capture.mjs",
             "tests/reference/ant-design-tag-group-mode-observation.json",
-            "tests/package/tag/tag-group.ssr.test.ts"
+            "tests/package/tag/tag-group.ssr.test.ts",
+            "src/lib/aria.types.ts",
+            "tests/browser/fixtures/ant-design-aria-fields-capture.mjs",
+            "tests/reference/ant-design-aria-fields-reference.json",
+            "tests/browser/fixtures/aria-fields.ts",
+            "tests/browser/fixtures/AriaFieldsFixture.svelte",
+            "tests/browser/aria-fields.spec.ts",
+            "tests/package/aria-fields.ssr.test.ts"
           ],
-          "note": "Single/multiple, controlled/defaultValue и переход к undefined по useControlledState 1.14.0, строгие типы значений, off-list values, порядок добавления/удаления и callbacks. Primitive/object options, Snippet labels, option className/style, root/item semantic objects/functions и приоритет context/local/option styles. Общий Tag context и исходный raw disabled, native div ref, ARIA/data filter, RTL и token gap. 34 сценария официальной UMD-сборки описывают начальные состояния и обновления. Существующие native CheckableTag button/aria-pressed, Enter, disabled, focus recovery и отсутствие FormData сохраняются; это не идентичный React DOM. Локальный prefixCls описан отдельно; дочерние CheckableTag сохраняют стандартный prefix, как upstream. Four repeated Ant Design 6.6.8 observations record a split string key, lost zero and empty keys, and an includes TypeError for a nonzero key after a live mode switch. Svelte keeps the stored selection, displays the first value in single mode, and emits the current mode's value shape on selection."
+          "note": "Single/multiple, controlled/defaultValue и переход к undefined по useControlledState 1.14.0, строгие типы значений, off-list values, порядок добавления/удаления и callbacks. Primitive/object options, Snippet labels, option className/style, root/item semantic objects/functions и приоритет context/local/option styles. Общий Tag context и исходный raw disabled, native div ref, ARIA/data filter, RTL и token gap. 34 сценария официальной UMD-сборки описывают начальные состояния и обновления. Существующие native CheckableTag button/aria-pressed, Enter, disabled, focus recovery и отсутствие FormData сохраняются; это не идентичный React DOM. Локальный prefixCls описан отдельно; дочерние CheckableTag сохраняют стандартный prefix, как upstream. Four repeated Ant Design 6.6.8 observations record a split string key, lost zero and empty keys, and an includes TypeError for a nonzero key after a live mode switch. Svelte keeps the stored selection, displays the first value in single mode, and emits the current mode's value shape on selection. The group, standalone Tag and CheckableTag accept ARIA text fields. Two React captures compare their descriptions and Braille attributes before and after updates. Svelte preserves the native toggle button."
         },
         {
           "id": "structured-content",
@@ -32921,9 +32953,16 @@
             "tests/reference/ant-design-close-description-reference.json",
             "tests/browser/fixtures/close-description-cases.ts",
             "tests/browser/fixtures/CloseDescriptionFixture.svelte",
-            "tests/browser/close-description.spec.ts"
+            "tests/browser/close-description.spec.ts",
+            "src/lib/aria.types.ts",
+            "tests/browser/fixtures/ant-design-aria-fields-capture.mjs",
+            "tests/reference/ant-design-aria-fields-reference.json",
+            "tests/browser/fixtures/aria-fields.ts",
+            "tests/browser/fixtures/AriaFieldsFixture.svelte",
+            "tests/browser/aria-fields.spec.ts",
+            "tests/package/aria-fields.ssr.test.ts"
           ],
-          "note": "Два совпавших прогона UMD Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) и @rc-component/drawer 1.4.2. Восемь вариантов title/extra/footer сохраняют ноль, строки, массивы и исходную проверку присутствия слота. Два кадра ARIA/data измеряют role, ложные и удаляемые значения, класс maskClassName и semantic mask. ARIA и id принадлежат native dialog, data-* — wrapper. Пять профилей событий проверяют currentTarget, смену обработчика, порядок click/onClose, границу маски и вложенные порталы. DrawerPopup заменяет публичный React onFocus обработчиком ignoreElement. В Svelte onfocusin сообщает о фокусе потомков. React закрывается по Escape и при preventDefault в onKeyDown, Svelte учитывает отмену. События используют нативный DOM-маршрут, включая target mouseenter/mouseleave и границы отдельного портала. SSR и строгая hydration сохраняют атрибуты и идентичность узлов. Two React 6.6.8 runs compare the accessibility tree and DOM attributes for inherited and local descriptions, explicit ID references, Braille labels and provider removal. The Svelte button retains focus across all four frames."
+          "note": "Два совпавших прогона UMD Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) и @rc-component/drawer 1.4.2. Восемь вариантов title/extra/footer сохраняют ноль, строки, массивы и исходную проверку присутствия слота. Два кадра ARIA/data измеряют role, ложные и удаляемые значения, класс maskClassName и semantic mask. ARIA и id принадлежат native dialog, data-* — wrapper. Пять профилей событий проверяют currentTarget, смену обработчика, порядок click/onClose, границу маски и вложенные порталы. DrawerPopup заменяет публичный React onFocus обработчиком ignoreElement. В Svelte onfocusin сообщает о фокусе потомков. React закрывается по Escape и при preventDefault в onKeyDown, Svelte учитывает отмену. События используют нативный DOM-маршрут, включая target mouseenter/mouseleave и границы отдельного портала. SSR и строгая hydration сохраняют атрибуты и идентичность узлов. Two React 6.6.8 runs compare the accessibility tree and DOM attributes for inherited and local descriptions, explicit ID references, Braille labels and provider removal. The Svelte button retains focus across all four frames. The dialog accepts Braille text attributes independently of its close control. The premounted drawer keeps the updated description after removal of both Braille fields."
         },
         {
           "id": "compact-isolation",

@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
-import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes } from 'svelte/elements';
+import type { AriaAttributes } from '../aria.types';
 import type { CloseButtonAria } from '../close-button-attributes';
 import type { GetContainer, RenderEmptyContent } from '../types';
 import type { CssMotionName } from '../motion/css-motion.engine';

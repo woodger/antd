@@ -130,6 +130,11 @@ including separate header and fixed summary tables. `0`, `false`,
 and `''` are preserved. Explicit `aria-rowcount` and `aria-busy`
 override calculated row count and loading state.
 
+Use `aria-rowindextext` in `onRow` or `onHeaderRow` to supply a text
+alternative to the numeric row index. Cells accept `aria-colindextext`
+through `onCell` and `onHeaderCell`. Custom element snippets receive
+these fields in `attributes`.
+
 `caption` accepts a string, number, Snippet, or nested array and
 creates a `<caption>` with class `${prefixCls}-caption`. An empty
 string, empty array, or boolean gives an empty caption without
@@ -1686,6 +1691,14 @@ full active list in state order. A sort object without
 `compare` reports the criterion to the owner and keeps data
 order. [Reference](../../../tests/browser/fixtures/ant-design-table-sorter-reference.json) · [Chromium](../../../tests/browser/table/table-sorter.spec.ts) ·
 [SSR](../../../tests/package/table/table-sorter.ssr.test.ts) · [Hydration](../../../tests/browser/table/table-sorter-hydration.spec.ts)
+
+The sortable header's `aria-description` comes from
+`ConfigProvider.locale.global.sortable`. The native sort button describes
+the next action separately, even with tooltips disabled. An active sort
+sets `aria-sort` to `ascending` or `descending` on the header. Clearing it
+restores the value from `onHeaderCell` or removes the attribute if omitted.
+[React comparison](../../../tests/reference/ant-design-aria-fields-reference.json) ·
+[Keyboard and locale updates](../../../tests/browser/aria-fields.spec.ts)
 
 ### Sort tooltip
 

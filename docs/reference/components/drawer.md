@@ -31,7 +31,8 @@ Without a title, name the dialog with `aria-label` or
 `aria-labelledby`. An external `aria-labelledby` takes precedence.
 `aria-label` overrides the automatic association with the visible
 heading. `id`, `role`, `aria-*`, `class`, and `style` apply to the native
-`dialog`. `data-*` applies to the sliding `*-content-wrapper`.
+`dialog`, including `aria-description` and `aria-braillelabel`.
+`data-*` applies to the sliding `*-content-wrapper`.
 `maskClassName` adds to `classNames.mask`.
 
 `prefixCls` sets the namespace for Drawer and its mask, panel, header,

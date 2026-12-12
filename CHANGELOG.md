@@ -12,9 +12,14 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Support `closable: null` and pass `role` and ARIA attributes to the Notification close button.
 - Extend the ARIA types of Tag, Modal, Drawer, and Notification close buttons,
   including `aria-description` and Braille labels.
+- Accept ARIA text fields on Breadcrumb, Drawer, Tag, CheckableTag, CheckableTagGroup,
+  and Table, including text alternatives for row and column indices.
 
 ### Fixed
 
+- Forward an item's `role` to the default Breadcrumb link or text element.
+- Describe sortable Table headers with the provider's `global.sortable` translation.
+  Restore the `aria-sort` supplied by `onHeaderCell` when sorting clears.
 - Let an explicit `aria-description` describe the Tag close button when no
   `aria-describedby` is supplied.
 - Update local Drawer and Modal clips when reused SVG shapes change, including

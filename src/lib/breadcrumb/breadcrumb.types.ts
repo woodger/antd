@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
-import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes } from 'svelte/elements';
+import type { AriaAttributes, AriaTextAttributes } from '../aria.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 import type {
@@ -54,6 +55,8 @@ export interface BreadcrumbMenuProps extends Omit<DropdownMenuProps, 'items' | '
 }
 
 export interface BreadcrumbItem extends AriaAttributes {
+  /** Passed to the link, button or text span created by the default renderer. */
+  role?: HTMLAttributes<HTMLElement>['role'];
   key?: string | number;
   href?: string;
   path?: string;
@@ -86,7 +89,7 @@ export interface BreadcrumbItemRenderer<
 /** Breadcrumb navigation with native links, separators, and item menus. */
 export interface BreadcrumbProps<
   Params extends Record<string, unknown> = Record<string, unknown>
-> extends Omit<
+> extends AriaTextAttributes, Omit<
   HTMLAttributes<HTMLElement>,
   'children' | 'class' | 'style'
 > {

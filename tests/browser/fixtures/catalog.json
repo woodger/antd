@@ -370,6 +370,11 @@
     "root": "dialog-icon-prefix-fixture"
   },
   {
+    "id": "aria-fields",
+    "module": "./AriaFieldsFixture.svelte",
+    "root": "aria-fields-fixture"
+  },
+  {
     "id": "close-description",
     "module": "./CloseDescriptionFixture.svelte",
     "root": "close-description-fixture"

@@ -46,12 +46,14 @@ test('Table hydrates the focused sort button and sends one controlled keyboard r
     const button = root.getByRole('button', { name: 'Score', exact: true });
     const original = await button.elementHandle();
     const heading = root.locator('th.fixture-col-score');
+    await expect(heading).toHaveAccessibleDescription('sortable');
     await button.focus();
 
     await root.dispatchEvent('hydrate-table-sorter');
 
     await expect(root).toHaveAttribute('data-hydrated', 'true');
     await expect(button).toBeFocused();
+    await expect(heading).toHaveAccessibleDescription('sortable');
     expect(await button.evaluate((node, before) => node === before, original)).toBe(true);
     await expect(root.locator('[data-sort-events]')).toHaveText('[]');
 
