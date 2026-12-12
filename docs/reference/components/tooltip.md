@@ -807,6 +807,14 @@ In callbacks, `open` is the owner's original prop even when
 uncontrolled visibility changes. Callbacks also run during
 SSR before DOM is available.
 
+Each time Tooltip, Popover, or Popconfirm merges its slots, it passes
+the same `{ props }` object to provider and local callbacks. Both
+`classNames` callbacks run before either `styles` callback.
+Popover and Popconfirm include `classNames` and `styles` in `props`
+even when their values are `undefined`. A standalone Popover leaves
+out `arrow` when the owner omits it.
+[Callback order and arguments](../../../tests/reference/ant-design-overlay-semantic.json)
+
 Classes accumulate. CSS applies as context `styles`, context
 `style` on the root, then local `styles`. Objects merge by
 property. An explicit null or undefined property clears an

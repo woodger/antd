@@ -2507,6 +2507,11 @@
     "root": "overlay-options-fixture"
   },
   {
+    "id": "overlay-semantic",
+    "module": "./OverlaySemanticFixture.svelte",
+    "root": "overlay-semantic-fixture"
+  },
+  {
     "id": "overlay-config",
     "module": "./OverlayConfigFixtures.svelte",
     "root": "overlay-config-fixture"

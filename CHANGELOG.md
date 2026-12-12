@@ -17,6 +17,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Share the callback argument between `classNames` and `styles` in Tooltip,
+  Popover, Popconfirm, and Dropdown. Popover and Popconfirm now include both
+  keys in callback props even when the owner omits them.
 - Include omitted `mode` and `selectable` keys in the props passed to Menu
   `classNames` and `styles` callbacks, matching Ant Design 6.6.8.
 - Report the requested Checkbox state after an external reset. Cancelling

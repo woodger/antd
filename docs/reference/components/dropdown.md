@@ -257,7 +257,11 @@ local `styles.root`. Item objects merge by property and carry
 explicit clears into the nested Menu. `undefined` inherits the entire setting. An object
 in a nested provider replaces it. Provider callbacks get the
 effective delays and `autoAdjustOverflow`. Local callbacks
-receive input props. Both measurements use Ant Design 6.6.8.
+receive input props. Within each layer, `classNames` and `styles` share
+one `{ props }` object per merge. Svelte keeps the two layers separate
+to preserve these different inputs. Ant Design 6.6.8 shares one
+object across both layers.
+[Callback order and arguments](../../../tests/reference/ant-design-overlay-semantic.json) ·
 [Provider measurements](../../../tests/browser/fixtures/ant-design-dropdown-provider-reference.json) · [Trigger measurements](../../../tests/browser/fixtures/ant-design-dropdown-appearance-reference.json) · [CSS object measurements](../../../tests/browser/fixtures/ant-design-dropdown-css-object-reference.json)
 
 `placement` sets side and alignment, with `top`, `topLeft`,
