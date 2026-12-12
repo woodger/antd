@@ -17,6 +17,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Confirm the active option in a single Select with Tab or Shift+Tab.
+  Keep multiple and tags lists open when the application cancels focus traversal.
 - Preserve the opening request of a multiple Select through Tab and blur
   while empty results hide the popup. Restored options appear without
   a second opening request.

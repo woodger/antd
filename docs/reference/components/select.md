@@ -399,6 +399,22 @@ value. After an uncontrolled search with no matches, this calls
 `onOpenChange(false)`, `onSearch('')`, then `onActive(null)`.
 [React keyboard measurements](../../../tests/reference/ant-design-select-active-keys-reference.json)
 
+In an open single Select, Tab and Shift+Tab confirm the active option
+and keep focus in the editor. `onKeyDown` sees the prevented key after
+selection and before `onOpenChange(false)`. Once the list closes, the next
+Tab moves focus. Without a selectable active row the list requests closure
+and leaves focus traversal to the browser.
+
+In `multiple` and `tags`, Tab moves focus without toggling the active
+option. If an application cancels traversal and keeps focus in the editor,
+the list stays open. Moving to the native clear or remove button closes
+the list and keeps that button focused.
+
+In React 6.6.8, pressing Tab repeatedly with an active
+option alternates selection and deselection while keeping focus in the
+editor. Svelte preserves keyboard access to the next control.
+[Tab and focus measurements](../../../tests/reference/ant-design-select-tab-focus-reference.json)
+
 Choosing a single option clears local search. Select reports activation
 against the filtered rows before requesting that the parent close the list.
 If the parent keeps it open and the row count changes, activation resets

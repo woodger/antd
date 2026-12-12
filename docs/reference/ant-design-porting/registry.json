@@ -17117,6 +17117,22 @@
           "note": "Ant Design 6.6.8 and rc-select 1.10.1 keep the original root key listener and opening state. Navigation or confirmation in an open list uses live option records. Removal during onInputKeyDown stops option work and still delivers the original root event. Backspace removes the original last enabled tag using the selection and callbacks from that key. Controlled closed tags submission completes once before the input hook, including when the hook unmounts. Escape from a closed editor reaches ancestors if its input hook opens the popup. Svelte retains connected blur, immediate standard selection close, and native arrow and Backspace prevention. The raw disabled profile records the source's reopen request and activation after the control is disabled. Svelte blocks both."
         },
         {
+          "id": "tab-focus",
+          "title": "Single Select confirmation and native Tab traversal",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/Select.svelte",
+            "tests/browser/fixtures/ant-design-select-tab-focus-capture.mjs",
+            "tests/browser/select/select-tab-focus-driver.ts",
+            "tests/reference/ant-design-select-tab-focus-reference.json",
+            "tests/browser/select/select-tab-focus.spec.ts",
+            "tests/browser/select/multiple-select.spec.ts",
+            "docs/reference/components/select.md"
+          ],
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d with rc-select 1.10.1. Two matching recordings cover 20 profiles including Shift+Tab, disabled and missing rows, owner cancellation and replacement content. Single Select confirms the active option before the root key hook and requests closure afterwards. Upstream keyboard trap: open multiple or tags with an active row and press Tab twice. React selects then deselects that row and prevents both focus transfers. Svelte preserves native traversal in both modes, leaves selection unchanged by the key and dismisses on focus leaving the control."
+        },
+        {
           "id": "closed-editor-modifier-arrows",
           "title": "Caret and opening requests for modifier arrows in Select",
           "state": "supported",

@@ -90,6 +90,30 @@ test(
   }
 );
 
+test('multiple Select closes on Tab to clear and Shift+Tab to remove', async ({ page }) => {
+  const fixture = page.locator('#multiple-select-fixture');
+  const input = page.getByRole('combobox', { name: 'Multiple numbers', exact: true });
+  const container = fixture.locator('.container').filter({ has: input });
+
+  await input.click();
+  await expect(input).toHaveAttribute('aria-expanded', 'true');
+
+  await page.keyboard.press('Tab');
+
+  await expect(container.getByRole('button', { name: 'Очистить', exact: true })).toBeFocused();
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+
+  await input.click();
+  await expect(input).toHaveAttribute('aria-expanded', 'true');
+
+  await page.keyboard.press('Shift+Tab');
+
+  await expect(container.getByRole('button', { name: 'Удалить Zero', exact: true })).toBeFocused();
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+  await expect(fixture.getByRole('status', { name: 'Multiple owner', exact: true }))
+    .toHaveText('[0]');
+});
+
 test(
   'multiple Select supports selection-only keyboard navigation and skips disabled values during removal',
   async ({ page }) => {

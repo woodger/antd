@@ -371,6 +371,7 @@
   let lastTyped = 0;
   let composing = false;
   let enterLocked = false;
+  let tabKeyDown = false;
   const searchKeyLock = createSelectSearchKeyLock();
   let mouseActivated = false;
   let forwardedSelectorClick: { openBeforeFocus: boolean | undefined; event?: MouseEvent } | undefined;
@@ -1036,16 +1037,23 @@
     activate(next, true);
   }
 
-  // An unsuccessful single confirmation closes the list without clearing the accepted value.
-  function confirmActiveOption() {
+  // Tab consumes native traversal only when a selectable row accepts the key.
+  function confirmActiveOption(event: KeyboardEvent) {
+    const fromTab = event.key === 'Tab';
     const row = optionList.items[activeIndex];
     if (row && !row.group && !row.disabled && row.item.value !== undefined) {
-      choose(row.item);
+      choose(row.item, { fromTab });
+      if (fromTab) event.preventDefault();
       return;
     }
 
     if (!multiple) {
-      setOpen(false);
+      if (fromTab) {
+        scheduleComponentClose('dismiss', true);
+      }
+      else {
+        setOpen(false);
+      }
     }
   }
 
@@ -1152,14 +1160,14 @@
     searchKeyLock.clear();
   });
   function scheduleComponentClose(
-    reason: 'dismiss' | 'blur' | 'selection' = 'dismiss',
+    reason: 'dismiss' | 'blur' | 'tab' | 'selection' = 'dismiss',
     useMessageChannel = false
   ) {
     if (componentDestroyed) {
       return;
     }
     cancelComponentClose();
-    const fromBlur = reason === 'blur';
+    const fromBlur = reason === 'blur' || reason === 'tab';
     const blurOwner = fromBlur ? committedBlurState.reference : undefined;
     // A single selection or multiple blur can clear the query before dismissal.
     // Activation still belongs to the filtered rows until the owner responds.
@@ -1171,7 +1179,10 @@
       if (!selector?.isConnected) {
         return;
       }
-      if (fromBlur && (selector !== blurOwner || hasSelectOwnedFocus(selector, list))) {
+      // The native clear and remove buttons are separate Tab stops inside the selector.
+      // Only returning to the editor or entering the popup cancels a Tab dismissal.
+      const focusOwner = reason === 'tab' && defaultControl ? defaultControl : selector;
+      if (fromBlur && (selector !== blurOwner || hasSelectOwnedFocus(focusOwner, list))) {
         return;
       }
       setOpen(false, fromBlur);
@@ -1795,15 +1806,16 @@
     data: OptionType | undefined;
     usesCustomComponent: boolean;
     restoreEditorFocus: boolean;
+    fromTab: boolean;
   };
 
   function chooseFromRow(option: Row, row: HTMLButtonElement) {
     // An option press preserves the current focus. A focused native row may disappear on selection.
     const focused = getPopupActiveElement(row);
-    choose(option, row.contains(focused));
+    choose(option, { restoreFocus: row.contains(focused) });
   }
 
-  function choose(option: Row | undefined, restoreEditorFocus = true) {
+  function choose(option: Row | undefined, { restoreFocus = true, fromTab = false } = {}) {
     if (resolvedDisabled || option && (option.group || option.value === undefined
       || isSelectOptionDisabled(option.data.disabled, selectedKeys.has(option.value), countReached))) {
       return;
@@ -1816,7 +1828,8 @@
       chosenValue,
       data,
       usesCustomComponent,
-      restoreEditorFocus: restoreEditorFocus && !usesCustomComponent
+      fromTab,
+      restoreEditorFocus: restoreFocus && !fromTab && !usesCustomComponent
     };
 
     if (multiple) {
@@ -1874,6 +1887,7 @@
     chosenValue,
     data,
     usesCustomComponent,
+    fromTab,
     restoreEditorFocus
   }: SelectionChoice) {
     const changed = chosenValue !== selectedRaw || valueDrafts.length > 1;
@@ -1925,7 +1939,8 @@
       void semantics;
     }
     void resolvedSuffix;
-    if (clearsLocalQuery) {
+    // The root key hook observes the selection and prevented Tab before the close request.
+    if (clearsLocalQuery || fromTab) {
       scheduleComponentClose('selection', true);
     }
     else if (usesCustomComponent) {
@@ -2082,6 +2097,7 @@
     const rawTextarea = inputSlot && customInput?.registration instanceof HTMLTextAreaElement;
     const preventArrow = !rawTextarea && started.expanded && (event.key === 'ArrowDown' || event.key === 'ArrowUp');
     if (preventArrow) event.preventDefault();
+    tabKeyDown = event.key === 'Tab' && started.expanded;
     onInputKeyDown?.(event);
 
     if (componentDestroyed || alreadyPrevented || resolvedDisabled || event.isComposing || composing) {
@@ -2131,11 +2147,13 @@
 
   function handleKeyUp(event: KeyboardEvent) {
     if (event.key === 'Enter') enterLocked = false;
+    if (event.key === 'Tab') tabKeyDown = false;
     onKeyUp?.(event);
   }
 
   function resetEditorKeyState() {
     enterLocked = false;
+    tabKeyDown = false;
     composing = false;
     editorPaste = undefined;
   }
@@ -2208,7 +2226,7 @@
         }
       }
       else if (isEnter) {
-        confirmActiveOption();
+        confirmActiveOption(event);
       }
       else if (activeIndex >= 0) {
         choose(filtered[activeIndex]);
@@ -2220,7 +2238,10 @@
       setOpen(false);
     }
     else if (event.key === 'Tab' && wasExpanded) {
-      setOpen(false);
+      // Multiple lists stay open on selection. Consuming Tab there would trap keyboard focus.
+      if (!(started?.multiple ?? multiple)) {
+        confirmActiveOption(event);
+      }
     }
     else if ((started?.multiple ?? multiple)
       && event.key === 'Backspace'
@@ -2487,6 +2508,7 @@
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    const origin = tabKeyDown ? 'tab' : 'editor';
     focused = false;
     resetEditorKeyState();
     const disabled = editorBlurDisabled;
@@ -2496,7 +2518,7 @@
 
     if (!state.pendingMultiple || disabled) finishEditorBlurQuery(state);
     if (!enteredPopup) {
-      closeFromNativeBlur(state, 'editor');
+      closeFromNativeBlur(state, origin);
     }
     if (!disabled) field?.onBlur();
     committedBlur?.(event);
@@ -2525,7 +2547,10 @@
     else if (state.multiple) internalSearch = '';
   }
 
-  function closeFromNativeBlur(state: typeof committedBlurState, origin: 'editor' | 'popup') {
+  function closeFromNativeBlur(
+    state: typeof committedBlurState,
+    origin: 'editor' | 'popup' | 'tab'
+  ) {
     if (portal.hasPendingVisibilityClose()) return;
     // A declined opening or an empty result leaves no visible list for blur to close.
     if (!state.expanded) {
@@ -2539,8 +2564,8 @@
       }
       // A controlled owner can restore focus in onBlur before the close request runs.
       const waitForOwner = state.deferQueryClose && !clearingSelection && !editorBlurDisabled;
-      if (press === 'padding' || origin === 'popup' || waitForOwner) {
-        scheduleComponentClose('blur', true);
+      if (press === 'padding' || origin !== 'editor' || waitForOwner) {
+        scheduleComponentClose(origin === 'tab' ? 'tab' : 'blur', true);
         return;
       }
     }
