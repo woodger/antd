@@ -7,6 +7,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Added
+
+- Rate accepts ordered transform alternatives and CSSObject wrappers for
+  `theme.components.Rate.starHoverScale` on hover and keyboard focus.
+
 ## [0.2.1]
 
 ### Fixed

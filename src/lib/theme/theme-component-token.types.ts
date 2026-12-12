@@ -5,6 +5,9 @@ type ThemeCSSValue = string | number | undefined;
 
 /** The original multi-value transform from CSSObject for Rate.starHoverScale. */
 type ThemeTransform = string | readonly string[] | undefined | {
+  _skip_check_?: boolean;
+  _multi_value_?: boolean;
+  /** Also accept the originally published Svelte spellings. */
   _skip_check?: boolean;
   _multi_value?: boolean;
   value: string | readonly string[] | (string | readonly string[] | undefined)[] | undefined;
@@ -433,7 +436,7 @@ export interface RateComponentToken {
   starSize: number;
   starSizeSM: number;
   starSizeLG: number;
-  /** String transform; for CSSObject/arrays still saved native scale(1.1). */
+  /** CSS transform or ordered fallbacks. The last supported value wins on hover and focus. */
   starHoverScale: ThemeTransform;
   starBg: string;
 }

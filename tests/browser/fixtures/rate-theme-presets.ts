@@ -1,5 +1,5 @@
 import { theme, type ThemeConfig } from '@woodger/antd';
-import reference from './ant-design-rate-theme-reference.json';
+import type reference from './ant-design-rate-theme-reference.json';
 
 type AlgorithmName = 'defaultAlgorithm' | 'darkAlgorithm' | 'compactAlgorithm';
 export interface RateReferenceTheme {
@@ -9,8 +9,12 @@ export interface RateReferenceTheme {
   components?: Record<string, Record<string, unknown> & { algorithm?: boolean | AlgorithmName[] }>;
 }
 
-export type RateThemeSample = typeof reference.cases[number];
+export type RateThemeSample = typeof reference.cases[number] | {
+  name: 'unsupported-last' | 'empty-list';
+  config: RateReferenceTheme;
+};
 
+/** Revives token placeholders and named algorithms without mutating the React captures. */
 export function resolveRateTheme(input: RateReferenceTheme): ThemeConfig {
   const { algorithm, components, ...rest } = input;
   const resolved = components && Object.fromEntries(

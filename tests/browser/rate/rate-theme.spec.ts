@@ -13,15 +13,17 @@ for (const sample of reference.cases) {
     await expect.poll(() => page.evaluate(snapshotRateTheme)).toEqual(sample.metrics);
     if ('states' in sample && sample.states) {
       const control = page.locator('[data-rate-theme="normal"] [role="radio"]').nth(3);
-      const nativeFallback = 'opaque' in sample && sample.opaque
-        && !('priority' in sample && sample.priority);
-      // Raw Source evidence retains none. The registry documents the native opaque-transform boundary.
-      const hover = nativeFallback
-        ? { ...sample.states.hover, transform: 'matrix(1.1, 0, 0, 1.1, 0, 0)' }
-        : sample.states.hover;
-      const focus = nativeFallback
-        ? { ...sample.states.focus, transform: 'matrix(1.1, 0, 0, 1.1, 0, 0)' }
-        : sample.states.focus;
+      let { hover, focus } = sample.states;
+      if ('opaque' in sample && sample.opaque && !('priority' in sample && sample.priority)) {
+        // React drops the compound token. Preserve that measurement alongside the usable CSS.
+        expect([hover.transform, focus.transform]).toEqual(['none', 'none']);
+        const transform = sample.name === 'object-transform'
+          ? 'matrix(1.4, 0, 0, 1.4, 0, 0)'
+          : 'matrix(1.3, 0, 0, 1.3, 0, 0)';
+        hover = { ...hover, transform };
+        focus = { ...focus, transform };
+      }
+
       await control.hover();
 
       await expect.poll(() => page.evaluate(snapshotRateThemeInteraction, 'normal')).toEqual(hover);
@@ -91,7 +93,7 @@ test('Rate theme updates preserve value, radio identity, focus, callbacks and pr
     await expect(page.locator('[data-rate-theme="outside"] .ant-rate')).toBeVisible();
   });
 
-test('Rate opaque transform fallback retains custom variable and local style priority', async ({ page }) => {
+test('Rate structured transform retains custom variable and local style priority', async ({ page }) => {
   await page.goto('/?fixture=rate-theme');
   await page.getByLabel('Rate token preset', { exact: true }).selectOption('opaque-css-prefix');
   const root = page.locator('[data-rate-theme="normal"] .ant-rate');
@@ -99,7 +101,7 @@ test('Rate opaque transform fallback retains custom variable and local style pri
   await page.keyboard.press('Shift');
   await radio.focus();
 
-  await expect(radio).toHaveCSS('transform', 'matrix(1.1, 0, 0, 1.1, 0, 0)');
+  await expect(radio).toHaveCSS('transform', 'matrix(1.3, 0, 0, 1.3, 0, 0)');
   await root.evaluate(node => (node as HTMLElement).style
     .setProperty('--owned-rate-star-hover-scale', 'scale(1.6)'));
 
@@ -108,5 +110,29 @@ test('Rate opaque transform fallback retains custom variable and local style pri
     .setProperty('--ant-rate-star-hover-scale', 'scale(1.7)'));
 
   await expect(radio).toHaveCSS('transform', 'matrix(1.7, 0, 0, 1.7, 0, 0)');
+  await expect(page.getByLabel('Rate theme events', { exact: true })).toHaveText('[]');
+});
+
+test('Rate reevaluates structured alternatives on the focused star', async ({ page }) => {
+  await page.goto('/?fixture=rate-theme');
+  const preset = page.getByLabel('Rate token preset', { exact: true });
+  const radio = page.locator('[data-rate-theme="normal"] [role="radio"]').nth(3);
+  await page.keyboard.press('Shift');
+  await radio.focus();
+  const original = await radio.elementHandle();
+
+  for (const [name, scale] of [
+    ['unsupported-last', '1.5'],
+    ['empty-list', '1.1'],
+    ['multi-transform', '1.3'],
+    ['object-transform', '1.4']
+  ] as const) {
+    await preset.selectOption(name);
+
+    await expect(radio).toBeFocused();
+    await expect(radio).toHaveCSS('transform', `matrix(${scale}, 0, 0, ${scale}, 0, 0)`);
+    expect(await radio.evaluate((node, before) => node === before, original)).toBe(true);
+  }
+
   await expect(page.getByLabel('Rate theme events', { exact: true })).toHaveText('[]');
 });

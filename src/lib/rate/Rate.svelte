@@ -56,15 +56,31 @@
   let prefixCss = $derived(runtimeStyles && getRatePrefixCss(componentPrefix));
   const componentTheme = useComponentTheme('Rate');
   const tokens = useDesignTokenContext();
-  let transformFallback = $derived.by(() => {
+  const structuredTransform = $derived.by(() => {
     const transform = tokens.enabled ? tokens.state.token.Rate?.starHoverScale : undefined;
     if (!transform || typeof transform !== 'object') {
       return undefined;
     }
 
-    // Upstream CSS variable registration drops CSSObject and arrays. The existing native hover remains.
-    return tokens.state.prefix === 'ant' ? '--ant-rate-star-hover-scale:scale(1.1)'
-      : `--ant-rate-star-hover-scale:var(--${tokens.state.prefix}-rate-star-hover-scale,scale(1.1))`;
+    // The token serializer only handles scalars. Resolve repeated declarations here,
+    // before the provider and local styles, without changing the shared theme.
+    const values = 'value' in transform ? transform.value : transform;
+    const candidates = Array.isArray(values) ? values.flat() : [values];
+    let selected = 'scale(1.1)';
+    for (const candidate of candidates) {
+      if (typeof candidate !== 'string' || !candidate.trim() || /[;{}]/.test(candidate)) {
+        continue;
+      }
+
+      // SSR has no CSS parser. Hydration resolves browser-specific alternatives.
+      if (typeof CSS === 'undefined' || CSS.supports('transform', candidate)) {
+        selected = candidate;
+      }
+    }
+
+    const prefix = tokens.state.prefix;
+    const scale = prefix === 'ant' ? selected : `var(--${prefix}-rate-star-hover-scale,${selected})`;
+    return `--ant-rate-star-hover-scale:${scale}`;
   });
   const form = useForm();
   let root = $state<HTMLUListElement>();
@@ -337,7 +353,7 @@
       rootClassName,
       config.rate?.class
     ]}
-  style={inlineStyleText(componentTheme.style, transformFallback, config.rate?.style, style)}
+  style={inlineStyleText(componentTheme.style, structuredTransform, config.rate?.style, style)}
   onfocusin={handleFocusin} onfocusout={handleFocusout}
   onkeydown={handleKeydown} onmouseleave={handleMouseLeave}>
   {#each stars as prepared, index (index)}

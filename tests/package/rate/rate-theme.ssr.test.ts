@@ -26,10 +26,11 @@ describe('Rate component theme public package SSR', () => {
         expect(body).toContain('Rate theme events">[]</output>');
         expect(body).toContain('Rate theme focus events">[]</output>');
         if ('opaque' in sample && sample.opaque) {
-          const fallback = sample.name === 'opaque-css-prefix'
-            ? '--ant-rate-star-hover-scale:var(--owned-rate-star-hover-scale,scale(1.1))'
-            : '--ant-rate-star-hover-scale:scale(1.1)';
-          expect(body).toContain(fallback);
+          const scale = sample.name === 'object-transform' ? 'scale(1.4)' : 'scale(1.3)';
+          const variable = sample.name === 'opaque-css-prefix'
+            ? '--ant-rate-star-hover-scale:var(--owned-rate-star-hover-scale,scale(1.3))'
+            : `--ant-rate-star-hover-scale:${scale}`;
+          expect(body).toContain(variable);
         }
         expect(vi.getTimerCount()).toBe(0);
       } finally {

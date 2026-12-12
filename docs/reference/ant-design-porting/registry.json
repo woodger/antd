@@ -15773,7 +15773,7 @@
         {
           "id": "native-structured-transform",
           "title": "CSSObject and array transforms and the retained native hover fallback",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/rate/Rate.svelte",
@@ -15784,7 +15784,7 @@
             "tests/package/rate/rate-theme.ssr.test.ts",
             "docs/reference/components/rate.md"
           ],
-          "note": "Наблюдение Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d и @ant-design/cssinjs 2.1.2: ConfigProvider theme.components.Rate.starHoverScale принимает CSSObject/arrays по исходному типу, но CSS-var registration сохраняет только string/number. Для массива [scale(1.2),scale(1.3)] и объектов с _skip_check_/_multi_value_ декларация отсутствует, hover/focus transform=none. Raw source fixtures сохраняют этот результат. Svelte сохраняет прежний native scale(1.1), включая cssVar.prefix; context/local CSS variables и disabled scale(1) приоритетнее fallback. Исчезновение масштабирования не перенесено; полная интерпретация CSSObject, включая исходные markers, отложена для отдельного разбора. Существующие принятые shapes не сужены."
+          "note": "Ant Design 6.6.8 accepts CSSObject and array transforms but registers only scalar variables. The raw hover and focus captures retain none. Rate resolves ordered CSS alternatives at the root, including _skip_check_ and _multi_value_ wrappers, with scale(1.1) for empty or unsupported lists. Custom variable prefixes, contextual and local styles, disabled state and focus survive updates."
         },
         {
           "id": "prefix-scopes",

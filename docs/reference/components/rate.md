@@ -109,8 +109,8 @@ and reduced motion update reactively. CSS variables --ant-rate-star-color,
 --ant-rate-star-bg, --ant-rate-star-hover-scale, and --ant-rate-line-width-focus
 can be overridden inline.
 
-ConfigProvider.theme.components.Rate applies all six component tokens with a
-string starHoverScale. LineWidthFocus follows the upstream rule based on
+ConfigProvider.theme.components.Rate applies all six component tokens.
+LineWidthFocus follows the upstream rule based on
 lineWidth and lineWidthFocus. Zero, undefined, global and component aliases and
 algorithms, cssVar.prefix, nested, reset, and sibling providers, hover, focus,
 and disabled are supported. Theme variables precede ConfigProvider.rate.style
@@ -118,11 +118,13 @@ and local style. Theme updates preserve rating, radio DOM, focus, refs, and
 callbacks. The fixture is `?fixture=rate-theme`. [UMD](../../../tests/browser/fixtures/ant-design-rate-theme-reference.json) ·
 [SSR](../../../tests/package/rate/rate-theme.ssr.test.ts) · [Browser](../../../tests/browser/rate/rate-theme.spec.ts)
 
-Array and CSSObject starHoverScale values are outside the current port. Ant Design
-6.6.8 omits the CSS variable for them, so its hover transform is none. The
-registry records the observation. The native implementation keeps scale(1.1),
-which user CSS variables and styles can override. The full token CSSObject API,
-including the upstream _multi_value_ and _skip_check_ markers, is a separate gap.
+`starHoverScale` accepts a CSS transform, an ordered array or a CSSObject wrapper
+with `value`, including the `_multi_value_` and `_skip_check_` markers. The last
+supported transform wins. Empty lists keep `scale(1.1)`. SSR emits the last
+nonempty candidate and the browser checks support during hydration. Custom
+`cssVar.prefix` variables and inline overrides still take precedence.
+Ant Design 6.6.8 accepts these structured values but drops them during CSS
+variable registration, leaving no transform on hover or focus.
 
 `bind:this` provides `focus()` and `blur()` on the mounted list through prop
 updates. The methods have no effect while disabled. `bind:nativeElement` exposes
