@@ -220,6 +220,19 @@ export function verifyResponsiveTagPrefixPhysicalNode(
     label + ' every physical child type/tag/text including anchors'
   );
 }
+// Keep independent comparison failures in the order of the checks for this observation.
+function collectFailures(failures: string[], label: string) {
+  // Attach the observation and field names without stopping the remaining checks.
+  return (name: string, work: () => void) => {
+    try {
+      work();
+    }
+    catch (error) {
+      failures.push(label + '/' + name + ': ' + String(error));
+    }
+  };
+}
+
 // Match the control and tag layout at one responsive prefix checkpoint.
 export function verifyResponsiveTagPrefixPoint(
   actual: ResponsiveTagPrefixNativePoint | ResponsiveTagPrefixSourcePoint,
@@ -227,15 +240,8 @@ export function verifyResponsiveTagPrefixPoint(
   label: string,
   scope?: ResponsiveTagPrefixPointScope
 ): string[] {
-  // Retain the comparison label with each failure so independent mismatches remain visible.
-  const failures: string[] = [], check = (name: string, work: () => void) => {
-    try {
-    work();
-  }
-  catch (error) {
-    failures.push(label + '/' + name + ': ' + String(error));
-  }
-  };
+  const failures: string[] = [];
+  const check = collectFailures(failures, label);
   check('public-owner', () => {
     for (const key of ['model', 'open', 'query', 'alive', 'settings', 'context', 'authoredSample', 'authoredProvider', 'eventCount', 'rawEventCount'] as const)
       assert.deepEqual(actual.owner[key], source.owner[key], label + '/' + key);
@@ -351,15 +357,8 @@ export function verifyResponsiveTagPrefixLedger(
   label: string,
   applied?: Set<string>
 ): string[] {
-  // Retain the comparison label with each failure so independent mismatches remain visible.
-  const failures: string[] = [], check = (name: string, work: () => void) => {
-    try {
-    work();
-  }
-  catch (error) {
-    failures.push(label + '/' + name + ': ' + String(error));
-  }
-  };
+  const failures: string[] = [];
+  const check = collectFailures(failures, label);
   const calls = source.ledger.producerCalls.slice(0, point.owner.producerCount);
   check('all-public-events', () => {
     assert.deepEqual(

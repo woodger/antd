@@ -26,7 +26,7 @@ export interface NativeIconPoint {
 // Keep a two-way mapping of rendered icon identities for this case.
 export function createIconIdentityLedger() {
   const native = new Map<number, number>(), original = new Map<number, number>();
-  // Compare the matching handle observations at this checkpoint.
+  // Enforce a one-to-one match for icon nodes across successive checkpoints.
   const compare = (
     actual: SelectIconNode | null | undefined,
     source: SelectIconNode | null | undefined,
@@ -52,14 +52,17 @@ export function createIconIdentityLedger() {
       original.set(source.identity, actual.identity);
     }
   };
-  // Release only the icon identities belonging to the default popup.
-  return Object.assign(compare, { releaseDefaultPopup(ids: ReadonlySet<number>) {
-    for (const id of ids) {
-      const actual = original.get(id);
-      if (actual !== undefined) native.delete(actual);
-      original.delete(id);
+
+  return Object.assign(compare, {
+    // Release only the icon identities belonging to the default popup.
+    releaseDefaultPopup(ids: ReadonlySet<number>) {
+      for (const id of ids) {
+        const actual = original.get(id);
+        if (actual !== undefined) native.delete(actual);
+        original.delete(id);
+      }
     }
-  } });
+  });
 }
 interface GraphNode { id: number; type: string; array: boolean; authoredRole: unknown; opaque?: string;
   ownProperties?: Array<Record<string, unknown>>; properties?: Array<{

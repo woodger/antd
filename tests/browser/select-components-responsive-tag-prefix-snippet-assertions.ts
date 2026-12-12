@@ -14,7 +14,11 @@ const child = (
   text
 });
 // Represent the boundary comment in the expected child sequence.
-const comment = () => child(8), text = (value: string | null) => child(3, value), element = (node: SelectCustomTagPrefixNode) => child(
+const comment = () => child(8);
+// Preserve an empty text node as distinct from a missing child.
+const text = (value: string | null) => child(3, value);
+// Keep both the tag name and identity when the child is a rendered element.
+const element = (node: SelectCustomTagPrefixNode) => child(
   1,
   null,
   node.identity,
