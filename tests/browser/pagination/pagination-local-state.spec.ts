@@ -27,16 +27,17 @@ for (const [id, frames] of Object.entries(reference.cases)) {
         if (action !== 'mount') {
           const interaction = profile.actions.find(candidate => candidate === action);
           if (!interaction) throw new Error(`Unknown Pagination action ${action}`);
-          await actOnLocalPager(page, interaction);
+          await actOnLocalPager(page, interaction, profile.prefixCls);
         }
         // The native pager moves focus to the active page when its Next button becomes disabled.
         const expected = id === 'page-and-size' && action === 'next' && frame.page === '3'
           ? { ...frame, focus: 'page' } : frame;
-        await expect.poll(() => readLocalPager(page)).toEqual(expected);
+        await expect.poll(() => readLocalPager(page, profile.prefixCls)).toEqual(expected);
       });
     }
 
-    expect(await pager.evaluate((node, before) => node === before, original)).toBe(true);
+    const sameList = await pager.evaluate((node, before) => node === before, original);
+    expect(sameList).toBe(!profile.hideOnSinglePage);
     await original.dispose();
   });
 }

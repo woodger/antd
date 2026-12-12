@@ -313,6 +313,12 @@
     simpleText = displayedCurrent;
   });
 
+  // The upstream Options component owns this draft even while its input is hidden.
+  // Only hiding the entire pager unmounts Options.
+  $effect(() => {
+    if (!view) quickText = '';
+  });
+
   $effect(() => {
     if (simpleElement) simpleElement.defaultValue = String(simpleText);
     if (quickElement) quickElement.defaultValue = quickText;
@@ -470,10 +476,14 @@
     quickText = '';
     const target = event.relatedTarget;
     const view = event.currentTarget.ownerDocument.defaultView;
-    if (view && target instanceof view.Element && target.closest(
-      `.${prefixCls}-item, .${prefixCls}-prev, .${prefixCls}-next, .${prefixCls}-jump-prev, .${prefixCls}-jump-next`
-    )) {
-      return;
+    if (view && target instanceof view.Element) {
+      const prefix = view.CSS.escape(prefixCls);
+      const control = target.closest(
+        `.${prefix}-item, .${prefix}-prev, .${prefix}-next, .${prefix}-jump-prev, .${prefix}-jump-next`
+      );
+      if (control) {
+        return;
+      }
     }
 
     void changePage(value);

@@ -66,6 +66,14 @@ the draft to the displayed page. `showQuickJumper=true` adds a numeric
 input. Enter and blur outside the paging controls navigate to the
 entered page. `{ goButton: true }` adds confirmation and disables
 navigation on blur. `goButton` also accepts text, snippets, and nested arrays.
+Clicking a paging control discards the pending jump and follows that control,
+including with a custom prefix such as `pages.alt`.
+
+With a confirmation button, an unconfirmed value survives when only the
+quick jumper disappears because the results fit on one page. If
+`hideOnSinglePage` hides the entire pager, the field returns empty.
+[React quick-jump measurements](../../../tests/reference/ant-design-pagination-local-state-reference.json)
+
 The quick jumper is available in simple mode. Its button commits the simple
 input first and then the quick-jump value. Blurring the simple input
 retains its usual commit behavior. The quick jumper and its button

@@ -5166,12 +5166,17 @@
             "src/lib/pagination/pagination.ssr.test.ts",
             "tests/package/pagination/pagination.ssr.test.ts",
             "tests/browser/pagination/pagination-features.spec.ts",
+            "tests/browser/pagination/pagination-local-state.spec.ts",
+            "tests/browser/pagination/pagination-local-state-driver.ts",
+            "tests/browser/fixtures/ant-design-pagination-local-state-capture.mjs",
+            "tests/reference/ant-design-pagination-local-state-reference.json",
+            "docs/reference/components/pagination.md",
             "tests/browser/checkbox/checkbox-pagination.spec.ts",
             "tests/browser/fixtures/ant-design-pagination-content-reference.json",
             "tests/browser/pagination/pagination-content.spec.ts",
             "tests/package/pagination/pagination-content.ssr.test.ts"
           ],
-          "note": "Исходные Enter/blur/Up/Down, invalid text restore, digit-only quick input, blur guard при переходе к paging controls, clear и custom go label. Вложенный goButton сохраняет узлы, draft, selection и focus при обновлении текста; blur сохраняет draft до подтверждения в normal и simple. Draft сохраняется при внешних total/pageSize updates без изменения current. Quick jumper сохраняется в simple/readOnly mode; кнопка подтверждает simple value перед quick value, скрыта для одной страницы. Вложенный React li заменён на валидный span с тем же классом, подтверждение — native button. Empty simple counter1/0. Native input value attributes синхронизированы для form reset."
+          "note": "Исходные Enter/blur/Up/Down, invalid text restore, digit-only quick input, blur guard при переходе к paging controls, clear и custom go label. Вложенный goButton сохраняет узлы, draft, selection и focus при обновлении текста; blur сохраняет draft до подтверждения в normal и simple. Draft сохраняется при внешних total/pageSize updates без изменения current. Quick jumper сохраняется в simple/readOnly mode; кнопка подтверждает simple value перед quick value, скрыта для одной страницы. Вложенный React li заменён на валидный span с тем же классом, подтверждение — native button. Empty simple counter1/0. Native input value attributes синхронизированы для form reset. Two matching Ant Design 6.6.8 recordings distinguish hiding the quick input from unmounting the full pager with hideOnSinglePage. Only the latter discards a pending confirmation. With prefixCls=pages.alt, Next skips the pending blur jump and fires one page change. An outside blur still submits the draft."
         },
         {
           "id": "size-changer",

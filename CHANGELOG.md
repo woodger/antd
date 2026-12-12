@@ -17,6 +17,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Clear the unconfirmed quick jump when `hideOnSinglePage` hides Pagination.
+  With a dotted `prefixCls`, clicking a page control now makes a single
+  page change even when the quick-jump field contains a draft.
 - Keep the draft page number in Transfer when the row count changes
   without changing the current page. Both lists now use Pagination's
   input validation, localized controls and provider styles.
