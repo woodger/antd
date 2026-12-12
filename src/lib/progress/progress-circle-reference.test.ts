@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import reference from '../../../tests/browser/fixtures/ant-design-progress-circle-reference.json';
+import { distinctCases } from '../../../tests/reference/distinct-cases';
 import { progressCircleLayout, progressGapPosition } from './progress-circle.engine';
 import { getProgressCircleGeometry, resolveProgressCircleSize } from './progress.engine';
 import type { ProgressProps } from './progress.types';
@@ -13,32 +14,55 @@ describe('Ant Design 6.6.8 UMD circular Progress conformance', () => {
     });
   });
 
-  for (const sample of reference.cases.filter(item => !item.semantic)) {
-    it(`reproduces captured circular geometry for ${sample.name}`, () => {
-      const props = sample.props as Extract<ProgressProps, { type: 'circle' | 'dashboard' }>;
-      const percent = props.percent ?? 0;
-      const diameter = resolveProgressCircleSize(props.size);
-      const native = getProgressCircleGeometry(percent, diameter, props.strokeWidth);
-      const color = Array.isArray(props.strokeColor) ? props.strokeColor[0] : props.strokeColor;
+  // Theme, status and label variants can share the same SVG geometry.
+  const circles = reference.cases.filter(item => !item.semantic);
+  const cases = circles.map(sample => {
+    const props = sample.props as Extract<ProgressProps, { type: 'circle' | 'dashboard' }>;
+    const { type, size, strokeWidth, gapPlacement, strokeColor } = props;
+    const layout = {
+      percent: props.percent ?? 0,
+      success: props.success,
+      color: Array.isArray(strokeColor) ? strokeColor[0] : strokeColor,
+      railColor: props.railColor,
+      cap: props.strokeLinecap ?? 'round',
+      steps: props.steps,
+      gap: props.gapDegree ?? (type === 'dashboard' ? 75 : 0)
+    };
+    const expected = sample.snapshot.paths.map(path => ({
+      radius: Number(path.radius),
+      dashOffset: Number.parseFloat(path.style['stroke-dashoffset'])
+    }));
+
+    return {
+      id: sample.name,
+      type,
+      size,
+      strokeWidth,
+      gapPlacement,
+      rtl: Boolean(sample.rtl),
+      layout,
+      expected
+    };
+  });
+
+  for (const sample of distinctCases(cases)) {
+    it(`reproduces captured circular geometry for ${sample.id}`, () => {
+      const diameter = resolveProgressCircleSize(sample.size);
+      const native = getProgressCircleGeometry(sample.layout.percent, diameter, sample.strokeWidth);
+      const direction = sample.rtl ? 'rtl' : 'ltr';
       const result = progressCircleLayout({
-        percent, success: props.success, strokeWidth: native.strokeWidth,
-        color, railColor: props.railColor,
-        cap: props.strokeLinecap ?? 'round', steps: props.steps,
-        gap: props.gapDegree ?? (props.type === 'dashboard' ? 75 : 0),
-        position: progressGapPosition(props.type, sample.rtl ? 'rtl' : 'ltr',
-          props.gapPlacement)
+        ...sample.layout,
+        strokeWidth: native.strokeWidth,
+        position: progressGapPosition(sample.type, direction, sample.gapPlacement)
       });
       const paths = result.rail ? [result.rail, ...result.paths] : result.paths;
 
-      expect(paths).toHaveLength(sample.snapshot.paths.length);
+      expect(paths).toHaveLength(sample.expected.length);
       for (const [index, path] of paths.entries()) {
-        const expected = sample.snapshot.paths[index];
-        expect(result.radius).toBe(Number(expected.radius));
+        const expected = sample.expected[index];
+        expect(result.radius).toBe(expected.radius);
         // CSSOM rounds the original numbers. Browser conformance tests compare its strings exactly.
-        expect(path.dashOffset).toBeCloseTo(
-          Number.parseFloat(expected.style['stroke-dashoffset']),
-          3
-        );
+        expect(path.dashOffset).toBeCloseTo(expected.dashOffset, 3);
       }
     });
   }

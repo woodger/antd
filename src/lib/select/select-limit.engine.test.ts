@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import reference from '../../../tests/browser/fixtures/ant-design-select-max-count-reference.json';
+import { getSelectCountLimit } from '../../../tests/browser/fixtures/select-limit-cases';
+import { distinctCases } from '../../../tests/reference/distinct-cases';
 import { isSelectOptionDisabled, isSelectCountReached } from './select.engine';
 import { collectSelectData, flattenSelectData, selectFields } from './select-data.engine';
 import { resolveSelectTokenOptions, splitSelectTokens } from './select-token.engine';
@@ -13,15 +15,21 @@ describe('Select maximum count source boundaries', () => {
     { value: 0, label: 'Zero' }
   ];
 
-  for (const entry of reference.cases.filter(entry => entry.result.open
-    && !entry.sample.id.startsWith('controlled-query'))) {
-    it(`retains source option eligibility for ${entry.sample.id}`, () => {
-      const limit = entry.sample.limit === 'nan' ? Number.NaN
-        : entry.sample.limit === 'infinity' ? Number.POSITIVE_INFINITY
-          : entry.sample.limit as number;
-      const selected = new Set(entry.result.values);
+  const openCases = reference.cases.filter(entry =>
+    entry.result.open && !entry.sample.id.startsWith('controlled-query')
+  );
+  const eligibility = openCases.map(({ sample, result }) => ({
+    id: sample.id,
+    limit: getSelectCountLimit(sample.limit),
+    values: result.values,
+    expected: result.options
+  }));
+
+  for (const entry of distinctCases(eligibility)) {
+    it(`retains source option eligibility for ${entry.id}`, () => {
+      const selected = new Set(entry.values);
       const filled = [...options];
-      for (const value of entry.result.values) {
+      for (const value of entry.values) {
         if (!filled.some(option => option.value === value)) {
           filled.push({ value, label: String(value) });
         }
@@ -29,8 +37,8 @@ describe('Select maximum count source boundaries', () => {
 
       expect(filled.map(option => ({
         ...option, disabled: isSelectOptionDisabled(option.disabled,
-          selected.has(option.value), isSelectCountReached(selected.size, limit))
-      }))).toEqual(entry.result.options);
+          selected.has(option.value), isSelectCountReached(selected.size, entry.limit))
+      }))).toEqual(entry.expected);
     });
   }
 

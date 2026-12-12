@@ -2,18 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { validateFieldValue, validateValue } from './validation.engine';
 import { createForm } from './form.model.svelte';
 import reference from '../../../tests/browser/fixtures/ant-design-form-rule-formats-reference.json';
+import { distinctCases } from '../../../tests/reference/distinct-cases';
 import {
   formRuleFormatsValue, formRuleFormatsRule, formRuleFormatsCorrections
 } from '../../../tests/browser/fixtures/form-rule-formats-cases';
 
 describe('Form format, enum and pattern validation rules', () => {
-  for (const entry of reference.cases) {
-    it(`validates source format behavior for ${entry.sample.id}`, async () => {
-      const valid = formRuleFormatsCorrections[entry.sample.id] ?? entry.valid;
+  const cases = reference.cases.map(({ sample, valid, warnings }) => ({
+    id: sample.id,
+    value: formRuleFormatsValue(sample),
+    rule: formRuleFormatsRule(sample),
+    valid: formRuleFormatsCorrections[sample.id] ?? valid,
+    warnings
+  }));
 
-      expect(await validateFieldValue(formRuleFormatsValue(entry.sample), {}, [
-        formRuleFormatsRule(entry.sample)
-      ])).toEqual({ errors: valid ? [] : ['Rejected'], warnings: entry.warnings });
+  for (const { id, value, rule, valid, warnings } of distinctCases(cases)) {
+    it(`validates source format behavior for ${id}`, async () => {
+      const result = await validateFieldValue(value, {}, [rule]);
+
+      expect(result).toEqual({ errors: valid ? [] : ['Rejected'], warnings });
     });
   }
 

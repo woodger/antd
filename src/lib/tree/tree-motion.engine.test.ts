@@ -4,20 +4,47 @@ import { buildTreeEntities, flattenTree } from './tree.engine';
 import type { TreeMotionConfig } from './tree-motion.types';
 import reference from '../../../tests/browser/fixtures/ant-design-tree-motion-reference.json';
 import { treeMotionData, treeMotionSamples } from '../../../tests/browser/fixtures/tree-motion-cases';
+import { distinctCases } from '../../../tests/reference/distinct-cases';
 
 describe('Tree motion range', () => {
+  const cases = [];
   for (const sample of reference.cases) {
-    const group = sample.steps.find(step => step.view.group)?.view.group;
-    if (!group) continue;
+    const transition = sample.steps.find(step => step.view.group);
+    const group = transition?.view.group;
+    if (!group) {
+      continue;
+    }
+
+    const config = treeMotionSamples.find(item => item.id === sample.id);
+    if (!config) {
+      throw new Error(`Missing tree motion sample: ${sample.id}`);
+    }
+
+    cases.push({
+      id: sample.id,
+      children: config.children,
+      virtual: config.virtual,
+      height: config.height,
+      itemHeight: config.compact ? 24 : (config.titleHeight ?? 24) + 4,
+      keys: group.keys
+    });
+  }
+
+  for (const sample of distinctCases(cases)) {
     it(`preserves the Source transition range for ${sample.id}`, () => {
-      const config = treeMotionSamples.find(s => s.id === sample.id)!;
-      const index = buildTreeEntities(treeMotionData(config.children));
+      const index = buildTreeEntities(treeMotionData(sample.children));
       const shorter = flattenTree(index, []);
       const longer = flattenTree(index, ['a']);
+      const range = getTreeMotionRange(
+        shorter,
+        longer,
+        'a',
+        sample.virtual,
+        sample.height,
+        sample.itemHeight
+      );
 
-      expect(getTreeMotionRange(shorter, longer, 'a', config.virtual,
-        config.height, config.compact ? 24 : (config.titleHeight ?? 24) + 4)
-        .map(node => String(node.key))).toEqual(group.keys);
+      expect(range.map(node => String(node.key))).toEqual(sample.keys);
     });
   }
 

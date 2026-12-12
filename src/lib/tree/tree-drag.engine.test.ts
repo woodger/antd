@@ -3,37 +3,57 @@ import { buildTreeEntities, flattenTree } from './tree.engine';
 import { getTreeDragChildren, resolveTreeDrop, treeDropIndicatorStyle } from './tree-drag.engine';
 import reference from '../../../tests/browser/fixtures/ant-design-tree-drag-reference.json';
 import { treeDragData } from '../../../tests/browser/fixtures/tree-drag-cases';
+import { distinctCases } from '../../../tests/reference/distinct-cases';
 
 describe('Tree drop geometry reference', () => {
-  for (const entry of reference.cases) {
-    for (const [stepIndex, step] of entry.steps.entries()) {
-      if (!('geometry' in step) || !step.geometry) continue;
-      const geometry = step.geometry;
+  // dragenter and dragover can exercise the same geometry with the same drop policy.
+  const cases = [];
+  for (const { sample, steps } of reference.cases) {
+    for (const [stepIndex, step] of steps.entries()) {
+      if (!('geometry' in step) || !step.geometry) {
+        continue;
+      }
 
-      it(`matches rc-tree for ${entry.sample.id}/${stepIndex}`, () => {
-        const index = buildTreeEntities(treeDragData(entry.sample.virtual));
-        const source = index.entities.get(String(geometry.dragKey))!;
-        const allow = 'allow' in entry.sample ? entry.sample.allow : undefined;
-        const result = resolveTreeDrop({
-          index,
-          visible: flattenTree(index, geometry.expandedKeys),
-          expandedKeys: geometry.expandedKeys,
-          dragNode: source.node,
-          targetKey: geometry.targetKey,
-          clientX: geometry.clientX,
-          clientY: geometry.clientY,
-          rect: geometry.rect,
-          startX: geometry.startX,
-          indent: geometry.indent,
-          rtl: 'direction' in entry.sample && entry.sample.direction === 'rtl',
-          allowDrop: ({ dropPosition }) => allow === 'gap' ? dropPosition !== 0
-            : allow === 'inside' ? dropPosition === 0
-              : allow === 'before' ? dropPosition === -1 : allow !== 'never'
-        });
-
-        expect(result).toEqual(geometry.result);
+      cases.push({
+        id: `${sample.id}/${stepIndex}`,
+        geometry: step.geometry,
+        virtual: sample.virtual,
+        allow: 'allow' in sample ? sample.allow : undefined,
+        rtl: 'direction' in sample && sample.direction === 'rtl'
       });
     }
+  }
+
+  for (const { id, geometry, virtual, allow, rtl } of distinctCases(cases)) {
+    it(`matches rc-tree for ${id}`, () => {
+      const index = buildTreeEntities(treeDragData(virtual));
+      const source = index.entities.get(String(geometry.dragKey));
+      if (!source) {
+        throw new Error(`Missing drag source for ${id}`);
+      }
+
+      const result = resolveTreeDrop({
+        index,
+        visible: flattenTree(index, geometry.expandedKeys),
+        expandedKeys: geometry.expandedKeys,
+        dragNode: source.node,
+        targetKey: geometry.targetKey,
+        clientX: geometry.clientX,
+        clientY: geometry.clientY,
+        rect: geometry.rect,
+        startX: geometry.startX,
+        indent: geometry.indent,
+        rtl,
+        allowDrop: ({ dropPosition }) => {
+          if (allow === 'gap') return dropPosition !== 0;
+          if (allow === 'inside') return dropPosition === 0;
+          if (allow === 'before') return dropPosition === -1;
+          return allow !== 'never';
+        }
+      });
+
+      expect(result).toEqual(geometry.result);
+    });
   }
 });
 

@@ -1,23 +1,41 @@
 import { describe, expect, it } from 'vitest';
 import reference from '../../../tests/browser/fixtures/ant-design-select-tag-count-reference.json';
+import { getSelectTagCount } from '../../../tests/browser/fixtures/select-tag-count-cases';
+import { distinctCases } from '../../../tests/reference/distinct-cases';
 import { getResponsiveTagCount, getSelectTagOverflow } from './select-tag-overflow.engine';
 import type { SelectOption } from '../types';
 
 describe('Select numeric tag count source boundaries', () => {
-  for (const entry of reference.cases.filter(entry => entry.sample.count !== 'responsive')) {
-    it(`retains source visible tag order for ${entry.sample.id}`, () => {
-      const sample = entry.sample;
-      const tags = sample.values.map(value => sample.options.find(option => option.value === value)!);
-      const count = sample.count === 'nan' ? Number.NaN
-        : sample.count === 'infinity' ? Number.POSITIVE_INFINITY
-          : typeof sample.count === 'number' ? sample.count : undefined;
-      const result = getSelectTagOverflow<string | number>(tags, count);
-      const expected = sample.id === 'nan' ? sample.options.map(option => option.label)
-        : entry.tags.filter(tag => sample.options.some(option => option.label === tag.title))
-          .map(tag => tag.title);
+  const cases = [];
+  for (const entry of reference.cases) {
+    const { id, values, options } = entry.sample;
+    const count = getSelectTagCount(entry.sample.count);
+    if (count === 'responsive') {
+      continue;
+    }
 
-      expect(result.visible.map(tag => tag.label)).toEqual(expected);
-      if ('omitted' in entry) {
+    const tags = values.map(value => {
+      const option = options.find(item => item.value === value);
+      if (!option) {
+        throw new Error(`Missing tag option ${value} for ${id}`);
+      }
+      return option;
+    });
+
+    const expected = id === 'nan' ? options.map(option => option.label)
+      : entry.tags.filter(tag => options.some(option => option.label === tag.title))
+        .map(tag => tag.title);
+
+    const omitted = 'omitted' in entry ? entry.omitted : undefined;
+    cases.push({ id, count, tags, expected, omitted });
+  }
+
+  for (const entry of distinctCases(cases)) {
+    it(`retains source visible tag order for ${entry.id}`, () => {
+      const result = getSelectTagOverflow<string | number>(entry.tags, entry.count);
+
+      expect(result.visible.map(tag => tag.label)).toEqual(entry.expected);
+      if (entry.omitted !== undefined) {
         expect(JSON.parse(JSON.stringify(result.omitted))).toEqual(entry.omitted);
       }
     });
