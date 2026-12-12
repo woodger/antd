@@ -532,13 +532,24 @@ options and active option stay in place. Select sends no empty
 when the parent declines a close request after blur. Returning focus
 to the editor synchronously during that blur cancels the request.
 
+If the parent keeps a searchable single Select closed, the local query
+stays visible in place of the placeholder or selected label. Blur and
+repeated opening requests preserve the filter. When the list opens,
+keyboard navigation starts in the filtered results.
+
+In a closed searchable single field, plain Enter and Space each request
+opening twice, once from the editor and once as the key event bubbles.
+Inserting a space also triggers the usual input request. An inherited
+search configuration with a `textarea` follows the same sequence.
+
 Up and Down with Ctrl, Alt, or Meta stay with the closed
 editor. They move the active option while the list is open.
 [Closed editor comparison](../../../tests/reference/ant-design-select-closed-editor-reference.json)
 
 With empty results, `notFoundContent=null`, `false`, or the empty
-string hides the popup and retains raw `open` and input. The
-popup returns when options appear. Numeric 0 is visible.
+string hides the popup and retains raw `open` and input. A single
+field continues to display the query, including a controlled
+`searchValue`. The popup returns when options appear. Numeric 0 is visible.
 Upstream Select hides it due to a falsy check.
 `notFoundContent` accepts shared `RenderEmptyContent`,
 including booleans and readonly arrays. The form still resets

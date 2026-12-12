@@ -4,6 +4,7 @@
   import {
     searchReleaseOptions,
     searchReleaseProfiles,
+    styledSearchReleaseOptions,
     type SearchReleaseProfile,
     type SearchReleaseSettings
   } from '../select/select-search-release-driver';
@@ -11,6 +12,9 @@
   let { profile }: { profile: SearchReleaseProfile } = $props();
   const Field = Select<string, 'multiple' | 'tags' | undefined, { value: string; label: string }>;
   const settings = $derived<SearchReleaseSettings>(searchReleaseProfiles[profile]);
+  const options = $derived(settings.selected ? styledSearchReleaseOptions : searchReleaseOptions);
+  const defaultValue = $derived(settings.mode && !settings.withPlaceholder
+    ? ['cedar'] : settings.selected);
   let query = $state<string | undefined>(untrack(() => settings.initialQuery));
   let open = $state(untrack(() => settings.initialOpen ?? true));
   let searchMode = $state<'enabled' | 'disabled' | 'unfiltered'>('enabled');
@@ -41,11 +45,11 @@
 {#snippet prompt()}<strong>Choose an option</strong>{/snippet}
 <ConfigProvider select={settings.inherited ? { showSearch } : undefined}
   theme={{ token: { motion: false } }}>
-  <Field id="search-release-editor" options={searchReleaseOptions}
+  <Field id="search-release-editor" {options}
     open={settings.defaultOpen ? undefined : open}
     defaultOpen={settings.defaultOpen} autoFocus={settings.defaultOpen}
     style={{ width: 260 }} transitionName="" virtual={false}
-    mode={settings.mode} defaultValue={settings.mode && !settings.withPlaceholder ? ['cedar'] : undefined}
+    mode={settings.mode} {defaultValue} notFoundContent={settings.hideEmpty ? null : undefined}
     placeholder={settings.withPlaceholder ? prompt : undefined}
     components={settings.inherited ? { input: 'textarea' } : undefined}
     showSearch={settings.inherited ? undefined : showSearch}
@@ -65,6 +69,9 @@
 </button>
 <button type="button" data-search-command="hold:al" onclick={() => query = 'al'}>
   Control query
+</button>
+<button type="button" data-search-command="hold:zz" onclick={() => query = 'zz'}>
+  Control unmatched query
 </button>
 <button type="button" data-search-command="hold:" onclick={() => query = ''}>
   Control empty query

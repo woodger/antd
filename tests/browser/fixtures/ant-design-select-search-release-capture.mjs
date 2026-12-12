@@ -4,7 +4,8 @@ import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 import {
-  actOnSearchRelease, readSearchRelease, searchReleaseOptions, searchReleaseProfiles
+  actOnSearchRelease, readSearchRelease, searchReleaseOptions, searchReleaseProfiles,
+  styledSearchReleaseOptions
 } from '../select/select-search-release-driver.ts';
 
 const viewport = { width: 980, height: 640 };
@@ -48,11 +49,13 @@ function mount({ profile, options, settings }) {
       searchValue: query, autoClearSearchValue, onSearch,
       filterOption: searchMode === 'unfiltered' ? false : undefined
     };
+    const defaultValue = mode && !settings.withPlaceholder ? ['cedar'] : settings.selected;
     const field = h(Select, {
       id: 'search-release-editor', options, style: { width: 260 }, transitionName: '',
       open: settings.defaultOpen ? undefined : open,
       defaultOpen: settings.defaultOpen, autoFocus: settings.defaultOpen,
-      virtual: false, mode, defaultValue: mode && !settings.withPlaceholder ? ['cedar'] : undefined,
+      virtual: false, mode, defaultValue,
+      notFoundContent: settings.hideEmpty ? null : undefined,
       placeholder: settings.withPlaceholder ? h('strong', null, 'Choose an option') : undefined,
       components: inherited ? { input: Textarea } : undefined,
       showSearch: inherited ? undefined : showSearch,
@@ -73,6 +76,7 @@ function mount({ profile, options, settings }) {
       h('button', { 'data-search-command': 'enable', onClick: () => setSearchMode('enabled') }),
       h('button', { 'data-search-command': 'unfilter', onClick: () => setSearchMode('unfiltered') }),
       h('button', { 'data-search-command': 'hold:al', onClick: () => setQuery('al') }),
+      h('button', { 'data-search-command': 'hold:zz', onClick: () => setQuery('zz') }),
       h('button', { 'data-search-command': 'hold:', onClick: () => setQuery('') }),
       h('button', { 'data-search-command': 'release', onClick: () => setQuery(undefined) }),
       h('button', { 'data-search-command': 'close', onClick: () => setOpen(false) }),
@@ -103,7 +107,8 @@ async function capture(browser, scripts) {
         <output id="search-release-events">[]</output>`);
       for (const script of scripts) await page.addScriptTag({ content: script });
       const actual = await page.evaluate(mount, {
-        profile, options: searchReleaseOptions, settings
+        profile, options: settings.selected ? styledSearchReleaseOptions : searchReleaseOptions,
+        settings
       });
       assert.equal(actual, version);
 

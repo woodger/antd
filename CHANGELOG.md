@@ -17,6 +17,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the single Select query visible when the parent declines to open
+  the list or `notFoundContent={null}` hides empty results. Preserve the
+  filter through blur and repeated attempts to open the list.
+- Match Select's opening requests from Enter and Space in a closed,
+  searchable single field.
 - Keep the local TreeSelect query visible when the parent keeps a single
   picker closed. Typing hides the placeholder and replaces the selected
   label only on the first keystroke.

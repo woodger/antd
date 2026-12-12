@@ -4,9 +4,13 @@ import type { Page } from '@playwright/test';
 export const searchReleaseOptions = ['alpha', 'alpine', 'beta', 'beryl', 'cedar']
   .map(value => ({ value, label: value }));
 
+export const styledSearchReleaseOptions = searchReleaseOptions.map(option => ({
+  ...option, className: 'search-release-label'
+}));
+
 type Step = 'focus' | 'blur' | 'refocus' | 'arrow' | 'escape' | 'release' | 'close' | 'reopen'
-  | 'disable' | 'enable' | 'unfilter' | 'enter' | 'clickBeryl'
-  | `hold:${string}` | `type:${string}`;
+  | 'disable' | 'enable' | 'unfilter' | 'enter' | 'clickBeryl' | 'clickEditor'
+  | `hold:${string}` | `type:${string}` | `key:${string}`;
 
 export interface SearchReleaseSettings {
   steps: readonly Step[];
@@ -16,6 +20,8 @@ export interface SearchReleaseSettings {
   mode?: 'multiple' | 'tags';
   inherited?: boolean;
   initialQuery?: string;
+  selected?: string;
+  hideEmpty?: boolean;
   autoClearSearchValue?: boolean;
   acceptOpenChange?: boolean;
 }
@@ -27,6 +33,18 @@ const closedMultiple = { mode: 'multiple', initialOpen: false } as const;
 const typeWhileClosed = ['type:be', 'reopen'] as const;
 const toggleSearch = ['type:be', 'disable', 'enable', 'enter'] as const;
 const confirmAndReopen = ['type:be', 'arrow', 'enter', 'reopen'] as const;
+const closedSingle = { initialOpen: false, withPlaceholder: true } as const;
+const closedTextarea = { ...closedSingle, inherited: true } as const;
+const typeAndReopen = ['key:b', 'key:e', 'blur', 'reopen', 'arrow', 'enter'] as const;
+const toggleClosed = ['type:be', 'disable', 'enable', 'reopen', 'enter'] as const;
+const takeOver = ['type:be', 'hold:', 'release', 'type:al', 'reopen', 'enter'] as const;
+const retryOpen = ['type:be', 'arrow', 'enter', 'reopen', 'enter'] as const;
+const hiddenResults = ['type:z', 'key:z', 'type:be', 'enter'] as const;
+const controlledResults = ['focus', 'hold:zz', 'type:be', 'release', 'type:be', 'enter'] as const;
+const acceptEnter = ['focus', 'enter', 'type:be', 'arrow', 'escape'] as const;
+const editSpace = ['type:be', 'key:Space', 'key:Backspace', 'clickEditor', 'reopen'] as const;
+const tabAndReopen = ['type:be', 'key:Tab', 'reopen', 'enter'] as const;
+const hiddenPopup = { defaultOpen: true, hideEmpty: true, withPlaceholder: true } as const;
 
 export const searchReleaseProfiles = {
   single: {
@@ -91,7 +109,34 @@ export const searchReleaseProfiles = {
   confirmRefused: { steps: ['type:be', 'arrow', 'enter', 'enter'] },
   confirmMouse: { steps: ['type:be', 'clickBeryl'] },
   confirmUnfiltered: { steps: ['type:be', 'unfilter', 'arrow', 'enter'] },
-  confirmControlled: { steps: ['focus', 'hold:al', 'arrow', 'enter'] }
+  confirmControlled: { steps: ['focus', 'hold:al', 'arrow', 'enter'] },
+  singleDeclined: { ...closedSingle, steps: typeAndReopen },
+  singleDeclinedTextarea: { ...closedTextarea, steps: typeAndReopen },
+  singleSelected: { ...closedSingle, selected: 'beta', steps: typeAndReopen },
+  singleSelectedTextarea: { ...closedTextarea, selected: 'beta', steps: typeAndReopen },
+  singleToggle: { ...closedSingle, steps: toggleClosed },
+  singleToggleTextarea: { ...closedTextarea, steps: toggleClosed },
+  singleTakeover: { ...closedSingle, steps: takeOver },
+  singleTakeoverTextarea: { ...closedTextarea, steps: takeOver },
+  singleRetry: { ...closedSingle, steps: retryOpen },
+  singleRetryTextarea: { ...closedTextarea, steps: retryOpen },
+  singleHidden: { hideEmpty: true, selected: 'cedar', steps: hiddenResults },
+  singleHiddenTextarea: { hideEmpty: true, inherited: true, selected: 'cedar', steps: hiddenResults },
+  singleHiddenControlled: { hideEmpty: true, selected: 'cedar', steps: controlledResults },
+  singleHiddenControlledTextarea: {
+    hideEmpty: true, inherited: true, selected: 'cedar', steps: controlledResults
+  },
+  singleAccept: { ...closedSingle, acceptOpenChange: true, steps: acceptEnter },
+  singleAcceptTextarea: { ...closedTextarea, acceptOpenChange: true, steps: acceptEnter },
+  singleSpace: { ...closedSingle, steps: editSpace },
+  singleSpaceTextarea: { ...closedTextarea, steps: editSpace },
+  singleSameLabel: {
+    ...closedSingle, selected: 'beta', steps: ['type:beta', 'key:x', 'key:Backspace', 'reopen']
+  },
+  singleTab: { ...closedSingle, steps: tabAndReopen },
+  singleTabTextarea: { ...closedTextarea, steps: tabAndReopen },
+  singleHiddenBlur: { ...hiddenPopup, steps: ['type:z', 'blur', 'focus', 'type:be'] },
+  singleHiddenTab: { ...hiddenPopup, steps: ['type:z', 'key:Tab', 'focus', 'type:be'] }
 } as const satisfies Record<string, SearchReleaseSettings>;
 
 export type SearchReleaseProfile = keyof typeof searchReleaseProfiles;
@@ -123,8 +168,14 @@ export async function actOnSearchRelease(page: Page, step: Step) {
   else if (step === 'clickBeryl') {
     await page.getByRole('option', { name: 'beryl', exact: true }).click();
   }
+  else if (step === 'clickEditor') {
+    await editor.click();
+  }
   else if (step.startsWith('type:')) {
     await editor.fill(step.slice('type:'.length));
+  }
+  else if (step.startsWith('key:')) {
+    await editor.press(step.slice('key:'.length));
   }
   else {
     await page.locator(`[data-search-command="${step}"]`).dispatchEvent('click');
@@ -142,6 +193,8 @@ export function readSearchRelease(page: Page) {
     const active = rows.find(row => row.classList.contains('ant-select-item-option-active'));
     const selection = document.querySelectorAll('.ant-select-selection-item[title]');
     const prompt = document.querySelector('.ant-select-placeholder strong');
+    const label = document.querySelector('.ant-select-content .search-release-label');
+    const visibility = { visibilityProperty: true, opacityProperty: true };
     const log = document.getElementById('search-release-events');
 
     return {
@@ -152,6 +205,7 @@ export function readSearchRelease(page: Page) {
       options: rows.map(row => row.textContent?.trim() ?? ''),
       active: active?.textContent?.trim() ?? null,
       selected: [...selection].map(item => item.getAttribute('title')),
+      ...(label?.checkVisibility(visibility) && { label: label.textContent }),
       ...(prompt?.checkVisibility({ visibilityProperty: true }) && { placeholder: prompt.textContent }),
       events: JSON.parse(log?.textContent ?? '[]') as unknown[][]
     };

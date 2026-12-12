@@ -674,6 +674,11 @@
   let hiddenEmpty = $derived(filtered.length === 0
     && (notFoundContent === null || notFoundContent === false || notFoundContent === ''));
   let expanded = $derived(hydrated && isOpen && !resolvedDisabled && !hiddenEmpty);
+  // A declined opening or an empty result can hide the popup while editing continues.
+  // After an actual close the native field displays the selection even if the owner keeps a query.
+  const showSingleQuery = $derived(!multiple && hydrated && canSearch && !resolvedDisabled
+    && (isOpen || controlledSearch === undefined && search !== ''));
+  const hasSingleQuery = $derived(showSingleQuery && Boolean(search));
   let editorPlaceholder = $derived.by(() => {
     if (multiple) {
       return selectedValues.length ? undefined : placeholderText;
@@ -682,7 +687,7 @@
       return undefined;
     }
 
-    return expanded && canSearch ? selectedText || placeholderText : placeholderText;
+    return showSingleQuery ? selectedText || placeholderText : placeholderText;
   });
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
   const popupMotion = createPopupCssMotion({
@@ -1194,7 +1199,7 @@
     search: string;
     onKeyDown: typeof onKeyDown;
     preventEnterDefault: boolean;
-    openFromSpace?: boolean;
+    repeatOpenAtRoot?: boolean;
     removeLast?: () => void;
   };
   const editorKeydowns = new WeakMap<KeyboardEvent, EditorKeydown>();
@@ -1216,7 +1221,8 @@
       return;
     }
 
-    if (started?.openFromSpace) {
+    // The input and the bubbling BaseSelect handler both see the original closed popup.
+    if (started?.repeatOpenAtRoot) {
       setOpen(true, false, started.expanded);
     }
     notify?.(event);
@@ -1516,7 +1522,6 @@
 
   function openList(direction: 'first' | 'last' = 'first', previousOpen?: boolean) {
     if (!isOpen) {
-      if (!multiple) internalSearch = '';
       if (!listVisited) activeIndex = enabledIndex(-1, direction);
       if (direction === 'last') keepOpeningKeyboardActivation(enabledIndex(-1, 'last'));
     }
@@ -2079,11 +2084,10 @@
     }
     const searchLocked = !event.cancelBubble && searchKeyLock.observe(Boolean(started.search));
 
-    if (inputSlot && !started.expanded && !expanded && canSearch && event.key === ' '
+    if ((inputSlot || !started.multiple) && !started.expanded && !expanded && canSearch
+      && event.key === ' '
       && !event.ctrlKey && !event.altKey && !event.metaKey) {
-      // Input and bubbling BaseSelect independently request opening from the
-      // same closed event snapshot, before the browser inserts the space.
-      started.openFromSpace = true;
+      started.repeatOpenAtRoot = true;
       setOpen(true, false, false);
       return;
     }
@@ -2098,6 +2102,9 @@
       if (started.expanded && !expanded) {
         setOpen(true);
         if (componentDestroyed || resolvedDisabled) return;
+      }
+      else if (!expanded && canSearch && !started.multiple && event.key === 'Enter') {
+        started.repeatOpenAtRoot = true;
       }
       else if (!expanded && canSearch && event.key !== 'Enter' && event.key !== 'ArrowDown') {
         setOpen(true);
@@ -2208,7 +2215,7 @@
       setOpen(false);
     }
     else if (event.key === 'Tab') {
-      if (wasExpanded || !expanded) setOpen(false);
+      if (wasExpanded || multiple && !expanded) setOpen(false);
     }
     else if ((started?.multiple ?? multiple)
       && event.key === 'Backspace'
@@ -2266,7 +2273,7 @@
     }
 
     // The closed native editor displays the selection. An insertion starts a separate query.
-    if (!expanded && canSearch && event.inputType?.startsWith('insert')) {
+    if (!showSingleQuery && canSearch && event.inputType?.startsWith('insert')) {
       const input = event.currentTarget;
       const label = selectedText;
       if (label && input.value === label) input.setSelectionRange(0, label.length);
@@ -2288,7 +2295,7 @@
       if (componentDestroyed || input !== control || !input.isConnected || !canSearch) {
         return;
       }
-      if (multiple || expanded) {
+      if (multiple || showSingleQuery) {
         if (input.value !== nativeEditorQuery) input.value = nativeEditorQuery;
       }
     });
@@ -2333,7 +2340,9 @@
     }
 
     restoreEditorValue(input, wasControlled);
-    if (next) setOpen(true);
+    // Filtering can already have hidden or restored the list. Compare with the last committed
+    // visibility, including any synchronous owner update from onSearch.
+    if (next) setOpen(true, false, committedBlurState.expanded);
   }
 
   /** Keeps the original options and listeners if a functional separator updates its owner. */
@@ -2422,7 +2431,7 @@
 
     const next = input.value;
     // Canceling a composition can leave the displayed label in the closed single editor.
-    if (!multiple && !expanded && event.data === '' && next !== '' && next === selectedText) {
+    if (!multiple && !showSingleQuery && event.data === '' && next !== '' && next === selectedText) {
       return;
     }
 
@@ -2513,6 +2522,10 @@
 
   function closeFromNativeBlur(state: typeof committedBlurState, origin: 'editor' | 'popup') {
     if (portal.hasPendingVisibilityClose()) return;
+    // A declined opening or an empty result leaves no visible list for blur to close.
+    if (!state.multiple && !state.expanded) {
+      return;
+    }
 
     if (state.expanded && !componentDestroyed) {
       const press = popupPress?.pressRegion(list);
@@ -3039,20 +3052,20 @@
       data-select-source-empty-input={multiple && !selectedValues.length && !leading && semantics.sourceControlColors || undefined}
       data-select-value-layer={selectedLayer || undefined}
       data-select-value-has-content={selectedHasValue || undefined}
-      data-select-value-search={!multiple && expanded && canSearch && Boolean(search) || undefined}
+      data-select-value-search={hasSingleQuery || undefined}
       class={[`${prefix}-content`, selectedLayer && selectedHasValue && `${prefix}-content-has-value`,
         selectedLayer && hasSelectedStyle && `${prefix}-content-has-option-style`,
-        !multiple && expanded && canSearch && Boolean(search) && `${prefix}-content-has-search-value`, semantics.classes.content]}
+        hasSingleQuery && `${prefix}-content-has-search-value`, semantics.classes.content]}
       style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)}
       title={hasSelectedStyle ? undefined : selectedTitle}
       bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{selectValueText(placeholder)}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !nativeEditorQuery)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div>{/if}{#if selectedLayer && selected}
         {@const initialSelectedStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(
-          hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle)))}
+          hasSelectedStyle && hasSingleQuery ? { visibility: 'hidden' } : undefined, selectedStyle)))}
         <div data-ant-select-value class={[hasSelectedStyle && `${prefix}-content-value`, selectedClass]}
           style={initialSelectedStyle}
           {...selectStyleAttributes(mergeSelectStyle(
-            hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle))} {@attach selectStyle(() => mergeSelectStyle(
-            hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle))} title={hasSelectedStyle ? selectedTitle : undefined}>
+            hasSelectedStyle && hasSingleQuery ? { visibility: 'hidden' } : undefined, selectedStyle))} {@attach selectStyle(() => mergeSelectStyle(
+            hasSelectedStyle && hasSingleQuery ? { visibility: 'hidden' } : undefined, selectedStyle))} title={hasSelectedStyle ? selectedTitle : undefined}>
           <RenderContent value={selected.label as RenderEmptyContent} />
         </div>{/if}{#if multiple}
         {#each tagView.tags as tag, index (tag.value)}
@@ -3139,9 +3152,7 @@
         required={multiple || selectedRaw !== undefined && selectedLabelScope && selectedText === ''
           ? false : attributes.required}
         disabled={resolvedDisabled}
-        value={multiple
-            ? nativeEditorQuery
-            : expanded && canSearch ? search : selectedText}
+        value={multiple || showSingleQuery ? nativeEditorQuery : selectedText}
         placeholder={editorPlaceholder}
         onkeydown={handleKeydown}
         onbeforeinput={handleBeforeInput}
