@@ -17,6 +17,12 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the active Select option in place when using modified Home or End
+  to move the caret or select text in the search field.
+- Handle Ctrl, Alt, or Meta plus Backspace in Select and TreeSelect
+  without canceling the browser's default action. In `multiple` and `tags`
+  modes, Select now removes the last enabled tag once search is empty
+  and the editing delay has elapsed.
 - Confirm the active option in a single Select with Tab or Shift+Tab.
   Keep multiple and tags lists open when the application cancels focus traversal.
 - Preserve the opening request of a multiple Select through Tab and blur

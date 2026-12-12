@@ -621,6 +621,9 @@ handler cancels Tab or directs focus into the popup. It closes after
 focus leaves both the selector and its popup.
 [Tab and blur comparison](../../../tests/reference/ant-design-tree-select-tab-focus-reference.json)
 Backspace removes the last available tag in empty search.
+With Ctrl, Alt, or Meta held, tag removal leaves the browser's default
+action available to the editor. The root `onKeyDown` sees the event
+after `onChange` and `onDeselect`.
 After a keydown with a nonempty query, tag removal waits for
 250 ms without keydowns. This also applies to a custom editor.
 [Keyboard reference](../../../tests/reference/ant-design-select-held-keys-observation.json)

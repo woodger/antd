@@ -11,15 +11,22 @@
   let generation = $state(0);
   const options = $derived(selectKeyOptions.filter(option => profile.mode !== 'tags' || !option.disabled));
 
+  /** Records whether the selector leaves text editing shortcuts to the browser. */
+  function onKeyDown(event: KeyboardEvent) {
+    events.push(['down', event.key, event.repeat]);
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) {
+      events.push(['shortcut', event.key, event.defaultPrevented]);
+    }
+  }
+
   const fieldProps = $derived({
     id: 'key-editor',
     open: profile.open,
     defaultValue: profile.selected ? options.map(option => option.value) : undefined,
-    showSearch: {},
     virtual: false,
     style: { width: 240 },
     onInputKeyDown: (event: KeyboardEvent) => events.push(['input', event.key, event.repeat]),
-    onKeyDown: (event: KeyboardEvent) => events.push(['down', event.key, event.repeat]),
+    onKeyDown,
     onKeyUp: profile.recordKeyUp === false ? undefined
       : (event: KeyboardEvent) => events.push(['up', event.key, event.repeat]),
     onChange: (value: string[] | string | undefined) => events.push(['change', value]),
@@ -40,9 +47,11 @@
   {#key generation}
     {#if profile.tree}
       <TreeField {...fieldProps} components={profile.customInput ? { input: treeInput } : undefined}
-        multiple treeData={options} />
+        multiple treeData={options} showSearch={{}} />
     {:else}
-      <SelectField {...fieldProps} components={profile.customInput ? { input: 'input' } : undefined}
+      <SelectField {...fieldProps}
+        components={profile.customInput ? { input: profile.customInput } : undefined}
+        showSearch={profile.trackCaret ? { filterOption: false } : {}}
         mode={profile.mode} {options} />
     {/if}
   {/key}

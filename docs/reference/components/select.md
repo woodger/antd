@@ -427,6 +427,12 @@ They keep focus on the editor and leave the browser's default key handling
 available. The shortcuts also apply to AutoComplete and custom editors.
 [Keyboard comparison](../../../tests/reference/ant-design-select-platform-keys-observation.json)
 
+In an open list, plain Home and End move to the first and last enabled
+options. With Shift, Ctrl, Alt, or Meta, the browser handles Home and End
+and the active option stays in place. For example, Shift+Home selects
+text from the caret back to the start of the line.
+[Caret and selection measurements](../../../tests/reference/ant-design-select-held-keys-observation.json)
+
 Search defaults off for single and on for multiple.
 `showSearch` overrides those defaults. Tags always allows
 search, including with `showSearch={false}`. Clicking an
@@ -437,10 +443,11 @@ keeps their types. Numeric `0` and string `"0"` are distinct.
 The owner's array is left intact.
 
 The remove button or Backspace with empty search removes an
-enabled selection. Backspace uses the last available selection.
-After a keydown with a nonempty query, tag removal waits for
-250 ms without keydowns. This also applies when confirming an
-option with Enter clears the query.
+enabled selection. Backspace uses the last available selection,
+including when Ctrl, Alt, or Meta is held. After a keydown with a
+nonempty query, tag removal waits for 250 ms without keydowns.
+This also applies after Ctrl+Backspace erases a word or Enter
+confirms an option and clears the query.
 Disabled options cannot be selected or removed individually,
 even if already selected. `allowClear` shows a clear button for
 all values. A user change sends a new callback array. Mutating

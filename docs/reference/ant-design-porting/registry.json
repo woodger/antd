@@ -17148,7 +17148,7 @@
         },
         {
           "id": "held-keys",
-          "title": "Enter confirmation and Backspace after search during repeated keydown",
+          "title": "Enter confirmation, search editing shortcuts and Backspace after search",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -17159,7 +17159,7 @@
             "tests/browser/select/select-held-keys.spec.ts",
             "docs/reference/components/select.md"
           ],
-          "note": "Ant Design 6.6.8 and rc-select 1.10.1 confirm once per held Enter in the open list. Keyup and editor blur release the lock while input and root callbacks continue receiving repeats. Keydowns extend the 250 ms Backspace lock after a query, including when Enter clears the query. The capture records repeated and separate presses, custom input, disabled tag order, and remount. The existing uncontrolled tags shortcut still opens and chooses on the initial Enter."
+          "note": "Ant Design 6.6.8 and rc-select 1.10.1 confirm once per held Enter in the open list. Keyup and editor blur release the lock while input and root callbacks continue receiving repeats. Keydowns extend the 250 ms Backspace lock after a query, including when Enter clears the query. The capture records repeated and separate presses, custom input, disabled tag order, and remount. The existing uncontrolled tags shortcut still opens and chooses on the initial Enter. Two matching recordings check modified Home and End with the active option, caret, range direction and key callbacks in single, multiple, tags and replacement editors. Svelte retains plain Home and End for option navigation. Ctrl, Alt and Meta with Backspace remove the last enabled tag after the same quiet period and leave native editing available."
         },
         {
           "id": "platform-option-keys",
@@ -21713,7 +21713,7 @@
             "tests/browser/select/select-held-keys.spec.ts",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "The Ant Design 6.6.8 runtime uses the rc-select 1.10.1 search lock in TreeSelect. The default and authored editors protect selected tags after erasing the query. Repeated and separate Backspace presses during the quiet period leave the tags alone while still delivering key callbacks. After the pause, Backspace removes the last enabled tag. A new mount starts without the previous editor's timer."
+          "note": "The Ant Design 6.6.8 runtime uses the rc-select 1.10.1 search lock in TreeSelect. The default and authored editors protect selected tags after erasing the query. Repeated and separate Backspace presses during the quiet period leave the tags alone while still delivering key callbacks. After the pause, Backspace removes the last enabled tag. A new mount starts without the previous editor's timer. With Ctrl, Alt or Meta held, two matching recordings verify that onKeyDown sees an unprevented Backspace after change and deselection. A disabled final tag survives all three gestures."
         },
         {
           "id": "inherited-scrollbar",

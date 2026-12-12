@@ -1807,7 +1807,7 @@
       const removeValue = started ? started.removeValue
         : isMultiple && !search ? display.findLast(item => !item.disabled)?.value : undefined;
       if (removeValue !== undefined) {
-        event.preventDefault();
+        if (!event.ctrlKey && !event.metaKey && !event.altKey) event.preventDefault();
         choose(removeValue, 'selection');
       }
       return;

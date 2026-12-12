@@ -2082,8 +2082,7 @@
       preventEnterDefault: event.key === 'Enter' && !event.isComposing && !composing
     };
     if (!alreadyPrevented && !resolvedDisabled && !event.isComposing && !composing
-      && started.multiple && !started.search && event.key === 'Backspace'
-      && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      && started.multiple && !started.search && event.key === 'Backspace') {
       started.removeLast = readKeyboardRemoval();
     }
     editorKeydowns.set(event, started);
@@ -2194,8 +2193,9 @@
       return;
     }
 
+    const commandModifier = event.ctrlKey || event.altKey || event.metaKey;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (!wasExpanded && (expanded || event.ctrlKey || event.altKey || event.metaKey)) {
+      if (!wasExpanded && (expanded || commandModifier)) {
         return;
       }
 
@@ -2209,6 +2209,11 @@
       }
     }
     else if ((event.key === 'Home' || event.key === 'End') && wasExpanded) {
+      // Only plain Home and End navigate options. Text selection belongs to the editor.
+      if (event.shiftKey || commandModifier) {
+        return;
+      }
+
       event.preventDefault();
       activate(enabledIndex(-1, event.key === 'Home'
         ? 'first'
@@ -2246,11 +2251,9 @@
     else if ((started?.multiple ?? multiple)
       && event.key === 'Backspace'
       && !(started?.search ?? search)
-      && !searchLocked
-      && !event.ctrlKey
-      && !event.metaKey
-      && !event.altKey) {
-      if (!rootSlot && !inputSlot) event.preventDefault();
+      && !searchLocked) {
+      // Modified Backspace removes the same tag while preserving the browser's default action.
+      if (!rootSlot && !inputSlot && !commandModifier) event.preventDefault();
       if (started) started.removeLast?.();
       else {
         const last = tags.findLast(tag => !tag.disabled);
@@ -2265,11 +2268,7 @@
       event.preventDefault();
       choose(undefined);
     }
-    else if (!canSearch
-      && event.key.length === 1
-      && !event.ctrlKey
-      && !event.metaKey
-      && !event.altKey) {
+    else if (!canSearch && event.key.length === 1 && !commandModifier) {
       typeahead = (event.timeStamp - lastTyped > 700 ? '' : typeahead) + event.key;
       lastTyped = event.timeStamp;
       const matches = flattenSelectData<RawValue, OptionType>(options, fields)

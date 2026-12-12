@@ -32,7 +32,7 @@
     },
     "locale": "en-US",
     "timezoneId": "UTC",
-    "browser": "158.0.8127.88"
+    "browser": "158.0.8127.107"
   },
   "samples": {
     "select-open-enter": [
@@ -172,6 +172,127 @@
       {"step":"focus","query":"","expanded":"true","focused":true,"events":[]},
       {"step":"backspace-down","query":"","expanded":"true","focused":true,"events":[["input","Backspace",false],["change",["alpha","locked"]],["deselect","beta"],["down","Backspace",false]]},
       {"step":"backspace-up","query":"","expanded":"true","focused":true,"events":[["up","Backspace",false]]}
+    ],
+    "single-range": [
+      {"step":"focus","query":"","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[0,0,"forward"]},
+      {"step":"word","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[5,5,"forward"]},
+      {"step":"ArrowDown","query":"alpha","expanded":"true","focused":true,"events":[["input","ArrowDown",false],["down","ArrowDown",false],["up","ArrowDown",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false]],"active":"Beta","range":[0,2,"backward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false]],"active":"Beta","range":[2,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Control+Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,2,"backward"]},
+      {"step":"Control+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Control",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"Control+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Control",false]],"active":"Beta","range":[0,0,"forward"]},
+      {"step":"Control+Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Alt+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Alt",false]],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Meta+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Meta",false],["down","Meta",false],["shortcut","Meta",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Meta",false]],"active":"Beta","range":[2,2,"forward"]}
+    ],
+    "multiple-range": [
+      {"step":"focus","query":"","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[0,0,"forward"]},
+      {"step":"word","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[5,5,"forward"]},
+      {"step":"ArrowDown","query":"alpha","expanded":"true","focused":true,"events":[["input","ArrowDown",false],["down","ArrowDown",false],["up","ArrowDown",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false]],"active":"Beta","range":[0,2,"backward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false]],"active":"Beta","range":[2,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Control+Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,2,"backward"]},
+      {"step":"Control+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Control",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"Control+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Control",false]],"active":"Beta","range":[0,0,"forward"]},
+      {"step":"Control+Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Alt+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Alt",false]],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Meta+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Meta",false],["down","Meta",false],["shortcut","Meta",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Meta",false]],"active":"Beta","range":[2,2,"forward"]}
+    ],
+    "tags-range": [
+      {"step":"focus","query":"","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[0,0,"forward"]},
+      {"step":"word","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[5,5,"forward"]},
+      {"step":"ArrowDown","query":"alpha","expanded":"true","focused":true,"events":[["input","ArrowDown",false],["down","ArrowDown",false],["up","ArrowDown",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false]],"active":"Beta","range":[0,2,"backward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false]],"active":"Beta","range":[2,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Control+Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,2,"backward"]},
+      {"step":"Control+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Control",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"Control+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Control",false]],"active":"Beta","range":[0,0,"forward"]},
+      {"step":"Control+Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Alt+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Alt",false]],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Meta+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Meta",false],["down","Meta",false],["shortcut","Meta",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Meta",false]],"active":"Beta","range":[2,2,"forward"]}
+    ],
+    "input-range": [
+      {"step":"focus","query":"","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[0,0,"forward"]},
+      {"step":"word","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[5,5,"forward"]},
+      {"step":"ArrowDown","query":"alpha","expanded":"true","focused":true,"events":[["input","ArrowDown",false],["down","ArrowDown",false],["up","ArrowDown",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false]],"active":"Beta","range":[0,2,"backward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false]],"active":"Beta","range":[2,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Control+Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,2,"backward"]},
+      {"step":"Control+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Control",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"Control+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Control",false]],"active":"Beta","range":[0,0,"forward"]},
+      {"step":"Control+Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Alt+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Alt",false]],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Meta+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Meta",false],["down","Meta",false],["shortcut","Meta",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Meta",false]],"active":"Beta","range":[2,2,"forward"]}
+    ],
+    "textarea-range": [
+      {"step":"focus","query":"","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[0,0,"forward"]},
+      {"step":"word","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Alpha","range":[5,5,"forward"]},
+      {"step":"ArrowDown","query":"alpha","expanded":"true","focused":true,"events":[["input","ArrowDown",false],["down","ArrowDown",false],["up","ArrowDown",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false]],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false]],"active":"Beta","range":[2,3,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Control+Shift+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,2,"backward"]},
+      {"step":"Control+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Control",false]],"active":"Beta","range":[5,5,"forward"]},
+      {"step":"Control+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Control",false]],"active":"Beta","range":[0,0,"forward"]},
+      {"step":"Control+Shift+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Shift",false],["down","Shift",false],["shortcut","Shift",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Shift",false],["up","Control",false]],"active":"Beta","range":[0,5,"forward"]},
+      {"step":"caret","query":"alpha","expanded":"true","focused":true,"events":[],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Alt+Home","query":"alpha","expanded":"true","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Home",false],["down","Home",false],["shortcut","Home",false],["up","Home",false],["up","Alt",false]],"active":"Beta","range":[2,2,"forward"]},
+      {"step":"Meta+End","query":"alpha","expanded":"true","focused":true,"events":[["input","Meta",false],["down","Meta",false],["shortcut","Meta",false],["input","End",false],["down","End",false],["shortcut","End",false],["up","End",false],["up","Meta",false]],"active":"Beta","range":[2,2,"forward"]}
+    ],
+    "multiple-word": [
+      {"step":"focus","query":"","expanded":"true","focused":true,"events":[]},
+      {"step":"word","query":"alpha","expanded":"true","focused":true,"events":[]},
+      {"step":"Control+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Control",false]]},
+      {"step":"Control+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Control",false]]},
+      {"step":200,"query":"","expanded":"true","focused":true,"events":[]},
+      {"step":"Alt+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Alt",false]]},
+      {"step":250,"query":"","expanded":"true","focused":true,"events":[]},
+      {"step":"Control+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Backspace",false],["change",["alpha","locked"]],["deselect","beta"],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Control",false]]},
+      {"step":"Meta+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Meta",false],["down","Meta",false],["shortcut","Meta",false],["input","Backspace",false],["change",["locked"]],["deselect","alpha"],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Meta",false]]},
+      {"step":"Alt+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Alt",false]]}
+    ],
+    "tags-word": [
+      {"step":"focus","query":"","expanded":"true","focused":true,"events":[]},
+      {"step":"word","query":"alpha","expanded":"true","focused":true,"events":[]},
+      {"step":"Control+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Control",false]]},
+      {"step":"Control+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Control",false]]},
+      {"step":200,"query":"","expanded":"true","focused":true,"events":[]},
+      {"step":"Alt+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Alt",false]]},
+      {"step":250,"query":"","expanded":"true","focused":true,"events":[]},
+      {"step":"Control+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Backspace",false],["change",["alpha"]],["deselect","beta"],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Control",false]]},
+      {"step":"Meta+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Meta",false],["down","Meta",false],["shortcut","Meta",false],["input","Backspace",false],["change",[]],["deselect","alpha"],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Meta",false]]},
+      {"step":"Alt+Backspace","query":"","expanded":"true","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Alt",false]]}
+    ],
+    "input-modified-backspace": [
+      {"step":"focus","query":"","expanded":"false","focused":true,"events":[]},
+      {"step":"Alt+Backspace","query":"","expanded":"false","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Backspace",false],["change",["alpha","locked"]],["deselect","beta"],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Alt",false]]},
+      {"step":"Control+Backspace","query":"","expanded":"false","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Backspace",false],["change",["locked"]],["deselect","alpha"],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Control",false]]},
+      {"step":"Meta+Backspace","query":"","expanded":"false","focused":true,"events":[["input","Meta",false],["down","Meta",false],["shortcut","Meta",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Meta",false]]}
+    ],
+    "tree-modified-backspace": [
+      {"step":"focus","query":"","expanded":"false","focused":true,"events":[]},
+      {"step":"Meta+Backspace","query":"","expanded":"false","focused":true,"events":[["input","Meta",false],["down","Meta",false],["shortcut","Meta",false],["input","Backspace",false],["change",["alpha","locked"]],["deselect","beta"],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Meta",false]]},
+      {"step":"Alt+Backspace","query":"","expanded":"false","focused":true,"events":[["input","Alt",false],["down","Alt",false],["shortcut","Alt",false],["input","Backspace",false],["change",["locked"]],["deselect","alpha"],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Alt",false]]},
+      {"step":"Control+Backspace","query":"","expanded":"false","focused":true,"events":[["input","Control",false],["down","Control",false],["shortcut","Control",false],["input","Backspace",false],["down","Backspace",false],["shortcut","Backspace",false],["up","Backspace",false],["up","Control",false]]}
     ]
   }
 }
