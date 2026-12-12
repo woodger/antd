@@ -636,6 +636,10 @@ virtualization and `listHeight={0}` removes the height limit.
 node. Scroll preserves the active key. `aria-activedescendant`
 points to the node while its row is mounted. Pointer movement
 on a row clears the active keyboard node as in rc-tree.
+The open tree also exposes the active node's `value` in a visually
+hidden `aria-live="assertive"` region. This includes numeric zero.
+The announcement reads the original `value` property even with
+custom `fieldNames`.
 
 `bind:nativeElement` and `bind:inputElement` expose the DOM.
 `bind:this` provides `TreeSelectRef` with `focus(options)`,
@@ -659,6 +663,14 @@ idle. It is absent without overflow or with `virtual=false`.
 It supports placement, size, status, variant, `treeLine`,
 `treeIcon`, `switcherIcon`, `notFoundContent`, loading, RTL,
 themes, Compact, and ConfigProvider and Form disabled state.
+
+When the source tree has no nodes, `notFoundContent={null}`, `false`,
+or an empty string hides the popup while preserving its requested
+open state. The single editor keeps the query through blur and Tab.
+Loading data restores the popup without a new `onOpenChange` event.
+Filtering every node out of a populated tree leaves the popup open.
+The Svelte component keeps numeric `0` visible as empty content.
+[Empty options comparison](../../../tests/reference/ant-design-choice-empty-options-reference.json)
 
 `name` and FormItem create hidden inputs with raw values for
 native FormData. The Form model stores raw scalars and arrays

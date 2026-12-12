@@ -17,6 +17,12 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the opening request and single search text while Cascader or
+  TreeSelect waits for options with `notFoundContent={null}`. Restoring
+  data shows the filtered results without another opening request.
+- Apply Cascader's menu item content class to its disabled empty row.
+- Expose the active TreeSelect value in a visually hidden live region
+  while the tree is open.
 - Keep the single Select query visible when the parent declines to open
   the list or `notFoundContent={null}` hides empty results. Preserve the
   filter through blur and repeated attempts to open the list.

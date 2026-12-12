@@ -251,8 +251,8 @@
       <li role="presentation" class={[
         `${prefixCls}-menu-item ${prefixCls}-menu-item-disabled`, classes.listItem
       ]} style={styles.listItem} ondblclick={onClose}>
-        <span role="menuitemcheckbox" aria-checked="false" aria-disabled="true"
-          title={emptyTitle}>{@render empty()}</span>
+        <div class={`${prefixCls}-menu-item-content`} role="menuitemcheckbox"
+          aria-checked="false" aria-disabled="true" title={emptyTitle}>{@render empty()}</div>
       </li>
     </ul>{/if}
   {/each}

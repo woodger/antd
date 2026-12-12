@@ -5,6 +5,45 @@ import TreeSelectFixtures from '../../browser/fixtures/TreeSelectFixtures.svelte
 import tabFocusReference from '../../reference/ant-design-tree-select-tab-focus-reference.json';
 
 describe('TreeSelect SSR', () => {
+  it.each([
+    { notFoundContent: null, expanded: false },
+    { notFoundContent: false, expanded: false },
+    { notFoundContent: '', expanded: false },
+    { notFoundContent: 0, expanded: true },
+    { notFoundContent: 'Loading', expanded: true }
+  ])('keeps the query while waiting for data with $notFoundContent', ({
+    notFoundContent, expanded
+  }) => {
+    const onOpenChange = vi.fn();
+    const onSearch = vi.fn();
+
+    const { body } = render(TreeSelect, {
+      props: {
+        treeData: [], open: true, notFoundContent,
+        showSearch: { searchValue: 'pending', onSearch }, onOpenChange
+      }
+    });
+
+    expect(body).toContain(`aria-expanded="${expanded}"`);
+    expect(body).toContain('value="pending"');
+    expect(body).not.toContain('aria-live="assertive"');
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(onSearch).not.toHaveBeenCalled();
+  });
+
+  it('keeps the open tree when a query filters out every supplied node', () => {
+    const { body } = render(TreeSelect, {
+      props: {
+        treeData: [{ value: 'one', title: 'One' }], defaultOpen: true,
+        notFoundContent: null, showSearch: { searchValue: 'missing' }
+      }
+    });
+
+    expect(body).toContain('aria-expanded="true"');
+    expect(body).toContain('value="missing"');
+    expect(body).not.toContain('role="treeitem"');
+  });
+
   it(
     'renders scalar labels, raw form values and tree popup semantics',
     () => {

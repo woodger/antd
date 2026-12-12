@@ -389,12 +389,15 @@
   let controlId = $derived(id ?? field?.id ?? `ant-tree-select-${generated}`);
   let internalOpen = $state(untrack(() => defaultOpen));
   let rawOpen = $derived(Boolean(open ?? internalOpen));
-  let visible = $derived(rawOpen && !blocked);
+  // TreeSelect checks the original tree before filtering. Numeric zero remains displayable.
+  const suppressEmpty = $derived(data.length === 0
+    && (notFoundContent === null || notFoundContent === false || notFoundContent === ''));
+  let visible = $derived(rawOpen && !blocked && !suppressEmpty);
   const hideMultipleQuery = $derived(isMultiple && !rawOpen && autoClear);
   let editorQuery = $derived(canSearch && !hideMultipleQuery ? search : '');
   // A declined opening keeps the local draft. A closed controlled editor shows the selection.
   const showSingleQuery = $derived(!isMultiple && canSearch && !blocked
-    && (visible || controlledSearch === undefined && search !== ''));
+    && (rawOpen || controlledSearch === undefined && search !== ''));
   let inputValue = $derived(
     isMultiple || showSingleQuery ? editorQuery
       : titleSnippet || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
@@ -566,6 +569,20 @@
   let treeElement = $state<HTMLDivElement>();
   let active = $state<TreeKey | null>(null);
   let activeDescendant = $state<string>();
+  const announcement = $derived.by(() => {
+    if (!visible || active === null) {
+      return undefined;
+    }
+
+    const entry = index.entities.get(String(active));
+    if (!entry) {
+      return undefined;
+    }
+
+    // rc-tree-select announces the literal node.value, independent of the title and fieldNames.
+    const value: unknown = Reflect.get(entry.node, 'value');
+    return typeof value === 'string' || typeof value === 'number' ? value : '';
+  });
   // An undefined local list lets Tree retain its current expansion when control is released.
   let localExpandedKeys = $state.raw(untrack(() => treeDefaultExpandedKeys?.slice()));
   let searchExpanded = $state.raw<TreeKey[]>([]);
@@ -2012,6 +2029,16 @@
     border:0;
     overflow:visible;
   }
+  .popup-body > [aria-live="assertive"] {
+    width:0;
+    height:0;
+    display:flex;
+    overflow:hidden;
+    opacity:0;
+    border:0;
+    padding:0;
+    margin:0;
+  }
   /* Let the tree's mouse press handler retain editor focus over a disabled checkbox. */
   .popup-body > :global([data-ant-tree-root]) :global(button[data-ant-tree-checkbox]:disabled) {
     pointer-events:none;
@@ -2070,6 +2097,9 @@
 {/snippet}
 {#snippet menu()}
   <div class="popup-body" role="presentation" bind:this={menuElement}>
+    {#if filtered.length && announcement !== undefined}
+      <span aria-live="assertive">{announcement}</span>
+    {/if}
     {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
       height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
       classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}

@@ -1018,7 +1018,8 @@
     }
 
     changeSearch(next, state);
-    if (next && !disposed) requestOpen(true);
+    // Use the last rendered menu, including an owner update flushed synchronously by onSearch.
+    if (next && !disposed) requestOpen(true, committedControl?.visible);
   }
 
   function handleSearch(event: Event & { currentTarget: HTMLInputElement; }) {
@@ -1149,8 +1150,12 @@
     }
     onfocus?.(event);
   }
+
+  // Clearing a multiple query on blur can restore the menu before focusout reaches the root.
+  let editorHiddenAtBlur = false;
   function blurEditor(event: EditorFocusEvent) {
     const state = committedControl;
+    editorHiddenAtBlur = state?.visible === false;
     enterHeld = false;
     if (state?.multiple) internalSearch = '';
     if (state && !state.blocked) {
@@ -1410,7 +1415,8 @@
     }
   }
   function closeFromBlur() {
-    requestOpen(false);
+    // Suppressed results leave the opening pending until options arrive.
+    if (visible) requestOpen(false);
     if (isMultiple) internalSearch = '';
   }
 
@@ -1428,6 +1434,7 @@
       return;
     }
     const press = popupPress?.pressRegion(popup);
+    const hiddenAtBlur = event.target === committedControl?.editor && editorHiddenAtBlur;
     queueMicrotask(() => {
       if (root !== element || !element.isConnected) {
         return;
@@ -1438,7 +1445,7 @@
       focused = false;
       enterHeld = false;
       if (!disabled) field?.onBlur();
-      if (press === 'content' || disposed) {
+      if (press === 'content' || hiddenAtBlur || disposed) {
         return;
       }
       if (visible && (fromPopup || press === 'padding')) {

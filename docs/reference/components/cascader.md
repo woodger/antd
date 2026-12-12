@@ -137,6 +137,8 @@ to update the query.
 
 An editing key that opens the list requests opening before the text input.
 Text insertion without a keydown reports the search before requesting open.
+If the owner opens the menu synchronously in `onSearch`, the field skips
+the duplicate opening request.
 The search callback belongs to the input action even if a splitter replaces
 it synchronously. Removing the field cancels a subsequent search opening
 and a pending token close.
@@ -191,6 +193,17 @@ query, Left and Right preserve native caret and selection behavior.
 When custom popup content replaces the menu, navigation and selection
 wait for the original menu to mount. The built-in editor exposes menu
 relationships while their targets exist.
+
+With `notFoundContent={null}`, an empty source or a search with no
+matches hides the menu. While hidden, a single field keeps its query
+through blur and Tab. A multiple field clears its local query on blur,
+which can reveal the menu again. Supplying new options or an empty
+message restores a pending popup without firing `onOpenChange`.
+If the menu is still hidden after `onSearch`, a nonempty input requests
+`onOpenChange(true)` even if the next render restores matches.
+The empty message uses the
+disabled menu item's `-menu-item-content` class.
+[Empty options comparison](../../../tests/reference/ant-design-choice-empty-options-reference.json)
 
 When an option update removes the active child, keyboard navigation and
 the editor's active descendant follow the deepest remaining node on the

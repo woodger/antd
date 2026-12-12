@@ -8661,9 +8661,17 @@
             "tests/browser/empty/render-empty.spec.ts",
             "tests/browser/fixtures/ant-design-render-empty-reference.json",
             "tests/browser/fixtures/render-empty-native-reference.json",
-            "docs/reference/render-empty.md"
+            "docs/reference/render-empty.md",
+            "src/lib/cascader/CascaderColumns.svelte",
+            "tests/browser/choice-empty-options-driver.ts",
+            "tests/browser/choice-empty-options.spec.ts",
+            "tests/browser/fixtures/ChoiceEmptyOptionsFixture.svelte",
+            "tests/browser/fixtures/choice-empty-options.client.ts",
+            "tests/browser/fixtures/ant-design-choice-empty-options-capture.mjs",
+            "tests/reference/ant-design-choice-empty-options-reference.json",
+            "docs/reference/components/cascader.md"
           ],
-          "note": "Cascader и CascaderPanel сообщают одно имя Cascader; local notFoundContent !== undefined имеет приоритет. Falsy callback выбирает simple small Empty, без callback сохраняется прежний simple Empty. Suppressed local values и native controller не меняются."
+          "note": "Cascader и CascaderPanel сообщают одно имя Cascader; local notFoundContent !== undefined имеет приоритет. Falsy callback выбирает simple small Empty, без callback сохраняется прежний simple Empty. Suppressed local values и native controller не меняются. Two matching React 6.6.8 runs cover 25 profiles and 127 observations for Cascader. An empty filtered menu retains the pending open request through blur and Tab. Typing compares against the previous visibility. The disabled empty row exposes the menu item content class."
         },
         {
           "id": "inherited-variants",
@@ -20867,9 +20875,17 @@
             "tests/browser/empty/render-empty.spec.ts",
             "tests/browser/fixtures/ant-design-render-empty-reference.json",
             "tests/browser/fixtures/render-empty-native-reference.json",
-            "docs/reference/render-empty.md"
+            "docs/reference/render-empty.md",
+            "tests/package/tree-select/tree-select.ssr.test.ts",
+            "tests/browser/choice-empty-options-driver.ts",
+            "tests/browser/choice-empty-options.spec.ts",
+            "tests/browser/fixtures/ChoiceEmptyOptionsFixture.svelte",
+            "tests/browser/fixtures/choice-empty-options.client.ts",
+            "tests/browser/fixtures/ant-design-choice-empty-options-capture.mjs",
+            "tests/reference/ant-design-choice-empty-options-reference.json",
+            "docs/reference/components/tree-select.md"
           ],
-          "note": "Local notFoundContent !== undefined перекрывает общий renderer. Falsy callback выбирает simple small Empty; отсутствие callback сохраняет native locale text. Native local zero остаётся видимым, в отличие от source popup; свежий baseline закреплён отдельно."
+          "note": "Local notFoundContent !== undefined перекрывает общий renderer. Falsy callback выбирает simple small Empty; отсутствие callback сохраняет native locale text. Native local zero остаётся видимым, в отличие от source popup; свежий baseline закреплён отдельно. Two matching React 6.6.8 runs cover 25 profiles and 127 observations for TreeSelect. Only empty source data suppresses the popup. The open tree announces the active node value, including zero. Multiple blur without a focus destination retains the native detachment check and event order."
         },
         {
           "id": "rich-label-search",
