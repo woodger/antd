@@ -5,7 +5,9 @@ import type { CssMotionEvent } from '../motion/css-motion.types';
 import { resolveMotionDurationExpression } from '../motion/motion-duration.dom';
 import { parseCssDuration } from '../motion/motion-duration.engine';
 import { createModalNamedMotion } from './modal-named-motion.dom';
-import { getModalMousePoint, getModalTransformOrigin } from './modal-origin.dom';
+import {
+  getModalMousePoint, getModalPanel, getModalScrollport, getModalTransformOrigin
+} from './modal-origin.dom';
 import type { ModalMousePosition } from './modal.types';
 import type { AliasToken } from '../theme/theme-token.types';
 
@@ -55,7 +57,7 @@ function createModalStockMotion(
   callbacks: ModalMotionCallbacks,
   getMask: () => HTMLElement | undefined
 ) {
-  const panel = dialog.querySelector<HTMLElement>(':scope > [data-ant-modal-panel]');
+  const panel = getModalPanel(dialog);
   if (!panel) {
     throw new Error('Modal requires a panel');
   }
@@ -213,7 +215,7 @@ export function createModalMotion(dialog: HTMLDialogElement, callbacks: ModalMot
   /** A mask with a custom z-index stays inside its layer. */
   function getMask() {
     const selector = ':scope > [data-ant-modal-backdrop], :scope > [data-ant-modal-mask-layer] > [data-ant-modal-backdrop]';
-    return dialog.querySelector<HTMLElement>(selector) ?? undefined;
+    return getModalScrollport(dialog)?.querySelector<HTMLElement>(selector) ?? undefined;
   }
 
   /** Identifies closes that can leave the panel animating under its current attachment. */

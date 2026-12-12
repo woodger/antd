@@ -9,10 +9,12 @@ import {
 import { createDialogClipStyle, type DialogClipping } from '../dialog/dialog-clip-style.dom';
 import { createDialogOverflowReader } from '../dialog/dialog-overflow.dom';
 import { dialogClipCorners, projectDialogClipPoint } from '../dialog/dialog-overflow.engine';
+import { getPopupActiveElement } from '../popup/popup.dom';
 import { getPopupBoxEdges, readPopupCSSZoom } from '../popup/popup-geometry.dom';
 import { getPopupPlaneProjection } from '../popup/popup-plane.engine';
 import { connectInlineStyle } from '../style/inline-style.dom';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
+import { getModalPanel, getModalScrollport } from './modal-origin.dom';
 
 interface LocalLayoutOptions {
   local: boolean;
@@ -25,6 +27,7 @@ interface LocalLayoutProjection {
   style: InlineStyleLayer;
   key: string;
   clipping: DialogClipping;
+  scrolling: boolean;
 }
 
 type ModalWindow = NonNullable<Document['defaultView']>;
@@ -59,14 +62,35 @@ export function connectModalLocalLayout(
 
   /** Returns to ordinary dialog styling, including the current width and height props. */
   function restore(options: LocalLayoutOptions) {
+    dialog.removeAttribute('data-ant-modal-local-content');
     if (!painted) return;
 
+    setScrolling(false);
     painted = undefined;
     authored = undefined;
     applyAuthoredLayout(authoredStyle, options);
     write([authoredStyle.cssText]);
     clipStyle.clear();
     dialog.removeAttribute('data-ant-modal-projected');
+  }
+
+  /** Switches the live scroll viewport while preserving focus and resetting a retired offset. */
+  function setScrolling(active: boolean) {
+    if (active === dialog.hasAttribute('data-ant-modal-scrolling')) return;
+
+    const scrollport = getModalScrollport(dialog);
+    if (!active && scrollport) {
+      scrollport.scrollLeft = 0;
+      scrollport.scrollTop = 0;
+    }
+    dialog.toggleAttribute('data-ant-modal-scrolling', active);
+    if (!active || !scrollport) return;
+
+    // Native autofocus can run before the panel moves into the new scroll viewport.
+    const focused = getPopupActiveElement(dialog);
+    if (focused && scrollport.contains(focused)) {
+      focused.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    }
   }
 
   /** Measures geometry before opening motion and resamples moving ancestors while visible. */
@@ -88,6 +112,7 @@ export function connectModalLocalLayout(
         const clipPath = clipStyle.paint(next.clipping);
         const clipLayer: InlineStyleLayer = clipPath ? [['clip-path', clipPath, 'important']] : undefined;
         write([authoredStyle.cssText, next.style, clipLayer]);
+        setScrolling(next.scrolling);
         dialog.setAttribute('data-ant-modal-projected', '');
         painted = next;
         authored = options;
@@ -211,8 +236,12 @@ function createLocalLayoutReader(dialog: HTMLDialogElement, view: ModalWindow) {
       }
     }
 
-    const live = view.getComputedStyle(dialog);
-    const size = getDialogBorderBox(dialog, live);
+    const scrollport = getModalScrollport(dialog);
+    const content = dialog.hasAttribute('data-ant-modal-scrolling')
+      ? scrollport?.querySelector<HTMLElement>(':scope > [data-ant-modal-scroll-content]') : undefined;
+    const source = content ?? dialog;
+    const live = view.getComputedStyle(source);
+    const size = getDialogBorderBox(source, live);
     const width = Math.max(0, size.width - getPopupBoxEdges(live, 'width'));
     const height = Math.max(0, size.height - getPopupBoxEdges(live, 'height'));
     contentBox.style.cssText = `
@@ -228,6 +257,7 @@ function createLocalLayoutReader(dialog: HTMLDialogElement, view: ModalWindow) {
     dialog.before(viewport);
     try {
       const localViewport = viewport.offsetParent !== null;
+      dialog.toggleAttribute('data-ant-modal-local-content', localViewport);
       const ancestors = findDialogAncestorClips(dialog, view);
       if (!localViewport && !ancestors.length) return;
 
@@ -262,12 +292,26 @@ function createLocalLayoutReader(dialog: HTMLDialogElement, view: ModalWindow) {
       const layers = readAncestorClips(ancestors, panelScreen);
       if (!localViewport && !layers.length) return;
 
-      const clipping = withAuthoredDialogClip({ overflow, layers }, view, css, panelSize, panelScreen);
       const intrinsic = probe.computedStyleMap?.().get('width')?.toString() ?? options.width;
-      const width = /^(auto|fit-content|min-content|max-content)/.test(intrinsic) ? undefined : css.width;
-      const style = projectLayout(panel, relative, css, width, options.height, viewportSize);
+      const surface = localViewport ? getModalPanel(dialog) : undefined;
+      const scroll = surface && readScrollLayout(
+        relative.inverse(), view, css, panelSize, viewportSize.height, surface.scrollHeight,
+        options.height !== undefined && options.height !== 'auto', intrinsic
+      );
+      if (scroll) {
+        const corners = projectBox(maskToPanel, viewportSize);
+        if (!corners) return;
+
+        layers.unshift({ points: corners });
+      }
+
+      const clipping = withAuthoredDialogClip({ overflow, layers }, view, css, panelSize, panelScreen);
+      const naturalWidth = /^(auto|fit-content|min-content|max-content)/.test(intrinsic);
+      const width = naturalWidth && !scroll ? undefined : css.width;
+      const height = options.height !== undefined || scroll ? css.height : undefined;
+      const style = projectLayout(panel, relative, css, width, height, viewportSize, scroll);
       const key = JSON.stringify([style, clipping]);
-      return { style, key, clipping };
+      return { style, key, clipping, scrolling: scroll !== undefined };
     }
     finally {
       probe.remove();
@@ -276,16 +320,88 @@ function createLocalLayoutReader(dialog: HTMLDialogElement, view: ModalWindow) {
   }
 }
 
-/** Проецируем видимые прямоугольники, не пересекающие горизонт перспективы. */
+/** Checks that the box stays on the visible side of the projection plane. */
 function canProjectBox(plane: readonly number[], { width, height }: ReturnType<typeof getDialogBorderBox>) {
+  return projectBox(plane, { width, height }) !== undefined;
+}
+
+/** Projects the box corners for clipping in the supplied coordinate space. */
+function projectBox(plane: readonly number[], { width, height }: ReturnType<typeof getDialogBorderBox>) {
   const corners = dialogClipCorners({ left: 0, top: 0, right: width, bottom: height });
-  return corners.every(point => projectDialogClipPoint(plane, point) !== undefined);
+  const points = corners.map(point => projectDialogClipPoint(plane, point));
+  if (points.every(point => point !== undefined)) return points;
+}
+
+/** Preserves the panel axes and puts the top of an overflowing centered panel within reach. */
+function readScrollLayout(
+  panel: DOMMatrixReadOnly, view: ModalWindow, css: CSSStyleDeclaration,
+  size: ReturnType<typeof getDialogBorderBox>, viewportHeight: number, contentHeight: number,
+  fixedHeight: boolean, authoredWidth: string
+): [string, string][] | undefined {
+  const origin = panel.transformPoint();
+  const top = origin.y / origin.w;
+  if (!Number.isFinite(top) || !(origin.w > 0)) return;
+
+  const innerTop = Number.parseFloat(css.borderTopWidth) + Number.parseFloat(css.paddingTop);
+  const innerLeft = Number.parseFloat(css.borderLeftWidth) + Number.parseFloat(css.paddingLeft);
+  const outerHeight = Math.max(size.height, innerTop + contentHeight);
+  if (Math.max(0, top) + outerHeight <= viewportHeight + 0.01) return;
+
+  const content = panel.translate(innerLeft, innerTop);
+  const anchor = content.transformPoint();
+  const x = anchor.x / anchor.w;
+  const y = anchor.y / anchor.w;
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !(anchor.w > 0)) return;
+
+  const translate = new view.DOMMatrixReadOnly();
+  const axes = translate.translate(-x, -y).multiply(content);
+  const height = Math.max(0, size.height - getPopupBoxEdges(css, 'height'));
+  const bottom = Number.parseFloat(css.borderBottomWidth) + Number.parseFloat(css.paddingBottom);
+  return [
+    ...scrollContentWidth(view, css, size.width, authoredWidth, x),
+    ['--ant-svelte-modal-scroll-left', `${x}px`],
+    ['--ant-svelte-modal-scroll-top', `${y + Math.max(0, -top)}px`],
+    ['--ant-svelte-modal-scroll-bottom', `${bottom}px`],
+    ['--ant-svelte-modal-scroll-height', fixedHeight ? `${height}px` : 'auto'],
+    ['--ant-svelte-modal-scroll-transform', axes.toString()]
+  ];
+}
+
+/** Lets intrinsic panels resize with live content while keeping the shell's width constraints. */
+function scrollContentWidth(
+  view: ModalWindow, css: CSSStyleDeclaration, panelWidth: number, width: string, left: number
+): [string, string][] {
+  const edges = getPopupBoxEdges(css, 'width');
+  if (!/^(fit-content|min-content|max-content)$/.test(width)) {
+    const contentWidth = Math.max(0, panelWidth - edges);
+    return [['--ant-svelte-modal-scroll-width', `${contentWidth}px`]];
+  }
+
+  const inset = css.boxSizing === 'border-box' ? edges : 0;
+
+  /** Converts lengths from the shell's border box to the content frame's available width. */
+  function contentConstraint(value: string) {
+    if (inset === 0) return value;
+
+    const adjusted = `max(0px, ${value} - ${inset}px)`;
+    return view.CSS.supports('width', adjusted) ? adjusted : value;
+  }
+
+  // Fit-content evaluates its available width from the host edges instead of the panel's left offset.
+  const trailingMargin = width === 'fit-content' ? edges - left : 0;
+  return [
+    ['--ant-svelte-modal-scroll-width', width],
+    ['--ant-svelte-modal-scroll-min-width', contentConstraint(css.minWidth)],
+    ['--ant-svelte-modal-scroll-max-width', contentConstraint(css.maxWidth)],
+    ['--ant-svelte-modal-scroll-right-margin', `${trailingMargin}px`]
+  ];
 }
 
 /** Keeps panel and mask on separate planes, so either mask surface retains its own motion. */
 function projectLayout(
   panel: DOMMatrixReadOnly, relative: DOMMatrixReadOnly, css: CSSStyleDeclaration,
-  width: string | undefined, height: string | undefined, viewport: ReturnType<typeof getDialogBorderBox>
+  width: string | undefined, height: string | undefined, viewport: ReturnType<typeof getDialogBorderBox>,
+  scroll: [string, string][] | undefined
 ): InlineStyleLayer {
   const geometry: [string, string][] = [
     ['position', 'fixed'],
@@ -301,13 +417,14 @@ function projectLayout(
     ['--ant-svelte-modal-local-mask-width', `${viewport.width}px`],
     ['--ant-svelte-modal-local-mask-height', `${viewport.height}px`],
     ['--ant-svelte-modal-local-mask-left', `${-Number.parseFloat(css.borderLeftWidth)}px`],
-    ['--ant-svelte-modal-local-mask-top', `${-Number.parseFloat(css.borderTopWidth)}px`]
+    ['--ant-svelte-modal-local-mask-top', `${-Number.parseFloat(css.borderTopWidth)}px`],
+    ...(scroll ?? [])
   ];
   if (width !== undefined) {
     geometry.push(['width', width], ['min-width', '0px'], ['max-width', 'none']);
   }
   if (height !== undefined) {
-    geometry.push(['height', css.height], ['min-height', '0px'], ['max-height', 'none']);
+    geometry.push(['height', height], ['min-height', '0px'], ['max-height', 'none']);
   }
   return geometry.map(([name, value]) => [name, value, 'important'] as const);
 }

@@ -11,11 +11,18 @@ export function mountReactModalLayout({ sample, hostStyle, height }) {
       if (node) node.style.cssText = hostStyle + (sample.hostStyle ?? '');
     } }, h(antd.ConfigProvider, { theme: { token: { motion: false } } }, h(antd.Modal, {
       open, title: 'Local Modal', width: sample.width, centered: sample.centered, footer: null,
-      style: { height: sample.autoHeight ? undefined : height, paddingBottom: 0, boxSizing: 'border-box' },
+      style: {
+        height: sample.autoHeight ? undefined : sample.panelHeight ?? height,
+        paddingBottom: 0,
+        boxSizing: 'border-box'
+      },
       getContainer: sample.portal ? () => document.getElementById('local-modal-host') : false,
       classNames: sample.customMask ? { mask: 'local-modal-mask' } : undefined,
       onCancel: () => setOpen(false)
-    }, h('input', { 'aria-label': 'Local draft', defaultValue: 'Original draft' }))));
+    }, h('input', { 'aria-label': 'Local draft', defaultValue: 'Original draft' }),
+    sample.scrollBody === undefined ? null : h(React.Fragment, null,
+      h('div', { 'aria-hidden': true, style: { height: sample.scrollBody } }),
+      h('button', { type: 'button' }, 'Last local control')))));
 
     return h(React.Fragment, null,
       h('button', {

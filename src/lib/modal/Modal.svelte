@@ -15,6 +15,7 @@
   import { resolveModalClose } from './modal-close.engine';
   import { getModalLayout } from './modal-layout.engine';
   import { connectModalLocalLayout } from './modal-local-layout.dom';
+  import { getModalScrollport } from './modal-origin.dom';
   import { resolveModalPart, resolveModalSemantics, type ModalSemanticBody }
     from './modal-semantic.engine';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
@@ -686,6 +687,10 @@
     if (target === backdrop || target === maskLayer && maskLayer?.hasAttribute('data-ant-modal-mask-layer')) {
       return true;
     }
+    const scrolling = projected && node.hasAttribute('data-ant-modal-scrolling');
+    if (scrolling && target === getModalScrollport(node)) {
+      return true;
+    }
     if (projected || target !== node || !node.matches(':modal')) {
       return false;
     }
@@ -745,6 +750,7 @@
   }
   .ant-svelte-dialog {
     --ant-svelte-modal-offset: 24px;
+    --ant-svelte-modal-content-max-height: calc(100dvh - var(--ant-svelte-modal-offset) - 24px);
     z-index: var(--ant-z-index-popup-base, 1000);
   }
   .ant-svelte-dialog[data-ant-modal-managed] {
@@ -817,7 +823,8 @@
   .ant-svelte-dialog[data-ant-modal-mask-blur]::backdrop,
   [data-ant-modal-mask][data-ant-modal-mask-blur],
   .ant-svelte-dialog[data-ant-modal-projected][data-ant-modal-local-mask]
-    > [data-ant-modal-mask-layer] > [data-ant-modal-backdrop][data-ant-modal-mask-blur] {
+    > [data-ant-modal-scroll] > [data-ant-modal-mask-layer]
+    > [data-ant-modal-backdrop][data-ant-modal-mask-blur] {
     backdrop-filter: blur(4px);
   }
   .ant-svelte-dialog[data-ant-modal-element-mask]::backdrop,
@@ -830,7 +837,8 @@
     position: fixed;
     pointer-events: none;
   }
-  .ant-svelte-dialog[data-ant-modal-mask-tail]:not([open]) > [data-ant-modal-panel] { display: none; }
+  .ant-svelte-dialog[data-ant-modal-mask-tail]:not([open])
+    > [data-ant-modal-scroll] > [data-ant-modal-scroll-content] { display: none; }
   [data-ant-modal-backdrop] {
     position: fixed;
     inset: 0;
@@ -841,11 +849,13 @@
     inset: 0;
     z-index: -1;
   }
-  .ant-svelte-dialog:not([data-ant-modal-managed]) > [data-ant-modal-mask-layer],
+  .ant-svelte-dialog:not([data-ant-modal-managed]) > [data-ant-modal-scroll] > [data-ant-modal-mask-layer],
   [data-ant-modal-mask-layer] > [data-ant-modal-backdrop] { pointer-events: none; }
   .ant-svelte-dialog[data-ant-modal-local-mask]:not([data-ant-modal-projected])
-    > [data-ant-modal-mask-layer] { visibility: hidden; }
-  .ant-svelte-dialog[data-ant-modal-projected] > [data-ant-modal-mask-layer] {
+    > [data-ant-modal-scroll] > [data-ant-modal-mask-layer] { visibility: hidden; }
+  .ant-svelte-dialog[data-ant-modal-projected]:not([data-ant-modal-scrolling])
+    > [data-ant-modal-scroll] > [data-ant-modal-mask-layer],
+  .ant-svelte-dialog[data-ant-modal-scrolling] > [data-ant-modal-scroll] {
     position: absolute;
     inset: var(--ant-svelte-modal-local-mask-top) auto auto var(--ant-svelte-modal-local-mask-left);
     width: var(--ant-svelte-modal-local-mask-width);
@@ -854,9 +864,46 @@
     transform: var(--ant-svelte-modal-local-mask-transform);
     pointer-events: auto;
   }
+  /* Share the mask's coordinate plane while letting the browser scroll and focus the live panel. */
+  [data-ant-modal-scroll],
+  [data-ant-modal-scroll-content] { display: contents; }
+  .ant-svelte-dialog[data-ant-modal-scrolling] > [data-ant-modal-scroll] {
+    display: block;
+    overflow: auto;
+  }
+  .ant-svelte-dialog[data-ant-modal-scrolling]
+    > [data-ant-modal-scroll] > [data-ant-modal-scroll-content] {
+    display: block;
+    position: absolute;
+    top: var(--ant-svelte-modal-scroll-top);
+    left: var(--ant-svelte-modal-scroll-left);
+    width: var(--ant-svelte-modal-scroll-width);
+    min-width: var(--ant-svelte-modal-scroll-min-width, 0px);
+    max-width: var(--ant-svelte-modal-scroll-max-width, none);
+    height: var(--ant-svelte-modal-scroll-height);
+    margin-right: var(--ant-svelte-modal-scroll-right-margin, 0px);
+    margin-bottom: var(--ant-svelte-modal-scroll-bottom);
+    transform-origin: 0 0;
+    transform: var(--ant-svelte-modal-scroll-transform);
+  }
+  /* A sticky mask keeps its paint and native event target as the content scrolls over it. */
+  .ant-svelte-dialog[data-ant-modal-scrolling]
+    > [data-ant-modal-scroll] > [data-ant-modal-mask-layer] {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 0;
+  }
+  .ant-svelte-dialog[data-ant-modal-scrolling]
+    > [data-ant-modal-scroll] > [data-ant-modal-mask-layer] > [data-ant-modal-backdrop] {
+    position: absolute;
+    height: var(--ant-svelte-modal-local-mask-height);
+  }
+  .ant-svelte-dialog[data-ant-modal-local-content] { --ant-svelte-modal-content-max-height: none; }
   [data-ant-modal-mask],
   .ant-svelte-dialog[data-ant-modal-projected][data-ant-modal-local-mask]
-    > [data-ant-modal-mask-layer] > [data-ant-modal-backdrop] { background: var(--ant-color-bg-mask); }
+    > [data-ant-modal-scroll] > [data-ant-modal-mask-layer]
+    > [data-ant-modal-backdrop] { background: var(--ant-color-bg-mask); }
   [data-ant-modal-zoom='before'] { opacity: 0; }
   [data-ant-modal-zoom='enter'] { animation: antZoomIn var(--ant-svelte-modal-zoom-in) both; }
   [data-ant-modal-zoom='leave'] { animation: antZoomOut var(--ant-svelte-modal-zoom-out) both; }
@@ -907,7 +954,7 @@
     padding: 0;
   }
   [data-ant-modal-container] {
-    max-height: calc(100dvh - var(--ant-svelte-modal-offset, 24px) - 24px);
+    max-height: var(--ant-svelte-modal-content-max-height);
     overflow: auto;
   }
   [data-ant-modal-title] { padding-inline-end: 32px; }
@@ -1072,6 +1119,7 @@
   {...container.portalAttributes}
   {@attach connectDialog}
 >
+  <div data-ant-modal-scroll>
   {#if !interaction.native || elementBackdrop || localBackdrop}
     {#if localBackdrop || elementBackdrop && (customMask || container.target !== undefined)}
       <div data-ant-modal-mask-layer>{@render backdropSurface()}</div>
@@ -1079,7 +1127,8 @@
       {@render backdropSurface()}
     {/if}
   {/if}
-  {#if renderPanel && container.contentReady}<div data-ant-modal-panel data-ant-modal-prefix={componentPrefix}
+  {#if renderPanel && container.contentReady}<div data-ant-modal-scroll-content><div
+    data-ant-modal-panel data-ant-modal-prefix={componentPrefix}
     data-ant-modal-root-prefix={rootPrefix}
     data-ant-modal-icon-prefix={customIconPrefix}
     class={[componentPrefix, config.modal?.class, panelMotion.className]}
@@ -1097,7 +1146,8 @@
     {:else}
       {@render modalContent()}
     {/if}
-  </div>{/if}
+  </div></div>{/if}
+  </div>
 </dialog>
 {/key}{/if}
 </NoCompactStyle>

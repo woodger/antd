@@ -137,9 +137,14 @@ barrier remains active until close.
 [React measurements](../../../tests/reference/ant-design-modal-ancestor-clip-reference.json) ·
 [Chromium](../../../tests/browser/modal/modal-ancestor-clip.spec.ts)
 
-A tall panel can still extend beyond a short local wrapper. In a 340px host
-with a 480px input, the React wrapper scrolls 212px. The Svelte panel keeps
-its full height and a zero scroll range.
+When a native Modal exceeds its local fixed containing block, that block
+becomes the scroll viewport. The wheel works over the panel and the surrounding
+mask. The browser scrolls focused controls into view on opening and as the user
+tabs. The mask stays in place while the panel scrolls. Intrinsic widths follow
+content changes. Growing the host enough to fit the panel preserves the same
+editor, focus, and selection.
+[React measurements](../../../tests/reference/ant-design-modal-local-scroll-reference.json) ·
+[Chromium](../../../tests/browser/modal/modal-local-scroll.spec.ts)
 
 If the host disappears during close, Modal releases modality and finishes the
 close callbacks in their usual order. Changing a connected target during an

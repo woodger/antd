@@ -10,6 +10,8 @@ export interface ModalLocalLayoutCase {
   portal?: boolean;
   customMask?: boolean;
   autoHeight?: boolean;
+  panelHeight?: number;
+  scrollBody?: number;
   svgClip?: string;
   liveHostStyle?: string;
   maskPoint: [number, number];

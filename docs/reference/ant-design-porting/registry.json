@@ -33835,7 +33835,7 @@
         },
         {
           "id": "modal-local-container-layout",
-          "title": "Tall content scrolling and opaque SVG clips in a local Modal",
+          "title": "Fixed containing block geometry and opaque SVG clips in a local Modal",
           "state": "partial",
           "requiredForV1": false,
           "evidence": [
@@ -33847,7 +33847,22 @@
             "tests/browser/modal/modal-layout-hydration.spec.ts",
             "tests/reference/ant-design-modal-local-layout-reference.json"
           ],
-          "note": "Two matching React 6.6.8 captures compare the panel box, mask paint and physical dismissal for viewport, inline and portaled containers, top placement, rotation, perspective, CSS zoom, and intrinsic height. The native dialog projects into the fixed containing block. A live host move and resize update percentage widths and the mask, and removing the transform returns the panel to the viewport. The browser checks retain the same editor, focus and selection, including a strictly hydrated portal. Ancestor clipping and scrollports have separate evidence. Two repeated probes open the natural-height profile in a 1200 by 780 viewport and set the input height to 480px. The 340px React wrapper clips the 552px panel and scrolls 212px. The 558px Svelte panel paints below the host and its scroll range remains zero. Projected SVG outlines opaque to the shared clip reader retain the same limits as Drawer."
+          "note": "Two matching React 6.6.8 captures compare the panel box, mask paint and physical dismissal for viewport, inline and portaled containers, top placement, rotation, perspective, CSS zoom, and intrinsic height. The native dialog projects into the fixed containing block. A live host move and resize update percentage widths and the mask, and removing the transform returns the panel to the viewport. The browser checks retain the same editor, focus and selection, including a strictly hydrated portal. Ancestor clipping and tall content scrolling have separate evidence. Projected SVG outlines opaque to the shared clip reader retain the same limits as Drawer."
+        },
+        {
+          "id": "modal-local-scrolling",
+          "title": "Local scrolling for tall native Modal panels",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/modal.md",
+            "src/lib/modal/Modal.svelte",
+            "src/lib/modal/modal-local-layout.dom.ts",
+            "tests/browser/fixtures/ant-design-modal-local-scroll-capture.mjs",
+            "tests/browser/modal/modal-local-scroll.spec.ts",
+            "tests/reference/ant-design-modal-local-scroll-reference.json"
+          ],
+          "note": "Two matching React 6.6.8 captures compare centered and top-aligned panels, a portaled panel under perspective, and content taller than a fixed panel and the browser viewport. Chromium verifies the local scroll range, wheel input over the mask and the panel, clipping, autofocus and Tab. Author mask handlers receive native pointer events at the same point after scrolling in RTL. Fit-content and max-content widths follow live content. Resizing the local viewport preserves the open dialog, its editor, draft, and selection. Natural-height comparisons account for the existing Svelte header and body dimensions."
         },
         {
           "id": "modal-ancestor-clipping",

@@ -9,6 +9,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Scroll tall Modal panels inside their local container and keep keyboard focus visible.
 - Clip a local Modal's panel and mask at their ancestors and limit backdrop dismissal to the visible mask.
 - Keep the native Modal panel and backdrop aligned with transformed local containers.
 - Honor the measured geometry of reused SVG rectangles in projected Drawer clips.
