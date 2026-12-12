@@ -20,12 +20,17 @@ function mountProbe(profile) {
 
   /** Owns callback revision and leaves the page and size to Pagination. */
   function Probe() {
+    const canReduce = profile.reducedTotal !== undefined || profile.reducedSize !== undefined;
+    const [reduced, setReduced] = React.useState(false);
     const [events, setEvents] = React.useState([]);
     const [revision, setRevision] = React.useState(0);
     return h('section', { id: 'pagination-local-state' },
       h(antd.ConfigProvider, { theme: { token: { motion: false } } },
         h(antd.Pagination, {
-          total: profile.total, defaultCurrent: profile.defaultCurrent, showSizeChanger,
+          total: reduced ? profile.reducedTotal ?? profile.total : profile.total,
+          simple: profile.simple, defaultCurrent: profile.defaultCurrent, showSizeChanger,
+          ...(profile.reducedSize !== undefined && { pageSize: reduced ? profile.reducedSize : 10 }),
+          prefixCls: profile.prefixCls, hideOnSinglePage: profile.hideOnSinglePage,
           showQuickJumper: profile.quick, ...(profile.ownUndefined ? { current: undefined, pageSize: undefined } : {}),
           className: `pager-revision-${revision}`,
           onShowSizeChange(page, size) {
@@ -37,6 +42,12 @@ function mountProbe(profile) {
             if (!profile.replaceOnSize) setRevision(value => value + 1);
           }
         })),
+      canReduce && h('button', {
+        id: 'shrink-pager', onClick: () => setReduced(true)
+      }, 'Shrink'),
+      canReduce && h('button', {
+        id: 'restore-pager', onClick: () => setReduced(false)
+      }, 'Restore'),
       h('button', { id: 'leave-pager', type: 'button' }, 'Leave the pager'),
       h('output', { id: 'pagination-local-events' }, JSON.stringify(events)));
   }
@@ -58,11 +69,12 @@ async function capture(browser, profile, scripts) {
     for (const content of scripts) await page.addScriptTag({ content });
     assert.deepEqual(await page.evaluate(() => [antd.version, document.compatMode]), [version, 'CSS1Compat']);
     await page.evaluate(mountProbe, profile);
-    const frames = [{ action: 'mount', ...await readLocalPager(page) }];
+    await page.waitForSelector('#pagination-local-state ul[class*="pager-revision-"]');
+    const frames = [{ action: 'mount', ...await readLocalPager(page, profile.prefixCls) }];
     for (const action of profile.actions) {
-      await actOnLocalPager(page, action);
+      await actOnLocalPager(page, action, profile.prefixCls);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      frames.push({ action, ...await readLocalPager(page) });
+      frames.push({ action, ...await readLocalPager(page, profile.prefixCls) });
     }
     assert.deepEqual(errors, [], profile.id);
     return frames;

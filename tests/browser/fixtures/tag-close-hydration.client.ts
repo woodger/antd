@@ -1,7 +1,6 @@
 import { hydrate, tick } from 'svelte';
 import TagCloseCase from './TagCloseCase.svelte';
-import reference from './ant-design-tag-close-reference.json';
-import type { TagCloseCase as Sample } from './tag-close-presets';
+import { getTagHydrationCase } from './tag-close-presets';
 
 declare global {
   interface Window {
@@ -15,10 +14,7 @@ declare global {
 }
 
 const name = new URL(location.href).searchParams.get('name');
-const sample = reference.cases.find(sample => sample.name === name);
-if (!sample) {
-  throw new Error(`Unknown Tag hydration case: ${name}`);
-}
+const sample = getTagHydrationCase(name);
 
 const root = document.querySelector('[data-tag-api-root]');
 const close = document.querySelector<HTMLButtonElement>('.ant-tag-close-icon');
@@ -32,7 +28,7 @@ window.tagCloseHydration = {
 
 hydrate(TagCloseCase, {
   target: document.getElementById('root')!,
-  props: { sample: sample as Sample }
+  props: { sample }
 });
 await tick();
 window.tagCloseHydration.ready = true;

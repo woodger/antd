@@ -1,8 +1,10 @@
 import type { DrawerPortalCase } from './drawer-portal-cases';
+import { roundClipInstance } from './dialog-svg-round-instance.ts';
 
 interface DrawerAncestorClipCase extends DrawerPortalCase {
   points: readonly (readonly [number, number])[];
   svgClip?: string;
+  instanceUpdate?: Readonly<Record<string, string>>;
 }
 
 const frame = 'position:fixed;left:150px;top:115px;width:705px;height:420px';
@@ -46,6 +48,25 @@ const reusedWindingDefinition = '<svg width="180" height="80" viewBox="0 0 2 1" 
   + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox" clip-rule="evenodd">'
   + '<use href="#drawer-portal-shape" x="7%" y="10%"/>'
   + '</clipPath></defs></svg>';
+
+/** Uses the same rectangular definition with different CSS geometry on its instance. */
+function instanceRectDefinition(transform: string, translation = '', corners = '') {
+  return '<svg width="180" height="80" viewBox="0 0 2 1" aria-hidden="true" '
+    + 'style="position:absolute;pointer-events:none;--vertical:.24px;--corner:.16px;--rect-x:.10px;--rect-width:.40px"><defs>'
+    + '<rect id="drawer-portal-shape" y=".14" height=".56" '
+    + `transform="${transform}" style="x:var(--rect-x);width:var(--rect-width);${corners}"/>`
+    + '<clipPath id="drawer-portal-clip" clipPathUnits="objectBoundingBox">'
+    + `<use href="#drawer-portal-shape" id="drawer-portal-use" ${translation} `
+    + 'style="--rect-x:.40px;--rect-width:.30px"/></clipPath></defs></svg>';
+}
+
+/** Changes the instance without editing or replacing its referenced rectangle. */
+export function updateDrawerSVGInstance(node: SVGUseElement, declarations?: Readonly<Record<string, string>>) {
+  const update = declarations ?? { '--rect-x': '.17px', '--rect-width': '.31px' };
+  for (const [property, value] of Object.entries(update)) {
+    node.style.setProperty(property, value);
+  }
+}
 
 const nestedChildDefinition = '<svg width="0" height="0" aria-hidden="true"><defs>'
   + '<clipPath id="drawer-portal-child" clipPathUnits="objectBoundingBox">'
@@ -266,6 +287,107 @@ export const drawerAncestorClipCases: readonly DrawerAncestorClipCase[] = [
     svgClip: clippedUseDefinition,
     size: 238,
     points: [[305, 230], [378, 253], [520, 240], [543, 253], [545, 313], [595, 305], [636, 245]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('translate(0 0)'),
+    size: 238,
+    points: [[315, 233], [370, 240], [420, 243], [480, 238], [535, 245], [550, 310], [615, 265]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect-rounded',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('translate(0 0)', '', 'rx:var(--corner);ry:.24px'),
+    instanceUpdate: { '--rect-x': '.17px', '--rect-width': '.31px', '--corner': '.02px' },
+    size: 238,
+    points: [[279, 180], [421, 177], [460, 232], [480, 238], [535, 245], [580, 301], [595, 190]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect-radius',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('translate(0 0)', '', 'rx:var(--corner);ry:var(--vertical)'),
+    instanceUpdate: { '--corner': '.21px', '--vertical': '.035px' },
+    size: 238,
+    points: [[426, 183], [430, 175], [460, 232], [480, 238], [535, 245], [580, 301], [595, 190]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect-stylesheet',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: '<style>#drawer-portal-shape { rx: calc(var(--corner) * 1.2); '
+      + 'ry: min(var(--vertical), .25px) }</style>' + instanceRectDefinition('translate(0 0)'),
+    instanceUpdate: { '--vertical': '.03px' },
+    size: 238,
+    points: [[426, 183], [430, 175], [460, 232], [480, 238], [535, 245], [580, 301], [595, 190]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect-diagonal',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('rotate(45 .50 .42)', '', 'rx:calc(var(--corner) / 2)'),
+    instanceUpdate: { '--rect-x': '.25px', '--rect-width': '.21px', '--corner': '.12px' },
+    size: 238,
+    points: [[370, 240], [315, 214], [420, 243], [480, 238], [535, 245], [550, 310], [615, 265]]
+  },
+  {
+    name: 'ancestor-svg-instance-ellipse-diagonal',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: roundClipInstance('drawer-portal', 'ellipse', 'rotate(45 .5 .5)',
+      '--clip-x:.52px;--clip-y:.47px;--clip-rx:.29px;--clip-ry:.11px'),
+    instanceUpdate: { '--clip-x': '.39px', '--clip-y': '.56px', '--clip-rx': '.14px', '--clip-ry': '.22px' },
+    size: 238,
+    points: [[378, 237], [319, 240], [436, 254], [515, 272], [554, 257], [618, 238], [549, 292]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect-rotated',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('rotate(18 .50 .42)', 'x=".05" y=".02"'),
+    size: 238,
+    points: [[315, 233], [370, 240], [420, 243], [480, 238], [535, 245], [550, 310], [615, 265]]
+  },
+  {
+    name: 'ancestor-svg-instance-circle',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: roundClipInstance('drawer-portal', 'circle', 'rotate(45 .53 .47)',
+      '--clip-x:.52px;--clip-y:.42px;--clip-rx:.23px'),
+    instanceUpdate: { '--clip-x': '.36px', '--clip-y': '.52px', '--clip-rx': '.26px' },
+    size: 238,
+    points: [[300, 233], [404, 212], [451, 232], [486, 268], [549, 252], [605, 244], [525, 307]]
+  },
+  {
+    name: 'ancestor-svg-instance-ellipse',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: roundClipInstance('drawer-portal', 'ellipse', 'rotate(-24 .54 .44) scale(.92 .84)',
+      '--clip-x:.61px;--clip-y:.51px;--clip-rx:.27px;--clip-ry:.12px'),
+    instanceUpdate: { '--clip-x': '.38px', '--clip-y': '.47px', '--clip-rx': '.22px', '--clip-ry': '.19px' },
+    size: 238,
+    points: [[315, 252], [378, 237], [436, 254], [515, 272], [554, 257], [618, 238], [549, 292]]
   },
   {
     name: 'ancestor-perspective-inset',

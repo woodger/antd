@@ -96,6 +96,14 @@
   let contentStyle = $derived(inlineStyleText(contextStyles.content, localStyles.content) || undefined);
   let closeStyle = $derived(inlineStyleText(contextStyles.close, localStyles.close) || undefined);
   let contentId = $derived(`ant-tag-content-${generatedId}`);
+  // A generated aria-describedby would take precedence over a caller's aria-description.
+  const closeDescriptionId = $derived.by(() => {
+    const attributes = close.attributes;
+    if ('aria-describedby' in attributes) {
+      return attributes['aria-describedby'];
+    }
+    return attributes['aria-description'] == null ? contentId : undefined;
+  });
   let rootAttributes = $derived({
     ...attributes,
     id,
@@ -353,8 +361,7 @@
     disabled={blocked}
     aria-label={closeLabel ?? ('aria-label' in close.attributes
       ? close.attributes['aria-label'] : config.locale.closeText)}
-    aria-describedby={'aria-describedby' in close.attributes
-      ? close.attributes['aria-describedby'] : contentId}
+    aria-describedby={closeDescriptionId}
     aria-disabled={'aria-disabled' in close.attributes
       ? close.attributes['aria-disabled'] : blocked || undefined}
     {@attach connectClose}

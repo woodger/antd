@@ -17,8 +17,8 @@
   import { useFormFeedback } from '../form/form-feedback-context';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import {
-    transferData, transferDisabled, transferKey, transferMove, transferSelectAll,
-    transferSelection, transferSelectRange
+    transferData, transferDisabled, transferKey, transferMove, transferRecords,
+    transferSelectAll, transferSelection, transferSelectRange
   } from './transfer.engine';
   import { resolveTransferSectionStyles, transferSectionKeys } from './transfer-style.engine';
   import { transferRuRU } from './transfer.locale';
@@ -69,7 +69,8 @@
     + (iconPrefix === undefined ? '' : `:${iconPrefix}`));
   let disabled = $derived(props.disabled ?? form?.disabled ?? config.componentDisabled);
   let status = $derived(props.status || ('status' in itemStatus ? itemStatus.status : field?.status));
-  let data = $derived(transferData(props.dataSource ?? [], props.targetKeys ?? [], props.rowKey));
+  let keyedRecords = $derived(transferRecords(props.dataSource ?? [], props.rowKey));
+  let data = $derived(transferData(keyedRecords, props.targetKeys ?? []));
   let selected = $derived(props.selectedKeys ?? localSelected);
   let sourceSelected = $derived(transferSelection(selected, data.left));
   let targetSelected = $derived(transferSelection(selected, data.right));
@@ -271,7 +272,7 @@
   function createMove(direction: TransferDirection) {
     const from = direction === 'right' ? 'left' : 'right';
     const selectedForMove = from === 'left' ? sourceSelected : targetSelected;
-    const records = data.all;
+    const records = keyedRecords;
     const targetKeys = props.targetKeys ?? [];
     const notify = props.onChange;
 

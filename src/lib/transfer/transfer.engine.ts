@@ -2,7 +2,6 @@
 import type {
   TransferDirection, TransferKey, TransferRenderedItem, TransferRenderResult
 } from './transfer.types';
-import { getPaginationItems } from '../pagination/pagination.engine';
 
 // Receives only supported keys and reports no rowKey for the rest of the records.
 export function transferKey(record: object): TransferKey {
@@ -18,18 +17,24 @@ export function transferDisabled(record: object): boolean {
   return 'disabled' in record && Boolean(record.disabled);
 }
 
-// Keeps the original order of the left list and the order targetKeys on the right.
-export function transferData<RecordType extends object>(
+// Compute row keys independently of list membership so renderers retain the same records on moves.
+export function transferRecords<RecordType extends object>(
   dataSource: readonly RecordType[],
-  targetKeys: readonly TransferKey[],
   rowKey?: (record: RecordType) => TransferKey
-): { all: RecordType[]; left: RecordType[]; right: RecordType[]; } {
-  const all = dataSource.map(record => rowKey ? { ...record, key: rowKey(record) } : record);
+): RecordType[] {
+  return dataSource.map(record => rowKey ? { ...record, key: rowKey(record) } : record);
+}
+
+// Keep source order on the left and targetKeys order on the right.
+export function transferData<RecordType extends object>(
+  records: readonly RecordType[],
+  targetKeys: readonly TransferKey[]
+): { left: RecordType[]; right: RecordType[]; } {
   const targets = new Map(targetKeys.map((key, index) => [key, index]));
   const left: RecordType[] = [];
   const right: (RecordType | undefined)[] = Array.from({ length: targetKeys.length });
 
-  for (const record of all) {
+  for (const record of records) {
     const key = transferKey(record);
     const targetIndex = targets.get(key);
 
@@ -41,7 +46,7 @@ export function transferData<RecordType extends object>(
     }
   }
 
-  return { all, left, right: right.filter((record): record is RecordType => record !== undefined) };
+  return { left, right: right.filter((record): record is RecordType => record !== undefined) };
 }
 
 // Reserves only the selected keys relating to the transferred party.
@@ -150,13 +155,4 @@ export function transferSelectRange(
   }
 
   return { selected: [...next], anchor: add ? end : null };
-}
-
-/** rc-pagination 1.4.0, MIT (vendor/LICENSE.rc-pagination); borders showLessItems reserved. */
-export function transferPaginationItems(
-  current: number,
-  count: number,
-  less: boolean
-): (number | 'jump-prev' | 'jump-next')[] {
-  return getPaginationItems({ current, pageCount: count }, less);
 }

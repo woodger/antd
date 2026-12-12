@@ -81,7 +81,14 @@ export interface Locale {
   typography?: Partial<TypographyLocale>;
   /** Initial alias Ant Design; Local Text fields overlap typography. */
   Text?: Partial<TypographyLocale>;
-  global?: { show?: string; hide?: string; close?: string; backToTop?: string; };
+  global?: {
+    show?: string;
+    hide?: string;
+    close?: string;
+    backToTop?: string;
+    /** Description of a sortable table header, independent of the next sort action. */
+    sortable?: string;
+  };
   tour?: Partial<TourLocale>;
   /** Initial alias Ant Design; the local Tour takes precedence over tour. */
   Tour?: Partial<TourLocale>;
@@ -100,6 +107,7 @@ export interface Locale {
   justOkText?: string;
   /** Allows separate action labels for Popconfirm. */
   popconfirm?: { okText?: string; cancelText?: string; };
+  /** Overrides global.close for native close buttons within the same provider. */
   closeText: string;
   clearText: string;
   emptyText: string;
@@ -286,7 +294,13 @@ export const ruRU = {
   okText: 'Подтвердить',
   cancelText: 'Отмена',
   closeText: 'Закрыть',
-  global: { show: 'Показать', hide: 'Скрыть', close: 'Закрыть', backToTop: 'Наверх' },
+  global: {
+    show: 'Показать',
+    hide: 'Скрыть',
+    close: 'Закрыть',
+    backToTop: 'Наверх',
+    sortable: 'сортируемый'
+  },
   image: { preview: 'Просмотр изображения' },
   clearText: 'Очистить',
   emptyText: 'Ничего не найдено',
@@ -381,7 +395,13 @@ export const enUS = {
   okText: 'OK',
   cancelText: 'Cancel',
   closeText: 'Close',
-  global: { show: 'Show', hide: 'Hide', close: 'Close', backToTop: 'Back to top' },
+  global: {
+    show: 'Show',
+    hide: 'Hide',
+    close: 'Close',
+    backToTop: 'Back to top',
+    sortable: 'sortable'
+  },
   image: { preview: 'Image preview' },
   clearText: 'Clear',
   emptyText: 'No options',

@@ -1,4 +1,5 @@
 import { test, expect } from '../test';
+import { resolveGridAlignment } from './grid-alignment';
 import reference from '../fixtures/ant-design-grid-breakpoints-reference.json' with { type: 'json' };
 import { gridBreakpointsSampleKey } from '../fixtures/grid-breakpoints-presets';
 import { snapshotGridBreakpoints } from '../grid-breakpoints-metrics';
@@ -13,7 +14,8 @@ for (const sample of reference.cases) {
           .selectOption(gridBreakpointsSampleKey(sample));
         await page.setViewportSize({ width: Number(width), height: 1000 });
 
-        await expect.poll(() => page.evaluate(snapshotGridBreakpoints)).toEqual(expected);
+        const rows = await page.evaluate(resolveGridAlignment, expected);
+        await expect.poll(() => page.evaluate(snapshotGridBreakpoints)).toEqual(rows);
       });
   }
 }

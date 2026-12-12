@@ -54,22 +54,13 @@ export function getTableData<Row extends object>(
 
   const filteredColumns = dataColumns.filter(column =>
     column.onFilter && Object.hasOwn(activeFilters, column.key));
-  if (roots.some(row => row.children !== undefined)) {
-    // In the Ant Design tree, each level is sorted first. The parent’s filter sees sorted and
-    // filtered children.
-    const sorted = compare ? sortTableTree(roots, compare, childrenColumnName) : roots;
-    const rows = filterTableTree(sorted, filteredColumns, activeFilters, childrenColumnName);
 
-    return { ...state, rows };
-  }
+  // Parent predicates inspect sorted descendants. Flat tables sort only the surviving rows.
+  const tree = roots.some(row => row.children !== undefined);
+  const candidates = tree && compare ? sortTableTree(roots, compare, childrenColumnName) : roots;
+  const rows = filterTableTree(candidates, filteredColumns, activeFilters, childrenColumnName);
 
-  const rows = roots.filter(
-    (row) => filteredColumns.every(
-      (item) => activeFilters[item.key].some((value) => item.onFilter?.(value, row.record))
-    )
-  );
-
-  if (compare) {
+  if (!tree && compare) {
     rows.sort((left, right) =>
       compare(left.record, right.record) || left.sourceIndex - right.sourceIndex);
   }

@@ -32,6 +32,29 @@ export const transferSectionSsrResults = [
 ];
 export type TransferSectionProfile = (typeof transferSectionProfiles)[number];
 
+export const searchLayoutProps = {
+  prefixCls: 'queue',
+  classNames: { source: { body: 'available' }, target: { body: 'chosen' } }
+};
+
+/** Keeps semantic body classes in DOM order and distinguishes absent and empty placeholders. */
+export function readSearchLayout(enabled: string, hidden: string, standalone: string) {
+  /** Ignores compiler scope classes on the two list bodies. */
+  function bodyClasses(markup: string) {
+    const classes = Array.from(markup.matchAll(/<div\b[^>]*\bclass="([^"]+)"/g),
+      match => match[1].split(/\s+/));
+
+    return classes.filter(tokens => tokens.includes('queue-list-body'))
+      .map(tokens => tokens.filter(token => !token.startsWith('svelte-')));
+  }
+
+  return {
+    enabled: bodyClasses(enabled),
+    hidden: bodyClasses(hidden),
+    placeholder: standalone.match(/<input\b[^>]*\bplaceholder="([^"]*)"/)?.[1] ?? null
+  };
+}
+
 /** Сравнивает классы и текст SSR после удаления маркеров клиентской гидратации. */
 export function readTransferSectionMarkup(markup: string) {
   const body = markup.replace(/<!--[\s\S]*?-->/g, '');
@@ -141,4 +164,37 @@ export async function observeTransferSectionRenderers(page: Page, profile: Trans
   finally {
     await editor.dispose();
   }
+}
+
+/** Tracks row identities, selected keys and action availability through owner updates. */
+export async function observeTransferData(page: Page) {
+  const sections = page.locator('.ant-transfer-section');
+  await sections.first().waitFor();
+
+  /** Samples the public render labels and native controls after the update settles. */
+  async function read(step: string) {
+    return page.evaluate(step => {
+      const lists = Array.from(document.querySelectorAll('.ant-transfer-section'), section => {
+        const rows = section.querySelectorAll<HTMLLIElement>('.ant-transfer-list-content-item');
+        return Array.from(rows, row => [row.title, row.querySelector('input')?.checked]);
+      });
+      const actions = document.querySelectorAll<HTMLButtonElement>('.ant-transfer-actions button');
+      const events = document.querySelector('#selection-events')?.textContent;
+      return { step, lists, disabled: Array.from(actions, button => button.disabled), events };
+    }, step);
+  }
+
+  const frames = [await read('initial')];
+  await sections.first().getByText(/^Alpha#/).click();
+  await sections.last().getByText(/^Target#/).click();
+  frames.push(await read('selected'));
+
+  for (const step of ['Repartition', 'Reorder', 'Replace', 'Rekey']) {
+    await page.getByRole('button', { name: step, exact: true }).click();
+    frames.push(await read(step));
+  }
+
+  await sections.last().getByText(/^Beta#/).click();
+  frames.push(await read('extend'));
+  return frames;
 }

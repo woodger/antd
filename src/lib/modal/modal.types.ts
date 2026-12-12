@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
-import type { AriaAttributes, AriaRole, HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes } from 'svelte/elements';
+import type { CloseButtonAria } from '../close-button-attributes';
 import type { ButtonElementProps, ButtonType } from '../button/button.types';
 import type { DrawerFocusableConfig, DrawerMask, DrawerMaskConfig } from '../drawer/drawer.types';
 import type { DialogPanelRender } from '../dialog/dialog-panel.types';
@@ -67,10 +68,9 @@ export interface ModalFooterRenderer {
 }
 
 /** Close button settings. Callbacks come from local closable. */
-export interface ModalClosableConfig extends AriaAttributes {
+export interface ModalClosableConfig extends CloseButtonAria {
   closeIcon?: ModalContent;
   disabled?: boolean;
-  role?: AriaRole | null;
   /** The usual Modal causes a colback after onOk or onCancel. */
   onClose?: () => void;
   /** Is called after closing the window in front of its afterClose. */

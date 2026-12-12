@@ -19,19 +19,20 @@ and tests, and build the package.
 ```sh
 npm ci
 npm run lint
+npm run build
 npm run check
 npm run cli -- check tests
 npm test
-npm run build
 npm run cli -- test package
 ```
 
 - `npm ci` installs dependencies from the lockfile.
 - `npm run lint` lints source code, tests, and tools.
-- `npm run check` checks types and Svelte components.
+- `npm run build` builds the package into `dist`.
+- `npm run check` checks types and Svelte components. Build first because some source tests
+  import fixtures that resolve `@woodger/antd` through `dist/index.d.ts`.
 - `npm run cli -- check tests` builds the package and checks the types of tests and browser fixtures.
 - `npm test` runs tests for the source code and tools.
-- `npm run build` builds the package into `dist`.
 - `npm run cli -- test package` builds the package and runs its SSR tests.
 
 `npm run build` uses the official `@sveltejs/package` to produce Svelte components,

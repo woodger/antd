@@ -218,6 +218,9 @@ describe('Table filtering', () => {
 
     expect(result.rows.map((row) => row.key)).toEqual([0, 2, 1]);
     expect(result.allRows.map((row) => row.key)).toEqual([0, 1, 2, 3]);
+    expect(result.rows[0].record).not.toBe(records[0]);
+    expect(result.allRows[0].record).toBe(records[0]);
+    expect(result.allRows[3].record).toBe(records[3]);
     expect(compared).not.toContain(20);
     expect(records.map((row) => row.id)).toEqual([0, 1, 2, 3]);
   });

@@ -70,13 +70,28 @@ total active notifications across placements in FIFO order. Key
 updates leave queue order intact. Positive finite values round down.
 Without a valid value there is no limit.
 
-`closable` defaults to `true`. `false` removes the button. An object
-supports `disabled`, `closeIcon`, and the button's `aria-label`,
-`aria-labelledby`, and `aria-describedby`. `closeIcon` can also be
-supplied at the top level. `false` and `null` hide the button. The
-accessible name comes from `locale.closeText` or `closable.aria-label`.
-`disabled` disables only the button. `destroy` and the timer remain
-effective. `ConfigProvider.disabled` leaves notification closing
+The close button is visible by default. `closable: null` uses the default
+control and `closable: false` removes it. An object accepts `disabled`,
+`closeIcon`, `onClose`, `role`, and ARIA attributes for the button.
+For example, use `closable: { 'aria-controls': 'report' }` to identify
+the region it controls. Use `aria-description` for the action description
+and `aria-braillelabel` for its Braille label. The button's `aria-label` defaults to
+the [provider's close label](../themes.md#interface-language). Existing notices
+keep that label when the language or portal container changes. Each `open`
+reads the current label, including when you reuse a key. Notices queued
+before the holder mounts use its initial label.
+
+Updating a notice with the same key and placement
+replaces the button's attributes and callbacks. If the button stays
+visible and enabled, it retains keyboard focus.
+[React measurements](../../../tests/reference/ant-design-notification-close-reference.json)
+
+A `closeIcon` of `false` or `null` hides the button, including when supplied
+inside `closable`. This differs from React 6.6.8, which can keep a button
+with an inherited or empty icon when closing is explicitly enabled.
+`closable.disabled` leaves the button enabled in React 6.6.8. In Svelte
+it disables the button while `destroy` and the timer remain effective.
+`ConfigProvider.disabled` leaves notification closing
 available, and nested action components inherit their own context.
 The close icon inherits `ConfigProvider.notification.closeIcon`.
 Holder and card settings take precedence. `closable.onClose` runs

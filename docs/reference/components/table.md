@@ -130,6 +130,11 @@ including separate header and fixed summary tables. `0`, `false`,
 and `''` are preserved. Explicit `aria-rowcount` and `aria-busy`
 override calculated row count and loading state.
 
+Use `aria-rowindextext` in `onRow` or `onHeaderRow` to supply a text
+alternative to the numeric row index. Cells accept `aria-colindextext`
+through `onCell` and `onHeaderCell`. Custom element snippets receive
+these fields in `attributes`.
+
 `caption` accepts a string, number, Snippet, or nested array and
 creates a `<caption>` with class `${prefixCls}-caption`. An empty
 string, empty array, or boolean gives an empty caption without
@@ -1298,9 +1303,12 @@ Table applies `offset` to its own vertical scroll position after alignment.
 
 In a mounted virtual table with rows, `scrollTo({ key })` can target a row
 just before the owner inserts it or expands its parent in the same event.
-The viewport finds the key after the rows update. If the handler makes two
-pending key requests, the second takes precedence.
-[Same-event scrolling measurements](../../../tests/reference/ant-design-table-virtual-pending-scroll-reference.json)
+The viewport resolves the key on each layout pass, including when existing
+rows move. When the target disappears before the first pass, the viewport
+retains its current position. If the handler makes two pending key requests,
+the second takes precedence.
+[Same-event insertion measurements](../../../tests/reference/ant-design-table-virtual-pending-scroll-reference.json) ·
+[Existing-key measurements](../../../tests/reference/ant-design-virtual-key-scroll-reference.json)
 
 `onScroll` reports container scrolling, on the vertical axis
 in virtual mode. User sorting, filtering, or pagination scrolls
@@ -1408,6 +1416,14 @@ and an `onFilter(value, record)` predicate. String, number,
 and boolean values keep their types, including numeric `0`
 and `false`. Values within one column combine with OR, and
 filters from different columns combine with AND.
+
+For flat data, Table finishes one column before applying the next
+to the remaining rows. Each column gets a shallow copy of each record.
+Its selected values share that copy. A top-level edit is visible to
+later filters and the rendered cells, while selection callbacks still
+receive the original records. Nested objects remain shared. Use row
+keys to match filtered rows to source records.
+[React SSR comparison](../../../tests/package/table/table-filter-records.ssr.test.ts)
 
 ```svelte
 <script lang="ts">
@@ -1684,6 +1700,14 @@ full active list in state order. A sort object without
 order. [Reference](../../../tests/browser/fixtures/ant-design-table-sorter-reference.json) · [Chromium](../../../tests/browser/table/table-sorter.spec.ts) ·
 [SSR](../../../tests/package/table/table-sorter.ssr.test.ts) · [Hydration](../../../tests/browser/table/table-sorter-hydration.spec.ts)
 
+The sortable header's `aria-description` comes from
+`ConfigProvider.locale.global.sortable`. The native sort button describes
+the next action separately, even with tooltips disabled. An active sort
+sets `aria-sort` to `ascending` or `descending` on the header. Clearing it
+restores the value from `onHeaderCell` or removes the attribute if omitted.
+[React comparison](../../../tests/reference/ant-design-aria-fields-reference.json) ·
+[Keyboard and locale updates](../../../tests/browser/aria-fields.spec.ts)
+
 ### Sort tooltip
 
 `showSorterTooltip` defaults on and shows the next direction
@@ -1707,6 +1731,12 @@ precedence. Semantic callbacks run before opening, including
 during SSR, and receive the authored `open` value and sorter
 target. The popup mounts lazily.
 [Semantic callback comparison](../../../tests/reference/ant-design-native-tooltip-semantics.json)
+
+A custom `popup` can display on its own with `open={true}`. With
+`defaultOpen`, the sorter requires a title or overlay before showing the body.
+In local mode, a completed opening request without either clears stored
+visibility. A click can change the sort direction while the hint is hidden.
+[React measurements](../../../tests/browser/fixtures/ant-design-table-sorter-tooltip-content-reference.json)
 
 The native trigger callbacks use the selected sorter target as
 `currentTarget`. For a rich title, the full-header target is the heading

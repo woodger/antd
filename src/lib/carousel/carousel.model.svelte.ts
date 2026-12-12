@@ -65,6 +65,7 @@ export function createCarouselModel(
   let clickable = true;
   let navIndex: number | undefined;
   let animation: SlideCompletion | undefined;
+  let heightResizePending = false;
   let autoplay: ReturnType<typeof setInterval> | undefined;
   let progressive: ReturnType<typeof setInterval> | undefined;
   const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -159,6 +160,7 @@ export function createCarouselModel(
   }
 
   function resize(setTrackStyle: boolean) {
+    heightResizePending = false;
     measure(setTrackStyle, false, () => {
       if (props.autoplay) {
         autoPlay('update');
@@ -209,7 +211,8 @@ export function createCarouselModel(
         completion.timer = defer(() => {
           if (animation === completion) {
             animation = undefined;
-            commit({ animating });
+            if (heightResizePending) resize(true);
+            else commit({ animating });
           }
         }, 10);
         report();
@@ -412,6 +415,12 @@ export function createCarouselModel(
       active = true;
       dom = connectCarouselDOM(list, () => ({ props, state }), {
         resize,
+        deferHeightResize: () => {
+          if (!animation) return false;
+
+          heightResizePending = true;
+          return true;
+        },
         focus: () => { if (props.autoplay) pause('focused'); },
         blur: () => {
           if (props.autoplay && state.autoplaying === 'focused') autoPlay('blur');
@@ -428,6 +437,7 @@ export function createCarouselModel(
       return () => {
         active = false;
         cancelSlideCompletion();
+        heightResizePending = false;
         clearInterval(autoplay);
         clearInterval(progressive);
         for (const timer of timers) clearTimeout(timer);

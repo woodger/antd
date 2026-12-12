@@ -44,10 +44,10 @@
   // Captures semantic callback arguments without changing reactive state from $derived.
   function capture(name: string, props: MenuProps) {
     calls[name] = {
-      mode: props.mode ?? null,
+      mode: Object.hasOwn(props, 'mode') ? props.mode ?? null : undefined,
       theme: props.theme,
       inlineCollapsed: props.inlineCollapsed ?? null,
-      selectable: props.selectable ?? null,
+      selectable: Object.hasOwn(props, 'selectable') ? props.selectable ?? null : undefined,
       items: props.items === items,
       disabled: props.disabled ?? null
     };
@@ -174,7 +174,7 @@
   <span class="provider-expand">item-{info.eventKey}</span>
 {/snippet}
 
-<section id="menu-config-fixture" bind:this={host} {@attach connectCalls}>
+<section id="menu-config-fixture" data-fixture-kind={profile} bind:this={host} {@attach connectCalls}>
   <label><input type="checkbox" bind:checked={updated} /> Update menu styles</label>
   <label><input type="checkbox" bind:checked={manualPosition} /> Position menu popup</label>
   <label><input type="checkbox" bind:checked={hideExpandIcon} /> Hide menu expand icon</label>

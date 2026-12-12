@@ -62,3 +62,46 @@ it('renders request-owned contents and progress shells without DOM getters or ti
     vi.useRealTimers();
   }
 });
+
+it('keeps the close button attributes separate from the notice during SSR', () => {
+  const notification = createNotification({ closeIcon: 'Default' });
+  notification.open({ title: 'Inherited', closable: null });
+  notification.success({
+    title: 'Ready',
+    role: 'status',
+    closable: {
+      role: 'button',
+      'aria-label': 'Dismiss report',
+      'aria-controls': 'report',
+      'aria-description': 'Keep "report" & history',
+      'aria-disabled': false,
+      closeIcon: 'Dismiss'
+    }
+  });
+
+  const { body } = render(NotificationHolder, { props: { notification } });
+
+  const buttons = body.match(/<button\b[^>]*>/g) ?? [];
+  expect(buttons).toHaveLength(2);
+  expect(body).toContain('Default');
+  expect(body).toContain('role="status"');
+  expect(body.match(/aria-controls="report"/g)).toHaveLength(1);
+  const button = buttons.find(tag => tag.includes('aria-label="Dismiss report"'));
+  expect(button).toContain('role="button"');
+  expect(button).toContain('aria-controls="report"');
+  expect(button).toContain('aria-description="Keep &quot;report&quot; &amp; history"');
+  expect(button).toContain('aria-disabled="false"');
+});
+
+it('keeps disabled and hidden close controls under the native notice contract', () => {
+  const notification = createNotification({ closeIcon: 'Provider' });
+  notification.open({ title: 'Disabled', closable: { disabled: true } });
+  notification.open({ title: 'Explicit close', closable: true, closeIcon: null });
+  notification.open({ title: 'Empty icon', closable: { closeIcon: false } });
+
+  const { body } = render(NotificationHolder, { props: { notification } });
+
+  const buttons = body.match(/<button\b[^>]*>/g) ?? [];
+  expect(buttons).toHaveLength(1);
+  expect(buttons[0]).toMatch(/\sdisabled\b/);
+});

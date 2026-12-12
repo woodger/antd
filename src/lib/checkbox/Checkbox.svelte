@@ -215,7 +215,8 @@
     };
 
     indeterminate = false;
-    onCheckedChange?.call(props, alive ? checked ?? resolvedChecked : next);
+    // Both callbacks report the toggle even when the owner restores a previous draft.
+    onCheckedChange?.call(props, next);
     onChange?.call(props, change);
     completeToggle?.();
 

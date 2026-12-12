@@ -147,10 +147,12 @@
     ...props,
     open: providedOpen,
     placement,
-    arrow: providedArrow,
+    ...isPopconfirm ? { arrow: providedArrow } : {},
     trigger: resolvedTrigger,
     mouseEnterDelay: enterDelay,
-    mouseLeaveDelay: leaveDelay
+    mouseLeaveDelay: leaveDelay,
+    styles,
+    classNames
   });
   let semantics = $derived(getOverlaySemantics(
     config.popover,

@@ -29,8 +29,12 @@ Update `targetKeys` in the callback to accept it. There is no local
 A row needs a stable string, number, or bigint key or `rowKey`. The
 number `0`, the string `'0'`, and bigint keys remain distinct. Without
 `rowKey`, callbacks receive the original objects. With it, they receive
-copies with the calculated key. Input data is left intact. `dataSource`
-defines the source order, and `targetKeys` defines the target order.
+copies with the calculated key. Input data is left intact. Changing only
+`targetKeys` [reuses those copies](../../../tests/browser/transfer/transfer-section-renderers.spec.ts)
+without calling `rowKey` again. Replacing `dataSource` or `rowKey` rebuilds
+them. Svelte also tracks reactive values read during key extraction.
+
+`dataSource` defines the source order, and `targetKeys` defines the target order.
 Unknown target keys remain in `onChange` even when their rows are absent.
 Moving right prepends selected enabled keys to `targetKeys`.
 
@@ -53,8 +57,9 @@ filtering during the same release.
 [React traces](../../../tests/reference/ant-design-transfer-owner-reference.json) ·
 [Browser tests](../../../tests/browser/transfer/transfer-owner.spec.ts)
 
-Native checkboxes support Tab and Space. The label toggles the whole
-row. Shift selects a range of enabled rows or clears it if it is
+Native checkboxes support Tab and Space. Clicking the label or the
+row padding toggles the row once. [Shift selection](../../../tests/browser/transfer/transfer-pagination.spec.ts)
+spans pages and skips disabled rows. It clears the range if it is
 already fully selected. Search resets the range anchor, and selected
 rows outside the results stay selected. The default filter uses
 case-sensitive `includes`. `showSearch` accepts `placeholder` and
@@ -62,6 +67,10 @@ case-sensitive `includes`. `showSearch` accepts `placeholder` and
 `onScroll`, and `onChange` use the logical `left`/source and
 `right`/target. `filterOption`, `footer`, and `children` receive the
 physical side, which swaps in RTL.
+
+With search enabled, both list bodies carry `ant-transfer-list-body-with-search`.
+A custom `prefixCls` replaces `ant-transfer`. Hiding search removes this
+class and the fields. Each list keeps filtering by its own query.
 
 `render` remains a callback returning text or `{ label, value }`.
 `label` supplies the row content. `value` supplies its `title` and
@@ -101,6 +110,20 @@ current and invert act on the current page. Select all acts on all
 enabled rows in the results. Empty results reset the page and local
 page size. Temporarily disabling pagination preserves the current page.
 Paging arrows and ellipses follow `ConfigProvider.iconPrefixCls`.
+
+Each list uses the shared [Pagination](pagination.md) in its small size.
+Changing the number of rows preserves a draft page number while the
+current page stays the same. Filtering that moves the current page back
+to the last available page also updates the editor. Non-numeric input
+restores the previous draft.
+
+`ConfigProvider.pagination` supplies root and item classes and styles.
+Semantic callbacks see each list's own page, page size and filtered total.
+The pager's `ul` follows the rows directly and carries the root styles.
+Set `pagination.showSizeChanger` on Transfer to enable the size menu,
+even when the provider enables it for standalone pagers.
+[React pagination comparison](../../../tests/reference/ant-design-transfer-pagination-reference.json)
+
 `oneWay` allows moves only to the right. Removal and remove current or
 all leave disabled rows in place. `showSelectAll=false` hides header
 controls while retaining the count.
@@ -256,7 +279,8 @@ component.
   `prefixCls` and semantic slots. Full Transfer layout styles are scoped to the
   Transfer root, so a custom layout supplies its own container styles.
 - `Transfer.Search` takes `TransferSearchProps`. `prefixCls` adds a class to
-  the outer Input. `onChange` receives an `InputChangeEvent` on edits.
+  the outer Input. The placeholder defaults to an empty string.
+  `onChange` receives an `InputChangeEvent` on edits.
   Clearing calls `handleClear` and restores editor focus. Supply `value` to
   control the query, or omit it to let the search field manage the draft.
   `aria-label` can name the editor independently of its placeholder.

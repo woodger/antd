@@ -261,7 +261,7 @@ export interface CascaderRow<OptionType extends CascaderOptionData = CascaderOpt
   option: OptionType;
   disabled: boolean;
   leaf: boolean;
-  /** Present when a search producer ran, including when it returned undefined. */
+  /** A plain path or a producer result, including an explicitly empty result. */
   searchLabel?: RenderEmptyContent;
 }
 
@@ -270,13 +270,14 @@ export function searchCascader<OptionType extends CascaderOptionData>(
   search: string,
   options: readonly OptionType[],
   fields: Required<CascaderFieldNames>,
-  config: CascaderSearchConfig<OptionType>,
+  showSearch: false | CascaderSearchConfig<OptionType>,
   includeParents: boolean,
   prefixCls = 'ant-cascader'
 ): CascaderRow<OptionType>[] {
   if (!search) {
     return [];
   }
+  const config: CascaderSearchConfig<OptionType> = showSearch || {};
   const limit = config.limit ?? 50;
   const renderer = config.render;
   const producer = typeof renderer === 'object' ? renderer : undefined;
@@ -317,7 +318,12 @@ export function searchCascader<OptionType extends CascaderOptionData>(
           disabled,
           leaf: option.isLeaf ?? true
         };
-        if (producer) {
+        if (!showSearch) {
+          // Without Ant Design's highlighter, rc-cascader joins the raw path labels.
+          const labels = pathOptions.map(node => node[fields.label]);
+          row.searchLabel = renderContentSearchText(labels, { separator: ' / ' });
+        }
+        else if (producer) {
           row.searchLabel = searchLabel;
         }
         rows.push(row);
@@ -366,6 +372,25 @@ export function cascaderColumns<OptionType extends CascaderOptionData>(
   return columns;
 }
 
+/** Resolves the deepest available segment while keeping the active path through option updates. */
+export function cascaderActiveRow<OptionType extends CascaderOptionData>(
+  columns: readonly (readonly CascaderRow<OptionType>[])[],
+  active: CascaderInternalPath,
+  searchKey?: string | null
+): CascaderRow<OptionType> | undefined {
+  if (searchKey !== undefined) {
+    return columns[0]?.find(row => row.key === searchKey);
+  }
+
+  for (let length = Math.min(active.length, columns.length); length > 0; length--) {
+    const key = cascaderPathKey(active.slice(0, length));
+    const row = columns[length - 1]?.find(item => item.key === key);
+    if (row) {
+      return row;
+    }
+  }
+}
+
 /** rc-cascader keyboard handling uses one search column. Arrow keys skip disabled items. */
 export function navigateCascader(
   columns: readonly (readonly CascaderRow[])[],
@@ -375,19 +400,8 @@ export function navigateCascader(
   searchKey?: string | null
 ): { path?: CascaderPathSegment[]; searchRow?: CascaderRow; close?: boolean; } {
   const searching = searchKey !== undefined;
-  let depth = 0;
-  let selected: CascaderRow | undefined;
-  if (searching) {
-    selected = columns[0]?.find(row => row.key === searchKey);
-  }
-  else {
-    for (let position = 0; position < active.length; position++) {
-      const row = columns[position]?.find(row => row.path[position] === active[position]);
-      if (!row) break;
-      selected = row;
-      depth = position;
-    }
-  }
+  const selected = cascaderActiveRow(columns, active, searchKey);
+  const depth = searching || !selected ? 0 : selected.path.length - 1;
   const rows = columns[depth] ?? [];
   if (key === 'ArrowDown' || key === 'ArrowUp') {
     const offset = key === 'ArrowDown' ? 1 : -1;

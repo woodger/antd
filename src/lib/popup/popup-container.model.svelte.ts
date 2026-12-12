@@ -39,6 +39,7 @@ export function createPopupContainer(
   let prepared: { node: HTMLElement; target: PopupHost; detach: () => void } | undefined;
   let triggerRevision = $state(0);
   let pendingVisibilityClose: object | undefined;
+  let committedOwner: Pick<PopupContainerOptions, 'reference' | 'getPopupContainer'> | undefined;
 
   /** Записывает цель до снятия предыдущего подключения, чтобы оно могло вернуть узел. */
   function setTarget(
@@ -74,9 +75,10 @@ export function createPopupContainer(
     const options = getOptions();
     visited ||= options.open;
 
-    const reference = options.reference;
+    const { reference, getPopupContainer } = options;
+    committedOwner = { reference, getPopupContainer };
     let nextTarget: typeof resolvedTarget;
-    if (visited && reference && options.getPopupContainer) {
+    if (visited && reference && getPopupContainer) {
       // Результат стабильного getter может измениться при обновлении данных меню.
       observePopupInputs?.();
       void triggerRevision;
@@ -168,7 +170,9 @@ export function createPopupContainer(
       return;
     }
 
-    const options = connection ? getOptions() : undefined;
+    // Removing a focused trigger can fire blur after Svelte pauses its derived values.
+    // Use the owner of the rendered popup and recheck its identity after the callback.
+    const options = connection ? committedOwner : undefined;
     const previous = resolvedTarget;
     const request = {};
     pendingVisibilityClose = request;

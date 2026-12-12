@@ -5,7 +5,8 @@ import reference from '../fixtures/ant-design-modal-layout-reference.json' with 
 /** Reads the visible panel together with its center, regardless of the parent of the portal. */
 function geometry(page: Page) {
   const dialog = page.getByRole('dialog', { name: 'Layout probe', exact: true });
-  const panel = dialog.locator(':scope > [data-ant-modal-panel]');
+  const panel = dialog.locator(':scope > [data-ant-modal-scroll] > [data-ant-modal-scroll-content]')
+    .locator(':scope > [data-ant-modal-panel]');
   return panel.evaluate(node => {
     const { left, top, width, height } = node.getBoundingClientRect();
     return { left, top, width, height, centerY: top + height / 2 };

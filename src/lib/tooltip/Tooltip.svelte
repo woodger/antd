@@ -2,23 +2,30 @@
   import { getContext, setContext } from 'svelte';
   import type { TooltipProps } from './tooltip.types';
 
+  type TooltipDescriptionTarget = (anchor: Element) => Element | null;
+
   interface TooltipAnchor {
     element: () => HTMLElement | undefined;
     enabled: () => boolean;
     connectClick: (handler: (event: MouseEvent) => void) => () => void;
     connectDescription?: (id: string) => () => void;
-    /** Retains standalone focus, hover, and eager content when a wrapper is replaced. */
-    useWrapperDefaults?: boolean;
+    descriptionTarget?: TooltipDescriptionTarget;
+    /** Uses standalone trigger defaults and open prop handling without adding a wrapper. */
+    standalone?: boolean;
+    /** Clears the owner's local visibility after a suppressed opening request. */
+    clearLocalOpen?: () => void;
     /** Mounts retained content while an owner releases to closed local state. */
     prepareHiddenPopup?: boolean;
     /** Supplies authored values when the anchor owner passes effective visibility or content. */
     getSemanticProps?: () => Pick<TooltipProps, 'open' | 'overlay'>;
   }
 
+  type TooltipAnchorContext = TooltipAnchor | { descriptionTarget: TooltipDescriptionTarget };
+
   const anchorKey = Symbol('tooltip-anchor');
 
-  /** Attaches Tooltip to an existing element without a wrapper or public prop changes. */
-  export function provideTooltipAnchor(anchor: TooltipAnchor) {
+  /** Sets an existing anchor or chooses the described control inside a wrapped trigger. */
+  export function provideTooltipAnchor(anchor: TooltipAnchorContext) {
     setContext(anchorKey, anchor);
   }
 </script>
@@ -76,13 +83,15 @@
   const runtimeStyles = useRuntimeStyles();
   const layer = useZIndex('container', () => props.zIndex);
   provideZIndex(() => layer.contextZIndex);
-  const external = getContext<TooltipAnchor | undefined>(anchorKey);
-  if (external) {
+  const anchorContext = getContext<TooltipAnchorContext | undefined>(anchorKey);
+  const external = anchorContext && 'element' in anchorContext ? anchorContext : undefined;
+  const descriptionTarget = anchorContext?.descriptionTarget;
+  if (anchorContext) {
     // A Tooltip inside custom content gets its own trigger.
     setContext(anchorKey, undefined);
   }
-  const wrapperDefaults = !external || external.useWrapperDefaults === true;
-  const sourceEvents = $derived(!wrapperDefaults || Boolean(config.tooltip));
+  const standalone = !external || external.standalone === true;
+  const sourceEvents = $derived(!standalone || Boolean(config.tooltip));
   // Upstream configuration uses hover. Without it, the existing native hover and focus behavior stays in use.
   let resolvedTrigger = $derived<TooltipTrigger | readonly TooltipTrigger[]>(
     trigger || config.tooltip?.trigger || (sourceEvents ? 'hover' : ['hover', 'focus'])
@@ -99,8 +108,14 @@
   const sourceTouch = $derived(actionOverrides || sourceEvents || localFocus);
   const sourceTrigger = $derived(sourceTouch || resolvedTrigger.length === 0
     || supports('click') || supports('contextMenu'));
+  const authoredProps = $derived(external?.getSemanticProps?.());
+  // An attached tooltip can receive effective visibility even when its owner left open unset.
+  const authoredOpen = $derived(
+    authoredProps && Object.hasOwn(authoredProps, 'open') ? authoredProps.open : providedOpen
+  );
   const openState = createPopupOpenState(() => providedOpen, untrack(() => defaultOpen));
   const rawOpen = $derived(openState.value);
+  const clearLocalOpen = standalone ? () => openState.setLocal(false) : external?.clearLocalOpen;
   let wrapper = $state<HTMLSpanElement>();
   let childAnchor = $state<Element>();
   let host = $derived(external ? external.element() : wrapper);
@@ -134,15 +149,27 @@
   let content = $derived(isContentRenderer(contentSource)
     ? contentSource.render() : contentSource);
   let available = $derived(hasTooltipContent(contentSource));
-  const popupAvailable = $derived(available || providedOpen !== undefined && hasPopupBodyOverride(props));
+  const popupAvailable = $derived(
+    available || authoredOpen !== undefined && hasPopupBodyOverride(props)
+  );
   let visible = $derived(!props.disabled && popupAvailable && rawOpen);
-  const describe = $derived(anchor && (!external || visible)
-    ? external?.connectDescription ?? anchor : undefined);
+  const describe = $derived.by(() => {
+    const element = anchor;
+    if (!element || ((external || descriptionTarget) && !visible)) {
+      return undefined;
+    }
+
+    if (descriptionTarget) {
+      return descriptionTarget(element) ?? undefined;
+    }
+
+    return external?.connectDescription ?? element;
+  });
   let popupVisited = $state(false);
   const semanticProps = $derived({
     ...props,
     open: providedOpen,
-    ...external?.getSemanticProps?.(),
+    ...authoredProps,
     trigger: resolvedTrigger,
     mouseEnterDelay: enterDelay,
     mouseLeaveDelay: leaveDelay
@@ -153,7 +180,7 @@
     // Prepare external content and slots even when the owner keeps its popup unmounted.
     const title = content;
     const semantics = preparedSemantics;
-    const shouldMount = wrapperDefaults || props.forceRender || visible || popupVisited;
+    const shouldMount = standalone || props.forceRender || visible || popupVisited;
     return shouldMount ? { title, semantics } : undefined;
   });
 
@@ -253,8 +280,8 @@
     const notifyOpen = onOpenChange;
 
     function publish() {
-      // When attached to an existing node, state belongs to its owner.
-      if (!external) {
+      // Some composite anchors supply effective visibility from their own state.
+      if (standalone) {
         openState.setLocal(next);
         open = next;
       }
@@ -276,16 +303,24 @@
       pending = undefined;
 
       if (!active
-        || !available
         || !target?.isConnected
         || target !== anchor
         || !independentActions && !actionOverrides && next
-        && !wanted()
-        || next === rawOpen) {
+        && !wanted()) {
         return;
       }
 
-      publishOpen(next);
+      if (!available) {
+        // A trigger that tries to open without content clears stored local visibility.
+        if (next && authoredOpen === undefined && rawOpen) {
+          clearLocalOpen?.();
+        }
+        return;
+      }
+
+      if (next !== rawOpen) {
+        publishOpen(next);
+      }
     }
 
     if (delay !== 0) {

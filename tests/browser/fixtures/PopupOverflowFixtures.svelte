@@ -6,7 +6,7 @@
   let sample = $derived(popupOverflowAllSamples.find(sample => sample.id === selected)!);
 </script>
 
-<label style={'position:fixed;'
+<label id="popup-overflow-fixture" style={'position:fixed;'
   + 'left:0;'
   + 'top:0;'
   + 'z-index:1'}>

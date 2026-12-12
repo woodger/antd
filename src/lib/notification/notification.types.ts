@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from 'svelte/elements';
+import type { CloseButtonAria } from '../close-button-attributes';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 import type { createNotification } from './notification.model.svelte.js';
@@ -47,14 +48,15 @@ export interface NotificationStackConfig {
   threshold?: number;
 }
 
-export interface NotificationClosable {
-  disabled?: boolean;
-  closeIcon?: NotificationContent;
-  /** Triggers before onClose cards when closed with a button or timer. */
-  onClose?: () => void;
+/** Accessibility attributes belong to the native close button, independently of the notice. */
+export interface NotificationClosable extends CloseButtonAria {
   'aria-label'?: string;
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
+  disabled?: boolean;
+  closeIcon?: NotificationContent;
+  /** Runs before the notice onClose for a button or timer dismissal. */
+  onClose?: () => void;
 }
 
 /** The content, position and life cycle of a single notification. */
@@ -72,7 +74,8 @@ export interface NotificationConfig extends NotificationAppearance {
   pauseOnHover?: boolean;
   /** The progress is visible only at the card with a positive duration. */
   showProgress?: boolean;
-  closable?: boolean | NotificationClosable;
+  /** Null inherits the default close control. False hides it. */
+  closable?: boolean | NotificationClosable | null;
   closeIcon?: NotificationContent;
   role?: 'alert' | 'status';
   /** Additional attributes of div, including data-* and ARIA. */

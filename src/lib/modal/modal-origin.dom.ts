@@ -1,4 +1,4 @@
-// Stores the last click position for the first frame of Modal, including editing from onclick.
+// Finds the native Modal surfaces and stores the last click position for the opening transform.
 import type { ModalMousePosition } from './modal.types';
 
 interface ModalClick {
@@ -7,6 +7,18 @@ interface ModalClick {
 }
 
 const lastClicks = new WeakMap<Document, ModalClick>();
+const scrollportSelector = ':scope > [data-ant-modal-scroll]';
+
+/** Finds the scroll viewport owned by this instance of Modal. */
+export function getModalScrollport(dialog: HTMLDialogElement) {
+  return dialog.querySelector<HTMLElement>(scrollportSelector) ?? undefined;
+}
+
+/** Finds the live panel without following another dialog nested in its contents. */
+export function getModalPanel(dialog: HTMLDialogElement) {
+  const selector = `${scrollportSelector} > [data-ant-modal-scroll-content] > [data-ant-modal-panel]`;
+  return dialog.querySelector<HTMLElement>(selector) ?? undefined;
+}
 
 /** One captive listener per document. The shelf life is checked without a timer. */
 function trackClicks(document: Document): ModalClick | undefined {

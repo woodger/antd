@@ -362,8 +362,13 @@
   let replacementMode = $derived(pickerPanelSlot(mode, Boolean(showTime)));
   let panelReplacement = $derived(components?.[replacementMode]);
   let navigationIcons = $derived({ prevIcon, nextIcon, superPrevIcon, superNextIcon });
-  let calendarRestrictions = $derived({
-    minDate, maxDate, disabledDate: time ? replacementDisabled : panelDisabled
+  const panelReference = $derived.by(() => {
+    // Triggered fields can change without switching the active endpoint.
+    void revision;
+    return from();
+  });
+  const calendarRestrictions = $derived({
+    minDate, maxDate, disabledDate: time ? replacementDisabled : capturePanelDisabled()
   });
   let multiplePanels = $derived(!showTime && mode === picker);
   const panelFocus = preservePickerPanelFocus(() => ({
@@ -1003,12 +1008,22 @@
     );
   }
 
-  function panelDisabled(date: DateType, info: { type: DatePickerCalendarMode; }) {
-    if (crossesLockedBoundary(date, active, info.type)) {
-      return true;
-    }
+  /** Keep the rule and its range together while the previous calendar is closing or hidden. */
+  function capturePanelDisabled() {
+    const index = active;
+    const other = calendar[index ^ 1];
+    const locked = blocked[index ^ 1];
+    const locale = lang.locale;
+    const rule = disabledDate?.bind(callbackOwner);
+    const reference = rule ? panelReference : undefined;
 
-    return Boolean(disabledDate?.(date, { ...info, from: from() }));
+    return (date: DateType, info: { type: DatePickerCalendarMode; }) => {
+      if (crossesLockedBoundary(date, index, info.type, other, locked, locale)) {
+        return true;
+      }
+
+      return Boolean(rule?.(date, { ...info, from: reference }));
+    };
   }
 
   function changeCalendar(next: RangePickerValue<DateType>, source?: RangeInteractionSource) {
@@ -2841,8 +2856,8 @@
             {:else}<RenderContent value={authoredPanel.footer} />{/if}
           </div>{/if}
           {#if panelConfirm || showCurrentDate}<ul class={`${prefix}-ranges`}>{#if showCurrentDate}<li class={`${prefix}-now`}><button type="button" data-picker-current class={`${prefix}-now-btn`} disabled={pickerDateDisabled(
-            now,
-            { minDate, maxDate, disabledDate: panelDisabled }
+            renderedPanel.now,
+            renderedPanel.calendarRestrictions
           )} onclick={confirmCurrentEndpoint}>{withTime ? lang.now : lang.today}</button></li>{/if}
             {#if panelConfirm}<li class={`${prefix}-ok`}>
               <PickerConfirmButton component={components?.button}

@@ -1,3 +1,11 @@
+/** Include the initial profile required by fixtures with multiple scenarios. */
+export function fixtureHref(entry: { id: string; query?: string }) {
+  const path = `?fixture=${entry.id}`;
+
+  return entry.query ? `${path}&${entry.query}` : path;
+}
+
+/** Resolve only catalog entries, leaving scenario parameters to the selected fixture. */
 export function resolveFixtureRoute<Entry extends { id: string }>(
   search: string,
   catalog: readonly Entry[]

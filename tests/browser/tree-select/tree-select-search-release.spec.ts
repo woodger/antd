@@ -10,7 +10,7 @@ const { viewport, locale, timeZone } = reference.reference;
 test.use({ viewport, locale, timezoneId: timeZone });
 
 for (const [profile, { steps }] of Object.entries(searchReleaseCases)) {
-  test(`TreeSelect restores the keyboard target on query release in ${profile}`, async ({ page }) => {
+  test(`TreeSelect matches the query and keyboard target in ${profile}`, async ({ page }) => {
     expect(reference.reference).toMatchObject({
       version: registry.upstream.version, revision: registry.upstream.revision, repeat: 2
     });

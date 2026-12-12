@@ -15,7 +15,6 @@ const samples = [
   labeledReference.primitive
 ];
 type SourceFrame = (typeof samples)[number]['frames'][number];
-const searchProfiles = new Set(['labeled-provider', labeledReference.nativePrimitive.profile.id]);
 
 /** Opens the public package fixture with its original provider and local Select records. */
 async function open(page: Page, profile: PaginationSizeValueCase) {
@@ -99,17 +98,7 @@ function expectedFrame(
       events: frame.step === 'clear' ? [['clear']] : [['active', null], ['open', false]]
     };
   }
-  const events = sizeNotifications(frame.events);
-  if (frame.step === 'choose' && searchProfiles.has(profile.id)) {
-    // The primitive baseline closes before reporting the active option after search resets.
-    const nativeChoice = labeledReference.nativePrimitive.frames.find(state => state.step === 'choose');
-    if (!nativeChoice) throw new Error('Missing the primitive search selection capture');
-
-    const nativeClose = nativeChoice.events.slice(-2);
-    expect(events.slice(-2).reverse()).toEqual(nativeClose);
-    events.splice(-2, 2, ...nativeClose);
-  }
-  return { ...frame, label, events };
+  return { ...frame, label, events: sizeNotifications(frame.events) };
 }
 
 for (const { sample, frames } of samples) {

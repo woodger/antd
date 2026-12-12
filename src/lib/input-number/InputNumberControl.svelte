@@ -207,17 +207,23 @@
     const resetKey = form?.resetKey;
     const changed = !Object.is(current, previousValue);
     const formatted = nextPrecision !== previousPrecision || formatter !== previousFormatter;
+    const resetChanged = resetKey !== previousReset;
 
     if (current !== undefined) {
       defaultValueFallback = undefined;
     }
 
-    if (changed || formatted || resetKey !== previousReset) {
+    if (changed || formatted || resetChanged) {
       untrack(() => {
+        // Keep the draft during a formatting change when the field has no committed number.
+        if (!changed && !resetChanged && decimal.isInvalidate()) {
+          return;
+        }
+
         const next = parseInputNumberValue(editor.text, props);
         const nonFinite = typeof current === 'number' && !Number.isFinite(current);
 
-        if (!changed || formatted || resetKey !== previousReset || nonFinite
+        if (!changed || formatted || resetChanged || nonFinite
           || !decimal.equals(next) || !userTyping || formatter) {
           editor = { text: formatValue(decimal, changed && userTyping), dirty: false };
         }

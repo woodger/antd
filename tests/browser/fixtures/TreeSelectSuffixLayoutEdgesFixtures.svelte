@@ -5,7 +5,7 @@
   let sample = $derived(treeSelectSuffixLayoutEdgeSamples.find(sample => sample.id === selected)!);
 </script>
 
-<label style={'position:fixed;'
+<label id="tree-select-suffix-layout-edges-fixture" style={'position:fixed;'
   + 'left:0;'
   + 'top:0;'
   + 'font:14px Arial'}>

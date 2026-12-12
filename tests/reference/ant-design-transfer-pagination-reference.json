@@ -1,0 +1,50 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "selection": "6|6,7,9,10|6,7,10|6,7",
+  "sizes": ["3 / page","10 / page","20 / page","50 / page","100 / page"],
+  "frames": [
+    {"step":"initial","lists":[{"sibling":true,"rows":["Item 6","Item 7","Item 8"],"provider":true,"scope":"scope-small-1-36","spacing":"1px","changer":false,"draft":"1","focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1/12","classes":["slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]},{"sibling":true,"rows":["Item 0","Item 1","Item 2"],"provider":true,"scope":"scope-small-1-6","spacing":"1px","changer":false,"draft":"1","focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1/2","classes":["slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]}]},
+    {"step":"invalid","lists":[{"sibling":true,"rows":["Item 6","Item 7","Item 8"],"provider":true,"scope":"scope-small-1-36","spacing":"1px","changer":false,"draft":"1","focused":true,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1/12","classes":["slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]},{"sibling":true,"rows":["Item 0","Item 1","Item 2"],"provider":true,"scope":"scope-small-1-6","spacing":"1px","changer":false,"draft":"1","focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1/2","classes":["slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]}]},
+    {"step":"trim","lists":[{"sibling":true,"rows":["Item 6","Item 7","Item 8"],"provider":true,"scope":"scope-small-1-30","spacing":"1px","changer":false,"draft":"3","focused":true,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1/10","classes":["slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]},{"sibling":true,"rows":["Item 0","Item 1","Item 2"],"provider":true,"scope":"scope-small-1-6","spacing":"1px","changer":false,"draft":"1","focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1/2","classes":["slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]}]},
+    {"step":"commit","lists":[{"sibling":true,"rows":["Item 12","Item 13","Item 14"],"provider":true,"scope":"scope-small-3-30","spacing":"1px","changer":false,"draft":"3","focused":true,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"3px"},{"title":"3/10","classes":["slot-3"],"indent":"3px"},{"title":"Later","classes":["slot-3"],"indent":"3px"}]},{"sibling":true,"rows":["Item 0","Item 1","Item 2"],"provider":true,"scope":"scope-small-1-6","spacing":"1px","changer":false,"draft":"1","focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1/2","classes":["slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]}]},
+    {"step":"numbers","lists":[{"sibling":true,"rows":["Item 12","Item 13","Item 14"],"provider":true,"scope":"scope-small-3-30","spacing":"1px","changer":false,"draft":null,"focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"3px"},{"title":"1","classes":["ant-pagination-item-1","slot-3"],"indent":"3px"},{"title":"2","classes":["ant-pagination-item-2","slot-3"],"indent":"3px"},{"title":"3","classes":["ant-pagination-item-3","slot-3"],"indent":"3px"},{"title":"4","classes":["ant-pagination-item-4","ant-pagination-item-before-jump-next","slot-3"],"indent":"3px"},{"title":"Ahead three","classes":["ant-pagination-jump-next-custom-icon"],"indent":""},{"title":"10","classes":["ant-pagination-item-10","slot-3"],"indent":"3px"},{"title":"Later","classes":["slot-3"],"indent":"3px"}]},{"sibling":true,"rows":["Item 0","Item 1","Item 2"],"provider":true,"scope":"scope-small-1-6","spacing":"1px","changer":false,"draft":null,"focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1","classes":["ant-pagination-item-1","slot-3"],"indent":"1px"},{"title":"2","classes":["ant-pagination-item-2","slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]}]},
+    {"step":"jump","lists":[{"sibling":true,"rows":["Item 21","Item 22","Item 23"],"provider":true,"scope":"scope-small-6-30","spacing":"1px","changer":false,"draft":null,"focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"6px"},{"title":"1","classes":["ant-pagination-item-1","slot-3"],"indent":"6px"},{"title":"Back three","classes":["ant-pagination-jump-prev-custom-icon"],"indent":""},{"title":"5","classes":["ant-pagination-item-5","ant-pagination-item-after-jump-prev","slot-3"],"indent":"6px"},{"title":"6","classes":["ant-pagination-item-6","slot-3"],"indent":"6px"},{"title":"7","classes":["ant-pagination-item-7","ant-pagination-item-before-jump-next","slot-3"],"indent":"6px"},{"title":"Ahead three","classes":["ant-pagination-jump-next-custom-icon"],"indent":""},{"title":"10","classes":["ant-pagination-item-10","slot-3"],"indent":"6px"},{"title":"Later","classes":["slot-3"],"indent":"6px"}]},{"sibling":true,"rows":["Item 0","Item 1","Item 2"],"provider":true,"scope":"scope-small-1-6","spacing":"1px","changer":false,"draft":null,"focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1","classes":["ant-pagination-item-1","slot-3"],"indent":"1px"},{"title":"2","classes":["ant-pagination-item-2","slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]}]},
+    {"step":"filter","lists":[{"sibling":true,"rows":["Item 19"],"provider":true,"scope":"scope-small-4-10","spacing":"1px","changer":false,"draft":null,"focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"4px"},{"title":"1","classes":["ant-pagination-item-1","slot-3"],"indent":"4px"},{"title":"2","classes":["ant-pagination-item-2","slot-3"],"indent":"4px"},{"title":"3","classes":["ant-pagination-item-3","slot-3"],"indent":"4px"},{"title":"4","classes":["ant-pagination-item-4","slot-3"],"indent":"4px"},{"title":"Later","classes":["slot-3"],"indent":"4px"}]},{"sibling":true,"rows":["Item 0","Item 1","Item 2"],"provider":true,"scope":"scope-small-1-6","spacing":"1px","changer":false,"draft":null,"focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1","classes":["ant-pagination-item-1","slot-3"],"indent":"1px"},{"title":"2","classes":["ant-pagination-item-2","slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]}]},
+    {"step":"controlled-size","lists":[{"sibling":true,"rows":["Item 10","Item 11","Item 12"],"provider":true,"scope":"scope-small-1-10","spacing":"1px","changer":true,"draft":null,"focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1","classes":["ant-pagination-item-1","slot-3"],"indent":"1px"},{"title":"2","classes":["ant-pagination-item-2","slot-3"],"indent":"1px"},{"title":"3","classes":["ant-pagination-item-3","slot-3"],"indent":"1px"},{"title":"4","classes":["ant-pagination-item-4","slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"},{"title":"","classes":[],"indent":""}]},{"sibling":true,"rows":["Item 0","Item 1","Item 2"],"provider":true,"scope":"scope-small-1-6","spacing":"1px","changer":true,"draft":null,"focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1","classes":["ant-pagination-item-1","slot-3"],"indent":"1px"},{"title":"2","classes":["ant-pagination-item-2","slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"},{"title":"","classes":[],"indent":""}]}]}
+  ]
+}

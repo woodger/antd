@@ -118,6 +118,36 @@ open. Consumers supply ShadowRoot styles. Native dialog mode
 retains modality, `inert`, and focus restoration in any
 container.
 
+When a configured host or its ancestor establishes a fixed containing
+block, the panel and mask follow that block. Percentage widths resolve
+there, and the backdrop paints and dismisses within the projected mask.
+Moving or resizing the block preserves the native dialog, editor, and
+focus.
+[React measurements](../../../tests/reference/ant-design-modal-local-layout-reference.json) ·
+[Chromium](../../../tests/browser/modal/modal-local-layout.spec.ts) ·
+[Hydration](../../../tests/browser/modal/modal-layout-hydration.spec.ts)
+
+Local ancestors can clip the panel and mask, including for a viewport-fixed
+host. Modal shares Drawer’s CSS shape, SVG and overflow calculations. It
+projects a mask element to clip paint and pointer hits together. The native
+backdrop carries the default mask when the dialog follows the viewport.
+Both mask surfaces keep the same fade as the host changes. Editing a clip
+or scrolling a parent preserves the dialog and its editor. The native focus
+barrier remains active until close. A reused SVG ellipse follows CSS changes
+to its center and radii under perspective, including at a 45° rotation.
+The [same measurement limits as Drawer](drawer.md) apply to compound clips.
+[React measurements](../../../tests/reference/ant-design-modal-ancestor-clip-reference.json) ·
+[Chromium](../../../tests/browser/modal/modal-ancestor-clip.spec.ts)
+
+When a native Modal exceeds its local fixed containing block, that block
+becomes the scroll viewport. The wheel works over the panel and the surrounding
+mask. The browser scrolls focused controls into view on opening and as the user
+tabs. The mask stays in place while the panel scrolls. Intrinsic widths follow
+content changes. Growing the host enough to fit the panel preserves the same
+editor, focus, and selection.
+[React measurements](../../../tests/reference/ant-design-modal-local-scroll-reference.json) ·
+[Chromium](../../../tests/browser/modal/modal-local-scroll.spec.ts)
+
 If the host disappears during close, Modal releases modality and finishes the
 close callbacks in their usual order. Changing a connected target during an
 animated close discards the old panel and its animation. A move while open
@@ -322,6 +352,10 @@ options still apply. [ConfigProvider.useConfig](../config-provider.md#reading-si
 
 `closable` accepts a boolean or an object with `closeIcon`,
 `disabled`, ARIA attributes, `role`, `onClose`, and `afterClose`.
+Use `closable['aria-description']` to describe the close action. An
+explicit `aria-describedby` reference takes precedence.
+[React comparison](../../../tests/reference/ant-design-close-description-reference.json)
+
 `closeIcon` accepts nested arrays, including through ConfigProvider.
 `disabled` applies to the close button. Escape and backdrop
 dismissal use `keyboard` and `mask.closable`. If `closable` is

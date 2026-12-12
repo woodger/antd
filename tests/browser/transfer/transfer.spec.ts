@@ -244,6 +244,29 @@ test(
   }
 );
 
+test('Transfer hides both search fields without clearing their filters', async ({ page }) => {
+  const toggle = control(page, 'Search lists');
+  const searchable = root(page).locator('.ant-transfer-list-body-with-search');
+  await search(page).fill('Alpha');
+  await search(page, true).fill('Charlie');
+  await button(page, 'Clear transfer events').click();
+
+  await toggle.uncheck();
+
+  await expect(searchable).toHaveCount(0);
+  await expect(search(page)).toHaveCount(0);
+  await expect(search(page, true)).toHaveCount(0);
+  await expect(rows(page)).toHaveText(['Alpha']);
+  await expect(rows(page, true)).toHaveText(['Charlie']);
+
+  await toggle.check();
+
+  await expect(searchable).toHaveCount(2);
+  await expect(search(page)).toHaveValue('Alpha');
+  await expect(search(page, true)).toHaveValue('Charlie');
+  await expect(events(page)).toBeEmpty();
+});
+
 test(
   'Transfer custom filters receive physical sides while onSearch keeps logical sides in RTL',
   async ({ page }) => {
@@ -277,6 +300,8 @@ test('Transfer oneWay removes enabled targets and hides the reverse action', asy
 
   await expect(move(page, false)).toHaveCount(0);
   await expect(target(page).getByRole('checkbox')).toHaveCount(0);
+  await rows(page, true).first().click({ position: { x: 2, y: 2 } });
+  await expect(events(page)).toBeEmpty();
   await expect(target(page).getByRole('button', { name: 'Удалить', exact: true }).nth(1))
     .toBeDisabled();
   await target(page).getByRole('button', { name: 'Удалить', exact: true }).first().click();
@@ -427,8 +452,7 @@ test(
     await control(page, 'Page size changer').check();
     await control(page, 'Transfer pagination').selectOption('simple');
     await source(page).getByRole('combobox', { name: 'Записей на странице', exact: true }).click();
-    // The virtual Select displays an option role only for the active line and its neighbors.
-    await button(page, '50 / стр.').click();
+    await page.getByRole('listbox').getByRole('option', { name: '50 / стр.', exact: true }).click();
 
     await expect(rows(page)).toHaveCount(31);
     await expect(next(page)).toBeDisabled();
@@ -493,7 +517,7 @@ test(
     await control(page, 'Page size changer').check();
     await control(page, 'Transfer pagination').selectOption('simple');
     await source(page).getByRole('combobox', { name: 'Записей на странице', exact: true }).click();
-    await button(page, '50 / стр.').click();
+    await page.getByRole('listbox').getByRole('option', { name: '50 / стр.', exact: true }).click();
 
     await expect(rows(page)).toHaveCount(31);
     await search(page).fill('absent');
@@ -514,7 +538,7 @@ test(
     await control(page, 'Page size changer').check();
     await control(page, 'Transfer pagination').selectOption('simple');
     await source(page).getByRole('combobox', { name: 'Записей на странице', exact: true }).click();
-    await button(page, '50 / стр.').click();
+    await page.getByRole('listbox').getByRole('option', { name: '50 / стр.', exact: true }).click();
 
     await expect(rows(page)).toHaveCount(3);
     await expect(source(page).getByRole('combobox', { name: 'Записей на странице', exact: true }))

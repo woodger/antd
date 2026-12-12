@@ -6,7 +6,8 @@ import { expect, test } from '../test';
 import reference from '../../reference/ant-design-transfer-section-renderers-reference.json'
   with { type: 'json' };
 import {
-  observeTransferSectionRenderers, transferSectionProfiles, type TransferSectionProfile
+  observeTransferData, observeTransferSectionRenderers, transferSectionProfiles,
+  type TransferSectionProfile
 } from './transfer-section-renderers-driver';
 
 const { viewport, locale, timeZone } = reference.reference;
@@ -84,3 +85,12 @@ for (const profile of transferSectionProfiles) {
     }
   });
 }
+
+test('Transfer preserves keyed records when only targetKeys change', async ({ page }) => {
+  await page.goto('/select-components-hydration.html?case=data');
+  await page.addScriptTag({ type: 'module', url: '/transfer-section-renderers.client.ts' });
+
+  const frames = await observeTransferData(page);
+
+  expect(frames).toEqual(reference.data);
+});

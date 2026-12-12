@@ -4,7 +4,8 @@ import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';
 import {
-  observeTransferSectionRenderers, readTransferSectionMarkup, transferSectionFallbacks,
+  observeTransferData, observeTransferSectionRenderers, readTransferSectionMarkup, readSearchLayout, searchLayoutProps,
+  transferSectionFallbacks,
   transferSectionModes, transferSectionProfiles, transferSectionRecords, transferSectionSsrResults,
   transferSectionViewport
 } from '../transfer/transfer-section-renderers-driver.ts';
@@ -76,7 +77,18 @@ function captureServer() {
 
     JSON.stringify(profiles.flatMap(profile => results.map(result => capture(profile, result))));
   `, context);
+  const search = runInContext(`
+    const layout = ${JSON.stringify(searchLayoutProps)};
+    const staticMarkup = ReactDOMServer.renderToStaticMarkup;
+    [
+      staticMarkup(h(antd.Transfer, { ...layout, showSearch: true })),
+      staticMarkup(h(antd.Transfer, layout)),
+      staticMarkup(h(antd.Transfer.Search))
+    ];
+  `, context);
+
   return {
+    search: readSearchLayout(...search),
     samples: JSON.parse(rendered).map(({ body, ...sample }) => ({
       ...sample, markup: readTransferSectionMarkup(body)
     })),
@@ -97,6 +109,45 @@ async function mount(page, scripts, profile) {
     const theme = { token: { motion: false } };
     const locale = { itemUnit: 'record', itemsUnit: 'records', notFoundContent: 'No records' };
     const showSearch = { placeholder: 'Find records' };
+
+    const identities = new Map();
+    let calls = 0;
+
+    /** Counts rowKey evaluations even when a new function produces the same keys. */
+    function rowKey(record) {
+      calls++;
+      return record.key;
+    }
+
+    /** Replaces only the key extractor. */
+    function alternateKey(record) {
+      return rowKey(record);
+    }
+
+    /** Exposes the record identity through the label without modifying the record. */
+    function render(record) {
+      if (!identities.has(record)) identities.set(record, identities.size);
+      return `${record.title}#${identities.get(record)}/${calls}`;
+    }
+
+    /** Changes list membership and order independently of the source data. */
+    function DataOwner() {
+      const [dataSource, setRows] = React.useState(records);
+      const [targetKeys, setTargets] = React.useState(['t']);
+      const [alternate, setAlternate] = React.useState(false);
+      const [events, setEvents] = React.useState([]);
+
+      return h(React.Fragment, null,
+        h('button', { onClick: () => setTargets(['b', 't', 0]) }, 'Repartition'),
+        h('button', { onClick: () => setTargets([0, 'b', 't']) }, 'Reorder'),
+        h('button', { onClick: () => setRows(records.slice(1)) }, 'Replace'),
+        h('button', { onClick: () => setAlternate(true) }, 'Rekey'),
+        h(antd.Transfer, {
+          dataSource, targetKeys, rowKey: alternate ? alternateKey : rowKey, render,
+          onSelectChange: (source, target) => setEvents(previous => [...previous, [source, target]])
+        }),
+        h('output', { id: 'selection-events' }, JSON.stringify(events)));
+    }
 
     /** Принимает предложения выбора и сохраняет экземпляр Transfer при смене результата. */
     function Owner() {
@@ -158,7 +209,7 @@ async function mount(page, scripts, profile) {
     }
 
     const root = ReactDOM.createRoot(document.getElementById('mount'));
-    ReactDOM.flushSync(() => root.render(h(Owner)));
+    ReactDOM.flushSync(() => root.render(h(profile === 'data' ? DataOwner : Owner)));
     return antd.version;
   }, { profile, records: transferSectionRecords, fallback: transferSectionFallbacks,
     modes: transferSectionModes });
@@ -180,7 +231,9 @@ async function captureBrowser(browser, scripts, profile) {
 
   try {
     await mount(page, scripts, profile);
-    const result = await observeTransferSectionRenderers(page, profile);
+    const result = profile === 'data'
+      ? { frames: await observeTransferData(page) }
+      : await observeTransferSectionRenderers(page, profile);
     assert.deepEqual(diagnostics, [], profile);
     return { profile, ...result };
   }
@@ -205,7 +258,8 @@ try {
     for (const profile of transferSectionProfiles) {
       cases.push(await captureBrowser(browser, scripts, profile));
     }
-    runs.push(cases);
+    const data = await captureBrowser(browser, scripts, 'data');
+    runs.push({ cases, data });
   }
 
   assert.deepEqual(runs[0], runs[1]);
@@ -214,12 +268,18 @@ try {
   const header = JSON.stringify(reference, null, 2).replaceAll('\n', '\n  ');
   const diagnostics = JSON.stringify(ssr.diagnostics);
   const cases = ssr.samples.map(sample => '    ' + JSON.stringify(sample)).join(',\n');
-  const browserCases = JSON.stringify(runs[0], null, 2).replaceAll('\n', '\n  ');
+  const { data } = runs[0];
+  const frames = data.frames.map(frame => '    ' + JSON.stringify(frame)).join(',\n');
+  const browserCases = JSON.stringify(runs[0].cases, null, 2).replaceAll('\n', '\n  ');
   writeFileSync(output, `{
   "reference": ${header},
   "serverDiagnostics": ${diagnostics},
+  "search": ${JSON.stringify(ssr.search)},
   "ssr": [
 ${cases}
+  ],
+  "data": [
+${frames}
   ],
   "browser": ${browserCases}
 }\n`);

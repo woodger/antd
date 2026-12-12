@@ -117,9 +117,11 @@
   let isSelectable = $derived(selectable ?? dropdownScope?.defaultSelectable ?? !dropdown);
   let semantics = $derived(menuSemantics(config.menu, {
     ...menuProps,
-    ...dropdown ? { mode: resolvedMode, selectable: isSelectable } : {},
-    theme,
-    inlineCollapsed: resolvedCollapse
+    // Semantic callbacks see the wrapper's overrides before the list applies its defaults.
+    mode: dropdown ? resolvedMode : menuProps.mode,
+    inlineCollapsed: resolvedCollapse,
+    selectable: dropdown ? isSelectable : selectable,
+    theme
   }));
   let resolvedExpandIcon = $derived(resolveMenuExpandIcon(
     expandIcon,

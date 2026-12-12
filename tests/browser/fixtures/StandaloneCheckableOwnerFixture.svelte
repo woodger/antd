@@ -47,7 +47,7 @@
         <Checkbox {...primary} value="" bind:checked={() => undefined, reject}
           onChange={event => record('primary', event)}>Primary choice</Checkbox>
       {:else}
-        <Checkbox {...primary} value=""
+        <Checkbox {...primary} value="" onCheckedChange={next => requests = [...requests, next]}
           onChange={event => record('primary', event)}>Primary choice</Checkbox>
       {/if}
     {:else if refuse}

@@ -1095,6 +1095,8461 @@
           ]
         ]
       }
+    ],
+    "rejectSingle": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "be",
+        "open": true,
+        "focused": false,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "focus",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "type:al",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "rejectProvider": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "be",
+        "open": true,
+        "focused": false,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "focus",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "hold:al",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "release",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "rejectMultiple": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "",
+        "open": true,
+        "focused": false,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "rejectTags": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "be",
+          "beta",
+          "beryl"
+        ],
+        "active": "be",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "be",
+          "beta",
+          "beryl"
+        ],
+        "active": "be",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "type:al",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "al",
+          "alpha",
+          "alpine"
+        ],
+        "active": "al",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "active",
+            "al"
+          ]
+        ]
+      }
+    ],
+    "acceptSingle": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "search",
+            ""
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "search",
+            ""
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "acceptBlur": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "search",
+            ""
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "",
+        "open": true,
+        "focused": false,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "blur"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "search",
+            ""
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "acceptMultiple": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "",
+        "open": true,
+        "focused": false,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "rejectCustomMultiple": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "",
+        "open": true,
+        "focused": false,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "refocusSingle": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "refocus",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "type:al",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "blur"
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "escapeMultiple": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "escapeCustomMultiple": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "escapeKeepMultiple": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "escapeControlledMultiple": [
+      {
+        "step": "focus",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "hold:al",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "escapeTags": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "be",
+          "beta",
+          "beryl"
+        ],
+        "active": "be",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "be",
+          "beta",
+          "beryl"
+        ],
+        "active": "be",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "declineOpen": [
+      {
+        "step": "type:be",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "declineAfterClose": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "close",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "type:al",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "declineThenBlur": [
+      {
+        "step": "type:be",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "",
+        "open": true,
+        "focused": false,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "declineCustom": [
+      {
+        "step": "type:be",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "declineControlled": [
+      {
+        "step": "type:be",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "declineKeep": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "declineTags": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "be",
+          "beta",
+          "beryl"
+        ],
+        "active": "be",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "be"
+          ]
+        ]
+      }
+    ],
+    "escapePlaceholder": [
+      {
+        "step": "focus",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "declinePlaceholder": [
+      {
+        "step": "type:be",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "toggleSingle": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "disable",
+        "query": "",
+        "readOnly": true,
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "toggleCustom": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "disable",
+        "query": "",
+        "readOnly": true,
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "toggleMultiple": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "disable",
+        "query": "",
+        "readOnly": true,
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "beta"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            [
+              "beta"
+            ]
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "toggleProvider": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "disable",
+        "query": "",
+        "readOnly": true,
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar",
+          "beta"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            [
+              "cedar",
+              "beta"
+            ]
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "toggleTags": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "be",
+          "beta",
+          "beryl"
+        ],
+        "active": "be",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ]
+        ]
+      },
+      {
+        "step": "disable",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "be",
+          "beta",
+          "beryl"
+        ],
+        "active": "be",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "be",
+          "beta",
+          "beryl"
+        ],
+        "active": "be",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar",
+          "be"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar",
+          "be"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "be"
+          ],
+          [
+            "change",
+            [
+              "cedar",
+              "be"
+            ]
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "toggleControlled": [
+      {
+        "step": "focus",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "disable",
+        "query": "",
+        "readOnly": true,
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar",
+          "alpha"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "change",
+            [
+              "cedar",
+              "alpha"
+            ]
+          ]
+        ]
+      }
+    ],
+    "toggleSelection": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "disable",
+        "query": "",
+        "readOnly": true,
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "readOnly": true,
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar",
+          "beryl"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            [
+              "cedar",
+              "beryl"
+            ]
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar",
+          "beryl"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            [
+              "cedar",
+              "beryl"
+            ]
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "toggleFilter": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "unfilter",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [
+          "cedar"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [
+          "cedar",
+          "beta"
+        ],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            [
+              "cedar",
+              "beta"
+            ]
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "confirmAccepted": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      }
+    ],
+    "confirmCustomAccepted": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      }
+    ],
+    "confirmDefault": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "confirmRefused": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "change",
+            "alpha"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "confirmMouse": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "clickBeryl",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "confirmUnfiltered": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "unfilter",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpine",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpine"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpine",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpine"
+          ],
+          [
+            "change",
+            "alpine"
+          ],
+          [
+            "active",
+            "alpine"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "confirmControlled": [
+      {
+        "step": "focus",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "hold:al",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpine",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpine"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpine",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpine"
+          ],
+          [
+            "change",
+            "alpine"
+          ],
+          [
+            "open",
+            false
+          ]
+        ]
+      }
+    ],
+    "singleDeclined": [
+      {
+        "step": "key:b",
+        "query": "b",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:e",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "be",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": false,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleDeclinedTextarea": [
+      {
+        "step": "key:b",
+        "query": "b",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:e",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "be",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": false,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleSelected": [
+      {
+        "step": "key:b",
+        "query": "b",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:e",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "be",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": false,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "label": "beryl",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleSelectedTextarea": [
+      {
+        "step": "key:b",
+        "query": "b",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:e",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "be",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": false,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "label": "beryl",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "b"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "change",
+            "beryl"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleToggle": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "disable",
+        "query": "",
+        "readOnly": true,
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleToggleTextarea": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "disable",
+        "query": "",
+        "readOnly": true,
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "enable",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleTakeover": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "hold:",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "release",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "type:al",
+        "query": "al",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "change",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleTakeoverTextarea": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "hold:",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "release",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "type:al",
+        "query": "al",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "al",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "al"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "change",
+            "alpha"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleRetry": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleRetryTextarea": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleHidden": [
+      {
+        "step": "type:z",
+        "query": "z",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "key:z",
+        "query": "zz",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "zz"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "zz"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "label": "beta",
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "zz"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleHiddenTextarea": [
+      {
+        "step": "type:z",
+        "query": "z",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "key:z",
+        "query": "zz",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "zz"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "zz"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "label": "beta",
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "zz"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleHiddenControlled": [
+      {
+        "step": "focus",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "cedar",
+        "selected": [],
+        "label": "cedar",
+        "events": [
+          [
+            "active",
+            "cedar"
+          ]
+        ]
+      },
+      {
+        "step": "hold:zz",
+        "query": "zz",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "zz",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "release",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "cedar",
+        "selected": [],
+        "label": "cedar",
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "cedar"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "label": "beta",
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleHiddenControlledTextarea": [
+      {
+        "step": "focus",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "cedar",
+        "selected": [],
+        "label": "cedar",
+        "events": [
+          [
+            "active",
+            "cedar"
+          ]
+        ]
+      },
+      {
+        "step": "hold:zz",
+        "query": "zz",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "zz",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "release",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "cedar",
+        "selected": [],
+        "label": "cedar",
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "cedar"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "label": "beta",
+        "events": [
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "cedar"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleAccept": [
+      {
+        "step": "focus",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": []
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "search",
+            ""
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "singleAcceptTextarea": [
+      {
+        "step": "focus",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": []
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "arrow",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beryl",
+        "selected": [],
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ]
+        ]
+      },
+      {
+        "step": "escape",
+        "query": "",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "placeholder": "Choose an option",
+        "events": [
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "active",
+            "beryl"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "search",
+            ""
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "singleSpace": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:Space",
+        "query": "be ",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be "
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:Backspace",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be "
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "clickEditor",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be "
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be "
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "singleSpaceTextarea": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:Space",
+        "query": "be ",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be "
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:Backspace",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be "
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "clickEditor",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be "
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be "
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "singleSameLabel": [
+      {
+        "step": "type:beta",
+        "query": "beta",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "beta"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:x",
+        "query": "betax",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "beta"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "betax"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:Backspace",
+        "query": "beta",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "beta"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "betax"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "beta"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "beta",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "beta"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "betax"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "search",
+            "beta"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "singleTab": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:Tab",
+        "query": "be",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": false,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleTabTextarea": [
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ]
+        ]
+      },
+      {
+        "step": "key:Tab",
+        "query": "be",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "reopen",
+        "query": "be",
+        "open": true,
+        "focused": false,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      },
+      {
+        "step": "enter",
+        "query": "",
+        "open": true,
+        "focused": true,
+        "options": [
+          "alpha",
+          "alpine",
+          "beta",
+          "beryl",
+          "cedar"
+        ],
+        "active": "alpha",
+        "selected": [],
+        "events": [
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "blur"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "change",
+            "beta"
+          ],
+          [
+            "active",
+            "beta"
+          ],
+          [
+            "open",
+            false
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      }
+    ],
+    "singleHiddenBlur": [
+      {
+        "step": "type:z",
+        "query": "z",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "blur",
+        "query": "z",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "focus",
+        "query": "z",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "blur"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
+    ],
+    "singleHiddenTab": [
+      {
+        "step": "type:z",
+        "query": "z",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ]
+        ]
+      },
+      {
+        "step": "key:Tab",
+        "query": "z",
+        "open": false,
+        "focused": false,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "focus",
+        "query": "z",
+        "open": false,
+        "focused": true,
+        "options": [],
+        "active": null,
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "blur"
+          ]
+        ]
+      },
+      {
+        "step": "type:be",
+        "query": "be",
+        "open": true,
+        "focused": true,
+        "options": [
+          "beta",
+          "beryl"
+        ],
+        "active": "beta",
+        "selected": [],
+        "events": [
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "search",
+            "z"
+          ],
+          [
+            "active",
+            "alpha"
+          ],
+          [
+            "blur"
+          ],
+          [
+            "search",
+            "be"
+          ],
+          [
+            "open",
+            true
+          ],
+          [
+            "active",
+            "beta"
+          ]
+        ]
+      }
     ]
   }
 }

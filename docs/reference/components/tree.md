@@ -176,6 +176,13 @@ position in RTL as well. `offset` can be a number or a function
 `({getSize,align}) => number`. `getSize(startKey,endKey?)` reads
 measured or estimated top and bottom. An unknown end key gives
 `bottom=undefined`. `NaN` and `Infinity` offsets become 0.
+
+A key request resolves the current node on each layout pass, including
+when the owner inserts or reorders nodes during the request. An index
+addresses a position in the current expanded rows. A function offset
+receives the initial measurements when the key is requested, and can
+read new measurements on later passes.
+[Virtual scroll measurements](../../../tests/reference/ant-design-virtual-key-scroll-reference.json)
 Measurement and alignment repeat up to ten passes. A later request
 cancels the earlier one. An unknown key leaves position intact.
 `null` and `undefined` show the scrollbar. `autoExpand` on a key

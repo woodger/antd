@@ -22,7 +22,8 @@ when its options produce no entries.
 
 `checked` supports a binding and the `onCheckedChange(checked)` callback.
 An explicit `checked` controls a standalone Checkbox. A declined toggle
-keeps that value while `onChange` receives the attempted state. Removing
+keeps that value while both `onCheckedChange` and `onChange` report the
+attempted state, including after the owner resets a draft. Removing
 `checked` hands back control with the box unchecked. Local selection survives
 updates to other props. Use `defaultChecked` for the initial local value.
 With a binding, set the initial value in the owner. Native form reset

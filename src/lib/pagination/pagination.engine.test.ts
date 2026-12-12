@@ -84,6 +84,27 @@ describe('getPaginationItems', () => {
       .toEqual([1, 'jump-prev', 3, 4, 5, 'jump-next', 15]);
   });
 
+  it('starts showing jumps at eight pages with the default buffer', () => {
+    expect(getPaginationItems({ current: 1, pageCount: 7 }))
+      .toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(getPaginationItems({ current: 1, pageCount: 8 }))
+      .toEqual([1, 2, 3, 4, 5, 'jump-next', 8]);
+  });
+
+  it('keeps both end pages and source jump placement around the current page', () => {
+    expect(getPaginationItems({ current: 6, pageCount: 15 }))
+      .toEqual([1, 'jump-prev', 5, 6, 7, 'jump-next', 15]);
+    expect(getPaginationItems({ current: 14, pageCount: 15 }))
+      .toEqual([1, 'jump-prev', 11, 12, 13, 14, 15]);
+  });
+
+  it('uses one-page buffers and three-page jumps for showLessItems', () => {
+    expect(getPaginationItems({ current: 4, pageCount: 15 }, true))
+      .toEqual([1, 'jump-prev', 3, 4, 5, 'jump-next', 15]);
+    expect(getPaginationItems({ current: 1, pageCount: 6 }, true))
+      .toEqual([1, 2, 3, 'jump-next', 6]);
+  });
+
   it('removes jumps without removing the end pages or full neighbor buffer', () => {
     expect(getPaginationItems(getPaginationState(200, 10, 10), false, false))
       .toEqual([1, 8, 9, 10, 11, 12, 20]);

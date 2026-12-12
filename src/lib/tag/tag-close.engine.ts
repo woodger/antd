@@ -1,6 +1,8 @@
+// Tag inherits individual close settings and shows no control until a layer enables it.
+import { pickCloseButtonAttributes } from '../close-button-attributes';
 import type { TagCloseConfig, TagConfig, TagProps } from './tag.types';
-import type { AriaAttributes } from 'svelte/elements';
 
+/** Distinguishes an omitted layer from one that explicitly hides the control. */
 function getCloseConfig({ closable, closeIcon }: Pick<TagProps, 'closable' | 'closeIcon'>) {
   if (!closable && (closable === false || closeIcon === false || closeIcon === null)) {
     return false;
@@ -24,7 +26,6 @@ export function getTagClose(
   const local = getCloseConfig(props);
   const parent = context ? getCloseConfig(context) : null;
   const merged: TagCloseConfig = {};
-  const attributes: AriaAttributes = {};
   const enabled = local !== false && (local !== null || parent !== false && parent !== null);
 
   if (enabled) {
@@ -36,13 +37,9 @@ export function getTagClose(
     }
   }
 
-  for (const [key, value] of Object.entries(merged)) {
-    if (key === 'role' || key.startsWith('aria-')) Object.assign(attributes, { [key]: value });
-  }
-
   return {
     visible: enabled && merged.closeIcon !== null,
     icon: merged.closeIcon,
-    attributes
+    attributes: pickCloseButtonAttributes(merged, 'aria')
   };
 }

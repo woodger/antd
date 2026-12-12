@@ -304,8 +304,11 @@
   let inputContext = $derived(inputSlot ? componentInputContext() : undefined);
   const componentInputStyle = createSelectComponentInputStyle();
   let componentInputWidth = $state<number>();
-  let componentInputValue = $derived.by(() => !canSearch
-    || multiple && !(hydrated && isOpen) && autoClearSearch && !tagMode ? '' : search);
+  // Disabling search hides the local draft without dropping the filter or moving the active row.
+  const hideMultipleQuery = $derived(mode === 'multiple' && autoClearSearch && !(hydrated && isOpen));
+  const componentInputValue = $derived.by(() => !canSearch || hideMultipleQuery ? '' : search);
+  // The standard editor exposes a supplied query in server markup until hydration.
+  const nativeEditorQuery = $derived(hydrated ? componentInputValue : search);
   function componentInputLifetime(): SelectComponentInputLifetime {
     return rootSlot ? undefined : multiple ? 'multiple' : 'single';
   }
@@ -368,6 +371,7 @@
   let lastTyped = 0;
   let composing = false;
   let enterLocked = false;
+  let tabKeyDown = false;
   const searchKeyLock = createSelectSearchKeyLock();
   let mouseActivated = false;
   let forwardedSelectorClick: { openBeforeFocus: boolean | undefined; event?: MouseEvent } | undefined;
@@ -582,7 +586,7 @@
     void maxTagTextLength;
     void tagPlaceholder;
     void renderTag;
-    void search;
+    void nativeEditorQuery;
     const host = contentElement;
     let disposed = false;
     let disconnect: (() => void) | undefined;
@@ -658,7 +662,7 @@
         measuredInputWidth = undefined;
         return;
       }
-      void search;
+      void nativeEditorQuery;
       measuredInputWidth = sourceWidth ? measureSelectSourceInput(input) : measureSelectInput(input);
     });
   }
@@ -671,6 +675,11 @@
   let hiddenEmpty = $derived(filtered.length === 0
     && (notFoundContent === null || notFoundContent === false || notFoundContent === ''));
   let expanded = $derived(hydrated && isOpen && !resolvedDisabled && !hiddenEmpty);
+  // A declined opening or an empty result can hide the popup while editing continues.
+  // After an actual close the native field displays the selection even if the owner keeps a query.
+  const showSingleQuery = $derived(!multiple && hydrated && canSearch && !resolvedDisabled
+    && (isOpen || controlledSearch === undefined && search !== ''));
+  const hasSingleQuery = $derived(showSingleQuery && Boolean(search));
   let editorPlaceholder = $derived.by(() => {
     if (multiple) {
       return selectedValues.length ? undefined : placeholderText;
@@ -679,7 +688,7 @@
       return undefined;
     }
 
-    return expanded && canSearch ? selectedText || placeholderText : placeholderText;
+    return showSingleQuery ? selectedText || placeholderText : placeholderText;
   });
   let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
   const popupMotion = createPopupCssMotion({
@@ -705,7 +714,9 @@
   function readBlurState() {
     return {
       tagMode, multiple, search, expanded, reference, disabled: resolvedDisabled, componentInput: Boolean(inputSlot),
-      clearInternalSearch: !tagMode && (!multiple || autoClearSearch),
+      pendingMultiple: mode === 'multiple' && isOpen && hiddenEmpty,
+      hasOpenOwner: providedOpen !== undefined || onOpenChange !== undefined,
+      deferQueryClose: providedOpen === true && !tagMode && Boolean(search),
       clearSearch: !multiple && Boolean(search)
         && (controlledSearch === undefined || showSearch == null && typeof config.select?.showSearch === 'object')
         ? searchCallback : undefined
@@ -875,7 +886,7 @@
       onDismiss: reason => {
         if (reason === 'outside') {
           // Если нажатие переводит фокус, закрытие выполнит путь blur.
-          scheduleComponentClose(false, true);
+          scheduleComponentClose('dismiss', true);
         }
         else if (rootSlot || inputSlot) {
           scheduleComponentClose();
@@ -989,12 +1000,14 @@
         ? getEnabledIndex(rows, -1, 'first') : -1)));
     }
   });
+  let holdClosingOptions = $state(false);
   const optionList = createSelectOptionList<Row>({
     items: () => listItems,
     height: () => listHeight,
     estimate: () => itemHeight,
     realVirtual: () => realVirtual,
     open: () => expanded && (!customPopup || Boolean(menuElement)),
+    lockOptions: () => holdClosingOptions,
     searchValue: () => search,
     selectedIndex: (): number => openingKeyboardActivation?.index ?? (multiple || selectedRaw === undefined
       ? -1 : optionList.items.findIndex(row =>
@@ -1025,16 +1038,23 @@
     activate(next, true);
   }
 
-  // An unsuccessful single confirmation closes the list without clearing the accepted value.
-  function confirmActiveOption() {
+  // Tab consumes native traversal only when a selectable row accepts the key.
+  function confirmActiveOption(event: KeyboardEvent) {
+    const fromTab = event.key === 'Tab';
     const row = optionList.items[activeIndex];
     if (row && !row.group && !row.disabled && row.item.value !== undefined) {
-      choose(row.item);
+      choose(row.item, { fromTab });
+      if (fromTab) event.preventDefault();
       return;
     }
 
     if (!multiple) {
-      setOpen(false);
+      if (fromTab) {
+        scheduleComponentClose('dismiss', true);
+      }
+      else {
+        setOpen(false);
+      }
     }
   }
 
@@ -1097,7 +1117,7 @@
     finishEditorBlurQuery(state);
     if (state.expanded && !disabled && popupPress?.pressRegion(list) !== 'content'
       && !(event.relatedTarget instanceof Node && list?.contains(event.relatedTarget))) {
-      scheduleComponentClose(true);
+      scheduleComponentClose('blur');
     }
     if (!disabled) {
       field?.onBlur();
@@ -1105,9 +1125,13 @@
     }
   }
   function componentPublicBlur(event: FocusEvent) {
-    if (!componentDestroyed && !editorBlurDisabled && !isPopupEvent(event)) {
-      committedPublicBlur?.(event);
+    if (componentDestroyed || editorBlurDisabled || isPopupEvent(event)) {
+      return;
     }
+
+    // Restoring rows can schedule onActive. Reset in the same event as onBlur so it runs first.
+    if (committedBlurState.pendingMultiple && event.target === defaultControl) internalSearch = '';
+    committedPublicBlur?.(event);
   }
   let componentCloseTimer: ReturnType<typeof setTimeout> | undefined;
   let componentCloseChannel: MessageChannel | undefined;
@@ -1124,6 +1148,7 @@
     });
   }
   function cancelComponentClose() {
+    holdClosingOptions = false;
     if (componentCloseTimer !== undefined) clearTimeout(componentCloseTimer);
     componentCloseTimer = undefined;
     componentCloseChannel?.port1.close();
@@ -1135,18 +1160,30 @@
     cancelComponentClose();
     searchKeyLock.clear();
   });
-  function scheduleComponentClose(fromBlur = false, useMessageChannel = false) {
+  function scheduleComponentClose(
+    reason: 'dismiss' | 'blur' | 'tab' | 'selection' = 'dismiss',
+    useMessageChannel = false
+  ) {
     if (componentDestroyed) {
       return;
     }
     cancelComponentClose();
+    const fromBlur = reason === 'blur' || reason === 'tab';
     const blurOwner = fromBlur ? committedBlurState.reference : undefined;
+    // A single selection or multiple blur can clear the query before dismissal.
+    // Activation still belongs to the filtered rows until the owner responds.
+    holdClosingOptions = reason === 'selection'
+      || fromBlur && committedBlurState.deferQueryClose && committedBlurState.multiple;
     const close = () => {
+      holdClosingOptions = false;
       const selector = reference;
       if (!selector?.isConnected) {
         return;
       }
-      if (fromBlur && (selector !== blurOwner || hasSelectOwnedFocus(selector, list))) {
+      // The native clear and remove buttons are separate Tab stops inside the selector.
+      // Only returning to the editor or entering the popup cancels a Tab dismissal.
+      const focusOwner = reason === 'tab' && defaultControl ? defaultControl : selector;
+      if (fromBlur && (selector !== blurOwner || hasSelectOwnedFocus(focusOwner, list))) {
         return;
       }
       setOpen(false, fromBlur);
@@ -1179,7 +1216,7 @@
     search: string;
     onKeyDown: typeof onKeyDown;
     preventEnterDefault: boolean;
-    openFromSpace?: boolean;
+    repeatOpenAtRoot?: boolean;
     removeLast?: () => void;
   };
   const editorKeydowns = new WeakMap<KeyboardEvent, EditorKeydown>();
@@ -1201,7 +1238,8 @@
       return;
     }
 
-    if (started?.openFromSpace) {
+    // The input and the bubbling BaseSelect handler both see the original closed popup.
+    if (started?.repeatOpenAtRoot) {
       setOpen(true, false, started.expanded);
     }
     notify?.(event);
@@ -1385,7 +1423,7 @@
     return { attributes: merged, register: registerInput };
   }
 
-  /** Публикует привязку перед обработчиком и сверяет контейнер при отказе владельца. */
+  /** Publishes the binding before the callback and rechecks the portal if the owner declines. */
   function publishOpen(next: boolean, requested: boolean, notify: typeof onOpenChange) {
     function apply() {
       internalOpen = next;
@@ -1395,6 +1433,24 @@
 
     if (requested && !componentDestroyed) portal.notifyVisibilityOwner(next, apply);
     else apply();
+  }
+
+  function finishSingleSearchOnClose(
+    componentInput: boolean,
+    notify: typeof searchCallback,
+    checkOwner = true
+  ) {
+    // A close request alone does not discard the draft. A later owner close has its own effect.
+    if (checkOwner && !componentDestroyed && providedOpen === true) {
+      return;
+    }
+    if (componentInput) {
+      clearComponentSearchAfterClose();
+    }
+    else {
+      internalSearch = '';
+    }
+    notify?.('');
   }
 
   function setOpen(next: boolean, fromBlur = false, previousOpen?: boolean) {
@@ -1412,15 +1468,11 @@
       }
       const requested = state.expanded !== next;
       publishOpen(next, requested, committedOpenChange);
-      if (!next && state.clearInternalSearch) {
-        if (state.componentInput) {
-          clearComponentSearchAfterClose();
-        }
-        else {
-          internalSearch = '';
-        }
+      if (!next && !state.multiple) {
+        const notify = requested && !clearingSelection ? state.clearSearch : undefined;
+        // Native blur can run during teardown, when the parent's spread props are already inert.
+        finishSingleSearchOnClose(state.componentInput, notify, state.hasOpenOwner);
       }
-      if (!next && requested && !clearingSelection) state.clearSearch?.('');
       return;
     }
     if (next && resolvedDisabled) {
@@ -1431,7 +1483,7 @@
     const clearContextSearch = notify && !next && !clearingSelection && !multiple && Boolean(search)
       && (controlledSearch === undefined || showSearch == null && typeof config.select?.showSearch === 'object')
       ? searchCallback : undefined;
-    const clearInternalSearch = !next && !tagMode && (!multiple || autoClearSearch);
+    const closingSingle = !next && !multiple;
     const notifyOpen = notify ? onOpenChange : undefined;
     publishOpen(next, notify, notifyOpen);
     if (componentDestroyed) {
@@ -1442,15 +1494,9 @@
     // An accepted binding or callback retains the active item chosen by the current keyboard event.
     if (providedOpen === next) previousOwnerOpen = next;
 
-    if (clearInternalSearch) {
-      if (inputSlot) {
-        clearComponentSearchAfterClose();
-      }
-      else {
-        internalSearch = '';
-      }
+    if (closingSingle) {
+      finishSingleSearchOnClose(Boolean(inputSlot), clearContextSearch);
     }
-    clearContextSearch?.('');
   }
 
   export function focus(options?: FocusOptions) {
@@ -1498,7 +1544,6 @@
 
   function openList(direction: 'first' | 'last' = 'first', previousOpen?: boolean) {
     if (!isOpen) {
-      if (!tagMode && (!multiple || autoClearSearch)) internalSearch = '';
       if (!listVisited) activeIndex = enabledIndex(-1, direction);
       if (direction === 'last') keepOpeningKeyboardActivation(enabledIndex(-1, 'last'));
     }
@@ -1767,15 +1812,16 @@
     data: OptionType | undefined;
     usesCustomComponent: boolean;
     restoreEditorFocus: boolean;
+    fromTab: boolean;
   };
 
   function chooseFromRow(option: Row, row: HTMLButtonElement) {
     // An option press preserves the current focus. A focused native row may disappear on selection.
     const focused = getPopupActiveElement(row);
-    choose(option, row.contains(focused));
+    choose(option, { restoreFocus: row.contains(focused) });
   }
 
-  function choose(option: Row | undefined, restoreEditorFocus = true) {
+  function choose(option: Row | undefined, { restoreFocus = true, fromTab = false } = {}) {
     if (resolvedDisabled || option && (option.group || option.value === undefined
       || isSelectOptionDisabled(option.data.disabled, selectedKeys.has(option.value), countReached))) {
       return;
@@ -1788,7 +1834,8 @@
       chosenValue,
       data,
       usesCustomComponent,
-      restoreEditorFocus: restoreEditorFocus && !usesCustomComponent
+      fromTab,
+      restoreEditorFocus: restoreFocus && !fromTab && !usesCustomComponent
     };
 
     if (multiple) {
@@ -1846,6 +1893,7 @@
     chosenValue,
     data,
     usesCustomComponent,
+    fromTab,
     restoreEditorFocus
   }: SelectionChoice) {
     const changed = chosenValue !== selectedRaw || valueDrafts.length > 1;
@@ -1856,6 +1904,7 @@
     const closeOnRemoval = chosenValue !== undefined && !usesCustomComponent && expanded;
     const notifyCloseOnRemoval = closeOnRemoval ? onOpenChange : undefined;
     const previousCloseRevision = closeRequestRevision;
+    const clearsLocalQuery = hasOption && Boolean(search) && controlledSearch === undefined;
     if (!hasOption && selected) {
       onClear?.();
     }
@@ -1896,14 +1945,18 @@
       void semantics;
     }
     void resolvedSuffix;
-    if (usesCustomComponent) {
+    // The root key hook observes the selection and prevented Tab before the close request.
+    if (clearsLocalQuery || fromTab) {
+      scheduleComponentClose('selection', true);
+    }
+    else if (usesCustomComponent) {
       scheduleComponentClose();
     }
     else {
       setOpen(false);
-      if (restoreEditorFocus) {
-        control?.focus();
-      }
+    }
+    if (restoreEditorFocus) {
+      control?.focus();
     }
   }
 
@@ -1976,7 +2029,7 @@
     event.stopPropagation();
     // Upstream useOpen defers false. The legacy default tag path is retained.
     if (inputSlot && expanded) {
-      scheduleComponentClose(false, true);
+      scheduleComponentClose('dismiss', true);
     }
     else {
       setOpen(!expanded);
@@ -2035,8 +2088,7 @@
       preventEnterDefault: event.key === 'Enter' && !event.isComposing && !composing
     };
     if (!alreadyPrevented && !resolvedDisabled && !event.isComposing && !composing
-      && started.multiple && !started.search && event.key === 'Backspace'
-      && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      && started.multiple && !started.search && event.key === 'Backspace') {
       started.removeLast = readKeyboardRemoval();
     }
     editorKeydowns.set(event, started);
@@ -2050,6 +2102,7 @@
     const rawTextarea = inputSlot && customInput?.registration instanceof HTMLTextAreaElement;
     const preventArrow = !rawTextarea && started.expanded && (event.key === 'ArrowDown' || event.key === 'ArrowUp');
     if (preventArrow) event.preventDefault();
+    tabKeyDown = event.key === 'Tab' && started.expanded;
     onInputKeyDown?.(event);
 
     if (componentDestroyed || alreadyPrevented || resolvedDisabled || event.isComposing || composing) {
@@ -2057,11 +2110,10 @@
     }
     const searchLocked = !event.cancelBubble && searchKeyLock.observe(Boolean(started.search));
 
-    if (inputSlot && !started.expanded && !expanded && canSearch && event.key === ' '
+    if ((inputSlot || !started.multiple) && !started.expanded && !expanded && canSearch
+      && event.key === ' '
       && !event.ctrlKey && !event.altKey && !event.metaKey) {
-      // Input and bubbling BaseSelect independently request opening from the
-      // same closed event snapshot, before the browser inserts the space.
-      started.openFromSpace = true;
+      started.repeatOpenAtRoot = true;
       setOpen(true, false, false);
       return;
     }
@@ -2076,6 +2128,9 @@
       if (started.expanded && !expanded) {
         setOpen(true);
         if (componentDestroyed || resolvedDisabled) return;
+      }
+      else if (!expanded && canSearch && !started.multiple && event.key === 'Enter') {
+        started.repeatOpenAtRoot = true;
       }
       else if (!expanded && canSearch && event.key !== 'Enter' && event.key !== 'ArrowDown') {
         setOpen(true);
@@ -2097,11 +2152,13 @@
 
   function handleKeyUp(event: KeyboardEvent) {
     if (event.key === 'Enter') enterLocked = false;
+    if (event.key === 'Tab') tabKeyDown = false;
     onKeyUp?.(event);
   }
 
   function resetEditorKeyState() {
     enterLocked = false;
+    tabKeyDown = false;
     composing = false;
     editorPaste = undefined;
   }
@@ -2142,8 +2199,9 @@
       return;
     }
 
+    const commandModifier = event.ctrlKey || event.altKey || event.metaKey;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (!wasExpanded && (expanded || event.ctrlKey || event.altKey || event.metaKey)) {
+      if (!wasExpanded && (expanded || commandModifier)) {
         return;
       }
 
@@ -2157,6 +2215,11 @@
       }
     }
     else if ((event.key === 'Home' || event.key === 'End') && wasExpanded) {
+      // Only plain Home and End navigate options. Text selection belongs to the editor.
+      if (event.shiftKey || commandModifier) {
+        return;
+      }
+
       event.preventDefault();
       activate(enabledIndex(-1, event.key === 'Home'
         ? 'first'
@@ -2174,7 +2237,7 @@
         }
       }
       else if (isEnter) {
-        confirmActiveOption();
+        confirmActiveOption(event);
       }
       else if (activeIndex >= 0) {
         choose(filtered[activeIndex]);
@@ -2185,17 +2248,18 @@
       event.stopPropagation();
       setOpen(false);
     }
-    else if (event.key === 'Tab') {
-      if (wasExpanded || !expanded) setOpen(false);
+    else if (event.key === 'Tab' && wasExpanded) {
+      // Multiple lists stay open on selection. Consuming Tab there would trap keyboard focus.
+      if (!(started?.multiple ?? multiple)) {
+        confirmActiveOption(event);
+      }
     }
     else if ((started?.multiple ?? multiple)
       && event.key === 'Backspace'
       && !(started?.search ?? search)
-      && !searchLocked
-      && !event.ctrlKey
-      && !event.metaKey
-      && !event.altKey) {
-      if (!rootSlot && !inputSlot) event.preventDefault();
+      && !searchLocked) {
+      // Modified Backspace removes the same tag while preserving the browser's default action.
+      if (!rootSlot && !inputSlot && !commandModifier) event.preventDefault();
       if (started) started.removeLast?.();
       else {
         const last = tags.findLast(tag => !tag.disabled);
@@ -2210,11 +2274,7 @@
       event.preventDefault();
       choose(undefined);
     }
-    else if (!canSearch
-      && event.key.length === 1
-      && !event.ctrlKey
-      && !event.metaKey
-      && !event.altKey) {
+    else if (!canSearch && event.key.length === 1 && !commandModifier) {
       typeahead = (event.timeStamp - lastTyped > 700 ? '' : typeahead) + event.key;
       lastTyped = event.timeStamp;
       const matches = flattenSelectData<RawValue, OptionType>(options, fields)
@@ -2244,33 +2304,38 @@
     }
 
     // The closed native editor displays the selection. An insertion starts a separate query.
-    if (!expanded && canSearch && event.inputType?.startsWith('insert')) {
+    if (!showSingleQuery && canSearch && event.inputType?.startsWith('insert')) {
       const input = event.currentTarget;
       const label = selectedText;
       if (label && input.value === label) input.setSelectionRange(0, label.length);
     }
   }
 
-  function restoreControlledSearch(input: HTMLInputElement, wasControlled = false) {
+  function restoreEditorValue(input: HTMLInputElement, wasControlled = false) {
     if (inputSlot) {
       restoreComponentInput(input);
       return;
     }
-    // A controlled edit can release its query during the current callback.
-    if (!wasControlled && controlledSearch === undefined) {
+    // A rejected opening leaves the displayed value empty even after the DOM received text.
+    // A controlled edit can also release its query during the current callback.
+    if (!wasControlled && controlledSearch === undefined && !hideMultipleQuery) {
       return;
     }
 
     void tick().then(() => {
-      if (input === control && input.isConnected && (multiple || expanded) && canSearch)
-        input.value = search;
+      if (componentDestroyed || input !== control || !input.isConnected || !canSearch) {
+        return;
+      }
+      if (multiple || showSingleQuery) {
+        if (input.value !== nativeEditorQuery) input.value = nativeEditorQuery;
+      }
     });
   }
 
   function updateSearch(next: string, input: HTMLInputElement, compositionEnd = false) {
     if (countReached) {
-      input.value = search;
-      restoreControlledSearch(input);
+      input.value = nativeEditorQuery;
+      restoreEditorValue(input);
       return;
     }
 
@@ -2305,8 +2370,10 @@
       return;
     }
 
-    restoreControlledSearch(input, wasControlled);
-    if (next) setOpen(true);
+    restoreEditorValue(input, wasControlled);
+    // Filtering can already have hidden or restored the list. Compare with the last committed
+    // visibility, including any synchronous owner update from onSearch.
+    if (next) setOpen(true, false, committedBlurState.expanded);
   }
 
   /** Keeps the original options and listeners if a functional separator updates its owner. */
@@ -2349,7 +2416,7 @@
 
     if (!componentDestroyed && input.isConnected) {
       input.value = controlledSearch ?? '';
-      restoreControlledSearch(input);
+      restoreEditorValue(input);
     }
     return true;
   }
@@ -2357,7 +2424,7 @@
   function handleInput(event: Event & { currentTarget: EventTarget & HTMLInputElement; }) {
     const input = event.currentTarget;
     if (multiple && (!canSearch || resolvedDisabled)) {
-      input.value = search;
+      input.value = nativeEditorQuery;
       editorPaste = undefined;
       return;
     }
@@ -2395,7 +2462,7 @@
 
     const next = input.value;
     // Canceling a composition can leave the displayed label in the closed single editor.
-    if (!multiple && !expanded && event.data === '' && next !== '' && next === selectedText) {
+    if (!multiple && !showSingleQuery && event.data === '' && next !== '' && next === selectedText) {
       return;
     }
 
@@ -2446,6 +2513,7 @@
   }
 
   function handleBlur(event: FocusEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
+    const origin = tabKeyDown ? 'tab' : 'editor';
     focused = false;
     resetEditorKeyState();
     const disabled = editorBlurDisabled;
@@ -2453,9 +2521,9 @@
     const state = committedBlurState;
     const enteredPopup = next instanceof Node && list?.contains(next);
 
-    finishEditorBlurQuery(state);
+    if (!state.pendingMultiple || disabled) finishEditorBlurQuery(state);
     if (!enteredPopup) {
-      closeFromNativeBlur(state.expanded, 'editor');
+      closeFromNativeBlur(state, origin);
     }
     if (!disabled) field?.onBlur();
     committedBlur?.(event);
@@ -2474,7 +2542,7 @@
     }
     const state = committedBlurState;
     finishEditorBlurQuery(state);
-    closeFromNativeBlur(state.expanded, 'popup');
+    closeFromNativeBlur(state, 'popup');
   }
 
   function finishEditorBlurQuery(state: typeof committedBlurState) {
@@ -2484,17 +2552,25 @@
     else if (state.multiple) internalSearch = '';
   }
 
-  function closeFromNativeBlur(wasOpen: boolean, origin: 'editor' | 'popup') {
+  function closeFromNativeBlur(
+    state: typeof committedBlurState,
+    origin: 'editor' | 'popup' | 'tab'
+  ) {
     if (portal.hasPendingVisibilityClose()) return;
+    // A declined opening or an empty result leaves no visible list for blur to close.
+    if (!state.expanded) {
+      return;
+    }
 
-    if (wasOpen && !componentDestroyed) {
+    if (!componentDestroyed) {
       const press = popupPress?.pressRegion(list);
       if (press === 'content') {
         return;
       }
-      // Let native focus finish moving before dismissing from the popup boundary.
-      if (press === 'padding' || origin === 'popup') {
-        scheduleComponentClose(true, true);
+      // A controlled owner can restore focus in onBlur before the close request runs.
+      const waitForOwner = state.deferQueryClose && !clearingSelection && !editorBlurDisabled;
+      if (press === 'padding' || origin !== 'editor' || waitForOwner) {
+        scheduleComponentClose(origin === 'tab' ? 'tab' : 'blur', true);
         return;
       }
     }
@@ -2906,7 +2982,7 @@
     {...(inputSlot ? componentDOMAttributes(false) : {})}
     {...selectComponentHydrationAttributes(Boolean(inputSlot))}
     onfocusin={inputSlot || onFocus || openOnFocus ? componentFocus : undefined}
-    onfocusout={inputSlot ? componentBlur : onBlur ? componentPublicBlur : undefined}
+    onfocusout={inputSlot ? componentBlur : componentPublicBlur}
     onkeydown={editorRootKeyboard}
     onkeyup={handleKeyUp}
     bind:this={defaultReference}
@@ -2944,11 +3020,15 @@
     style={initialRootStyle} {...selectStyleAttributes(semantics.styles.root)} {@attach rootStyle.attach}
   >
     {#if leading}{@const initialPrefixStyle = untrack(() => serializeSelectStyle(semantics.styles.prefix))}<div class={[`${prefix}-prefix`, semantics.classes.prefix]} style={initialPrefixStyle} {...selectStyleAttributes(semantics.styles.prefix)} {@attach selectStyle(() => semantics.styles.prefix)}><RenderContent value={leading} /></div>{/if}{#if inputSlot && inputContext && !multiple}
-      <div class={[`${prefix}-content`, selected && selectedHasValue && `${prefix}-content-has-value`, canSearch && search && `${prefix}-content-has-search-value`, hasSelectedStyle && `${prefix}-content-has-option-style`, semantics.classes.content]}
+      <div class={[`${prefix}-content`, selected && selectedHasValue && `${prefix}-content-has-value`, componentInputValue && `${prefix}-content-has-search-value`, hasSelectedStyle && `${prefix}-content-has-option-style`, semantics.classes.content]}
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)} title={hasSelectedStyle ? undefined : selectedTitle}>
-        {#if selected}{#if hasSelectedStyle}<div class={[`${prefix}-content-value`, selectedClass]} style={serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, selectedStyle))} title={selectedTitle}><RenderContent value={selected.label as RenderEmptyContent} /></div>
+        {#if selected}{#if hasSelectedStyle}<div class={[`${prefix}-content-value`, selectedClass]}
+          style={serializeSelectStyle(mergeSelectStyle(
+            componentInputValue ? { visibility: 'hidden' } : undefined, selectedStyle
+          ))}
+          title={selectedTitle}><RenderContent value={selected.label as RenderEmptyContent} /></div>
           {:else}<RenderContent value={selected.label as RenderEmptyContent} />{/if}
-        {:else}<div class={`${prefix}-placeholder`} style={search ? 'visibility:hidden' : undefined}><RenderContent value={placeholder} /></div>{/if}<SelectComponent component={inputSlot} context={inputContext} />
+        {:else}<div class={`${prefix}-placeholder`} style={componentInputValue ? 'visibility:hidden' : undefined}><RenderContent value={placeholder} /></div>{/if}<SelectComponent component={inputSlot} context={inputContext} />
       </div>
     {:else if inputSlot && inputContext && multiple}{@const multipleInputValue = componentInputValue}<div data-ant-select-content class={[`${prefix}-content`, semantics.classes.content]}
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)}
@@ -3007,20 +3087,20 @@
       data-select-source-empty-input={multiple && !selectedValues.length && !leading && semantics.sourceControlColors || undefined}
       data-select-value-layer={selectedLayer || undefined}
       data-select-value-has-content={selectedHasValue || undefined}
-      data-select-value-search={!multiple && expanded && canSearch && Boolean(search) || undefined}
+      data-select-value-search={hasSingleQuery || undefined}
       class={[`${prefix}-content`, selectedLayer && selectedHasValue && `${prefix}-content-has-value`,
         selectedLayer && hasSelectedStyle && `${prefix}-content-has-option-style`,
-        !multiple && expanded && canSearch && Boolean(search) && `${prefix}-content-has-search-value`, semantics.classes.content]}
+        hasSingleQuery && `${prefix}-content-has-search-value`, semantics.classes.content]}
       style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)}
       title={hasSelectedStyle ? undefined : selectedTitle}
-      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{selectValueText(placeholder)}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !search)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(search ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div>{/if}{#if selectedLayer && selected}
+      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{selectValueText(placeholder)}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !nativeEditorQuery)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div>{/if}{#if selectedLayer && selected}
         {@const initialSelectedStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(
-          hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle)))}
+          hasSelectedStyle && hasSingleQuery ? { visibility: 'hidden' } : undefined, selectedStyle)))}
         <div data-ant-select-value class={[hasSelectedStyle && `${prefix}-content-value`, selectedClass]}
           style={initialSelectedStyle}
           {...selectStyleAttributes(mergeSelectStyle(
-            hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle))} {@attach selectStyle(() => mergeSelectStyle(
-            hasSelectedStyle && expanded && canSearch && search ? { visibility: 'hidden' } : undefined, selectedStyle))} title={hasSelectedStyle ? selectedTitle : undefined}>
+            hasSelectedStyle && hasSingleQuery ? { visibility: 'hidden' } : undefined, selectedStyle))} {@attach selectStyle(() => mergeSelectStyle(
+            hasSelectedStyle && hasSingleQuery ? { visibility: 'hidden' } : undefined, selectedStyle))} title={hasSelectedStyle ? selectedTitle : undefined}>
           <RenderContent value={selected.label as RenderEmptyContent} />
         </div>{/if}{#if multiple}
         {#each tagView.tags as tag, index (tag.value)}
@@ -3107,9 +3187,7 @@
         required={multiple || selectedRaw !== undefined && selectedLabelScope && selectedText === ''
           ? false : attributes.required}
         disabled={resolvedDisabled}
-        value={multiple
-            ? search
-            : expanded && canSearch ? search : selectedText}
+        value={multiple || showSingleQuery ? nativeEditorQuery : selectedText}
         placeholder={editorPlaceholder}
         onkeydown={handleKeydown}
         onbeforeinput={handleBeforeInput}

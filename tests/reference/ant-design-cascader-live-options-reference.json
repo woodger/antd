@@ -1,0 +1,282 @@
+{
+  "reference": {
+    "version": "6.6.8",
+    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.6.8.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
+        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "viewport": {
+      "width": 960,
+      "height": 640
+    },
+    "browser": "158.0.8127.107",
+    "repeat": 2
+  },
+  "cases": {
+    "multiple-ancestor": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[["change",[[0,"alpha"]],[[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]}]]]]}
+    ],
+    "single-ancestor": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[0,"alpha"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]}]],["open",false]]}
+    ],
+    "ineligible-ancestor": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]}
+    ],
+    "ancestor-becomes-leaf": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":["North now a leaf"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[0],[{"value":0,"label":"North now a leaf"}]],["open",false]]}
+    ],
+    "replace-during-keydown": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["owner"],["change",[0,"alpha"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]}]],["open",false]]}
+    ],
+    "rtl-replacement-editor": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowLeft","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowLeft","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[0,"alpha"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]}]],["open",false]]}
+    ],
+    "remove-whole-path": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["South"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[1],[{"value":1,"label":"South"}]],["open",false]]}
+    ],
+    "path-reappears": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"restore","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false]]}
+    ],
+    "disabled-ancestor": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"restore","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false]]}
+    ],
+    "enter-replacement-child": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":["North","Alpha"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowRight","open":true,"query":"","focus":"editor","active":["North","Alpha","New"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[0,"alpha","new"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"new","label":"New"}]},{"value":"new","label":"New"}]],["open",false]]}
+    ],
+    "keep-missing-selection": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":["North","Alpha","Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]}
+    ],
+    "remove-search-result": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"Old","focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"Old","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":true,"query":"Old","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]}
+    ],
+    "update-search-result": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"Old","focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"update","open":true,"query":"Old","focus":"editor","active":["North / Alpha / Old updated"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old updated"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old updated"}]},{"value":"old","label":"Old updated"}]],["open",false]]}
+    ],
+    "disabled-option-press": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["North"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"","focus":"editor","active":["South"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"press-disabled","open":true,"query":"","focus":"editor","active":["South"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["change",[1],[{"value":1,"label":"South"}]],["open",false]]}
+    ],
+    "disabled-result-press": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Locked","open":true,"query":"Locked","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"press-disabled","open":true,"query":"Locked","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]}
+    ],
+    "disabled-result-replacement-editor": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Locked","open":true,"query":"Locked","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"press-disabled","open":true,"query":"Locked","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]}
+    ],
+    "disabled-option-double-click": [
+      {"step":"ready","open":true,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"double-click-disabled","open":false,"query":"","focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["open",false]]}
+    ],
+    "hide-search-single": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Enter","open":false,"query":"","readOnly":true,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false]]},
+      {"step":"enable-search","open":false,"query":"","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false]]}
+    ],
+    "hide-search-multiple": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Enter","open":true,"query":"","readOnly":true,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[[0,"alpha"]],[[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]}]]]]},
+      {"step":"enable-search","open":true,"query":"","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[[0,"alpha"]],[[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]}]]]]}
+    ],
+    "hide-search-selected": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":false,"selection":"South","clear":true,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":["South"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":false,"selection":"South","clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Enter","open":false,"query":"","readOnly":true,"placeholder":false,"selection":"North / Alpha / Old","clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false]]},
+      {"step":"enable-search","open":false,"query":"","readOnly":false,"placeholder":false,"selection":"North / Alpha / Old","clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false]]}
+    ],
+    "hide-search-navigate": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Enter","open":false,"query":"","readOnly":true,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false]]}
+    ],
+    "hide-search-click": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"click-result","open":false,"query":"","readOnly":true,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false]]}
+    ],
+    "hide-search-clear": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"clear","open":false,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",null,null],["open",false]]},
+      {"step":"enable-search","open":false,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",null,null],["open",false]]}
+    ],
+    "hide-search-replacement": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"enable-search","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Enter","open":false,"query":"","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false]]}
+    ],
+    "hide-search-updated": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"update","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old updated"],"options":["North / Alpha / Old updated"],"focus":"editor","active":["North / Alpha / Old updated"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Enter","open":false,"query":"","readOnly":true,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old updated"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old updated"}]},{"value":"old","label":"Old updated"}]],["open",false]]}
+    ],
+    "hide-search-removed": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"update","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["No matches"],"options":["No matches"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Enter","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["No matches"],"options":["No matches"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"restore","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Enter","open":true,"query":"","readOnly":true,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["change",[[0,"alpha"]],[[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]}]]]]}
+    ],
+    "hide-search-escape": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Escape","open":false,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["open",false]]},
+      {"step":"enable-search","open":false,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["open",false]]},
+      {"step":"ArrowDown","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["open",false],["open",true]]},
+      {"step":"Enter","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["open",false],["open",true]]}
+    ],
+    "hide-search-escape-multiple": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"Escape","open":false,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["open",false]]},
+      {"step":"enable-search","open":false,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["open",false]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"],["open",false],["open",true]]},
+      {"step":"Enter","open":true,"query":"","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["open",false],["open",true],["change",[[0,"alpha"]],[[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]}]]]]}
+    ],
+    "hide-search-blur": [
+      {"step":"ready","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"search:Old","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":true,"highlights":[],"titles":["North / Alpha / Old"],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search","Old"]]},
+      {"step":"blur","open":false,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":[],"options":[],"focus":"body","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["blur"],["open",false]]},
+      {"step":"enable-search","open":false,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":[],"options":[],"focus":"body","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["blur"],["open",false]]},
+      {"step":"focus","open":false,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["blur"],["open",false]]},
+      {"step":"ArrowDown","open":true,"query":"","readOnly":false,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search","Old"],["blur"],["open",false],["open",true]]}
+    ],
+    "hide-search-controlled": [
+      {"step":"ready","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search",""]]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search",""]]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search",""]]},
+      {"step":"Enter","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search",""]]},
+      {"step":"enable-search","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["search",""]]},
+      {"step":"Enter","open":false,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":[],"titles":[],"options":[],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[["search",""],["change",[0,"alpha","old"],[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"old","label":"Old"}]],["open",false],["search",""]]}
+    ],
+    "hide-search-controlled-multiple": [
+      {"step":"ready","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"ArrowDown","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"disable-search","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":true,"query":"","readOnly":true,"placeholder":true,"selection":null,"clear":false,"highlights":[],"titles":["North","South","Locked"],"options":["North","South","Locked"],"focus":"editor","active":[],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"enable-search","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[]},
+      {"step":"Enter","open":true,"query":"Old","readOnly":false,"placeholder":false,"selection":null,"clear":true,"highlights":["Old"],"titles":[null],"options":["North / Alpha / Old"],"focus":"editor","active":["North / Alpha / Old"],"aria":{"present":false,"label":null},"events":[["change",[[0,"alpha"]],[[{"value":0,"label":"North","children":[{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]},{"value":"beta","label":"Beta"}]},{"value":"alpha","label":"Alpha","disabled":false,"children":[{"value":"old","label":"Old"}]}]]]]}
+    ]
+  }
+}

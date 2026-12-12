@@ -1,8 +1,35 @@
 import { describe, expect, it } from 'vitest';
+import { Menu, type MenuProps } from '@woodger/antd';
 import { render } from 'svelte/server';
 import MenuConfigFixtures from '../../browser/fixtures/MenuConfigFixtures.svelte';
 
 describe('packaged Menu semantic config', () => {
+  it('exposes omitted mode and selectable to both semantic callbacks before defaults', () => {
+    const calls: MenuProps[] = [];
+    const { body } = render(Menu, {
+      props: {
+        items: [{ key: 'docs', label: 'Docs' }],
+        classNames({ props }) {
+          calls.push(props);
+          return { root: Object.hasOwn(props, 'mode') ? 'menu-mode' : 'missing-mode' };
+        },
+        styles({ props }) {
+          calls.push(props);
+          return { root: { opacity: Object.hasOwn(props, 'selectable') ? 0.8 : 1 } };
+        }
+      }
+    });
+
+    expect(calls).toHaveLength(2);
+    expect(calls[1]).toBe(calls[0]);
+    expect(calls[0]).toHaveProperty('mode', undefined);
+    expect(calls[0]).toHaveProperty('selectable', undefined);
+    expect(calls[0]).toHaveProperty('inlineCollapsed', undefined);
+    expect(calls[0].theme).toBe('light');
+    expect(body).toContain('menu-mode');
+    expect(body).toContain('opacity:0.8');
+  });
+
   it('renders provider and local slots, a custom expand icon and hidden submenu markup', () => {
     const { body } = render(MenuConfigFixtures, { props: { kind: 'vertical' } });
 

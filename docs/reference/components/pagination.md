@@ -61,11 +61,24 @@ commit the input. ArrowUp decreases the page, and ArrowDown increases
 it. `{ readOnly: true }` retains the counter without an input. With an
 empty collection, the simple counter is 1/0 as in the pinned version.
 Draft input survives external `total` and `pageSize` changes as long
-as the displayed current page is unchanged. Selecting a size resets
-the draft to the displayed page. `showQuickJumper=true` adds a numeric
+as the displayed current page is unchanged. If the draft exceeds the
+new page count, the next key release brings it back to the last page
+before handling the key. Moving the caret can therefore update the
+draft without navigating. Selecting a size resets the draft to the
+displayed page.
+
+`showQuickJumper=true` adds a numeric
 input. Enter and blur outside the paging controls navigate to the
 entered page. `{ goButton: true }` adds confirmation and disables
 navigation on blur. `goButton` also accepts text, snippets, and nested arrays.
+Clicking a paging control discards the pending jump and follows that control,
+including with a custom prefix such as `pages.alt`.
+
+With a confirmation button, an unconfirmed value survives when only the
+quick jumper disappears because the results fit on one page. If
+`hideOnSinglePage` hides the entire pager, the field returns empty.
+[React quick-jump measurements](../../../tests/reference/ant-design-pagination-local-state-reference.json)
+
 The quick jumper is available in simple mode. Its button commits the simple
 input first and then the quick-jump value. Blurring the simple input
 retains its usual commit behavior. The quick jumper and its button
@@ -152,7 +165,9 @@ Each page or size action keeps the callbacks it started with.
 The size and page callbacks complete in order when `onShowSizeChange`
 synchronously updates the owner or removes the pager. The built-in
 size changer also completes its Select callbacks with the selected
-option. Later actions use the updated handlers.
+option. A focused size editor can lose focus during removal, including
+after filtering the options. Its popup closes once and does not read
+the removed pager's styles. Later actions use the updated handlers.
 [Owner change measurements](../../../tests/reference/ant-design-pagination-owner-reference.json)
 
 `showSizeChanger.labelInValue` gives the built-in Select a labeled value.
@@ -162,9 +177,9 @@ option data. The React 6.6.8 built-in changer produces a `NaN` range for labeled
 values and for array selections in `multiple` or `tags` mode. The Svelte changer
 accepts one size at a time. The comparison uses a React `components.sizeChanger`
 that supplies a labeled value and converts the key before updating Pagination.
-On a choice made after searching, the Svelte selector reports closing before
-reporting the active option from the reset search. The measurements include
-the same order with a plain key before labeled values were added.
+After a search, choosing a size reports the active option from the filtered
+list before requesting that the popup close. This follows the
+[Select event order](select.md) for both plain and labeled values.
 [Labeled size measurements](../../../tests/reference/ant-design-pagination-labeled-size-reference.json)
 
 `ConfigProvider.pagination` sets `class`, `style`, semantic
@@ -178,7 +193,9 @@ boundary callbacks `onMouseEnter` and `onMouseLeave`.
 [Select popup styles](select.md#popup-styles) · [Editor focus and tab order](select.md#editor-focus-and-tab-order) · [Mouse boundary](select.md#mouse-boundary)
 Semantic callbacks receive the original props and explicit resolved
 size. Omitted original props stay omitted. The semantic root is the
-native `nav`, and the existing `class` stays on the `ul`. Root
+native `nav`, and the existing `class` stays on the `ul`. Inside
+[Transfer](transfer.md), the `ul` itself is the root so it remains
+adjacent to the list of rows. Root
 `style` overrides `styles.root`. Both style slots and direct `style` accept
 CSS text and camel-case CSS objects. An explicit null or undefined property
 in an object clears the earlier authored declaration. `classNames.item` and `styles.item` apply

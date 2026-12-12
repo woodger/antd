@@ -7,7 +7,7 @@
   let fixedPopup = $derived(kind === 'fixed');
 </script>
 
-<section id="color-picker-viewport-fixture" style={kind === 'short' ? undefined : 'height:1400px'}>
+<section id="color-picker-viewport-fixture" data-fixture-kind={kind} style={kind === 'short' ? undefined : 'height:1400px'}>
   {#if kind !== 'short'}<label>Viewport color top<select bind:value={top}>
     <option>343.64</option><option>344</option>
   </select></label>{/if}

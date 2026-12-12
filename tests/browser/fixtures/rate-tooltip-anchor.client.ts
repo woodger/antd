@@ -11,7 +11,7 @@ if (!target || !profile) {
   throw new Error('Missing Rate tooltip root or profile');
 }
 
-const props = { profile, nativeDefaults: params.has('native'), styled: params.has('styled') };
+const props = { profile, nativeDefaults: params.has('native') };
 if (params.has('hydrate')) {
   target.addEventListener('hydrate-rate-tooltips', () => {
     hydrate(Fixture, { target, props, recover: false });

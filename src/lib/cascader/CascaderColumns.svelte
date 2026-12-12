@@ -39,6 +39,7 @@
     styles,
     panel,
     empty,
+    emptyTitle,
     onActivate,
     onRowClick,
     onClose,
@@ -71,6 +72,7 @@
     styles: { list?: string; listItem?: string; };
     panel: boolean;
     empty: Snippet;
+    emptyTitle?: string;
     onActivate: (row: CascaderRow<OptionType>, hover: boolean) => void;
     onRowClick: (row: CascaderRow<OptionType>, checkbox: boolean) => void;
     onClose?: () => void;
@@ -171,9 +173,7 @@
         {@const pending = loading.includes(row.key)}
         {@const current = activeKey === null
           ? row.option[fields.value] === active[0] : row.key === activeKey}
-        {@const hasLabelTitle = !search || typeof optionRender !== 'object'}
-        {@const originalLabel = hasLabelTitle ? row.option[fields.label] : undefined}
-        {@const titleContent = 'searchLabel' in row ? row.searchLabel : originalLabel}
+        {@const titleContent = search ? row.searchLabel : row.option[fields.label]}
         {@const title = typeof row.option.title === 'string' ? row.option.title
           : typeof titleContent === 'string' ? titleContent : undefined}
         <li {...optionAttributes(row.option, 'data-')} role="presentation" class={[
@@ -198,8 +198,10 @@
             if (panel) button?.focus();
             button?.click();
           }}>
+          <!-- Let the popup row preserve editor focus when the pointer is over a disabled button. -->
           <button {...optionAttributes(row.option, 'aria-')} type="button" role="menuitemcheckbox"
             id={optionId(row)} class="cascader-option" {title}
+            style={!panel && blocked ? 'pointer-events:none' : undefined}
             disabled={blocked} tabindex="-1" aria-checked={selected}
             aria-disabled={blocked || undefined} aria-busy={pending || undefined}
             onclick={event => {
@@ -249,7 +251,8 @@
       <li role="presentation" class={[
         `${prefixCls}-menu-item ${prefixCls}-menu-item-disabled`, classes.listItem
       ]} style={styles.listItem} ondblclick={onClose}>
-        <span role="menuitemcheckbox" aria-checked="false" aria-disabled="true">{@render empty()}</span>
+        <div class={`${prefixCls}-menu-item-content`} role="menuitemcheckbox"
+          aria-checked="false" aria-disabled="true" title={emptyTitle}>{@render empty()}</div>
       </li>
     </ul>{/if}
   {/each}

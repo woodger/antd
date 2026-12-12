@@ -130,6 +130,14 @@ direction, and offset. `onPressEnter` runs after commit. Use a
 function binding with a getter and setter to let the owner reject
 updates.
 
+Changing `precision` or `formatter` reformats a valid committed number.
+An unfinished draft such as `-` or `.` keeps its text and caret when the
+field has no committed number. The next edit or Enter uses the new settings.
+A simultaneous controlled `value` update still applies. Ant Design React
+6.6.8 can display `6.00` after the owner sets `value` to `null` and
+`precision` to `2` in the same update. Svelte clears the editor in that case.
+[React formatting measurements](../../../tests/reference/ant-design-input-number-format-settings-reference.json)
+
 When a callback synchronously changes the field settings, the current
 input, Enter, or step completes with its original callbacks. Enter uses
 the draft from the start of the key event. A step reports the value and

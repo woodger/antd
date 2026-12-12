@@ -7,6 +7,118 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.8]
+
+### Added
+
+- Support `closable: null` and pass `role` and ARIA attributes to the Notification close button.
+- Extend the ARIA types of Tag, Modal, Drawer, and Notification close buttons,
+  including `aria-description` and Braille labels.
+- Accept ARIA text fields on Breadcrumb, Drawer, Tag, CheckableTag, CheckableTagGroup,
+  and Table, including text alternatives for row and column indices.
+
+### Fixed
+
+- Share the callback argument between `classNames` and `styles` in Tooltip,
+  Popover, Popconfirm, and Dropdown. Popover and Popconfirm now include both
+  keys in callback props even when the owner omits them.
+- Include omitted `mode` and `selectable` keys in the props passed to Menu
+  `classNames` and `styles` callbacks, matching Ant Design 6.6.8.
+- Report the requested Checkbox state after an external reset. Cancelling
+  a Table filter draft no longer prevents the next click from selecting it.
+- Keep RangePicker's `disabledDate` context when a week selection closes
+  the calendar and avoid premature validation when reopening a masked field.
+- Apply flat Table filters in column order. Each column receives shallow
+  copies of the surviving records, so top-level edits in `onFilter` no
+  longer modify the source rows.
+- Keep the same row objects in Transfer when only `targetKeys` changes.
+  Moving or reordering rows no longer calls `rowKey` again for every record.
+- Restore the `-list-body-with-search` class on searchable Transfer lists
+  and the empty default placeholder on `Transfer.Search`.
+- Let clicks on Transfer row padding toggle selection and extend a
+  Shift range across pages. Disabled rows and one-way removal rows
+  remain unselectable.
+- Recheck the draft page number on key release in simple Pagination
+  after the available page count shrinks. Confirming the current page
+  corrects the input without firing `onChange`.
+- Clear the unconfirmed quick jump when `hideOnSinglePage` hides Pagination.
+  With a dotted `prefixCls`, clicking a page control now makes a single
+  page change even when the quick-jump field contains a draft.
+- Keep the draft page number in Transfer when the row count changes
+  without changing the current page. Both lists now use Pagination's
+  input validation, localized controls and provider styles.
+- Avoid Svelte warnings when changing the page size removes a focused
+  Pagination. The remaining Select and Pagination callbacks still run in order.
+- Keep the active Select option in place when using modified Home or End
+  to move the caret or select text in the search field.
+- Handle Ctrl, Alt, or Meta plus Backspace in Select and TreeSelect
+  without canceling the browser's default action. In `multiple` and `tags`
+  modes, Select now removes the last enabled tag once search is empty
+  and the editing delay has elapsed.
+- Confirm the active option in a single Select with Tab or Shift+Tab.
+  Keep multiple and tags lists open when the application cancels focus traversal.
+- Preserve the opening request of a multiple Select through Tab and blur
+  while empty results hide the popup. Restored options appear without
+  a second opening request.
+- Keep the Cascader menu open when releasing a controlled query removes
+  the focused clear button. Report only the original editor blur.
+- Keep the opening request and single search text while Cascader or
+  TreeSelect waits for options with `notFoundContent={null}`. Restoring
+  data shows the filtered results without another opening request.
+- Apply Cascader's menu item content class to its disabled empty row.
+- Expose the active TreeSelect value in a visually hidden live region
+  while the tree is open.
+- Keep the single Select query visible when the parent declines to open
+  the list or `notFoundContent={null}` hides empty results. Preserve the
+  filter through blur and repeated attempts to open the list.
+- Match Select's opening requests from Enter and Space in a closed,
+  searchable single field.
+- Keep the local TreeSelect query visible when the parent keeps a single
+  picker closed. Typing hides the placeholder and replaces the selected
+  label only on the first keystroke.
+- Keep Cascader's filtered paths and keyboard selection when search is
+  turned off during editing. Restore the placeholder or selected label
+  while the query is hidden.
+- Report the initial empty search to single Cascader owners that supply
+  a nonempty query and open the popup on mount.
+- Restore the Select placeholder when search is turned off during editing.
+  Turning it back on shows the local query again.
+- Keep the filtered Select options through single selection. If the parent
+  keeps the list open, the next Enter follows the active row in the updated list.
+- Hide the search text in multiple Select and TreeSelect when the parent
+  declines to open the popup. Reopening before blur restores the filter.
+  Hidden text no longer takes space away from responsive tags.
+- Keep the Select query and active option when the parent declines an Escape
+  request to close the popup. In multiple mode, reopening before blur restores
+  the filter that Escape hid.
+- Honor `locale.global.close` in partial ConfigProvider locales. Open notifications
+  keep their close label until the next update with the same key.
+- Forward an item's `role` to the default Breadcrumb link or text element.
+- Describe sortable Table headers with the provider's `global.sortable` translation.
+  Restore the `aria-sort` supplied by `onHeaderCell` when sorting clears.
+- Let an explicit `aria-description` describe the Tag close button when no
+  `aria-describedby` is supplied.
+- Update local Drawer and Modal clips when reused SVG shapes change, including
+  ellipses and rectangles rotated by 45° and corners styled with CSS variables.
+- Scroll tall Modal panels inside their local container and keep keyboard focus visible.
+- Clip a local Modal's panel and mask at their ancestors and limit backdrop dismissal to the visible mask.
+- Keep the native Modal panel and backdrop aligned with transformed local containers.
+- Honor the measured geometry of reused SVG rectangles in projected Drawer clips.
+- Describe focused Rate stars with custom tooltip styles and honor controlled
+  `open` for direct bodies without a title.
+- Clear Tooltip's stored local visibility when a trigger tries to open it without content.
+- Match Tooltip visibility for Table sorter popups without a title.
+- Keep Cascader keyboard navigation and confirmation in sync with live option updates.
+- Preserve Cascader editor focus and its query on disabled option presses.
+- Keep TreeSelect open when Tab is canceled or focus enters the popup, and reset multiple search on blur.
+- Preserve TreeSelect editor focus on disabled checkbox presses.
+- Follow keys through data updates during virtual scrolling in Table, Tree, and Select.
+- Follow Listy item and group keys through data changes during virtual scrolling.
+- Keep pending Form validation and submission when `setFieldsValue` leaves values unchanged.
+- Preserve unfinished InputNumber drafts when `precision` or `formatter` changes.
+- Update Carousel adaptive height when the active slide's content grows or shrinks,
+  and preserve the slide completion callback through the height change.
+
 ## [0.1.7]
 
 ### Added

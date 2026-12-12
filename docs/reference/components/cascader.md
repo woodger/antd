@@ -102,6 +102,22 @@ source's string conversion, with each Snippet treated as an opaque element.
 Only scalar labels receive the default visual highlight. Supply a custom
 `filter` to search text from an authored Snippet.
 
+Turning off `showSearch` during a local search hides the text and restores
+the placeholder or selected label. The menu keeps filtering by the hidden
+query, using the default filter. It shows each matching path as plain
+text without highlighting. The full path supplies the row title unless
+the option defines its own. Arrow keys, Enter, and clicks still act on the matches.
+The clear button remains available. Turning search back on restores the
+text if the query is still present. Escape clears it in single mode.
+In multiple mode, reopening before blur restores the filter.
+
+If the owner supplies `showSearch.searchValue`, switching to `false`
+removes that value and shows the full tree. Supplying the query again
+restores its matches. On mount, a single Cascader with a nonempty controlled
+query calls `onSearch('')` even with `defaultOpen`. The owner can keep the
+query by leaving `searchValue` unchanged.
+[Live search and selection measurements](../../../tests/reference/ant-design-cascader-live-options-reference.json)
+
 `showSearch.render` accepts a Snippet or a descriptor with
 `render(query, path, prefixCls, fieldNames)`. The producer receives the
 original path and resolved field names, with `key` matching `value`.
@@ -121,6 +137,8 @@ to update the query.
 
 An editing key that opens the list requests opening before the text input.
 Text insertion without a keydown reports the search before requesting open.
+If the owner opens the menu synchronously in `onSearch`, the field skips
+the duplicate opening request.
 The search callback belongs to the input action even if a splitter replaces
 it synchronously. Removing the field cancels a subsequent search opening
 and a pending token close.
@@ -176,6 +194,23 @@ When custom popup content replaces the menu, navigation and selection
 wait for the original menu to mount. The built-in editor exposes menu
 relationships while their targets exist.
 
+With `notFoundContent={null}`, an empty source or a search with no
+matches hides the menu. While hidden, a single field keeps its query
+through blur and Tab. A multiple field clears its local query on blur,
+which can reveal the menu again. Supplying new options or an empty
+message restores a pending popup without firing `onOpenChange`.
+If the menu is still hidden after `onSearch`, a nonempty input requests
+`onOpenChange(true)` even if the next render restores matches.
+The empty message uses the
+disabled menu item's `-menu-item-content` class.
+[Empty options comparison](../../../tests/reference/ant-design-choice-empty-options-reference.json)
+
+When an option update removes the active child, keyboard navigation and
+the editor's active descendant follow the deepest remaining node on the
+path. Enter uses the usual selection rules for that node. Restoring the
+child before further navigation restores its highlight. In search, a
+removed result clears the active target. [Live option comparison](../../../tests/reference/ant-design-cascader-live-options-reference.json)
+
 `popupRender` accepts a Snippet receiving the original menu or a descriptor
 with `render(menu)`. The producer can return the original menu, a Snippet
 receiving it, a scalar, or a nested array. A return of `0` is visible.
@@ -206,6 +241,10 @@ precedes `onFocus`. Moving focus from the selector into its popup
 reports `onBlur`. Closing on blur is requested when focus leaves both
 the selector and the popup. The editor's native `onfocus` and `onblur`
 run before the corresponding trigger callback.
+Tab can move focus from the editor to the clear button. If the owner
+then releases a controlled query and the button disappears, the restored
+menu stays open without a second `onBlur`. Tabbing out of the button
+while it is still present reports its own blur.
 [Mount comparison](../../../tests/reference/ant-design-dependent-select-editor-focus-observation.json) ·
 [Focus and blur measurements](../../../tests/reference/ant-design-cascader-focus-events-reference.json)
 
@@ -247,6 +286,10 @@ Mouse and touch selection preserve editor focus. An authored control in
 `popupRender` can receive focus. A press on authored content can blur the
 editor while keeping the popup and its click target alive. Focus leaving
 the popup requests close after focus settles outside the selector and popup.
+A single press on a disabled option keeps focus and the query in the
+editor. The popup handles the press through its row while the native
+button stays disabled. A double click uses the row's `changeOnSelect`
+closing rule. [Disabled option measurements](../../../tests/reference/ant-design-cascader-live-options-reference.json)
 Stopping `mousedown` propagation in an authored button leaves its native
 focus action available.
 A supplied native `onclick` can still cancel selector activation, so

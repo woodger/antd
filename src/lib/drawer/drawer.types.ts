@@ -1,5 +1,7 @@
 import type { Snippet } from 'svelte';
-import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes } from 'svelte/elements';
+import type { AriaAttributes } from '../aria.types';
+import type { CloseButtonAria } from '../close-button-attributes';
 import type { GetContainer, RenderEmptyContent } from '../types';
 import type { CssMotionName } from '../motion/css-motion.engine';
 import type { CssMotionConfig, CssMotionEvent, CssMotionStyle } from '../motion/css-motion.types';
@@ -41,12 +43,11 @@ export interface DrawerFocusableConfig {
 export type DrawerContent = Exclude<RenderEmptyContent, undefined>;
 export type DrawerCloseIcon = DrawerContent;
 
-/** Closing button and its available name. The Party shall take into account the direction of the text. */
-export interface DrawerClosableConfig extends AriaAttributes {
+/** Placement follows the reading direction of the drawer header. */
+export interface DrawerClosableConfig extends CloseButtonAria {
   closeIcon?: DrawerCloseIcon;
   disabled?: boolean;
   placement?: 'start' | 'end';
-  role?: HTMLAttributes<HTMLButtonElement>['role'];
 }
 
 export type DrawerClosable = boolean | DrawerClosableConfig;

@@ -25,6 +25,7 @@
     CascaderStyleSlots
   } from './cascader.types';
   import {
+    cascaderActiveRow,
     cascaderChecks,
     cascaderClearIcon,
     cascaderColumns,
@@ -322,14 +323,16 @@
   );
   let canSearch = $derived(!panel && Boolean(showSearch));
   let internalSearch = $state('');
-  let search = $derived(canSearch ? searchConfig.searchValue ?? internalSearch : '');
+  // A read-only editor hides the local query, but the menu still filters and navigates by it.
+  let search = $derived(panel ? '' : searchConfig.searchValue ?? internalSearch);
   let internalOpen = $state(untrack(() => defaultOpen));
   let rawOpen = $derived(open ?? internalOpen);
   let inputValue = $derived(canSearch
     && (!isMultiple || rawOpen || searchConfig.autoClearSearchValue === false) ? search : '');
+  const showsQuery = $derived(Boolean(inputValue));
   let hasSearchProducer = $derived(typeof searchConfig.render === 'object');
   let rows = $derived(searchCascader(
-    search, options, fields, searchConfig, changeOnSelect || isMultiple,
+    search, options, fields, canSearch && searchConfig, changeOnSelect || isMultiple,
     hasSearchProducer ? cascaderPrefix : undefined
   ));
   let emptyOptions = $derived(!(search ? rows : options).length);
@@ -484,18 +487,7 @@
   const popupPortalAttributes = portal.prepareAttributes();
   let controlId = $derived(id ?? (!panel ? field?.id : undefined) ?? `ant-cascader-${generated}`);
   let listId = $derived(`${controlId}-list`);
-  let activeKey = $derived(search ? searchKey : active.length ? cascaderPathKey(active) : null);
-  let activeRow = $derived.by(() => {
-    if (activeKey === null) {
-      return;
-    }
-    for (const column of columns) {
-      const row = column.find(row => row.key === activeKey);
-      if (row) {
-        return row;
-      }
-    }
-  });
+  let activeRow = $derived(cascaderActiveRow(columns, active, search ? searchKey : undefined));
   let popupMenuId = $derived(!popupRender || menuElement ? listId : undefined);
   let activeId = $derived(activeRow && popupMenuId ? optionId(activeRow) : undefined);
   let expand = $derived(expandIcon ?? context?.expandIcon);
@@ -658,8 +650,10 @@
     if (!panel && next) mounted = true;
     if (!panel && !nextMultiple && rawOpen !== previousRawOpen) {
       // Source runs the initial closed search pass before its client-only popup opens.
-      const resetTokens = tokenSeparators !== undefined && (previousRawOpen === undefined || !rawOpen);
-      if (resetTokens || !rawOpen && search) untrack(resetClosedSearch);
+      const initialOrClosed = previousRawOpen === undefined || !rawOpen;
+      if (initialOrClosed && (tokenSeparators !== undefined || search)) {
+        untrack(resetClosedSearch);
+      }
     }
     previousVisible = next;
     previousRawOpen = rawOpen;
@@ -1024,7 +1018,8 @@
     }
 
     changeSearch(next, state);
-    if (next && !disposed) requestOpen(true);
+    // Use the last rendered menu, including an owner update flushed synchronously by onSearch.
+    if (next && !disposed) requestOpen(true, committedControl?.visible);
   }
 
   function handleSearch(event: Event & { currentTarget: HTMLInputElement; }) {
@@ -1155,8 +1150,12 @@
     }
     onfocus?.(event);
   }
+
+  // Clearing a multiple query on blur can restore the menu before focusout reaches the root.
+  let editorHiddenAtBlur = false;
   function blurEditor(event: EditorFocusEvent) {
     const state = committedControl;
+    editorHiddenAtBlur = state?.visible === false;
     enterHeld = false;
     if (state?.multiple) internalSearch = '';
     if (state && !state.blocked) {
@@ -1406,17 +1405,25 @@
     }
     onFocus?.(event);
   }
+
+  // Removing the focused clear button emits focusout during the DOM update. That removal
+  // belongs to the owner's update and must not dismiss the menu it just restored.
+  function isClearButtonRemoval(event: FocusEvent) {
+    return event.relatedTarget === null && event.target === clearButton && !hasClear;
+  }
+
   /** Reports the trigger's blur before any deferred popup dismissal. */
   function triggerBlur(event: Event) {
     // The focused editor can blur after Svelte has paused its reactive branch.
     const state = committedControl;
-    if (state && isTriggerFocusEvent(event, state.blocked)) {
+    if (state && isTriggerFocusEvent(event, state.blocked) && !isClearButtonRemoval(event)) {
       const callback = state.onBlur;
       callback?.(event);
     }
   }
   function closeFromBlur() {
-    requestOpen(false);
+    // Suppressed results leave the opening pending until options arrive.
+    if (visible) requestOpen(false);
     if (isMultiple) internalSearch = '';
   }
 
@@ -1434,6 +1441,8 @@
       return;
     }
     const press = popupPress?.pressRegion(popup);
+    const hiddenAtBlur = event.target === committedControl?.editor && editorHiddenAtBlur;
+    const skipClose = hiddenAtBlur || isClearButtonRemoval(event);
     queueMicrotask(() => {
       if (root !== element || !element.isConnected) {
         return;
@@ -1444,7 +1453,7 @@
       focused = false;
       enterHeld = false;
       if (!disabled) field?.onBlur();
-      if (press === 'content' || disposed) {
+      if (press === 'content' || skipClose || disposed) {
         return;
       }
       if (visible && (fromPopup || press === 'padding')) {
@@ -1889,6 +1898,7 @@
     label={attributes['aria-label'] ?? (typeof placeholder === 'string' ? placeholder
       : config.locale.searchText)}
     classes={classes.popup} styles={css.popup}
+    emptyTitle={typeof notFoundContent === 'string' ? notFoundContent : undefined}
     {panel} {empty}
     onActivate={activate} onRowClick={clickRow}
     onClose={changeOnSelect ? () => requestOpen(false) : undefined}
@@ -1958,9 +1968,9 @@
       {#if prefix != null}<span class={[`prefix ${selectPrefix}-prefix`, classes.prefix]}
         style={css.prefix}><RenderContent value={prefix} /></span>{/if}
       <div bind:this={contentElement} data-ant-path-choice-content
-        data-ant-path-choice-content-has-search-value={Boolean(search) || undefined} class={[
+        data-ant-path-choice-content-has-search-value={showsQuery || undefined} class={[
         `${selectPrefix}-content`, hasSelectedLabel && `${selectPrefix}-content-has-value`,
-        search && `${selectPrefix}-content-has-search-value`, classes.content
+        showsQuery && `${selectPrefix}-content-has-search-value`, classes.content
       ]} style={css.content}>
         {#if isMultiple}
           {#each producerOmitted.pending as binding (binding)}
@@ -2041,15 +2051,15 @@
           {/if}
         {:else if display[0]}
           <span class={['selected-label', classes.item]} title={display[0].text}
-            style={search ? inlineStyleText(css.item, hiddenDuringSearch) : css.item}
-            hidden={Boolean(search)}>
+            style={showsQuery ? inlineStyleText(css.item, hiddenDuringSearch) : css.item}
+            hidden={showsQuery}>
             {@render displayLabel(display[0])}
           </span>
         {/if}
         {#if !display.length}
           <span class={[`placeholder ${selectPrefix}-placeholder`, classes.placeholder]}
-            style={search ? inlineStyleText(css.placeholder, hiddenDuringSearch) : css.placeholder}
-            hidden={Boolean(search)}><RenderContent value={placeholder} /></span>
+            style={showsQuery ? inlineStyleText(css.placeholder, hiddenDuringSearch) : css.placeholder}
+            hidden={showsQuery}><RenderContent value={placeholder} /></span>
         {/if}
         <div class={['overflow-item', cascaderTheme.className && isMultiple
           && `${selectPrefix}-content-item ${selectPrefix}-content-item-suffix`]}>

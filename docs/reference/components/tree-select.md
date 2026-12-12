@@ -250,6 +250,9 @@ A set above a nonzero limit is withheld. As upstream, `onSelect`
 or `onDeselect` can report the attempt without `onChange`. Clear
 stays available for an over-limit initial set. Limit and data
 updates preserve query, caret, refs, focus, active IDs, and FormData.
+Clicking a disabled checkbox keeps the editor focused and the popup
+open. The tree row receives the press and the checkbox keeps its
+disabled state. [Checkable comparison](../../../tests/browser/tree-select/tree-select-checkable.spec.ts)
 
 UMD scenarios cover wrapper and rc-tree-select rules and
 browser callback order. SSR renders without callbacks, timers,
@@ -479,6 +482,12 @@ Design docs. Raw React 6.6.8 with `undefined` leaves the multiple
 input readonly. Independent observations and a case with explicit
 `true` are recorded separately.
 
+Setting `showSearch={false}` during local search hides the text while
+keeping the filter and keyboard target. Enabling search again restores
+the text. Setting `showSearch={{ filterTreeNode: false }}` shows the
+whole tree while the query stays editable. The active node remains
+the Enter target when it is still present.
+
 The default filter prop is literal `value`, even with
 `fieldNames.value='code'`. For a custom schema, set
 `treeNodeFilterProp`. Title or label fields can contain nested arrays.
@@ -489,13 +498,32 @@ matches and all children of a matching parent. `filterTreeNode=false`
 keeps the whole tree. A callback supplies a predicate. Checking a
 filtered parent still uses the full tree. `autoClearSearchValue=true`
 clears local search after selection, and the owner clears controlled
-search. Automatic clearing does not call `onSearch`. Node loading is
-disabled during search. [Search measurements](../../../tests/reference/ant-design-option-content-search.json)
+search. Automatic clearing after selection skips `onSearch`. A blur
+in multiple or checkable mode clears local search and calls
+`onSearch('')`, including with `autoClearSearchValue=false`. When focus
+moves to another element, the search callback precedes `onBlur`.
+Without a focus destination, the default editor emits `onBlur` and
+checks that the field is still mounted before resetting search.
+A controlled owner can keep the query. With automatic clearing enabled,
+the closed multiple or checkable editor hides the query, including
+when the parent keeps `open=false` after typing. Hidden text takes no
+space away from responsive tags. Opening before blur restores the query
+and targets the first enabled match for Enter. An initially open Svelte
+editor includes the query in server markup with the hidden panel.
+React applies its initial open state at mount. Node loading is disabled
+during search. [Search measurements](../../../tests/reference/ant-design-option-content-search.json) ·
+[Server measurements](../../../tests/reference/ant-design-tree-select-tab-focus-reference.json)
 
 Removing `searchValue` resumes local search with an empty query.
 When the handoff discards an edit, TreeSelect updates the keyboard target.
 In single mode it gives the selected node priority when search is empty.
-[Query release measurements](../../../tests/reference/ant-design-tree-select-search-release-reference.json)
+
+If the parent keeps `open=false` while the user types in a single field,
+the local query stays visible through blur. The first keystroke replaces
+the selected label and subsequent keystrokes edit the query. Opening the
+tree then targets the first enabled match. Closing the open tree clears
+the local query. Turning search off temporarily hides it without clearing it.
+[Query and popup ownership measurements](../../../tests/reference/ant-design-tree-select-search-release-reference.json)
 
 `tokenSeparators` accepts an array of delimiters or a function
 returning an array of strings. As in the pinned TreeSelect,
@@ -513,9 +541,10 @@ its `beforeinput` leaves the next edit independent.
 clears search. A splitter function receives the empty string
 on mount and after closing. Initial `open=true` uses the same
 client search reset as React. SSR calls neither splitter nor
-callbacks. A closed single control retains its native selection
-label. An insertion into the closed editor starts with the entered text.
-A query retained by the owner returns on open. Raw React
+callbacks. After closing, the default single editor displays the
+selection label. A query retained by the owner returns on open.
+A replacement `components.input` receives the owner's query even
+when closed, with the placeholder hidden for nonempty text. Raw React
 keeps the query in a separate input beside the label. The
 reference records and tests that display separately.
 [Token API comparison](../../../tests/browser/tree-select/tree-select-token.spec.ts)
@@ -586,8 +615,15 @@ open shell. [28 UMD scenarios](../../../tests/browser/fixtures/ant-design-tree-s
 
 The native combobox retains focus during panel actions. Arrow
 keys navigate and expand through Tree's keyboard engine. Enter
-selects the active node. Escape and Tab close the popup.
+selects the active node. Escape closes the popup. Tab and Shift+Tab
+follow the browser's focus order. The popup stays open if a key
+handler cancels Tab or directs focus into the popup. It closes after
+focus leaves both the selector and its popup.
+[Tab and blur comparison](../../../tests/reference/ant-design-tree-select-tab-focus-reference.json)
 Backspace removes the last available tag in empty search.
+With Ctrl, Alt, or Meta held, tag removal leaves the browser's default
+action available to the editor. The root `onKeyDown` sees the event
+after `onChange` and `onDeselect`.
 After a keydown with a nonempty query, tag removal waits for
 250 ms without keydowns. This also applies to a custom editor.
 [Keyboard reference](../../../tests/reference/ant-design-select-held-keys-observation.json)
@@ -603,6 +639,10 @@ virtualization and `listHeight={0}` removes the height limit.
 node. Scroll preserves the active key. `aria-activedescendant`
 points to the node while its row is mounted. Pointer movement
 on a row clears the active keyboard node as in rc-tree.
+The open tree also exposes the active node's `value` in a visually
+hidden `aria-live="assertive"` region. This includes numeric zero.
+The announcement reads the original `value` property even with
+custom `fieldNames`.
 
 `bind:nativeElement` and `bind:inputElement` expose the DOM.
 `bind:this` provides `TreeSelectRef` with `focus(options)`,
@@ -626,6 +666,14 @@ idle. It is absent without overflow or with `virtual=false`.
 It supports placement, size, status, variant, `treeLine`,
 `treeIcon`, `switcherIcon`, `notFoundContent`, loading, RTL,
 themes, Compact, and ConfigProvider and Form disabled state.
+
+When the source tree has no nodes, `notFoundContent={null}`, `false`,
+or an empty string hides the popup while preserving its requested
+open state. The single editor keeps the query through blur and Tab.
+Loading data restores the popup without a new `onOpenChange` event.
+Filtering every node out of a populated tree leaves the popup open.
+The Svelte component keeps numeric `0` visible as empty content.
+[Empty options comparison](../../../tests/reference/ant-design-choice-empty-options-reference.json)
 
 `name` and FormItem create hidden inputs with raw values for
 native FormData. The Form model stores raw scalars and arrays

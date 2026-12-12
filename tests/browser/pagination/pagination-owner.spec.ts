@@ -52,6 +52,28 @@ for (const { profile, frames, errors } of reference.cases) {
   });
 }
 
+test('Pagination can unmount while choosing a filtered size', async ({ page }) => {
+  const fixture = await open(page, 'remove');
+  const control = fixture.getByRole('combobox', { name: 'Page size', exact: true });
+  await control.click();
+  await control.fill('Twen');
+
+  const choices = page.getByRole('listbox').getByRole('option');
+  await expect(choices).toHaveText(['Twenty']);
+  await expect(control).toBeFocused();
+  await choices.click();
+
+  await expect(control).toHaveCount(0);
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await expect(fixture.locator('#pagination-owner-events')).toHaveText(JSON.stringify([
+    ['size', 0, 13, 20],
+    ['page', 0, 10, 20],
+    ['value', 0, 20],
+    ['select-change', 0, 20, 'twenty'],
+    ['select', 0, 20, 'twenty']
+  ]));
+});
+
 test('Pagination keeps the page callback that started before a function binding updates', async ({ page }) => {
   const fixture = await open(page, 'bind-page');
   const next = fixture.locator('[data-ant-pagination-next]').getByRole('button');

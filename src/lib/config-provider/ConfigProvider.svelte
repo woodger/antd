@@ -636,6 +636,7 @@
       return {
         ...inherited,
         ...current,
+        closeText: current?.closeText ?? current?.global?.close ?? inherited.closeText,
         justOkText: current?.justOkText ?? current?.okText ?? inherited.justOkText,
         popconfirm: {
           okText: current?.popconfirm?.okText ?? current?.okText ?? inherited.popconfirm?.okText,

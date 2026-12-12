@@ -66,6 +66,12 @@ it('records the React single-size contract and the invalid built-in conversions'
     expect(diagnostics).toEqual([]);
   }
   expect(labeledReference.primitive.diagnostics).toEqual([]);
+  const provider = labeledReference.counterpart.find(entry => entry.sample.id === 'labeled-provider');
+  for (const sample of [provider, labeledReference.primitive]) {
+    expect(sample?.frames.at(-1)?.events.slice(-2)).toEqual([['active', '20'], ['open', false]]);
+  }
+
+  // This earlier Svelte sample records the order before Select aligned filtered activation.
   expect(labeledReference.nativePrimitive.diagnostics).toEqual([]);
   expect(labeledReference.nativePrimitive.frames.at(-1)?.events.slice(-2))
     .toEqual([['open', false], ['active', 20]]);

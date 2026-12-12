@@ -1168,13 +1168,18 @@ export function createForm<Values extends FormValues>({
     }
   }
 
-  // Purifies the result of the field and deprives the previous verification of the right to publish.
-  function clearField(field: StoredField) {
-    cancelValidationDelay(field);
+  // Clears published messages, retaining the current check when the store values stay equal.
+  function clearField(field: StoredField, invalidateValidation = true) {
+    if (invalidateValidation) {
+      cancelValidationDelay(field);
+    }
+
     field.errors = [];
     field.warnings = [];
-    field.validating = false;
-    field.run = ++validationSequence;
+    if (invalidateValidation) {
+      field.validating = false;
+      field.run = ++validationSequence;
+    }
     notifyFieldMeta(field);
   }
 
@@ -1514,29 +1519,35 @@ export function createForm<Values extends FormValues>({
     setFieldsValue(next) {
       const previous = readStoreSnapshot();
       const merged = mergeFormValues(values, next);
+      const valuesChanged = !sameFormValue(values, merged);
 
       for (const field of fields) {
         const path = fieldPath(field);
         const previousValue = getFormValue(values, path);
         const mergedValue = getFormValue(merged, path);
-        const changed = !sameFormValue(previousValue, mergedValue);
+        const fieldChanged = !sameFormValue(previousValue, mergedValue);
 
-        if (changed) {
+        if (fieldChanged) {
           field.dirty = true;
           field.validated = true;
         }
 
         const provided = hasFormValue(next, path);
-        if (changed || provided) {
-          clearField(field);
+        if (fieldChanged || provided) {
+          clearField(field, valuesChanged);
         }
       }
 
       updateValues(merged);
-      valuesRevision++;
+      if (valuesChanged) {
+        valuesRevision++;
+      }
+
       submissionError = undefined;
       notifyStoreUpdate(previous, { type: 'valueUpdate', source: 'external' });
-      revalidateTouched();
+      if (valuesChanged) {
+        revalidateTouched();
+      }
     },
     setFields(updates) {
       applyFieldUpdates(updates, false);

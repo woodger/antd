@@ -1,4 +1,4 @@
-// Records the lifetime of Enter and Backspace gestures from the pinned React bundle.
+// Records key repeat, text editing and tag removal from the pinned React bundle.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -38,17 +38,26 @@ async function mount(page, scripts, profile) {
     const events = [];
     window.takeSelectKeyEvents = () => events.splice(0);
     const Field = profile.tree ? antd.TreeSelect : antd.Select;
+
+    /** Captures native default handling for Select editor shortcuts. */
+    function onKeyDown(event) {
+      events.push(['down', event.key, event.repeat]);
+      if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) {
+        events.push(['shortcut', event.key, event.defaultPrevented]);
+      }
+    }
+
     const props = {
       id: 'key-editor',
       open: profile.open,
       defaultValue: profile.selected ? options.map(option => option.value) : undefined,
-      components: profile.customInput ? { input: 'input' } : undefined,
+      components: profile.customInput ? { input: profile.customInput } : undefined,
       ...(profile.tree ? { multiple: true, treeData: options } : { mode: profile.mode, options }),
-      showSearch: {},
+      showSearch: profile.trackCaret ? { filterOption: false } : {},
       virtual: false,
       style: { width: 240 },
       onInputKeyDown: event => events.push(['input', event.key, event.repeat]),
-      onKeyDown: event => events.push(['down', event.key, event.repeat]),
+      onKeyDown,
       onKeyUp: profile.recordKeyUp === false ? undefined
         : event => events.push(['up', event.key, event.repeat]),
       onChange: value => events.push(['change', value]),

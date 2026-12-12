@@ -1,5 +1,9 @@
 import type { Page } from '@playwright/test';
 import reference from '../fixtures/ant-design-notification-api-reference.json' with { type: 'json' };
+import closeReference from '../../reference/ant-design-notification-close-reference.json' with {
+  type: 'json'
+};
+import { notificationCloseCases, readNotificationClose } from '../fixtures/notification-close-cases';
 import { expect, test } from '../test';
 
 type Sample = typeof reference.cases[number];
@@ -165,6 +169,46 @@ for (const sample of reference.cases) {
     });
   });
 }
+
+test('keeps a pre-mounted notice label when the portal moves', async ({ page }) => {
+  await page.goto('/notification-api.html?kind=queued-locale');
+  const first = page.locator('#target-one');
+  await expect(first.getByRole('button', { name: 'Close' })).toBeVisible();
+
+  await page.evaluate(() => window.notificationProbe.move?.());
+
+  const second = page.locator('#target-two');
+  const queued = second.getByRole('alert', { name: 'Queued' });
+  const added = second.getByRole('alert', { name: 'New' });
+  await expect(queued.getByRole('button')).toHaveAccessibleName('Close');
+  await expect(added.getByRole('button')).toHaveAccessibleName('Fermer');
+});
+
+test('updates a focused Notification close button and calls only the latest handlers', async ({ page }) => {
+  await page.goto('/notification-api.html?kind=close-attributes');
+  const close = page.locator('[data-ant-notification-notice-close]');
+  await close.focus();
+  const original = await close.elementHandle();
+
+  const beforeReopen = [];
+  for (const [index, sample] of notificationCloseCases.entries()) {
+    if ('locale' in sample) {
+      await page.evaluate(locale => window.notificationProbe.changeLocale?.(locale), sample.locale);
+      beforeReopen.push(await close.evaluate(readNotificationClose));
+    }
+    if (index) await page.evaluate(() => window.notificationProbe.move?.());
+    await expect(page.getByText(sample.title, { exact: true })).toBeVisible();
+    expect(await close.evaluate(readNotificationClose)).toEqual(closeReference.frames[index]);
+    expect(await close.evaluate((node, first) => node === first, original)).toBe(true);
+    await expect(close).toHaveAccessibleName(closeReference.frames[index].attributes['aria-label']);
+  }
+
+  expect(beforeReopen).toEqual(closeReference.beforeReopen);
+  await page.keyboard.press('Enter');
+
+  await expect(close).toHaveCount(0);
+  expect(await page.evaluate(() => window.notificationProbe.events)).toEqual(closeReference.events);
+});
 
 test('expands Notification on keyboard focus and pauses only the hovered placement', async ({ page }) => {
   await page.clock.install();

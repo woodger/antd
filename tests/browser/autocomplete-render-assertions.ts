@@ -295,8 +295,14 @@ export function verifyAutocompleteLifecycle(
   );
 }
 function nodeAttributes(node: AutocompleteRenderNode) {
-  return node.attributes.map(([key, value]) => [key, key === 'class'
-    ? value.split(/\s+/).filter(token => !token.startsWith('svelte-') && !/^s-[A-Za-z0-9]+$/.test(token)).join(' ') : value]);
+  return node.attributes.map(([key, value]) => {
+    if (key !== 'class') return [key, value];
+
+    // Vite's HMR scope uses 12 base64url characters derived from the component path.
+    const classes = value.split(/\s+/).filter(token =>
+      !token.startsWith('svelte-') && !/^s-[A-Za-z0-9_-]{12}$/.test(token));
+    return [key, classes.join(' ')];
+  });
 }
 function verifyChildAttributes(
   actual: AutocompleteRenderNode,

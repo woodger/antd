@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  transferData, transferKey, transferMove, transferPaginationItems, transferRender,
+  transferData, transferKey, transferMove, transferRecords, transferRender,
   transferSelectAll, transferSelection, transferSelectRange
 } from './transfer.engine';
 import type { TransferItem, TransferKey } from './transfer.types';
@@ -17,18 +17,20 @@ const records = Object.freeze([
 
 describe('Transfer source data and rendering', () => {
   it('keeps source order, target key order and distinct primitive key types', () => {
-    const result = transferData(records, ['missing', '0', 'c', 9n]);
+    const keyed = transferRecords(records);
+    const result = transferData(keyed, ['missing', '0', 'c', 9n]);
 
     expect(result.left.map(transferKey)).toEqual(['a', 'b', 'locked', 0]);
     expect(result.right.map(transferKey)).toEqual(['0', 'c', 9n]);
-    expect(result.all[0]).toBe(records[0]);
+    expect(keyed[0]).toBe(records[0]);
     expect(result.right[1]).toBe(records[2]);
   });
 
   it('clones rowKey records without changing frozen input or requiring an index signature', () => {
     interface Record { id: number; title: string; }
     const record: Record = Object.freeze({ id: 0, title: 'Zero' });
-    const result = transferData([record], [0], item => item.id);
+    const keyed = transferRecords([record], item => item.id);
+    const result = transferData(keyed, [0]);
 
     expect(result.right).toEqual([{ id: 0, key: 0, title: 'Zero' }]);
     expect(result.right[0]).not.toBe(record);
@@ -125,24 +127,4 @@ describe('Transfer selection and moves', () => {
         .toEqual({ selected: ['outside', 'b'], anchor: 1 });
     }
   );
-});
-
-describe('Transfer rc-pagination page boundaries', () => {
-  it('uses the upstream seven-page threshold rather than the existing Pagination threshold', () => {
-    expect(transferPaginationItems(1, 7, false)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    expect(transferPaginationItems(1, 8, false)).toEqual([1, 2, 3, 4, 5, 'jump-next', 8]);
-  });
-
-  it('keeps both end pages and source jump placement around the current page', () => {
-    expect(transferPaginationItems(6, 15, false))
-      .toEqual([1, 'jump-prev', 5, 6, 7, 'jump-next', 15]);
-    expect(transferPaginationItems(14, 15, false))
-      .toEqual([1, 'jump-prev', 11, 12, 13, 14, 15]);
-  });
-
-  it('uses one-page buffers and three-page jumps for showLessItems', () => {
-    expect(transferPaginationItems(4, 15, true))
-      .toEqual([1, 'jump-prev', 3, 4, 5, 'jump-next', 15]);
-    expect(transferPaginationItems(1, 6, true)).toEqual([1, 2, 3, 'jump-next', 6]);
-  });
 });

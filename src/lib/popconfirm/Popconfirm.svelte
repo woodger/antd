@@ -94,7 +94,9 @@
     trigger: resolvedTrigger,
     mouseEnterDelay: enterDelay,
     mouseLeaveDelay: leaveDelay,
-    okType
+    okType,
+    styles,
+    classNames
   });
   let semantics = $derived(getOverlaySemantics<PopconfirmSemanticProps<OkHref, CancelHref>>(
     config.popconfirm,

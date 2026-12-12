@@ -373,12 +373,15 @@ puts every option in the listbox.
 `scrollTo` is an index. An object accepts `index` or `key`,
 `align` (`'top'`, `'bottom'`, or `'auto'`), and `offset` as a
 number or function of measured `getSize`. `{top,left}` sets
-the scroll position. `null` and `undefined` show the bar
+the scroll position. A virtual key request follows the option through
+owner updates while alignment is pending. An index addresses the current
+option order. `null` and `undefined` show the bar
 without changing position. Before first open, scrolling
 is skipped. Closed index and key requests are ignored.
 A closed `{top,left}` position applies to the viewport after
 opening. This keeps DOM and the virtual window consistent
 where rc-select 1.10.1 can reopen with different offsets.
+[Virtual key and index measurements](../../../tests/reference/ant-design-virtual-key-scroll-reference.json)
 
 `onActive(value|null)` reports the active option.
 `defaultActiveFirstOption` defaults to `true` in Select and
@@ -396,10 +399,39 @@ value. After an uncontrolled search with no matches, this calls
 `onOpenChange(false)`, `onSearch('')`, then `onActive(null)`.
 [React keyboard measurements](../../../tests/reference/ant-design-select-active-keys-reference.json)
 
+In an open single Select, Tab and Shift+Tab confirm the active option
+and keep focus in the editor. `onKeyDown` sees the prevented key after
+selection and before `onOpenChange(false)`. Once the list closes, the next
+Tab moves focus. Without a selectable active row the list requests closure
+and leaves focus traversal to the browser.
+
+In `multiple` and `tags`, Tab moves focus without toggling the active
+option. If an application cancels traversal and keeps focus in the editor,
+the list stays open. Moving to the native clear or remove button closes
+the list and keeps that button focused.
+
+In React 6.6.8, pressing Tab repeatedly with an active
+option alternates selection and deselection while keeping focus in the
+editor. Svelte preserves keyboard access to the next control.
+[Tab and focus measurements](../../../tests/reference/ant-design-select-tab-focus-reference.json)
+
+Choosing a single option clears local search. Select reports activation
+against the filtered rows before requesting that the parent close the list.
+If the parent keeps it open and the row count changes, activation resets
+on the full list. A second Enter selects the newly active option.
+If the parent accepts the request, reopening targets the selected option.
+[Selection and activation measurements](../../../tests/reference/ant-design-select-search-release-reference.json)
+
 On macOS, `Ctrl+N` and `Ctrl+P` move through enabled options in an open list.
 They keep focus on the editor and leave the browser's default key handling
 available. The shortcuts also apply to AutoComplete and custom editors.
 [Keyboard comparison](../../../tests/reference/ant-design-select-platform-keys-observation.json)
+
+In an open list, plain Home and End move to the first and last enabled
+options. With Shift, Ctrl, Alt, or Meta, the browser handles Home and End
+and the active option stays in place. For example, Shift+Home selects
+text from the caret back to the start of the line.
+[Caret and selection measurements](../../../tests/reference/ant-design-select-held-keys-observation.json)
 
 Search defaults off for single and on for multiple.
 `showSearch` overrides those defaults. Tags always allows
@@ -411,10 +443,11 @@ keeps their types. Numeric `0` and string `"0"` are distinct.
 The owner's array is left intact.
 
 The remove button or Backspace with empty search removes an
-enabled selection. Backspace uses the last available selection.
-After a keydown with a nonempty query, tag removal waits for
-250 ms without keydowns. This also applies when confirming an
-option with Enter clears the query.
+enabled selection. Backspace uses the last available selection,
+including when Ctrl, Alt, or Meta is held. After a keydown with a
+nonempty query, tag removal waits for 250 ms without keydowns.
+This also applies after Ctrl+Backspace erases a word or Enter
+confirms an option and clears the query.
 Disabled options cannot be selected or removed individually,
 even if already selected. `allowClear` shows a clear button for
 all values. A user change sends a new callback array. Mutating
@@ -516,18 +549,44 @@ single value when choosing the active option. ArrowUp on
 user opening keeps the existing native behavior of moving
 to the last enabled option.
 
+If the parent keeps `open=true` after Escape, the query, filtered
+options and active option stay in place. Select sends no empty
+`onSearch` event. With a nonempty single-mode query, the same applies
+when the parent declines a close request after blur. Returning focus
+to the editor synchronously during that blur cancels the request.
+
+If the parent keeps a searchable single Select closed, the local query
+stays visible in place of the placeholder or selected label. Blur and
+repeated opening requests preserve the filter. When the list opens,
+keyboard navigation starts in the filtered results.
+
+In a closed searchable single field, plain Enter and Space each request
+opening twice, once from the editor and once as the key event bubbles.
+Inserting a space also triggers the usual input request. An inherited
+search configuration with a `textarea` follows the same sequence.
+
 Up and Down with Ctrl, Alt, or Meta stay with the closed
 editor. They move the active option while the list is open.
 [Closed editor comparison](../../../tests/reference/ant-design-select-closed-editor-reference.json)
 
 With empty results, `notFoundContent=null`, `false`, or the empty
-string hides the popup and retains raw `open` and input. The
-popup returns when options appear. Numeric 0 is visible.
+string hides the popup and retains raw `open` and input. A single
+field continues to display the query, including a controlled
+`searchValue`. The popup returns when options appear. Numeric 0 is visible.
 Upstream Select hides it due to a falsy check.
 `notFoundContent` accepts shared `RenderEmptyContent`,
 including booleans and readonly arrays. The form still resets
 multiple and tags without callbacks and closes `bind:open`.
 Explicit controlled `open` remains with the owner.
+
+In multiple mode, leaving the editor with Tab or blur while the empty
+popup is hidden preserves the pending opening, including `bind:open`.
+Blur clears the local query even with `autoClearSearchValue=false`.
+The owner retains a controlled query. If clearing the filter or loading
+options brings back matches, the list reappears without taking focus
+or firing another `onOpenChange`. Any resulting `onActive` follows
+`onBlur`.
+[Empty options comparison](../../../tests/reference/ant-design-choice-empty-options-reference.json)
 
 SSR always emits `aria-expanded=false` without a popup or
 calls to `optionRender` or the getter. Current state applies
@@ -1173,10 +1232,19 @@ ordinary blur after re-enabling the editor submits it. Ant Design 6.6.8
 submits the tag during the disabling blur.
 [React comparison](../../../tests/reference/ant-design-choice-disabled-focus-reference.json)
 
+In multiple mode, the closed editor hides the query by default. This
+applies both after Escape and when the parent keeps `open=false` after
+typing. In the latter case, `onSearch` still receives the text. Opening
+before blur restores the text and filtered options. With no selection,
+the placeholder returns while the query is hidden. The standard editor
+keeps a supplied query in the server markup until hydration. With
+`showSearch.autoClearSearchValue=false` or in tags mode, the query
+stays visible after Escape.
+
 `showSearch.autoClearSearchValue=false` preserves search on selection
-and Escape in multiple and tags modes. Multiple blur clears local
-search without a callback. Tags blur finishes input. Other selection,
-blur, and reset paths skip `onSearch`.
+in multiple and tags modes. Multiple blur clears local search without
+calling `onSearch`, even if the parent keeps the popup open. Tags blur
+finishes input.
 
 ## Input separators
 
@@ -1286,7 +1354,8 @@ shared with Cascader. Hidden tags remain measurable out of flow
 with `aria-hidden` and `inert`. Before browser measurement, SSR shows
 all selections. The overflow producer receives the entries after the
 first tag until measurement establishes how many fit. Width, text,
-and search changes preserve values and input DOM. Resources are
+and search changes preserve values and input DOM. Hiding the query
+returns its space to the tags until the editor shows it again. Resources are
 released on leaving responsive mode or unmounting. Measurement
 uses only the content's own elements.
 Controls inside `maxTagPlaceholder` do not replace the search field
@@ -1376,6 +1445,14 @@ nonempty query. In the same `showSearch` object, set
 `optionFilterProp` for explicit upstream fields and
 `autoClearSearchValue` for selection behavior.
 
+Switching `showSearch` to `false` during a local search makes the
+single or multiple editor read-only. It hides the query and restores
+the placeholder when nothing is selected. The query still filters the
+options and returns to the editor when search is enabled again.
+To keep the text editable while showing all options, use
+`showSearch={{ filterOption: false }}`. Changing the result count
+resets the active row.
+
 An explicit search field concatenates top-level array entries and
 uses commas inside nested arrays. Implicit label search in single
 and multiple modes retains commas at every level, trims the query,
@@ -1389,12 +1466,16 @@ input. The owner can reject an update by keeping `searchValue`
 unchanged. External text changes skip `onSearch`. Removing
 `searchValue` starts local search with an empty query, including
 when control comes from `ConfigProvider`. An explicit empty string
-keeps the query controlled. Selection, closing, and reset clear local
-search by default without `onSearch`, subject to the tags and
-`autoClearSearchValue` rules above. The owner clears controlled search
-when needed. Search text is excluded from FormData and leaves selected
+keeps the query controlled. The owner clears controlled search when
+needed. Search text is excluded from FormData and leaves selected
 values intact. `onSearch` has no built-in debounce.
-[Query release measurements](../../../tests/reference/ant-design-select-search-release-reference.json)
+
+In single mode with a nonempty local query, closing the popup with
+Escape calls `onOpenChange(false)` before `onSearch('')`. A parent
+that closes the popup directly clears local search silently. Selection
+and reset clear local search by default, subject to the tags and
+`autoClearSearchValue` rules above.
+[Query and popup ownership measurements](../../../tests/reference/ant-design-select-search-release-reference.json)
 
 An editing key that opens the list requests opening before the input
 event. Inserting text into a closed single editor starts a query in

@@ -1,6 +1,12 @@
 import type { Locator, Page } from '@playwright/test';
 import source from '../fixtures/ant-design-table-sorter-tooltip-reference.json' with { type: 'json' };
+import contentSource from '../fixtures/ant-design-table-sorter-tooltip-content-reference.json' with {
+  type: 'json'
+};
 import { expect, test } from '../test';
+import {
+  observeSorterTooltipContent, sorterTooltipContentProfiles
+} from './table-sorter-tooltip-content-driver';
 
 test.use({ viewport: source.reference.viewport, locale: 'en-US' });
 
@@ -99,6 +105,23 @@ for (const { profile, states } of source.cases) {
     }
   });
 }
+
+test.describe('sort tooltip content eligibility', () => {
+  test.use({
+    viewport: contentSource.reference.viewport,
+    locale: contentSource.reference.locale,
+    timezoneId: contentSource.reference.timeZone,
+    reducedMotion: 'reduce'
+  });
+
+  for (const profile of sorterTooltipContentProfiles) {
+    test(`matches React for a direct sorter body after ${profile.id}`, async ({ page }) => {
+      await page.goto(`${fixture}&content=${profile.id}`);
+
+      expect(await observeSorterTooltipContent(page, profile)).toEqual(contentSource.cases[profile.id]);
+    });
+  }
+});
 
 test('Table cancels pending hints and preserves the sort button while changing targets',
   async ({ page }) => {

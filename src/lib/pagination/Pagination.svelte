@@ -30,6 +30,7 @@
     PaginationSizeChangerOption,
     PaginationSizeChangerProps
   } from './pagination.types';
+  import { useEmbeddedPagination } from './pagination-context';
   import PaginationControl from './PaginationControl.svelte';
   import RenderContent from '../RenderContent.svelte';
   import Select from '../select/Select.svelte';
@@ -90,6 +91,7 @@
   } = $derived(rawProps);
 
   const config = useConfig();
+  const embedded = useEmbeddedPagination();
   let prefixCls = $derived(config.getPrefixCls('pagination', customizePrefixCls));
   let rootPrefix = $derived(config.getPrefixCls());
   const runtimeStyles = useRuntimeStyles();
@@ -241,6 +243,10 @@
   let localClasses = $derived(resolve(classNames));
   let contextStyles = $derived(resolve(config.pagination?.styles));
   let localStyles = $derived(resolve(styles));
+  let rootClasses = $derived([
+    componentTheme.className, config.pagination?.class, rootClassName,
+    contextClasses.root, localClasses.root
+  ]);
   let rootStyle = $derived(inlineStyleText(
     componentTheme.style,
     contextStyles.root,
@@ -305,6 +311,12 @@
 
   $effect(() => {
     simpleText = displayedCurrent;
+  });
+
+  // The upstream Options component owns this draft even while its input is hidden.
+  // Only hiding the entire pager unmounts Options.
+  $effect(() => {
+    if (!view) quickText = '';
   });
 
   $effect(() => {
@@ -435,7 +447,10 @@
   }
 
   function handleSimpleKey(event: KeyboardEvent & { currentTarget: HTMLInputElement; }) {
-    const value = Number(readSimple(event.currentTarget));
+    // A smaller range can invalidate a draft even when the key leaves the current page unchanged.
+    simpleText = readSimple(event.currentTarget);
+    const value = Number(simpleText);
+
     if (event.key === 'Enter') {
       void changePage(value);
     }
@@ -464,10 +479,14 @@
     quickText = '';
     const target = event.relatedTarget;
     const view = event.currentTarget.ownerDocument.defaultView;
-    if (view && target instanceof view.Element && target.closest(
-      `.${prefixCls}-item, .${prefixCls}-prev, .${prefixCls}-next, .${prefixCls}-jump-prev, .${prefixCls}-jump-next`
-    )) {
-      return;
+    if (view && target instanceof view.Element) {
+      const prefix = view.CSS.escape(prefixCls);
+      const control = target.closest(
+        `.${prefix}-item, .${prefix}-prev, .${prefix}-next, .${prefix}-jump-prev, .${prefix}-jump-next`
+      );
+      if (control) {
+        return;
+      }
     }
 
     void changePage(value);
@@ -475,7 +494,8 @@
 </script>
 
 <style>
-  [data-ant-pagination] {
+  /* Transfer keeps all pager controls on one line, even in a narrow section. */
+  :global(:where(nav)) > [data-ant-pagination] {
     flex-wrap: wrap;
     row-gap: var(--ant-margin-xs);
   }
@@ -586,12 +606,11 @@
 {#snippet originalPreviousJump()}{@render jumpControl('jump-prev')}{/snippet}
 {#snippet originalNextJump()}{@render jumpControl('jump-next')}{/snippet}
 
-{#if view}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`pagination-prefix:${prefixCls}:${rootPrefix}`} />{/if}<nav {...forwarded} bind:this={navigation} {id} {role} aria-label={ariaLabel ?? strings.label}
-    aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby} dir={config.direction}
-    class={[componentTheme.className, config.pagination?.class, rootClassName,
-      contextClasses.root, localClasses.root]}
-    style={rootStyle}>
-    <ul data-ant-pagination data-ant-pagination-prefix={prefixCls} data-ant-pagination-root-prefix={rootPrefix}
+{#if view}
+  {#snippet pageList()}
+    <ul bind:this={navigation} aria-label={embedded ? strings.label : undefined}
+      data-ant-pagination data-ant-pagination-prefix={prefixCls}
+      data-ant-pagination-root-prefix={rootPrefix}
       data-ant-pagination-source-theme={componentTheme.className ? true : undefined}
       data-ant-pagination-disabled={blocked || undefined}
       data-ant-pagination-bordered={designToken.enabled && designToken.state.token.wireframe || undefined}
@@ -601,8 +620,8 @@
         mini && `${prefixCls}-mini`, align && `${prefixCls}-${align}`,
         simple && `${prefixCls}-simple`, blocked && `${prefixCls}-disabled`,
         rtl && `${prefixCls}-rtl`, variantContext.variant !== 'outlined'
-          && `${prefixCls}-${variantContext.variant}`, className]}
-      style={componentTheme.inheritedStyle}>
+          && `${prefixCls}-${variantContext.variant}`, className, embedded && rootClasses]}
+      style={embedded ? rootStyle : componentTheme.inheritedStyle}>
       {#if showTotal}<li class={`${prefixCls}-total-text`}>
         {#if typeof showTotal === 'function'}{@render showTotal(pagination.total, pagination.range)}
         {:else}<RenderContent value={view.totalContent} />{/if}
@@ -623,7 +642,8 @@
           title={showTitle ? `${pagination.current}/${count}` : undefined}>
           {#if typeof simple === 'object' && simple.readOnly}{simpleText}
           {:else}<input bind:this={simpleElement} type="text" size="3" value={simpleText}
-            aria-label={strings.jumpTo} disabled={blocked} oninput={handleSimpleInput}
+            aria-label={embedded ? strings.page : strings.jumpTo}
+            disabled={blocked} oninput={handleSimpleInput}
             onkeyup={handleSimpleKey}
             onblur={event => changePage(Number(readSimple(event.currentTarget)))}
             onkeydown={event => {
@@ -725,5 +745,17 @@
         </li>
       {/if}
     </ul>
-  </nav>
+  {/snippet}
+  <!-- Keep the head-only style immediately adjacent to the root to avoid a leading text node. -->
+  {#if prefixCss}
+    <ThemeScopeStyle css={prefixCss} scope={`pagination-prefix:${prefixCls}:${rootPrefix}`} />
+  {/if}{#if embedded}
+    {@render pageList()}
+  {:else}
+    <nav {...forwarded} {id} {role} aria-label={ariaLabel ?? strings.label}
+      aria-labelledby={ariaLabelledby} aria-describedby={ariaDescribedby} dir={config.direction}
+      class={rootClasses} style={rootStyle}>
+      {@render pageList()}
+    </nav>
+  {/if}
 {/if}

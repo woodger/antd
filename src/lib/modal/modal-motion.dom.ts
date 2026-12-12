@@ -5,7 +5,9 @@ import type { CssMotionEvent } from '../motion/css-motion.types';
 import { resolveMotionDurationExpression } from '../motion/motion-duration.dom';
 import { parseCssDuration } from '../motion/motion-duration.engine';
 import { createModalNamedMotion } from './modal-named-motion.dom';
-import { getModalMousePoint, getModalTransformOrigin } from './modal-origin.dom';
+import {
+  getModalMousePoint, getModalPanel, getModalScrollport, getModalTransformOrigin
+} from './modal-origin.dom';
 import type { ModalMousePosition } from './modal.types';
 import type { AliasToken } from '../theme/theme-token.types';
 
@@ -55,7 +57,7 @@ function createModalStockMotion(
   callbacks: ModalMotionCallbacks,
   getMask: () => HTMLElement | undefined
 ) {
-  const panel = dialog.querySelector<HTMLElement>(':scope > [data-ant-modal-panel]');
+  const panel = getModalPanel(dialog);
   if (!panel) {
     throw new Error('Modal requires a panel');
   }
@@ -63,22 +65,22 @@ function createModalStockMotion(
   const surface = panel;
   let requested: boolean | undefined;
   let panelAnimation: Animation | undefined;
-  let maskAnimation: Animation | undefined;
+  const maskAnimations = new Set<Animation>();
   let revision = 0;
 
   /** Removes the effects and makes their pending callbacks obsolete. */
   function cancel() {
     revision++;
     panelAnimation?.cancel();
-    maskAnimation?.cancel();
+    for (const animation of maskAnimations) animation.cancel();
     panelAnimation = undefined;
-    maskAnimation = undefined;
+    maskAnimations.clear();
   }
 
   /** Disabling the movement brings the current panel to the requested visibility. */
   function finish() {
     panelAnimation?.finish();
-    maskAnimation?.finish();
+    for (const animation of maskAnimations) animation.finish();
   }
 
   /** When you change the system setup, you save the pending panel notification. */
@@ -96,40 +98,43 @@ function createModalStockMotion(
     return { transform, opacity };
   }
 
-  /** Chooses the physical mask of the current mode and its initial transparency. */
-  function maskStart(open: boolean, masked: boolean) {
-    if (!masked) {
-      return undefined;
-    }
+  /** Считывает прозрачность обеих поверхностей при возможной смене проекции. */
+  function maskStarts(open: boolean, masked: boolean) {
+    const surfaces: { node: HTMLElement; pseudoElement?: '::backdrop'; opacity: string }[] = [];
+    if (!masked) return surfaces;
 
+    const local = dialog.hasAttribute('data-ant-modal-local-mask');
     const mask = getMask();
-    const surface = mask?.hasAttribute('data-ant-modal-mask') ? mask : undefined;
-    const native = !surface && dialog.matches(':modal');
-    const node = native ? dialog : surface;
-    if (!node || native && !('pseudoElement' in view.KeyframeEffect.prototype)) {
-      return undefined;
+    const surface = mask && (local || mask.hasAttribute('data-ant-modal-mask')) ? mask : undefined;
+    if (surface) surfaces.push({ node: surface, opacity: readOpacity(surface) });
+
+    const native = (!surface || local)
+      && dialog.matches(':modal') && 'pseudoElement' in view.KeyframeEffect.prototype;
+    if (native) {
+      const opacity = readOpacity(dialog, '::backdrop');
+      surfaces.push({ node: dialog, pseudoElement: '::backdrop', opacity });
     }
 
-    const pseudoElement = native ? '::backdrop' : undefined;
-    const opacity = open && !maskAnimation ? '0' : view.getComputedStyle(node, pseudoElement).opacity;
-    return { node, pseudoElement, opacity };
+    return surfaces;
+
+    /** При первом открытии fade начинается с прозрачной маски. */
+    function readOpacity(node: HTMLElement, pseudoElement?: string) {
+      return open && !maskAnimations.size ? '0' : view.getComputedStyle(node, pseudoElement).opacity;
+    }
   }
 
   /** Removes fill masks after your own transition, even if the panel is still moving. */
-  function animateMask(mask: NonNullable<ReturnType<typeof maskStart>>, duration: number, open: boolean) {
+  function animateMask(mask: ReturnType<typeof maskStarts>[number], duration: number, open: boolean) {
     const animation = mask.node.animate([{ opacity: mask.opacity }, { opacity: open ? 1 : 0 }], {
       duration,
       pseudoElement: mask.pseudoElement,
       fill: 'both'
     });
-    maskAnimation = animation;
+    maskAnimations.add(animation);
 
     /** The old effect does not clear the mask of the new transition. */
     function release() {
-      if (maskAnimation === animation) {
-        maskAnimation = undefined;
-        animation.cancel();
-      }
+      if (maskAnimations.delete(animation)) animation.cancel();
     }
 
     void animation.finished.then(release, release);
@@ -149,7 +154,7 @@ function createModalStockMotion(
     const panelDuration = enabled && open
       ? readStockDuration(dialog, style, token, 'slow') : maskDuration;
     const from = enabled && panelDuration > 0 ? panelStart(open) : undefined;
-    const mask = enabled && maskDuration > 0 ? maskStart(open, masked) : undefined;
+    const masks = enabled && maskDuration > 0 ? maskStarts(open, masked) : [];
     cancel();
     if (open) {
       const point = getModalMousePoint(dialog.ownerDocument, mousePosition);
@@ -167,7 +172,7 @@ function createModalStockMotion(
       }
     }
 
-    if (mask) animateMask(mask, maskDuration, open);
+    for (const mask of masks) animateMask(mask, maskDuration, open);
     if (!from) {
       queueMicrotask(settle);
       return;
@@ -210,7 +215,7 @@ export function createModalMotion(dialog: HTMLDialogElement, callbacks: ModalMot
   /** A mask with a custom z-index stays inside its layer. */
   function getMask() {
     const selector = ':scope > [data-ant-modal-backdrop], :scope > [data-ant-modal-mask-layer] > [data-ant-modal-backdrop]';
-    return dialog.querySelector<HTMLElement>(selector) ?? undefined;
+    return getModalScrollport(dialog)?.querySelector<HTMLElement>(selector) ?? undefined;
   }
 
   /** Identifies closes that can leave the panel animating under its current attachment. */

@@ -1,8 +1,8 @@
 // Exercises the same Rate tooltip options and DOM interactions in both runtimes.
-import type { RateProps } from '@woodger/antd';
+import type { RateProps, TooltipProps } from '@woodger/antd';
 import type { Page } from '@playwright/test';
 
-export const rateTooltipProfiles = ['hover', 'actions'] as const;
+export const rateTooltipProfiles = ['hover', 'actions', 'styled', 'body'] as const;
 export type RateTooltipProfile = (typeof rateTooltipProfiles)[number];
 export type RateTooltipEvent = ['change', number] | ['open', number, boolean] | ['popup', number];
 
@@ -21,8 +21,35 @@ export function rateTooltipOptions(
   profile: RateTooltipProfile,
   phase: number,
   emit: (event: RateTooltipEvent) => void,
-  getPopupContainer: (trigger: HTMLElement) => HTMLElement
+  getPopupContainer: (trigger: HTMLElement) => HTMLElement,
+  triggerAppearance?: Pick<TooltipProps, 'class' | 'style'>
 ): RateProps['tooltips'] {
+  if (profile === 'styled') {
+    return [{
+      ...triggerAppearance,
+      title: phase === 0 ? 'Styled first' : 'Updated first',
+      id: 'rate-styled-hint',
+      trigger: ['hover', 'focus'],
+      openClassName: 'probe-tooltip-open',
+      getPopupContainer,
+      onOpenChange: open => emit(['open', 0, open])
+    }, { title: 'Second', trigger: 'focus' }, 'Third'];
+  }
+
+  if (profile === 'body') {
+    return [{
+      id: 'rate-body-hint',
+      defaultOpen: true,
+      trigger: 'click',
+      popup: 'Direct rating help',
+      rootClassName: 'probe-rate-tooltip',
+      getPopupContainer,
+      ...(phase === 1 ? { open: true } : {}),
+      ...(phase === 3 ? { title: 0 } : {}),
+      onOpenChange: open => emit(['open', 0, open])
+    }];
+  }
+
   if (phase === 3) {
     return undefined;
   }
@@ -58,6 +85,9 @@ export async function observeRateTooltipAnchors(page: Page, profile: RateTooltip
   const second = radios.nth(1);
   const third = radios.nth(2);
   const advance = page.locator('#rate-tooltip-next');
+  const outside = page.locator('#rate-tooltip-outside');
+  // The React Trigger replaces its entire tooltip container for a direct popup body.
+  const popupSelector = profile === 'body' ? '.probe-rate-tooltip' : '[role="tooltip"]';
   await first.waitFor();
   const originalStars = await list.locator('li').elementHandles();
   const originalRadios = await radios.elementHandles();
@@ -69,10 +99,10 @@ export async function observeRateTooltipAnchors(page: Page, profile: RateTooltip
   /** Waits for queued Tooltip state and reads the rendered result, including hidden cleanup. */
   async function snapshot(step: string) {
     await page.clock.runFor(120);
-    return list.evaluate((root, { step, originalStars, originalRadios }) => {
+    return list.evaluate((root, { step, originalStars, originalRadios, popupSelector }) => {
       const stars = [...root.querySelectorAll('li')];
       const controls = [...root.querySelectorAll('[role="radio"]')];
-      const popups = [...document.querySelectorAll('[role="tooltip"]')];
+      const popups = [...document.querySelectorAll(popupSelector)];
       const live = popups.filter(node => node.getClientRects().length > 0);
       const portal = document.getElementById('rate-tooltip-portal');
       const eventLog = document.getElementById('rate-tooltip-events');
@@ -100,7 +130,7 @@ export async function observeRateTooltipAnchors(page: Page, profile: RateTooltip
         portalTrigger: portal?.dataset.anchor ?? null,
         events
       };
-    }, { step, originalStars, originalRadios });
+    }, { step, originalStars, originalRadios, popupSelector });
   }
 
   try {
@@ -120,7 +150,7 @@ export async function observeRateTooltipAnchors(page: Page, profile: RateTooltip
       await advance.dispatchEvent('click');
       frames.push(await snapshot('remove-tooltips'));
     }
-    else {
+    else if (profile === 'actions') {
       await first.focus();
       frames.push(await snapshot('focus'));
       await advance.dispatchEvent('click');
@@ -129,15 +159,37 @@ export async function observeRateTooltipAnchors(page: Page, profile: RateTooltip
       frames.push(await snapshot('open-by-click'));
       await page.getByRole('tooltip', { name: 'Second', exact: true }).click();
       frames.push(await snapshot('click-popup'));
-      await page.locator('#rate-tooltip-outside').click();
+      await outside.click();
       frames.push(await snapshot('outside-click'));
       await third.click({ button: 'right' });
       frames.push(await snapshot('context-menu'));
-      await page.locator('#rate-tooltip-outside').click();
+      await outside.click();
       frames.push(await snapshot('outside-context-menu'));
       await advance.dispatchEvent('click');
       await second.click();
       frames.push(await snapshot('reject-open-request'));
+    }
+    else if (profile === 'styled') {
+      await first.focus();
+      frames.push(await snapshot('focus-styled'));
+      await advance.dispatchEvent('click');
+      frames.push(await snapshot('update-styled'));
+      await outside.focus();
+      frames.push(await snapshot('blur-styled'));
+    }
+    else {
+      await first.click();
+      frames.push(await snapshot('click-without-title'));
+      await advance.dispatchEvent('click');
+      frames.push(await snapshot('controlled-open'));
+      await first.click();
+      frames.push(await snapshot('controlled-click'));
+      await advance.dispatchEvent('click');
+      frames.push(await snapshot('release-open'));
+      await advance.dispatchEvent('click');
+      frames.push(await snapshot('restore-title'));
+      await first.click();
+      frames.push(await snapshot('click-with-title'));
     }
     return frames;
   }

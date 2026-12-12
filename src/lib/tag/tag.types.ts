@@ -1,4 +1,6 @@
-import type { AriaAttributes, HTMLAttributes } from 'svelte/elements';
+import type { HTMLAttributes } from 'svelte/elements';
+import type { AriaAttributes, AriaTextAttributes } from '../aria.types';
+import type { CloseButtonAria } from '../close-button-attributes';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
 
@@ -21,8 +23,8 @@ export type TagColor = TagPresetColor | TagStatusColor | (string & {});
 export type TagVariant = 'filled' | 'outlined' | 'solid';
 export type TagCloseIcon = Exclude<RenderEmptyContent, undefined>;
 
-/** ARIA-configuration close control; disabled/afterClose at Tag is not used as upstream. */
-export interface TagCloseConfig extends AriaAttributes {
+/** Tag uses its own disabled state and ignores the close control's afterClose callback. */
+export interface TagCloseConfig extends CloseButtonAria {
   closeIcon?: TagCloseIcon;
   disabled?: boolean;
   afterClose?: () => unknown;
@@ -116,7 +118,7 @@ export interface TagConfig {
 }
 
 /** Mark with color, icon and canceled closure. */
-export interface TagProps extends Omit<
+export interface TagProps extends AriaTextAttributes, Omit<
   HTMLAttributes<HTMLSpanElement | HTMLAnchorElement>, 'children' | 'class' | 'style' | 'color'
 > {
   children?: RenderEmptyContent;
@@ -156,7 +158,7 @@ export interface TagProps extends Omit<
 }
 
 /** Controlled filter tag. onChange receives the new checked value. */
-export interface CheckableTagProps extends Omit<
+export interface CheckableTagProps extends AriaTextAttributes, Omit<
   HTMLAttributes<HTMLButtonElement>,
   'children' | 'class' | 'style'
 > {

@@ -54,6 +54,7 @@ export function connectCarouselDOM(
   read: () => { props: CarouselSettings; state: Readonly<CarouselState>; },
   callbacks: {
     resize: (setTrackStyle: boolean) => void;
+    deferHeightResize: () => boolean;
     focus: () => void;
     blur: () => void;
     imageError: () => void;
@@ -64,6 +65,8 @@ export function connectCarouselDOM(
   let resizeTimer: ReturnType<typeof setTimeout> | undefined;
   const pending = new Set<ReturnType<typeof setTimeout>>();
   const images = new Map<HTMLImageElement, () => void>();
+  let heightTarget: HTMLElement | null = null;
+  let viewportWidth: number | undefined;
 
   // Registers a timer that can be cancelled on destruction and removes its entry before invoking it.
   function defer(callback: () => void, delay: number) {
@@ -82,14 +85,24 @@ export function connectCarouselDOM(
     }, 50);
   }
 
-  // Adjusts the list height to the current slide only when adaptiveHeight is enabled.
+  // Tracks the current slide because a snippet can resize without updating the Carousel props.
   function adaptHeight() {
     const { props, state } = read();
+    const target = props.adaptiveHeight
+      ? list.querySelector<HTMLElement>(`[data-index="${state.currentSlide}"]`)
+      : null;
+    if (target !== heightTarget) {
+      if (heightTarget) observer?.unobserve(heightTarget);
+      if (target) observer?.observe(target, { box: 'border-box' });
+      heightTarget = target;
+    }
+
     if (!props.adaptiveHeight) {
       return;
     }
-    const slide = list.querySelector<HTMLElement>(`[data-index="${state.currentSlide}"]`);
-    list.style.height = `${slide?.offsetHeight ?? 0}px`;
+
+    const height = `${target?.offsetHeight ?? 0}px`;
+    if (list.style.height !== height) list.style.height = height;
   }
 
   // Schedules track dimension and style updates when the window changes.
@@ -114,8 +127,23 @@ export function connectCarouselDOM(
     }
   }
 
-  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(() => {
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(entries => {
+    if (entries.some(entry => entry.target === heightTarget)) {
+      // Write the ancestor height after this delivery because the viewport is also observed.
+      defer(adaptHeight, 0);
+    }
+    if (!entries.some(entry => entry.target === list)) {
+      return;
+    }
+
     const { props, state } = read();
+    const width = list.offsetWidth;
+    const heightOnly = width === viewportWidth;
+    viewportWidth = width;
+    // The adaptive height changes its own viewport. Keep a pending slide completion in that case.
+    if (props.adaptiveHeight && heightOnly && callbacks.deferHeightResize()) {
+      return;
+    }
     if (state.animating) {
       resize(false);
       defer(() => resize(), props.speed);

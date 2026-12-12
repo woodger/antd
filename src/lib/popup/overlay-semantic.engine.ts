@@ -25,9 +25,12 @@ export function getOverlaySemantics<Props>(
   styles: Semantic<Props, CSSStyle> | undefined,
   props: Props
 ) {
-  /** Evaluates each callback against the same resolved props. */
+  // The provider and owner can associate styles with classes by the identity of this input.
+  const info = { props };
+
+  /** Resolve a slot record or its callback within this merge. */
   const resolve = <Value>(value: Semantic<Props, Value> | undefined): OverlaySlots<Value> =>
-    (typeof value === 'function' ? value({ props }) : value) ?? {};
+    (typeof value === 'function' ? value(info) : value) ?? {};
   const contextClasses = resolve(context?.classNames);
   const localClasses = resolve(classNames);
   const contextStyles = resolve(context?.styles);

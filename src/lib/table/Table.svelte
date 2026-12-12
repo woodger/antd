@@ -375,6 +375,8 @@
     getTablePaginationSemantics(classes.pagination, slots.pagination, pagination)
   );
   const strings = $derived(resolveTableLocale(config.locale.table, locale));
+  const sortableDescription = $derived(config.locale.global?.sortable);
+  const ariaSort = { ascend: 'ascending', descend: 'descending' } as const;
   const regionLabelledBy = $derived(ariaLabelledBy ?? captionReference);
   const regionLabel = $derived(
     regionLabelledBy ? undefined : captionText ?? ariaLabel ?? strings.label
@@ -1708,7 +1710,8 @@
         props.className
       ],
       style: cellStyle(fixed, 3, align, props.style, slots.header.cell),
-      'aria-sort': order === 'ascend' ? 'ascending' : order === 'descend' ? 'descending' : undefined
+      'aria-description': sortable ? sortableDescription : props.attributes['aria-description'],
+      'aria-sort': order ? ariaSort[order] : props.attributes['aria-sort']
     }}
     {#snippet headingContent()}
       <div class="column-heading" class:column-heading-ellipsis={Boolean(column.ellipsis)}>

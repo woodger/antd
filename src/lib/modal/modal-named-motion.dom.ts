@@ -3,7 +3,7 @@ import { createCssMotion, type CssMotionState } from '../motion/css-motion.dom';
 import { createCssMotionFrame } from '../motion/css-motion-frame.dom';
 import type { CssMotionEvent } from '../motion/css-motion.types';
 import type { ModalMotionCallbacks, ModalMotionSettings, ModalMotionPart } from './modal-motion.dom';
-import { getModalMousePoint, getModalTransformOrigin } from './modal-origin.dom';
+import { getModalMousePoint, getModalPanel, getModalTransformOrigin } from './modal-origin.dom';
 import type { ModalMousePosition } from './modal.types';
 
 /** Monitors the cancellation and replacement of CSS, including if there are no active rules for the name. */
@@ -60,18 +60,13 @@ export function createModalNamedMotion(
   callbacks: ModalMotionCallbacks,
   getMask: () => HTMLElement | undefined
 ) {
-  const panel = createModalCssSurface(view, getPanel, (state, commit) =>
+  const panel = createModalCssSurface(view, () => getModalPanel(dialog), (state, commit) =>
     callbacks.paint('panel', state, commit));
   const mask = createModalCssSurface(view, getMask, (state, commit) =>
     callbacks.paint('mask', state, commit));
   let requested: boolean | undefined = initial;
   let current: ModalMotionSettings | undefined;
   let origin: ModalMousePosition | undefined;
-
-  /** The panel can be mounted before the mask at destroyOnHidden. */
-  function getPanel() {
-    return dialog.querySelector<HTMLElement>(':scope > [data-ant-modal-panel]') ?? undefined;
-  }
 
   /** Measures the unanimated frame using the point saved when requesting an opening. */
   function prepare(element: HTMLElement) {
@@ -103,7 +98,7 @@ export function createModalNamedMotion(
         onEnterPrepare: prepare,
         onVisibleChanged: callbacks.settled
       },
-      present: Boolean(getPanel()), visible: open,
+      present: Boolean(getModalPanel(dialog)), visible: open,
       initialVisibility: initial, forced: options.forceRender,
       enabled, settleOnCutoff: true
     });

@@ -1,9 +1,9 @@
 import type { Snippet } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import type {
-  AriaAttributes, HTMLAttributes, HTMLInputAttributes, HTMLTableAttributes, HTMLTdAttributes,
-  HTMLThAttributes
+  HTMLAttributes, HTMLInputAttributes, HTMLTableAttributes, HTMLTdAttributes, HTMLThAttributes
 } from 'svelte/elements';
+import type { AriaAttributes, AriaTextAttributes } from '../aria.types';
 import type { PaginationProps } from '../pagination/Pagination.svelte';
 import type { CheckboxChangeEvent, CheckboxProps, CheckboxValue } from '../checkbox/checkbox.types';
 import type { DropdownProps } from '../dropdown/dropdown.types';
@@ -108,13 +108,14 @@ export interface TableSorterTooltipProps
 }
 
 /** Attributes and Svelte events of a separate cell. Zero span passes it. */
-export interface TableCellProps extends Omit<HTMLTdAttributes, 'children' | 'colspan' | 'rowspan'> {
+export interface TableCellProps extends AriaTextAttributes,
+  Omit<HTMLTdAttributes, 'children' | 'colspan' | 'rowspan'> {
   colSpan?: number;
   rowSpan?: number;
 }
 
 /** DOM attributes and Svelte events lines. Cells remain at Table. */
-export type TableRowProps = Omit<HTMLAttributes<HTMLTableRowElement>, 'children'>;
+export type TableRowProps = Omit<HTMLAttributes<HTMLTableRowElement>, 'children'> & AriaTextAttributes;
 
 /** Row callbacks can supply CSS objects before attributes reach the native element. */
 export type TableRowCallbackProps = Omit<TableRowProps, 'style'> & { style?: CSSStyle; };
@@ -449,7 +450,7 @@ export interface TableSummaryProps {
   children?: Snippet;
 }
 
-export type TableSummaryRowProps = HTMLAttributes<HTMLTableRowElement>;
+export type TableSummaryRowProps = HTMLAttributes<HTMLTableRowElement> & AriaTextAttributes;
 
 export interface TableSummaryCellProps extends Omit<TableCellProps, 'align'> {
   /** Visible column index, including selection and expansion columns. */
@@ -531,7 +532,7 @@ type TableDataAttributes = {
 };
 
 export type TableElementAttributes<Tag extends TableElementTag> = TableElementAttributeMap[Tag]
-  & TableDataAttributes;
+  & TableDataAttributes & AriaTextAttributes;
 
 /** Forward attributes, children, and ref to the actual element with the corresponding semantics. */
 export interface TableElementRenderInfo<Tag extends TableElementTag = TableElementTag> {

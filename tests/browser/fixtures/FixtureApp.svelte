@@ -3,7 +3,7 @@
   import { ConfigProvider } from '@woodger/antd';
   import { enUS } from '@woodger/antd';
   import catalog from './catalog.json';
-  import { resolveFixtureRoute } from './fixture-route';
+  import { fixtureHref, resolveFixtureRoute } from './fixture-route';
 
   const route = resolveFixtureRoute(window.location.search, catalog);
   const modules = import.meta.glob<{ default: Component<Record<string, unknown>> }>('./*.svelte');
@@ -29,7 +29,7 @@
 
 {#if route.mode === 'invalid'}
   <main class="fixtures"><h1>Component browser fixtures</h1><p role="alert">Unknown fixture: {route.requested}</p><ul>{#each catalog as entry}<li><a
-    href={`?fixture=${entry.id}`}
+    href={fixtureHref(entry)}
   >{entry.id}</a></li>{/each}</ul></main>
 {:else}
   {#await loaded}<p>Loading fixtures…</p>{:then module}

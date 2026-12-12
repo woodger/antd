@@ -1,4 +1,4 @@
-import type { NotificationSemanticProps } from '@woodger/antd';
+import type { Locale, NotificationSemanticProps } from '@woodger/antd';
 
 export interface NotificationProbe {
   events: (string | string[])[];
@@ -7,6 +7,7 @@ export interface NotificationProbe {
     'title' | 'key' | 'duration' | 'placement' | 'top' | 'showProgress'
   >>>;
   move?: () => void | Promise<void>;
+  changeLocale?: (locale: Partial<Locale>) => Promise<void>;
   finish(): void;
 }
 

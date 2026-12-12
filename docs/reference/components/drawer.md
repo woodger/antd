@@ -31,7 +31,8 @@ Without a title, name the dialog with `aria-label` or
 `aria-labelledby`. An external `aria-labelledby` takes precedence.
 `aria-label` overrides the automatic association with the visible
 heading. `id`, `role`, `aria-*`, `class`, and `style` apply to the native
-`dialog`. `data-*` applies to the sliding `*-content-wrapper`.
+`dialog`, including `aria-description` and `aria-braillelabel`.
+`data-*` applies to the sliding `*-content-wrapper`.
 `maskClassName` adds to `classNames.mask`.
 
 `prefixCls` sets the namespace for Drawer and its mask, panel, header,
@@ -67,12 +68,15 @@ Closing, disabling resize, and changing sides cancel an active
 gesture.
 
 `closable` controls the close button. `false` hides it. An object
-accepts `placement: 'start' | 'end'`, `disabled`, `closeIcon`, and ARIA
+accepts `placement: 'start' | 'end'`, `disabled`, `closeIcon`, `role`, and ARIA
 attributes. By default, the button is before the title.
 `placement: 'end'` puts it after `extra`, accounting for RTL.
 Local `closable` determines placement as a whole. Icon, disabled
 state, and ARIA attributes can inherit individually. The locale
-supplies the default button name.
+supplies the default button name. Set `closable['aria-description']`
+for a description of the close action. An explicit `aria-describedby`
+reference takes precedence.
+[React comparison](../../../tests/reference/ant-design-close-description-reference.json)
 
 The icon can be a string, number, or Snippet. At the top level,
 `closeIcon={false}` or `closeIcon={null}` hides the button when
@@ -361,11 +365,26 @@ its siblings available for the union. The reference box is resolved at
 each link, including nested CSS basic shapes with an SVG fill box. Edits to
 an SVG definition update the mask and panel while the same modal stays open.
 
+For a circle, ellipse, or rectangle reused through SVG `<use>`, Drawer
+measures its used bounds after the instance's CSS variables resolve. The outline
+and its reference box follow changes to the instance as well as to the
+definition. Each corner radius is limited to half the corresponding side.
+A circle's equal sides determine its radius even at a 45° rotation.
+For an ellipse or a rectangle at that angle, the bounding box alone can
+hide the difference between the two axes. In Chromium, Drawer measures
+the browser's clip along both axes when a single instance fits inside the
+ancestor's border box. This also accounts for rounded corners set through
+stylesheet rules, including `calc()` and `min()` with instance variables.
+[React measurements of SVG instances](../../../tests/reference/ant-design-drawer-svg-instance-reference.json)
+
 For resources whose outlines are opaque to the Drawer, the browser applies
 the SVG clip when an affine mapping is available. A URL requiring projected
 text outlines or geometry from an external file can still leave the Drawer
-painted outside the author's clip. A reused shape whose geometry changes
-when it inherits the instance's CSS variables can also project differently.
+painted outside the author's clip. If the clip combines multiple
+shapes, contains nested clips, extends beyond the border, or the browser
+cannot measure SVG intersections,
+Drawer falls back to the bounds and available style values. In those cases
+a diagonal transform or a computed corner radius can still affect accuracy.
 [CSS masking and clipping](https://www.w3.org/TR/css-masking-1/#clipping-paths) ·
 [React measurements](../../../tests/reference/ant-design-drawer-ancestor-clip-reference.json) ·
 [Browser comparison](../../../tests/browser/drawer/drawer-ancestor-clip.spec.ts)

@@ -137,11 +137,14 @@ export function dropdownSemantics(
   props: DropdownProps,
   providerProps: DropdownProps
 ) {
-  const providerClasses = resolveDropdownSlots(config?.classNames, providerProps);
-  const localClasses = resolveDropdownSlots(props.classNames, props);
+  // The provider sees effective defaults. Local callbacks retain the owner's raw options.
+  const providerInfo = { props: providerProps };
+  const localInfo = { props };
+  const providerClasses = resolveDropdownSlots(config?.classNames, providerInfo);
+  const localClasses = resolveDropdownSlots(props.classNames, localInfo);
   const { root: providerRootStyle, ...providerStyles } =
-    resolveDropdownSlots(config?.styles, providerProps) ?? {};
-  const { root: localRootStyle, ...localStyles } = resolveDropdownSlots(props.styles, props) ?? {};
+    resolveDropdownSlots(config?.styles, providerInfo) ?? {};
+  const { root: localRootStyle, ...localStyles } = resolveDropdownSlots(props.styles, localInfo) ?? {};
 
   const { root: rootClass, ...classes } = mergeDropdownClasses(providerClasses, localClasses);
   const styles = mergeDropdownStyles(providerStyles, localStyles);
@@ -155,11 +158,12 @@ export function dropdownSemantics(
   };
 }
 
-/** Transfers callback props instances, including the parameters of the nested Menu. */
+/** Reuse the layer's callback input for both classes and styles. */
 function resolveDropdownSlots<Value>(
-  value: DropdownSemantic<Value> | undefined, props: DropdownProps
+  value: DropdownSemantic<Value> | undefined,
+  info: { props: DropdownProps }
 ) {
-  return typeof value === 'function' ? value({ props }) : value;
+  return typeof value === 'function' ? value(info) : value;
 }
 
 /** Appends slot classes in provider and local order. */

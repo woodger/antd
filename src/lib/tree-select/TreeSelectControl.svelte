@@ -389,9 +389,17 @@
   let controlId = $derived(id ?? field?.id ?? `ant-tree-select-${generated}`);
   let internalOpen = $state(untrack(() => defaultOpen));
   let rawOpen = $derived(Boolean(open ?? internalOpen));
-  let visible = $derived(rawOpen && !blocked);
+  // TreeSelect checks the original tree before filtering. Numeric zero remains displayable.
+  const suppressEmpty = $derived(data.length === 0
+    && (notFoundContent === null || notFoundContent === false || notFoundContent === ''));
+  let visible = $derived(rawOpen && !blocked && !suppressEmpty);
+  const hideMultipleQuery = $derived(isMultiple && !rawOpen && autoClear);
+  let editorQuery = $derived(canSearch && !hideMultipleQuery ? search : '');
+  // A declined opening keeps the local draft. A closed controlled editor shows the selection.
+  const showSingleQuery = $derived(!isMultiple && canSearch && !blocked
+    && (rawOpen || controlledSearch === undefined && search !== ''));
   let inputValue = $derived(
-    isMultiple || visible && canSearch ? search
+    isMultiple || showSingleQuery ? editorQuery
       : titleSnippet || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
   );
   let mounted = $state(untrack(() => defaultOpen || open === true));
@@ -468,8 +476,7 @@
     ? customInput.registration.nativeElement ?? editor : editor);
   let rootContext = $derived.by(componentRootContext);
   let inputContext = $derived.by(componentInputContext);
-  let componentInputValue = $derived(canSearch && !(isMultiple && !rawOpen && autoClear) ? search : '');
-  let placeholderQuery = $derived(componentResponsive ? componentInputValue : inputValue);
+  let placeholderQuery = $derived(componentResponsive ? editorQuery : inputValue);
   let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !clientMounted
     || componentResponsive && !componentOverflow?.restReady);
   let popup = $state<HTMLDivElement>();
@@ -562,6 +569,20 @@
   let treeElement = $state<HTMLDivElement>();
   let active = $state<TreeKey | null>(null);
   let activeDescendant = $state<string>();
+  const announcement = $derived.by(() => {
+    if (!visible || active === null) {
+      return undefined;
+    }
+
+    const entry = index.entities.get(String(active));
+    if (!entry) {
+      return undefined;
+    }
+
+    // rc-tree-select announces the literal node.value, independent of the title and fieldNames.
+    const value: unknown = Reflect.get(entry.node, 'value');
+    return typeof value === 'string' || typeof value === 'number' ? value : '';
+  });
   // An undefined local list lets Tree retain its current expansion when control is released.
   let localExpandedKeys = $state.raw(untrack(() => treeDefaultExpandedKeys?.slice()));
   let searchExpanded = $state.raw<TreeKey[]>([]);
@@ -642,7 +663,7 @@
     if (!editor || !responsiveTags || inputSlot) {
       return;
     }
-    void search;
+    void editorQuery;
     const input = editor;
     const previous = input.style.width;
     input.style.width = `${measureSelectInput(input)}px`;
@@ -650,7 +671,7 @@
   });
   $effect(() => {
     const input = editor;
-    void componentInputValue;
+    void editorQuery;
     if (!inputSlot || !isMultiple || !input) {
       componentInputWidth = undefined;
       return;
@@ -682,7 +703,7 @@
     void maxTagTextLength;
     void maxTagPlaceholder;
     void renderTag;
-    void search;
+    void editorQuery;
     const host = tagContent;
     const suffix = inputSlot ? componentInputSuffix : ':scope > input';
     let disposed = false;
@@ -1041,14 +1062,35 @@
     if (state.customSelector || enteredPopup) {
       focused = false;
     }
-    if ((state.customSelector || enteredPopup) && state.multiple && state.query && !clearingSelection) {
-      internalSearch = '';
-      if (state.customSelector) state.searchConfig.onSearch?.('');
-    }
+    resetSearchOnBlur(state, target);
 
     const notify = state.onBlur;
     if (!disabled) notify?.(event);
     blurWithin(event, disabled);
+  }
+  function resetSearchOnBlur(state: ReturnType<typeof readControlState>, target: EventTarget | null) {
+    if (!state.multiple || !state.query || clearingSelection) {
+      return;
+    }
+
+    const notify = state.searchConfig.onSearch;
+    function reset() {
+      internalSearch = '';
+      notify?.call(state.searchConfig, '');
+    }
+
+    if (state.customSelector || target !== null && !componentDestroyed) {
+      reset();
+    }
+    else if (!componentDestroyed) {
+      // A blur with no destination also occurs while the native editor is being detached.
+      const owner = state.root;
+      queueMicrotask(() => {
+        if (!componentDestroyed && owner?.isConnected && root === owner && search === state.query) {
+          reset();
+        }
+      });
+    }
   }
   function customRootClick(event: MouseEvent & { currentTarget: EventTarget & RootElement; }) {
     if (isPopupEvent(event)) {
@@ -1120,7 +1162,7 @@
     const input = event.currentTarget;
     const text = input.value;
     // A canceled composition can leave the closed editor's selection label in the input.
-    const showsSelection = input === defaultEditor && !isMultiple && !visible
+    const showsSelection = input === defaultEditor && !isMultiple && !showSingleQuery
       && event.data === '' && text !== '' && text === inputValue;
     searchInput(showsSelection ? search : text, false);
     attributes.oncompositionend?.(event);
@@ -1128,7 +1170,7 @@
   function defaultBeforeInput(event: InputEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     const input = event.currentTarget;
     attributes.onbeforeinput?.call(input, event);
-    if (event.defaultPrevented || componentDestroyed || isMultiple || visible || !canSearch
+    if (event.defaultPrevented || componentDestroyed || isMultiple || showSingleQuery || !canSearch
       || !event.inputType?.startsWith('insert')) {
       return;
     }
@@ -1157,7 +1199,7 @@
       type: 'text', role: 'combobox', tabindex: attributes.tabindex ?? tabIndex,
       autofocus: attributes.autofocus ?? undefined, ...selectEditorAutofocusAttributes(editorAutoFocus),
       autocomplete: attributes.autocomplete || 'new-password',
-      disabled: blocked, readonly: !canSearch, value: componentInputValue,
+      disabled: blocked, readonly: !canSearch, value: editorQuery,
       'aria-haspopup': 'tree', 'aria-controls': !popupRender || menuElement ? `${controlId}-list` : undefined,
       'aria-expanded': visible, 'aria-autocomplete': canSearch ? 'list' : 'none',
       'aria-activedescendant': visible && shown && treeElement ? activeDescendant : undefined,
@@ -1223,20 +1265,27 @@
     if (decision.notifySearch) state.config.onSearch?.(decision.search);
     if (decision.open === true) openFromSearch();
 
-    if (!componentDestroyed && input && (decision.split || inputSlot || searchConfig.searchValue !== undefined)) {
-      void tick().then(() => {
-        if (componentDestroyed || !input.isConnected || input !== editor) {
-          return;
-        }
-        if (inputSlot) {
-          const value = inputContext.attributes.value;
-          if (value != null) input.value = String(value);
-        }
-        else {
-          input.value = inputValue;
-        }
-      });
+    if (componentDestroyed || !input) {
+      return;
     }
+    // The accepted query can differ from the text the browser just inserted.
+    if (decision.split || inputSlot || controlledSearch !== undefined || hideMultipleQuery) {
+      restoreEditorValue(input);
+    }
+  }
+
+  function restoreEditorValue(input: NonNullable<typeof editor>) {
+    void tick().then(() => {
+      if (componentDestroyed || !input.isConnected || input !== editor) {
+        return;
+      }
+      const value = inputSlot ? inputContext.attributes.value : inputValue;
+      if (value == null) {
+        return;
+      }
+      const text = String(value);
+      if (input.value !== text) input.value = text;
+    });
   }
   function openFromSearch() {
     if (!componentDestroyed) {
@@ -1631,9 +1680,6 @@
     }
 
     requestOpen(false);
-    if (!componentDestroyed && autoClear && isMultiple && !rootSlot && !inputSlot) {
-      internalSearch = '';
-    }
   }
   function blurWithin(event: FocusEvent, disabled = editorBlurBlocked) {
     if (componentDestroyed) {
@@ -1757,15 +1803,11 @@
       }
       return;
     }
-    if (event.key === 'Tab') {
-      if (wasOpen) requestOpen(false);
-      return;
-    }
     if (event.key === 'Backspace' && !searchLocked) {
       const removeValue = started ? started.removeValue
         : isMultiple && !search ? display.findLast(item => !item.disabled)?.value : undefined;
       if (removeValue !== undefined) {
-        event.preventDefault();
+        if (!event.ctrlKey && !event.metaKey && !event.altKey) event.preventDefault();
         choose(removeValue, 'selection');
       }
       return;
@@ -1987,6 +2029,20 @@
     border:0;
     overflow:visible;
   }
+  .popup-body > [aria-live="assertive"] {
+    width:0;
+    height:0;
+    display:flex;
+    overflow:hidden;
+    opacity:0;
+    border:0;
+    padding:0;
+    margin:0;
+  }
+  /* Let the tree's mouse press handler retain editor focus over a disabled checkbox. */
+  .popup-body > :global([data-ant-tree-root]) :global(button[data-ant-tree-checkbox]:disabled) {
+    pointer-events:none;
+  }
   [data-ant-tree-choice-selection-item-disabled] { color:var(--ant-select-multiple-item-color-disabled); }
   [data-ant-tree-choice-source-theme] [data-ant-tree-choice-selection-item-disabled] { color:inherit; }
   [data-ant-tree-choice-selection-item-remove]:focus-visible,.clear:focus-visible { outline:2px solid var(--ant-color-primary); }
@@ -2041,6 +2097,9 @@
 {/snippet}
 {#snippet menu()}
   <div class="popup-body" role="presentation" bind:this={menuElement}>
+    {#if filtered.length && announcement !== undefined}
+      <span aria-live="assertive">{announcement}</span>
+    {/if}
     {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
       height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
       classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}
@@ -2192,7 +2251,7 @@
       {:else}{@render restItem()}{/if}
     {/if}
     {:else if renderInput && display[0]}<span style:visibility={canSearch && search ? 'hidden' : undefined}>{@render labelNode(display[0])}</span>
-    {:else if (!visible || !canSearch) && (titleSnippet || typeof display[0]?.label==='function' || Array.isArray(display[0]?.label)) && display[0]}<span class="single-snippet">{@render labelNode(display[0])}</span>{/if}
+    {:else if !showSingleQuery && (titleSnippet || typeof display[0]?.label==='function' || Array.isArray(display[0]?.label)) && display[0]}<span class="single-snippet">{@render labelNode(display[0])}</span>{/if}
     {#if renderInput}{#if isMultiple}<span data-ant-tree-choice-input-suffix
       class={componentResponsive ? `${prefix}-content-item ${prefix}-content-item-suffix` : undefined}
       style:order={componentResponsive ? (componentOverflow?.omittedStart ?? 1) - 1 : undefined}

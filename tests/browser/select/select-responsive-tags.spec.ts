@@ -69,6 +69,15 @@ test('Responsive tag measurement follows input text and releases resources acros
     await expect.poll(() => input.evaluate(node => node.getBoundingClientRect().width))
       .toBeGreaterThan(100);
     await expect(page.locator('[data-tag-count] [data-select-rest]:not([inert])')).toBeVisible();
+
+    await input.press('Escape');
+    await expect(input).toHaveValue('');
+    await expect(page.locator('[data-tag-count] .ant-select-selection-item:not([inert])'))
+      .toHaveText(['Alpha', 'Locked', 'Zero', 'Zeta']);
+
+    await input.press('ArrowDown');
+    await expect(input).toHaveValue('long search text takes space');
+    await expect(page.locator('[data-tag-count] [data-select-rest]:not([inert])')).toBeVisible();
     await input.fill('');
 
     await expect(page.locator('[data-tag-count] .ant-select-selection-item:not([inert])'))

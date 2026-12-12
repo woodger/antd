@@ -51,6 +51,47 @@
       {"action":"mount","page":"1","size":"Ten","draft":"","focus":null,"revision":0,"events":[]},
       {"action":"quick-blur","page":"4","size":"Ten","draft":"","focus":"outside","revision":1,"events":[["change",4,10]]},
       {"action":"next","page":"5","size":"Ten","draft":"","focus":"next","revision":2,"events":[["change",4,10],["change",5,10]]}
+    ],
+    "quick-retain": [
+      {"action":"mount","page":"1","size":"Ten","draft":"","focus":null,"revision":0,"events":[]},
+      {"action":"draft","page":"1","size":"Ten","draft":"4","focus":null,"revision":0,"events":[]},
+      {"action":"shrink","page":"1","size":"Ten","draft":null,"focus":null,"revision":0,"events":[]},
+      {"action":"restore","page":"1","size":"Ten","draft":"4","focus":null,"revision":0,"events":[]},
+      {"action":"confirm","page":"4","size":"Ten","draft":"","focus":null,"revision":1,"events":[["change",4,10]]}
+    ],
+    "quick-remount": [
+      {"action":"mount","page":"1","size":"Ten","draft":"","focus":null,"revision":0,"events":[]},
+      {"action":"draft","page":"1","size":"Ten","draft":"4","focus":null,"revision":0,"events":[]},
+      {"action":"shrink","page":null,"size":null,"draft":null,"focus":null,"revision":null,"events":[]},
+      {"action":"restore","page":"1","size":"Ten","draft":"","focus":null,"revision":0,"events":[]},
+      {"action":"confirm","page":"1","size":"Ten","draft":"","focus":null,"revision":0,"events":[]}
+    ],
+    "simple-enter": [
+      {"action":"mount","counter":"1/10","input":"1","page":null,"size":"Ten","draft":null,"focus":null,"revision":0,"events":[]},
+      {"action":"edit-page","counter":"1/10","input":"9","page":null,"size":"Ten","draft":null,"focus":"simple","revision":0,"events":[]},
+      {"action":"reduce","counter":"1/1","input":"9","page":null,"size":"Ten","draft":null,"focus":"simple","revision":0,"events":[]},
+      {"action":"enter","counter":"1/1","input":"1","page":null,"size":"Ten","draft":null,"focus":"simple","revision":0,"events":[]},
+      {"action":"restore","counter":"1/10","input":"1","page":null,"size":"Ten","draft":null,"focus":null,"revision":0,"events":[]},
+      {"action":"down","counter":"2/10","input":"2","page":null,"size":"Ten","draft":null,"focus":"simple","revision":1,"events":[["change",2,10]]}
+    ],
+    "simple-caret": [
+      {"action":"mount","counter":"1/10","input":"1","page":null,"size":"Ten","draft":null,"focus":null,"revision":0,"events":[]},
+      {"action":"edit-page","counter":"1/10","input":"9","page":null,"size":"Ten","draft":null,"focus":"simple","revision":0,"events":[]},
+      {"action":"reduce","counter":"1/2","input":"9","page":null,"size":"Fifty","draft":null,"focus":"simple","revision":0,"events":[]},
+      {"action":"left","counter":"1/2","input":"2","page":null,"size":"Fifty","draft":null,"focus":"simple","revision":0,"events":[]},
+      {"action":"enter","counter":"2/2","input":"2","page":null,"size":"Fifty","draft":null,"focus":"simple","revision":1,"events":[["change",2,50]]}
+    ],
+    "simple-step": [
+      {"action":"mount","counter":"1/10","input":"1","page":null,"size":"Ten","draft":null,"focus":null,"revision":0,"events":[]},
+      {"action":"edit-page","counter":"1/10","input":"9","page":null,"size":"Ten","draft":null,"focus":"simple","revision":0,"events":[]},
+      {"action":"reduce","counter":"1/2","input":"9","page":null,"size":"Ten","draft":null,"focus":"simple","revision":0,"events":[]},
+      {"action":"up","counter":"1/2","input":"2","page":null,"size":"Ten","draft":null,"focus":"simple","revision":0,"events":[]},
+      {"action":"down","counter":"2/2","input":"2","page":null,"size":"Ten","draft":null,"focus":"simple","revision":1,"events":[["change",2,10]]}
+    ],
+    "quick-prefix": [
+      {"action":"mount","page":"1","size":"Ten","draft":"","focus":null,"revision":0,"events":[]},
+      {"action":"quick-next","page":"2","size":"Ten","draft":"","focus":"next","revision":1,"events":[["change",2,10]]},
+      {"action":"quick-blur","page":"4","size":"Ten","draft":"","focus":"outside","revision":2,"events":[["change",2,10],["change",4,10]]}
     ]
   }
 }

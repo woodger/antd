@@ -44,10 +44,13 @@ fall through, while `false` and `""` disable automatic separators.
 `{ type:'separator', separator? }` creates a separate `aria-hidden` list
 item even when automatic separators are off. Its default is also `"/"`.
 As in the source, the last visible item may retain a separator if followed
-by empty items. The final `href` is retained. Item `aria-*` and `data-*`
-attributes and classes pass through to the default `a`, `span`, or
-`button`. `onClick` without `href` uses a native `type=button` button in
-place of the clickable span in upstream.
+by empty items. The final `href` is retained. The default renderer passes
+the item's `role`, `aria-*`, `data-*`, and classes to its `a`, `span`, or
+`button`. For example, `aria-description` on an item describes just that
+item. The same prop on Breadcrumb describes the navigation landmark.
+`onClick` without `href` uses a native `type=button` button in place of
+the clickable span in upstream.
+[React comparison](../../../tests/reference/ant-design-aria-fields-reference.json)
 
 `itemRender` accepts `Snippet<[route, params, items, paths]>` or an object
 with a `render(route, params, items, paths)` method. It supplies the item

@@ -73,11 +73,12 @@ export function breadcrumbEntries(
     };
   });
 }
-// Forwards only the entry's data and aria attributes.
+/** Matches the role, ARIA and data fields selected by the default item renderer. */
 export function breadcrumbAttributes(item: BreadcrumbItem): Record<string, unknown> {
-  return Object.fromEntries(
-    Object.entries(item).filter(([key]) => key.startsWith('data-') || key.startsWith('aria-'))
+  const attributes = Object.entries(item).filter(([key]) =>
+    key === 'role' || key.startsWith('data-') || key.startsWith('aria-')
   );
+  return Object.fromEntries(attributes);
 }
 
 /** Preserves the presence of the original list that Dropdown supplies to popupRender. */

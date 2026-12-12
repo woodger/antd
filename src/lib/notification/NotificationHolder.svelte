@@ -91,8 +91,21 @@
   }
 
   function connectHost(node: HTMLSpanElement) {
+    const owner = runtime;
     const clock = createNoticeClock(node);
-    return runtime.connect(clock);
+    const disconnect = owner.connect(clock);
+    // A portal move recreates the cards. Keep the pre-mount queue's label on the holder.
+    owner.closeLabels = {
+      queued: untrack(() => config.locale.closeText),
+      get current() {
+        return config.locale.closeText;
+      }
+    };
+
+    return () => {
+      owner.closeLabels = undefined;
+      disconnect();
+    };
   }
 
   $effect(() => {

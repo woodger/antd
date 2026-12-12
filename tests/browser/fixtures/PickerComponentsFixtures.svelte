@@ -125,7 +125,7 @@
 {/snippet}
 
 <ConfigProvider locale={enUS} {theme}>
-  <form aria-label="Picker form" onsubmit={submit}>
+  <form id="picker-components-fixture" aria-label="Picker form" onsubmit={submit}>
     <label for="start">{labels.start}</label>
     {#if profile.range}<label for="end">{labels.end}</label>{/if}
     <div data-components-owner data-start-ref={Boolean(startInput)} data-end-ref={Boolean(endInput)}>

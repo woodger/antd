@@ -12,13 +12,20 @@
     'aria-label': 'Page size', virtual: false,
     options: [{ value: 10, label: 'Ten' }, { value: 20, label: 'Twenty' }, { value: 50, label: 'Fifty' }]
   };
+  let reduced = $state(false);
   let revision = $state(0);
   let events = $state<unknown[][]>([]);
   let current = $state<number>();
   let pageSize = $state<number>();
   let accept = $state(false);
   const props = $derived({
-    total: profile.total, defaultCurrent: profile.defaultCurrent, showSizeChanger,
+    total: reduced ? profile.reducedTotal ?? profile.total : profile.total,
+    simple: profile.simple,
+    ...(profile.reducedSize !== undefined && { pageSize: reduced ? profile.reducedSize : 10 }),
+    prefixCls: profile.prefixCls,
+    hideOnSinglePage: profile.hideOnSinglePage,
+    defaultCurrent: profile.defaultCurrent,
+    showSizeChanger,
     showQuickJumper: profile.quick,
     ...(profile.ownUndefined ? { current: undefined, pageSize: undefined } : {}),
     class: `pager-revision-${revision}`, onChange, onShowSizeChange
@@ -65,6 +72,10 @@
       <Pagination {...props} />
     {/if}
   </ConfigProvider>
+  {#if profile.reducedTotal !== undefined || profile.reducedSize !== undefined}
+    <button id="shrink-pager" onclick={() => { reduced = true; }}>Shrink</button>
+    <button id="restore-pager" onclick={() => { reduced = false; }}>Restore</button>
+  {/if}
   <button id="leave-pager" type="button">Leave the pager</button>
   {#if binding}
     <button type="button" onclick={() => { accept = true; }}>Accept pager writes</button>

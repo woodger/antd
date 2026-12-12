@@ -31,6 +31,7 @@ export {
   noticeQueueKey as notificationHolderKey
 } from '../notice/notice-queue.model.svelte.js';
 type ResolvedNotification = Omit<NotificationConfig, 'duration' | 'classNames' | 'styles'> & {
+  closeLabel?: string;
   duration?: number;
   onDismiss?: () => void;
   placement: NotificationPlacement;
@@ -63,7 +64,10 @@ export function createNotification(initial: NotificationOptions = {}) {
   // Getter preserves live settings with a stable App instance.
   const holder = Object.defineProperty(runtime, 'options', {
     get: () => options
-  }) as typeof runtime & { readonly options: NotificationOptions; };
+  }) as typeof runtime & {
+    readonly options: NotificationOptions;
+    closeLabels?: { readonly queued: string; readonly current: string; };
+  };
 
   function open(config: NotificationConfig): void {
     const { classNames, styles, ...notice } = config;
@@ -72,6 +76,8 @@ export function createNotification(initial: NotificationOptions = {}) {
     const closeIcon = close?.closeIcon !== undefined ? close.closeIcon : notice.closeIcon;
     queue.open({
       ...notice,
+      // Each open, including a keyed update, captures the holder's current translation.
+      closeLabel: untrack(() => holder.closeLabels?.current),
       duration: notice.duration === false ? 0 : notice.duration,
       placement: resolvePlacement(notice.placement, placement),
       role: notice.role ?? 'alert',
