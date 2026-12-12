@@ -1,4 +1,5 @@
 import { test, expect } from '../test';
+import { resolveGridAlignment } from './grid-alignment';
 import reference from '../fixtures/ant-design-grid-theme-reference.json' with { type: 'json' };
 import { snapshotGridTheme } from '../grid-theme-metrics';
 
@@ -13,7 +14,8 @@ for (const sample of reference.cases) {
         await page.getByLabel('Grid theme scope', { exact: true }).selectOption(scope);
         await page.mouse.move(790, 990);
 
-        await expect.poll(() => page.evaluate(snapshotGridTheme)).toEqual(expected);
+        const [row] = await page.evaluate(resolveGridAlignment, [expected]);
+        await expect.poll(() => page.evaluate(snapshotGridTheme)).toEqual(row);
       });
   }
   for (const [mode, expected] of Object.entries(sample.modes)) {
@@ -23,7 +25,8 @@ for (const sample of reference.cases) {
         await page.getByLabel('Grid theme mode', { exact: true }).selectOption(mode);
         await page.mouse.move(790, 990);
 
-        await expect.poll(() => page.evaluate(snapshotGridTheme)).toEqual(expected);
+        const [row] = await page.evaluate(resolveGridAlignment, [expected]);
+        await expect.poll(() => page.evaluate(snapshotGridTheme)).toEqual(row);
       });
   }
 }
