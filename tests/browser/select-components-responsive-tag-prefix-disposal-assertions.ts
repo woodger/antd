@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { createSelectSurfaceRecorder } from './select-surface-producers.mjs';
 import { selectComponentsFocusEvent, selectComponentsSourceFocusGraph } from './select-components-assertions';
 import { verifySelectSurfaceEventGraph } from './select-surface-assertions';

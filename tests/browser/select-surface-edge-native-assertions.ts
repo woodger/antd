@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
 import type { Page } from '@playwright/test';
 import type { SelectSurfaceEdgeSample } from './fixtures/select-surface-edge-cases';

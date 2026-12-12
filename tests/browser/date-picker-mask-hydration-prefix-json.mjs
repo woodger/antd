@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 export const digest = value => createHash('sha256').update(value).digest('hex');
 export const pointPaths = {

@@ -1,5 +1,5 @@
 // Captures Select and AutoComplete placeholder markup and input attributes from React.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { readSelectPlaceholder } from '../select-placeholder-metrics.ts';

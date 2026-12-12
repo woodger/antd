@@ -1,5 +1,5 @@
 // Снимает порядок вызовов и видимые результаты holderRender в закреплённом Ant Design.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { holderViewport, observeHolderRender } from '../config-provider/global-holder-render-driver.ts';

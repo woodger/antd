@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { verifySelectComponentsResponsiveSSRLayout } from './select-components-responsive-ssr-assertions';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
 import { verifySelectComponentsAttributes, type ComponentsObservation } from './select-components-assertions';

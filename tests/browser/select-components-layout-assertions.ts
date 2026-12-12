@@ -1,5 +1,5 @@
 /** Compares observations of Select with the measurement of React with differences in the issuance of CSSOM and the dimensions of INPUT. */
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 
 interface HorizontalMetrics {
   clientWidth: number | null;

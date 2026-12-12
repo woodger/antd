@@ -1,5 +1,5 @@
 // Compares manual input formats against the pinned Ant Design React editors.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { chromium } from '@playwright/test';

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { readSelectIcons, type SelectComponentsModesDOM, type SelectComponentsModesNode } from './select-components-modes-metrics.mjs';
 import { drainSelectSurface } from './select-surface-driver';

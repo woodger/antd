@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import type { EmptyDatetimeAction } from './date-picker-empty-datetime-cases.mjs';
 import type { EmptyDatetimeOwner } from './date-picker-empty-datetime-native-types';

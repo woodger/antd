@@ -1,5 +1,5 @@
 // Снимает каскад иконок FormItem.tooltip и поведение открытой подсказки в React.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';

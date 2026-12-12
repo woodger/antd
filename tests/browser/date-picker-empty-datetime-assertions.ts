@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { actions } from './date-picker-empty-datetime-cases.mjs';
 import type {
   EmptyDatetimeSourceCallback,

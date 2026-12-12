@@ -1,5 +1,5 @@
 // Compares authored editor and picker affixes with the published Ant Design bundle.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { observeAffixes } from '../input/input-affix-content-driver.ts';

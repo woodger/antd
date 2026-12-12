@@ -1,5 +1,5 @@
 // Records how the published picker resolves its portal when the visible panel changes.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

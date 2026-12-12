@@ -1,5 +1,5 @@
 // Records range editor transitions against the verified Ant Design React release.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { chromium } from '@playwright/test';

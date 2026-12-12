@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { samples, counts, storage, expandAction } from './date-picker-mask-cases.mjs';

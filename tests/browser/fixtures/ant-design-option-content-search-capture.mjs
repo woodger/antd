@@ -1,5 +1,5 @@
 // Measures built-in label and group search through the published React components.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { readOptionSearchRows } from '../option-content-search-metrics.ts';

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { SelectSurfaceSample } from './fixtures/select-surface-cases';
 import type { SelectSurfaceProducerCall } from './select-surface-producers.mjs';
 

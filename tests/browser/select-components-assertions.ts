@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { readSelectIcons, type SelectIconNode, type SelectIconsDOM } from './select-icons-metrics.mjs';
 import { readSelectIcons as readFlowIcons } from './select-components-flow-metrics.mjs';

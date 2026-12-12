@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
 import type { SelectSurfaceProducerCall } from './select-surface-producers.mjs';
 import { decodeSelectSurface } from './select-surface-receipts';

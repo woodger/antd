@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { SelectCustomTagPrefixNode } from './select-components-responsive-tag-prefix-metrics.mjs';
 export type ResponsiveTagPrefixRenderer = 'vite-hmr' | 'no-hmr';
 // Build one child entry in the expected DOM shape.

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { verifySelectSurfaceEventGraph } from './select-surface-assertions';
 import type { ModalLoadingCleanup, ModalLoadingNode, ModalLoadingPoint } from './modal-loading-metrics.mjs';
 import type { ModalLoadingSourceCase } from './modal-loading-reference';

@@ -1,5 +1,5 @@
 // Records React callback metadata, cell content, and selection through transparent picker cells.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { observePickerCellProducer } from '../picker-cell-producer-driver.ts';

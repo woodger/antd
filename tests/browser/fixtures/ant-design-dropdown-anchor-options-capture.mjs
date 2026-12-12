@@ -1,5 +1,5 @@
 // Captures effective Dropdown alignment options through the official Ant Design UMD bundle.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

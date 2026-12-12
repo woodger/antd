@@ -1,5 +1,5 @@
 // Records focus-loss requests from the published Ant Design React Slider.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

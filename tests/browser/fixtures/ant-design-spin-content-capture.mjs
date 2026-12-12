@@ -1,5 +1,5 @@
 // Measures the composed content and delayed loading lifecycle of the published React Spin.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { observeSpinContent, spinContentDelay } from '../spin/spin-content-driver.ts';

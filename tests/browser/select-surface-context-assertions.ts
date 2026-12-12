@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { SelectSurfaceProducerCall } from './select-surface-producers.mjs';
 import type { SelectSurfaceContextDOM, SelectSurfaceContextNode } from './select-surface-context-metrics.mjs';
 import type { SelectSurfaceContextPoint } from './select-surface-context-reference';

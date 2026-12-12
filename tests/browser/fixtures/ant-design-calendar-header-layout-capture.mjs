@@ -1,5 +1,5 @@
 // Captures themed Calendar header bounds from the verified Ant Design release.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { snapshotCalendarHeaderLayout } from '../calendar-prefix-metrics.ts';

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { MonthYearSample, MonthYearAuthoredDateName } from './date-picker-month-year-cases.mjs';
 import type {
   MonthYearSourcePoint, MonthYearSourceOwner, MonthYearSourceDate,

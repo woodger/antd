@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import type { QuarterSample, QuarterAction } from './date-picker-quarter-cases.mjs';
 import { readNativeQuarter, readNativeQuarterProducers }

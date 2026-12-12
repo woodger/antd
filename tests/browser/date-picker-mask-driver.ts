@@ -1,6 +1,6 @@
 // Reproduces physical actions for mask DatePicker. The journal distinguishes the state immediately
 // after each step and after stabilizing the page.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { expandAction } from './date-picker-mask-cases.mjs';
 import type { MaskAction, MaskSample, MaskSubstepCommand } from './date-picker-mask-cases.mjs';

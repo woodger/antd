@@ -1,5 +1,5 @@
 // Captures CloseOutlined, authored icon spacing and interaction in Ant Design React 6.6.8.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';

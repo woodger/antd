@@ -1,5 +1,5 @@
 // Captures ARIA ownership and keyboard sorting against the verified Ant Design 6.6.8 UMD.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';

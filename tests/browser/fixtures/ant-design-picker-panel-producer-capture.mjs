@@ -1,5 +1,5 @@
 // Records actual panel and extra footer callback output from the verified React distribution.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { observePickerPanelProducer } from '../picker-panel-producer-driver.ts';

@@ -1,5 +1,5 @@
 // Measures the published Tour's scroll lock with ordinary and nonce-only stylesheets.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import cspReference from './ant-design-config-provider-csp-reference.json' with { type: 'json' };

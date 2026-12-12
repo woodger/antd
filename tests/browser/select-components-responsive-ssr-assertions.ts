@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { readSelectComponentsResponsiveSSR } from './select-components-responsive-ssr-metrics';
 type Element = ReturnType<typeof readSelectComponentsResponsiveSSR>['contents'][number];
 // Collect class tokens for comparison independently of attribute order.

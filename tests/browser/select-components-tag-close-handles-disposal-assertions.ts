@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { selectSurfaceEventValue, verifySelectSurfaceEventGraph } from './select-surface-assertions';
 import type { SourceCSRCase } from './select-components-tag-close-handles-reference';
 import type { NativeCleanup } from './select-components-tag-close-handles-driver';

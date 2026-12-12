@@ -1,5 +1,5 @@
 // Captures the preset controls of the pinned Ant Design ColorPicker in Chromium.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

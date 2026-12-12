@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { readMaskSourceInitial, readMaskSourceStep, readMaskSourceSubstep,
   readMaskSourceClosed, readMaskSourceCleanup, readMaskSourceProducerChunks,
   readMaskSourceProducerChunk } from './date-picker-mask-reference.mjs';

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import type { WeekSample, WeekAction } from './date-picker-week-cases.mjs';
 import { readNativeWeek, readNativeWeekProducers }

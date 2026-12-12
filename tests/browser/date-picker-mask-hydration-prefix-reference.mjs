@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { gunzipSync } from 'node:zlib';
 import { digest, locateJSONRanges, extractFact, pointPaths, factLeaves } from './date-picker-mask-hydration-prefix-json.mjs';
 

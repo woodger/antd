@@ -1,5 +1,5 @@
 // Measures retained content and forced mounting using the official Ant Design React UMD.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {

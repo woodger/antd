@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import type { DateWeekPrefixSample, DateWeekPrefixAction }
   from './date-picker-date-week-prefix-cases.mjs';

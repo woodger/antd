@@ -1,5 +1,5 @@
 // Records the current Dropdown runtime actions from the independently verified Ant Design UMD.
-import assert from 'node:assert/strict';
+import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import {
