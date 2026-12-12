@@ -125,8 +125,8 @@ async function sample(browser, scripts, profile, move) {
     if (['warning', 'error'].includes(message.type())) messages.push(message.text());
   });
 
-  try {
-    await mount(page, scripts, profile);
+  // Keep both surfaces available through disclosure and any reentry.
+  async function observeDisclosure() {
     const surfaces = await prepareDisclosureContainer(page, profile);
     try {
       const before = await readDisclosureContainer(page, surfaces);
@@ -148,6 +148,11 @@ async function sample(browser, scripts, profile, move) {
     finally {
       await disposeDisclosureSurfaces(surfaces);
     }
+  }
+
+  try {
+    await mount(page, scripts, profile);
+    return await observeDisclosure();
   }
   finally {
     await page.close();

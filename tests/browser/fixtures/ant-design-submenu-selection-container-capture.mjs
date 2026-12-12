@@ -127,8 +127,8 @@ async function sample(browser, scripts, profile, move) {
     if (['warning', 'error'].includes(message.type())) messages.push(message.text());
   });
 
-  try {
-    await mount(page, scripts, profile);
+  // Compare the same surfaces and isolate events emitted by the selection.
+  async function observeSelection() {
     const panels = page.locator('.submenu-selection-panel:visible');
     const { command, surfaces } = await prepareSubmenuSelection(page, panels, profile);
     try {
@@ -150,6 +150,11 @@ async function sample(browser, scripts, profile, move) {
     finally {
       await disposeSubmenuSurfaces(surfaces);
     }
+  }
+
+  try {
+    await mount(page, scripts, profile);
+    return await observeSelection();
   }
   finally {
     await page.close();

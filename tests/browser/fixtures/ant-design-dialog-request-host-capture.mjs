@@ -125,7 +125,9 @@ async function capture(browser, scripts, profile) {
     await openRequestPanel(page, profile);
 
     const samples = [];
-    for (let index = 0; index < dialogRequestCount(profile); index++) {
+
+    // Keep the original panel handle alive through both observations.
+    async function recordRequest(index) {
       const original = await armDialogRequest(page, profile, index);
       try {
         const before = await readDialogRequest(page, original);
@@ -136,6 +138,10 @@ async function capture(browser, scripts, profile) {
       finally {
         await original.dispose();
       }
+    }
+
+    for (let index = 0; index < dialogRequestCount(profile); index++) {
+      await recordRequest(index);
     }
     assert.deepEqual(diagnostics, []);
     return { profile, samples };

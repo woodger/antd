@@ -122,13 +122,19 @@ async function capture(browser, scripts) {
     try {
       await mount(page, scripts, profile);
       samples[profile.id] = {};
-      for (const kind of dialogIconCases) {
+
+      // Keep the icon kind and dialog profile together in failure diagnostics.
+      async function recordIcon(kind) {
         try {
           samples[profile.id][kind] = await observeDialogIcons(page, profile, kind);
         }
         catch (error) {
           throw new Error(`${profile.id}/${kind}`, { cause: error });
         }
+      }
+
+      for (const kind of dialogIconCases) {
+        await recordIcon(kind);
       }
       assert.deepEqual(errors, [staticWarning], profile.id);
     }

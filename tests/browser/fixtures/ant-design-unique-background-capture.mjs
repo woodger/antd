@@ -96,7 +96,9 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXE
 const cases = {};
 try {
   const scripts = loadAntDesignReactScripts();
-  for (const profile of uniqueBackgroundProfiles) {
+
+  // Record only reproducible results and identify the failing profile on error.
+  async function recordProfile(profile) {
     try {
       const first = await capture(browser, scripts, profile);
       assert.deepEqual(await capture(browser, scripts, profile), first);
@@ -105,6 +107,10 @@ try {
     catch (error) {
       throw new Error(`Could not capture the shared background for ${profile}`, { cause: error });
     }
+  }
+
+  for (const profile of uniqueBackgroundProfiles) {
+    await recordProfile(profile);
   }
 }
 finally {

@@ -40,20 +40,25 @@ for (const profile of popupCacheCases.filter(entry => entry.lifecycle === 'force
       }, markup);
       const trigger = profile.widget === 'tabs' ? root.getByRole('tab').first()
         : root.getByRole('button', { name: 'Dropdown', exact: true });
-      const original = await trigger.elementHandle();
+      // Hold the server trigger across hydration to check focus and node identity.
+      async function checkHydratedTrigger() {
+        const original = await trigger.elementHandle();
 
-      try {
-        await trigger.focus();
-        await page.addScriptTag({ type: 'module', url: '/popup-content-cache.client.ts' });
+        try {
+          await trigger.focus();
+          await page.addScriptTag({ type: 'module', url: '/popup-content-cache.client.ts' });
 
-        await expect(root).toHaveAttribute('data-hydrated', 'true');
-        await expect(trigger).toBeFocused();
-        expect(await trigger.evaluate((node, before) => node === before, original)).toBe(true);
-        expect(await observePopupContentCache(page, profile)).toEqual(reference.cases[profile.id]);
+          await expect(root).toHaveAttribute('data-hydrated', 'true');
+          await expect(trigger).toBeFocused();
+          expect(await trigger.evaluate((node, before) => node === before, original)).toBe(true);
+          expect(await observePopupContentCache(page, profile)).toEqual(reference.cases[profile.id]);
+        }
+        finally {
+          await original.dispose();
+        }
       }
-      finally {
-        await original.dispose();
-      }
+
+      await checkHydratedTrigger();
     }
     finally {
       await server?.close();

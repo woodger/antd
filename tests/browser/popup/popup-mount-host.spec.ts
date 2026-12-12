@@ -139,22 +139,27 @@ for (const { family, start, selection } of hydrationCases) {
         return;
       }
 
-      const original = await root.locator('#mount-source-form #mount-draft').elementHandle();
-      try {
-        await original.evaluate((field: HTMLInputElement) => { field.value = 'Before hydration'; });
-        await page.addScriptTag({ type: 'module', url: '/popup-mount-host.client.ts' });
-        await expect(root).toHaveAttribute('data-hydrated', 'true');
+      // Edit the original field before hydration and track its identity across the move.
+      async function checkDraftAdoption() {
+        const original = await root.locator('#mount-source-form #mount-draft').elementHandle();
+        try {
+          await original.evaluate((field: HTMLInputElement) => { field.value = 'Before hydration'; });
+          await page.addScriptTag({ type: 'module', url: '/popup-mount-host.client.ts' });
+          await expect(root).toHaveAttribute('data-hydrated', 'true');
 
-        const destination = root.locator('#mount-destination #mount-draft');
-        await expect(destination).toHaveValue('Before hydration');
-        expect(await destination.evaluate((field, previous) => field === previous, original)).toBe(true);
-        const expected = adopts ? { ...sample, ...retained,
-          mounts: [{ host: 'inline', form: 'mount-source-form' }] } : sample;
-        await expectLifecycle(page, expected);
+          const destination = root.locator('#mount-destination #mount-draft');
+          await expect(destination).toHaveValue('Before hydration');
+          expect(await destination.evaluate((field, previous) => field === previous, original)).toBe(true);
+          const expected = adopts ? { ...sample, ...retained,
+            mounts: [{ host: 'inline', form: 'mount-source-form' }] } : sample;
+          await expectLifecycle(page, expected);
+        }
+        finally {
+          await original.dispose();
+        }
       }
-      finally {
-        await original.dispose();
-      }
+
+      await checkDraftAdoption();
     }
     finally {
       await server?.close();

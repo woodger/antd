@@ -216,16 +216,21 @@ const scripts = loadAntDesignReactScripts();
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 try {
   const cases = [];
+
+  // Report the provider mode and profile when the first capture fails.
+  async function capturePanel(mode, profile) {
+    try {
+      return await capture(browser, scripts, mode, profile);
+    }
+    catch (error) {
+      throw new Error(`Tabs More ${mode}/${profile} capture failed`, { cause: error });
+    }
+  }
+
   for (const mode of ['root', 'more', 'provider']) {
     for (const profile of profiles) {
       if (profile === 'force' && mode !== 'more') continue;
-      let sample;
-      try {
-        sample = await capture(browser, scripts, mode, profile);
-      }
-      catch (error) {
-        throw new Error(`Tabs More ${mode}/${profile} capture failed`, { cause: error });
-      }
+      const sample = await capturePanel(mode, profile);
       assert.deepEqual(await capture(browser, scripts, mode, profile), sample);
       cases.push(sample);
     }

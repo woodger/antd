@@ -174,7 +174,9 @@ const scripts = loadAntDesignReactScripts();
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 try {
   const cases = [];
-  for (const profile of profiles) {
+
+  // Record only reproducible results and identify the failing profile on error.
+  async function recordProfile(profile) {
     try {
       const sample = await capture(browser, scripts, profile);
       assert.deepEqual(await capture(browser, scripts, profile), sample);
@@ -184,6 +186,10 @@ try {
       throw new Error(`Choice search capture failed for ${Object.values(profile).join('/')}`,
         { cause: error });
     }
+  }
+
+  for (const profile of profiles) {
+    await recordProfile(profile);
   }
   const reference = { ...antDesignReactReference, browser: browser.version(), viewport, repeat: 2 };
   writeFileSync(output, JSON.stringify({ reference, cases }, null, 2) + '\n');

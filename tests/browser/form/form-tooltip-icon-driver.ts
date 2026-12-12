@@ -84,15 +84,20 @@ export async function observeFormTooltipIcon(page: Page) {
     };
     await update('form');
     await update('field');
-    const originalShared = await shared.elementHandle();
-    let sameShared: boolean;
-    try {
-      await update('fallback');
-      sameShared = await shared.evaluate((node, first) => node === first, originalShared);
+
+    // Compare the shared icon across the fallback update before releasing its handle.
+    async function checkSharedIcon() {
+      const originalShared = await shared.elementHandle();
+      try {
+        await update('fallback');
+        return await shared.evaluate((node, first) => node === first, originalShared);
+      }
+      finally {
+        await originalShared.dispose();
+      }
     }
-    finally {
-      await originalShared.dispose();
-    }
+
+    const sameShared = await checkSharedIcon();
 
     await update('empty');
     await update('standard');
