@@ -385,7 +385,7 @@
     semanticClasses.root
   ]}>
   {#if type === 'drag'}
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <!-- svelte-ignore a11y_no_static_element_interactions (Drop target only. The inner trigger handles keyboard input.) -->
     <div data-ant-upload-control data-ant-upload-prefix={componentPrefix} class={[
         `${componentPrefix} ${componentPrefix}-drag`,
         files.some(file => file.status === 'uploading') && `${componentPrefix}-drag-uploading`,

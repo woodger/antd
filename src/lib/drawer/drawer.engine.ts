@@ -6,9 +6,9 @@ import type {
 import { resolveDialogFocusable, resolveDialogMask } from '../dialog/dialog-interaction.engine';
 import { parseCssDuration } from '../motion/motion-duration.engine';
 
-export const DEFAULT_DRAWER_SIZE = 378;
-export const DEFAULT_DRAWER_PUSH_DISTANCE = 180;
-const defaultSizeInCss = `${DEFAULT_DRAWER_SIZE}px`;
+export const defaultDrawerSize = 378;
+export const defaultDrawerPushDistance = 180;
+const defaultSizeInCss = `${defaultDrawerSize}px`;
 
 /** Select native modality for previous settings and allows independent focus modes. */
 export function resolveDrawerInteraction(
@@ -84,12 +84,12 @@ export function getDrawerPushDistance(
     return 0;
   }
   if (push === undefined) {
-    return DEFAULT_DRAWER_PUSH_DISTANCE;
+    return defaultDrawerPushDistance;
   }
 
   const distance = push === true ? parentDistance : push.distance ?? parentDistance;
   if (distance === undefined) {
-    return DEFAULT_DRAWER_PUSH_DISTANCE;
+    return defaultDrawerPushDistance;
   }
 
   const pixels = Number(distance);

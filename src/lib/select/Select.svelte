@@ -438,6 +438,8 @@
   let displayValues = $derived(selectionData.values.map(createDisplayValue));
   let selectionOptions = $derived(new Map(displayValues.map(item => [item.value, item])));
   let selected = $derived(selectedRaw === undefined ? undefined : selectionOptions.get(selectedRaw));
+  // Non-null lookup is safe here. The cache indexes the same drafts, including remote labels.
+  // Repeated keys intentionally use the last display option.
   let tags = $derived(selectedValues.map(item => selectionOptions.get(item)!));
   let responsiveTags = $derived(multiple && maxTagCount === 'responsive');
   let componentResponsive = $derived(Boolean(inputSlot) && multiple && responsiveTags);

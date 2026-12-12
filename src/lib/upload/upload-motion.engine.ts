@@ -35,10 +35,18 @@ export function getUploadMotionItems<T>(
 
   // In the Source plain object erroneously counts inherited names uid; Map preserves keyed invariant.
   const counts = new Map<string, number>();
-  for (const item of next) counts.set(item.key, (counts.get(item.key) ?? 0) + 1);
-  next = next.filter(item => counts.get(item.key)! < 2 || item.status !== 'remove');
   for (const item of next) {
-    if (counts.get(item.key)! > 1) item.status = 'keep';
+    const count = counts.get(item.key) ?? 0;
+    counts.set(item.key, count + 1);
+  }
+
+  next = next.filter(item => {
+    const count = counts.get(item.key) ?? 0;
+    return count < 2 || item.status !== 'remove';
+  });
+  for (const item of next) {
+    const count = counts.get(item.key) ?? 0;
+    if (count > 1) item.status = 'keep';
   }
 
   return next;

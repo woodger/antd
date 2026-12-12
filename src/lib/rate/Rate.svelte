@@ -159,7 +159,11 @@
       return index + 1;
     }
 
-    const element = (event.currentTarget as HTMLElement).closest('li')!;
+    const element = (event.currentTarget as HTMLElement).closest('li');
+    if (!element) {
+      return index + 1;
+    }
+
     const box = element.getBoundingClientRect();
     const document = element.ownerDocument;
     return getRatePointerValue(

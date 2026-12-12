@@ -284,6 +284,7 @@ function createMotionFrame(popup: HTMLElement) {
 
     const retained = new Set<string>();
     for (const transition of transitions) {
+      // Every transition in this last sample was assigned an origin in the stage loop above.
       const origin = origins.get(transition)!;
       const key = `${origin.id}:${transition.transitionProperty}`;
       retained.add(key);
@@ -334,6 +335,7 @@ function createMotionFrame(popup: HTMLElement) {
     }
     void proxy.offsetWidth;
     for (const name of transitionProperties) {
+      // The snapshot includes every transition property, even those with empty values.
       const value = declarations.get(name)!;
       if (value.value) {
         proxy.style.setProperty(name, value.value, value.priority);

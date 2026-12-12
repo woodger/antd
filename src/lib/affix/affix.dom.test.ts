@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { createAffixRuntime } from './affix.dom';
 import type { AffixPosition, AffixTarget } from './affix.types';
 
+// Exception to one class per file. These three DOM doubles form a single test fixture.
+// The view captures observers that deliver its own elements, so splitting the doubles
+// would introduce circular test dependencies into the packaged source directory.
 class TestElement extends EventTarget {
   rect = { top: 50, left: 10, width: 200.2, height: 40 };
   children: TestElement[] = [];

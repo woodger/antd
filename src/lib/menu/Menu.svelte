@@ -624,7 +624,9 @@
       if (!ancestor) return entry.key;
     }
 
-    return menuLevel(rootEntries).find(isEnabled)?.key ?? null;
+    const level = menuLevel(rootEntries);
+    const firstEnabled = level.find(isEnabled);
+    return firstEnabled?.key ?? null;
   }
 
   function focusDropdown(edge?: 'first' | 'last') {

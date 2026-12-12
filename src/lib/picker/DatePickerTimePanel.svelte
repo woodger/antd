@@ -260,8 +260,13 @@
     if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
       return;
     }
-    const column = cellRender ? (event.currentTarget as HTMLLIElement).parentElement!
-      : target.closest('ul')!;
+
+    const column = cellRender ? (event.currentTarget as HTMLLIElement).parentElement
+      : target.closest('ul');
+    if (!column) {
+      return;
+    }
+
     const buttons = [
       ...column.querySelectorAll<HTMLButtonElement>(cellRender
         ? 'button[data-picker-time-control]:not(:disabled)' : 'button:not(:disabled)')

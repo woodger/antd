@@ -99,8 +99,9 @@ export function buildTreeEntities<Data extends object = TreeDataNode>(
     });
   }
   const roots = walk(nodes);
-  // Entity index upstream - object: integer keys are circumvented before string.
-  const ordered = Object.keys(Object.fromEntries(entities)).map(key => entities.get(key)!);
+  // Match the upstream object index, where integer keys precede other strings.
+  const byKey = Object.fromEntries(entities);
+  const ordered = Object.values(byKey);
   return { entities, ordered, roots };
 }
 export type TreeIndex<Data extends object = TreeDataNode> =
