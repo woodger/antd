@@ -70,8 +70,12 @@ browsers without `@scope`.
 
 `classNames` and `styles` accept an object or a callback receiving
 `{ props }`. `props.theme` defaults to `light`, and
-`props.inlineCollapsed` accounts for LayoutSider. Menu has the
-following slots.
+`props.inlineCollapsed` accounts for LayoutSider. Both callbacks receive
+the same props object. In a standalone Menu, `mode` and `selectable` are
+own properties with value `undefined` when omitted. The list applies
+its default mode and selection behavior after these callbacks.
+
+Menu has the following slots.
 
 - `root` styles the root list. Semantic root classes and
   `rootClassName` also apply to popup surfaces.

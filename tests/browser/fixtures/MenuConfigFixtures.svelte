@@ -44,10 +44,10 @@
   // Captures semantic callback arguments without changing reactive state from $derived.
   function capture(name: string, props: MenuProps) {
     calls[name] = {
-      mode: props.mode ?? null,
+      mode: Object.hasOwn(props, 'mode') ? props.mode ?? null : undefined,
       theme: props.theme,
       inlineCollapsed: props.inlineCollapsed ?? null,
-      selectable: props.selectable ?? null,
+      selectable: Object.hasOwn(props, 'selectable') ? props.selectable ?? null : undefined,
       items: props.items === items,
       disabled: props.disabled ?? null
     };

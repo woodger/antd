@@ -17,6 +17,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Include omitted `mode` and `selectable` keys in the props passed to Menu
+  `classNames` and `styles` callbacks, matching Ant Design 6.6.8.
 - Report the requested Checkbox state after an external reset. Cancelling
   a Table filter draft no longer prevents the next click from selecting it.
 - Keep RangePicker's `disabledDate` context when a week selection closes
