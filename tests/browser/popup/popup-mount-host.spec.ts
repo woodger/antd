@@ -140,7 +140,7 @@ for (const { family, start, selection } of hydrationCases) {
       }
 
       // Edit the original field before hydration and track its identity across the move.
-      async function checkDraftAdoption() {
+      async function checkDraftAdoption(reference: Observation) {
         const original = await root.locator('#mount-source-form #mount-draft').elementHandle();
         try {
           await original.evaluate((field: HTMLInputElement) => { field.value = 'Before hydration'; });
@@ -150,8 +150,12 @@ for (const { family, start, selection } of hydrationCases) {
           const destination = root.locator('#mount-destination #mount-draft');
           await expect(destination).toHaveValue('Before hydration');
           expect(await destination.evaluate((field, previous) => field === previous, original)).toBe(true);
-          const expected = adopts ? { ...sample, ...retained,
-            mounts: [{ host: 'inline', form: 'mount-source-form' }] } : sample;
+          const expected = adopts ? {
+            ...reference,
+            ...retained,
+            mounts: [{ host: 'inline', form: 'mount-source-form' }]
+          } : reference;
+
           await expectLifecycle(page, expected);
         }
         finally {
@@ -159,7 +163,7 @@ for (const { family, start, selection } of hydrationCases) {
         }
       }
 
-      await checkDraftAdoption();
+      await checkDraftAdoption(sample);
     }
     finally {
       await server?.close();
