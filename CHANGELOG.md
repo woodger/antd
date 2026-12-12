@@ -7,6 +7,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.1.8]
+
 ### Added
 
 - Support `closable: null` and pass `role` and ARIA attributes to the Notification close button.
