@@ -517,6 +517,12 @@ during search. [Search measurements](../../../tests/reference/ant-design-option-
 Removing `searchValue` resumes local search with an empty query.
 When the handoff discards an edit, TreeSelect updates the keyboard target.
 In single mode it gives the selected node priority when search is empty.
+
+If the parent keeps `open=false` while the user types in a single field,
+the local query stays visible through blur. The first keystroke replaces
+the selected label and subsequent keystrokes edit the query. Opening the
+tree then targets the first enabled match. Closing the open tree clears
+the local query. Turning search off temporarily hides it without clearing it.
 [Query and popup ownership measurements](../../../tests/reference/ant-design-tree-select-search-release-reference.json)
 
 `tokenSeparators` accepts an array of delimiters or a function
@@ -535,9 +541,10 @@ its `beforeinput` leaves the next edit independent.
 clears search. A splitter function receives the empty string
 on mount and after closing. Initial `open=true` uses the same
 client search reset as React. SSR calls neither splitter nor
-callbacks. A closed single control retains its native selection
-label. An insertion into the closed editor starts with the entered text.
-A query retained by the owner returns on open. Raw React
+callbacks. After closing, the default single editor displays the
+selection label. A query retained by the owner returns on open.
+A replacement `components.input` receives the owner's query even
+when closed, with the placeholder hidden for nonempty text. Raw React
 keeps the query in a separate input beside the label. The
 reference records and tests that display separately.
 [Token API comparison](../../../tests/browser/tree-select/tree-select-token.spec.ts)

@@ -17,6 +17,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the local TreeSelect query visible when the parent keeps a single
+  picker closed. Typing hides the placeholder and replaces the selected
+  label only on the first keystroke.
 - Keep Cascader's filtered paths and keyboard selection when search is
   turned off during editing. Restore the placeholder or selected label
   while the query is hidden.

@@ -392,8 +392,11 @@
   let visible = $derived(rawOpen && !blocked);
   const hideMultipleQuery = $derived(isMultiple && !rawOpen && autoClear);
   let editorQuery = $derived(canSearch && !hideMultipleQuery ? search : '');
+  // A declined opening keeps the local draft. A closed controlled editor shows the selection.
+  const showSingleQuery = $derived(!isMultiple && canSearch && !blocked
+    && (visible || controlledSearch === undefined && search !== ''));
   let inputValue = $derived(
-    isMultiple || visible && canSearch ? editorQuery
+    isMultiple || showSingleQuery ? editorQuery
       : titleSnippet || Array.isArray(display[0]?.label) ? '' : text(display[0]?.label)
   );
   let mounted = $state(untrack(() => defaultOpen || open === true));
@@ -1142,7 +1145,7 @@
     const input = event.currentTarget;
     const text = input.value;
     // A canceled composition can leave the closed editor's selection label in the input.
-    const showsSelection = input === defaultEditor && !isMultiple && !visible
+    const showsSelection = input === defaultEditor && !isMultiple && !showSingleQuery
       && event.data === '' && text !== '' && text === inputValue;
     searchInput(showsSelection ? search : text, false);
     attributes.oncompositionend?.(event);
@@ -1150,7 +1153,7 @@
   function defaultBeforeInput(event: InputEvent & { currentTarget: EventTarget & HTMLInputElement; }) {
     const input = event.currentTarget;
     attributes.onbeforeinput?.call(input, event);
-    if (event.defaultPrevented || componentDestroyed || isMultiple || visible || !canSearch
+    if (event.defaultPrevented || componentDestroyed || isMultiple || showSingleQuery || !canSearch
       || !event.inputType?.startsWith('insert')) {
       return;
     }
@@ -1248,7 +1251,7 @@
     if (componentDestroyed || !input) {
       return;
     }
-    // A rejected opening leaves the displayed value empty even after the DOM received text.
+    // The accepted query can differ from the text the browser just inserted.
     if (decision.split || inputSlot || controlledSearch !== undefined || hideMultipleQuery) {
       restoreEditorValue(input);
     }
@@ -2218,7 +2221,7 @@
       {:else}{@render restItem()}{/if}
     {/if}
     {:else if renderInput && display[0]}<span style:visibility={canSearch && search ? 'hidden' : undefined}>{@render labelNode(display[0])}</span>
-    {:else if (!visible || !canSearch) && (titleSnippet || typeof display[0]?.label==='function' || Array.isArray(display[0]?.label)) && display[0]}<span class="single-snippet">{@render labelNode(display[0])}</span>{/if}
+    {:else if !showSingleQuery && (titleSnippet || typeof display[0]?.label==='function' || Array.isArray(display[0]?.label)) && display[0]}<span class="single-snippet">{@render labelNode(display[0])}</span>{/if}
     {#if renderInput}{#if isMultiple}<span data-ant-tree-choice-input-suffix
       class={componentResponsive ? `${prefix}-content-item ${prefix}-content-item-suffix` : undefined}
       style:order={componentResponsive ? (componentOverflow?.omittedStart ?? 1) - 1 : undefined}
