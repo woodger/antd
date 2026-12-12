@@ -1,8 +1,9 @@
 <script lang="ts">
   // Fixes the placement of slots and priority CSS on the public table and Pagination.
   import {
-    ConfigProvider, enUS, Table, type TableClassNameSlots, type TableColumn, type TableConfig,
-    type TablePaginationConfig, type TableProps, type TableSemanticSlots
+    ConfigProvider, enUS, Table, Pagination, TableFilter, type TableClassNameSlots,
+    type TableColumn, type TableConfig, type TablePaginationConfig, type TableProps,
+    type TableSemanticSlots
   } from '@woodger/antd';
 
   interface Row { key: number; name: string; amount: number; }
@@ -146,6 +147,7 @@
   <ConfigProvider componentSize="small" table={useProvider ? provider : undefined}
     locale={enUS} theme={{ token: { motion: false } }}>
     <Table
+      components={{ pagination: Pagination, filter: TableFilter }}
       {columns} {dataSource} {title} {footer} {expandable} pageSize={3}
       pagination={empty ? false : pagination}
       rowSelection={profileId === 'services' ? {} : false}

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    Table, TableColumn, TableColumnGroup, type TableChange, type TableColumnInput, type TableSorter
+    Table, TableFilter, TableColumn, TableColumnGroup, type TableChange, type TableColumnInput,
+    type TableSorter
   } from '@woodger/antd';
 
   type Mode = 'children' | 'explicit' | 'empty';
@@ -76,6 +77,7 @@
   <button type="button" onclick={() => { mode = 'children'; }}>Use declarations</button>
   <div data-testid="declarative-table">
     <Table
+      components={{ filter: TableFilter }}
       {columns}
       {dataSource}
       pagination={false}

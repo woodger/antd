@@ -4,12 +4,14 @@ import type {
   HTMLAttributes, HTMLInputAttributes, HTMLTableAttributes, HTMLTdAttributes, HTMLThAttributes
 } from 'svelte/elements';
 import type { AriaAttributes, AriaTextAttributes } from '../aria.types';
-import type { PaginationProps } from '../pagination/Pagination.svelte';
+import type Pagination from '../pagination/Pagination.svelte';
+import type TableFilter from './TableFilter.svelte';
+import type TableSelectionMenu from './TableSelectionMenu.svelte';
 import type { CheckboxChangeEvent, CheckboxProps, CheckboxValue } from '../checkbox/checkbox.types';
 import type { DropdownProps } from '../dropdown/dropdown.types';
 import type { SpinProps } from '../spin/spin.types';
 import type { GridBreakpoint } from '../grid/grid.types';
-import type { PaginationSlots } from '../pagination/pagination.types';
+import type { PaginationProps, PaginationSlots } from '../pagination/pagination.types';
 import type { RadioChangeEvent } from '../radio/radio.types';
 import type { TooltipProps } from '../tooltip/tooltip.types';
 import type { CSSStyle } from '../style/inline-style.types';
@@ -561,6 +563,12 @@ export interface TableBodyComponents {
 }
 
 export interface TableComponents<Row extends object> {
+  /** Enables page slicing and renders the configured top and bottom pagers. */
+  pagination?: typeof Pagination;
+  /** Renders the trigger and panel for columns with filter options or a custom dropdown. */
+  filter?: typeof TableFilter;
+  /** Renders the commands in rowSelection.selections beside the header checkbox. */
+  selectionMenu?: typeof TableSelectionMenu;
   table?: TableElement<'table'>;
   header?: TableHeaderComponents;
   /** Configures the elements of the body or gives scroll to a separate renderer. */
@@ -651,6 +659,7 @@ export interface TableProps<Row extends object> extends AriaAttributes, TableDat
   pageSize?: number;
   /** @defaultValue 10 */
   defaultPageSize?: number;
+  /** Configures components.pagination. Pass false to show all rows even with a pager supplied. */
   pagination?: false | TablePaginationConfig;
   /** @defaultValue false */
   rowSelection?: boolean | TableRowSelection<Row>;

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
   import {
-    ConfigProvider, enUS, Table, type TableChange, type TableColumn, type TableSorter,
-    type TableSorterTooltipProps
+    ConfigProvider, enUS, Table, Pagination, TableFilter, type TableChange, type TableColumn,
+    type TableSorter, type TableSorterTooltipProps
   } from '@woodger/antd';
   import source from '../../reference/ant-design-table-sort-owner-reference.json'
     with { type: 'json' };
@@ -105,7 +105,8 @@
 <section id="table-sort-owner-fixture" aria-label="Table sort owner fixture">
   <ConfigProvider {theme} locale={enUS}>
     {#if mounted}
-      <Table {columns} dataSource={rows} {pagination} {onChange} {showSorterTooltip}
+      <Table components={{ pagination: Pagination, filter: TableFilter }}
+        {columns} dataSource={rows} {pagination} {onChange} {showSorterTooltip}
         bind:sorter={() => sorter, acceptOrder} />
     {/if}
   </ConfigProvider>

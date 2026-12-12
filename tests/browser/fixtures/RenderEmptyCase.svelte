@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
     ConfigProvider, Select, TreeSelect, Cascader, CascaderPanel, Transfer,
-    Mentions, Table, AutoComplete, enUS
+    Mentions, Table, TableFilter, AutoComplete, enUS
   } from '@woodger/antd';
   import type {
     RenderEmptyComponent, RenderEmptyContent, RenderEmptyHandler, TableColumn
@@ -111,7 +111,8 @@
         notFoundContent={local} aria-label="Empty Mentions" />
       {:else if sample.component === 'Table'}<Table dataSource={[]} {columns} rowKey="id"
         pagination={false} empty={sample.local === 'snippet' ? localContent : undefined} />
-      {:else if sample.component === 'Table.filter'}<Table dataSource={rows}
+      {:else if sample.component === 'Table.filter'}<Table components={{ filter: TableFilter }}
+        dataSource={rows}
         columns={filterColumns} rowKey="id" mode="server" pagination={false} />
       {:else}<AutoComplete options={[]} defaultOpen notFoundContent={local}
         aria-label="Empty AutoComplete" />{/if}

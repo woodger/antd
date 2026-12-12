@@ -362,6 +362,27 @@ test('Table disables select-all when every row is disabled', async ({ page }) =>
   await expect(page.getByRole('status', { name: 'Table selection changes' })).toHaveText('[]');
 });
 
+test('Table retains its page and selected rows when its pager is detached', async ({ page }) => {
+  const table = page.getByRole('table', { name: 'Default people', exact: true });
+  const toggle = page.getByLabel('Attach default pager');
+  const pager = page.getByRole('navigation', { name: 'Default people pages' });
+  const names = table.locator('tbody tr > td:nth-child(2)');
+  const first = table.getByRole('checkbox', { name: 'Выбрать строку 1', exact: true });
+
+  await first.check();
+  await toggle.uncheck();
+
+  await expect(pager).toHaveCount(0);
+  await expect(names).toHaveCount(4);
+  await expect(first).toBeChecked();
+
+  await toggle.check();
+
+  await expect(pager.locator('[aria-current="page"]')).toHaveText('2');
+  await expect(names).toHaveText(['David', 'Boris']);
+  await expect(first).toBeChecked();
+});
+
 test('Table supports uncontrolled initial sorting, selection and paging', async ({ page }) => {
   const table = page.getByRole('table', { name: 'Default people', exact: true });
 

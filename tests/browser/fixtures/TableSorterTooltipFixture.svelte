@@ -1,7 +1,8 @@
 <script lang="ts">
   // Connects local and general prompt settings via public Table.
   import {
-    ConfigProvider, Table, enUS, type TableChange, type TableColumn, type TableSorterTooltipProps
+    ConfigProvider, Table, TableFilter, enUS, type TableChange, type TableColumn,
+    type TableSorterTooltipProps
   } from '@woodger/antd';
   import {
     sorterTooltipContentOptions, sorterTooltipContentProfiles
@@ -143,7 +144,8 @@
   + 'width:450px'}>
   <ConfigProvider {locale} prefixCls={customPrefix ? 'sample' : undefined}
     theme={{ token: { motion: false } }}>
-    <Table {columns} {dataSource} {loading} pagination={false} showSorterTooltip={tableTooltip}
+    <Table components={{ filter: TableFilter }}
+      {columns} {dataSource} {loading} pagination={false} showSorterTooltip={tableTooltip}
       prefixCls={customPrefix ? 'sample-grid' : undefined} onChange={recordSort} />
   </ConfigProvider>
   <div id="popup-owner" bind:this={popupOwner}></div>

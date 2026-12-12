@@ -163,14 +163,78 @@ const profiles = [
   },
   {
     name: 'Table',
-    app: `<script>import { Table } from '@woodger/antd';</script><Table />`,
+    app: `<script>import { Table } from '@woodger/antd';</script><Table columns={[{ key: 'id' }]} />`,
+    js: 450_000,
+    gzipJs: 140_000,
+    css: 115_000,
+    gzipCss: 16_000,
+    includedViews: ['Table'],
+    excludedViews: [
+      'DatePicker', 'Calendar', 'InputPassword', 'InputOTP', 'InputSearch',
+      'Pagination', 'TableFilter', 'TableSelectionMenu', 'Dropdown', 'Menu', 'Tree',
+      'Input', 'Button', 'Select'
+    ],
+    includedStyles: ['.ant-table-wrapper{'],
+    excludedStyles: [
+      '.ant-picker-panel', '.ant-input-password-icon', '.ant-select{', '.ant-input{', '.ant-btn{',
+      '.ant-pagination-item-active', '.ant-menu-css-var', '.ant-tree-css-var', '.ant-dropdown-css-var'
+    ]
+  },
+  {
+    name: 'Table with pagination',
+    app: `<script>import { Table, Pagination } from '@woodger/antd';</script>
+      <Table columns={[{ key: 'id' }]} components={{ pagination: Pagination }} />`,
+    js: 700_000,
+    gzipJs: 207_000,
+    css: 245_000,
+    gzipCss: 27_000,
+    includedViews: ['Table', 'Pagination', 'Select'],
+    excludedViews: ['TableFilter', 'TableSelectionMenu', 'Tree', 'Menu', 'Dropdown'],
+    includedStyles: ['.ant-table-wrapper{', '.ant-pagination-item-active', '.ant-select{'],
+    excludedStyles: ['.ant-tree-css-var', '.ant-dropdown-css-var']
+  },
+  {
+    name: 'Table with column filters',
+    app: `<script>import { Table, TableFilter } from '@woodger/antd';</script>
+      <Table columns={[{ key: 'id' }]} components={{ filter: TableFilter }} />`,
+    js: 875_000,
+    gzipJs: 230_000,
+    css: 320_000,
+    gzipCss: 36_000,
+    includedViews: ['Table', 'TableFilter', 'Tree', 'Menu', 'Dropdown', 'Input'],
+    excludedViews: ['TableSelectionMenu', 'Pagination', 'Select'],
+    includedStyles: ['.ant-table-wrapper{', '.ant-tree-css-var', '.ant-menu-css-var', '.ant-input{'],
+    excludedStyles: ['.ant-select{', '.ant-pagination-item-active']
+  },
+  {
+    name: 'Table with a selection menu',
+    app: `<script>import { Table, TableSelectionMenu } from '@woodger/antd';</script>
+      <Table columns={[{ key: 'id' }]} rowSelection={{ selections: true }}
+        components={{ selectionMenu: TableSelectionMenu }} />`,
+    js: 705_000,
+    gzipJs: 185_000,
+    css: 245_000,
+    gzipCss: 27_000,
+    includedViews: ['Table', 'TableSelectionMenu', 'Dropdown', 'Menu'],
+    excludedViews: ['Pagination', 'Select', 'TableFilter', 'Tree', 'Input'],
+    includedStyles: ['.ant-table-wrapper{', '.ant-dropdown-css-var', '.ant-menu-css-var'],
+    excludedStyles: ['.ant-select{', '.ant-pagination-item-active', '.ant-tree-css-var', '.ant-input{']
+  },
+  {
+    name: 'Table with all three controls',
+    app: `<script>
+      import { Table, Pagination, TableFilter, TableSelectionMenu } from '@woodger/antd';
+    </script>
+    <Table columns={[{ key: 'id' }]} components={{
+      pagination: Pagination, filter: TableFilter, selectionMenu: TableSelectionMenu
+    }} />`,
     js: 1_110_000,
     gzipJs: 295_000,
     css: 450_000,
     gzipCss: 46_000,
-    includedViews: ['Table'],
+    includedViews: ['Table', 'Pagination', 'TableFilter', 'TableSelectionMenu'],
     excludedViews: ['DatePicker', 'Calendar', 'InputPassword', 'InputOTP', 'InputSearch'],
-    includedStyles: ['.ant-table-wrapper{'],
+    includedStyles: ['.ant-table-wrapper{', '.ant-select{', '.ant-tree-css-var', '.ant-menu-css-var'],
     excludedStyles: ['.ant-picker-panel', '.ant-input-password-icon']
   }
 ];

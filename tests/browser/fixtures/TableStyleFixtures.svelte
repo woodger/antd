@@ -47,7 +47,8 @@
   </select>
   <ConfigProvider {theme} table={settings.tableConfig} pagination={settings.paginationConfig}>
     <section id="style-table">
-      <Table {columns} dataSource={records} {classNames} {title} {footer}
+      <Table components={{ pagination: Pagination }}
+        {columns} dataSource={records} {classNames} {title} {footer}
         bordered {pagination} style={styles.style} styles={tableStyles} />
     </section>
     <section id="style-pager">

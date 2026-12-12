@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ConfigProvider, Modal, Table, type TableColumn } from '@woodger/antd';
+  import {
+    ConfigProvider, Modal, Table, Pagination, TableFilter, type TableColumn
+  } from '@woodger/antd';
   import { createTableFilterControls, type FilterPerson } from './table-filter.model.svelte';
 
   const controls = createTableFilterControls();
@@ -87,6 +89,7 @@
   >
     <form onsubmit={controls.submit}>
       <Table
+        components={{ pagination: Pagination, filter: TableFilter }}
         dataSource={controls.rows}
         {columns}
         caption="Filtered people"
@@ -106,6 +109,7 @@
       />
     </form>
     <Modal bind:open={controls.modal} title="Filter modal"><Table
+      components={{ filter: TableFilter }}
       dataSource={controls.people}
       {columns}
       caption="Modal filtered people"
@@ -122,6 +126,7 @@
 
 <section id="default-filter-fixture" aria-label="Default filter fixture">
   <Table
+    components={{ filter: TableFilter }}
     dataSource={controls.people}
     columns={baseColumns}
     caption="Default filtered people"

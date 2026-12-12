@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, enUS, Table,
+    ConfigProvider, enUS, Table, Pagination, TableSelectionMenu,
     type TableColumn, type TableKey, type TableRowSelectMethod, type TableRowSelection
   } from '@woodger/antd';
   import reference from './ant-design-table-selection-reference.json' with { type: 'json' };
@@ -96,6 +96,7 @@
 <section id="table-selection-fixture" style="width:600px">
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
     <Table
+      components={{ pagination: Pagination, selectionMenu: TableSelectionMenu }}
       dataSource={data}
       {columns}
       {virtual}

@@ -1,7 +1,9 @@
 import { createRawSnippet } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
+import Pagination from '../pagination/Pagination.svelte';
 import Table from './Table.svelte';
+import TableFilter from './TableFilter.svelte';
 import type { TableColumn } from './table.types';
 
 interface RecordRow {
@@ -48,6 +50,7 @@ describe('Table server rendering', () => {
     const events: string[] = [];
     const { body } = render(Table<RecordRow>, {
       props: {
+        components: { pagination: Pagination },
         columns,
         dataSource,
         sorter: { columnKey: 'score', order: 'ascend' },
@@ -96,6 +99,7 @@ describe('Table server rendering', () => {
       Table<RecordRow>,
       {
         props: {
+          components: { pagination: Pagination },
           dataSource,
           columns: [{ key: 'name', title: 'Name', render: name }],
           current: 2,
@@ -110,7 +114,12 @@ describe('Table server rendering', () => {
   it('renders all records when pagination is disabled', () => {
     const { body } = render(
       Table<RecordRow>,
-      { props: { columns, dataSource, pageSize: 1, current: 99, pagination: false } }
+      {
+        props: {
+          components: { pagination: Pagination },
+          columns, dataSource, pageSize: 1, current: 99, pagination: false
+        }
+      }
     );
 
     expect(body).toContain('Anna');
@@ -171,6 +180,7 @@ describe('Table server rendering', () => {
     ];
     const { body } = render(Table<RecordRow>, {
       props: {
+        components: { pagination: Pagination, filter: TableFilter },
         dataSource,
         columns: filteredColumns,
         defaultFilters: { score: [20] },
@@ -195,6 +205,7 @@ describe('Table server rendering', () => {
     () => {
       const { body } = render(Table<RecordRow>, {
         props: {
+          components: { pagination: Pagination, filter: TableFilter },
           mode: 'server',
           total: 95,
           current: 4,
@@ -233,6 +244,7 @@ describe('Table server rendering', () => {
     () => {
       const { body } = render(Table<RecordRow>, {
         props: {
+          components: { pagination: Pagination },
           mode: 'server',
           total: 15,
           current: 4,
@@ -255,7 +267,12 @@ describe('Table server rendering', () => {
     () => {
       const { body } = render(
         Table<RecordRow>,
-        { props: { total: 95, current: 2, pageSize: 1, columns, dataSource } }
+        {
+          props: {
+            components: { pagination: Pagination },
+            total: 95, current: 2, pageSize: 1, columns, dataSource
+          }
+        }
       );
 
       expect(body).toContain('Boris');
@@ -308,6 +325,7 @@ describe('Table server rendering', () => {
       Table<RecordRow>,
       {
         props: {
+          components: { pagination: Pagination },
           columns,
           dataSource: [],
           mode: 'server',

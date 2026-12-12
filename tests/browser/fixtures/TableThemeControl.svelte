@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { Table, type TableColumn, type TableKey, type TableSorter } from '@woodger/antd';
+  import {
+    Table, TableFilter, type TableColumn, type TableKey, type TableSorter
+  } from '@woodger/antd';
 
   let { mode = 'default' }: { mode?: string; } = $props();
   let selected = $state<TableKey[]>([1]);
@@ -30,7 +32,8 @@
 <div id="table-theme-control" style={'width:640px;'
   + 'max-width:100%'}>
   <form aria-label="Table theme form">
-    <Table dataSource={rows} {columns} aria-label="Themed people" pagination={false}
+    <Table components={{ filter: TableFilter }}
+      dataSource={rows} {columns} aria-label="Themed people" pagination={false}
       size={mode === 'large' ? 'large' : mode === 'small' ? 'small' : 'medium'}
       bordered={mode === 'bordered' || mode === 'bordered-selection'}
       rowSelection={selection ? { fixed: mode === 'stateful' } : false}

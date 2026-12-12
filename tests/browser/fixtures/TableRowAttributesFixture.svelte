@@ -1,7 +1,7 @@
 <script lang="ts">
   // Compares the native attributes of strings and events with independent measurements of UMD.
   import {
-    ConfigProvider, enUS, Table, type TableColumn, type TableExpandable, type TableKey,
+    ConfigProvider, enUS, Table, Pagination, type TableColumn, type TableExpandable, type TableKey,
     type TableRef, type TableRowProps
   } from '@woodger/antd';
   import source from './ant-design-table-row-attributes-reference.json' with { type: 'json' };
@@ -155,7 +155,8 @@
   <ConfigProvider direction={profile.rtl ? 'rtl' : 'ltr'} locale={enUS}
     theme={{ cssVar: {}, token: { motion: false } }}
   >
-    <Table bind:this={table} {columns} dataSource={records} {showHeader} {expandable}
+    <Table components={{ pagination: Pagination }}
+      bind:this={table} {columns} dataSource={records} {showHeader} {expandable}
       onRow={enableHooks ? configureRow : undefined}
       onHeaderRow={enableHooks ? configureHeader : undefined}
       rowClassName="fixture-base" rowHoverable={false} size="small"

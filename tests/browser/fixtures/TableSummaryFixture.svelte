@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, enUS, Table, TableSummary, TableSummaryRow, TableSummaryCell, type TableColumn,
-    type TableRef, type TableScrollConfig, type TableSticky
+    ConfigProvider, enUS, Table, Pagination, TableFilter, TableSummary, TableSummaryRow,
+    TableSummaryCell, type TableColumn, type TableRef, type TableScrollConfig, type TableSticky
   } from '@woodger/antd';
   import reference from './ant-design-table-summary-reference.json' with { type: 'json' };
 
@@ -105,6 +105,7 @@
   <div class="summary-table">
     <ConfigProvider locale={enUS} {theme} direction={profile.rtl ? 'rtl' : 'ltr'}>
       <Table
+        components={{ pagination: Pagination, filter: TableFilter }}
         bind:this={table}
         dataSource={data}
         {columns}

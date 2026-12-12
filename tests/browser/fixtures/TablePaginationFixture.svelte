@@ -1,8 +1,8 @@
 <script module lang="ts">
   // Profiles reproduce public inputs React and separate contract bind:current/pageSize.
   import {
-    ConfigProvider, Table, enUS, type ComponentSize, type TableChange, type TableColumn,
-    type TablePaginationConfig, type TablePaginationPlacement, type TableProps
+    ConfigProvider, Table, Pagination, TableFilter, enUS, type ComponentSize, type TableChange,
+    type TableColumn, type TablePaginationConfig, type TablePaginationPlacement, type TableProps
   } from '@woodger/antd';
 
   interface Profile {
@@ -177,12 +177,13 @@
   <ConfigProvider direction={profile.direction} prefixCls={profile.sharedPrefix}
     componentSize={profile.providerSize} locale={enUS} theme={{ token: { motion: false } }}>
     {#if profile.native}
-      <Table {...tableProps} mode="server" total={rootTotal}
+      <Table components={{ pagination: Pagination, filter: TableFilter }}
+        {...tableProps} mode="server" total={rootTotal}
         bind:current={rootCurrent} bind:pageSize={rootPageSize} />
       <output aria-label="Bound owner">{rootCurrent} / {rootPageSize}</output>
       <button type="button" onclick={() => { rootTotal = 0; }}>Clear total</button>
     {:else}
-      <Table {...tableProps} />
+      <Table components={{ pagination: Pagination, filter: TableFilter }} {...tableProps} />
     {/if}
   </ConfigProvider>
   <output aria-label="Pagination events" id="pagination-events">{JSON.stringify(events)}</output>

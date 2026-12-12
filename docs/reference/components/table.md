@@ -2,7 +2,7 @@
 
 ```svelte
 <script lang="ts">
-  import { Table, type TableColumn, type TableKey, type TableSorter } from '@woodger/antd';
+  import { Pagination, Table, type TableColumn, type TableKey, type TableSorter } from '@woodger/antd';
 
   interface Person { id: number; name: string; score: number }
 
@@ -23,6 +23,7 @@
 {#snippet personName(person: Person)}<strong>{person.name}</strong>{/snippet}
 
 <Table
+  components={{ pagination: Pagination }}
   dataSource={people}
   {columns}
   rowKey="id"
@@ -78,7 +79,7 @@ and supports binding. A header click defaults to cycling through
 and the current page is retained. Equal records keep source order.
 [Sort directions and priorities](#sort-directions-and-priorities)
 
-The pager defaults to the bottom at the logical end. Pages start
+With `components.pagination`, the pager defaults to the bottom at the logical end. Pages start
 at 1 and the page size defaults to 10. `current` and `pageSize`
 support binding. `pagination={false}` shows all records.
 [Pagination settings](#pagination-settings)
@@ -120,6 +121,55 @@ A number or CSS string in `scroll.x` sets the table's minimum
 width. `scroll.x: true` uses automatic width with a minimum
 of 100% of the container. Horizontal scrolling stays inside the
 focusable region.
+
+## Optional controls
+
+Starting in 0.2.0, import the controls you use from `@woodger/antd` and pass them through
+`components`. This table offers a team filter, a pager and row selection commands.
+
+```svelte
+<script lang="ts">
+  import {
+    Pagination, Table, TableFilter, TableSelectionMenu, type TableColumn
+  } from '@woodger/antd';
+
+  interface Member { key: number; name: string; team: string }
+
+  const dataSource: Member[] = [
+    { key: 1, name: 'Anna', team: 'Design' },
+    { key: 2, name: 'Boris', team: 'Support' }
+  ];
+  const columns: TableColumn<Member>[] = [
+    { key: 'name', title: 'Name', dataIndex: 'name' },
+    {
+      key: 'team',
+      title: 'Team',
+      dataIndex: 'team',
+      filters: ['Design', 'Support'].map(team => ({ text: team, value: team })),
+      onFilter: (team, member) => member.team === team
+    }
+  ];
+  const controls = {
+    pagination: Pagination,
+    filter: TableFilter,
+    selectionMenu: TableSelectionMenu
+  };
+</script>
+
+<Table {columns} {dataSource} components={controls}
+  defaultPageSize={1} rowSelection={{ selections: true }} />
+```
+
+| Control | When omitted |
+| --- | --- |
+| `pagination: Pagination` | Table shows every matching row and ignores the nested `pagination` settings. |
+| `filter: TableFilter` | Column filter buttons and panels are absent. Predicates and supplied filter values still apply. |
+| `selectionMenu: TableSelectionMenu` | Row selection and the header checkbox still work. The extra commands in `rowSelection.selections` are absent. |
+
+Keep existing `pagination`, column filter and `rowSelection` settings for the controls
+you supply. The same object can also specify `table`, `header` and `body` overrides.
+To change controls reactively, update `components`. Detaching the pager keeps the
+table's page and selection for when the pager returns.
 
 ## Caption and DOM attributes
 
@@ -233,6 +283,8 @@ including its focus, draft, and selection when the empty description changes.
 
 ## Pagination settings
 
+Pass `components={{ pagination: Pagination }}` to enable client paging or server navigation.
+
 `pagination.placement` accepts `topStart`, `topCenter`, `topEnd`,
 `bottomStart`, `bottomCenter`, `bottomEnd`, and `none`. The top
 pager comes before `title` and the bottom pager after `footer`.
@@ -241,7 +293,7 @@ follow RTL. An empty array or `['none']` hides navigation while rows
 are still paginated. Zero total hides pagers.
 
 ```svelte
-<Table {dataSource} {columns}
+<Table {dataSource} {columns} components={{ pagination: Pagination }}
   pagination={{ placement: ['topStart', 'bottomEnd'], defaultPageSize: 20 }} />
 ```
 
@@ -320,6 +372,7 @@ or preservation is explicitly disabled, missing keys are dropped
 on the next action if record preservation is off. Root selection
 keeps keys from other server pages.
 
+With `components.selectionMenu` set to `TableSelectionMenu`,
 `selections: true` adds a menu to select all processed data, invert
 the current page, and clear available selections. An array can mix
 `Table.SELECTION_ALL`, `Table.SELECTION_INVERT`, `Table.SELECTION_NONE`,
@@ -1416,6 +1469,8 @@ Snippet and pass it as
 
 ## Column filters
 
+Pass `components={{ filter: TableFilter }}` for built-in or custom filter panels.
+
 In client mode, a column supplies `filters: [{ text, value }]`
 and an `onFilter(value, record)` predicate. String, number,
 and boolean values keep their types, including numeric `0`
@@ -1432,7 +1487,7 @@ keys to match filtered rows to source records.
 
 ```svelte
 <script lang="ts">
-  import { Table, type TableColumn, type TableFilters } from '@woodger/antd';
+  import { Table, TableFilter, type TableColumn, type TableFilters } from '@woodger/antd';
 
   interface Person { key: number; name: string; active: boolean }
 
@@ -1451,7 +1506,8 @@ keys to match filtered rows to source records.
   let filters = $state<TableFilters>({});
 </script>
 
-<Table dataSource={people} {columns} bind:filters caption="Members" />
+<Table dataSource={people} {columns} components={{ filter: TableFilter }}
+  bind:filters caption="Members" />
 ```
 
 Table `filters` maps each `column.key` to an array of selected
@@ -1571,7 +1627,7 @@ panel open. Its `onSelect` can pass new keys to `setSelectedKeys`.
 
 ```svelte
 <script lang="ts">
-  import { Table, type TableColumn, type TableFilterDropdownProps } from '@woodger/antd';
+  import { Table, TableFilter, type TableColumn, type TableFilterDropdownProps } from '@woodger/antd';
 
   type Row = { key: string; team: string };
   const dataSource: Row[] = [{ key: '1', team: 'core' }, { key: '2', team: 'ops' }];
@@ -1591,7 +1647,7 @@ panel open. Its `onSelect` can pass new keys to `setSelectedKeys`.
   <button type="button" onclick={() => filter.confirm()}>Apply</button>
 {/snippet}
 
-<Table {columns} {dataSource} pagination={false} />
+<Table {columns} {dataSource} components={{ filter: TableFilter }} />
 ```
 
 `confirm()` requests closing before applying the draft.
@@ -1802,7 +1858,7 @@ unmounting cancels the previous request.
 
 ```svelte
 <script lang="ts">
-  import { Table, type TableColumn } from '@woodger/antd';
+  import { Pagination, Table, type TableColumn } from '@woodger/antd';
 
   interface Member {
     id: number;
@@ -1866,6 +1922,7 @@ unmounting cancels the previous request.
 
 <Table
   mode="server"
+  components={{ pagination: Pagination }}
   rowKey="id"
   dataSource={rows}
   {columns}

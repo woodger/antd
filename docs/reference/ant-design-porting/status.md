@@ -6,7 +6,7 @@
 
 The reference is Ant Design 6.6.8, commit `984592267de88fbf9cdaecc96a56629e721c709d`.
 
-The catalog lists **73 families** and **132 public Svelte components**.
+The catalog lists **73 families** and **134 public Svelte components**.
 Public implementations cover **71** families. **2** remain unimplemented.
 **71** cover the reviewed v1 scope. **0** need a v1 audit and **0** have partial coverage.
 
@@ -66,7 +66,7 @@ Candidate indicates a catalog entry whose target scope has yet to be agreed.
 | [QRCode](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/qr-code) | data-display | target | QRCode, QRCodeRef (type) | Agreed v1 scope covered | Global prefixCls and React development warnings (partial) |
 | [Segmented](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/segmented) | data-display | target | Segmented | Agreed v1 scope covered | Existing native defaults in semantic callback props (partial) |
 | [Statistic](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/statistic) | data-display | target | Statistic, StatisticTimer, StatisticRef (type) | Agreed v1 scope covered | Native RTL direction and Skeleton wrappers (partial) |
-| [Table](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/table) | data-display | target | Table, TableColumn, TableColumnGroup, TableSummary, TableSummaryRow, TableSummaryCell, TableColumnProps (type) | Agreed v1 scope covered | Table component tokens, aliases and algorithms, and reactive theming (partial) |
+| [Table](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/table) | data-display | target | Table, TableFilter, TableSelectionMenu, TableColumn, TableColumnGroup, TableSummary, TableSummaryRow, TableSummaryCell, TableColumnProps (type) | Agreed v1 scope covered | Table component tokens, aliases and algorithms, and reactive theming (partial) |
 | [Tag](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/tag) | data-display | target | Tag, CheckableTag, CheckableTagGroup, TagType (type) | Agreed v1 scope covered | Preserved native controls, DOM, and snippet boundaries (partial) |
 | [Timeline](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/timeline) | data-display | target | Timeline, TimelineItemProps (type) | Agreed v1 scope covered |  |
 | [Tooltip](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d/components/tooltip) | data-display | target | Tooltip, TooltipUniqueProvider | Agreed v1 scope covered | Fresh cache for the internal container and the Svelte snippet boundary (partial) |

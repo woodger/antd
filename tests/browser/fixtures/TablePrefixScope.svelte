@@ -15,7 +15,9 @@
 </script>
 
 <script lang="ts">
-  import { Table, type TableColumn, type TableKey, type TableSorter } from '@woodger/antd';
+  import {
+    Table, Pagination, TableFilter, type TableColumn, type TableKey, type TableSorter
+  } from '@woodger/antd';
 
   let { sample, rootPrefix, local = true, fixed = false }: {
     sample: TablePrefixSample;
@@ -51,7 +53,8 @@
   style={'width:640px;'
     + 'padding:16px'}>
   <form aria-label="Table prefix form">
-    <Table prefixCls={local ? sample.local : undefined}
+    <Table components={{ pagination: Pagination, filter: TableFilter }}
+      prefixCls={local ? sample.local : undefined}
       dropdownPrefixCls={local ? sample.dropdown : undefined} class="fixture-table-prefix"
       dataSource={rows} {columns} aria-label="Prefix people"
       size={sample.paging ? 'large' : sample.size || 'medium'}

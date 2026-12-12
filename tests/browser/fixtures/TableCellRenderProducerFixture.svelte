@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConfigProvider, Table, enUS, type TableColumn } from '@woodger/antd';
+  import { ConfigProvider, Table, Pagination, enUS, type TableColumn } from '@woodger/antd';
   import { tableProducerRows, tableProducerWidth, type TableProducerRow } from '../table-cell-render-producer-driver';
 
   let { virtual = false }: { virtual?: boolean; } = $props();
@@ -47,7 +47,8 @@
 {#snippet draft()}<input aria-label="Score draft" size="6" />{/snippet}
 <section id="table-cell-render-producer" style:width={tableProducerWidth + 'px'}>
   <ConfigProvider locale={enUS} {theme}>
-    <Table dataSource={tableProducerRows} {columns} {expandable} {pagination} {virtual}
+    <Table components={{ pagination: Pagination }}
+      dataSource={tableProducerRows} {columns} {expandable} {pagination} {virtual}
       scroll={virtual ? { x: 560, y: 280 } : { x: 560 }} />
   </ConfigProvider>
   <button type="button" onclick={() => { labelSuffix = '/updated'; }}>Change cell format</button>

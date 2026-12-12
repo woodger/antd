@@ -2,7 +2,7 @@
   // Uses one renderer for native scrolling and running an external virtualizer.
   import { untrack } from 'svelte';
   import {
-    ConfigProvider, enUS, Table, TableSummary, TableSummaryRow, TableSummaryCell,
+    ConfigProvider, enUS, Table, Pagination, TableSummary, TableSummaryRow, TableSummaryCell,
     type TableBodyRenderInfo, type TableBodyScrollHandle, type TableChange, type TableColumn,
     type TableKey, type TableRef, type TableScrollConfig, type TableSummaryConfig
   } from '@woodger/antd';
@@ -33,7 +33,10 @@
   } : undefined;
   const scroll = { x: 660, y: profile.y, scrollToFirstRowOnChange: profile.keep ? false : undefined };
   let owner = $state<Owner>(profile.proxy ? 'proxy' : 'dom');
-  const components = $derived(owner === 'standard' ? undefined : { body: renderBody });
+  const components = $derived({
+    pagination: Pagination,
+    body: owner === 'standard' ? undefined : renderBody
+  });
   let table = $state<TableRef>();
   let nativeRoot = $state<HTMLDivElement>();
   let callbackCount = $state(0);

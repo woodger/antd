@@ -1,8 +1,8 @@
 <script lang="ts">
   import { untrack, type Snippet } from 'svelte';
   import {
-    ConfigProvider, Table, type RenderEmptyContent, type TableColumn, type TableColumnsType,
-    type TableKey, type TableRowSelection
+    ConfigProvider, Table, TableFilter, TableSelectionMenu, type RenderEmptyContent,
+    type TableColumn, type TableColumnsType, type TableKey, type TableRowSelection
   } from '@woodger/antd';
   import enUS from '@woodger/antd/locale/en_US';
   import source from './ant-design-table-heading-content-reference.json';
@@ -91,7 +91,8 @@
 
 <section id="table-heading-content-fixture">
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
-    <Table {columns} {dataSource} {caption} {rowSelection}
+    <Table components={{ filter: TableFilter, selectionMenu: TableSelectionMenu }}
+      {columns} {dataSource} {caption} {rowSelection}
       expandable={{ columnTitle: label(expandMark), expandedRowRender: details }}
       pagination={false} showSorterTooltip={false}
       locale={{

@@ -614,6 +614,8 @@ export { default as RadioGroup } from './radio/RadioGroup.svelte';
 export { default as Switch } from './switch/Switch.svelte';
 export { default as Pagination } from './pagination/Pagination.svelte';
 export { default as Table } from './table/table.component';
+export { default as TableFilter } from './table/TableFilter.svelte';
+export { default as TableSelectionMenu } from './table/TableSelectionMenu.svelte';
 export { default as TableColumn } from './table/table-column.component';
 export { default as TableColumnGroup } from './table/TableColumnGroup.svelte';
 export { default as TableSummary } from './table/TableSummary.svelte';

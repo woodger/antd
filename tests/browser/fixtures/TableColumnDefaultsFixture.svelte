@@ -1,8 +1,8 @@
 <script lang="ts">
   // Transmits one set of properties through a public column and captures table events.
   import {
-    ConfigProvider, enUS, Table, type TableChange, type TableColumn, type TableColumnDefaults,
-    type TableColumnsType
+    ConfigProvider, enUS, Table, TableFilter, type TableChange, type TableColumn,
+    type TableColumnDefaults, type TableColumnsType
   } from '@woodger/antd';
 
   interface Row {
@@ -156,7 +156,8 @@
 
 <section id="table-column-defaults-fixture" style="width:520px">
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
-    <Table columns={scenario.columns} {column} {dataSource} pagination={false}
+    <Table components={{ filter: TableFilter }}
+      columns={scenario.columns} {column} {dataSource} pagination={false}
       rowSelection={services ? { columnWidth: 32 } : false}
       expandable={services ? { columnWidth: 40, expandedRowRender: details } : undefined}
       onChange={noteChange} />

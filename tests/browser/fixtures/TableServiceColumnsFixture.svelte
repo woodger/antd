@@ -2,8 +2,9 @@
   // Repeats the inputs and action login of independent Ant Design profiles.
   import type { Snippet } from 'svelte';
   import {
-    ConfigProvider, enUS, Table, TableSummary, TableSummaryRow, TableSummaryCell, type TableColumn,
-    type TableColumnsType, type TableKey, type TableRef, type TableRowSelection
+    ConfigProvider, enUS, Table, TableSelectionMenu, TableSummary, TableSummaryRow,
+    TableSummaryCell, type TableColumn, type TableColumnsType, type TableKey, type TableRef,
+    type TableRowSelection
   } from '@woodger/antd';
   import source from './ant-design-table-service-columns-reference.json' with { type: 'json' };
 
@@ -134,7 +135,8 @@
   <ConfigProvider direction={profile.rtl ? 'rtl' : 'ltr'} locale={enUS}
     theme={{ cssVar: {}, token: { motion: false } }}
   >
-    <Table bind:this={table} {dataSource} {columns} {rowSelection} {showHeader}
+    <Table components={{ selectionMenu: TableSelectionMenu }}
+      bind:this={table} {dataSource} {columns} {rowSelection} {showHeader}
       size="small" pagination={false} rowHoverable={!layout}
       virtual={profile.virtual} scroll={profile.x
         ? { x: profile.x, y: profile.virtual ? 136 : undefined } : undefined}

@@ -57,10 +57,12 @@ these boundaries on the compiled package.
 | `Modal.confirm`, status methods and `destroyAll` | Static holder, confirmation actions and cleanup for independently mounted dialogs. |
 | Constants on Cascader, Empty, Table, TreeSelect and Upload | Selection strategies, image identifiers, column markers and upload flags. |
 
-Table's optional features also affect the initial bundle. Pagination uses Select. The filter
-panel uses Dropdown, Menu and Tree. These imports support server rendering and later changes
-to the columns and pagination props, even when a table starts empty. Removing a feature from
-the initial props does not remove its implementation from the compiled component.
+Table owns the rows, sort order, filters, page and selection. The caller supplies
+[optional controls](../reference/components/table.md#optional-controls) through `components`.
+Pagination brings in Select, TableFilter uses Dropdown, Menu and Tree, and TableSelectionMenu
+uses Dropdown and Menu. Only the chosen controls need runtime imports. They render
+synchronously during SSR and hydration. Removing a control at runtime preserves the table
+instance and does not remove that control's import from the application bundle.
 
 ## Implementation boundaries
 

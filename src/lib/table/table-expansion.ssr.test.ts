@@ -1,6 +1,7 @@
 import { createRawSnippet } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
+import Pagination from '../pagination/Pagination.svelte';
 import Table from './Table.svelte';
 import type { TableColumn, TableKey } from './table.types';
 
@@ -117,6 +118,7 @@ describe('Table expanded row rendering', () => {
     () => {
       const { body } = render(Table<Person>, {
         props: {
+          components: { pagination: Pagination },
           columns,
           dataSource: people,
           expandable: { expandedRowRender: details, expandedRowKeys: [0, 2] },
@@ -138,6 +140,7 @@ describe('Table expanded row rendering', () => {
     () => {
       const { body } = render(Table<Person>, {
         props: {
+          components: { pagination: Pagination },
           columns,
           dataSource: people,
           mode: 'server',

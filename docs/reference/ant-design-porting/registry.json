@@ -28626,7 +28626,9 @@
         {
           "upstream": "Table",
           "local": [
-            "Table"
+            "Table",
+            "TableFilter",
+            "TableSelectionMenu"
           ]
         },
         {
@@ -28724,6 +28726,9 @@
         "tests/browser/table/table-column-classes.spec.ts",
         "tests/browser/fixtures/ant-design-table-column-classes-reference.json",
         "src/lib/table/Table.svelte",
+        "src/lib/table/TableSelectionMenu.svelte",
+        "tests/package/table/table-composition.ssr.test.ts",
+        "tests/package/bundle/consumer.test.ts",
         "tests/browser/table/table-row-scope.spec.ts",
         "tests/browser/table-row-scope-metrics.ts",
         "tests/browser/fixtures/TableRowScopeFixtures.svelte",
@@ -28785,7 +28790,7 @@
             "tests/package/table/table-semantic.types.ts",
             "tests/package/table/table-semantic.ssr.test.ts"
           ],
-          "note": "Reviewed Ant Design 6.6.8 Table and @rc-component/table 1.11.1. V1 covers column declarations, sorting and filtering, selection, tree and expanded rows, pagination, fixed and virtual layouts, summaries, custom parts, imperative scrolling, and semantic styling. Svelte keeps the consolidated TableChange event, typed snippets, native row and cell attributes, and separate nativeElement binding. Row and cell callbacks take CSS text and CSS objects. Rendered elements receive serialized CSS text. Expanded state uses expandable. Component theme details remain tracked separately."
+          "note": "Reviewed Ant Design 6.6.8 Table and @rc-component/table 1.11.1. V1 covers column declarations, sorting and filtering, selection, tree and expanded rows, pagination, fixed and virtual layouts, summaries, custom parts, imperative scrolling, and semantic styling. Svelte uses components.pagination, components.filter and components.selectionMenu for optional controls. Without a pager, the table keeps all matching rows. Svelte keeps the consolidated TableChange event, typed snippets, native row and cell attributes, and separate nativeElement binding. Row and cell callbacks take CSS text and CSS objects. Rendered elements receive serialized CSS text. Expanded state uses expandable. Component theme details remain tracked separately."
         },
         {
           "id": "gap-1",

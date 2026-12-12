@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, enUS, Table, type TableChange, type TableColumn, type TableColumnTitleProps,
-    type TableFilterDropdownProps
+    ConfigProvider, enUS, Table, TableFilter, type TableChange, type TableColumn,
+    type TableColumnTitleProps, type TableFilterDropdownProps
   } from '@woodger/antd';
   import { headingProducerRows, type HeadingProducerRow } from '../table-heading-render-producer-driver';
 
@@ -88,7 +88,8 @@
 
 <section id="table-heading-render-producer">
   <ConfigProvider locale={enUS} {theme}>
-    <Table {columns} dataSource={headingProducerRows} onChange={record}
+    <Table components={{ filter: TableFilter }}
+      {columns} dataSource={headingProducerRows} onChange={record}
       pagination={false} showSorterTooltip={false} />
   </ConfigProvider>
   <output data-heading-producer-events>{JSON.stringify(events)}</output>

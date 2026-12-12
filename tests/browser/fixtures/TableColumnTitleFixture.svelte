@@ -1,8 +1,8 @@
 <script lang="ts">
   // Compares the headings of the leaves and groups with the benchmark on the public arguments snippet.
   import {
-    ConfigProvider, enUS, Table, type TableChange, type TableColumn, type TableColumnTitleProps,
-    type TableSorterTooltipProps
+    ConfigProvider, enUS, Table, TableFilter, type TableChange, type TableColumn,
+    type TableColumnTitleProps, type TableSorterTooltipProps
   } from '@woodger/antd';
 
   interface Row { key: number; score: number; rank: number; }
@@ -139,7 +139,8 @@
 
 <section id="table-column-title-fixture" style="width:680px">
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
-    <Table {columns} column={defaults} dataSource={records} pagination={false} showSorterTooltip={tooltip}
+    <Table components={{ filter: TableFilter }}
+      {columns} column={defaults} dataSource={records} pagination={false} showSorterTooltip={tooltip}
       onChange={noteChange} />
   </ConfigProvider>
   <button type="button" onclick={() => { owner = true; }}>Owner update</button>

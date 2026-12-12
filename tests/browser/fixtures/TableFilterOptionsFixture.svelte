@@ -1,8 +1,8 @@
 <script lang="ts">
   // Drives out reference menus and wood through the public Table, including Server Render.
   import {
-    ConfigProvider, enUS, Table, type TableChange, type TableColumn, type TableFilterOption,
-    type TableFilterValue
+    ConfigProvider, enUS, Table, TableFilter, type TableChange, type TableColumn,
+    type TableFilterOption, type TableFilterValue
   } from '@woodger/antd';
 
   interface Row { key: number; name: string; value: TableFilterValue; group: string; }
@@ -95,7 +95,8 @@
 <section id="table-filter-options-fixture" style="width:520px">
   <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
     <form onsubmit={submit}>
-      <Table {columns} {dataSource} pagination={false} onChange={noteChange} />
+      <Table components={{ filter: TableFilter }}
+        {columns} {dataSource} pagination={false} onChange={noteChange} />
       <button type="submit">Submit outer form</button>
     </form>
   </ConfigProvider>

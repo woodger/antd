@@ -1,7 +1,7 @@
 <script lang="ts">
   // Performs the same actions as Source profiles, through public methods and events Table.
   import {
-    ConfigProvider, enUS, Table,
+    ConfigProvider, enUS, Table, Pagination,
     type TableColumn, type TableExpandable, type TableKey, type TableRef,
     type TableScrollConfig
   } from '@woodger/antd';
@@ -87,7 +87,8 @@
       Table: { selectionColumnWidth: 40 }
     } }}
   >
-    <Table bind:this={table} bind:nativeElement={root} {columns} {dataSource} {expandable} {virtual}
+    <Table components={{ pagination: Pagination }}
+      bind:this={table} bind:nativeElement={root} {columns} {dataSource} {expandable} {virtual}
       size="small" showHeader={!profile.headerless} caption={captioned ? 'Virtual table' : undefined}
       scroll={profile.y === undefined ? undefined : {
         x: profile.x, y: profile.y, scrollToFirstRowOnChange: profile.keepScroll ? false : undefined

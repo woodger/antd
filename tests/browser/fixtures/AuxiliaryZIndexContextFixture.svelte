@@ -2,7 +2,7 @@
   import { untrack, type Snippet } from 'svelte';
   import {
     ColorPicker, ConfigProvider, Drawer, Dropdown, FloatButton, FloatButtonBackTop,
-    FloatButtonGroup, Image, ImagePreviewGroup, Modal, Table, Tooltip, Tour,
+    FloatButtonGroup, Image, ImagePreviewGroup, Modal, Table, TableFilter, Tooltip, Tour,
     type TableColumn, type ThemeConfig
   } from '@woodger/antd';
   import source from './ant-design-auxiliary-z-index-context-reference.json';
@@ -113,8 +113,10 @@
     preview={{ open: true, focusTrap: false, zIndex: profile.child, actionsRender: imageActions }} />
   <ImagePreviewGroup items={[asset]} classNames={{ popup: { root: 'zi-image-group' } }}
     preview={{ open: true, focusTrap: false, zIndex: profile.child }} />
-  <Table dataSource={tableData} columns={[customColumn]} pagination={false} />
-  <Table rootClassName="zi-table-default" dataSource={tableData} columns={[defaultColumn]}
+  <Table components={{ filter: TableFilter }}
+    dataSource={tableData} columns={[customColumn]} pagination={false} />
+  <Table components={{ filter: TableFilter }}
+    rootClassName="zi-table-default" dataSource={tableData} columns={[defaultColumn]}
     pagination={false} />
 {/snippet}
 

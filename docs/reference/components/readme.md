@@ -26,6 +26,9 @@ In 0.2.0, replace each dotted component name in markup and in TypeScript with
 the named import in the second column. Remove the parent import if you no longer
 use it. Props, bindings and snippets stay on the same component.
 
+For Table, also [supply the controls](table.md#optional-controls) your application uses.
+Without `components.pagination`, Table displays all matching rows.
+
 ```svelte
 <script lang="ts">
   import { Input, InputPassword } from '@woodger/antd';

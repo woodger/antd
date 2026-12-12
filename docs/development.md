@@ -55,7 +55,9 @@ across all chunks, both before and after gzip compression.
 | Input or Button alone | Shared styles and the requested control without a provider |
 | README quick start | Button, Input and Select without other Input variants or responsive Grid styles |
 | Grid form with InputPassword | Responsive column rules and password styles without InputSearch |
-| DatePicker or Table alone | Editor and table styles stay in their respective applications |
+| DatePicker alone | Single editor without the range editor or standalone time picker |
+| Table alone | No pager, filter panel, selection menu or their dependencies |
+| Table with each optional control and all three together | Only the selected controls and their dependencies |
 | Explicit `@woodger/antd/styles.css` import | The complete stylesheet, even without any components |
 
 ```sh

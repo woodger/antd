@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { Button, ConfigProvider, Table, type TableColumn } from '@woodger/antd';
+  import {
+    Button, ConfigProvider, Table, Pagination, TableFilter, type TableColumn
+  } from '@woodger/antd';
   import { createExpansionControls, type ExpandedPerson } from './expandable-table.model.svelte';
 
   const controls = createExpansionControls();
@@ -68,6 +70,7 @@
   <ConfigProvider theme={{ mode: controls.dark ? 'dark' : 'light', compact: controls.compact }}>
     <form onsubmit={controls.submit}>
       <Table
+        components={{ pagination: Pagination, filter: TableFilter }}
         dataSource={controls.rows}
         {columns}
         caption="Expandable people"
@@ -125,6 +128,7 @@
 
 <section id="default-expandable-fixture" aria-label="Default expandable fixture">
   <Table
+    components={{ filter: TableFilter }}
     dataSource={controls.defaults}
     {columns}
     caption="Initial expansion"

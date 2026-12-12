@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    ConfigProvider, Table, enUS, type TableColumn, type TableKey, type ThemeConfig
+    ConfigProvider, Table, Pagination, TableFilter, enUS, type TableColumn, type TableKey,
+    type ThemeConfig
   } from '@woodger/antd';
   import { resolveTableRowTheme, type TableRowSample } from './table-row-presets';
 
@@ -51,7 +52,7 @@
   <div id="table-row-control" style={'width:640px;'
     + 'max-width:100%'}>
     <form aria-label="Table row form">
-      <Table columns={columns}
+      <Table components={{ pagination: Pagination, filter: TableFilter }} columns={columns}
         dataSource={classes && classMode === 'empty' ? [] : classes && classMode === 'zero'
           ? [{ key: 0, name: 'Zero', score: 0 }] : classes ? rows : rows.slice(0, 2)}
         aria-label="Row people" size="medium"
