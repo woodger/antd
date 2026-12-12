@@ -261,7 +261,7 @@ export interface CascaderRow<OptionType extends CascaderOptionData = CascaderOpt
   option: OptionType;
   disabled: boolean;
   leaf: boolean;
-  /** Present when a search producer ran, including when it returned undefined. */
+  /** A plain path or a producer result, including an explicitly empty result. */
   searchLabel?: RenderEmptyContent;
 }
 
@@ -270,13 +270,14 @@ export function searchCascader<OptionType extends CascaderOptionData>(
   search: string,
   options: readonly OptionType[],
   fields: Required<CascaderFieldNames>,
-  config: CascaderSearchConfig<OptionType>,
+  showSearch: false | CascaderSearchConfig<OptionType>,
   includeParents: boolean,
   prefixCls = 'ant-cascader'
 ): CascaderRow<OptionType>[] {
   if (!search) {
     return [];
   }
+  const config: CascaderSearchConfig<OptionType> = showSearch || {};
   const limit = config.limit ?? 50;
   const renderer = config.render;
   const producer = typeof renderer === 'object' ? renderer : undefined;
@@ -317,7 +318,12 @@ export function searchCascader<OptionType extends CascaderOptionData>(
           disabled,
           leaf: option.isLeaf ?? true
         };
-        if (producer) {
+        if (!showSearch) {
+          // Without Ant Design's highlighter, rc-cascader joins the raw path labels.
+          const labels = pathOptions.map(node => node[fields.label]);
+          row.searchLabel = renderContentSearchText(labels, { separator: ' / ' });
+        }
+        else if (producer) {
           row.searchLabel = searchLabel;
         }
         rows.push(row);

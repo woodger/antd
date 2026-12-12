@@ -323,14 +323,16 @@
   );
   let canSearch = $derived(!panel && Boolean(showSearch));
   let internalSearch = $state('');
-  let search = $derived(canSearch ? searchConfig.searchValue ?? internalSearch : '');
+  // A read-only editor hides the local query, but the menu still filters and navigates by it.
+  let search = $derived(panel ? '' : searchConfig.searchValue ?? internalSearch);
   let internalOpen = $state(untrack(() => defaultOpen));
   let rawOpen = $derived(open ?? internalOpen);
   let inputValue = $derived(canSearch
     && (!isMultiple || rawOpen || searchConfig.autoClearSearchValue === false) ? search : '');
+  const showsQuery = $derived(Boolean(inputValue));
   let hasSearchProducer = $derived(typeof searchConfig.render === 'object');
   let rows = $derived(searchCascader(
-    search, options, fields, searchConfig, changeOnSelect || isMultiple,
+    search, options, fields, canSearch && searchConfig, changeOnSelect || isMultiple,
     hasSearchProducer ? cascaderPrefix : undefined
   ));
   let emptyOptions = $derived(!(search ? rows : options).length);
@@ -648,8 +650,10 @@
     if (!panel && next) mounted = true;
     if (!panel && !nextMultiple && rawOpen !== previousRawOpen) {
       // Source runs the initial closed search pass before its client-only popup opens.
-      const resetTokens = tokenSeparators !== undefined && (previousRawOpen === undefined || !rawOpen);
-      if (resetTokens || !rawOpen && search) untrack(resetClosedSearch);
+      const initialOrClosed = previousRawOpen === undefined || !rawOpen;
+      if (initialOrClosed && (tokenSeparators !== undefined || search)) {
+        untrack(resetClosedSearch);
+      }
     }
     previousVisible = next;
     previousRawOpen = rawOpen;
@@ -1879,6 +1883,7 @@
     label={attributes['aria-label'] ?? (typeof placeholder === 'string' ? placeholder
       : config.locale.searchText)}
     classes={classes.popup} styles={css.popup}
+    emptyTitle={typeof notFoundContent === 'string' ? notFoundContent : undefined}
     {panel} {empty}
     onActivate={activate} onRowClick={clickRow}
     onClose={changeOnSelect ? () => requestOpen(false) : undefined}
@@ -1948,9 +1953,9 @@
       {#if prefix != null}<span class={[`prefix ${selectPrefix}-prefix`, classes.prefix]}
         style={css.prefix}><RenderContent value={prefix} /></span>{/if}
       <div bind:this={contentElement} data-ant-path-choice-content
-        data-ant-path-choice-content-has-search-value={Boolean(search) || undefined} class={[
+        data-ant-path-choice-content-has-search-value={showsQuery || undefined} class={[
         `${selectPrefix}-content`, hasSelectedLabel && `${selectPrefix}-content-has-value`,
-        search && `${selectPrefix}-content-has-search-value`, classes.content
+        showsQuery && `${selectPrefix}-content-has-search-value`, classes.content
       ]} style={css.content}>
         {#if isMultiple}
           {#each producerOmitted.pending as binding (binding)}
@@ -2031,15 +2036,15 @@
           {/if}
         {:else if display[0]}
           <span class={['selected-label', classes.item]} title={display[0].text}
-            style={search ? inlineStyleText(css.item, hiddenDuringSearch) : css.item}
-            hidden={Boolean(search)}>
+            style={showsQuery ? inlineStyleText(css.item, hiddenDuringSearch) : css.item}
+            hidden={showsQuery}>
             {@render displayLabel(display[0])}
           </span>
         {/if}
         {#if !display.length}
           <span class={[`placeholder ${selectPrefix}-placeholder`, classes.placeholder]}
-            style={search ? inlineStyleText(css.placeholder, hiddenDuringSearch) : css.placeholder}
-            hidden={Boolean(search)}><RenderContent value={placeholder} /></span>
+            style={showsQuery ? inlineStyleText(css.placeholder, hiddenDuringSearch) : css.placeholder}
+            hidden={showsQuery}><RenderContent value={placeholder} /></span>
         {/if}
         <div class={['overflow-item', cascaderTheme.className && isMultiple
           && `${selectPrefix}-content-item ${selectPrefix}-content-item-suffix`]}>

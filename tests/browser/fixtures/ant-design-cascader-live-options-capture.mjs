@@ -24,6 +24,8 @@ function mount({ settings, initial, updated, controlled }) {
   /** Retains the field and editor when the owner replaces the options. */
   function Fixture() {
     const [options, setOptions] = useState(initial);
+    const [enabled, setEnabled] = useState(true);
+    const trackSearch = settings.steps.includes('disable-search');
 
     /** Publishes the new tree before the current Enter reaches the popup. */
     function editorKey(event) {
@@ -34,7 +36,16 @@ function mount({ settings, initial, updated, controlled }) {
     }
 
     const field = h(Cascader, {
-      id: 'cascader-live-editor', options, value: controlled, defaultOpen: true, showSearch: true,
+      id: 'cascader-live-editor', options, value: controlled, defaultOpen: true,
+      defaultValue: settings.selectedSouth ? [1] : undefined,
+      displayRender: settings.selectedSouth
+        ? labels => h('span', { id: 'cascader-live-selection' }, labels.join(' / ')) : undefined,
+      placeholder: trackSearch ? h('strong', { id: 'cascader-live-prompt' }, 'Choose path') : undefined,
+      notFoundContent: trackSearch ? 'No matches' : undefined,
+      showSearch: !trackSearch || enabled && {
+        searchValue: settings.searchValue,
+        onSearch: text => record('search', text)
+      },
       style: { width: 260 }, multiple: settings.multiple, changeOnSelect: settings.changeOnSelect,
       components: settings.customInput ? { input: Replacement } : undefined,
       onInputKeyDown: editorKey,
@@ -45,6 +56,12 @@ function mount({ settings, initial, updated, controlled }) {
     return h(React.Fragment, null,
       h('button', { id: 'cascader-live-update', type: 'button', onClick: () => setOptions(updated) }, 'Update options'),
       h('button', { id: 'cascader-live-restore', type: 'button', onClick: () => setOptions(initial) }, 'Restore options'),
+      h('button', {
+        id: 'cascader-live-disable-search', type: 'button', onClick: () => setEnabled(false)
+      }, 'Disable search'),
+      h('button', {
+        id: 'cascader-live-enable-search', type: 'button', onClick: () => setEnabled(true)
+      }, 'Enable search'),
       h(ConfigProvider, {
         theme: { token: { motion: false } }, direction: settings.rtl ? 'rtl' : 'ltr'
       }, field));

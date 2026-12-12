@@ -102,6 +102,22 @@ source's string conversion, with each Snippet treated as an opaque element.
 Only scalar labels receive the default visual highlight. Supply a custom
 `filter` to search text from an authored Snippet.
 
+Turning off `showSearch` during a local search hides the text and restores
+the placeholder or selected label. The menu keeps filtering by the hidden
+query, using the default filter. It shows each matching path as plain
+text without highlighting. The full path supplies the row title unless
+the option defines its own. Arrow keys, Enter, and clicks still act on the matches.
+The clear button remains available. Turning search back on restores the
+text if the query is still present. Escape clears it in single mode.
+In multiple mode, reopening before blur restores the filter.
+
+If the owner supplies `showSearch.searchValue`, switching to `false`
+removes that value and shows the full tree. Supplying the query again
+restores its matches. On mount, a single Cascader with a nonempty controlled
+query calls `onSearch('')` even with `defaultOpen`. The owner can keep the
+query by leaving `searchValue` unchanged.
+[Live search and selection measurements](../../../tests/reference/ant-design-cascader-live-options-reference.json)
+
 `showSearch.render` accepts a Snippet or a descriptor with
 `render(query, path, prefixCls, fieldNames)`. The producer receives the
 original path and resolved field names, with `key` matching `value`.

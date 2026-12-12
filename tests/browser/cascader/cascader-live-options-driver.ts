@@ -1,11 +1,12 @@
-// Exercises live option updates and disabled presses through the same visible Cascader menu.
+// Exercises live option and search updates through the same Cascader editor and menu.
 import type { Page } from '@playwright/test';
 import type { CascaderOption } from '@woodger/antd';
 import { drainSelectSurface } from '../select-surface-driver.ts';
 
 type Update = 'child' | 'root-leaf' | 'root-removed' | 'disabled-parent' | 'label';
 type Step = 'ArrowDown' | 'ArrowLeft' | 'ArrowRight' | 'Enter' | 'update' | 'restore'
-  | 'press-disabled' | 'double-click-disabled' | `search:${string}`;
+  | 'press-disabled' | 'double-click-disabled' | `search:${string}`
+  | 'disable-search' | 'enable-search' | 'Escape' | 'blur' | 'focus' | 'clear' | 'click-result';
 
 export interface CascaderLiveCase {
   update?: Update;
@@ -14,6 +15,8 @@ export interface CascaderLiveCase {
   changeOnSelect?: boolean;
   updateOnEnter?: boolean;
   keepMissingValue?: boolean;
+  searchValue?: string;
+  selectedSouth?: boolean;
   customInput?: boolean;
   rtl?: boolean;
 }
@@ -21,6 +24,10 @@ export interface CascaderLiveCase {
 const path = ['ArrowDown', 'ArrowRight', 'ArrowRight'] as const;
 const updated = [...path, 'update'] as const;
 const confirm = [...updated, 'Enter'] as const;
+const hideSearch = ['search:Old', 'ArrowDown', 'disable-search'] as const;
+const confirmHidden = [...hideSearch, 'Enter', 'enable-search'] as const;
+const reopen = [...hideSearch, 'Escape', 'enable-search', 'ArrowDown', 'Enter'] as const;
+const release = ['ArrowDown', 'disable-search', 'Enter', 'enable-search', 'Enter'] as const;
 
 export const cascaderLiveCases = {
   'multiple-ancestor': { update: 'child', steps: confirm, multiple: true },
@@ -52,7 +59,27 @@ export const cascaderLiveCases = {
   'disabled-result-replacement-editor': {
     steps: ['search:Locked', 'press-disabled'], multiple: true, customInput: true
   },
-  'disabled-option-double-click': { steps: ['double-click-disabled'], changeOnSelect: true }
+  'disabled-option-double-click': { steps: ['double-click-disabled'], changeOnSelect: true },
+  'hide-search-single': { steps: confirmHidden },
+  'hide-search-multiple': { steps: confirmHidden, multiple: true },
+  'hide-search-selected': { steps: confirmHidden, selectedSouth: true },
+  'hide-search-navigate': { steps: ['search:Old', 'disable-search', 'ArrowDown', 'Enter'] },
+  'hide-search-click': { steps: ['search:Old', 'disable-search', 'click-result'] },
+  'hide-search-clear': { steps: [...hideSearch, 'clear', 'enable-search'] },
+  'hide-search-replacement': {
+    steps: [...hideSearch, 'enable-search', 'Enter'], customInput: true, rtl: true
+  },
+  'hide-search-updated': { steps: [...hideSearch, 'update', 'Enter'], update: 'label' },
+  'hide-search-removed': {
+    steps: [...hideSearch, 'update', 'Enter', 'restore', 'Enter'], update: 'child', multiple: true
+  },
+  'hide-search-escape': { steps: reopen },
+  'hide-search-escape-multiple': { steps: reopen, multiple: true },
+  'hide-search-blur': {
+    steps: [...hideSearch, 'blur', 'enable-search', 'focus', 'ArrowDown'], multiple: true
+  },
+  'hide-search-controlled': { steps: release, searchValue: 'Old' },
+  'hide-search-controlled-multiple': { steps: release, searchValue: 'Old', multiple: true }
 } as const satisfies Record<string, CascaderLiveCase>;
 
 export type CascaderLiveProfile = keyof typeof cascaderLiveCases;
@@ -79,8 +106,8 @@ export function makeCascaderOptions(update?: Update): CascaderOption[] {
 }
 
 /** Captures the highlighted path separately from the editor's accessible target. */
-function readCascaderLiveFocus(page: Page) {
-  return page.locator('#cascader-live-editor').evaluate((editor: HTMLInputElement) => {
+function readCascaderLiveFocus(page: Page, trackSearch: boolean) {
+  return page.locator('#cascader-live-editor').evaluate((editor: HTMLInputElement, track) => {
     const doc = editor.ownerDocument;
     const open = editor.getAttribute('aria-expanded') === 'true';
     const rows = open ? doc.querySelectorAll('.ant-cascader-menu-item-active .ant-cascader-menu-item-content') : [];
@@ -89,15 +116,36 @@ function readCascaderLiveFocus(page: Page) {
     const output = doc.getElementById('cascader-live-events');
     if (!output?.textContent) throw new Error('Missing the Cascader live option events');
 
+    // The editable text, prompt and selected label can change independently of the filtered rows.
+    const prompt = doc.getElementById('cascader-live-prompt');
+    const selected = doc.getElementById('cascader-live-selection');
+    const visibility = { visibilityProperty: true, opacityProperty: true };
+    const menu = track && open ? doc.querySelectorAll('.ant-cascader-menu-item') : [];
     return {
       open,
       query: editor.value,
+      ...(track && {
+        readOnly: editor.readOnly,
+        placeholder: Boolean(prompt?.checkVisibility(visibility)),
+        selection: selected?.checkVisibility(visibility) ? selected.textContent : null,
+        clear: Boolean(doc.querySelector('.ant-select-clear')),
+        highlights: Array.from(
+          open ? doc.querySelectorAll('.ant-cascader-menu-item-keyword') : [],
+          item => item.textContent
+        ),
+        titles: Array.from(menu, item => {
+          const role = '[role=menuitemcheckbox]';
+          const target = item.matches(role) ? item : item.querySelector(role);
+          return target?.getAttribute('title') ?? null;
+        }),
+        options: Array.from(menu, item => item.textContent?.trim())
+      }),
       focus: doc.activeElement === editor ? 'editor' : doc.activeElement?.id || doc.activeElement?.localName,
       active: Array.from(rows, row => row.textContent?.trim()),
       aria: { present: activeId !== null, label: target?.textContent?.trim() ?? null },
       events: JSON.parse(output.textContent) as unknown[][]
     };
-  });
+  }, trackSearch);
 }
 
 /** Sends a physical press to the disabled option, including the native button when present. */
@@ -118,13 +166,27 @@ async function pressDisabledOption(page: Page, doubleClick: boolean) {
 /** Replays owner updates and physical keyboard or pointer actions on the open selector. */
 export async function observeCascaderLiveOptions(page: Page, settings: CascaderLiveCase) {
   const editor = page.locator('#cascader-live-editor');
+  const trackSearch = settings.steps.includes('disable-search');
   await editor.focus();
   await drainSelectSurface(page);
-  const frames = [{ step: 'ready', ...await readCascaderLiveFocus(page) }];
+  const frames = [{ step: 'ready', ...await readCascaderLiveFocus(page, trackSearch) }];
 
   for (const step of settings.steps) {
-    if (step === 'update' || step === 'restore') {
+    if (step === 'update' || step === 'restore'
+      || step === 'disable-search' || step === 'enable-search') {
       await page.locator(`#cascader-live-${step}`).dispatchEvent('click');
+    }
+    else if (step === 'clear') {
+      await page.locator('.ant-select-clear').click();
+    }
+    else if (step === 'click-result') {
+      await page.locator('.ant-cascader-menu-item-content').filter({ hasText: 'Old' }).click();
+    }
+    else if (step === 'blur') {
+      await editor.blur();
+    }
+    else if (step === 'focus') {
+      await editor.focus();
     }
     else if (step.startsWith('search:')) {
       await editor.fill(step.slice('search:'.length));
@@ -137,7 +199,7 @@ export async function observeCascaderLiveOptions(page: Page, settings: CascaderL
     }
 
     await drainSelectSurface(page);
-    frames.push({ step, ...await readCascaderLiveFocus(page) });
+    frames.push({ step, ...await readCascaderLiveFocus(page, trackSearch) });
   }
   return frames;
 }

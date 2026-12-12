@@ -8456,18 +8456,21 @@
         },
         {
           "id": "live-option-path",
-          "title": "Keyboard confirmation and active descendants after option updates",
+          "title": "Selection and active descendants after option and search updates",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/cascader/cascader.engine.ts",
             "src/lib/cascader/CascaderCore.svelte",
+            "src/lib/cascader/CascaderColumns.svelte",
             "tests/browser/fixtures/ant-design-cascader-live-options-capture.mjs",
+            "tests/browser/fixtures/CascaderLiveOptionsFixture.svelte",
+            "tests/browser/cascader/cascader-live-options-driver.ts",
             "tests/browser/cascader/cascader-live-options.spec.ts",
             "tests/reference/ant-design-cascader-live-options-reference.json",
             "docs/reference/components/cascader.md"
           ],
-          "note": "Thirteen repeated React 6.6.8 scenarios use the deepest live option on the active path for navigation and confirmation. They cover removing a child or whole path, restoring a child, replacing options inside Enter, selectable and disabled ancestors, a controlled missing value, and updates to flat search results. Measures include numeric zero, multiple mode, RTL, and a replacement editor. Svelte points aria-activedescendant at the deepest highlighted option when it exists. Restoring the child's key before further navigation returns the target to that child."
+          "note": "Thirteen repeated React 6.6.8 scenarios use the deepest live option on the active path for navigation and confirmation. They cover removing a child or whole path, restoring a child, replacing options inside Enter, selectable and disabled ancestors, a controlled missing value, and updates to flat search results. Measures include numeric zero, multiple mode, RTL, and a replacement editor. Svelte points aria-activedescendant at the deepest highlighted option when it exists. Restoring the child's key before further navigation returns the target to that child. Fourteen additional profiles (89 observations per capture) cover turning search off and on. Local queries keep filtering the menu while hidden. Removing a controlled query restores the unfiltered tree. The captures compare placeholder and label visibility, result highlights and titles, the clear button, keyboard and pointer selection, Escape, blur, option replacement, and the initial empty search callback in single mode."
         },
         {
           "id": "disabled-popup-option-press",

@@ -17,6 +17,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep Cascader's filtered paths and keyboard selection when search is
+  turned off during editing. Restore the placeholder or selected label
+  while the query is hidden.
+- Report the initial empty search to single Cascader owners that supply
+  a nonempty query and open the popup on mount.
 - Restore the Select placeholder when search is turned off during editing.
   Turning it back on shows the local query again.
 - Keep the filtered Select options through single selection. If the parent
