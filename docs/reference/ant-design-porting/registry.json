@@ -4678,9 +4678,12 @@
             "tests/browser/menu/menu-theme.spec.ts",
             "tests/browser/fixtures/MenuThemeFixtures.svelte",
             "tests/browser/fixtures/ant-design-menu-metrics.json",
+            "tests/browser/fixtures/ant-design-menu-icon-width-capture.mjs",
+            "tests/reference/ant-design-menu-icon-width.json",
+            "tests/browser/menu/menu-icon-width.ts",
             "docs/reference/theme-context.md"
           ],
-          "note": "56 текущих defaults; deprecated mapping удалён, финальные overrides и явно заданные нули сохраняют приоритет. Размеры/отступы/active bar, шрифты и light/dark палитра, component algorithms, custom CSS prefix, hash, zero/undefined и CSS lengths. Scoped declarations и computed metrics для 17 настроек: inline/vertical/horizontal/collapsed, пункты/иконки/заголовки/стрелки, вложенные списки, группы/разделители и light/dark popup. Внутренние CSS roots наследуют Menu variables вместо vendor defaults; popup получает собственный scope и paddingXS как промежуток до заголовка. SSR и смена темы сохраняют DOM/focus, selected/open keys, callbacks и controller left/top; plain root overrides достигают inline children, popup использует component tokens. Закрытые forceSubMenuRender popup остаются скрытыми в horizontal mode. Native-only темы сохранены; остальные advanced API остаются в работе."
+          "note": "56 текущих defaults; deprecated mapping удалён, финальные overrides и явно заданные нули сохраняют приоритет. Размеры/отступы/active bar, шрифты и light/dark палитра, component algorithms, custom CSS prefix, hash, zero/undefined и CSS lengths. Scoped declarations и computed metrics для 17 настроек: inline/vertical/horizontal/collapsed, пункты/иконки/заголовки/стрелки, вложенные списки, группы/разделители и light/dark popup. Внутренние CSS roots наследуют Menu variables вместо vendor defaults; popup получает собственный scope и paddingXS как промежуток до заголовка. SSR и смена темы сохраняют DOM/focus, selected/open keys, callbacks и controller left/top; plain root overrides достигают inline children, popup использует component tokens. Закрытые forceSubMenuRender popup остаются скрытыми в horizontal mode. Native-only темы сохранены; остальные advanced API остаются в работе. Two independent React 6.6.8 captures isolate the text icon advance in horizontal light and dark rows across all 17 presets. A separate CSS probe reproduces the archived widths and resolves the current star width without reading the test component."
         },
         {
           "id": "popup-container",

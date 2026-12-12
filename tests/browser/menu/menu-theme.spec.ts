@@ -1,5 +1,33 @@
+import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
+import { measureMenuIconWidth } from './menu-icon-width';
+import icons from '../../reference/ant-design-menu-icon-width.json' with { type: 'json' };
 import reference from '../fixtures/ant-design-menu-metrics.json' with { type: 'json' };
+
+const iconGeometry = new Map(Object.entries(icons.items));
+type MenuSample = (typeof reference.cases)[number];
+
+/** Only the two horizontal rows with a star depend on its intrinsic text width. */
+async function normalItemWidth(page: Page, sample: MenuSample) {
+  const geometry = iconGeometry.get(sample.name);
+  if (!geometry) {
+    throw new Error(`Missing Menu icon measurement for ${sample.name}`);
+  }
+
+  const icon = sample.metrics['horizontal-light-icon'];
+  const item = sample.metrics['horizontal-light-normal'];
+  const { width, archivedWidth } = await page.evaluate(measureMenuIconWidth, {
+    ...geometry,
+    fontFamily: icons.fontFamily,
+    fontWeight: item.fontWeight,
+    fontSize: icon.fontSize,
+    minWidth: icon.minWidth
+  });
+
+  expect(archivedWidth).toBe(item.width);
+  expect(archivedWidth).toBe(sample.metrics['horizontal-dark-normal'].width);
+  return width;
+}
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1400 });
@@ -9,6 +37,7 @@ test.beforeEach(async ({ page }) => {
 for (const sample of reference.cases) {
   test(`Menu matches Ant Design source metrics for ${sample.name}`, async ({ page }) => {
     await page.getByLabel('Menu token preset', { exact: true }).selectOption(sample.name);
+    const width = await normalItemWidth(page, sample);
     const selectors: Record<string, string> = {};
     for (const mode of ['inline', 'vertical', 'horizontal', 'collapsed']) {
       for (const appearance of ['light', 'dark']) {
@@ -55,10 +84,12 @@ for (const sample of reference.cases) {
           select.dispatchEvent(new Event('change', { bubbles: true }));
         });
       }
+      const hasStar = name === 'horizontal-light-normal' || name === 'horizontal-dark-normal';
+      const metrics = hasStar ? { ...expected, width } : expected;
       await expect.poll(() => page.locator(selectors[name]).evaluate((element, keys) => {
         const css = getComputedStyle(element);
         return Object.fromEntries(keys.map(key => [key, css[key as keyof CSSStyleDeclaration]]));
-      }, Object.keys(expected)), { message: `${sample.name}/${name}` }).toEqual(expected);
+      }, Object.keys(metrics)), { message: `${sample.name}/${name}` }).toEqual(metrics);
     }
   });
 }

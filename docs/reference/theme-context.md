@@ -336,6 +336,13 @@ light and dark palettes. A nested list inherits its menu's variables. A popup
 submenu has its own variables, including `borderRadiusLG` and `paddingXS` for
 spacing between the menu and its header.
 
+The horizontal Menu measurements separate the width of the text icon
+`★` from the label, gap, and padding. System fonts can give the star
+different widths. The browser test checks the archived width first,
+then uses the current font to measure the star independently of Menu.
+[React measurements](../../tests/reference/ant-design-menu-icon-width.json) ·
+[Capture script](../../tests/browser/fixtures/ant-design-menu-icon-width-capture.mjs)
+
 ### Tabs tokens
 
 Use `cardHeight`, `cardHeightSM`, `cardHeightLG`, and the corresponding padding
