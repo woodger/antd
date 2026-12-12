@@ -3,13 +3,14 @@ type CloseButtonAttributes<Options> = {
   [Name in keyof Options as Name extends CloseAttributeName ? Name : never]?: Options[Name];
 };
 
-/** Forwards the close button's own enumerable role, ARIA and data attributes. */
+/** Forwards the close button's role and ARIA attributes. Alert and Tour also accept data attributes. */
 export function pickCloseButtonAttributes<Options extends object>(
-  options: Options | null | undefined
+  options: Options | null | undefined,
+  scope: 'aria' | 'aria-data' = 'aria-data'
 ): CloseButtonAttributes<Options> {
   const entries: [string, unknown][] = Object.entries(options ?? {});
   const attributes = entries.filter(([name]) =>
-    name === 'role' || name.startsWith('aria-') || name.startsWith('data-')
+    name === 'role' || name.startsWith('aria-') || (scope === 'aria-data' && name.startsWith('data-'))
   );
 
   // The filter retains the original keys and values. Object.entries erases their types.

@@ -7,6 +7,10 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Added
+
+- Support `closable: null` and pass `role` and ARIA attributes to the Notification close button.
+
 ### Fixed
 
 - Update local Drawer and Modal clips when reused SVG shapes change, including

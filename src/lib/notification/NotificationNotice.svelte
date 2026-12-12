@@ -2,6 +2,7 @@
   // Renders one card and its exit transition. Progress subscribes to the queue clock, and focus is
   // restored before inert is set and before DOM removal.
   import { onDestroy, tick, untrack } from 'svelte';
+  import { pickCloseButtonAttributes } from '../close-button-attributes';
   import RenderContent from '../RenderContent.svelte';
   import CloseOutlined from '../icon/CloseOutlined.svelte';
   import FeedbackIcon from '../icon/FeedbackIcon.svelte';
@@ -79,6 +80,7 @@
   let ariaDescribedBy = $derived(notice['aria-describedby'] ?? notice.props?.['aria-describedby']
     ?? (hasDescription ? `${identity}-description` : undefined));
   let closeConfig = $derived(typeof notice.closable === 'object' ? notice.closable : undefined);
+  const closeAttributes = $derived(pickCloseButtonAttributes(closeConfig, 'aria'));
   let closeIcon = $derived(
     [closeConfig?.closeIcon, notice.closeIcon, holderCloseIcon, providerCloseIcon]
       .find(icon => icon !== undefined)
@@ -393,11 +395,10 @@
       ><RenderContent value={notice.actions} /></div>
     {/if}
     {#if closable}
-      <button type="button" data-ant-notification-notice-close
+      <button {...closeAttributes} type="button" data-ant-notification-notice-close
         class={[`${prefixCls}-notice-close`, slotClasses('close')]} style={slotStyle('close')}
         disabled={notice.closing || closeConfig?.disabled}
         aria-label={closeConfig?.['aria-label'] ?? config.locale.closeText}
-        aria-labelledby={closeConfig?.['aria-labelledby']} aria-describedby={closeConfig?.['aria-describedby']}
         onclick={handleClose}
       >{#if customCloseIcon}<span aria-hidden="true"><RenderContent value={closeIcon} /></span>
         {:else}<CloseOutlined class={`${prefixCls}-notice-close-icon`} />{/if}</button>

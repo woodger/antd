@@ -6,6 +6,7 @@
     type NotificationSemanticProps
   } from '@woodger/antd';
   import AppConsumer from './AppConsumer.svelte';
+  import { notificationCloseCases } from './notification-close-cases';
   import type { NotificationProbe } from './notification-api-probe';
 
   let { kind: scenario }: { kind: string; } = $props();
@@ -30,7 +31,7 @@
   };
   const provider = kind === 'semantics'
     ? { ...semantics('provider'), class: 'provider-extra', style: '--inline-provider:root' }
-    : kind === 'closable' ? { closeIcon: 'Provider' } : undefined;
+    : kind === 'closable' || kind === 'close-attributes' ? { closeIcon: 'Provider' } : undefined;
   const api = createNotification(options);
   let instance = api;
   const probe: NotificationProbe = {
@@ -101,6 +102,19 @@
         closable: { 'aria-label': 'Local close button', onClose: track('button-close') }
       });
     }
+    else if (kind === 'close-attributes') {
+      let index = 0;
+      probe.move = () => {
+        const { title, closable } = notificationCloseCases[index++];
+        api.open({
+          key: 'report',
+          title,
+          closable: closable && { ...closable, onClose: track('button:' + title) },
+          onClose: track('notice:' + title)
+        });
+      };
+      probe.move();
+    }
     else if (kind === 'placement') {
       api.info({ title: 'One', placement: 'topLeft', onClose: track('evicted') });
       api.info({ title: 'Two', placement: 'topRight' });
@@ -144,6 +158,7 @@
 {#snippet customIcon()}<b>Custom</b>{/snippet}
 {#snippet actions()}<button type="button" onclick={track('action')}>Action</button>{/snippet}
 
+{#if kind === 'close-attributes'}<div id="report"></div>{/if}
 <input aria-label="Outside editor" value="Retain selection">
 {#if kind === 'app'}
   <ConfigProvider theme={motionless} locale={enUS} getPopupContainer={readTarget}>
