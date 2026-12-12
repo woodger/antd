@@ -17,6 +17,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Recheck the draft page number on key release in simple Pagination
+  after the available page count shrinks. Confirming the current page
+  corrects the input without firing `onChange`.
 - Clear the unconfirmed quick jump when `hideOnSinglePage` hides Pagination.
   With a dotted `prefixCls`, clicking a page control now makes a single
   page change even when the quick-jump field contains a draft.

@@ -447,7 +447,10 @@
   }
 
   function handleSimpleKey(event: KeyboardEvent & { currentTarget: HTMLInputElement; }) {
-    const value = Number(readSimple(event.currentTarget));
+    // A smaller range can invalidate a draft even when the key leaves the current page unchanged.
+    simpleText = readSimple(event.currentTarget);
+    const value = Number(simpleText);
+
     if (event.key === 'Enter') {
       void changePage(value);
     }

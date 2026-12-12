@@ -61,8 +61,13 @@ commit the input. ArrowUp decreases the page, and ArrowDown increases
 it. `{ readOnly: true }` retains the counter without an input. With an
 empty collection, the simple counter is 1/0 as in the pinned version.
 Draft input survives external `total` and `pageSize` changes as long
-as the displayed current page is unchanged. Selecting a size resets
-the draft to the displayed page. `showQuickJumper=true` adds a numeric
+as the displayed current page is unchanged. If the draft exceeds the
+new page count, the next key release brings it back to the last page
+before handling the key. Moving the caret can therefore update the
+draft without navigating. Selecting a size resets the draft to the
+displayed page.
+
+`showQuickJumper=true` adds a numeric
 input. Enter and blur outside the paging controls navigate to the
 entered page. `{ goButton: true }` adds confirmation and disables
 navigation on blur. `goButton` also accepts text, snippets, and nested arrays.

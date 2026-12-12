@@ -20,13 +20,16 @@ function mountProbe(profile) {
 
   /** Owns callback revision and leaves the page and size to Pagination. */
   function Probe() {
-    const [single, setSingle] = React.useState(false);
+    const canReduce = profile.reducedTotal !== undefined || profile.reducedSize !== undefined;
+    const [reduced, setReduced] = React.useState(false);
     const [events, setEvents] = React.useState([]);
     const [revision, setRevision] = React.useState(0);
     return h('section', { id: 'pagination-local-state' },
       h(antd.ConfigProvider, { theme: { token: { motion: false } } },
         h(antd.Pagination, {
-          total: single ? 10 : profile.total, defaultCurrent: profile.defaultCurrent, showSizeChanger,
+          total: reduced ? profile.reducedTotal ?? profile.total : profile.total,
+          simple: profile.simple, defaultCurrent: profile.defaultCurrent, showSizeChanger,
+          ...(profile.reducedSize !== undefined && { pageSize: reduced ? profile.reducedSize : 10 }),
           prefixCls: profile.prefixCls, hideOnSinglePage: profile.hideOnSinglePage,
           showQuickJumper: profile.quick, ...(profile.ownUndefined ? { current: undefined, pageSize: undefined } : {}),
           className: `pager-revision-${revision}`,
@@ -39,11 +42,11 @@ function mountProbe(profile) {
             if (!profile.replaceOnSize) setRevision(value => value + 1);
           }
         })),
-      profile.hideOnSinglePage !== undefined && h('button', {
-        id: 'shrink-pager', onClick: () => setSingle(true)
+      canReduce && h('button', {
+        id: 'shrink-pager', onClick: () => setReduced(true)
       }, 'Shrink'),
-      profile.hideOnSinglePage !== undefined && h('button', {
-        id: 'restore-pager', onClick: () => setSingle(false)
+      canReduce && h('button', {
+        id: 'restore-pager', onClick: () => setReduced(false)
       }, 'Restore'),
       h('button', { id: 'leave-pager', type: 'button' }, 'Leave the pager'),
       h('output', { id: 'pagination-local-events' }, JSON.stringify(events)));
