@@ -35,6 +35,7 @@
     "browser": "158.0.8127.107",
     "repeat": 2
   },
+  "selection": "6|6,7,9,10|6,7,10|6,7",
   "sizes": ["3 / page","10 / page","20 / page","50 / page","100 / page"],
   "frames": [
     {"step":"initial","lists":[{"sibling":true,"rows":["Item 6","Item 7","Item 8"],"provider":true,"scope":"scope-small-1-36","spacing":"1px","changer":false,"draft":"1","focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1/12","classes":["slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]},{"sibling":true,"rows":["Item 0","Item 1","Item 2"],"provider":true,"scope":"scope-small-1-6","spacing":"1px","changer":false,"draft":"1","focused":false,"items":[{"title":"Earlier","classes":["slot-3"],"indent":"1px"},{"title":"1/2","classes":["slot-3"],"indent":"1px"},{"title":"Later","classes":["slot-3"],"indent":"1px"}]}]},

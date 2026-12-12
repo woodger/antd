@@ -25,6 +25,7 @@ function mount({ locale, rows, targets }) {
   /** External updates leave the current page and the focused editor mounted. */
   function Example() {
     const [dataSource, setRows] = React.useState(rows);
+    const [selection, setSelection] = React.useState([]);
     const [simple, setSimple] = React.useState(true);
     const [showSizeChanger, showSizes] = React.useState(false);
 
@@ -39,8 +40,10 @@ function mount({ locale, rows, targets }) {
       h('button', { id: 'sizes', onClick: () => showSizes(true) }, 'Sizes'),
       h(antd.Transfer, {
         dataSource, targetKeys: targets, render: row => row.title, showSearch: true,
+        onSelectChange: keys => setSelection(previous => [...previous, keys.join(',')]),
         pagination: { pageSize: 3, simple, showLessItems: true, showSizeChanger }
-      })
+      }),
+      h('output', { id: 'selection' }, selection.join('|'))
     );
   }
 
@@ -83,14 +86,14 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXE
 try {
   const observation = await capture(browser, scripts);
   assert.deepEqual(await capture(browser, scripts), observation);
-  const { frames, sizes } = observation;
+  const { frames, sizes, selection } = observation;
   const reference = {
     ...antDesignReactReference, viewport: pagerViewport, browser: browser.version(), repeat: 2
   };
   const header = JSON.stringify(reference, null, 2).replaceAll('\n', '\n  ');
   const options = JSON.stringify(sizes);
   const samples = frames.map(frame => `    ${JSON.stringify(frame)}`).join(',\n');
-  const json = `{\n  "reference": ${header},\n  "sizes": ${options},\n  "frames": [\n${samples}\n  ]\n}\n`;
+  const json = `{\n  "reference": ${header},\n  "selection": ${JSON.stringify(selection)},\n  "sizes": ${options},\n  "frames": [\n${samples}\n  ]\n}\n`;
   writeFileSync(output, json);
 }
 finally {

@@ -252,10 +252,19 @@
         {#each visibleRows as row (transferKey(row.item))}
           {@const key = transferKey(row.item)}
           {@const blocked = section.disabled || transferDisabled(row.item)}
+          <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (The native checkbox handles keyboard activation. Only the row padding needs a pointer handler.) -->
           <li class={[`${section.prefixCls}-list-content-item`, section.classNames.item,
               blocked && `${section.prefixCls}-list-content-item-disabled`,
               checked.has(key) && !blocked && `${section.prefixCls}-list-content-item-checked`]}
-            style={styles.item} title={row.renderedText}>
+            style={styles.item} title={row.renderedText}
+            onclick={event => {
+              // A child callback may have already unmounted the row before the click bubbles.
+              if (event.target !== event.currentTarget || blocked || section.showRemove) {
+                return;
+              }
+
+              section.onItemSelect(key, !checked.has(key), event, filtered);
+            }}>
             {#if section.showRemove}
               {@render itemContent(row)}
               <button type="button" class={`${section.prefixCls}-list-content-item-remove remove-button`}

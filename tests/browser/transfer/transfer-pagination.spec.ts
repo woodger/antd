@@ -20,8 +20,9 @@ test('Transfer preserves page drafts and resolves pager slots per list', async (
   await page.goto('/select-components-hydration.html');
   await page.addScriptTag(client);
 
-  const { frames, sizes } = await observeTransferPagination(page);
+  const { frames, sizes, selection } = await observeTransferPagination(page);
 
+  expect(selection).toBe(reference.selection);
   expect(frames).toEqual(reference.frames);
   expect(sizes).toEqual(reference.sizes);
 });

@@ -3,6 +3,7 @@
   import { pagerLocale, pagerRows, pagerTargets } from '../transfer/transfer-pagination-driver';
 
   let rows = $state.raw(pagerRows);
+  let selection = $state<string[]>([]);
   let simple = $state(true);
   let showSizeChanger = $state(false);
   const pagination: PaginationComponentConfig = {
@@ -23,5 +24,7 @@
   <button id="numbers" onclick={() => { simple = false; }}>Numbers</button>
   <button id="sizes" onclick={() => { showSizeChanger = true; }}>Sizes</button>
   <Transfer dataSource={rows} targetKeys={pagerTargets} render={row => row.title}
+    onSelectChange={keys => selection.push(keys.join(','))}
     showSearch pagination={{ pageSize: 3, simple, showLessItems: true, showSizeChanger }} />
+  <output id="selection">{selection.join('|')}</output>
 </ConfigProvider>

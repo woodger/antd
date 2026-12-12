@@ -277,6 +277,8 @@ test('Transfer oneWay removes enabled targets and hides the reverse action', asy
 
   await expect(move(page, false)).toHaveCount(0);
   await expect(target(page).getByRole('checkbox')).toHaveCount(0);
+  await rows(page, true).first().click({ position: { x: 2, y: 2 } });
+  await expect(events(page)).toBeEmpty();
   await expect(target(page).getByRole('button', { name: 'Удалить', exact: true }).nth(1))
     .toBeDisabled();
   await target(page).getByRole('button', { name: 'Удалить', exact: true }).first().click();

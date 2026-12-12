@@ -53,8 +53,9 @@ filtering during the same release.
 [React traces](../../../tests/reference/ant-design-transfer-owner-reference.json) ·
 [Browser tests](../../../tests/browser/transfer/transfer-owner.spec.ts)
 
-Native checkboxes support Tab and Space. The label toggles the whole
-row. Shift selects a range of enabled rows or clears it if it is
+Native checkboxes support Tab and Space. Clicking the label or the
+row padding toggles the row once. [Shift selection](../../../tests/browser/transfer/transfer-pagination.spec.ts)
+spans pages and skips disabled rows. It clears the range if it is
 already fully selected. Search resets the range anchor, and selected
 rows outside the results stay selected. The default filter uses
 case-sensitive `includes`. `showSearch` accepts `placeholder` and

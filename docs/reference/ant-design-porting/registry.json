@@ -20081,9 +20081,12 @@
             "src/lib/transfer/transfer.engine.test.ts",
             "src/lib/transfer/transfer.ssr.test.ts",
             "tests/package/transfer/transfer.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-transfer-pagination-capture.mjs",
+            "tests/reference/ant-design-transfer-pagination-reference.json",
+            "tests/browser/transfer/transfer-pagination.spec.ts",
             "tests/browser/transfer/transfer.spec.ts"
           ],
-          "note": "Локальное или controlled выделение с onSelectChange до onChange. Enabled-only ranges, reset anchor при поиске, скрытые выбранные строки сохраняются. Select all/current/invert и deselect работают с исходными порядком и disabled boundaries. Смена data чистит selection без callbacks; undefined освобождает controlled selection в пустое локальное состояние."
+          "note": "Row padding starts or extends a Shift range across pages, skipping disabled rows. Локальное или controlled выделение с onSelectChange до onChange. Enabled-only ranges, reset anchor при поиске, скрытые выбранные строки сохраняются. Select all/current/invert и deselect работают с исходными порядком и disabled boundaries. Смена data чистит selection без callbacks; undefined освобождает controlled selection в пустое локальное состояние."
         },
         {
           "id": "operation-callback-owner",
