@@ -7,7 +7,7 @@
 
   let {
     prefixCls,
-    placeholder,
+    placeholder = '',
     value,
     disabled,
     onChange,

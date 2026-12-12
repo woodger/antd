@@ -64,6 +64,10 @@ case-sensitive `includes`. `showSearch` accepts `placeholder` and
 `right`/target. `filterOption`, `footer`, and `children` receive the
 physical side, which swaps in RTL.
 
+With search enabled, both list bodies carry `ant-transfer-list-body-with-search`.
+A custom `prefixCls` replaces `ant-transfer`. Hiding search removes this
+class and the fields. Each list keeps filtering by its own query.
+
 `render` remains a callback returning text or `{ label, value }`.
 `label` supplies the row content. `value` supplies its `title` and
 search text. In place of JSX, the callback can return a Svelte Snippet
@@ -271,7 +275,8 @@ component.
   `prefixCls` and semantic slots. Full Transfer layout styles are scoped to the
   Transfer root, so a custom layout supplies its own container styles.
 - `Transfer.Search` takes `TransferSearchProps`. `prefixCls` adds a class to
-  the outer Input. `onChange` receives an `InputChangeEvent` on edits.
+  the outer Input. The placeholder defaults to an empty string.
+  `onChange` receives an `InputChangeEvent` on edits.
   Clearing calls `handleClear` and restores editor focus. Supply `value` to
   control the query, or omit it to let the search field manage the draft.
   `aria-label` can name the editor independently of its placeholder.

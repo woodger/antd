@@ -6,7 +6,8 @@ import { render } from 'svelte/server';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import TransferSectionRenderersRtl from '../../browser/fixtures/TransferSectionRenderersRtl.svelte';
 import {
-  readTransferSectionMarkup, transferSectionProfiles, transferSectionRecords, transferSectionSsrResults
+  readSearchLayout, searchLayoutProps, readTransferSectionMarkup,
+  transferSectionProfiles, transferSectionRecords, transferSectionSsrResults
 } from '../../browser/transfer/transfer-section-renderers-driver';
 import reference from '../../reference/ant-design-transfer-section-renderers-reference.json';
 
@@ -74,4 +75,12 @@ describe.each(transferSectionProfiles)('Transfer section renderers in %s', profi
     expect(calls).toEqual(sample.calls);
     expect(readTransferSectionMarkup(body)).toEqual(sample.markup);
   });
+});
+
+it('matches Transfer search modifiers, body slots and the standalone placeholder', () => {
+  const enabled = render(Transfer, { props: { ...searchLayoutProps, showSearch: true } });
+  const hidden = render(Transfer, { props: searchLayoutProps });
+  const standalone = render(Transfer.Search);
+
+  expect(readSearchLayout(enabled.body, hidden.body, standalone.body)).toEqual(reference.search);
 });

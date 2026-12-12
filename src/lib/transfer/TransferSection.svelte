@@ -221,7 +221,9 @@
     <span class={[`${section.prefixCls}-list-header-title`, section.classNames.title]}
       style={styles.title}><RenderContent value={section.titleText} /></span>
   </div>
-  <div class={[`${section.prefixCls}-list-body`, section.classNames.body]}
+  <div class={[`${section.prefixCls}-list-body`,
+      section.showSearch && `${section.prefixCls}-list-body-with-search`,
+      section.classNames.body]}
     style={styles.body}>
     {#if section.showSearch}
       <div class={`${section.prefixCls}-list-body-search-wrapper`}>

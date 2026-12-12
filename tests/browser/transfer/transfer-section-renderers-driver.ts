@@ -32,6 +32,29 @@ export const transferSectionSsrResults = [
 ];
 export type TransferSectionProfile = (typeof transferSectionProfiles)[number];
 
+export const searchLayoutProps = {
+  prefixCls: 'queue',
+  classNames: { source: { body: 'available' }, target: { body: 'chosen' } }
+};
+
+/** Keeps semantic body classes in DOM order and distinguishes absent and empty placeholders. */
+export function readSearchLayout(enabled: string, hidden: string, standalone: string) {
+  /** Ignores compiler scope classes on the two list bodies. */
+  function bodyClasses(markup: string) {
+    const classes = Array.from(markup.matchAll(/<div\b[^>]*\bclass="([^"]+)"/g),
+      match => match[1].split(/\s+/));
+
+    return classes.filter(tokens => tokens.includes('queue-list-body'))
+      .map(tokens => tokens.filter(token => !token.startsWith('svelte-')));
+  }
+
+  return {
+    enabled: bodyClasses(enabled),
+    hidden: bodyClasses(hidden),
+    placeholder: standalone.match(/<input\b[^>]*\bplaceholder="([^"]*)"/)?.[1] ?? null
+  };
+}
+
 /** Сравнивает классы и текст SSR после удаления маркеров клиентской гидратации. */
 export function readTransferSectionMarkup(markup: string) {
   const body = markup.replace(/<!--[\s\S]*?-->/g, '');

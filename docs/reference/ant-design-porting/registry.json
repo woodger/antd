@@ -20113,9 +20113,12 @@
             "src/lib/transfer/transfer.engine.test.ts",
             "src/lib/transfer/transfer.ssr.test.ts",
             "tests/package/transfer/transfer.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-transfer-section-renderers-capture.mjs",
+            "tests/reference/ant-design-transfer-section-renderers-reference.json",
+            "tests/package/transfer/transfer-section-renderers.ssr.test.ts",
             "tests/browser/transfer/transfer.spec.ts"
           ],
-          "note": "Default render возвращает null; текст поиска — первый string/number среди render result/title/key. Metadata label/value разделены. Render callback возвращает текст, metadata или snippet вместо JSX. ShowSearch defaultValue читается один раз для каждого списка; clear публикует один callback. FilterOption получает физическую direction, onSearch/onScroll логическую."
+          "note": "Searchable bodies include the prefixed list-body-with-search modifier before the body slot. Transfer.Search defaults to an empty placeholder. Default render возвращает null; текст поиска — первый string/number среди render result/title/key. Metadata label/value разделены. Render callback возвращает текст, metadata или snippet вместо JSX. ShowSearch defaultValue читается один раз для каждого списка; clear публикует один callback. FilterOption получает физическую direction, onSearch/onScroll логическую."
         },
         {
           "id": "one-way-pagination",

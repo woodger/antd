@@ -36,6 +36,7 @@
     "repeat": 2
   },
   "serverDiagnostics": [["error","Warning: [antd: Transfer] `pagination` not support customize render list."]],
+  "search": {"enabled":[["queue-list-body","queue-list-body-with-search","available"],["queue-list-body","queue-list-body-with-search","chosen"]],"hidden":[["queue-list-body","available"],["queue-list-body","chosen"]],"placeholder":""},
   "ssr": [
     {"profile":"rtl","mode":"undefined","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
     {"profile":"rtl","mode":"null","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},

@@ -4,7 +4,8 @@ import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';
 import {
-  observeTransferSectionRenderers, readTransferSectionMarkup, transferSectionFallbacks,
+  observeTransferSectionRenderers, readTransferSectionMarkup, readSearchLayout, searchLayoutProps,
+  transferSectionFallbacks,
   transferSectionModes, transferSectionProfiles, transferSectionRecords, transferSectionSsrResults,
   transferSectionViewport
 } from '../transfer/transfer-section-renderers-driver.ts';
@@ -76,7 +77,18 @@ function captureServer() {
 
     JSON.stringify(profiles.flatMap(profile => results.map(result => capture(profile, result))));
   `, context);
+  const search = runInContext(`
+    const layout = ${JSON.stringify(searchLayoutProps)};
+    const staticMarkup = ReactDOMServer.renderToStaticMarkup;
+    [
+      staticMarkup(h(antd.Transfer, { ...layout, showSearch: true })),
+      staticMarkup(h(antd.Transfer, layout)),
+      staticMarkup(h(antd.Transfer.Search))
+    ];
+  `, context);
+
   return {
+    search: readSearchLayout(...search),
     samples: JSON.parse(rendered).map(({ body, ...sample }) => ({
       ...sample, markup: readTransferSectionMarkup(body)
     })),
@@ -218,6 +230,7 @@ try {
   writeFileSync(output, `{
   "reference": ${header},
   "serverDiagnostics": ${diagnostics},
+  "search": ${JSON.stringify(ssr.search)},
   "ssr": [
 ${cases}
   ],

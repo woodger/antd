@@ -17,6 +17,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Restore the `-list-body-with-search` class on searchable Transfer lists
+  and the empty default placeholder on `Transfer.Search`.
 - Let clicks on Transfer row padding toggle selection and extend a
   Shift range across pages. Disabled rows and one-way removal rows
   remain unselectable.
