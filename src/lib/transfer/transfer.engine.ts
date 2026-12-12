@@ -2,7 +2,6 @@
 import type {
   TransferDirection, TransferKey, TransferRenderedItem, TransferRenderResult
 } from './transfer.types';
-import { getPaginationItems } from '../pagination/pagination.engine';
 
 // Receives only supported keys and reports no rowKey for the rest of the records.
 export function transferKey(record: object): TransferKey {
@@ -150,13 +149,4 @@ export function transferSelectRange(
   }
 
   return { selected: [...next], anchor: add ? end : null };
-}
-
-/** rc-pagination 1.4.0, MIT (vendor/LICENSE.rc-pagination); borders showLessItems reserved. */
-export function transferPaginationItems(
-  current: number,
-  count: number,
-  less: boolean
-): (number | 'jump-prev' | 'jump-next')[] {
-  return getPaginationItems({ current, pageCount: count }, less);
 }

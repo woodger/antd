@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  transferData, transferKey, transferMove, transferPaginationItems, transferRender,
+  transferData, transferKey, transferMove, transferRender,
   transferSelectAll, transferSelection, transferSelectRange
 } from './transfer.engine';
 import type { TransferItem, TransferKey } from './transfer.types';
@@ -125,24 +125,4 @@ describe('Transfer selection and moves', () => {
         .toEqual({ selected: ['outside', 'b'], anchor: 1 });
     }
   );
-});
-
-describe('Transfer rc-pagination page boundaries', () => {
-  it('uses the upstream seven-page threshold rather than the existing Pagination threshold', () => {
-    expect(transferPaginationItems(1, 7, false)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    expect(transferPaginationItems(1, 8, false)).toEqual([1, 2, 3, 4, 5, 'jump-next', 8]);
-  });
-
-  it('keeps both end pages and source jump placement around the current page', () => {
-    expect(transferPaginationItems(6, 15, false))
-      .toEqual([1, 'jump-prev', 5, 6, 7, 'jump-next', 15]);
-    expect(transferPaginationItems(14, 15, false))
-      .toEqual([1, 'jump-prev', 11, 12, 13, 14, 15]);
-  });
-
-  it('uses one-page buffers and three-page jumps for showLessItems', () => {
-    expect(transferPaginationItems(4, 15, true))
-      .toEqual([1, 'jump-prev', 3, 4, 5, 'jump-next', 15]);
-    expect(transferPaginationItems(1, 6, true)).toEqual([1, 2, 3, 'jump-next', 6]);
-  });
 });

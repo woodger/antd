@@ -2,6 +2,7 @@ import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { Transfer, type TransferProps, type TransferItem, type TransferKey } from '@woodger/antd';
 import TransferFixtures from '../../browser/fixtures/TransferFixtures.svelte';
+import TransferPaginationFixture from '../../browser/fixtures/TransferPaginationFixture.svelte';
 import TransferRichContentFixture from '../../browser/fixtures/TransferRichContentFixture.svelte';
 import { transferRichContentProfiles } from '../../browser/transfer/transfer-rich-content-driver';
 
@@ -42,6 +43,18 @@ describe('Transfer public package SSR', () => {
     expect(body).toContain('title="1/7"');
     expect(body).toContain('title="Item 2"');
     expect(body).not.toContain('title="Item 3"');
+  });
+
+  it('renders independent provider slots on the two pager lists before hydration', () => {
+    const { body } = render(TransferPaginationFixture);
+
+    expect(body).toMatch(/<ul[^>]*provider-pager scope-small-1-36/);
+    expect(body).toMatch(/<ul[^>]*provider-pager scope-small-1-6/);
+    expect(body.match(/<li[^>]*slot-3/g)).toHaveLength(6);
+    expect(body).toContain('title="Earlier"');
+    expect(body).toContain('title="Later"');
+    expect(body).not.toContain('<nav');
+    expect(body).not.toContain('ant-pagination-options');
   });
 
   it.each(transferRichContentProfiles)('renders authored content for $id before hydration', profile => {

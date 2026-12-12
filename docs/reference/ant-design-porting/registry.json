@@ -20123,6 +20123,27 @@
           "note": "OneWay скрывает reverse action и даёт remove/remove current/all. Disabled строки и missing targets сохраняются. Независимые страницы, default pageSize=10/simple=true, controlled pageSize/showSizeChanger, showLessItems и исходный rc-pagination threshold/jumps. Пустая выдача сбрасывает page и локальный pageSize; временное отключение pagination сохраняет page. При custom children pagination выключается."
         },
         {
+          "id": "shared-list-pagination",
+          "title": "Shared Pagination editors and provider slots in Transfer",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/transfer/TransferSection.svelte",
+            "src/lib/transfer/TransferPagination.svelte",
+            "src/lib/pagination/Pagination.svelte",
+            "src/lib/pagination/pagination-context.ts",
+            "src/lib/pagination/pagination.engine.test.ts",
+            "tests/browser/fixtures/ant-design-transfer-pagination-capture.mjs",
+            "tests/browser/transfer/transfer-pagination-driver.ts",
+            "tests/reference/ant-design-transfer-pagination-reference.json",
+            "tests/browser/transfer/transfer-pagination.spec.ts",
+            "tests/browser/transfer/transfer.spec.ts",
+            "tests/package/transfer/transfer.ssr.test.ts",
+            "docs/reference/components/transfer.md"
+          ],
+          "note": "Two matching Ant Design React 6.6.8 recordings cover eight states of both lists. Each pager resolves provider slots and localized titles against its own rows. An unchanged page retains the focused draft across a count update. Invalid text, Enter, compact jumps, filter clamping and the five size options follow the shared editor. An explicit size still controls the rows after choosing another option. Transfer keeps its labeled ul next to the rows and its native page field label."
+        },
+        {
           "id": "custom-composition",
           "title": "Custom list/footer/actions и callback contracts",
           "state": "supported",

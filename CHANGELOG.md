@@ -17,6 +17,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the draft page number in Transfer when the row count changes
+  without changing the current page. Both lists now use Pagination's
+  input validation, localized controls and provider styles.
 - Avoid Svelte warnings when changing the page size removes a focused
   Pagination. The remaining Select and Pagination callbacks still run in order.
 - Keep the active Select option in place when using modified Home or End

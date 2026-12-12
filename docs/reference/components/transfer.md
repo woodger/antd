@@ -101,6 +101,20 @@ current and invert act on the current page. Select all acts on all
 enabled rows in the results. Empty results reset the page and local
 page size. Temporarily disabling pagination preserves the current page.
 Paging arrows and ellipses follow `ConfigProvider.iconPrefixCls`.
+
+Each list uses the shared [Pagination](pagination.md) in its small size.
+Changing the number of rows preserves a draft page number while the
+current page stays the same. Filtering that moves the current page back
+to the last available page also updates the editor. Non-numeric input
+restores the previous draft.
+
+`ConfigProvider.pagination` supplies root and item classes and styles.
+Semantic callbacks see each list's own page, page size and filtered total.
+The pager's `ul` follows the rows directly and carries the root styles.
+Set `pagination.showSizeChanger` on Transfer to enable the size menu,
+even when the provider enables it for standalone pagers.
+[React pagination comparison](../../../tests/reference/ant-design-transfer-pagination-reference.json)
+
 `oneWay` allows moves only to the right. Removal and remove current or
 all leave disabled rows in place. `showSelectAll=false` hides header
 controls while retaining the count.

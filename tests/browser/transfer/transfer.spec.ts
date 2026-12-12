@@ -427,8 +427,7 @@ test(
     await control(page, 'Page size changer').check();
     await control(page, 'Transfer pagination').selectOption('simple');
     await source(page).getByRole('combobox', { name: 'Записей на странице', exact: true }).click();
-    // The virtual Select displays an option role only for the active line and its neighbors.
-    await button(page, '50 / стр.').click();
+    await page.getByRole('listbox').getByRole('option', { name: '50 / стр.', exact: true }).click();
 
     await expect(rows(page)).toHaveCount(31);
     await expect(next(page)).toBeDisabled();
@@ -493,7 +492,7 @@ test(
     await control(page, 'Page size changer').check();
     await control(page, 'Transfer pagination').selectOption('simple');
     await source(page).getByRole('combobox', { name: 'Записей на странице', exact: true }).click();
-    await button(page, '50 / стр.').click();
+    await page.getByRole('listbox').getByRole('option', { name: '50 / стр.', exact: true }).click();
 
     await expect(rows(page)).toHaveCount(31);
     await search(page).fill('absent');
@@ -514,7 +513,7 @@ test(
     await control(page, 'Page size changer').check();
     await control(page, 'Transfer pagination').selectOption('simple');
     await source(page).getByRole('combobox', { name: 'Записей на странице', exact: true }).click();
-    await button(page, '50 / стр.').click();
+    await page.getByRole('listbox').getByRole('option', { name: '50 / стр.', exact: true }).click();
 
     await expect(rows(page)).toHaveCount(3);
     await expect(source(page).getByRole('combobox', { name: 'Записей на странице', exact: true }))
