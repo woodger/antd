@@ -31,24 +31,23 @@ function prepareCssOutput(css, recipe, upstream, root) {
   return { recipe, result, output };
 }
 
-// Reports verified CSS separately from stdout, which may carry the stylesheet.
-function writeCssStatus(stderr, recipe, result, check, write) {
+// Keep verification details out of the stylesheet sent to stdout.
+function cssStatus(recipe, result, check, write) {
   const ruleCount = result.rules;
   const keyframeCount = result.keyframes.length;
   const status = write ? '; written' : check ? '; matches' : '; preview only';
-  stderr.write(`${recipe.id}: ${ruleCount} rules, ${keyframeCount} keyframes; SHA-256 verified${status}\n`);
+  return `${recipe.id}: ${ruleCount} rules, ${keyframeCount} keyframes; SHA-256 verified${status}\n`;
 }
 
 // Checks arguments before reading the archive. --list can run without it.
 export async function runCss(
   { recipe: id, list, check, write, fetch: allowFetch, archive: supplied },
-  { root, stdout, stderr, fetch: fetchArchive }
+  { root, output: terminal, fetch: fetchArchive }
 ) {
   const recipesPath = projectPath(root, 'tools/ant-design-css-recipes.json');
   const recipes = await readJson(recipesPath);
   if (list) {
-    stdout.write(`${recipes.map(item => item.id).join('\n')}\n`);
-    return;
+    return `${recipes.map(item => item.id).join('\n')}\n`;
   }
 
   const selected = id === 'all' ? recipes : recipes.filter(item => item.id === id);
@@ -102,8 +101,8 @@ export async function runCss(
       }
     }
     else {
-      stdout.write(id === 'all' ? result.stylesheet : result.content);
+      await terminal.write(id === 'all' ? result.stylesheet : result.content);
     }
-    writeCssStatus(stderr, recipe, result, check, write);
+    await terminal.error(cssStatus(recipe, result, check, write));
   }
 }

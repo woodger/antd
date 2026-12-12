@@ -52,11 +52,3 @@ export async function writeAtomic(path, content) {
     throw error;
   }
 }
-
-// Reports a command failure to stderr and sets a nonzero exit code without forcing an exit.
-export function runCli(main) {
-  return main().catch(error => {
-    process.stderr.write(`${error.message}\n`);
-    process.exitCode = 1;
-  });
-}
