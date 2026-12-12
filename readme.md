@@ -62,7 +62,7 @@ Component styles load automatically, with or without `ConfigProvider`.
 - Popup containers, placement, and list width. [Popup settings](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/popup-settings.md)
 - Configuring the press effect. [Wave effect](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/wave.md)
 - Keyboard interaction and accessibility. [Keyboard and focus](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/keyboard.md)
-- Implemented features and differences from Ant Design. [Porting coverage](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/ant-design-porting/status.md)
+- [Intentional differences from Ant Design React](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/ant-design-differences.md) · [Porting coverage and known gaps](https://github.com/woodger/antd/blob/refs/heads/main/docs/reference/ant-design-porting/status.md)
 
 ## Developer guide
 

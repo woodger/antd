@@ -7,6 +7,9 @@ documentation define public APIs and behavior. The registry records audit status
 and agreed scope. A candidate entry is pending a scope decision. [Coverage summary](./status.md) ·
 [Registry](./registry.json) · [Component types and documentation](../components/readme.md)
 
+[Intentional differences from Ant Design React](../ant-design-differences.md) explains
+the decisions behind the public Svelte API and selected behavior corrections.
+
 ## Project priorities
 
 The owner sets the order based on application needs. The features below define

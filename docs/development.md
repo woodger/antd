@@ -64,10 +64,17 @@ across all chunks, both before and after gzip compression.
 npm run cli -- test package -- --maxWorkers=1 tests/package/bundle
 ```
 
-The [size budgets](../tests/package/bundle/consumer.test.ts) apply to the repository's
-toolchain. Vite can warn about a single large chunk even when the application stays
-within its budget. Inspect the [component dependencies](architecture/overview.md#component-dependencies)
-and the compressed sizes before changing a budget.
+The Vite chunk-size review is closed. The accepted result is that unused component
+families and optional Table controls can drop out of production builds. Vite can
+still warn about a large JavaScript chunk when an application uses several controls.
+The warning threshold is unchanged.
+
+In the 0.2.0 consumer builds, Table alone used 149.3 kB of JavaScript and CSS after
+gzip. Adding pagination, column filters and the selection menu brought the total to
+328.5 kB. These figures describe the measured examples with this toolchain.
+The [size budgets](../tests/package/bundle/consumer.test.ts) track regressions across
+all chunks. See [component dependencies](architecture/overview.md#component-dependencies)
+and the [Table composition decision](reference/ant-design-differences.md#table-controls).
 
 ### Browser checks
 
