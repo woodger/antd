@@ -164,65 +164,113 @@ test('Upload keeps the file URL after a rejected preview and accepts a replaceme
   await expect(image(page)).toHaveAttribute('src', /red/);
 });
 
-for (const failure of ['missing context', 'aborted read', 'failed encoding'] as const) {
-  test(`Upload releases preview resources after ${failure}`, async ({ page }) => {
-    const svg = failure === 'aborted read';
-    const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aXasAAAAASUVORK5CYII=';
-    await page.getByLabel('Native preview file').setInputFiles({
-      name: svg ? 'preview.svg' : 'preview.png',
-      mimeType: svg ? 'image/svg+xml' : 'image/png',
-      buffer: svg ? Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>') : Buffer.from(png, 'base64')
-    });
+test('Upload ignores a rejected preview from a row removed before remount', async ({ page }) => {
+  await page.getByLabel('Delay preview results').check();
+  await button(page, 'Mount preview Upload').click();
+  await expect(page.getByLabel('Pending preview results')).toHaveText('1');
 
-    // Track only URLs allocated after the fixture has loaded. The browser owns the real decoder.
-    await page.evaluate(mode => {
-      const trace = document.body.dataset;
-      const live = new Set<string>();
-      const create = URL.createObjectURL;
-      const revoke = URL.revokeObjectURL;
-      trace.previewUrls = '0';
-      URL.createObjectURL = blob => {
-        const url = create(blob);
-        live.add(url);
-        trace.previewUrls = String(live.size);
-        return url;
-      };
-      URL.revokeObjectURL = url => {
-        live.delete(url);
-        trace.previewUrls = String(live.size);
-        revoke(url);
-      };
+  await button(page, 'Unmount preview Upload').click();
+  await page.getByLabel('Delay preview results').uncheck();
+  await button(page, 'Mount preview Upload').click();
+  await expect(image(page)).toHaveAttribute('src', /red/);
 
-      if (mode === 'missing context') {
-        HTMLCanvasElement.prototype.getContext = () => {
-          trace.previewFailure = mode;
-          return null;
-        };
-      }
-      else if (mode === 'aborted read') {
-        const read = FileReader.prototype.readAsDataURL;
-        FileReader.prototype.readAsDataURL = function (file) {
-          read.call(this, file);
-          this.abort();
-          trace.previewFailure = mode;
-        };
-      }
-      else {
-        HTMLCanvasElement.prototype.toDataURL = () => {
-          trace.previewFailure = mode;
-          throw new Error('Preview encoding failed');
-        };
-      }
-    }, failure);
+  await button(page, 'Reject oldest preview').click();
+  await settle(page);
+
+  await expect(page.getByLabel('Pending preview results')).toHaveText('0');
+  await expect(image(page)).toHaveAttribute('src', /red/);
+});
+
+const previewCases = [
+  { mode: 'missing context', type: 'png', urls: 0 },
+  { mode: 'aborted read', type: 'svg', urls: 0 },
+  { mode: 'aborted read', type: 'gif', urls: 0 },
+  { mode: 'failed encoding', type: 'png', urls: 1 },
+  { mode: 'successful encoding', type: 'png', urls: 1 }
+] as const;
+
+type PreviewCase = (typeof previewCases)[number];
+
+// Intercept only the stage under test. Keep real image decoding and URL ownership observable.
+function tracePreview(mode: PreviewCase['mode']) {
+  const trace = document.body.dataset;
+  const live = new Set<string>();
+  const create = URL.createObjectURL;
+  const revoke = URL.revokeObjectURL;
+  let created = 0;
+  let released = 0;
+  trace.created = '0';
+  trace.released = '0';
+
+  URL.createObjectURL = blob => {
+    const url = create(blob);
+    live.add(url);
+    created++;
+    trace.created = String(created);
+    return url;
+  };
+  URL.revokeObjectURL = url => {
+    if (!live.delete(url)) {
+      throw new Error('Unexpected preview URL release');
+    }
+    released++;
+    trace.released = String(released);
+    revoke(url);
+  };
+
+  if (mode === 'missing context') {
+    HTMLCanvasElement.prototype.getContext = () => {
+      trace.previewStage = mode;
+      return null;
+    };
+  }
+  else if (mode === 'aborted read') {
+    const read = FileReader.prototype.readAsDataURL;
+    FileReader.prototype.readAsDataURL = function (file) {
+      read.call(this, file);
+      this.abort();
+      trace.previewStage = mode;
+    };
+  }
+  else if (mode === 'failed encoding') {
+    HTMLCanvasElement.prototype.toDataURL = () => {
+      trace.previewStage = mode;
+      throw new Error('Preview encoding failed');
+    };
+  }
+}
+
+// The PNG reaches the encoder. The other two readers are aborted before decoding.
+function previewFile(type: PreviewCase['type']) {
+  const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aXasAAAAASUVORK5CYII=';
+  const buffer = type === 'png' ? Buffer.from(png, 'base64') : Buffer.from(type);
+  return {
+    name: 'preview.' + type,
+    mimeType: type === 'svg' ? 'image/svg+xml' : 'image/' + type,
+    buffer
+  };
+}
+
+for (const { mode, type, urls } of previewCases) {
+  test(`Upload releases ${type} preview resources after ${mode}`, async ({ page }) => {
+    const body = page.locator('body');
+    await page.getByLabel('Native preview file').setInputFiles(previewFile(type));
+    await page.evaluate(tracePreview, mode);
 
     await button(page, 'Mount preview Upload').click();
 
-    const body = page.locator('body');
-    await expect(body).toHaveAttribute('data-preview-failure', failure);
-    await expect(image(page)).toHaveAttribute('src', /gray/);
-    await button(page, 'Unmount preview Upload').click();
+    if (mode === 'successful encoding') {
+      await expect(image(page)).toHaveAttribute('src', /^data:image\/png/);
+    }
+    else {
+      await expect(body).toHaveAttribute('data-preview-stage', mode);
+      await expect(image(page)).toHaveAttribute('src', /gray/);
+    }
+    await expect(body).toHaveAttribute('data-created', String(urls));
+    await expect(body).toHaveAttribute('data-released', String(urls));
 
+    await button(page, 'Unmount preview Upload').click();
     await expect(page.locator('body > canvas')).toHaveCount(0);
-    await expect(body).toHaveAttribute('data-preview-urls', '0');
+    await expect(body).toHaveAttribute('data-released', String(urls));
   });
 }
