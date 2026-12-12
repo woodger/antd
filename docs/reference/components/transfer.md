@@ -29,8 +29,12 @@ Update `targetKeys` in the callback to accept it. There is no local
 A row needs a stable string, number, or bigint key or `rowKey`. The
 number `0`, the string `'0'`, and bigint keys remain distinct. Without
 `rowKey`, callbacks receive the original objects. With it, they receive
-copies with the calculated key. Input data is left intact. `dataSource`
-defines the source order, and `targetKeys` defines the target order.
+copies with the calculated key. Input data is left intact. Changing only
+`targetKeys` [reuses those copies](../../../tests/browser/transfer/transfer-section-renderers.spec.ts)
+without calling `rowKey` again. Replacing `dataSource` or `rowKey` rebuilds
+them. Svelte also tracks reactive values read during key extraction.
+
+`dataSource` defines the source order, and `targetKeys` defines the target order.
 Unknown target keys remain in `onChange` even when their rows are absent.
 Moving right prepends selected enabled keys to `targetKeys`.
 

@@ -165,3 +165,36 @@ export async function observeTransferSectionRenderers(page: Page, profile: Trans
     await editor.dispose();
   }
 }
+
+/** Tracks row identities, selected keys and action availability through owner updates. */
+export async function observeTransferData(page: Page) {
+  const sections = page.locator('.ant-transfer-section');
+  await sections.first().waitFor();
+
+  /** Samples the public render labels and native controls after the update settles. */
+  async function read(step: string) {
+    return page.evaluate(step => {
+      const lists = Array.from(document.querySelectorAll('.ant-transfer-section'), section => {
+        const rows = section.querySelectorAll<HTMLLIElement>('.ant-transfer-list-content-item');
+        return Array.from(rows, row => [row.title, row.querySelector('input')?.checked]);
+      });
+      const actions = document.querySelectorAll<HTMLButtonElement>('.ant-transfer-actions button');
+      const events = document.querySelector('#selection-events')?.textContent;
+      return { step, lists, disabled: Array.from(actions, button => button.disabled), events };
+    }, step);
+  }
+
+  const frames = [await read('initial')];
+  await sections.first().getByText(/^Alpha#/).click();
+  await sections.last().getByText(/^Target#/).click();
+  frames.push(await read('selected'));
+
+  for (const step of ['Repartition', 'Reorder', 'Replace', 'Rekey']) {
+    await page.getByRole('button', { name: step, exact: true }).click();
+    frames.push(await read(step));
+  }
+
+  await sections.last().getByText(/^Beta#/).click();
+  frames.push(await read('extend'));
+  return frames;
+}

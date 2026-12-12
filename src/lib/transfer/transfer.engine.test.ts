@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  transferData, transferKey, transferMove, transferRender,
+  transferData, transferKey, transferMove, transferRecords, transferRender,
   transferSelectAll, transferSelection, transferSelectRange
 } from './transfer.engine';
 import type { TransferItem, TransferKey } from './transfer.types';
@@ -17,18 +17,20 @@ const records = Object.freeze([
 
 describe('Transfer source data and rendering', () => {
   it('keeps source order, target key order and distinct primitive key types', () => {
-    const result = transferData(records, ['missing', '0', 'c', 9n]);
+    const keyed = transferRecords(records);
+    const result = transferData(keyed, ['missing', '0', 'c', 9n]);
 
     expect(result.left.map(transferKey)).toEqual(['a', 'b', 'locked', 0]);
     expect(result.right.map(transferKey)).toEqual(['0', 'c', 9n]);
-    expect(result.all[0]).toBe(records[0]);
+    expect(keyed[0]).toBe(records[0]);
     expect(result.right[1]).toBe(records[2]);
   });
 
   it('clones rowKey records without changing frozen input or requiring an index signature', () => {
     interface Record { id: number; title: string; }
     const record: Record = Object.freeze({ id: 0, title: 'Zero' });
-    const result = transferData([record], [0], item => item.id);
+    const keyed = transferRecords([record], item => item.id);
+    const result = transferData(keyed, [0]);
 
     expect(result.right).toEqual([{ id: 0, key: 0, title: 'Zero' }]);
     expect(result.right[0]).not.toBe(record);

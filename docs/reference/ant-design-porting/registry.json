@@ -20068,9 +20068,13 @@
             "src/lib/transfer/transfer.engine.test.ts",
             "src/lib/transfer/transfer.ssr.test.ts",
             "tests/package/transfer/transfer.ssr.test.ts",
+            "tests/browser/fixtures/ant-design-transfer-section-renderers-capture.mjs",
+            "tests/browser/fixtures/TransferDataFixture.svelte",
+            "tests/reference/ant-design-transfer-section-renderers-reference.json",
+            "tests/browser/transfer/transfer-section-renderers.spec.ts",
             "tests/browser/transfer/transfer.spec.ts"
           ],
-          "note": "targetKeys всегда задаёт владелец. Source следует dataSource, target — targetKeys; missing targets сохраняются в change. Right move prepend, disabled keys исключаются. String/number/bigint различаются; rowKey клонирует frozen record без изменения input. Native div ref; только aria/data forwarding; нет FormData serializer."
+          "note": "Changing only targetKeys preserves keyed records and skips rowKey calls. Replacing the source or extractor rebuilds them. targetKeys всегда задаёт владелец. Source следует dataSource, target — targetKeys; missing targets сохраняются в change. Right move prepend, disabled keys исключаются. String/number/bigint различаются; rowKey клонирует frozen record без изменения input. Native div ref; только aria/data forwarding; нет FormData serializer."
         },
         {
           "id": "selection",

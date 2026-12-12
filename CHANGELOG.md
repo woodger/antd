@@ -17,6 +17,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep the same row objects in Transfer when only `targetKeys` changes.
+  Moving or reordering rows no longer calls `rowKey` again for every record.
 - Restore the `-list-body-with-search` class on searchable Transfer lists
   and the empty default placeholder on `Transfer.Search`.
 - Let clicks on Transfer row padding toggle selection and extend a
