@@ -57,16 +57,16 @@
     "cli": "node tools/cli.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.0",
     "@sveltejs/package": "2.5.8",
     "@sveltejs/vite-plugin-svelte": "^6.2.4",
-    "@types/node": "^25.9.9",
+    "@types/node": "^25.9.13",
     "@typescript/native": "npm:typescript@^7.0.2",
     "dayjs": "1.11.23",
     "icore": "4.0.0",
-    "oxlint": "1.95.0",
-    "svelte": "^5.59.2",
-    "svelte-check": "^4.7.6",
+    "oxlint": "1.97.0",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.8.0",
     "typescript": "~6.0.3",
     "vite": "^7.3.6",
     "vitest": "^4.1.11"

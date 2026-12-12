@@ -19,7 +19,7 @@ describe('Badge semantic CSS values', () => {
 
   it('ignores comments and escaped quote separators', () => {
     expect(getBadgeStyleValue([
-      'content:"escaped\\\";color:red";/*color:orange*/COLOR:/*tone*/ blue'
+      'content:"escaped\\";color:red";/*color:orange*/COLOR:/*tone*/ blue'
     ], 'color')).toBe('blue');
   });
 
