@@ -13614,7 +13614,6 @@
         "src/lib/input/input-count.engine.test.ts",
         "src/lib/input/input-event.dom.ts",
         "src/lib/input/textarea.engine.test.ts",
-        "src/lib/input/textarea.ssr.test.ts",
         "src/lib/input/textarea.dom.ts",
         "src/lib/input/InputPassword.svelte",
         "src/lib/input/input-password.types.ts",
@@ -13775,7 +13774,6 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/input/textarea.engine.test.ts",
-            "src/lib/input/textarea.ssr.test.ts",
             "tests/package/input/textarea.ssr.test.ts",
             "tests/browser/input/textarea-features.spec.ts"
           ],
@@ -14173,7 +14171,7 @@
             "tests/browser/input/input-prefix.spec.ts",
             "tests/package/input/input-prefix.ssr.test.ts",
             "src/lib/input/input.ssr.test.ts",
-            "src/lib/input/textarea.ssr.test.ts"
+            "tests/package/input/textarea.ssr.test.ts"
           ],
           "note": "Nonempty local prefix wins; empty/undefined наследуют ConfigProvider. 142 Source CSS rules охватывают leaf/affix, clear/count, sizes/variants/RTL, Compact и textarea resize. Canonical variables/markers, semantic props и приоритет стилей сохранены. Official UMD matrix проверяет nested/sibling providers, custom cssVar prefix, component aliases и live changes. DOM/ref, value, selection/focus, FormData и callbacks не меняются. Native IME/reset/clear/resize/autoSize/measurement сохраняют существующие контракты; SSR не запускает browser resources. Самостоятельные prefix API Password/Search/OTP не включены. Prefix CSS не добавляет text nodes вокруг native control; SSR и rich help сохраняют textContent boundary."
         },
@@ -15636,7 +15634,6 @@
         "src/lib/rate/rate.types.ts",
         "src/lib/rate/rate.engine.ts",
         "src/lib/rate/rate.engine.test.ts",
-        "src/lib/rate/rate.ssr.test.ts",
         "tests/package/rate/rate.ssr.test.ts",
         "tests/browser/rate/rate.spec.ts",
         "tests/browser/style/rate-segmented-css-object.spec.ts",
@@ -15676,7 +15673,6 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/rate/rate.engine.test.ts",
-            "src/lib/rate/rate.ssr.test.ts",
             "tests/package/rate/rate.ssr.test.ts",
             "tests/browser/rate/rate.spec.ts"
           ],
@@ -15689,7 +15685,6 @@
           "requiredForV1": true,
           "evidence": [
             "src/lib/rate/rate.engine.test.ts",
-            "src/lib/rate/rate.ssr.test.ts",
             "tests/package/rate/rate.ssr.test.ts",
             "tests/browser/rate/rate.spec.ts"
           ],
@@ -15715,7 +15710,6 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
-            "src/lib/rate/rate.ssr.test.ts",
             "tools/ant-design-css-recipes.json",
             "tests/package/rate/rate.ssr.test.ts",
             "tests/browser/rate/rate.spec.ts"
@@ -36618,7 +36612,6 @@
         "src/lib/watermark/watermark-context.ts",
         "src/lib/watermark/watermark.engine.test.ts",
         "src/lib/watermark/watermark.draw.test.ts",
-        "src/lib/watermark/watermark.ssr.test.ts",
         "tests/package/watermark/watermark.ssr.test.ts",
         "tests/browser/watermark/watermark.spec.ts",
         "integration:watermark",
@@ -36635,7 +36628,6 @@
           "evidence": [
             "src/lib/watermark/watermark.engine.test.ts",
             "src/lib/watermark/watermark.draw.test.ts",
-            "src/lib/watermark/watermark.ssr.test.ts",
             "tests/package/watermark/watermark.ssr.test.ts",
             "tests/browser/watermark/watermark.spec.ts"
           ],
@@ -36661,7 +36653,6 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
-            "src/lib/watermark/watermark.ssr.test.ts",
             "tests/package/watermark/watermark.ssr.test.ts",
             "tests/browser/watermark/watermark.spec.ts"
           ],
