@@ -106,7 +106,7 @@
 </script>
 
 <ConfigProvider locale={enUS} {theme}>
-  <form aria-label="Calendar form">
+  <form id="date-picker-panel-mode-fixture" aria-label="Calendar form">
     <label for="mode-start">Start date</label>
     {#if profile.range}<label for="mode-end">End date</label>{/if}
     <div data-mode-owner style="width:520px">

@@ -220,7 +220,7 @@
 {#snippet timeSlot(context: DatePickerPanelContext)}{@render panel(context)}{/snippet}
 
 <ConfigProvider locale={enUS} {theme} direction={profile.rtl ? 'rtl' : 'ltr'}>
-  <form aria-label="Panel form">
+  <form id="picker-panel-fixture" aria-label="Panel form">
     <label for="start">Start</label>
     {#if profile.range}<label for="end">End</label>{/if}
     <div data-panel-owner>

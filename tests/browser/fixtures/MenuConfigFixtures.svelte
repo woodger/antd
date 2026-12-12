@@ -174,7 +174,7 @@
   <span class="provider-expand">item-{info.eventKey}</span>
 {/snippet}
 
-<section id="menu-config-fixture" bind:this={host} {@attach connectCalls}>
+<section id="menu-config-fixture" data-fixture-kind={profile} bind:this={host} {@attach connectCalls}>
   <label><input type="checkbox" bind:checked={updated} /> Update menu styles</label>
   <label><input type="checkbox" bind:checked={manualPosition} /> Position menu popup</label>
   <label><input type="checkbox" bind:checked={hideExpandIcon} /> Hide menu expand icon</label>

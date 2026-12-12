@@ -1,15 +1,37 @@
 import { test, expect } from './test';
+import { fixtureHref } from './fixtures/fixture-route';
 import catalog from './fixtures/catalog.json' with { type: 'json' };
 
-for(const entry of catalog) test(`isolated fixture mounts ${entry.id}`, async ({ page }) => {
-  await page.goto(`/?fixture=${entry.id}`);
+const routes = catalog.map(entry => ({
+  ...entry,
+  selector: entry.rootSelector ?? `[id="${entry.root}"]`
+}));
+
+// Variants of one fixture can share a root. Each mounted root must still be unique.
+const selectors = [...new Set(routes.map(route => route.selector))];
+
+for (const entry of routes) test(`isolated fixture mounts ${entry.id}`, async ({ page }) => {
+  await page.goto(`/${fixtureHref(entry)}`);
 
   await expect(page.getByRole('heading', { name: 'Component browser fixtures', exact: true }))
     .toBeVisible();
-  await expect(page.locator(`[id="${entry.root}"]`)).toBeVisible();
+  const root = page.locator(entry.selector);
+  await expect(root).toHaveCount(1);
 
-  for(const unrelated of catalog.filter(item => item.id !== entry.id))
-    await expect(page.locator(`[id="${unrelated.root}"]`)).toHaveCount(0);
+  const variants = routes.filter(route => route.selector === entry.selector);
+  if (variants.length > 1 && entry.kind) {
+    await expect(root).toHaveAttribute('data-fixture-kind', entry.kind);
+  }
+
+  // Fixed and absolutely positioned controls can leave their wrapper with zero height.
+  const visible = entry.visibleChild ? root.locator(entry.visibleChild) : root;
+  await expect(visible).toBeVisible();
+
+  const mounted = await page.evaluate(
+    roots => roots.filter(selector => document.querySelector(selector)),
+    selectors
+  );
+  expect(mounted).toEqual([entry.selector]);
 });
 
 test(
@@ -63,6 +85,8 @@ test(
         'href',
         '?fixture=avatar'
       );
+      await expect(page.getByRole('link', { name: 'select-token-owner', exact: true }))
+        .toHaveAttribute('href', '?fixture=select-token-owner&profile=steady-tags');
     }
   }
 );

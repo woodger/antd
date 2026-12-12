@@ -4,7 +4,7 @@
   let selected = $state(treeSelectInertApiSamples[0].id);
   let sample = $derived(treeSelectInertApiSamples.find(sample => sample.id === selected)!);
 </script>
-<label style={'position:fixed;'
+<label id="tree-select-inert-api-fixture" style={'position:fixed;'
   + 'top:0;'
   + 'left:0;'
   + 'font:14px Arial'}>

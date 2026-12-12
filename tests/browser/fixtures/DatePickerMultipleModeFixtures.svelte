@@ -22,7 +22,7 @@
 </script>
 
 <ConfigProvider locale={enUS} {theme}>
-  <div data-date-owner style="width:520px">
+  <div id="date-picker-multiple-mode-fixture" data-date-owner style="width:520px">
     <DatePicker {...props} id="new-mode" aria-label="Change date mode" name="mode"
       defaultPickerValue={initialPanel} onOpenChange={open => events.push(['open', open])}
       style="width:100%" />

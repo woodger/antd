@@ -8,7 +8,7 @@
   let sample = $derived(samples.find(sample => sample.id === selected)!);
 </script>
 
-<label style={'position:fixed;'
+<label id="tree-select-motion-fixture" style={'position:fixed;'
   + 'left:0;'
   + 'top:0;'
   + 'font:14px Arial;'

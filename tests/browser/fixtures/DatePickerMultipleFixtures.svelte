@@ -68,7 +68,7 @@
 {/snippet}
 
 <ConfigProvider locale={enUS} {theme}>
-  <form aria-label="Date selection form">
+  <form id="date-picker-multiple-fixture" aria-label="Date selection form">
     <label for="multiple-editor">Book dates</label>
     <div data-date-owner style:width={`${width}px`} data-ref={Boolean(nativeElement)}>
       <DatePicker multiple
