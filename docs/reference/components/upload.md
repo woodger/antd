@@ -156,6 +156,9 @@ Generation runs only with
 read within `previewFile` alone leaves generation untouched.
 Replacing the file or handler still recalculates the preview,
 and a stale Promise cannot replace the current thumbnail.
+If a preview fails or reading stops, the row keeps its URL or icon.
+The upload status and callbacks are unaffected.
+[Preview lifecycle tests](../../../tests/browser/upload/upload-preview-reactivity.spec.ts)
 Tests cover picture, card, and circle, empty URLs, other file
 types, and updates that preserve the row, input, and external
 focus. [Raw measurements](../../../tests/browser/fixtures/ant-design-upload-thumbnail-fallback-reference.json) · [Browser tests](../../../tests/browser/upload/upload-thumbnail-fallback.spec.ts) ·

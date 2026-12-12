@@ -149,3 +149,80 @@ test('Upload stays unmounted when a pending preview resolves and starts fresh af
 
   await expect(image(page)).toHaveAttribute('src', /red/);
 });
+
+test('Upload keeps the file URL after a rejected preview and accepts a replacement', async ({ page }) => {
+  await button(page, 'Reject preview').click();
+  await button(page, 'Mount preview Upload').click();
+
+  await expect(page.getByLabel('Preview reactive counter')).toHaveText('1');
+  await settle(page);
+  await expect(image(page)).toHaveAttribute('src', /gray/);
+  await expect(page.locator('.ant-upload-list-item-done')).toBeVisible();
+
+  await button(page, 'Replace preview callback').click();
+
+  await expect(image(page)).toHaveAttribute('src', /red/);
+});
+
+for (const failure of ['missing context', 'aborted read', 'failed encoding'] as const) {
+  test(`Upload releases preview resources after ${failure}`, async ({ page }) => {
+    const svg = failure === 'aborted read';
+    const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aXasAAAAASUVORK5CYII=';
+    await page.getByLabel('Native preview file').setInputFiles({
+      name: svg ? 'preview.svg' : 'preview.png',
+      mimeType: svg ? 'image/svg+xml' : 'image/png',
+      buffer: svg ? Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>') : Buffer.from(png, 'base64')
+    });
+
+    // Track only URLs allocated after the fixture has loaded. The browser owns the real decoder.
+    await page.evaluate(mode => {
+      const trace = document.body.dataset;
+      const live = new Set<string>();
+      const create = URL.createObjectURL;
+      const revoke = URL.revokeObjectURL;
+      trace.previewUrls = '0';
+      URL.createObjectURL = blob => {
+        const url = create(blob);
+        live.add(url);
+        trace.previewUrls = String(live.size);
+        return url;
+      };
+      URL.revokeObjectURL = url => {
+        live.delete(url);
+        trace.previewUrls = String(live.size);
+        revoke(url);
+      };
+
+      if (mode === 'missing context') {
+        HTMLCanvasElement.prototype.getContext = () => {
+          trace.previewFailure = mode;
+          return null;
+        };
+      }
+      else if (mode === 'aborted read') {
+        const read = FileReader.prototype.readAsDataURL;
+        FileReader.prototype.readAsDataURL = function (file) {
+          read.call(this, file);
+          this.abort();
+          trace.previewFailure = mode;
+        };
+      }
+      else {
+        HTMLCanvasElement.prototype.toDataURL = () => {
+          trace.previewFailure = mode;
+          throw new Error('Preview encoding failed');
+        };
+      }
+    }, failure);
+
+    await button(page, 'Mount preview Upload').click();
+
+    const body = page.locator('body');
+    await expect(body).toHaveAttribute('data-preview-failure', failure);
+    await expect(image(page)).toHaveAttribute('src', /gray/);
+    await button(page, 'Unmount preview Upload').click();
+
+    await expect(page.locator('body > canvas')).toHaveCount(0);
+    await expect(body).toHaveAttribute('data-preview-urls', '0');
+  });
+}

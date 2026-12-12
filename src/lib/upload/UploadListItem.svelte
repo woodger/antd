@@ -224,10 +224,24 @@
     }
     const preview = previewFile;
     let active = true;
-    void Promise.resolve(untrack(() => preview(original))).then(value => {
-      if (active)
+
+    // Callback state must not become a dependency of the row's preview effect.
+    async function loadThumbnail(source: File | Blob) {
+      let value: string;
+      try {
+        value = await untrack(() => preview(source));
+      }
+      catch {
+        // Keep the URL fallback. A preview failure does not change the upload status.
+        return;
+      }
+
+      if (active) {
         thumbnail = value || '';
-    });
+      }
+    }
+
+    void loadThumbnail(original);
     return () => {
       active = false;
     };

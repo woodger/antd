@@ -236,7 +236,7 @@ export interface UploadProps<T = unknown> extends Omit<
   showUploadList?: boolean | UploadListOptions<T>;
   /** @defaultValue 'text' */
   listType?: 'text' | 'picture' | 'picture-card' | 'picture-circle';
-  /** Generator thumbnail for picture lists at originFileObj and thumbUrl === undefined. */
+  /** Generates a thumbnail when thumbUrl is undefined. Rejection preserves the URL fallback. */
   previewFile?: (file: File | Blob) => PromiseLike<string>;
   isImageUrl?: (file: UploadFile<T>) => boolean;
   /** File icon with context file/listType; finished thumbnail still shows the image. */

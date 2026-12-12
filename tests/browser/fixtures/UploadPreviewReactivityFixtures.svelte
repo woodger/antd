@@ -7,7 +7,8 @@
   const fallback = image('gray'), explicit = image('gold');
   let ready = $state(false), mounted = $state(false), deferred = $state(false);
   let listType = $state<'picture' | 'text'>('picture');
-  let callback = $state(0), calls = $state(0), resolutions = $state(0);
+  let callback = $state<'A' | 'B' | 'reject' | 'native'>('A');
+  let calls = $state(0), resolutions = $state(0);
   let thumbMode = $state('generated');
   let file = $state<UploadFile>({ uid: 'preview', name: 'alpha.png', type: 'image/png',
     status: 'done', url: fallback });
@@ -40,7 +41,15 @@
       }) : Promise.resolve(result);
     };
   }
-  const callbacks = [generator('A'), generator('B')];
+  const callbacks = {
+    A: generator('A'),
+    B: generator('B'),
+    reject: () => {
+      calls++;
+      return Promise.reject(new Error('Preview unavailable'));
+    },
+    native: undefined
+  };
   const previewFile = $derived(callbacks[callback]);
   const pendingCount = $derived.by(() => {
     void calls;
@@ -58,6 +67,15 @@
     resolutions++;
   }
   function replaceOrigin() { file.originFileObj = origins[1]; }
+  function handleNativeFile(event: Event & { currentTarget: HTMLInputElement }) {
+    const original = event.currentTarget.files?.[0];
+    if (!original) {
+      return;
+    }
+
+    file.originFileObj = Object.assign(original, { uid: original.name });
+    callback = 'native';
+  }
   function replaceFile() {
     file = { ...file, name: 'gamma.png', originFileObj: origins[2] };
   }
@@ -99,7 +117,9 @@
   </select></label>
   <button type="button" disabled={!ready || mounted} onclick={() => { mounted = true; }}>Mount preview Upload</button>
   <button type="button" disabled={!mounted} onclick={() => { mounted = false; }}>Unmount preview Upload</button>
-  <button type="button" onclick={() => { callback = callback === 0 ? 1 : 0; }}>Replace preview callback</button>
+  <button type="button" onclick={() => { callback = callback === 'A' ? 'B' : 'A'; }}>Replace preview callback</button>
+  <button type="button" onclick={() => { callback = 'reject'; }}>Reject preview</button>
+  <input type="file" aria-label="Native preview file" onchange={handleNativeFile} />
   <button type="button" disabled={!ready} onclick={replaceOrigin}>Replace origin file</button>
   <button type="button" disabled={!ready} onclick={replaceFile}>Replace owner file</button>
   <button type="button" onclick={() => resolvePreview(false)}>Resolve oldest preview</button>
