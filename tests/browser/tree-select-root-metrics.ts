@@ -1,8 +1,10 @@
+// Compare caller and generated root attributes with the editor's live state.
 export function readTreeSelectRoot() {
   const host = document.querySelector<HTMLElement>('[data-tree-select-root-host]')!;
   const field = host.querySelector<HTMLElement>('[data-root-probe]');
   const root = field?.closest<HTMLElement>('.root-own') ?? field;
   const popup = document.querySelector<HTMLElement>('.ant-select-dropdown');
+  // Collect the attributes exposed by the current control.
   const attrs = (element: Element | null | undefined) => element ? Object.fromEntries([
     'id', 'title', 'role', 'type', 'name', 'tabindex', 'placeholder', 'aria-label',
     'aria-expanded', 'aria-controls', 'data-root-probe', 'data-collision', 'data-own'

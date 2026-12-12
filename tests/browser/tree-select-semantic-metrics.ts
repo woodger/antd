@@ -1,18 +1,24 @@
+// Read classes and computed declarations for named TreeSelect slots.
 export function readTreeSelectSemantics() {
   const fixture = document.querySelector<HTMLElement>('[data-tree-select-semantic]')!;
   const prefix = fixture.dataset.semanticPrefix;
   const control = fixture.querySelector<HTMLElement>(`[class~="${prefix}"]`)!;
   const popup = fixture.querySelector<HTMLElement>(`[class~="${prefix}-dropdown"]`);
+  // Measure a single part of the TreeSelect root.
   const part = (name: string) => control.querySelector<HTMLElement>(`[class~="${prefix}-${name}"]`);
+  // Read displayed tags in their rendered order.
   const tags = (name: string) => Array.from(control.querySelectorAll<HTMLElement>(`[class~="${prefix}-selection-item${name}"]`));
   const editor = control.querySelector<HTMLInputElement>('[role="combobox"]')!;
   const draft = popup?.querySelector<HTMLInputElement>('[data-semantic-draft]');
+  // Extract the displayed text for the current content node.
   const text = (node: Element | null | undefined) => node?.textContent?.trim() ?? '';
+  // Project a semantic slot into its class and style observations.
   const project = (node?: HTMLElement | null) => node && {
     classes: Array.from(node.classList).filter(name => name.startsWith('semantic-')),
     styles: Object.fromEntries(Array.from(node.style).filter(name => name.startsWith('--semantic-')).sort()
       .map(name => [name, node.style.getPropertyValue(name).trim()]))
   } || null;
+  // Inspect the requested tree part separately from the selection control.
   const treePart = (node: Element, name: string) => Array.from(node.querySelectorAll<HTMLElement>(`[class*="-${name}"]`))
     .find(element => Array.from(element.classList).some(className => className.endsWith(`-tree-${name}`)));
   const rows = Array.from(popup?.querySelectorAll<HTMLElement>('[class*="-tree-treenode"]') ?? []).flatMap(row => {

@@ -1,3 +1,4 @@
+// Collect the widget's prefixed classes and effective typography and colors.
 export function snapshotWidgetPrefix() {
   return Object.fromEntries(
     [...document.querySelectorAll<HTMLElement>('[data-feedback-prefix-scope]')]

@@ -1,3 +1,4 @@
+// Compare formatted input values and selected or disabled cells in the time columns.
 export function snapshotDatetimeConfig() {
   const popup = [...document.querySelectorAll('.ant-picker-dropdown')]
     .find(node => !node.classList.contains('ant-picker-dropdown-hidden'))!;

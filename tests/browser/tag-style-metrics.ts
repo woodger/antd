@@ -1,8 +1,10 @@
+// Measure overrides that affect text, opacity and focus presentation.
 export function snapshotTagStyle(host: HTMLElement) {
   const root = host.querySelector<HTMLElement>('.ant-tag')!;
   // Sorts the selected CSS classes, so that the comparison does not depend on the order of tokens.
   const classes = (node: HTMLElement | null) => node
     ? [...node.classList].filter(name => /^(?:case-|ctx-|local-)/.test(name)).sort() : [];
+  // Read the tag's visible style overrides from the rendered element.
   const metric = (node: HTMLElement | null, slot = false) => {
     if (!node) {
       return null;

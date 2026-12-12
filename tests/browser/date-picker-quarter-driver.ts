@@ -6,16 +6,20 @@ import { readNativeQuarter, readNativeQuarterProducers }
 import { readNativeQuarterPoint, type NativeQuarterPoint }
   from './date-picker-quarter-assertions';
 
+// Read the live picker in its page context and validate the transferred observation.
 export async function readQuarter(page: Page) {
   return readNativeQuarterPoint(await page.evaluate(readNativeQuarter));
 }
+// Read producer calls from the supplied cursor without reloading previous chunks.
 export const readQuarterProducers = (page: Page, cursor: number) =>
   page.evaluate(readNativeQuarterProducers, cursor);
+// Let pending frame and task callbacks run before the next picker observation.
 async function drainQuarter(page: Page) {
   await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => {
     requestAnimationFrame(() => setTimeout(resolve, 25));
   })));
 }
+// Wait for consecutive identical picker observations within the bounded retry window.
 export async function settleQuarter(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 70; attempt++) {
@@ -30,6 +34,7 @@ export async function settleQuarter(page: Page) {
   }
   throw Error('Complete Native quarter observation did not settle');
 }
+// Establish the sample's viewport and page state before the first picker action.
 export async function openQuarter(page: Page, sample: QuarterSample) {
   await page.setViewportSize({ width: 1440, height: 1000 });
   const fixedTime = new Date('2024-06-10T08:23:45.678Z');
@@ -39,10 +44,12 @@ export async function openQuarter(page: Page, sample: QuarterSample) {
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(1200, 800);
 }
+// Mark the action index in the owner trace before driving the corresponding interaction.
 export async function actQuarter(page: Page, action: QuarterAction, index: number) {
   await page.evaluate(index => window.nativeQuarter.setActionIndex(index), index);
   const before = await readQuarter(page);
   const popup = page.locator('[data-picker-popup]:visible');
+  // Match the complete literal label, including regular expression characters.
   const exactText = (value: string) => new RegExp('^'
     + value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
   let target;
@@ -126,6 +133,7 @@ export async function actQuarter(page: Page, action: QuarterAction, index: numbe
   }
   return { index, action, before, actionEvidence, afterCall: await readQuarter(page) };
 }
+// Collect observations around unmount so delayed callbacks remain visible to the test.
 export async function disposeQuarter(page: Page, hooks?: {
   beforeUnmount?: (point: NativeQuarterPoint) => void | Promise<void>;
   afterCleanup?: (point: NativeQuarterPoint) => void | Promise<void>;

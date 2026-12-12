@@ -1,3 +1,4 @@
+// Inspect the split panels and accessible divider controls under the selected prefix.
 export function snapshotSplitterPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

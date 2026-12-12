@@ -1,8 +1,10 @@
+// Inspect nested errors and warnings without relying on an extra wrapper.
 export function formNoStyleMetrics() {
   const input = document.querySelector<HTMLInputElement>('input[aria-label="first"]')!;
   const parent = document.querySelector('.capture-parent');
   const child = document.querySelector('.capture-child');
 
+  // Inspect layout around a nested item without assuming a wrapper.
   function layout(node: Element | null) {
     if (!node) {
       return null;

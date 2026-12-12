@@ -7,6 +7,7 @@ import { verifySelectComponentsGraph, verifySelectComponentsProducers } from './
 import { verifySelectSurfaceEventGraph, normalizedSelectSurfaceAuthoredProps } from './select-surface-assertions';
 import type { NativeOwnStyleOwner } from './select-components-own-style-init-assertions';
 import type { OwnStyleInitSSRState, SelectComponentsOwnStyleSample } from './select-components-own-style-init-reference';
+// Select editor fields that describe the control at this point.
 function fields(attributes: string[][]) {
   return attributes.flatMap(([name, text]) => {
     if (name === 'class') text = text.split(/\s+/).filter(Boolean).filter(name => !/^(?:svelte-[\w-]+|s-[\w-]+)$/.test(name)).join(' ');
@@ -38,10 +39,12 @@ export function verifyOwnStyleSSRLayout(
     source.contents.length,
     label + ' complete content subtree count'
   );
+  // Check the paired responsive measurements in their layout context.
   const compare = (actual: ContentElement, source: ContentElement, path: string, itemTitle?: string) => {
     const left = fields(actual.attributes), right = fields(source.attributes);
     const classes = right.find(([key]) => key === 'class')?.[1].split(/\s+/) ?? [];
     let currentAttrs = left, expectedAttrs = right, currentTag = actual.tag;
+    // Exclude the specified implementation field from the cross-runtime comparison.
     const drop = (name: string, expected: string) => {
       assert.equal(
         currentAttrs.filter(([key]) => key === name).length,
@@ -136,6 +139,7 @@ export function verifyOwnStyleSSRLayout(
   ));
 }
 
+// Verify style ownership in server output before the client can modify it.
 export function verifyOwnStyleSSR(
   html: string,
   actual: NativeOwnStyleOwner,

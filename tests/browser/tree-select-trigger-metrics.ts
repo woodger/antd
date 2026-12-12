@@ -1,3 +1,4 @@
+// Relate focus and disabled state to the values displayed in the trigger.
 export function readTreeSelectTrigger() {
   const container = document.querySelector('[data-trigger-control]')!;
   const input = container.querySelector<HTMLInputElement>('[role="combobox"]')!;

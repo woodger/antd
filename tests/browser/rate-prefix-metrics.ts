@@ -1,3 +1,4 @@
+// Inspect prefixed star states and their computed geometry.
 export function snapshotRatePrefix() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const style = (node: Element, keys: string[]) => {

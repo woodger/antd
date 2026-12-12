@@ -1,3 +1,4 @@
+// Record the native inputs and interactive elements for both trigger layouts.
 export function readUploadTriggerStructure() {
   const host = document.querySelector('[data-upload-trigger-host]')!;
 
@@ -15,6 +16,7 @@ export function readUploadTriggerStructure() {
   };
 }
 
+// Inspect pointer access and animation state while the trigger changes visibility.
 export function readUploadTriggerMotion(prefix: string) {
   const node = document.querySelector(`[data-upload-trigger-host] .${prefix}-select`)!;
 

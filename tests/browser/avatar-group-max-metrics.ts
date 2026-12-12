@@ -1,3 +1,4 @@
+// Record visible avatars and the overflow counter after the group limit is applied.
 export function snapshotAvatarGroupMax(host: HTMLElement) {
   const root = host.querySelector<HTMLElement>('.ant-avatar-group')!;
   const avatars = [...root.querySelectorAll<HTMLElement>('.ant-avatar')]
@@ -19,6 +20,7 @@ export function snapshotAvatarGroupMax(host: HTMLElement) {
   };
 }
 
+// Inspect which hidden avatars become visible inside the overflow popup.
 export function snapshotAvatarGroupMaxPopup() {
   const popup = [...document.querySelectorAll<HTMLElement>('.ant-avatar-group-popover')]
     .find(node => getComputedStyle(node).display !== 'none' && node.getClientRects().length);

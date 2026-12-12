@@ -1,3 +1,4 @@
+// Inspect placeholder element shapes and their computed sizes.
 export function snapshotSkeletonElement(prefix = 'ant-skeleton') {
   const frame = document.querySelector('[data-skeleton-element-frame]')!;
   const root = frame.querySelector<HTMLElement>(`.${prefix}`)!;

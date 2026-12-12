@@ -8,6 +8,7 @@ import type { ResponsiveTagPrefixNativeCleanup } from './select-components-respo
 export type ResponsiveTagPrefixDisposalOwner = Pick<SelectCustomTagPrefixOwner, 'alive' | 'open' | 'query' | 'model' | 'settings' | 'context'
   | 'events' | 'rawEvents' | 'calls' | 'bodyActivity' | 'lifecycle'>;
 export type ResponsiveTagPrefixDisposalCleanup = Omit<ResponsiveTagPrefixNativeCleanup, 'owner'> & { owner: ResponsiveTagPrefixDisposalOwner };
+// Verify references and events after removing the responsive editor.
 export function verifyResponsiveTagPrefixDisposal(
   before: ResponsiveTagPrefixDisposalOwner,
   cleanup: ResponsiveTagPrefixDisposalCleanup,
@@ -76,6 +77,7 @@ export function verifyResponsiveTagPrefixDisposal(
     recorder.raw(expected),
     label + '/raw-removal-blur'
   );
+  // Construct the expected connected node for the recorded owner.
   const node = (name: string, initialRoot = false, initialEditor = false) => ({ nodeType: name === '#document' ? 9 : 1, name,
     connected: true, initialRoot, initialEditor });
   const root = node('DIV', true), editor = node('INPUT', false, true);

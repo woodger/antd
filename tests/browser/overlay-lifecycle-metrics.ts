@@ -1,3 +1,4 @@
+// Collect mounted overlay elements, including hidden surfaces retained between opens.
 export function snapshotOverlayLifecycle() {
   const popups = [...document.querySelectorAll<HTMLElement>('.ant-tooltip,.ant-popover')];
   const visible = popups.filter(popup => getComputedStyle(popup).display !== 'none'

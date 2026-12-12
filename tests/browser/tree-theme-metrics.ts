@@ -1,3 +1,4 @@
+// Inspect themed tree rows, switchers and list presentation.
 export function snapshotTreeTheme() {
   // Fixes computed declarations. The missing node remains null in the picture.
   function properties(node: Element | null, names: string[]) {
@@ -34,6 +35,7 @@ export function snapshotTreeTheme() {
   );
 }
 
+// Compare tree and selection styles where both sets of tokens apply.
 export function snapshotTreeThemeComposition() {
   const popup = document.querySelector('.ant-tree-select-dropdown')!;
   const prefix = popup.querySelector('.ant-select-tree') ? 'ant-select-tree' : 'ant-tree';

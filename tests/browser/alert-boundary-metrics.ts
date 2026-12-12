@@ -1,3 +1,4 @@
+// Check the failed subtree and the neighboring input that must survive the boundary.
 export function snapshotAlertBoundary(defaultStack: boolean) {
   const frame = document.querySelector('[data-boundary-frame]')!;
   const root = frame.querySelector('.ant-alert');

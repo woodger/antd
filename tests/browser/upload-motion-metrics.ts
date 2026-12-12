@@ -1,3 +1,4 @@
+// Sample row opacity, height and running animations during a list change.
 export function readUploadMotionItems(prefix = 'ant') {
   return [...document.querySelectorAll(`[data-motion-host] .${prefix}-upload-list-item-container`)]
     .map(node => ({

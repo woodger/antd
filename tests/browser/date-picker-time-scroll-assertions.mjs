@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 
 // Looking for an attribute by name. The missing attribute remains null to compare images.
 const attr = (node, name) => node.attributes.find(row => row[0] === name)?.[1] ?? null;
+// Extract the recorded properties of the time control.
 const props = value => Object.fromEntries(value.properties.map(row => [row.key, row.value]));
+// Isolate events unrelated to focus transitions.
 const nonFocus = calls => calls.filter(call => !['focus', 'blur'].includes(call.name));
+// Allocate comparison state that persists across one time scrolling scenario.
 export function createTimeScrollProof() {
   return {
     root: null,
@@ -14,6 +17,7 @@ export function createTimeScrollProof() {
     transitions: []
   };
 }
+// Compare temporal fields independently of object allocation.
 function sameTemporal(actual, source) {
   assert.deepEqual(Object.keys(actual), Object.keys(source));
   assert.equal(actual.utcOffset === source.utcOffset, true, 'Numeric UTC offset, including -0');
@@ -21,6 +25,7 @@ function sameTemporal(actual, source) {
     assert.deepEqual(actual[key], source[key], 'Actual temporal field ' + key);
   }
 }
+// Compare a date pair with the case's rules for absent values.
 function sameDate(actual, source) {
   sameTemporal(actual.temporal, source.temporal);
   assert.deepEqual(actual.sameAsAuthored, source.sameAsAuthored);
@@ -35,6 +40,7 @@ function sameDate(actual, source) {
   }
   assert(s.ownProperties.every(row => a.ownProperties.some(other => other.key === row.key)));
 }
+// Check the callback sequence around a scroll or row selection.
 function verifyCallbacks(actual, source) {
   const a = nonFocus(actual.owner.callbacks);
   const s = nonFocus(source.owner.callbacks);
@@ -59,6 +65,7 @@ function verifyCallbacks(actual, source) {
     }
   }
 }
+// Compare the live focus target with the observed time control.
 function verifyNativeFocus(call, inputID) {
   assert.equal(call.actualArgumentCount, 1);
   assert.equal(call.publicProp, call.name === 'focus' ? 'onfocus' : 'onblur');
@@ -71,6 +78,7 @@ function verifyNativeFocus(call, inputID) {
   assert.equal(focus.currentTargetMatchesTarget, true);
   assert.equal(focus.targetId, 'scroll-picker-input');
 }
+// Compare the visible time columns and owner state at the same checkpoint.
 export function verifyTimeScrollPoint(actual, source, sample, proof, label) {
   assert.equal(actual.owner.alive, true);
   assert.equal(actual.owner.open, source.owner.open);
@@ -190,6 +198,7 @@ export function verifyTimeScrollPoint(actual, source, sample, proof, label) {
       columns: popup.columns.map(column => [column.type, column.surface.identity]) })) });
   proof.points++;
 }
+// Check the evidence for a scroll action independently of the settled result.
 export function verifyTimeScrollActionEvidence(actual, action) {
   if (action.type === 'wheel-to-top') {
     assert.equal(actual.observed.length, 1);
@@ -204,6 +213,7 @@ export function verifyTimeScrollActionEvidence(actual, action) {
     assert.equal(actual.physicalFocusIdentityPreserved, true);
   }
 }
+// Inspect events in the interval spanning removal of the time control.
 export function verifyTimeScrollRemovalInterval(
   beforeUnmount,
   cleanup,
@@ -239,6 +249,7 @@ export function verifyTimeScrollRemovalInterval(
   }
 }
 
+// Verify the final owner and surface state after the time panel is disposed.
 export function verifyTimeScrollDisposal(disposal, sourceBefore, sourceCleanup, sourceLate) {
   assert.deepEqual(disposal.trace, ['beforeUnmount-read', 'dispose-start', 'dispose-finished',
     'cleanup-read', 'late-1000-read']);

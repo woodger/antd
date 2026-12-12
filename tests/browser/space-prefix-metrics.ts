@@ -1,3 +1,4 @@
+// Preserve child order when collecting prefixed Space wrappers.
 export function snapshotSpacePrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

@@ -1,3 +1,4 @@
+// Compare row classes and child dimensions after prefix substitution.
 export function snapshotGridRowPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

@@ -17,6 +17,7 @@ export function treeSelectSuffixLayoutPoint(point: TreeSelectSuffixLayoutPoint) 
   return { x, y, hit: region };
 }
 
+// Record both layout and viewport dimensions of the suffix controls.
 export function readTreeSelectSuffixLayout() {
   const host = document.querySelector('[data-suffix-layout-case]')!;
   const root = host.querySelector<HTMLElement>('.ant-select')!;
@@ -41,6 +42,7 @@ export function readTreeSelectSuffixLayout() {
       clientWidth: node.clientWidth, clientHeight: node.clientHeight, scrollWidth: node.scrollWidth, scrollHeight: node.scrollHeight,
       position: style.position, display: style.display, overflowX: style.overflowX, overflowY: style.overflowY };
   }
+  // Check whether the measured surface participates in layout.
   const visible = (node: HTMLElement) => !node.closest('[aria-hidden="true"],[inert]');
   const items = [...content.querySelectorAll<HTMLElement>(
     ':scope > .ant-select-content-item:not(.ant-select-content-item-suffix):not(.ant-select-content-item-rest):not(.ant-select-content-item-prefix),:scope > [data-tree-choice-tag]'
@@ -55,6 +57,7 @@ export function readTreeSelectSuffixLayout() {
   const popupVisible = Boolean(popup && popup.getClientRects().length && getComputedStyle(popup).visibility !== 'hidden');
   const direction = getComputedStyle(root).direction;
   const popupBox = popup?.getBoundingClientRect();
+  // Resolve the actual pointer target at the sampled coordinates.
   const region = (x: number, y: number) => {
     const hit = document.elementFromPoint(x, y);
     return hit && editor.contains(hit) ? 'editor' : hit && prefix?.contains(hit) ? 'prefix'

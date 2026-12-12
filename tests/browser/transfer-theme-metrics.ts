@@ -1,3 +1,4 @@
+// Compare themed transfer sections and controls side by side.
 export function snapshotTransferTheme() {
   // Fixes computed declarations. The missing node remains null in the picture.
   function css(node: Element | null, names: string[]) {

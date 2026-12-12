@@ -1,3 +1,4 @@
+// Compare status classes and text colors after prefix replacement.
 export function snapshotStatusPrefix() {
   return Object.fromEntries(
     [...document.querySelectorAll<HTMLElement>('[data-status-prefix-scope]')]
@@ -12,6 +13,7 @@ export function snapshotStatusPrefix() {
           const ribbon = host.dataset.prefixWidget === 'ribbon'
             ? root.querySelector('[class*="-ribbon"]') : null;
           const digit = indicator?.querySelector('[class*="-scroll-number-only"]');
+          // Extract the style of an individual statistic slot.
           const partStyle = (node: Element) => {
             const css = getComputedStyle(node);
             return Object.fromEntries([

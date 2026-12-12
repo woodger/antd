@@ -1,3 +1,4 @@
+// Capture the spinner and content wrapper in their current loading state.
 export function snapshotSpinSource(prefix = 'ant-spin') {
   const root = document.querySelector('[data-spin-source]')!
     .querySelector<HTMLElement>(`.${prefix}`)!;

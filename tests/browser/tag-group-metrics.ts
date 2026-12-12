@@ -1,3 +1,4 @@
+// Record group roles and accessible relationships in rendered order.
 export function snapshotTagGroup(host: HTMLElement) {
   const root = host.querySelector<HTMLElement>('[data-tag-group-root]')!;
   const style = getComputedStyle(root);

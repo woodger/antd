@@ -1,3 +1,4 @@
+// Measure the calendar surface and cells against the active theme.
 export function snapshotCalendarTheme() {
   // Readers computed declarations of a node or a pseudo-element on a list of measured properties.
   function css(node: Element | null, names: string[], pseudo?: string) {
@@ -9,6 +10,7 @@ export function snapshotCalendarTheme() {
   }
   const font = ['font-size', 'line-height', 'font-family', 'color'];
   const padding = ['padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
+  // Read themed header control metrics independently of the date grid.
   function control(root: Element, name: string) {
     const outer = root.querySelector(`.ant-picker-calendar-${name}-select`);
     if (!outer) {
@@ -18,6 +20,7 @@ export function snapshotCalendarTheme() {
     return { width: outer.getBoundingClientRect().width,
       style: css(node, [...font, 'height', ...padding, 'border-top-width', 'border-top-color']) };
   }
+  // Keep each cell's observable structure in table order.
   function cell(node: Element | null) {
     if (!node) {
       return null;

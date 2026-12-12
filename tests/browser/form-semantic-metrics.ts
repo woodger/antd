@@ -1,3 +1,4 @@
+// Read semantic classes and computed declarations by form slot.
 export function formSemanticMetrics() {
   const host = document.querySelector('[data-semantic-case]')!;
   const field = host.querySelector('[data-semantic-field]')!;
@@ -10,6 +11,7 @@ export function formSemanticMetrics() {
   ) ?? null;
   const list = host.querySelector('[data-semantic-list] [data-ant-form-error-list]');
 
+  // Read the caller's semantic classes and their visible effects.
   function metric(node: Element | null) {
     if (!node) {
       return null;

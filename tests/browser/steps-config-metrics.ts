@@ -1,3 +1,4 @@
+// Inspect semantic overrides from the step wrapper through the title.
 export function snapshotStepsConfig() {
   const selectors = {
     root: null, item: '.ant-steps-item', itemWrapper: '.ant-steps-item-wrapper',

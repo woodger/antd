@@ -1,3 +1,4 @@
+// Record radio inputs and label classes under the configured prefix.
 export function snapshotRadioPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>
@@ -11,6 +12,7 @@ export function snapshotRadioPrefix() {
       property, computed.getPropertyValue(property)
     ]));
   };
+  // Read a single radio item and its associated label.
   const radio = (node: Element) => {
     const input = node.querySelector<HTMLInputElement>('input')!;
 

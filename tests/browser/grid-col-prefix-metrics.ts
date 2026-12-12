@@ -1,3 +1,4 @@
+// Inspect column geometry and its parent's prefixed classes.
 export function snapshotGridColPrefix() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const style = (node: Element, properties: string[]) => {
@@ -7,6 +8,7 @@ export function snapshotGridColPrefix() {
       property, computed.getPropertyValue(property)
     ]));
   };
+  // Read computed presentation for a single rendered element.
   const metrics = (node: Element, parent: Element) => {
     const bounds = node.getBoundingClientRect();
     const origin = parent.getBoundingClientRect();

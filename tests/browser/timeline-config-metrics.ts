@@ -1,3 +1,4 @@
+// Compare timeline overrides across item, marker and content slots.
 export function snapshotTimelineConfig() {
   const selectors = {
     root: null, item: '.ant-timeline-item', itemWrapper: '.ant-timeline-item-wrapper',

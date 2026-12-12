@@ -1,3 +1,4 @@
+// Inspect header cells and caption structure, including a suppressed header.
 export function snapshotTableHeader() {
   const root = document.querySelector('#table-header-control .ant-table');
   if (!root) {

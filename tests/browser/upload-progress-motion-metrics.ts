@@ -1,3 +1,4 @@
+// Capture progress bar keyframes alongside the displayed percentage.
 export function readUploadProgressMotion(prefix: string) {
   const node = document.querySelector(`.${prefix}-list-item-progress`);
   if (!node) {

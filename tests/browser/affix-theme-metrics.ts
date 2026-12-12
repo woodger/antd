@@ -1,3 +1,4 @@
+// Measure the affixed content and placeholder against the configured top offset.
 export function snapshotAffixTheme(localPrefix?: string | void) {
   const prefix = localPrefix || 'ant-affix';
   const result: Record<string, unknown> = {};
@@ -22,6 +23,7 @@ export function snapshotAffixTheme(localPrefix?: string | void) {
   return result;
 }
 
+// Record which provider and local styles reach the affix root.
 export function snapshotAffixConfiguration(localPrefix?: string | void) {
   const prefix = localPrefix || 'ant-affix';
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-affix-theme]')]

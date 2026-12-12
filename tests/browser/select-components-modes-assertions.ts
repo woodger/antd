@@ -12,6 +12,7 @@ import {
   verifySelectComponentMetrics
 } from './select-components-layout-assertions';
 export interface NativeModesPoint { icons: SelectComponentsModesDOM; owner: NativeComponentsOwner }
+// Wait for repeated observations in the selected custom input mode.
 export async function settleNativeSelectComponentsModes(page: Page): Promise<NativeModesPoint> {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -36,9 +37,13 @@ export async function settleNativeSelectComponentsModes(page: Page): Promise<Nat
   }
   throw Error('Actual mode owner/geometry/complete raw ledgers did not settle');
 }
+// Identify scope classes emitted by the Svelte compiler.
 const compilerClass = (value: string) => /^(?:svelte-[\w-]+|s-[\w-]+)$/.test(value);
+// Collect class tokens for comparison independently of attribute order.
 const classes = (node: SelectComponentsModesNode) => node.classes.filter(name => !compilerClass(name));
+// Distinguish an omitted property from an explicit value.
 const has = (node: SelectComponentsModesNode, name: string) => node.classes.includes(name);
+// Extract the DOM attributes relevant to the source comparison.
 function attributes(node: SelectComponentsModesNode) {
   return node.attributes.flatMap(([key, value]) => {
     if (key !== 'class') {
@@ -48,6 +53,7 @@ function attributes(node: SelectComponentsModesNode) {
     return current.length ? [[key, current.join(' ')]] : [];
   });
 }
+// Determine the role used to match this control in the comparison.
 function role(node: SelectComponentsModesNode, dom: SelectComponentsModesDOM) {
   if (node.identity === dom.current.editor?.identity) {
     return 'editor';
@@ -77,7 +83,9 @@ function verifyNode(
 ) {
   let currentAttrs = attributes(actual), originalAttrs = attributes(source), currentTag = actual.tag, currentValue = actual.value;
   let sourceStyle = source.styleAttribute, sourceText = source.cssText, sourceInline = source.inlineProperties;
+  // Read a single entry from the current observation.
   const get = (values: string[][], key: string) => values.find(([name]) => name === key)?.[1];
+  // Exclude the specified implementation field from the cross-runtime comparison.
   const drop = (key: string, value: string | undefined, original = false) => {
     const values = original ? originalAttrs : currentAttrs;
     assert.equal(get(values, key), value, label + '/' + key + ' exact existing wrapper');
@@ -88,6 +96,7 @@ function verifyNode(
       currentAttrs = values.filter(([name]) => name !== key);
     }
   };
+  // Identify internal class tokens that are specific to the renderer.
   const privateClass = (name: string) => {
     assert(actual.classes.includes(name), label + ' exact existing Native class');
     currentAttrs = currentAttrs.map(([key, value]) => [key, key === 'class' ? value.split(/\s+/).filter(c => c !== name).join(' ') : value]);
@@ -210,6 +219,7 @@ function verifyNode(
     );
   }
 }
+// Compare the editor state and caller observations for one input mode.
 export function verifySelectComponentsModesPoint(
   actual: NativeModesPoint,
   source: ModesPoint,
@@ -231,6 +241,7 @@ export function verifySelectComponentsModesPoint(
     sample as never,
     label
   );
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, work: () => void) => {
     try {
     work();
@@ -241,6 +252,7 @@ export function verifySelectComponentsModesPoint(
   };
   const settings = decodeSelectSurface(source.owner.settings) as { disabled?: boolean };
   const disabled = settings.disabled === true;
+  // Compare the ordered collection and retain each mismatch's location.
   const compareCollection = (
     name: string,
     current: SelectComponentsModesNode[],
@@ -313,6 +325,7 @@ export function verifySelectComponentsModesPoint(
       assert.equal(missingClosedPopup.css.display, 'none');
       assert.equal(actual.icons.popupCount, 0);
     }
+    // Locate the popup node in the original rendered observation.
     const sourcePopupNode = (node: SelectComponentsModesNode, svg = false) => Boolean(missingClosedPopup
       && (popupSource ? (svg ? popupSource.popupSVG : popupSource.popupNodes).has(node) : missingClosedPopup.html.includes(node.html)));
     const nodes: SelectComponentsModesNode[] = [], svg: SelectComponentsModesNode[] = [];

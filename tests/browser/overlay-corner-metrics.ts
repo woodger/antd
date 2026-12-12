@@ -1,3 +1,4 @@
+// Measure the relationship between the trigger and a corner-aligned popup.
 export function snapshotOverlayCorner(component: string) {
   const prefix = component === 'tooltip' || component === 'slider' ? 'ant-tooltip' : 'ant-popover';
   const popup = [...document.querySelectorAll<HTMLElement>(`.${prefix}`)]

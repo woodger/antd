@@ -1,3 +1,4 @@
+// Read editor state independently of the surrounding control's focus classes.
 export function readTreeSelectInput() {
   const host = document.querySelector('[data-tree-select-input-case]')!;
   const root = host.querySelector<HTMLElement>('.ant-select')!;

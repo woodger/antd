@@ -26,6 +26,7 @@ export interface NativeSelectSurfaceOmissionPoint {
   topology: ReturnType<typeof readNativeSurfaceTopology>;
   bindings: { root: boolean; editor: boolean; methods: boolean; methodNativeElement: boolean };
 }
+// Collect props and rendered state while distinguishing omitted keys.
 export async function readNativeOmission(page: Page): Promise<NativeSelectSurfaceOmissionPoint> {
   const dom = await page.evaluate(readSelectSurface);
   const omission = await page.evaluate(readSelectSurfaceOmission);
@@ -49,6 +50,7 @@ export async function readNativeOmission(page: Page): Promise<NativeSelectSurfac
   });
   return { dom, omission, topology, owner, bindings };
 }
+// Wait for the omission scenario to settle after a prop update.
 export async function settleNativeOmission(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -62,6 +64,7 @@ export async function settleNativeOmission(page: Page) {
   }
   throw Error('Native omission owner, lifecycle, callback ledger and actual DOM did not settle');
 }
+// Summarize attachment and release observations without losing their order.
 function lifecycleSummary(entries: readonly SelectSurfaceOmissionLifecycle[]) {
   return Object.fromEntries(['footer-mount', 'footer-unmount', 'footer-ref', 'wrap-ref'].map(kind => {
     const matching = entries.filter(entry => entry.kind === kind);
@@ -69,6 +72,7 @@ function lifecycleSummary(entries: readonly SelectSurfaceOmissionLifecycle[]) {
       ...(entry.attached === undefined ? {} : { attached: entry.attached }), action: entry.action }))];
   }));
 }
+// Check ref and lifecycle events across changes in prop presence.
 export function verifyOmissionLifecycle(
   actual: readonly SelectSurfaceOmissionLifecycle[],
   source: readonly SelectSurfaceOmissionLifecycle[],
@@ -86,16 +90,19 @@ export function verifyOmissionLifecycle(
     assert.equal(entry.attached ? typeof entry.connected : entry.connected, entry.attached ? 'boolean' : null,
       `${label} unmodified Native ref connection observation`);
 }
+// Extract the observable arguments and result of one producer call.
 function producerMeaning(call: SelectSurfaceProducerCall) {
   return { kind: call.kind, side: call.side, argument: decodeSelectSurface(call.argument),
     result: decodeSelectSurface(call.result), renderer: call.renderer, sameResultAsArgument: call.sameResultAsArgument };
 }
+// Match producer calls while preserving omitted and explicitly supplied fields.
 export function verifyOmissionProducers(
   actual: readonly SelectSurfaceProducerCall[],
   source: readonly SelectSurfaceProducerCall[],
   owner: NativeSelectSurfaceOmissionOwner,
   label: string
 ) {
+  // Preserve invocation order when comparing the producer summaries.
   const meanings = (calls: readonly SelectSurfaceProducerCall[]) => [...new Set(calls.map(call => JSON.stringify(producerMeaning(call))))].sort();
   // CSR may repeat pure callbacks. Each complete public argument/result invocation
   // must occur on both sides; full repeated raw prefixes remain attached.
@@ -122,6 +129,7 @@ export function verifyOmissionProducers(
     );
   }
 }
+// Compare ownership and rendered state for one omitted-prop checkpoint.
 export function verifyNativeOmissionPoint(
   actual: NativeSelectSurfaceOmissionPoint,
   source: SelectSurfaceOmissionPoint,
@@ -131,6 +139,7 @@ export function verifyNativeOmissionPoint(
   previous?: { actual: NativeSelectSurfaceOmissionPoint; source: SelectSurfaceOmissionPoint }
 ) {
   const failures: string[] = [];
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, operation: () => void) => {
     try { operation(); }
     catch (error) { failures.push(`${label}/${name}: ${String(error)}`); }

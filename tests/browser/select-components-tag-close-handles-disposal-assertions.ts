@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { selectSurfaceEventValue, verifySelectSurfaceEventGraph } from './select-surface-assertions';
 import type { SourceCSRCase } from './select-components-tag-close-handles-reference';
 import type { NativeCleanup } from './select-components-tag-close-handles-driver';
+// Check for retained refs and late calls after the tags are unmounted.
 export function verifyTagCloseHandleDisposal(
   cleanup: NativeCleanup,
   late: NativeCleanup,

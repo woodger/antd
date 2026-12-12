@@ -1,3 +1,4 @@
+// Measure themed segment geometry and colors.
 export function snapshotSegmentedTheme() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-segmented-theme]')]
     .map(host => {
@@ -39,6 +40,7 @@ export function snapshotSegmentedTheme() {
     }));
 }
 
+// Record which segment is active and available for interaction.
 export function snapshotSegmentedState({ id, index }: { id: string; index: number; }) {
   const node = document.querySelector(`[data-segmented-theme="${id}"]`)!
     .querySelectorAll('label')[index];

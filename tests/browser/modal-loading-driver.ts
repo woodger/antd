@@ -2,12 +2,14 @@ import type { Page } from '@playwright/test';
 import { drainSelectSurface } from './select-surface-driver';
 import { readModalLoading, readModalLoadingCleanup } from './modal-loading-metrics.mjs';
 import type { ModalLoadingAction, ModalLoadingSample } from './modal-loading-cases.mjs';
+// Mount the requested dialog sample before observing its loading state.
 export async function openNativeModalLoading(page: Page, sample: ModalLoadingSample) {
   await page.goto('/modal-loading.html?sample=' + encodeURIComponent(sample.id));
   await page.waitForFunction(() => window.modalLoadingNative?.ready === true);
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(0, 0);
 }
+// Wait for repeated matching observations of the loading dialog.
 export async function settleNativeModalLoading(page: Page) {
   let previous = '', stable = 0, latest: ReturnType<typeof readModalLoading> | null = null;
   for (let index = 0; index < 90; index++) {
@@ -22,6 +24,7 @@ export async function settleNativeModalLoading(page: Page) {
   }
   throw Object.assign(Error('Actual Native Modal.loading did not settle'), { observation: latest });
 }
+// Drive a loading change or interaction through the mounted owner.
 export async function actNativeModalLoading(
   page: Page,
   sample: ModalLoadingSample,
@@ -48,4 +51,5 @@ export async function actNativeModalLoading(
   }
   await page.mouse.move(0, 0);
 }
+// Inspect the owner and remaining handles after the modal is removed.
 export const readNativeModalLoadingCleanup = (page: Page) => page.evaluate(readModalLoadingCleanup);

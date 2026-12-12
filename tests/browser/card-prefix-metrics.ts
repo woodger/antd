@@ -1,3 +1,4 @@
+// Compare card header and body classes with the active prefix.
 export function snapshotCardPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

@@ -25,6 +25,7 @@ const array = (value: unknown): unknown[] => {
 };
 // Reads its own properties of a serialized object and checks the shape of each line.
 const properties = (value: unknown) => array(object(value).properties).map(object);
+// Read the encoded representation used by the mask comparison.
 const encoded = (value: unknown, key: string) => {
   const entry = properties(value).find(row => row.key === key);
   assert(entry, 'Complete encoded key ' + key);
@@ -47,11 +48,14 @@ const attr = (surface: MaskSourceSurface, name: string) => surface.attributes.fi
 const roles = ['initialStart', 'initialEnd'] as const;
 export interface MaskDifference { label: string; variant?: MaskSourceVariant; field: string; message: string; }
 interface Bindings { forward: Map<number, number>; reverse: Map<number, number>; }
+// Allocate independent maps for one comparison variant.
 const bindings = (): Bindings => ({ forward: new Map(), reverse: new Map() });
+// Isolate speculative identity matches from the accepted bindings.
 const cloneBindings = (value: Bindings): Bindings => ({
   forward: new Map(value.forward),
   reverse: new Map(value.reverse)
 });
+// Reject conflicting aliases when pairing observed and source identities.
 function bind(actual: number, source: number, proof: Bindings) {
   assert(Number.isSafeInteger(actual) && actual > 0 && Number.isSafeInteger(source) && source > 0);
   if (proof.forward.has(source)) {
@@ -74,8 +78,10 @@ function bind(actual: number, source: number, proof: Bindings) {
 interface CalendarBoundary { aRoot: number; sRoot: number; aInfo: number; sInfo: number; empty: boolean; }
 // Analytical callback-model views retain the original graph, without rewriting stored nodes.
 const rawViews = new WeakSet<object>();
+// Compare serialized values while tracking nested object references.
 function sameRaw(actual: unknown, source: unknown, proof: Bindings, boundary?: CalendarBoundary) {
   const a = object(actual), s = object(source), seen = new Set<number>(), original = new Set<number>();
+  // Descend through a value pair without losing scalar differences.
   function value(left: unknown, right: unknown) {
     if (left === null || right === null || typeof left !== 'object' || typeof right !== 'object') {
       if (typeof left === 'number' && typeof right === 'number') {
@@ -95,6 +101,7 @@ function sameRaw(actual: unknown, source: unknown, proof: Bindings, boundary?: C
     }
     for (const key of Object.keys(l)) value(l[key], r[key]);
   }
+  // Check graph nodes through their identity bindings.
   function node(left: number, right: number) {
     bind(left, right, proof);
     if (seen.has(left)) {
@@ -147,6 +154,7 @@ function sameRaw(actual: unknown, source: unknown, proof: Bindings, boundary?: C
     );
   }
 }
+// Validate the temporal fields before comparing date identities.
 function validateDate(date: MaskSourceDate, owner: MaskSourceOwner) {
   assert.equal(object(object(date.raw).root).ref, date.identity);
   assert.equal(date.temporal.fields.length, 7);
@@ -181,10 +189,12 @@ function validateDate(date: MaskSourceDate, owner: MaskSourceOwner) {
     );
   }
 }
+// Check an ID pair without creating a new association.
 function compatibleKnownID(actual: number, source: number, proof: Bindings) {
   return (!proof.forward.has(source) || proof.forward.get(source) === actual)
     && (!proof.reverse.has(actual) || proof.reverse.get(actual) === source);
 }
+// Test date compatibility against identities already established.
 function compatibleKnownDate(actual: MaskSourceDate, source: MaskSourceDate, proof: Bindings) {
   if (!compatibleKnownID(actual.identity, source.identity, proof)) {
     return false;
@@ -199,6 +209,7 @@ function compatibleKnownDate(actual: MaskSourceDate, source: MaskSourceDate, pro
   }
   return true;
 }
+// Compare a date pair with the case's rules for absent values.
 function sameDate(
   actual: MaskSourceDate,
   source: MaskSourceDate,
@@ -230,6 +241,7 @@ function sameDate(
   bind(actual.identity, source.identity, proof);
   sameRaw(actual.raw, source.raw, proof);
 }
+// Check the recorded invocation before comparing its payload.
 function validateInvocation(call: MaskSourceInvocation, index: number, owner: MaskSourceOwner) {
   assert.equal(call.index, index);
   assert(Number.isInteger(call.actionIndex) && call.actionIndex >= -1);
@@ -241,6 +253,7 @@ function validateInvocation(call: MaskSourceInvocation, index: number, owner: Ma
     assert.equal(object(rawAt(call.rawArguments, annotation.path)).ref, annotation.value.identity);
   }
 }
+// Compare the callback receiver separately from its arguments.
 function receiver(actual: MaskSourceInvocation, source: MaskSourceInvocation) {
   assert.deepEqual(
     source.receiver,
@@ -251,6 +264,7 @@ function receiver(actual: MaskSourceInvocation, source: MaskSourceInvocation) {
   assert.equal(actual.receiver.isNull, false);
   assert(Number.isSafeInteger(actual.receiver.identity) && actual.receiver.identity! > 0);
 }
+// Verify the receiver used when evaluating a producer.
 function producerReceiver(actual: MaskSourceProducer, source: MaskSourceProducer) {
   if (source.name === 'disabledDate') {
     if (actual.receiver.type === 'undefined') {
@@ -282,6 +296,7 @@ function producerReceiver(actual: MaskSourceProducer, source: MaskSourceProducer
     assert(Number.isSafeInteger(call.receiver.identity) && call.receiver.identity! > 0);
   }
 }
+// Limit calendar differences to the supported callback boundary.
 function calendarBoundary(
   actual: MaskSourceInvocation,
   source: MaskSourceInvocation,
@@ -329,6 +344,7 @@ export const maskComparisonBoundaries = Object.freeze({
   hydrationFocusedPrefix: 'Only two range owners/end field/initial string and ten exact pre-end-pointerdown labels can use independently frozen Source hydrated focused-zero prefix: one focusin from start Enter with exact Source and Native Enter event contours, no end keydown/edit/pointer intent, unchanged parsed nodes/value/default/zero history. All directions/values/focus/args remain strict; ordinary CSR has no provenance.',
   inputAccessibility: 'Source INPUT expanded attribute is absent and retained raw. Native keeps its combobox/dialog/controls/expanded contract, independently checked against the actual visible popup and active input.'
 });
+// Keep separate identity bindings for each reference variant of a masked edit.
 export function createMaskProof() {
   return { variants: new Map<MaskSourceVariant, Bindings>(), root: null as number | null,
     owner: null as number | null, control: null as number | null, inputs: [] as number[],
@@ -351,6 +367,7 @@ export interface MaskHydrationConstruction {
     focused: boolean; connected: boolean;
   } }>;
 }
+// Identify the initial parsed zero produced by the hydrated editor.
 function nativeHydrationParsedZero(point: NativeMaskPoint, index: number) {
   const origin = point.hydrationConstruction, input = point.inputs[index], row = origin?.inputs[index], parsed = row?.parsed;
   return !!(origin && input && parsed && row.sameParsedInput && origin.sameParsedRoot && origin.sameParsedOwner
@@ -366,16 +383,19 @@ function nativeHydrationParsedZero(point: NativeMaskPoint, index: number) {
     && attr(input, 'value') === parsed.valueAttribute && input.selectionStart === 0 && input.selectionEnd === 0
     && input.selectionDirection === parsed.selectionDirection);
 }
+// Recognize an untouched editor before the first hydration action.
 function nativeHydrationPristine(point: NativeMaskPoint, index: number) {
   const input = point.inputs[index];
   return !!(input && nativeHydrationParsedZero(point, index) && !input.focused
     && !point.events.some(event => event.targetIdentity === input.identity && ['focusin', 'keydown', 'keyup', 'beforeinput',
       'input', 'change', 'paste', 'compositionstart', 'compositionupdate', 'compositionend'].includes(event.type)));
 }
+// Identify a particular construction across successive hydration points.
 function hydrationOriginKey(origin: MaskHydrationConstruction) {
   return JSON.stringify({ owner: origin.owner, profile: origin.initialFormatProfile, root: origin.rootIdentity,
     ownerIdentity: origin.ownerIdentity, parsed: origin.inputs.map(row => row.parsed) });
 }
+// Remember the first hydration origin for subsequent caret comparisons.
 export function observeMaskHydrationConstruction(point: NativeMaskPoint, proof: MaskProof) {
   const origin = point.hydrationConstruction;
   if (origin && proof.hydrationOrigin === null && point.owner.alive && !point.owner.open
@@ -405,6 +425,7 @@ export function observeMaskHydrationConstruction(point: NativeMaskPoint, proof: 
     }
   });
 }
+// Recognize a selection originating in the editor created during hydration.
 export function maskHydrationConstructionCaret(
   actual: NativeMaskPoint,
   source: MaskSourcePoint,
@@ -448,6 +469,7 @@ const hydrationFocusedLabels: Record<string, [number, number]> = {
   'step-3:before': [3, -1], 'step-3-substep-0:before': [3, 0],
   'step-3-substep-0:settled': [3, 0], 'step-3-substep-1:before': [3, 1]
 };
+// Account for focus events carried over from the range editor.
 function inheritedRangeFocusEvents(
   events: readonly Data[],
   start: unknown,
@@ -513,6 +535,7 @@ function inheritedRangeFocusEvents(
   ] : ['start-enter-keydown,start-to-end-focusout,focusin-from-start-enter,source-inherited-enter-beforeinput,inherited-enter-keyup'];
   return expected.includes(signature.join(',')) ? ['start-enter-to-end-focus'] : null;
 }
+// Check the focused prefix against the corresponding hydration phase and selection.
 export function maskHydrationFocusedPrefixCaret(
   actual: NativeMaskPoint,
   source: MaskSourcePoint,
@@ -557,9 +580,11 @@ export function maskHydrationFocusedPrefixCaret(
     reference.value, reference.selectionDirection, false);
   return sourceEvents !== null && isSameEventSignature(nativeEvents, sourceEvents);
 }
+// Match events by their recorded signatures across runtimes.
 function isSameEventSignature(actual: string[], source: string[]) {
   return actual.length === source.length && actual.every((value, index) => value === source[index]);
 }
+// Validate the shape of the browser observation before using it in a typed comparison.
 export function readNativeMaskPoint(value: unknown): NativeMaskPoint {
   const point = object(value), owner = object(point.owner);
   assert(['date', 'datetime', 'time'].includes(String(owner.family)));
@@ -568,6 +593,7 @@ export function readNativeMaskPoint(value: unknown): NativeMaskPoint {
   for (const key of ['callbacks', 'modelDates', 'ownerActions', 'lifecycle']) array(owner[key]);
   return value as NativeMaskPoint;
 }
+// Validate editor accessibility against the mounted state, including removal.
 export function verifyMaskNativeAccessibility(point: NativeMaskPoint) {
   if (!point.owner.alive) {
     assert.equal(point.inputs.length, 0);
@@ -597,6 +623,7 @@ export function verifyMaskNativeAccessibility(point: NativeMaskPoint) {
     assert.equal(attr(input, 'aria-expanded'), String(Boolean(visible.length) && index === active));
   });
 }
+// Check internal consistency of a masked input observation before comparing it.
 export function verifyMaskLocalPoint(point: NativeMaskPoint, proof?: MaskProof) {
   const owner = point.owner;
   if (proof) observeMaskHydrationConstruction(point, proof);
@@ -707,6 +734,7 @@ export function verifyMaskLocalPoint(point: NativeMaskPoint, proof?: MaskProof) 
     proof.formats.set(owner.formatProfile, owner.formatValue.identity);
   }
 }
+// Classify the currently observed focus target.
 function focusKind(point: Pick<MaskSourcePoint, 'inputs' | 'focus'>) {
   if (!point.focus) {
     return null;
@@ -715,6 +743,7 @@ function focusKind(point: Pick<MaskSourcePoint, 'inputs' | 'focus'>) {
   if (index !== -1) {
     return { kind: 'input', index };
   }
+  // Read the field needed to identify the initial editor selection.
   const get = (key: string) => point.focus!.attributes.find(row => row[0] === key)?.[1] ?? null;
   return {
     kind: point.focus.tag,
@@ -724,6 +753,7 @@ function focusKind(point: Pick<MaskSourcePoint, 'inputs' | 'focus'>) {
     label: get('aria-label')
   };
 }
+// Restrict initial caret differences to their construction phase.
 function initialCaretConstructionBoundary(
   actual: NativeMaskPoint,
   source: MaskSourcePoint,
@@ -736,6 +766,7 @@ function initialCaretConstructionBoundary(
     && !actual.events.some(event => event.type === 'focusin' && event.targetIdentity === a.identity)
     && !source.events.some(event => event.type === 'focusin' && event.targetIdentity === s.identity);
 }
+// Project the portion of the editor state visible at this checkpoint.
 function visibleState(point: Pick<MaskSourcePoint, 'popups'>) {
   return point.popups.filter(popup => popup.visible).map(popup => ({
     panels: popup.panels.length,
@@ -758,6 +789,7 @@ function visibleState(point: Pick<MaskSourcePoint, 'popups'>) {
       }) }))
   }));
 }
+// Compare visible footer content separately from the rest of the popup.
 export function verifyMaskFooterBoundary(actual: NativeMaskPoint, source: MaskSourcePoint) {
   const native = actual.popups.filter(popup => popup.visible), original = source.popups.filter(popup => popup.visible);
   assert.equal(native.length, original.length);
@@ -796,11 +828,13 @@ export function verifyMaskFooterBoundary(actual: NativeMaskPoint, source: MaskSo
     });
   });
 }
+// Keep the original recorded fields available for direct comparison.
 function rawView(graph: unknown, path: Array<string | number>) {
   const value = { root: rawAt(graph, path), objects: object(graph).objects };
   rawViews.add(value);
   return value;
 }
+// Collect point differences using the identity bindings of the selected source variant.
 export function compareMaskPoint(
   actual: NativeMaskPoint,
   recorded: MaskSourcePoint,
@@ -812,6 +846,7 @@ export function compareMaskPoint(
   const source = saved ? { ...recorded, owner: withSavedMaskRangeOwner(recorded.owner, saved) }
     : recorded;
   const differences: MaskDifference[] = [];
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (field: string, operation: () => void) => {
     try {
       operation();
@@ -970,6 +1005,7 @@ export function compareMaskPoint(
   proof.points++;
   return differences;
 }
+// Require the recorded mask checkpoint to match the observed point.
 export function verifyMaskPoint(
   actual: NativeMaskPoint,
   source: MaskSourcePoint,
@@ -982,6 +1018,7 @@ export function verifyMaskPoint(
 }
 
 interface ProducerFrame { phase: string; chunk: MaskSourceProducerChunk; points: MaskSourceOwner[]; }
+// Derive the comparison key for one version of the owner model.
 function modelSignature(owner: MaskSourceOwner) {
   return JSON.stringify({ family: owner.family, kind: owner.kind, picker: owner.picker,
     model: owner.model,
@@ -989,6 +1026,7 @@ function modelSignature(owner: MaskSourceOwner) {
       encoded: row.value.encoded, aliases: row.value.sameAsAuthored })),
     sharing: owner.modelDates.map(a => owner.modelDates.map(b => a.value.identity === b.value.identity)) });
 }
+// Identify model changes between adjacent producer observations.
 function changedModels(before: MaskSourceOwner | null, after: MaskSourceOwner): MaskSourceOwner[] {
   return after.callbacks.slice(before?.callbacks.length ?? 0).filter(call => call.name === 'change')
     .map(call => {
@@ -1002,6 +1040,7 @@ function changedModels(before: MaskSourceOwner | null, after: MaskSourceOwner): 
           .map(row => ({ path: row.path.slice(1), value: row.value })) };
     });
 }
+// Identify the model interval associated with a group of mask calls.
 function modelWindow(
   index: number,
   previous: MaskSourceOwner | null,
@@ -1019,6 +1058,7 @@ function modelWindow(
   }
   return [points.at(-1)!];
 }
+// Collect the checkpoints that delimit the current phase.
 function phasePoints(
   sample: MaskSample,
   phase: string,
@@ -1058,6 +1098,7 @@ interface SourceWitnessPool {
   frontier: number; limit: number; refs: ReturnType<typeof readMaskSourceProducerChunks>;
   slots: Map<string, SourceWitness[]>; candidates: Map<string, SourceWitness[]>; frames: Map<number, ProducerFrame>;
 }
+// Identify matching producer calls by their observed arguments.
 function producerSignature(call: MaskSourceProducer) {
   return JSON.stringify({ name: call.name, arity: call.actualArgumentCount,
     encodedArguments: call.encodedArguments, returned: call.returned,
@@ -1065,6 +1106,7 @@ function producerSignature(call: MaskSourceProducer) {
       temporal: row.value.temporal, aliases: row.value.sameAsAuthored })),
     sharing: call.dates.map(a => call.dates.map(b => a.value.identity === b.value.identity)) });
 }
+// Locate the reference frame for the requested phase.
 function sourceFrame(
   sample: MaskSample,
   ordinal: number,
@@ -1092,6 +1134,7 @@ function sourceFrame(
   if (pool.frames.size > 4) pool.frames.delete(pool.frames.keys().next().value!);
   return frame;
 }
+// Keep the model fields needed to match a producer invocation.
 function compactModel(owner: MaskSourceOwner): MaskSourceOwner {
   // Keep actual model/Date graphs; cumulative callback/DOM graphs stay in lazy whole parts.
   return {
@@ -1103,6 +1146,7 @@ function compactModel(owner: MaskSourceOwner): MaskSourceOwner {
     authoredProps: null
   };
 }
+// Index the recorded examples used to validate producer behavior.
 function sourceWitnesses(
   sample: MaskSample,
   phase: string,
@@ -1151,6 +1195,7 @@ function sourceWitnesses(
   }
   return pool;
 }
+// Resolve the current model when it replaces an earlier observation.
 function promotedCurrentModel(
   call: MaskSourceProducer,
   owner: MaskSourceOwner,
@@ -1214,6 +1259,7 @@ function promotedCurrentModel(
   }
   return null;
 }
+// Start the call cursor and comparison counters for this mask sample.
 export function createMaskProducerProof(sample: MaskSample) {
   return { sample, cursor: 0, chunks: 0, matchedCalls: 0, localCalls: 0,
     previousOwner: null as MaskSourceOwner | null, returnedIdentity: null as number | null,
@@ -1223,6 +1269,7 @@ export function createMaskProducerProof(sample: MaskSample) {
       actual: MaskSourceProducer; source: MaskSourceProducer; publicSourceIDs: Set<number> }> };
 }
 export type MaskProducerProof = ReturnType<typeof createMaskProducerProof>;
+// Check producer data within the local phase before cross-run comparison.
 function producerLocal(
   call: MaskSourceProducer,
   index: number,
@@ -1264,6 +1311,7 @@ function producerLocal(
     );
   }
 }
+// Associate each invocation window with its owning phase and optional source comparison.
 export function compareMaskProducerChunk(
   chunk: MaskSourceProducerChunk,
   phaseOwners: readonly MaskSourceOwner[],
@@ -1273,6 +1321,7 @@ export function compareMaskProducerChunk(
   compareSource = true
 ): MaskDifference[] {
   const differences: MaskDifference[] = [];
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (field: string, operation: () => void, variant?: MaskSourceVariant) => {
     try {
       operation();
@@ -1424,6 +1473,7 @@ export function compareMaskProducerChunk(
   proof.chunks++;
   return differences;
 }
+// Reconcile deferred producer aliases after the public date bindings are available.
 export function verifyMaskProducerPublicAliases(
   proof: MaskProducerProof,
   publicProof: MaskProof

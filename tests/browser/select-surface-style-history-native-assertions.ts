@@ -26,6 +26,7 @@ export interface NativeStyleHistoryPoint {
   border: SelectSurfaceStyleHistoryDOM;
   owner: NativeStyleHistoryOwner;
 }
+// Capture the editor and root styles alongside the latest owner update.
 export async function readNativeStyleHistory(page: Page): Promise<NativeStyleHistoryPoint> {
   const dom = await page.evaluate(readSelectSurface);
   const border = await page.evaluate(readSelectSurfaceStyleHistory);
@@ -37,6 +38,7 @@ export async function readNativeStyleHistory(page: Page): Promise<NativeStyleHis
   }) as NativeStyleHistoryOwner;
   return { dom, border, owner };
 }
+// Wait for the next stable entry in the style history.
 export async function settleNativeStyleHistory(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -51,9 +53,11 @@ export async function settleNativeStyleHistory(page: Page) {
   }
   throw Error('Native style history did not settle');
 }
+// Keep the original order of border declarations for the cascade comparison.
 function borderDeclarations(node: SelectSurfaceStyleHistoryNode) {
   return node.inlineProperties.filter(property => /^border(?:-|$)/.test(property.name));
 }
+// Check inline CSSOM border declarations separately from computed values.
 export function verifyBorder(
   actual: SelectSurfaceStyleHistoryNode,
   original: SelectSurfaceStyleHistoryNode,
@@ -77,6 +81,7 @@ export function verifyBorder(
   }
   assert.deepEqual(actual.box, original.box, `${label} actual control geometry`);
 }
+// Compare the resulting styles with the ordered source updates.
 export function verifyNativeStyleHistory(
   actual: NativeStyleHistoryPoint,
   original: SelectSurfaceStyleHistoryPoint,
@@ -124,8 +129,10 @@ export function verifyNativeStyleHistory(
   }
 }
 
+// Extract root and input style declarations from the server-rendered control.
 export function readStyleHistorySSRStyles(html: string) {
   const tags = [...html.matchAll(/<(?:div|input)\b[^>]*>/g)].map(match => match[0]);
+  // Read style history from the matching server-rendered element.
   function read(className: string) {
     const tag = tags.find(tag => {
       const classes = tag.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? [];

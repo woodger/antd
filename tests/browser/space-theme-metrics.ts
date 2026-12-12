@@ -1,4 +1,6 @@
+// Measure the computed gaps and item styles under the active theme.
 export function snapshotSpaceTheme() {
+  // Read computed slider styles, including the requested pseudo-element.
   const styles = (node: Element, names: string[]) => {
     const css = getComputedStyle(node);
 

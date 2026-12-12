@@ -22,6 +22,7 @@ export interface NativeSurfaceEdgeOwner {
   calls: SelectSurfaceProducerCall[];
   alive: boolean;
 }
+// Collect caller state independently of computed paint measurements.
 export function readNativeSurfaceEdgeOwner() {
   const detail = {};
   document.querySelector('[data-surface-command]')!.dispatchEvent(new CustomEvent(
@@ -36,6 +37,7 @@ export interface NativeSurfaceEdgePoint {
   owner: NativeSurfaceEdgeOwner;
   topology: ReturnType<typeof readNativeSurfaceTopology>;
 }
+// Wait for stable paint and owner readings after a surface change.
 export async function settleSelectSurfaceEdgeNative(page: Page): Promise<NativeSurfaceEdgePoint> {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -51,6 +53,7 @@ export async function settleSelectSurfaceEdgeNative(page: Page): Promise<NativeS
   }
   throw Error('Native Select surface edge actual DOM/paint/model/callbacks did not settle');
 }
+// Compare invocation details independently of the surrounding trace.
 function sameCall(left: SelectSurfaceProducerCall, right: SelectSurfaceProducerCall) {
   return left.kind === right.kind && left.side === right.side
     && isDeepStrictEqual(left.argument, right.argument) && isDeepStrictEqual(
@@ -59,6 +62,7 @@ function sameCall(left: SelectSurfaceProducerCall, right: SelectSurfaceProducerC
     )
     && left.sameResultAsArgument === right.sameResultAsArgument;
 }
+// Compare placeholder and editor presentation with the recorded edge case.
 export function verifySelectSurfaceEdgeNative(
   actual: NativeSurfaceEdgePoint,
   source: SelectSurfaceEdgePoint,

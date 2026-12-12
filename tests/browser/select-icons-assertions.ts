@@ -23,8 +23,10 @@ export interface NativeIconPoint {
   dom: ReturnType<typeof readSelectSurface>; icons: ReturnType<typeof readSelectIcons>;
   topology: ReturnType<typeof readNativeSurfaceTopology>; owner: NativeIconOwner;
 }
+// Keep a two-way mapping of rendered icon identities for this case.
 export function createIconIdentityLedger() {
   const native = new Map<number, number>(), original = new Map<number, number>();
+  // Compare the matching handle observations at this checkpoint.
   const compare = (
     actual: SelectIconNode | null | undefined,
     source: SelectIconNode | null | undefined,
@@ -50,6 +52,7 @@ export function createIconIdentityLedger() {
       original.set(source.identity, actual.identity);
     }
   };
+  // Release only the icon identities belonging to the default popup.
   return Object.assign(compare, { releaseDefaultPopup(ids: ReadonlySet<number>) {
     for (const id of ids) {
       const actual = original.get(id);
@@ -66,14 +69,19 @@ interface GraphNode { id: number; type: string; array: boolean; authoredRole: un
     set?: unknown
   }> }
 interface Graph { root: unknown; objects: GraphNode[] }
+// Read the reference token from an encoded value.
 const ref = (v: unknown): number | undefined => v && typeof v === 'object' && 'ref' in v ? (v as { ref: number }).ref : undefined;
+// Find the requested property in the recorded object.
 const property = (n: GraphNode, key: string) => n.properties?.find(p => p.key === key)?.value;
+// Recognize the source graph's explicit undefined representation.
 const undefinedValue = (value: unknown) => value !== null && typeof value === 'object'
   && '$' in value && value.$ === 'undefined';
+// Decode an element from the recorded React graph.
 function reactElement(n: GraphNode | undefined) {
   const type = n && property(n, '$$typeof');
   return n?.type === 'object' && type && typeof type === 'object' && 'symbol' in type && type.symbol === 'react.element';
 }
+// Project the publicly observable content of the recorded node.
 function publicReactNode(graph: Graph, node: GraphNode): Graph {
   const keys = ['type', 'key', 'ref', 'props'];
   return { root: { ref: -1 }, objects: [{ id: -1, type: 'object', array: false, authoredRole: null,
@@ -91,6 +99,7 @@ export function verifyIconGraph(
   const a = actualValue as Graph, b = sourceValue as Graph;
   const actual = new Map(a.objects.map(n => [n.id, n])), source = new Map(b.objects.map(n => [n.id, n]));
   const pairs = new Map<number, number>(), reverse = new Map<number, number>();
+  // Traverse the rendered icon graph to match nested content.
   function walk(left: unknown, right: unknown, root = false) {
     const ai = ref(left), bi = ref(right);
     if (ai === undefined || bi === undefined) {
@@ -140,18 +149,23 @@ export function verifyIconGraph(
       y,
       'options'
     ) !== undefined;
+    // Identify equivalent references across producer invocations.
     const aliasKey = (key: unknown) => props && key === 'class' ? 'className' : key;
     // Select's named bindables leave props-rest and are appended separately. This
     // changes only value/open placement and loses an own undefined; every other
     // key, descriptor, value and alias remains checked in its original order.
     const selectBindings = props && !(authoredProps && root)
       && property(y, 'mode') !== 'SECRET_COMBOBOX_MODE_DO_NOT_USE';
+    // Associate a rendered icon with the corresponding source identity.
     const binding = (key: unknown) => key === 'value' || key === 'open';
+    // Represent the case where no icon binding was supplied.
     const omittedBinding = (key: unknown) => selectBindings && binding(key)
       && !x.properties?.some(p => p.key === key) && undefinedValue(property(y, String(key)));
+    // Preserve the source ordering of observed icon calls.
     const ordered = <Value extends { key?: unknown }>(fields: Value[]) => selectBindings
       ? [...fields.filter(p => !binding(p.key)), ...fields.filter(p => p.key === 'value'), ...fields.filter(p => p.key === 'open')]
       : fields;
+    // Identify the producer responsible for the observed icon.
     const iconProducer = (node: GraphNode) => node.type === 'function' && !node.array
       && node.authoredRole !== null && typeof node.authoredRole === 'object' && 'callback' in node.authoredRole
       && typeof node.authoredRole.callback === 'string'
@@ -176,6 +190,7 @@ export function verifyIconGraph(
         assert.equal(x.properties?.some(p => p.key === key), false);
       }
     }
+    // Recognize calls originating from reflection alone.
     const reflectionOnly = (key: unknown) => strictIconProducer && (key === 'arguments' || key === 'caller');
     const sourceFields = ordered(y.ownProperties?.filter(p => !(authoredProps && root && p.key === 'ref')
       && !omittedBinding(p.key) && !reflectionOnly(p.key)) ?? []);
@@ -218,6 +233,7 @@ export function verifyIconGraph(
   }
   walk(a.root, b.root, true);
 }
+// Read the recorded public argument of an icon producer.
 function argument(call: SelectSurfaceProducerCall) {
   const value = decodeSelectSurface(call.argument) as { props?: Record<string, unknown> };
   if (!value?.props) {
@@ -234,6 +250,7 @@ function argument(call: SelectSurfaceProducerCall) {
   }
   return { ...value, props };
 }
+// Match producer calls by the arguments and result they expose.
 function sameInvocation(a: SelectSurfaceProducerCall, b: SelectSurfaceProducerCall) {
   return a.kind === b.kind && a.side === b.side && isDeepStrictEqual(argument(a), argument(b))
     && isDeepStrictEqual(a.result, b.result) && isDeepStrictEqual(a.argumentCount, b.argumentCount)
@@ -295,9 +312,11 @@ export function verifyIconCalls(
 // vite-plugin-svelte emits a twelve-character filename hash using the base64url alphabet.
 const scopeClass = (name: string) =>
   name.startsWith('svelte-') || /^s-[A-Za-z0-9_-]{12}$/.test(name);
+// Project attributes used to compare the rendered icons.
 function attrs(n: SelectIconNode) {
   return n.attributes.map(([name, value]) => [name, name === 'class' ? value.split(/\s+/).filter(c => !scopeClass(c)).join(' ') : value]);
 }
+// Remove compiler boundary markers before comparing rendered children.
 function withoutCompilerComments(html: string) { return html.replace(/<!--[\s\S]*?-->/g, ''); }
 interface IconBoundary {
   control: SelectIconSample['control'];
@@ -307,6 +326,7 @@ interface IconBoundary {
   removeLabel?: string;
   feedbackSVG?: boolean;
 }
+// Recognize the recorded clear-icon variant for this case.
 function usesLegacyClear(owner: IconOwner, sample: SelectIconSample) {
   const own = normalizedSelectSurfaceAuthoredProps(owner.authoredProps);
   const provider = decodeSelectSurface(owner.authoredProvider) as { select?: { allowClear?: unknown } };
@@ -314,6 +334,7 @@ function usesLegacyClear(owner: IconOwner, sample: SelectIconSample) {
   const context = inner === undefined ? provider.select : inner.select;
   return (own.allowClear ?? (sample.control === 'select' ? context?.allowClear : false)) === true;
 }
+// Extract the remove action's label from the original control.
 function sourceRemoveLabel(node: SelectIconNode, nodes: readonly SelectIconNode[]) {
   const index = nodes.indexOf(node);
   const parent = nodes.slice(0, index).reverse().find(n => n.classes.includes('ant-select-selection-item'));
@@ -322,6 +343,7 @@ function sourceRemoveLabel(node: SelectIconNode, nodes: readonly SelectIconNode[
   assert.equal(typeof title, 'string', 'Source remove span belongs to the preceding titled tag');
   return `Удалить ${title}`;
 }
+// Isolate the source user-select difference from other style declarations.
 function withoutSourceUserSelect(node: SelectIconNode, label: string) {
   const declaration = node.inlineProperties.find(p => p.name === 'user-select');
   assert.deepEqual(
@@ -340,6 +362,7 @@ function withoutSourceUserSelect(node: SelectIconNode, label: string) {
     ? cssText ? [[key, cssText]] : [] : [[key, value]]);
   return { ...node, styleAttribute: cssText || null, cssText, inlineProperties, attributes };
 }
+// Check the actual feedback icon's SVG attributes.
 function verifyFeedbackSVGAttributes(actual: string[][], source: string[][], label: string) {
   assert.deepEqual(Object.fromEntries(actual.filter(([key]) => key !== 'class')),
     { 'aria-hidden': 'true', focusable: 'false', viewBox: '64 64 896 896' }, label + ' fixed Native feedback SVG attributes');
@@ -360,8 +383,11 @@ export function verifyIconNode(
   let actual = actualNode, source = sourceNode;
   let currentAttrs = attrs(actual), originalAttrs = attrs(source);
   let wrapper = false;
+  // Check a complete class token without matching a longer class name.
   const hasClass = (name: string) => source.classes.includes(name);
+  // Read the requested attribute without conflating absence and empty text.
   const attribute = (values: string[][], key: string) => values.find(([name]) => name === key)?.[1];
+  // Exclude one renderer-specific attribute from the comparison.
   const removeAttribute = (key: string, value: string | undefined, original = false) => {
     const values = original ? originalAttrs : currentAttrs;
     assert.equal(
@@ -376,6 +402,7 @@ export function verifyIconNode(
       currentAttrs = values.filter(([name]) => name !== key);
     }
   };
+  // Remove only the internal class tokens from the observed node.
   const removePrivateClass = (name: string) => {
     assert.equal(
       actual.classes.includes(name),
@@ -530,10 +557,12 @@ export function verifyIconNode(
   else {
     assert.deepEqual(currentAttrs, originalAttrs, label + ' all attributes/order');
   }
+  // Collect class tokens for comparison independently of attribute order.
   const classes = (values: string[][]) => attribute(values, 'class')?.split(/\s+/).filter(Boolean) ?? [];
   assert.deepEqual(classes(currentAttrs), classes(originalAttrs), label + ' all classes/order');
   if (source.tag.toLowerCase() === 'svg') {
     if (boundary?.feedbackSVG) {
+      // Traverse nested children in document order.
       const descendants = (html: string) => withoutCompilerComments(html).slice(html.indexOf('>') + 1)
         .replace(/ class="(?:svelte-[^"]+|s-[A-Za-z0-9_-]{12})"/g, '');
       assert.equal(
@@ -562,11 +591,13 @@ export function verifySelectIconSSRNodes(
 ) {
   const legacyClear = usesLegacyClear(owner, sample);
   const metadata = (decodeSelectSurface(owner.settings) as { metadata?: boolean }).metadata === true;
+  // Extract CSS declarations for the current comparison.
   const declarations = (style: string) => style.split(';').filter(part => part.trim()).map(part => {
     const match = /^\s*([\w-]+)\s*:\s*(.*?)\s*(!important)?\s*$/.exec(part);
     assert(match, label + ' fixed authored icon declaration is retained');
     return { property: match[1], value: match[2], priority: match[3] ?? '' };
   });
+  // Keep public node attributes when comparing renderer output.
   const clean = (attributes: string[][]) => attributes.flatMap(([key, value]) => {
     if (key !== 'class') {
       return [[key, value]];
@@ -574,12 +605,16 @@ export function verifySelectIconSSRNodes(
     const classes = value.split(/\s+/).filter(c => !scopeClass(c));
     return classes.length ? [[key, classes.join(' ')]] : [];
   });
+  // Read the requested icon attribute from the recorded list.
   const get = (attributes: string[][], key: string) => attributes.find(([name]) => name === key)?.[1];
+  // Compare the rendered icon structure with the server reference.
   const compare = (a: SSRIconElement, b: SSRIconElement, point: string, feedbackSVG = false) => {
     let x = clean(a.attributes), y = clean(b.attributes), tag = a.tag;
     const classes = get(y, 'class')?.split(/\s+/) ?? [];
+    // Match the expected icon role by its supplied name.
     const is = (name: string) => classes.includes(name);
     let wrapper = false;
+    // Exclude the specified implementation field from the cross-runtime comparison.
     const drop = (key: string, value: string | undefined, original = false) => {
       const attrs = original ? y : x;
       assert.equal(get(attrs, key), value, point + '/' + key);
@@ -590,6 +625,7 @@ export function verifySelectIconSSRNodes(
         x = attrs.filter(([name]) => name !== key);
       }
     };
+    // Identify internal class tokens that are specific to the renderer.
     const privateClass = (name: string) => {
       assert(get(x, 'class')?.split(/\s+/).includes(name), point + ' known Native wrapper class');
       x = x.map(([key, value]) => [key, key === 'class' ? value.split(/\s+/).filter(c => c !== name).join(' ') : value]);
@@ -712,6 +748,7 @@ export function verifySelectIconSSRNodes(
     }
   }
 }
+// Capture live icons with the control and owner information needed for comparison.
 export async function readNativeSelectIcons(page: Page): Promise<NativeIconPoint> {
   const dom = await page.evaluate(readSelectSurface), icons = await page.evaluate(readSelectIcons), topology = await page.evaluate(readNativeSurfaceTopology);
   const owner = await page.evaluate(() => {
@@ -727,6 +764,7 @@ export async function readNativeSelectIcons(page: Page): Promise<NativeIconPoint
   });
   return { dom, icons, topology, owner };
 }
+// Wait for consecutive equal icon observations after an owner update.
 export async function settleNativeSelectIcons(page: Page) {
   let previous = '', stable = 0;
   for (let i = 0; i < 90; i++) {
@@ -740,6 +778,7 @@ export async function settleNativeSelectIcons(page: Page) {
   }
   throw Error('Actual Native public icon owner, all raw ledgers and UI did not settle');
 }
+// Compare rendered icons and producer identities at one checkpoint.
 export function verifySelectIconPoint(
   actual: NativeIconPoint,
   source: IconPoint,
@@ -752,6 +791,7 @@ export function verifySelectIconPoint(
   controlledCloseCalls?: readonly SelectSurfaceProducerCall[]
 ) {
   const failures: string[] = [];
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, run: () => void) => {
     try {
     run();
@@ -764,6 +804,7 @@ export function verifySelectIconPoint(
   const defaultPopup = sample.control === 'select' && authoredProps.popupRender === undefined;
   const unmountedPopup = defaultPopup && source.dom.view.popup.present && !source.dom.view.popup.visible
     && !actual.dom.view.popup.present;
+  // Determine whether this icon belongs to the source popup.
   const inSourcePopup = (node: SelectIconNode) => Boolean(source.icons.current.popup?.html.includes(node.html)
     && (node.tag.toLowerCase() === 'svg' || node.box && Object.values(node.box).every(value => value === 0)));
   const currentNodes = unmountedPopup ? source.icons.nodes.filter(node => !inSourcePopup(node)) : source.icons.nodes;
@@ -812,6 +853,7 @@ export function verifySelectIconPoint(
     rootDisabled: actual.dom.view.editor.disabled && source.dom.view.editor.disabled
       && actual.icons.current.root?.classes.includes('ant-select-disabled') === true
       && source.icons.current.root?.classes.includes('ant-select-disabled') === true };
+  // Compare the relevant DOM node with the corresponding source node.
   const verifyNode = (node: SelectIconNode, original: SelectIconNode, nodeLabel: string) => verifyIconNode(node, original, nodeLabel,
     { ...boundary, removeLabel: original.classes.includes('ant-select-selection-item-remove')
       ? sourceRemoveLabel(original, source.icons.nodes) : undefined,
@@ -875,6 +917,7 @@ export function verifySelectIconPoint(
         true,
         label + ' committed retiring editor was focused'
       );
+      // Detect an inner provider before resolving icon settings.
       const hasInner = (owner: IconOwner) => {
         const settings = decodeSelectSurface(owner.settings) as { inner?: unknown };
         return settings.inner !== undefined && settings.inner !== 'omitted';
@@ -1037,6 +1080,7 @@ export function verifySelectIconPoint(
     }
   });
   check('all-authored-icon-nodes', () => {
+    // Recover the caller's authored icon options.
     const authored = (nodes: SelectIconNode[]) => nodes.filter(n => n.attributes.some(([name]) => name === 'data-select-icons-node'));
     const x = authored(actual.icons.nodes), y = authored(currentNodes);
     assert.equal(x.length, y.length);
@@ -1047,6 +1091,7 @@ export function verifySelectIconPoint(
   });
   check('observed-root-icon-attributes', () => {
     const names = new Set(['suffix', 'suffixicon', 'loadingicon', 'menuitemselectedicon', 'removeicon']);
+    // Select the effective icon observations for this owner.
     const observed = (node: SelectIconNode | null) => node?.attributes.filter(([key]) => names.has(key.toLowerCase())) ?? [];
     assert.deepEqual(
       observed(actual.icons.current.root),

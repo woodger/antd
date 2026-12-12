@@ -16,29 +16,38 @@ export type NativePoint = { dom: SelectTagCloseHandleDOM; owner: Omit<NativeOwne
   eventCount: number; rawEventCount: number; producerCount: number; invocationCount: number; retentionCount: number; lifecycleCount: number; bodyActivityCount: number; componentObservationCount: number } };
 export type NativeLedger = TagCloseHandleSourceLedger & { componentObservations: ComponentsObservation[] };
 const keys = ['label', 'value', 'index', 'disabled', 'closable', 'onClose', 'isMaxTag'];
+// Read an attribute from a recorded element without querying the live DOM.
 const attr = (node: { attributes: string[][] }, name: string) => node.attributes.find(([key]) => key === name)?.[1];
+// Recognize the generated class token independently of its scope hash.
 const compiler = (name: string) => /^(?:svelte-[\w-]+|s-[\w-]+)$/.test(name);
+// Require an object before traversing the close-handle record.
 const record = (value: unknown) => {
   assert(value && typeof value === 'object');
   return value as Record<string, unknown>;
 };
+// Decode the stored graph value for the current tag.
 const decode = (value: unknown) => decodeSelectSurface(value) as Record<string, unknown>;
+// Resolve the reference ID without assuming that a value is an object.
 const refId = (value: unknown) => {
   const id = record(value).ref;
   assert.equal(typeof id, 'number');
   return id as number;
 };
+// Locate the original tag information in the renderer's argument graph.
 const sourceInfo = (call: SelectSurfaceProducerCall) => readTagCloseHandleSourceInfo(call as TagCloseHandleProducerCall);
+// Resolve one reference against its own graph's object table.
 function rawNode(graph: TagCloseHandleRawGraph, reference: unknown) {
   const id = record(reference).ref;
   const node = graph.objects.find(node => node.id === id);
   assert(node);
   return node;
 }
+// Fetch a property without dropping an explicitly encoded undefined.
 function rawProperty(graph: TagCloseHandleRawGraph, reference: unknown, key: string) {
   const matchingProperty = rawNode(graph, reference).properties?.find(property => property.key === key);
   return matchingProperty?.value;
 }
+// Validate the serialized callable and its own properties before checking aliases.
 export function verifyHandleFunction(
   graph: TagCloseHandleRawGraph,
   reference: unknown,
@@ -54,6 +63,7 @@ export function verifyHandleFunction(
   assert.equal(rawProperty(graph, reference, 'length'), 1);
   assert.equal(rawProperty(graph, reference, 'name'), 'onClose');
 }
+// Extract the tag information passed to the recorded invocation.
 function callInfo(call: SelectSurfaceProducerCall) {
   const argumentsValue = record(call.argument), rows = argumentsValue.properties as Array<{
     key: string;
@@ -126,6 +136,7 @@ export function verifyUnusedRestDefinition(
   }
   assert(body.every(row => decode(row.info).isMaxTag === false), 'Native has no fake rest body');
 }
+// Compare ordinary tag render calls without relying on a close action.
 export function verifyNormalTagCalls(
   actual: readonly SelectSurfaceProducerCall[],
   originals: readonly SelectSurfaceProducerCall[],
@@ -134,7 +145,9 @@ export function verifyNormalTagCalls(
   const source = originals.filter(call => call.kind === 'tagRender').filter(call => !sourceInfo(call).isMaxTag);
   const current = actual.filter(call => call.kind === 'tagRender');
   assert(source.length && current.length);
+  // Restrict this comparison to literal scalar arguments.
   const scalar = (info: Record<string, unknown>) => ['value', 'index', 'disabled', 'closable', 'isMaxTag'].map(key => [key, info[key]]);
+  // Match the current observation with its recorded counterpart.
   const matches = (call: SelectSurfaceProducerCall, other: SelectSurfaceProducerCall) => same(
     scalar(callInfo(call)),
     scalar(sourceInfo(other))
@@ -185,6 +198,7 @@ export function verifyNormalTagCalls(
     );
   }
 }
+// Check the exposed handle fields separately from callable identity.
 function handleFields(value: unknown) {
   const handle = record(value);
   const info = record(handle.info), fields = info.properties as Array<{
@@ -213,6 +227,7 @@ function handleFields(value: unknown) {
     infoFields
   };
 }
+// Verify the owner's handle observations across successive tag renders.
 export function verifyTagCloseHandleOwner(
   actual: NativePoint['owner'],
   source: TagCloseHandleSourcePoint['owner'],
@@ -239,6 +254,7 @@ export function verifyTagCloseHandleOwner(
     );
   }
 }
+// Compare the ordered record of tag handle calls and identities.
 export function verifyTagCloseHandleLedger(
   actual: NativeLedger,
   source: SourceCSRCase,
@@ -323,6 +339,7 @@ export function verifyTagCloseHandleLedger(
     }), label + ' actual body belongs to a normal Source public info');
   }
 }
+// Link each rendered tag back to the matching producer call.
 export function verifyTagCloseHandleBodyAliases(
   calls: readonly SelectSurfaceProducerCall[],
   body: readonly { info: unknown; rawInfo: TagCloseHandleRawGraph }[],
@@ -350,6 +367,7 @@ export function verifyTagCloseHandleBodyAliases(
     }
   }
 }
+// Check cursor and selection bounds on the connected editor.
 export function verifyTagCloseHandleSelection(
   actual: TagCloseHandleDOMNode,
   source: TagCloseHandleDOMNode,
@@ -375,10 +393,12 @@ export interface IdentityProof { pairs: Map<number, number>; reverse: Map<number
   actual: NativePoint;
   source: TagCloseHandleSourcePoint
 } }
+// Allocate fresh identity bindings for each tag removal scenario.
 export const createTagCloseIdentityProof = (): IdentityProof => ({
   pairs: new Map(),
   reverse: new Map()
 });
+// Compare the rendered tags and handle state at one interaction checkpoint.
 export function verifyTagCloseHandlePoint(
   actual: NativePoint,
   source: TagCloseHandleSourcePoint,
@@ -407,6 +427,7 @@ export function verifyTagCloseHandlePoint(
   });
   const scope = attr(a[0], 'class')!.split(/\s+/).find(compiler);
   assert(scope);
+  // Describe the expected tag children, preserving their order.
   const childShape = (child: TagCloseHandleDOMNode['childNodes'][number]) => ({
     type: child.type,
     name: child.name,
@@ -417,16 +438,20 @@ export function verifyTagCloseHandlePoint(
     name: '#text',
     text: ''
   };
+  // Keep element nodes separate from text and compiler markers.
   const elements = (node: TagCloseHandleDOMNode) => node.childNodes.filter(child => child.type === 1).map(childShape);
+  // Collect the character content of the recorded child nodes.
   const chars = (count: number, node: typeof comment | typeof empty) => Array.from(
     { length: count },
     () => node
   );
+  // Escape literal text before embedding it in the matcher.
   const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll(
     '>',
     '&gt;'
   );
   for (const [index, node] of s.entries()) {
+    // Select the current entry from the handle trace.
     const current = a[index], classes = attr(node, 'class')?.split(/\s+/) ?? [], has = (name: string) => classes.includes(name);
     const expectedTag = has('ant-select-suffix') ? 'SPAN' : node.tag;
     assert.equal(current.tag, expectedTag);

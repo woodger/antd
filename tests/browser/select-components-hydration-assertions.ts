@@ -10,6 +10,7 @@ export const selectComponentsHydrationSSRMarker = 'data-ant-native-select-compon
 export const selectComponentsConnectedRemovalBlur = ['blur', { type: 'focusout', key: { $: 'undefined' },
   defaultPrevented: false, propagationStopped: false, target: 'TEXTAREA', currentTarget: 'DIV' }];
 
+// Wait for the hydrated control to stop changing before testing its identity.
 export async function settleSelectComponentsHydration(page: Page): Promise<ComponentsHydrationPoint> {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 80; attempt++) {
@@ -27,6 +28,7 @@ export async function settleSelectComponentsHydration(page: Page): Promise<Compo
   }
   throw Error('Native components hydration did not settle');
 }
+// Extract the focus event for the relevant editor phase.
 function focusEvent(value: unknown) {
   if (!Array.isArray(value) || !['focus', 'blur'].includes(String(value[0]))
     || !value[1] || typeof value[1] !== 'object') {
@@ -38,6 +40,7 @@ function focusEvent(value: unknown) {
   }
   return [value[0], { ...event, type: event.type === 'focus' ? 'focusin' : 'focusout' }, ...value.slice(2)];
 }
+// Retain the caller's marker attributes across hydration.
 function markerAttributes(node: ComponentsHydrationNode, allowed: boolean) {
   const marker = node.attributes.filter(([name]) => name === selectComponentsHydrationSSRMarker);
   assert.deepEqual(
@@ -47,6 +50,7 @@ function markerAttributes(node: ComponentsHydrationNode, allowed: boolean) {
   );
   return allowed ? node.attributes.filter(([name]) => name !== selectComponentsHydrationSSRMarker) : node.attributes;
 }
+// Identify the registered editor separately from its root.
 function editor(
   actual: ComponentsHydrationNode | null,
   source: ComponentsHydrationNode | null,
@@ -69,6 +73,7 @@ function editor(
     assert.deepEqual(actual.selection, source.selection, 'selection');
   }
 }
+// Decode the original callback event from the source record.
 function sourceCallbackEvent(value: unknown) {
   const event = focusEvent(value);
   if (!Array.isArray(event) || event[0] !== 'change' || event.length !== 3
@@ -79,6 +84,7 @@ function sourceCallbackEvent(value: unknown) {
   // typed value without a raw option. Preserve value, event order and all raw rows.
   return [event[0], event[1], {}];
 }
+// Identify removal while the reference still has a pending update.
 function pendingSourceRemoval(
   entry: ComponentsHydrationSourceCase,
   point: ComponentsHydrationPoint
@@ -116,6 +122,7 @@ export function verifySelectComponentsHydrationPoint(
   label: string
 ) {
   const failures: string[] = [];
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, fn: () => void) => {
     try {
     fn();
@@ -219,6 +226,7 @@ export function verifySelectComponentsHydrationPoint(
     ...(pendingSourceRemoval(entry, source) ? ['removed-control-pending-close', 'native-connected-input-removal-blur'] : [])
   ] };
 }
+// Replay focus and editing actions against the hydrated editor.
 export async function actSelectComponentsHydration(
   page: Page,
   action: SelectComponentsHydrationAction

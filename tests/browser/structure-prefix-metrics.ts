@@ -1,3 +1,4 @@
+// Record structural component classes and inherited presentation together.
 export function snapshotStructurePrefix() {
   return Object.fromEntries(
     [...document.querySelectorAll<HTMLElement>('[data-structure-prefix-scope]')]

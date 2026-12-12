@@ -1,3 +1,4 @@
+// Inspect Mentions feedback placement and computed text styles.
 export function readFormFeedbackMentions() {
   const host = document.querySelector<HTMLElement>('[data-feedback-case]')!;
   const prefix = host.dataset.feedbackPrefix!;

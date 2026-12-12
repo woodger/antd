@@ -1,3 +1,4 @@
+// Compare actual scroll extents and scrollbar visibility classes.
 export function readTreeScrollbar(source: boolean) {
   const host = document.querySelector<HTMLElement>('[data-tree-scrollbar-host]')!;
   const kind = host.dataset.treeScrollbarKind!;

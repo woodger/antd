@@ -1,8 +1,10 @@
+// Record the form state exposed through attributes of the slotted control.
 export function formSlotContextMetrics() {
   const main = document.querySelector<HTMLInputElement>('input[aria-label="main control"]')!;
   const selector = document.querySelector('.ant-select')!;
   const state = document.querySelector('output[aria-label="Slot binding snapshot"]')!.textContent!;
 
+  // Associate helper content with the editor that describes it.
   function helper(kind: string) {
     const node = document.querySelector<HTMLInputElement>(`input[aria-label="${kind} draft"]`)!;
 

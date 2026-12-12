@@ -1,3 +1,4 @@
+// Measure themed headings, inline code and the edit control.
 export function snapshotTypographyTheme() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   function properties(node: Element) {

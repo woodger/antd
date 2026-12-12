@@ -1,3 +1,4 @@
+// Measure panel geometry and divider styles after theme resolution.
 export function snapshotSplitterTheme() {
   return Object.fromEntries(
     [...document.querySelectorAll<HTMLElement>('[data-splitter-theme]')].map(host => {
@@ -39,6 +40,7 @@ export function snapshotSplitterTheme() {
   );
 }
 
+// Inspect the active drag cursor and handle background during resizing.
 export function snapshotSplitterThemeInteraction() {
   const dragger = document.querySelector('[data-splitter-theme="normal"] .ant-splitter-bar-dragger')!;
   const before = getComputedStyle(dragger, '::before');

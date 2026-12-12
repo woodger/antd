@@ -1,3 +1,4 @@
+// Read label and control geometry in the configured column layout.
 export function formColumnsMetrics() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   function properties(node: Element, names: string[]) {
@@ -11,6 +12,7 @@ export function formColumnsMetrics() {
     const control = row.querySelector(':scope > .ant-form-item-control')!;
     const rect = row.getBoundingClientRect();
 
+    // Read computed presentation for a single rendered element.
     function metrics(node: Element) {
       const bounds = node.getBoundingClientRect();
 

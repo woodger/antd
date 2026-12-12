@@ -6,16 +6,20 @@ import { readNativeWeek, readNativeWeekProducers }
 import { readNativeWeekPoint, type NativeWeekPoint }
   from './date-picker-week-assertions';
 
+// Read the live picker in its page context and validate the transferred observation.
 export async function readWeek(page: Page) {
   return readNativeWeekPoint(await page.evaluate(readNativeWeek));
 }
+// Read producer calls from the supplied cursor without reloading previous chunks.
 export const readWeekProducers = (page: Page, cursor: number) =>
   page.evaluate(readNativeWeekProducers, cursor);
+// Let pending frame and task callbacks run before the next picker observation.
 async function drainWeek(page: Page) {
   await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => {
     requestAnimationFrame(() => setTimeout(resolve, 25));
   })));
 }
+// Wait for consecutive identical picker observations within the bounded retry window.
 export async function settleWeek(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 70; attempt++) {
@@ -30,6 +34,7 @@ export async function settleWeek(page: Page) {
   }
   throw Error('Complete Native week observation did not settle');
 }
+// Establish the sample's viewport and page state before the first picker action.
 export async function openWeek(page: Page, sample: WeekSample) {
   await page.setViewportSize({ width: 1440, height: 1000 });
   const fixedTime = new Date('2024-06-10T08:23:45.678Z');
@@ -39,11 +44,13 @@ export async function openWeek(page: Page, sample: WeekSample) {
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(1200, 800);
 }
+// Mark the action index in the owner trace before driving the corresponding interaction.
 export async function actWeek(page: Page, action: WeekAction, index: number) {
   await page.evaluate(index => window.nativeWeek.setActionIndex(index), index);
   const before = await readWeek(page);
   const popup = page.locator('[data-picker-popup]:visible');
   const panel = popup.locator('.ant-picker-panel').nth('panel' in action ? action.panel : 0);
+  // Match the complete literal label, including regular expression characters.
   const exactText = (value: string) => new RegExp('^'
     + value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
   let target;
@@ -140,6 +147,7 @@ export async function actWeek(page: Page, action: WeekAction, index: number) {
   }
   return { index, action, before, actionEvidence, afterCall: await readWeek(page) };
 }
+// Collect observations around unmount so delayed callbacks remain visible to the test.
 export async function disposeWeek(page: Page, hooks?: {
   beforeUnmount?: (point: NativeWeekPoint) => void | Promise<void>;
   afterCleanup?: (point: NativeWeekPoint) => void | Promise<void>;

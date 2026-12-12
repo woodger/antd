@@ -1,4 +1,6 @@
+// Measure the computed effects of semantic tree classes.
 export function readTreeSemantics(prefix: string) {
+  // Measure a single themed tree element.
   function metric(node: Element | null) {
     if (!node) {
       return null;
@@ -14,6 +16,7 @@ export function readTreeSemantics(prefix: string) {
       paddingLeft: css.paddingLeft
     };
   }
+  // Capture theme effects on the tree embedded in a selection popup.
   function treeMetric(container: Element) {
     return {
       root: metric(container.querySelector(`.${prefix}`)),

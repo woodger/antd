@@ -1,3 +1,4 @@
+// Check the prefixed Masonry root and positioned items.
 export function snapshotMasonryPrefix() {
   return Object.fromEntries(
     [...document.querySelectorAll<HTMLElement>('[data-masonry-prefix-scope]')].map(scope => {

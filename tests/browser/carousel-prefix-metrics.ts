@@ -1,3 +1,4 @@
+// Record the active slide and the classes used by the carousel track.
 export function snapshotCarouselPrefix() {
   // Removes internal runtime classes and sorts the rest for comparison.
   const classes = (node: Element) => [...node.classList].filter(name =>

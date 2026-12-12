@@ -1,3 +1,4 @@
+// Record link destinations and positioning under the current anchor configuration.
 export function snapshotAnchorConfiguration() {
   const root = document.querySelector('#anchor-config-fixture .anchor-config-main .ant-anchor-wrapper')!;
 

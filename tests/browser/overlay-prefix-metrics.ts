@@ -1,3 +1,4 @@
+// Find the actual trigger for each overlay type before inspecting its classes.
 export function snapshotOverlayPrefixTriggers(component: string) {
   const selector = component === 'slider' ? '#config-case .ant-slider-handle'
     : component === 'avatar-group' ? '#config-case .ant-avatar-group-more, #config-case .ant-avatar-group>.ant-avatar:last-child'
@@ -8,6 +9,7 @@ export function snapshotOverlayPrefixTriggers(component: string) {
       ? name.endsWith('-open') : true).sort());
 }
 
+// Compare the mounted overlay's class names with the selected prefix.
 export function snapshotOverlayPrefix(sample: { component: string; prefixCls?: string }) {
   const tooltip = sample.component === 'tooltip' || sample.component === 'slider'
     || sample.component === 'typography';
@@ -25,6 +27,7 @@ export function snapshotOverlayPrefix(sample: { component: string; prefixCls?: s
     .filter(name => (name === prefix || name.startsWith(`${prefix}-`)
       || sample.component === 'popconfirm' && (name === confirm || name.startsWith(`${confirm}-`)))
       && !name.endsWith('-css-var')).sort() : null;
+  // Record the colors actually painted on this overlay part.
   const paint = (node: HTMLElement | null) => {
     if (!node) {
       return null;
@@ -43,6 +46,7 @@ export function snapshotOverlayPrefix(sample: { component: string; prefixCls?: s
   };
 
   return roots.map(root => {
+    // Locate a popup slot under the effective component prefix.
     const slot = (name: string) => root.querySelector<HTMLElement>(`.${CSS.escape(`${prefix}-${name}`)}`);
     const title = sample.component === 'popconfirm'
       ? root.querySelector<HTMLElement>(`.${CSS.escape(`${confirm}-title`)}`) : slot('title');

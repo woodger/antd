@@ -1,3 +1,4 @@
+// Check avatar class names and text sizing after prefix substitution.
 export function snapshotAvatarPrefix(host: HTMLElement, sample: {
   prefixCls?: string; itemPrefix?: string; group?: boolean;
 }) {
@@ -8,6 +9,7 @@ export function snapshotAvatarPrefix(host: HTMLElement, sample: {
     .filter(name => name === value || name.startsWith(`${value}-`))
     .filter(name => name !== `${value}-css-var` && name !== 'ant-avatar-css-var')
     .sort();
+  // Include class substitutions in the avatar geometry comparison.
   const metric = (node: HTMLElement, value: string) => {
     const style = getComputedStyle(node);
     const text = node.querySelector(`.${CSS.escape(`${value}-string`)}`);

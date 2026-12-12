@@ -1,3 +1,4 @@
+// Capture the tooltip surface and arrow alongside its typography trigger.
 export function snapshotTypographyTooltip(prefix = 'ant-tooltip') {
   const popup = document.querySelector<HTMLElement>(`.${CSS.escape(prefix)}`);
   if (!popup || getComputedStyle(popup).display === 'none' || !popup.getClientRects().length) {

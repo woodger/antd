@@ -1,3 +1,4 @@
+// Verify prefixed step slots in the rendered reading direction.
 export function snapshotStepsPrefix() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-steps-prefix]')]
     .map(host => {

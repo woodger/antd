@@ -1,3 +1,4 @@
+// Inspect the progress line's painted segments and accessible value.
 export function snapshotProgressLine(prefix = 'ant-progress') {
   const root = document.querySelector('[data-progress-line]')!
     .querySelector<HTMLElement>(`.${prefix}`)!;

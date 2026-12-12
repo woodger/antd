@@ -1,3 +1,4 @@
+// Capture feedback status together with the open and selected control state.
 export function readFormFeedback() {
   const host = document.querySelector<HTMLElement>('[data-feedback-case]')!;
   const prefix = host.dataset.feedbackPrefix!;

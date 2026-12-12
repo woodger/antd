@@ -1,3 +1,4 @@
+// Inspect component classes together with the values and checked states they expose.
 export function snapshotCorePrefix() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const style = (node: Element) => {

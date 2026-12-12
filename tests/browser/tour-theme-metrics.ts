@@ -1,3 +1,4 @@
+// Measure the mounted tour surface and content under the active theme.
 export function snapshotTourTheme() {
   const root = document.querySelector('.ant-tour')!;
   // Fixes computed declarations. The missing node remains null in the picture.
@@ -30,6 +31,7 @@ export function snapshotTourTheme() {
     arrowClip: arrow ? getComputedStyle(arrow, '::before').clipPath : null
   };
 }
+// Collect the CSS custom properties declared for the tour.
 export function snapshotTourThemeVariables(prefix: string) {
   const root = document.querySelector('.ant-tour')!;
   const declarations: Record<string, string> = {};

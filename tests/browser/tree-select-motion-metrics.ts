@@ -25,12 +25,14 @@ export function installTreeSelectMotionClock() {
   };
   window.cancelAnimationFrame = id => { queue.delete(id); };
 
+  // Locate popup surfaces belonging to this tree control.
   function popups() {
     const roots: ParentNode[] = [document];
     const shadow = document.querySelector('[data-motion-shadow]')?.shadowRoot;
     if (shadow) roots.push(shadow);
     return roots.flatMap(root => [...root.querySelectorAll<HTMLElement>('.motion-audit-popup')]);
   }
+  // Hold the animation state at a reproducible time for measurement.
   function freeze() {
     if (!active) return;
     for (const popup of popups()) {
@@ -46,7 +48,9 @@ export function installTreeSelectMotionClock() {
   observer.observe(document, {
     childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style']
   });
+  // Allow the browser to finish a task between motion samples.
   const task = () => new Promise<void>(resolve => window.setTimeout(resolve, 0));
+  // Flush queued work before inspecting the current animation state.
   async function drain() {
     await Promise.resolve();
     await new Promise<void>(resolve => originalRequest.call(window, () => resolve()));
@@ -57,6 +61,7 @@ export function installTreeSelectMotionClock() {
   }
 
   scope.treeSelectMotionFrameClock = {
+    // Move the controlled clock forward by the requested frame count.
     async advance(count) {
       await drain();
       for (let index = 0; index < count; index++) {
@@ -67,6 +72,7 @@ export function installTreeSelectMotionClock() {
         await drain();
       }
     },
+    // Select the precise time used for the next animation observation.
     async setTime(time) {
       freeze();
       for (const popup of popups()) {
@@ -78,7 +84,9 @@ export function installTreeSelectMotionClock() {
       await drain();
       await scope.treeSelectMotionFrameClock!.advance(1);
     },
+    // Report outstanding work on the installed motion clock.
     pending: () => queue.size,
+    // Release the fixture's frame controls and restore browser scheduling.
     stop() {
       active = false;
       observer.disconnect();
@@ -90,12 +98,14 @@ export function installTreeSelectMotionClock() {
   };
 }
 
+// Advance the fixture's frame clock without using real-time delays.
 export async function advanceTreeSelectMotionFrames(count = 1) {
   const clock = (window as MotionClockWindow).treeSelectMotionFrameClock;
   if (!clock) throw Error('Install the public TreeSelect motion clock before mounting');
   await clock.advance(count);
 }
 
+// Set the installed motion clock before sampling an intermediate frame.
 export async function setTreeSelectMotionTime(time: number) {
   const clock = (window as MotionClockWindow).treeSelectMotionFrameClock;
   if (!clock) throw Error('Install the public TreeSelect motion clock before mounting');
@@ -113,11 +123,14 @@ export function readTreeSelectMotion() {
   const shadow = document.querySelector('[data-motion-shadow]')?.shadowRoot;
   const popup = shadow?.querySelector<HTMLElement>('.motion-audit-popup')
     ?? document.querySelector<HTMLElement>('.motion-audit-popup');
+  // Keep fractional layout noise out of the recorded coordinates.
   const round = (value: number) => Math.round(value * 1000) / 1000;
+  // Measure the observed element in viewport coordinates.
   const rect = (node: Element) => {
     const box = node.getBoundingClientRect();
     return { x: round(box.x), y: round(box.y), width: round(box.width), height: round(box.height) };
   };
+  // Read the requested motion value from the mounted fixture.
   const output = (name: string) => {
     const node = document.querySelector(`[data-motion-${name}]`);
     return node ? JSON.parse(node.textContent || 'null') : null;

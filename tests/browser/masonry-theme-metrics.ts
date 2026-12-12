@@ -1,3 +1,4 @@
+// Measure themed Masonry spacing and item placement after layout.
 export function snapshotMasonryTheme() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const css = (node: Element, properties: string[]) => {

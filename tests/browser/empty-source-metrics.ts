@@ -1,3 +1,4 @@
+// Record the empty image and text actually rendered for this example.
 export function snapshotEmptySource(prefix = 'ant-empty') {
   const root = document.querySelector('[data-empty-source-frame]')!
     .querySelector<HTMLElement>(`.${prefix}`)!;
@@ -9,12 +10,14 @@ export function snapshotEmptySource(prefix = 'ant-empty') {
   const style = (node: Element, keys: string[]) => Object.fromEntries(keys.map(key =>
     [key, getComputedStyle(node).getPropertyValue(key)]
   ));
+  // Find the empty-state wrapper for the requested part.
   const part = (name: string) => root.querySelector<HTMLElement>(`.${prefix}-${name}`);
   const image = part('image');
   const description = part('description');
   const footer = part('footer');
   const svg = image?.querySelector('svg');
   const img = image?.querySelector('img');
+  // Preserve each empty-state slot's content and presentation together.
   const slot = (node: HTMLElement | null) => node ? {
     classes: classes(node),
     text: node.textContent!.trim().replace(/\s+/g, ' '),

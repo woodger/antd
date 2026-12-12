@@ -1,3 +1,4 @@
+// Capture the prefixed transfer sections and action buttons.
 export function snapshotTransferPrefix() {
   // Fixes computed declarations. The missing node remains null in the picture.
   function css(node: Element | null, names: string[]) {
@@ -16,7 +17,9 @@ export function snapshotTransferPrefix() {
         const root = panel.querySelector<HTMLElement>('.fixture-transfer-prefix')!;
         const mode = panel.dataset.transferPanel;
         const prefix = [...root.classList].find(value => !/^(?:css-|svelte-|s-|fixture-)/.test(value))!;
+        // Build the selector relative to the current component prefix.
         const selector = (suffix: string) => `[class~="${prefix}${suffix}"]`;
+        // Locate a transfer part within the current section.
         const part = (suffix: string) => root.querySelector(selector(suffix));
         return [panel.dataset.transferPanel!, {
           root: css(root, [...font, 'direction']),

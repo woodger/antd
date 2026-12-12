@@ -1,3 +1,4 @@
+// Check the prefixed input, tags and tree popup as a single control.
 export function snapshotTreeSelectPrefix() {
   const root = document.querySelector<HTMLElement>('.fixture-tree-select-prefix')!;
   const prefix = root.dataset.antSelectPrefix ?? [...root.classList]
@@ -20,6 +21,7 @@ export function snapshotTreeSelectPrefix() {
 
     return Object.fromEntries(names.map(name => [name, style.getPropertyValue(name)]));
   }
+  // Inspect the requested rendered part of a tree node.
   const nodePart = (node: Element, suffix: string) =>
     node.querySelector(`[class~="${treePrefix}${suffix}"]`);
 

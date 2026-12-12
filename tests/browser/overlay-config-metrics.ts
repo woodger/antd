@@ -1,3 +1,4 @@
+// Inspect the configured overlay slots on the visible popup.
 export function snapshotOverlayConfig(component: string) {
   const prefix = component === 'tooltip' || component === 'slider' ? 'ant-tooltip' : 'ant-popover';
   const popup = document.querySelector<HTMLElement>(`.${prefix}`);
@@ -5,6 +6,7 @@ export function snapshotOverlayConfig(component: string) {
     return null;
   }
   const rect = popup.getBoundingClientRect();
+  // Capture the requested overlay slot from the active popup.
   const slot = (node: HTMLElement | null) => {
     if (!node) {
       return null;

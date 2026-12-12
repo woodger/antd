@@ -1,3 +1,4 @@
+// Record which header, body and action overrides reach their card slots.
 export function snapshotCardConfiguration() {
   const slots = {
     card: {

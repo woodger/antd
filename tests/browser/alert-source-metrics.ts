@@ -1,3 +1,4 @@
+// Collect alert text, accessibility attributes and visible slot styles from the rendered nodes.
 export function snapshotAlertSource(prefix = 'ant-alert') {
   const root = document.querySelector('[data-alert-source-frame]')!
     .querySelector<HTMLElement>(`.${prefix}`)!;
@@ -9,6 +10,7 @@ export function snapshotAlertSource(prefix = 'ant-alert') {
   const style = (node: Element, keys: string[]) => Object.fromEntries(keys.map(key =>
     [key, getComputedStyle(node).getPropertyValue(key)]
   ));
+  // Collect each alert slot separately so a missing part stays observable.
   const slot = (name: string) => {
     const node = root.querySelector<HTMLElement>(`.${prefix}-${name}`);
     const keys = ['font-size', 'padding-top', 'background-color',

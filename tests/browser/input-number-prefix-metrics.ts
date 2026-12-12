@@ -1,3 +1,4 @@
+// Inspect the numeric editor, adornments and step controls under the active prefix.
 export function snapshotInputNumberPrefix() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const style = (node: Element, properties: string[]) => {

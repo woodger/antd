@@ -1,3 +1,4 @@
+// Collect the type and value of each OTP input alongside prefixed styles.
 export function snapshotInputOTPPrefix() {
   // Saves individual computed declarations. Serialized image is compared by property names.
   const style = (node: Element, properties: string[]) => {

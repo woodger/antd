@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import type { SelectVirtualAction } from './fixtures/select-virtual-cases';
 
+// Let pending virtual scroll and layout work settle before inspection.
 export async function drainSelectVirtual(page: Page) {
   await page.evaluate(async () => {
     document.querySelector('[data-select-virtual-command]')?.dispatchEvent(new CustomEvent('virtualstyles'));
@@ -9,11 +10,13 @@ export async function drainSelectVirtual(page: Page) {
     await new Promise(resolve => setTimeout(resolve));
   });
 }
+// Reset page scrolling before interacting with the virtual option list.
 export async function prepareSelectVirtual(page: Page) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.mouse.move(0, 0);
   await drainSelectVirtual(page);
 }
+// Apply the recorded wheel or editor interaction to the mounted list.
 export async function actSelectVirtual(page: Page, action: SelectVirtualAction) {
   const owner = page.locator('[data-select-virtual-case]');
   const editor = owner.locator('input[role="combobox"],textarea[role="combobox"]').first();

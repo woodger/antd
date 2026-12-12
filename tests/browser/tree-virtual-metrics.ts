@@ -1,3 +1,4 @@
+// Record scroll extents and the visible row window of the virtual tree.
 export function readTreeVirtual(prefix: string) {
   const host = document.querySelector('[data-tree-virtual-host]')!;
   const tree = host.querySelector('[role="tree"]')!;

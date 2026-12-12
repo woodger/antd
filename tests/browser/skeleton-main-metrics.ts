@@ -1,3 +1,4 @@
+// Capture header and paragraph structure for the main skeleton layout.
 export function snapshotSkeletonMain(prefix = 'ant-skeleton') {
   const root = document.querySelector('[data-skeleton-main-frame]')!
     .querySelector<HTMLElement>(`.${prefix}`);
@@ -13,6 +14,7 @@ export function snapshotSkeletonMain(prefix = 'ant-skeleton') {
   const style = (node: Element, keys: string[]) => Object.fromEntries(keys.map(key =>
     [key, getComputedStyle(node).getPropertyValue(key)]
   ));
+  // Resolve the requested slider part for the configured prefix.
   const part = (name: string) => {
     const marker = root.querySelector(`[data-ant-skeleton-part="${name}"]`);
     const selected = marker ?? root.querySelector(`.${prefix}-${name}, .nested-${name}`);

@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import type { PopupWidthAction } from './fixtures/popup-width-cases';
 
+// Collect the requested field's rendered presentation.
 async function field(page: Page, target?: 'year' | 'month' | 'format') {
   const family = await page.locator('[data-width-case]').getAttribute('data-width-family');
   if (family === 'calendar') return page.locator(`.ant-picker-calendar-${target ?? 'year'}-select`).first();
@@ -10,6 +11,7 @@ async function field(page: Page, target?: 'year' | 'month' | 'format') {
   return await editor.count() ? editor.first() : page.locator('.popup-width-control').first();
 }
 
+// Reset scrolling and prepare the width scenario before taking measurements.
 export async function preparePopupWidth(page: Page) {
   await page.evaluate(() => {
     scrollTo(0, 0);
@@ -44,6 +46,7 @@ export async function actPopupWidth(page: Page, action: PopupWidthAction) {
   await page.mouse.move(0, 0);
 }
 
+// Let style updates and browser tasks finish before measuring popup width.
 export async function drainPopupWidth(page: Page) {
   await page.evaluate(async () => {
     document.querySelector('[data-width-command]')?.dispatchEvent(new Event('widthstyles'));

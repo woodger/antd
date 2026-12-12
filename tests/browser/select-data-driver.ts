@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import type { SelectDataAction } from './fixtures/select-data-cases';
 
+// Let frame callbacks and queued tasks complete before reading option data.
 export async function drainSelectData(page: Page) {
   await page.evaluate(async () => {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -8,11 +9,13 @@ export async function drainSelectData(page: Page) {
     await new Promise(resolve => setTimeout(resolve));
   });
 }
+// Reset the viewport and interaction state before a Select data sequence.
 export async function prepareSelectData(page: Page) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.mouse.move(0, 0);
   await drainSelectData(page);
 }
+// Replay an action against the active data fixture and its editor.
 export async function actSelectData(page: Page, action: SelectDataAction) {
   const owner = page.locator('[data-select-data-case]');
   const editor = owner.locator('input[role="combobox"],textarea[role="combobox"]').first();

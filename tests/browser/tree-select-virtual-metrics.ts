@@ -1,3 +1,4 @@
+// Read viewport size, rendered row window and active virtual option.
 export function readTreeSelectVirtual(implementation: string) {
   const source = implementation === 'source';
   const tree = source ? 'ant-select-tree' : 'ant-tree';
@@ -6,6 +7,7 @@ export function readTreeSelectVirtual(implementation: string) {
   const visible = Boolean(popup?.getClientRects().length);
   const holder = visible ? popup?.querySelector(`.${tree}-list-holder`) : undefined;
   const rows = [...holder?.querySelectorAll<HTMLElement>(`.${tree}-treenode`) ?? []];
+  // Read the title used to identify the rendered tree row.
   const title = (row?: HTMLElement) => row?.querySelector(`.${tree}-title`)?.textContent ?? null;
 
   return {

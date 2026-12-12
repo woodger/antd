@@ -1,3 +1,4 @@
+// Check thumbnail, cover and viewer classes across the preview boundary.
 export function snapshotImagePrefix(override?: string) {
   const host = document.querySelector('[data-image-prefix-scope]')!;
   const thumbnail = host.querySelector<HTMLElement>('.fixture-image-prefix')!;
@@ -14,6 +15,7 @@ export function snapshotImagePrefix(override?: string) {
 
     return Object.fromEntries(keys.map(key => [key, style.getPropertyValue(key)]));
   }
+  // Locate the image part by its configured prefix.
   function part(suffix: string) {
     return viewer?.querySelector(`[class~="${previewPrefix}${suffix}"]`) ?? null;
   }

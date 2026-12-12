@@ -1,3 +1,4 @@
+// Inspect cell spans and configured semantic styles on the rendered description table.
 export function snapshotDescriptionsConfiguration() {
   const root = document.querySelector('#descriptions-config-fixture .ant-descriptions')!;
 

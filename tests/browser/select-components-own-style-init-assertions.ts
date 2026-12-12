@@ -46,6 +46,7 @@ export function ownStyleComputedProperties(properties: readonly OwnStyleProperty
   );
   return { standard, custom: [...custom].sort((a, b) => a.name.localeCompare(b.name)) };
 }
+// Check computed declarations against the control and source styles.
 export function verifyOwnStyleComputed(
   actual: readonly OwnStyleProperty[],
   source: readonly OwnStyleProperty[],
@@ -60,6 +61,7 @@ export function verifyOwnStyleComputed(
 export const ownStyleThemeBoundary = 'preserved-native-default-light-and-removed-deprecated-seed-vars';
 export const ownStyleNativePrivateBoundary = 'baseline-native-private-css-vars-with-source-token-alias-proof';
 export const ownStyleNativeAliasNamesSha256 = '411d03cd8670664a348d163f71e0041b8ff60e2142d13c50da8a08028a77c7ea';
+// Account for theme aliases when comparing computed styles across runtimes.
 export function ownStyleNativeComputedBridge(
   actual: readonly OwnStyleProperty[],
   source: readonly OwnStyleProperty[],
@@ -168,6 +170,7 @@ export function verifyNativeOwnStyleComputed(
   });
   verifyOwnStyleComputed(current, expected, label);
 }
+// Build a consistent identity for matching the same observation across updates.
 const stableKey = (value: unknown) => JSON.stringify(value, (key, part) => key === 'computedProperties'
   && Array.isArray(part) ? ownStyleComputedProperties(part as OwnStyleProperty[]) : part);
 
@@ -178,6 +181,7 @@ export async function readNativeOwnStylePoint(page: Page): Promise<NativeOwnStyl
     const raw = window.raw as unknown as { current: { readRefs(): { root?: HTMLElement } };
       iconsObserver: { identities: WeakMap<Node, number> } };
     const root = raw.current.readRefs().root, popup = document.querySelector<HTMLElement>('.ant-select-dropdown');
+    // Assign a stable identity on the first observation of a DOM node.
     const identity = (node: Node | null | undefined) => node ? raw.iconsObserver.identities.get(node) ?? null : null;
     const popupTopology = { boundRootIdentity: identity(root), popup: popup ? {
       identity: identity(popup), parentIdentity: identity(popup.parentElement), parentIsPublicRoot: popup.parentElement === root,
@@ -190,6 +194,7 @@ export async function readNativeOwnStylePoint(page: Page): Promise<NativeOwnStyl
     return { ...observed, popupTopology } as NativeOwnStylePoint;
   });
 }
+// Wait for style changes to settle before reading the custom editor.
 export async function settleNativeOwnStylePoint(page: Page): Promise<NativeOwnStylePoint> {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -203,6 +208,7 @@ export async function settleNativeOwnStylePoint(page: Page): Promise<NativeOwnSt
   }
   throw Error('Actual own-style CSSOM, owner, refs and complete raw ledgers did not settle');
 }
+// Apply a style phase or interact with the live custom input.
 export async function actNativeOwnStyle(page: Page, action: SelectComponentsOwnStyleAction) {
   if (action.type === 'own-style-phase') {
     await page.evaluate(
@@ -221,13 +227,16 @@ export async function actNativeOwnStyle(page: Page, action: SelectComponentsOwnS
   }
   await page.mouse.move(0, 0);
 }
+// Identify scope classes emitted by the Svelte compiler.
 const compilerClass = (value: string) => /^(?:svelte-[\w-]+|s-[\w-]+)$/.test(value);
+// Project recorded attributes into comparable name and value pairs.
 function attrs(values: string[][]) {
   return values.flatMap(([name, value]) => {
     if (name === 'class') value = value.split(/\s+/).filter(Boolean).filter(name => !compilerClass(name)).join(' ');
     return name === 'class' && !value ? [] : [[name, value]];
   });
 }
+// Extract the physical editor's attributes separately from the wrapper.
 function fieldAttributes(
   actual: OwnStyleNode | OwnStyleRefObservation,
   source: OwnStyleNode | OwnStyleRefObservation,
@@ -237,6 +246,7 @@ function fieldAttributes(
   verifySelectComponentsDOMAttributes(actual as unknown as SelectComponentsModesNode, source as unknown as SelectComponentsModesNode,
     attrs(actual.attributes), attrs(source.attributes), label);
 }
+// Check the state of the editor at its first ref assignment.
 export function verifyOwnStyleFirstRef(
   actualRows: readonly unknown[],
   sourceRows: readonly unknown[],
@@ -271,6 +281,7 @@ export function verifyOwnStyleFirstRef(
     original.tag === 'INPUT' ? 'select' : 'autocomplete'
   );
 }
+// Compare the measured CSS on the actual rendered element.
 function verifyPhysicalCSS(
   actual: OwnStyleNode,
   source: OwnStyleNode,
@@ -302,7 +313,9 @@ function verifyPhysicalCSS(
 }
 export const ownStyleParsedBoundary = 'source-cold-SSR-vs-native-preloaded-CSS-before-hydration';
 export const ownStylePopupBoundary = 'preserved-native-default-popup-contour-and-fixed-top-layer';
+// Isolate the relevant class tokens of the observed node.
 const nodeClasses = (node: OwnStyleNode) => attrs(node.attributes).find(([name]) => name === 'class')?.[1].split(/\s+/) ?? [];
+// Restrict the child comparison to element nodes.
 const elementChildren = (node: OwnStyleNode) => node.childNodes.filter(child => child.type === 1).map(child => child.identity);
 export const ownStyleHydratedWrapperBoundary = 'svelte-SSR-opacity-one-content-item-style-serialization';
 /** Only the inherited nonresponsive multiple wrapper's server style directive
@@ -470,7 +483,9 @@ export function verifyOwnStyleRecordedPopupContour(
     [['class', sourceClasses.join(' ')], ['style', b.cssText]],
     label + ' complete Source popup attrs/order'
   );
+  // Read a specific property from the serialized input.
   const prop = (name: string, value: string, priority = '') => ({ name, value, priority });
+  // Resolve a pixel measurement for layout comparisons.
   const px = (value: number) => value + 'px';
   assert.deepEqual(b.inlineProperties, [prop('--arrow-x', '140px'), prop('--arrow-y', '-2px'), prop(
     'left',
@@ -566,6 +581,7 @@ export function verifyOwnStyleRecordedPopupContour(
       label + ' omitted Source wrapper retains exact real list region/' + field
     );
   }
+  // Identify the control roles participating in this layout.
   const roles = (node: OwnStyleNode) => {
     const names = nodeClasses(node);
     if (names.length) {
@@ -670,6 +686,7 @@ export function verifyOwnStylePoint(
   buildMode: OwnStyleBuildMode = 'development'
 ): string[] {
   const failures: string[] = [], pairs = new Map<number, number>();
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, work: () => void) => {
     try {
     work();
@@ -680,6 +697,7 @@ export function verifyOwnStylePoint(
   };
   const native = { ...actual, icons: ownStyleHydratedWrapperIcons(actual, source, entry, label),
     owner: { ...actual.owner, componentObservations: actual.owner.componentObservations ?? [] } };
+  // Compare corresponding native and reference layout entries.
   const pair = (
     current: SelectComponentsModesNode | null,
     original: SelectComponentsModesNode | null

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type { SelectCustomTagPrefixNode } from './select-components-responsive-tag-prefix-metrics.mjs';
 export type ResponsiveTagPrefixRenderer = 'vite-hmr' | 'no-hmr';
+// Build one child entry in the expected DOM shape.
 const child = (
   type: number,
   text: string | null = '',
@@ -12,13 +13,16 @@ const child = (
   tag,
   text
 });
+// Represent the boundary comment in the expected child sequence.
 const comment = () => child(8), text = (value: string | null) => child(3, value), element = (node: SelectCustomTagPrefixNode) => child(
   1,
   null,
   node.identity,
   node.tag
 );
+// Extract the recorded tag fields required for the current comparison.
 const fields = (node: SelectCustomTagPrefixNode) => Object.fromEntries(Object.entries(node).filter(([key]) => !['identity', 'parentIdentity', 'html', 'childNodes'].includes(key)));
+// Separate tag content from the surrounding overflow structure.
 function parts(node: SelectCustomTagPrefixNode) {
   const first = node.html.indexOf('>') + 1, last = node.html.lastIndexOf('</');
   assert(first > 0 && last >= first);
@@ -28,6 +32,7 @@ function parts(node: SelectCustomTagPrefixNode) {
     close: node.html.slice(last)
   };
 }
+// Check the rendered label against the tag's reference content.
 export function verifyResponsiveTagPrefixLabel(
   actual: SelectCustomTagPrefixNode,
   source: SelectCustomTagPrefixNode,
@@ -63,6 +68,7 @@ export function verifyResponsiveTagPrefixLabel(
   assert.equal(actual.html, original.open + '<!---->'.repeat(hmr ? 2 : 1) + original.inner + '<!---->' + original.close,
     label + ' complete original markup with only the exact proven anchor positions');
 }
+// Verify an individual rendered tag independently of overflow ordering.
 export function verifyResponsiveTagPrefixSingleTag(
   actual: SelectCustomTagPrefixNode,
   source: SelectCustomTagPrefixNode,
@@ -77,6 +83,7 @@ export function verifyResponsiveTagPrefixSingleTag(
   const key = matchingEntry?.[1];
   assert.equal(typeof key, 'string');
   const rest = key === 'rest';
+  // Locate the tag part associated with the current assertion.
   const find = (nodes: SelectCustomTagPrefixNode[], marker: string) => nodes.filter(node => node.attributes.some(([name, value]) => name === marker && value === key));
   const sl = find(sourceLabels, 'data-custom-tag-label'), al = find(
     actualLabels,

@@ -5,6 +5,7 @@ import { verifySelectComponentsAttributes, type ComponentsObservation } from './
 import { verifyResponsiveTagPrefixSSRState, verifyResponsiveTagPrefixTagCalls } from './select-components-responsive-tag-prefix-assertions';
 import type { SelectCustomTagPrefixOwner } from './select-components-responsive-tag-prefix-metrics.mjs';
 import type { ResponsiveTagPrefixSSRSerialization } from './select-components-responsive-tag-prefix-reference';
+// Match server-rendered tags and prefix content against the recorded sample.
 export function verifyResponsiveTagPrefixSSR(
   body: string,
   actual: SelectCustomTagPrefixOwner,

@@ -25,18 +25,22 @@ interface GraphNode { id: number; type: string; array: boolean; authoredRole: un
     set?: unknown
   }> }
 interface Graph { root: unknown; objects: GraphNode[] }
+// Resolve references by identity in the serialized child graph.
 function reference(value: unknown): number | undefined {
   return value && typeof value === 'object' && 'ref' in value ? (value as { ref: number }).ref : undefined;
 }
+// Find the requested property in the recorded object.
 function property(node: GraphNode, key: string) {
   const matchingProperty = node.properties.find(p => p.key === key);
   return matchingProperty?.value;
 }
+// Recognize React element records before decoding their children.
 function reactNode(node: GraphNode) {
   return node.type === 'object' && node.properties?.some(p => p.key === '$$typeof'
     && p.value && typeof p.value === 'object' && '$' in p.value && p.value.$ === 'symbol'
     && 'symbol' in p.value && p.value.symbol === 'react.element');
 }
+// Reconstruct the authored child from the serialized source object graph.
 export function autocompleteSourceChildSpecification(value: unknown): Graph {
   const graph = value as Graph, nodes = new Map(graph.objects.map(n => [n.id, n]));
   const props = nodes.get(reference(graph.root)!)!, child = reference(property(props, 'children'));
@@ -54,6 +58,7 @@ export function autocompleteSourceChildSpecification(value: unknown): Graph {
 /** Public React type/key/props are compared to the caller's actual returned Snippet specification. */
 export function autocompleteSourceResult(value: unknown): unknown {
   const graph = value as Graph, nodes = new Map(graph.objects.map(n => [n.id, n]));
+  // Decode a child reference through the shared object table.
   function read(v: unknown): unknown {
     const id = reference(v);
     if (id === undefined) {
@@ -89,8 +94,10 @@ export function verifyAutocompleteGraph(
   const a = actualValue as Graph, b = originalValue as Graph;
   const actual = new Map(a.objects.map(n => [n.id, n])), source = new Map(b.objects.map(n => [n.id, n]));
   const pairs = new Map<number, number>(), reverse = new Map<number, number>();
+  // Limit renderer matching to the known public child shapes.
   const knownRenderer = (role: unknown) => role && typeof role === 'object' && 'callback' in role
     && typeof role.callback === 'string' && /^autocomplete-render-(?:option-|tag$)/.test(role.callback);
+  // Traverse the authored child graph to locate renderer content.
   function walk(left: unknown, right: unknown, root = false) {
     const ai = reference(left), bi = reference(right);
     if (ai === undefined || bi === undefined) {
@@ -171,11 +178,13 @@ export function verifyAutocompleteGraph(
   }
   walk(a.root, b.root, true);
 }
+// Compare invocation details independently of the surrounding trace.
 function sameCall(a: SelectSurfaceProducerCall, b: SelectSurfaceProducerCall) {
   return a.kind === b.kind && a.side === b.side && a.renderer === b.renderer
     && isDeepStrictEqual(a.argument, b.argument)
     && isDeepStrictEqual(a.resultDescription, autocompleteSourceResult(b.rawResult));
 }
+// Compare renderer calls in order, distinguishing server calls from client observations.
 export function verifyAutocompleteCalls(
   actual: readonly SelectSurfaceProducerCall[],
   source: readonly SelectSurfaceProducerCall[],
@@ -229,6 +238,7 @@ export function verifyAutocompleteCalls(
     label + ' forced-combobox tag renderer never called'
   );
 }
+// Combine the current DOM, identity graph and owner state in a single observation.
 export async function readNativeAutocompleteRender(page: Page): Promise<NativeAutocompleteRenderPoint> {
   const dom = await page.evaluate(readSelectSurface), nodes = await page.evaluate(readAutocompleteRender);
   const topology = await page.evaluate(readNativeSurfaceTopology);
@@ -242,6 +252,7 @@ export async function readNativeAutocompleteRender(page: Page): Promise<NativeAu
   });
   return { dom, nodes, topology, owner };
 }
+// Wait for repeated matching renders before comparing custom child output.
 export async function settleNativeAutocompleteRender(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -255,6 +266,7 @@ export async function settleNativeAutocompleteRender(page: Page) {
   }
   throw Error('Actual AutoComplete renderer props, complete ledgers, DOM and CSSOM did not settle');
 }
+// Check child registration and removal against the selected editor variant.
 export function verifyAutocompleteLifecycle(
   actual: NativeAutocompleteRenderOwner['lifecycle'],
   source: NativeAutocompleteRenderOwner['lifecycle'],
@@ -294,6 +306,7 @@ export function verifyAutocompleteLifecycle(
     label + ' exact existing Native mount/disposal lifecycle'
   );
 }
+// Extract attributes that can be checked against the caller's child specification.
 function nodeAttributes(node: AutocompleteRenderNode) {
   return node.attributes.map(([key, value]) => {
     if (key !== 'class') return [key, value];
@@ -304,6 +317,7 @@ function nodeAttributes(node: AutocompleteRenderNode) {
     return [key, classes.join(' ')];
   });
 }
+// Check the custom child's attributes against its authored specification.
 function verifyChildAttributes(
   actual: AutocompleteRenderNode,
   source: AutocompleteRenderNode,
@@ -344,6 +358,7 @@ function verifyChildAttributes(
   assert.deepEqual(sourceAttrs.map(([key]) => key), ['data-ac-render-child', 'aria-label', 'class', ...(input === 'textarea' ? ['rows'] : []),
     'placeholder', 'id', 'type', 'autocomplete', 'role', 'aria-expanded', 'aria-haspopup', 'aria-autocomplete',
     ...(input === 'input' ? ['value'] : []), 'style', ...(expanded ? ['aria-owns', 'aria-controls', 'aria-activedescendant'] : [])], label + ' full Original child attributes');
+  // Select the expected editor fields for this child variant.
   const fields = (...keys: string[]) => keys.map(key => [key, original[key]]);
   const expected = [...fields('id', 'placeholder'), ['dir', 'ltr'], ['autocomplete', 'off'],
     ...fields(
@@ -362,6 +377,7 @@ function verifyChildAttributes(
     label + ' complete retained Native child attributes/order'
   );
 }
+// Compare the relevant DOM node with the corresponding source node.
 function verifyNode(
   actual: AutocompleteRenderNode,
   source: AutocompleteRenderNode,
@@ -401,6 +417,7 @@ function verifyNode(
   }
   assert.deepEqual(nativeAttrs, sourceAttrs, label + ' authored DOM attributes');
 }
+// Match the complete rendered point with the corresponding source observation.
 export function verifyAutocompletePoint(
   actual: NativeAutocompleteRenderPoint,
   source: AutocompleteRenderPoint,
@@ -408,6 +425,7 @@ export function verifyAutocompletePoint(
   label: string
 ) {
   const failures: string[] = [];
+  // Collect an individual comparison failure with its field name.
   const check = (name: string, fn: () => void) => {
     try {
     fn();

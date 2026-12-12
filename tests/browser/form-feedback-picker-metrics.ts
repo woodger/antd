@@ -1,3 +1,4 @@
+// Inspect custom feedback content and the picker's suffix control.
 export function readFormFeedbackPicker() {
   const host = document.querySelector<HTMLElement>('[data-feedback-picker-case]')!;
   const prefix = host.dataset.feedbackPrefix!;
@@ -7,6 +8,7 @@ export function readFormFeedbackPicker() {
   const icon = suffix?.querySelector<HTMLElement>('[class*="-item-feedback-icon"]');
   const custom = icon?.querySelector<HTMLElement>('[data-feedback-info]');
   const css = icon ? getComputedStyle(icon) : undefined;
+  // Determine which feedback indicators are present on the control.
   const flags = (node: Element, start: string) => [...node.classList]
     .filter(name => name.startsWith(start)).map(name => name.slice(start.length)).sort();
   return {

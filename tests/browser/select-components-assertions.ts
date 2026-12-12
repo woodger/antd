@@ -28,6 +28,7 @@ export interface NativeComponentsPoint {
   icons: SelectIconsDOM & { formData?: Array<[string, FormDataEntryValue]> | null };
   owner: NativeComponentsOwner;
 }
+// Wait for repeated matching observations of the requested custom editor flow.
 export async function settleNativeSelectComponents(
   page: Page,
   flow: boolean
@@ -56,7 +57,9 @@ export async function settleNativeSelectComponents(
   }
   throw Error('Native component owner did not settle');
 }
+// Identify scope classes emitted by the Svelte compiler.
 function compilerClass(name: string) { return /^(?:svelte-[\w-]+|s-[\w-]+)$/.test(name); }
+// Project the authored attributes of the custom editor.
 function attrs(node: SelectIconNode) {
   return node.attributes.flatMap(([key, value]) => {
     if (key !== 'class') {
@@ -75,6 +78,7 @@ export function verifySelectComponentsDOMAttributes(
   label: string
 ) {
   let expected = original;
+  // Locate the style value used in the source comparison.
   const get = (values: string[][], key: string) => values.find(([name]) => name === key)?.[1];
   const sourceStyle = original.find(([key]) => key === 'style');
   const styleMaterializedLast = actual.tag === 'INPUT' && source.tag === 'INPUT'
@@ -145,6 +149,7 @@ function focusEvent(value: unknown) {
   }
   return [event[0], { ...info, type: info.type === 'focus' ? 'focusin' : 'focusout' }, ...event.slice(2)];
 }
+// Decode the recorded focus event graph before matching targets.
 function sourceFocusGraph(value: unknown, encodedValue: unknown) {
   const event = decodeSelectSurface(encodedValue);
   if (!Array.isArray(event) || !focusEvents.has(String(event[0]))) {
@@ -170,8 +175,10 @@ const alias: Record<string, string> = { class: 'className', readonly: 'readOnly'
   autofocus: 'autoFocus', autocomplete: 'autoComplete', oninput: 'onChange', onkeydown: 'onKeyDown', onkeyup: 'onKeyUp',
   onfocusin: 'onFocus', onfocusout: 'onBlur', onblur: 'onBlur', onclick: 'onClick', onpaste: 'onPaste',
   oncompositionstart: 'onCompositionStart', oncompositionend: 'onCompositionEnd' };
+// Recognize encoded functions without invoking a producer.
 function fn(value: unknown) { return Boolean(value && typeof value === 'object' && '$' in value
   && (value.$ === 'function' || value.$ === 'authored')); }
+// Recover the comparable CSS fields from serialized style input.
 function cssObject(value: unknown) {
   if (typeof value === 'string') {
     return value.split(';').map(p => p.trim()).filter(Boolean).map(p => {
@@ -187,6 +194,7 @@ function cssObject(value: unknown) {
     typeof v === 'number' && !name.startsWith('--') && !['opacity', 'lineHeight', 'zIndex', 'flex'].includes(name) ? v + 'px' : String(v)
   ]);
 }
+// Compare rendered attributes separately from the editor's runtime properties.
 export function verifySelectComponentsAttributes(
   observation: ComponentsObservation,
   sourceCall: ComponentsCase['producerCalls'][number],
@@ -255,7 +263,9 @@ export function verifySelectComponentsObservations(
   label: string,
   ssr = false
 ) {
+  // Locate the recorded custom component within the source observation.
   const sourceComponent = (call: SelectSurfaceProducerCall) => /^components\.(root|input)$/.test(call.kind);
+  // Match the current observation with its recorded counterpart.
   const matches = (observation: ComponentsObservation, call: SelectSurfaceProducerCall) => {
     const result = decodeSelectSurface(call.result) as { role?: { node?: string } };
     if (call.kind !== 'components.' + observation.slot || result.role?.node !== 'component-' + observation.slot + ':' + observation.kind + '-result') {
@@ -301,6 +311,7 @@ export function verifySelectComponentsPoint(
   editorLayout?: SelectComponentsEditorLayout
 ): string[] {
   const failures: string[] = [];
+  // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, work: () => void) => {
     try {
     work();

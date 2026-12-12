@@ -1,3 +1,4 @@
+// Capture the box model and typography of each independently rendered layout section.
 export function snapshotLayoutSectionPrefix() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-section-prefix]')]
     .map(host => [host.dataset.sectionPrefix, Object.fromEntries(

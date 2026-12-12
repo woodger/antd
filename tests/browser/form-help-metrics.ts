@@ -1,3 +1,4 @@
+// Relate help content to the field's description and invalid state.
 export function formHelpMetrics() {
   const root = document.querySelector('[data-help-case]')!;
   const node = root.querySelector('.ant-form-item-explain, .ant-form-item-extra');

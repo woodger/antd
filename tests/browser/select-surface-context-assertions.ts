@@ -4,12 +4,15 @@ import type { SelectSurfaceContextDOM, SelectSurfaceContextNode } from './select
 import type { SelectSurfaceContextPoint } from './select-surface-context-reference';
 import { decodeSelectSurface } from './select-surface-receipts';
 
+// Isolate classes contributed by the effective context.
 function contextClasses(node: SelectSurfaceContextNode) {
   return node.classes.filter(name => /-status-|-compact-|has-feedback|in-form-item/.test(name)).sort();
 }
+// Locate the classes associated with the chosen control variant.
 function variantClasses(node: SelectSurfaceContextNode) {
   return node.classes.filter(name => /^ant-(?:input|select)-(?:outlined|underlined|borderless|filled)$/.test(name)).sort();
 }
+// Compare physical context surfaces independently of callback arguments.
 export function verifySelectSurfaceContextDOM(
   actual: SelectSurfaceContextDOM,
   original: SelectSurfaceContextDOM,
@@ -78,6 +81,7 @@ export function verifySelectSurfaceContextDOM(
   assert.equal(actual.editor.disabled, original.editor.disabled, `${label} parent disabled`);
 }
 
+// Match the owner and DOM observations for a provider configuration.
 export function verifySelectSurfaceContextPoint(actual: { dom: SelectSurfaceContextDOM;
   state: { open?: boolean; disabled?: boolean; variant?: string; events?: unknown[];
     fieldErrors?: unknown; fieldWarnings?: unknown; fieldValue?: unknown } }, original: SelectSurfaceContextPoint,
@@ -99,6 +103,7 @@ export function verifySelectSurfaceContextPoint(actual: { dom: SelectSurfaceCont
   verifySelectSurfaceContextDOM(actual.dom, original.dom, label);
 }
 
+// Verify renderer calls made before the context reaches the browser.
 export function verifySelectSurfaceContextSSRCalls(
   actual: readonly SelectSurfaceProducerCall[],
   original: readonly SelectSurfaceProducerCall[]
@@ -116,6 +121,7 @@ export function verifySelectSurfaceContextSSRCalls(
       `SSR/${index} actual public result`
     );
     if (call.kind === 'classNames') {
+      // Normalize the comparable surface context for the current checkpoint.
       const normalized = (item: SelectSurfaceProducerCall) => {
         const props = (decodeSelectSurface(item.argument) as { props: Record<string, unknown> }).props;
         return Object.fromEntries(['size', 'status', 'disabled', 'variant'].map(key =>

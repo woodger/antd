@@ -1,3 +1,4 @@
+// Inspect layout sections and the Sider trigger for default and custom prefixes.
 export function snapshotLayoutPrefix() {
   return Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-layout-prefix]')]
     .map(host => {

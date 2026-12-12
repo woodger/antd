@@ -1,3 +1,4 @@
+// Inspect the rendered result icon, message and action content.
 export function snapshotResultSource(prefix = 'ant-result') {
   const frame = document.querySelector('[data-result-source-frame]')!;
   const root = frame.querySelector<HTMLElement>(`.${prefix}`);
@@ -9,9 +10,11 @@ export function snapshotResultSource(prefix = 'ant-result') {
   const style = (node: Element, keys: string[]) => Object.fromEntries(keys.map(key =>
     [key, getComputedStyle(node).getPropertyValue(key)]
   ));
+  // Extract the displayed text for the current content node.
   const text = (node: Element) => [...node.childNodes].filter(child =>
     child.nodeType === Node.TEXT_NODE || !(child instanceof SVGElement)
   ).map(child => child.textContent).join('').trim().replace(/\s+/g, ' ');
+  // Measure the selected result slot, including absent content.
   const slot = (name: string) => {
     const node = root?.querySelector<HTMLElement>(`.${prefix}-${name}`);
 

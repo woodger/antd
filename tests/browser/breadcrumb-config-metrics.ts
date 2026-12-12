@@ -1,5 +1,7 @@
+// Collect breadcrumb links, icons and separators after provider configuration.
 export function snapshotBreadcrumbConfiguration() {
   const root = document.querySelector('#breadcrumb-config-fixture .breadcrumb-config-main .ant-breadcrumb')!;
+  // Locate the authored crumb content inside its rendered wrapper.
   const content = (node: Element) => (node.querySelector('.ant-breadcrumb-overlay-link')
     ?? node.querySelector('.ant-breadcrumb-link') ?? node).textContent!.trim();
 

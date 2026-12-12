@@ -1,3 +1,4 @@
+// Collect switcher output alongside the node renderer trace.
 export function readTreeNodeRenderers(prefix: string) {
   const host = document.querySelector('[data-tree-renderer-host]')!;
   const nodes = [...host.querySelectorAll(`.${prefix}-node-content-wrapper`)].map(content => {

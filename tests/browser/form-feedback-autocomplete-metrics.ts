@@ -1,3 +1,4 @@
+// Measure the feedback icon and AutoComplete editor together.
 export function readFormFeedbackAutoComplete() {
   const host = document.querySelector<HTMLElement>('[data-feedback-autocomplete]')!;
   const prefix = host.dataset.feedbackPrefix!;

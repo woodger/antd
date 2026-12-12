@@ -3,6 +3,7 @@ import type { SelectSurfaceContextAction } from './select-surface-context-cases'
 import { readSelectSurfaceContext } from './select-surface-context-metrics.mjs';
 import { drainSelectSurface } from './select-surface-driver';
 
+// Read the current provider context together with the rendered control.
 export async function readNativeSelectSurfaceContext(page: Page) {
   const dom = await page.evaluate(readSelectSurfaceContext);
   const state = await page.evaluate(() => {
@@ -14,6 +15,7 @@ export async function readNativeSelectSurfaceContext(page: Page) {
   });
   return { dom, state };
 }
+// Wait for context propagation to settle before comparing the surface.
 export async function settleSelectSurfaceContext(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -28,6 +30,7 @@ export async function settleSelectSurfaceContext(page: Page) {
   }
   throw Error('Native Select context owner did not settle');
 }
+// Resolve the actual registered control when replaying a context action.
 export async function actSelectSurfaceContext(page: Page, action: SelectSurfaceContextAction) {
   if (action.type === 'click') {
     const root = await page.evaluateHandle(() => {

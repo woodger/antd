@@ -1,6 +1,8 @@
+// Associate expansion events with the visible and selected tree rows.
 export function readTreeExpandAction(prefix: string) {
   const host = document.querySelector('[data-tree-expand-host]')!;
   const contents = [...host.querySelectorAll(`.${prefix}-node-content-wrapper`)];
+  // Read the title used to identify the rendered tree row.
   const title = (node: Element) => node.querySelector(`.${prefix}-title`)?.textContent;
   const root = contents.find(node => title(node) === 'Root')!;
 

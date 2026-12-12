@@ -1,4 +1,6 @@
+// Measure themed layout surfaces and section styles in the current direction.
 export function snapshotLayoutTheme() {
+  // Find the requested property in the recorded object.
   const property = (element: Element, names: string[]) => {
     const css = getComputedStyle(element);
 

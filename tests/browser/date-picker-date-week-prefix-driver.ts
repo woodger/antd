@@ -7,16 +7,20 @@ import { readNativeDateWeekPrefix, readNativeDateWeekPrefixProducers }
 import { readNativeDateWeekPrefixPoint, type NativeDateWeekPrefixPoint }
   from './date-picker-date-week-prefix-assertions';
 
+// Read the live picker in its page context and validate the transferred observation.
 export async function readDateWeekPrefix(page: Page) {
   return readNativeDateWeekPrefixPoint(await page.evaluate(readNativeDateWeekPrefix));
 }
+// Read producer calls from the supplied cursor without reloading previous chunks.
 export const readDateWeekPrefixProducers = (page: Page, cursor: number) =>
   page.evaluate(readNativeDateWeekPrefixProducers, cursor);
+// Let pending frame and task callbacks run before the next picker observation.
 async function drainDateWeekPrefix(page: Page) {
   await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => {
     requestAnimationFrame(() => setTimeout(resolve, 25));
   })));
 }
+// Wait for consecutive identical picker observations within the bounded retry window.
 export async function settleDateWeekPrefix(page: Page) {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 70; attempt++) {
@@ -31,6 +35,7 @@ export async function settleDateWeekPrefix(page: Page) {
   }
   throw Error('Complete Native date week-prefix observation did not settle');
 }
+// Establish the sample's viewport and page state before the first picker action.
 export async function openDateWeekPrefix(page: Page, sample: DateWeekPrefixSample) {
   await page.setViewportSize({ width: 1440, height: 1000 });
   const fixedTime = new Date('2024-06-10T08:23:45.678Z');
@@ -40,6 +45,7 @@ export async function openDateWeekPrefix(page: Page, sample: DateWeekPrefixSampl
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(1200, 800);
 }
+// Mark the action index in the owner trace before driving the corresponding interaction.
 export async function actDateWeekPrefix(page: Page, action: DateWeekPrefixAction, index: number) {
   await page.evaluate(index => window.nativeDateWeekPrefix.setActionIndex(index), index);
   const before = await readDateWeekPrefix(page);
@@ -104,6 +110,7 @@ export async function actDateWeekPrefix(page: Page, action: DateWeekPrefixAction
   }
   return { index, action, before, actionEvidence, afterCall: await readDateWeekPrefix(page) };
 }
+// Collect observations around unmount so delayed callbacks remain visible to the test.
 export async function disposeDateWeekPrefix(page: Page, hooks?: {
   beforeUnmount?: (point: NativeDateWeekPrefixPoint) => void | Promise<void>;
   afterCleanup?: (point: NativeDateWeekPrefixPoint) => void | Promise<void>;

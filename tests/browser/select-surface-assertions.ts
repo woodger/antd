@@ -21,6 +21,7 @@ export interface NativeSurfaceOwner {
   authoredProvider: unknown;
   rawAuthoredProvider: unknown;
 }
+// Read caller state through the mounted surface's observation hook.
 export function readNativeSurfaceOwner() {
   const detail = {};
   document.querySelector('[data-surface-command]')!.dispatchEvent(new CustomEvent(
@@ -29,6 +30,7 @@ export function readNativeSurfaceOwner() {
   ));
   return detail as NativeSurfaceOwner;
 }
+// Inspect which live nodes belong to the editor and surrounding surface.
 export function readNativeSurfaceTopology() {
   const refs: { root?: HTMLElement; editor?: HTMLInputElement } = {};
   document.querySelector('[data-surface-command]')!.dispatchEvent(new CustomEvent(
@@ -62,6 +64,7 @@ export interface NativeSurfaceSnapshot {
   owner: NativeSurfaceOwner;
   topology: ReturnType<typeof readNativeSurfaceTopology>;
 }
+// Wait for the owner and rendered surface to agree across repeated reads.
 export async function settleSelectSurface(page: Page): Promise<NativeSurfaceSnapshot> {
   let previous = '', stable = 0;
   for (let attempt = 0; attempt < 90; attempt++) {
@@ -90,6 +93,7 @@ interface GraphNode {
   properties: Array<{ key: unknown; value?: GraphValue; get?: GraphValue; set?: GraphValue }>;
 }
 interface Graph { root: GraphValue; objects: GraphNode[] }
+// Read the reference token from an encoded value.
 function ref(value: unknown): number | undefined {
   return value !== null && typeof value === 'object' && 'ref' in value
     ? (value as { ref: number }).ref : undefined;
@@ -105,6 +109,7 @@ export function verifySelectSurfaceEventGraph(
   const current = new Map(actual.objects.map(node => [node.id, node]));
   const original = new Map(source.objects.map(node => [node.id, node]));
   const pairs = new Map<number, number>(), reverse = new Map<number, number>();
+  // Walk the supplied content graph to locate nested control data.
   function walk(left: unknown, right: unknown) {
     const a = ref(left), b = ref(right);
     if (a === undefined || b === undefined) {
@@ -152,6 +157,7 @@ export function verifySelectSurfaceEventGraph(
   walk(actual.root, source.root);
   assert.equal(pairs.size, actual.objects.length, `${label} no unobserved Native graph nodes`);
 }
+// Decode a recorded event value without changing primitive payloads.
 export function selectSurfaceEventValue(value: unknown): unknown {
   if (!value || typeof value !== 'object') {
     return value;
@@ -165,6 +171,7 @@ export function selectSurfaceEventValue(value: unknown): unknown {
   }
   return Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([key, item]) => [key, selectSurfaceEventValue(item)]));
 }
+// Compare the event ledger in dispatch order.
 export function verifySelectSurfaceEvents(
   actual: NativeSurfaceOwner,
   source: SelectSurfaceSourceCase,
@@ -182,6 +189,7 @@ export function verifySelectSurfaceEvents(
     verifySelectSurfaceEventGraph(event, source.rawEvents[index], `${label}/event${index}`);
 }
 
+// Extract the argument seen by the surface producer.
 function producerArgument(call: SelectSurfaceProducerCall, sample: SelectSurfaceSample) {
   const argument = decodeSelectSurface(call.argument) as { props?: Record<string, unknown> };
   if (call.kind === 'popupRender' || !argument.props) {
@@ -198,6 +206,7 @@ function producerArgument(call: SelectSurfaceProducerCall, sample: SelectSurface
   }
   return { ...argument, props };
 }
+// Match producer calls by the arguments and result they expose.
 function sameInvocation(
   actual: SelectSurfaceProducerCall,
   original: SelectSurfaceProducerCall,
@@ -208,6 +217,7 @@ function sameInvocation(
     && isDeepStrictEqual(decodeSelectSurface(actual.result), decodeSelectSurface(original.result))
     && (actual.kind !== 'popupRender' || actual.sameResultAsArgument === original.sameResultAsArgument);
 }
+// Match the selection call after a single-value editor has settled.
 function settledSingleSelectionCall(
   original: SelectSurfaceProducerCall,
   actual: readonly SelectSurfaceProducerCall[],
@@ -286,7 +296,9 @@ const legacyTags: Readonly<Record<string, readonly [string, string]>> = {
 const paintProperties = ['color', 'backgroundColor', 'fontSize', 'fontStyle', 'fontWeight', 'lineHeight',
   'visibility', 'opacity', 'height', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
   'borderTopColor', 'borderTopStyle', 'borderTopWidth', 'outlineStyle'] as const;
+// Extract the DOM attributes relevant to the source comparison.
 function attributes(node: SurfaceNode) { return Object.fromEntries(node.attributes); }
+// Compare a rendered node with the corresponding source description.
 export function verifySelectSurfaceNode(
   actual: SurfaceNode,
   source: SurfaceNode,
@@ -452,6 +464,7 @@ export function nativeSelectPopupUnmounted(
   }
   return unmounted;
 }
+// Exclude runtime-only references from the authored property comparison.
 export function normalizedSelectSurfaceAuthoredProps(value: unknown) {
   const props = { ...decodeSelectSurface(value) as Record<string, unknown> };
   delete props.ref;
@@ -461,6 +474,7 @@ export function normalizedSelectSurfaceAuthoredProps(value: unknown) {
   }
   return props;
 }
+// Project provider state into the shape used for the context comparison.
 function normalizedProvider(value: unknown) {
   const provider = { ...decodeSelectSurface(value) as Record<string, unknown> };
   if (provider.select && typeof provider.select === 'object') {
@@ -475,6 +489,7 @@ function normalizedProvider(value: unknown) {
   return provider;
 }
 
+// Match one control surface observation with the recorded owner state.
 export function verifySelectSurfacePoint(
   actual: NativeSurfaceSnapshot,
   source: SelectSurfaceSnapshot & { action?: SelectSurfaceAction },

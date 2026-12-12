@@ -1,3 +1,4 @@
+// Read the drawer mask, wrapper and panel independently of the default prefix.
 export function snapshotDrawerPrefix() {
   const root = document.querySelector<HTMLElement>('.fixture-drawer-prefix')!;
   const prefix = [...root.classList].find(value => !/^(?:css-|svelte-|s-|fixture-)/.test(value))!;

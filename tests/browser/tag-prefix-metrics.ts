@@ -1,3 +1,4 @@
+// Inspect the tag surface and border under the active prefix.
 export function snapshotTagPrefix(host: HTMLElement, sample: {
   kind: 'tag' | 'checkable' | 'group'; prefixCls?: string; color?: string;
 }) {
@@ -11,6 +12,7 @@ export function snapshotTagPrefix(host: HTMLElement, sample: {
         && !node.classList.contains(`${value}-solid`))
       && !(checkable && name === `${value}-rtl`))
     .sort();
+  // Inspect the computed presentation of one prefixed tag.
   const metric = (node: HTMLElement) => {
     const style = getComputedStyle(node);
     return {

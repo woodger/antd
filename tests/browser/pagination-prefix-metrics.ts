@@ -1,3 +1,4 @@
+// Measure prefixed pagination items and controls in their current layout.
 export function snapshotPaginationPrefix() {
   const root = document.querySelector<HTMLElement>('.fixture-pagination-prefix')!;
   const prefix = [...root.classList].find(value => !/^(?:css-|svelte-|s-|fixture-)/.test(value))!;
@@ -15,6 +16,7 @@ export function snapshotPaginationPrefix() {
   }
   // He chooses a part of the complete CSS class of the current prefix, regardless of the neighboring classes.
   const part = (suffix: string) => root.querySelector(`[class~="${prefix}${suffix}"]`);
+  // Capture a pagination control with its current dimensions.
   const control = (node: Element | null) => node?.querySelector('button,a') ?? null;
   const select = root.querySelector('[role="combobox"]');
   let selectRoot: Element | null = select ?? null;

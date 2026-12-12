@@ -1,3 +1,4 @@
+// Read themed row and column metrics in the same layout frame.
 export function snapshotGridTheme() {
   const row = document.querySelector('#grid-theme-control .ant-row');
   if (!row) {

@@ -1,3 +1,4 @@
+// Check which identifiers and ARIA attributes reach a nameless item.
 export function formNamelessMetrics() {
   const root = document.querySelector('[data-nameless-case]')!;
   const input = root.querySelector('input')!;

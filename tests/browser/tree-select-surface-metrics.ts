@@ -1,12 +1,16 @@
+// Inspect visible icons and content alongside editor focus and open state.
 export function readTreeSelectSurface() {
   const host = document.querySelector<HTMLElement>('[data-tree-select-surface]')!;
   const prefix = host.dataset.surfacePrefix!;
   const control = host.querySelector(`[class~="${prefix}"]`)!;
+  // Collect the geometry of the requested suffix part.
   const part = (name: string) => control.querySelector(`:scope > [class~="${prefix}-${name}"]`);
   const editor = control.querySelector('input[role="combobox"]')!;
   const popup = host.querySelector<HTMLElement>(`[class~="${prefix}-dropdown"]`);
   const draft = popup?.querySelector<HTMLInputElement>('[data-surface-draft]');
+  // Extract the displayed text for the current content node.
   const text = (node: Element) => node.textContent?.replace(/\u00a0/g, ' ') ?? '';
+  // Collect the rendered icons belonging to a control part.
   const icons = (node: Element) => Array.from(node.querySelectorAll('svg'), svg => {
     const icon = svg.getAttribute('data-icon');
     if (icon) {
@@ -23,6 +27,7 @@ export function readTreeSelectSurface() {
     }
     return svg.querySelector('path')?.getAttribute('d') === 'm6 9 6 6 6-6' ? 'down' : 'close';
   });
+  // Distinguish authored rich content from the surrounding affix.
   const affix = (node: Element | null) => node && ({ text: text(node), icons: icons(node),
     rich: Array.from(node.querySelectorAll('[data-surface-rich]'), text) });
   const clear = part('clear');

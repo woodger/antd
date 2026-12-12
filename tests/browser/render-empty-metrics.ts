@@ -1,3 +1,4 @@
+// Record the empty content selected by the provider for each control.
 export function snapshotRenderEmpty(component: string) {
   const frame = document.querySelector('[data-render-empty-frame]')!;
   const selectors: Record<string, string> = {

@@ -7,6 +7,7 @@ import { normalizedSelectSurfaceAuthoredProps } from './select-surface-assertion
 import { verifySelectComponentsAttributes } from './select-components-assertions';
 import { readTagCloseHandleSourceInfo, type TagCloseHandleSSRSerialization, type TagCloseHandleSample } from './select-components-tag-close-handles-reference';
 import { verifyNormalTagCalls, verifyTagCloseHandleBodyAliases, type NativeOwner } from './select-components-tag-close-handles-assertions';
+// Check server tag output before any interactive handle is used.
 export function verifyTagCloseHandleSSR(
   body: string,
   actual: NativeOwner,

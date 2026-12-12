@@ -1,3 +1,4 @@
+// Read the scalar handle's value, keyboard availability and ARIA state.
 export function snapshotSliderScalar() {
   const root = document.querySelector<HTMLElement>('[data-scalar-case] .ant-slider')!;
   const control = root.querySelector<HTMLElement>('[role="slider"], input[type="range"]')!;
