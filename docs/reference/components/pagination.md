@@ -177,9 +177,9 @@ option data. The React 6.6.8 built-in changer produces a `NaN` range for labeled
 values and for array selections in `multiple` or `tags` mode. The Svelte changer
 accepts one size at a time. The comparison uses a React `components.sizeChanger`
 that supplies a labeled value and converts the key before updating Pagination.
-On a choice made after searching, the Svelte selector reports closing before
-reporting the active option from the reset search. The measurements include
-the same order with a plain key before labeled values were added.
+After a search, choosing a size reports the active option from the filtered
+list before requesting that the popup close. This follows the
+[Select event order](select.md) for both plain and labeled values.
 [Labeled size measurements](../../../tests/reference/ant-design-pagination-labeled-size-reference.json)
 
 `ConfigProvider.pagination` sets `class`, `style`, semantic

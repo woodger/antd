@@ -5290,7 +5290,7 @@
             "tests/package/pagination/pagination-size-value.ssr.test.ts",
             "docs/reference/components/pagination.md"
           ],
-          "note": "Ant Design 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d and rc-pagination 1.4.0. Two matching React captures preserve the NaN range and warnings from the built-in labelInValue, multiple and tags cases. A public components.sizeChanger counterpart supplies a labeled value to Select and sends its numeric key to Pagination. Four replays cover numeric and mapped string keys, repeated selection, rejection by a controlled owner and inherited search. Svelte keeps its numeric binding and callbacks, preserves the raw option and works during SSR. Search reset reports active after close in Svelte, confirmed twice on the plain-key baseline at 580b359b."
+          "note": "Ant Design 6.6.8 at 984592267de88fbf9cdaecc96a56629e721c709d and rc-pagination 1.4.0. Two matching React captures preserve the NaN range and warnings from the built-in labelInValue, multiple and tags cases. A public components.sizeChanger counterpart supplies a labeled value to Select and sends its numeric key to Pagination. Four replays cover numeric and mapped string keys, repeated selection, rejection by a controlled owner and inherited search. Svelte keeps its numeric binding and callbacks, preserves the raw option and works during SSR. After search, the filtered option becomes active before close for both primitive and labeled choices. The nativePrimitive capture at 580b359b records the earlier Svelte order only."
         },
         {
           "id": "render-semantic",
