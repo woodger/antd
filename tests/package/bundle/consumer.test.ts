@@ -23,6 +23,9 @@ function readQuickStart() {
 
 /** Virtual sources leave dist untouched and resolve imports through the package manifest. */
 async function buildConsumer(app: string) {
+  // Vitest's development conditions otherwise include Svelte debug code in the output.
+  vi.stubEnv('NODE_ENV', 'production');
+
   const client = [
     "import { hydrate } from 'svelte';",
     "import App from './Example.svelte';",
@@ -90,41 +93,110 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-for (const profile of [
+// Each profile measures the full app with this toolchain. The compressed and uncompressed
+// limits catch different regressions, including a return to the full compatibility sheet.
+const profiles = [
   {
     name: 'Input without a provider',
     app: input,
     js: 175_000,
     gzipJs: 58_000,
-    css: 350_000,
-    gzipCss: 42_000
+    css: 45_000,
+    gzipCss: 8_000,
+    includedViews: ['Input'],
+    excludedViews: ['InputOTP', 'InputPassword', 'InputSearch', 'TextArea', 'Button', 'Select', 'Table'],
+    includedStyles: ['.ant-input{'],
+    excludedStyles: [
+      '.ant-btn{', '.ant-select{', '.ant-input-password-icon', '.ant-input-search-btn',
+      '.ant-col-xxxl-24', '.ant-table-wrapper{'
+    ]
+  },
+  {
+    name: 'Button without a provider',
+    app: `<script>import { Button } from '@woodger/antd';</script><Button>Save</Button>`,
+    js: 185_000,
+    gzipJs: 60_000,
+    css: 50_000,
+    gzipCss: 9_000,
+    includedViews: ['Button'],
+    excludedViews: ['Input', 'Select', 'Table', 'Tour'],
+    includedStyles: ['.ant-btn{', '.ant-wave{'],
+    excludedStyles: ['.ant-input{', '.ant-select{', '.ant-tour:']
   },
   {
     name: 'README quick start',
     app: readQuickStart(),
     js: 540_000,
     gzipJs: 160_000,
-    css: 380_000,
-    gzipCss: 44_000
+    css: 153_000,
+    gzipCss: 20_000,
+    includedViews: ['Input', 'Select', 'Button'],
+    excludedViews: ['InputOTP', 'InputPassword', 'InputSearch', 'TextArea', 'Table'],
+    includedStyles: ['.ant-btn{', '.ant-input{', '.ant-select{'],
+    excludedStyles: [
+      '.ant-input-password-icon', '.ant-input-search-btn', '.ant-col-xxxl-24', '.ant-table-wrapper{'
+    ]
+  },
+  {
+    name: 'Grid with an explicit InputPassword',
+    app: readFileSync(new URL('RootImports.svelte', import.meta.url), 'utf8'),
+    js: 575_000,
+    gzipJs: 175_000,
+    css: 265_000,
+    gzipCss: 27_000,
+    includedViews: ['InputPassword', 'Col', 'Row'],
+    excludedViews: ['InputSearch', 'InputOTP', 'TextArea', 'Table'],
+    includedStyles: ['.ant-btn{', '.ant-col-xxxl-24', '.ant-input-password-icon'],
+    excludedStyles: ['.ant-input-search-btn', '.ant-table-wrapper{']
+  },
+  {
+    name: 'DatePicker',
+    app: `<script>import { DatePicker } from '@woodger/antd';</script><DatePicker />`,
+    js: 530_000,
+    gzipJs: 161_000,
+    css: 110_000,
+    gzipCss: 16_000,
+    includedViews: ['DatePicker'],
+    excludedViews: ['Select', 'Table', 'Calendar'],
+    includedStyles: ['.ant-picker-panel'],
+    excludedStyles: ['.ant-select{', '.ant-picker-calendar-css-var']
+  },
+  {
+    name: 'Table',
+    app: `<script>import { Table } from '@woodger/antd';</script><Table />`,
+    js: 1_110_000,
+    gzipJs: 295_000,
+    css: 450_000,
+    gzipCss: 46_000,
+    includedViews: ['Table'],
+    excludedViews: ['DatePicker', 'Calendar', 'InputPassword', 'InputOTP', 'InputSearch'],
+    includedStyles: ['.ant-table-wrapper{'],
+    excludedStyles: ['.ant-picker-panel', '.ant-input-password-icon']
   }
-]) {
-  test(`keeps ${profile.name} within its size budget`, { timeout: 120_000 }, async () => {
-    // Vite otherwise inherits Vitest's development conditions and bundles Svelte debug code.
-    vi.stubEnv('NODE_ENV', 'production');
+];
 
+for (const profile of profiles) {
+  test(`keeps ${profile.name} within its size budget`, { timeout: 120_000 }, async () => {
     const files = await buildConsumer(profile.app);
     const { modules, js, gzipJs, css, gzipCss } = measure(files);
 
-    expect(modules.some(id => id.endsWith('/input/Input.svelte'))).toBe(true);
-    expect(modules.some(id => id.endsWith('/select/Select.svelte'))).toBe(profile.app !== input);
-    for (const variant of ['InputOTP', 'InputPassword', 'InputSearch', 'TextArea']) {
-      expect(modules.some(id => id.endsWith(`/input/${variant}.svelte`)), variant).toBe(false);
+    for (const view of profile.includedViews) {
+      expect(modules.some(id => id.endsWith(`/${view}.svelte`)), view).toBe(true);
     }
-    expect(css).not.toContain('.ant-otp');
-    expect(css).toContain('.ant-input{');
+    for (const view of profile.excludedViews) {
+      expect(modules.some(id => id.endsWith(`/${view}.svelte`)), view).toBe(false);
+    }
+
     expect(css).toContain('.ant-svelte-theme{');
-    expect(css).not.toContain('.ant-col-xxxl-24');
+    expect(css).not.toContain('.ant-otp');
     expect(css).not.toContain('.ant-steps-item');
+    expect(css).not.toContain('.ant-modal-root');
+    for (const selector of profile.includedStyles) {
+      expect(css).toContain(selector);
+    }
+    for (const selector of profile.excludedStyles) {
+      expect(css).not.toContain(selector);
+    }
 
     expect(js).toBeLessThanOrEqual(profile.js);
     expect(gzipJs).toBeLessThanOrEqual(profile.gzipJs);
@@ -133,17 +205,27 @@ for (const profile of [
   });
 }
 
-test('includes responsive column rules when using Grid', { timeout: 120_000 }, async () => {
-  vi.stubEnv('NODE_ENV', 'production');
-  const app = readFileSync(new URL('RootImports.svelte', import.meta.url), 'utf8');
+test('loads no component or CSS for metadata and helpers', { timeout: 120_000 }, async () => {
+  const app = `<script>
+    import { getMentions, theme, version } from '@woodger/antd';
+  </script>
+  <p style:color={theme.getDesignToken().colorText}>{version} {getMentions('@Ada').length}</p>`;
 
   const files = await buildConsumer(app);
-  const { css, modules } = measure(files);
+  const { modules, css } = measure(files);
 
-  expect(modules.some(id => id.endsWith('/input/InputPassword.svelte'))).toBe(true);
-  expect(modules.some(id => id.endsWith('/input/InputSearch.svelte'))).toBe(false);
+  expect(css).toBe('');
+  expect(modules.filter(id => id.endsWith('.svelte'))).toEqual([component]);
+});
 
-  expect(css).toContain('.ant-btn');
+test('keeps the complete stylesheet available explicitly', { timeout: 120_000 }, async () => {
+  const files = await buildConsumer(`<script>import '@woodger/antd/styles.css';</script>`);
+  const { css } = measure(files);
+
+  expect(css).toContain('.ant-svelte-theme{');
+  expect(css).toContain('.ant-input{');
+  expect(css).toContain('.ant-table-wrapper{');
+  expect(css).toContain('.ant-steps-item');
   expect(css).toContain('.ant-col-xxxl-24');
-  expect(css).not.toContain('.ant-steps-item');
+  expect(css).toContain('.ant-otp');
 });

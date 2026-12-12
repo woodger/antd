@@ -45,19 +45,27 @@ check keeps the same strict settings and covers the same files.
 
 ### Consumer bundle sizes
 
-The package suite builds the README quick start, a single Input and a form with Grid
-using only the root package entry. Vite production builds must include the shared styles
-without a provider and include Grid rules only when Grid is used. The size checks cover
-all JavaScript and CSS chunks before and after gzip compression. The bundle tests
-also check that importing `Input` leaves out the other input variants and that an
-explicit `InputPassword` import includes only the requested variant.
+The package suite builds small consumer applications with Vite in production mode.
+It checks the rendered modules, CSS selectors and total JavaScript and CSS sizes
+across all chunks, both before and after gzip compression.
+
+| Consumer | Expected result |
+| --- | --- |
+| Version, mentions parser and design tokens | No component modules or stylesheets |
+| Input or Button alone | Shared styles and the requested control without a provider |
+| README quick start | Button, Input and Select without other Input variants or responsive Grid styles |
+| Grid form with InputPassword | Responsive column rules and password styles without InputSearch |
+| DatePicker or Table alone | Editor and table styles stay in their respective applications |
+| Explicit `@woodger/antd/styles.css` import | The complete stylesheet, even without any components |
 
 ```sh
 npm run cli -- test package -- --maxWorkers=1 tests/package/bundle
 ```
 
-The [size budgets](../tests/package/bundle/consumer.test.ts) apply to these examples with
-the repository's toolchain. Applications using other components will have different sizes.
+The [size budgets](../tests/package/bundle/consumer.test.ts) apply to the repository's
+toolchain. Vite can warn about a single large chunk even when the application stays
+within its budget. Inspect the [component dependencies](architecture/overview.md#component-dependencies)
+and the compressed sizes before changing a budget.
 
 ### Browser checks
 
