@@ -47,9 +47,10 @@
       defaultOpen={initialOpen} showSearch
       onOpenChange={requestOpen}
       onValueChange={value => changes.push(JSON.stringify(value))} />
-  {:else if sample.id === 'bound-multiple'}
+  {:else if sample.id === 'bound-multiple' || sample.id === 'bound-suppressed'}
     <Select aria-label="Open choice" name="choice" {options} mode="multiple"
       bind:open={ownerOpen} bind:value={values} showSearch
+      notFoundContent={sample.noContent ? null : undefined}
       onOpenChange={requestOpen}
       onValueChange={value => changes.push(JSON.stringify(value))} />
   {:else if sample.mode === 'single'}

@@ -8,8 +8,10 @@
   }));
 
   let selected = $state(reference.cases[0].sample.id as string);
-  let sample = $derived(['bound', 'bound-default', 'bound-multiple', 'accepted'].includes(selected)
-    ? { id: selected, mode: selected === 'bound-multiple' ? 'multiple' : 'single',
+  const boundMultiple = $derived(selected === 'bound-multiple' || selected === 'bound-suppressed');
+  let sample = $derived(boundMultiple || ['bound', 'bound-default', 'accepted'].includes(selected)
+    ? { id: selected, mode: boundMultiple ? 'multiple' : 'single',
+      noContent: selected === 'bound-suppressed',
       open: selected === 'bound-default' ? undefined : false,
       defaultOpen: selected === 'bound-default' }
     : focusSamples.find(entry => entry.id === selected)
@@ -22,6 +24,7 @@
     {#each focusSamples as { id }}<option value={id}>{id}</option>{/each}
     <option value="bound">bound</option><option value="bound-default">bound-default</option>
     <option value="bound-multiple">bound-multiple</option><option value="accepted">accepted</option>
+    <option value="bound-suppressed">bound-suppressed</option>
   </select></label>
   {#each [sample] as current (current.id)}<SelectOpenCase sample={current as SelectOpenSample} />{/each}
 </section>

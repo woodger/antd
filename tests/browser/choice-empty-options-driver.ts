@@ -1,8 +1,8 @@
-// Exercises empty source data and unmatched queries against the same Cascader and TreeSelect owners.
+// Exercises empty data and unmatched queries with the same owner across the Select family.
 import type { Page } from '@playwright/test';
 import { drainSelectSurface } from './select-surface-driver.ts';
 
-export const choiceFamilies = ['Cascader', 'TreeSelect'] as const;
+export const choiceFamilies = ['Cascader', 'TreeSelect', 'Select'] as const;
 export type ChoiceFamily = typeof choiceFamilies[number];
 export const choiceData = [
   { value: 0, label: 'Alpha', title: 'Alpha' },
@@ -20,6 +20,7 @@ export interface EmptyOptionsCase {
   initiallyClosed?: boolean;
   fallback?: false | '';
   multiple?: boolean;
+  autoClearSearchValue?: boolean;
   customInput?: boolean;
 }
 
@@ -56,7 +57,25 @@ export const emptyOptionsCases = {
   confirm: { open: true, steps: confirm },
   confirmCustom: { open: true, customInput: true, steps: confirm },
   controlled: { open: true, steps: controlled },
-  controlledCustom: { open: true, customInput: true, steps: controlled }
+  controlledCustom: { open: true, customInput: true, steps: controlled },
+  pendingMultipleCustomTab: {
+    multiple: true, customInput: true, empty: true, steps: ['type:be', 'Tab', 'load']
+  },
+  pendingMultipleKeep: {
+    multiple: true, autoClearSearchValue: false, empty: true, steps: ['type:be', 'Tab', 'load']
+  },
+  filterMultipleKeep: {
+    multiple: true, autoClearSearchValue: false, steps: ['type:z', 'Tab', 'focus', 'type:be']
+  },
+  dataRemovedMultiple: {
+    multiple: true, steps: ['type:be', 'empty', 'Tab', 'load', 'focus', 'Escape']
+  },
+  heldMultipleTab: {
+    multiple: true, empty: true, steps: ['hold', 'focus', 'Tab', 'load', 'release']
+  },
+  heldMultipleExit: {
+    multiple: true, empty: true, steps: ['hold', 'focus', 'Tab', 'Tab', 'load', 'release']
+  }
 } as const satisfies Record<string, EmptyOptionsCase>;
 
 export type EmptyOptionsProfile = keyof typeof emptyOptionsCases;
@@ -67,7 +86,11 @@ export async function actOnEmptyOptions(page: Page, step: Step) {
   if (step === 'focus') await input.focus();
   else if (step === 'click') await input.click();
   else if (step === 'blur') await input.blur();
-  else if (step === 'Tab' || step === 'Escape' || step === 'ArrowDown' || step === 'Enter') {
+  else if (step === 'Tab') {
+    // A second Tab must start from the clear button if the first Tab put focus there.
+    await page.keyboard.press('Tab');
+  }
+  else if (step === 'Escape' || step === 'ArrowDown' || step === 'Enter') {
     await input.press(step);
   }
   else if (step.startsWith('type:')) {
@@ -87,7 +110,9 @@ export function readEmptyOptions(page: Page) {
     const popup = document.querySelector<HTMLElement>('.ant-select-dropdown');
     let panel = null;
     if (popup?.checkVisibility(visibility)) {
-      const items = popup.querySelectorAll('[role="treeitem"], .ant-cascader-menu-item-content');
+      const items = popup.querySelectorAll(
+        '[role="treeitem"], .ant-cascader-menu-item-content, .ant-select-item-option-content'
+      );
       const live = popup.querySelector('[aria-live="assertive"]');
       panel = {
         rows: [...items].map(row => row.textContent?.trim()),
@@ -102,6 +127,7 @@ export function readEmptyOptions(page: Page) {
     const log = document.getElementById('empty-options-events');
     return {
       focused: document.activeElement === input,
+      ...(document.activeElement?.matches('.ant-select-clear') && { clearFocused: true }),
       query: input.value,
       expanded: input.getAttribute('aria-expanded') === 'true',
       popup: panel,

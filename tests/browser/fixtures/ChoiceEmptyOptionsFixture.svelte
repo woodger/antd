@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import {
-    Cascader, ConfigProvider, TreeSelect, type SelectInputContext,
+    Cascader, ConfigProvider, Select, TreeSelect, type SelectInputContext,
     type TreeSelectInputContext, type TreeSelectValue
   } from '@woodger/antd';
   import {
@@ -11,6 +11,7 @@
 
   let { family, profile }: { family: ChoiceFamily; profile: EmptyOptionsProfile } = $props();
   type Item = (typeof choiceData)[number];
+  const Options = Select<Item['value'], 'multiple' | undefined, Item>;
   const Paths = Cascader<Item, boolean>;
   const Nodes = TreeSelect<TreeSelectValue, Item>;
   const settings: EmptyOptionsCase = $derived(emptyOptionsCases[profile]);
@@ -21,12 +22,13 @@
 
   const showSearch = $derived({
     searchValue: query,
+    autoClearSearchValue: settings.autoClearSearchValue,
     onSearch: (text: string) => events.push(['search', text])
   });
   const common = $derived({
     id: 'empty-options-editor', style: { width: 260 }, transitionName: '',
     open: settings.open, defaultOpen: settings.open === undefined && !settings.initiallyClosed,
-    multiple: settings.multiple, showSearch,
+    showSearch,
     notFoundContent: message ? 'No matches' : settings.fallback ?? null,
     onOpenChange: (open: boolean) => events.push(['open', open]),
     onBlur: () => events.push(['blur']),
@@ -34,7 +36,7 @@
   });
 </script>
 
-{#snippet pathEditor({ attributes, register }: SelectInputContext<HTMLInputElement>)}
+{#snippet optionEditor({ attributes, register }: SelectInputContext<HTMLInputElement>)}
   <input {...attributes} {@attach register} />
 {/snippet}
 {#snippet treeEditor({ attributes, register }: TreeSelectInputContext<HTMLInputElement>)}
@@ -43,11 +45,15 @@
 
 <ConfigProvider theme={{ token: { motion: false } }}>
   {#if family === 'Cascader'}
-    <Paths {...common} options={items}
-      components={settings.customInput ? { input: pathEditor } : undefined} />
-  {:else}
-    <Nodes {...common} treeData={items} virtual={false}
+    <Paths {...common} multiple={settings.multiple} options={items}
+      components={settings.customInput ? { input: optionEditor } : undefined} />
+  {:else if family === 'TreeSelect'}
+    <Nodes {...common} multiple={settings.multiple} treeData={items} virtual={false}
       components={settings.customInput ? { input: treeEditor } : undefined} />
+  {:else}
+    <Options {...common} mode={settings.multiple ? 'multiple' : undefined} options={items}
+      autoFocus={common.defaultOpen} virtual={false} onActive={key => events.push(['active', key])}
+      components={settings.customInput ? { input: optionEditor } : undefined} />
   {/if}
   <button type="button" data-empty-options="load" onclick={() => items = choiceData}>Load</button>
   <button type="button" data-empty-options="empty" onclick={() => items = []}>Empty</button>

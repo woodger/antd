@@ -17,6 +17,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Preserve the opening request of a multiple Select through Tab and blur
+  while empty results hide the popup. Restored options appear without
+  a second opening request.
+- Keep the Cascader menu open when releasing a controlled query removes
+  the focused clear button. Report only the original editor blur.
 - Keep the opening request and single search text while Cascader or
   TreeSelect waits for options with `notFoundContent={null}`. Restoring
   data shows the filtered results without another opening request.

@@ -556,6 +556,15 @@ including booleans and readonly arrays. The form still resets
 multiple and tags without callbacks and closes `bind:open`.
 Explicit controlled `open` remains with the owner.
 
+In multiple mode, leaving the editor with Tab or blur while the empty
+popup is hidden preserves the pending opening, including `bind:open`.
+Blur clears the local query even with `autoClearSearchValue=false`.
+The owner retains a controlled query. If clearing the filter or loading
+options brings back matches, the list reappears without taking focus
+or firing another `onOpenChange`. Any resulting `onActive` follows
+`onBlur`.
+[Empty options comparison](../../../tests/reference/ant-design-choice-empty-options-reference.json)
+
 SSR always emits `aria-expanded=false` without a popup or
 calls to `optionRender` or the getter. Current state applies
 on mount. React defers closing through MessageChannel.

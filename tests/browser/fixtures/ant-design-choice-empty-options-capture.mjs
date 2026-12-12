@@ -32,14 +32,24 @@ function mount({ family, data, settings }) {
     const [items, setItems] = useState(settings.empty ? [] : data);
     const [message, setMessage] = useState(false);
     const [query, setQuery] = useState(undefined);
+    const defaultOpen = settings.open === undefined && !settings.initiallyClosed;
     const field = h(antd[family], {
       id: 'empty-options-editor',
-      ...(family === 'Cascader' ? { options: items } : { treeData: items }),
+      ...(family === 'TreeSelect' ? { treeData: items } : { options: items }),
       style: { width: 260 }, virtual: false, transitionName: '',
-      open: settings.open, defaultOpen: settings.open === undefined && !settings.initiallyClosed,
-      multiple: settings.multiple, components: settings.customInput ? { input: Input } : undefined,
+      open: settings.open, defaultOpen,
+      ...(family === 'Select'
+        ? {
+            autoFocus: defaultOpen, mode: settings.multiple ? 'multiple' : undefined,
+            onActive: key => record('active', key)
+          }
+        : { multiple: settings.multiple }),
+      components: settings.customInput ? { input: Input } : undefined,
       notFoundContent: message ? 'No matches' : settings.fallback ?? null,
-      showSearch: { searchValue: query, onSearch: text => record('search', text) },
+      showSearch: {
+        searchValue: query, autoClearSearchValue: settings.autoClearSearchValue,
+        onSearch: text => record('search', text)
+      },
       onOpenChange: open => record('open', open),
       onBlur: () => record('blur'),
       onChange: value => record('change', value)

@@ -1405,11 +1405,18 @@
     }
     onFocus?.(event);
   }
+
+  // Removing the focused clear button emits focusout during the DOM update. That removal
+  // belongs to the owner's update and must not dismiss the menu it just restored.
+  function isClearButtonRemoval(event: FocusEvent) {
+    return event.relatedTarget === null && event.target === clearButton && !hasClear;
+  }
+
   /** Reports the trigger's blur before any deferred popup dismissal. */
   function triggerBlur(event: Event) {
     // The focused editor can blur after Svelte has paused its reactive branch.
     const state = committedControl;
-    if (state && isTriggerFocusEvent(event, state.blocked)) {
+    if (state && isTriggerFocusEvent(event, state.blocked) && !isClearButtonRemoval(event)) {
       const callback = state.onBlur;
       callback?.(event);
     }
@@ -1435,6 +1442,7 @@
     }
     const press = popupPress?.pressRegion(popup);
     const hiddenAtBlur = event.target === committedControl?.editor && editorHiddenAtBlur;
+    const skipClose = hiddenAtBlur || isClearButtonRemoval(event);
     queueMicrotask(() => {
       if (root !== element || !element.isConnected) {
         return;
@@ -1445,7 +1453,7 @@
       focused = false;
       enterHeld = false;
       if (!disabled) field?.onBlur();
-      if (press === 'content' || hiddenAtBlur || disposed) {
+      if (press === 'content' || skipClose || disposed) {
         return;
       }
       if (visible && (fromPopup || press === 'padding')) {

@@ -1323,6 +1323,7 @@
         {
           "step": "Tab",
           "focused": false,
+          "clearFocused": true,
           "query": "z",
           "expanded": false,
           "popup": null,
@@ -1694,6 +1695,7 @@
         {
           "step": "Tab",
           "focused": false,
+          "clearFocused": true,
           "query": "be",
           "expanded": false,
           "popup": null,
@@ -1714,6 +1716,7 @@
         {
           "step": "load",
           "focused": false,
+          "clearFocused": true,
           "query": "be",
           "expanded": true,
           "popup": {
@@ -2483,6 +2486,477 @@
             [
               "search",
               "be"
+            ]
+          ]
+        }
+      ],
+      "pendingMultipleCustomTab": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "pendingMultipleKeep": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "filterMultipleKeep": [
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "z"
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "z"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "z"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "z"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "search",
+              "be"
+            ]
+          ]
+        }
+      ],
+      "dataRemovedMultiple": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "heldMultipleTab": [
+        {
+          "step": "hold",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "clearFocused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "clearFocused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "heldMultipleExit": [
+        {
+          "step": "hold",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "clearFocused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "blur"
+            ],
+            [
+              "blur"
             ]
           ]
         }
@@ -5040,6 +5514,4558 @@
             [
               "search",
               "be"
+            ]
+          ]
+        }
+      ],
+      "pendingMultipleCustomTab": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ],
+            "announcement": "0",
+            "announcementVisible": false
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "pendingMultipleKeep": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ],
+            "announcement": "0",
+            "announcementVisible": false
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "filterMultipleKeep": [
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": true,
+          "popup": {
+            "rows": [],
+            "message": ""
+          },
+          "events": [
+            [
+              "search",
+              "z"
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "z"
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "z"
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ],
+            "announcement": "beta",
+            "announcementVisible": false
+          },
+          "events": [
+            [
+              "search",
+              "z"
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ],
+      "dataRemovedMultiple": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ],
+            "announcement": "beta",
+            "announcementVisible": false
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ],
+            "announcement": "0",
+            "announcementVisible": false
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ],
+            "announcement": "0",
+            "announcementVisible": false
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "heldMultipleTab": [
+        {
+          "step": "hold",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "z",
+          "expanded": true,
+          "popup": {
+            "rows": [],
+            "message": ""
+          },
+          "events": [
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ],
+            "announcement": "0",
+            "announcementVisible": false
+          },
+          "events": [
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ],
+      "heldMultipleExit": [
+        {
+          "step": "hold",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "z",
+          "expanded": true,
+          "popup": {
+            "rows": [],
+            "message": ""
+          },
+          "events": [
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ],
+            "announcement": "0",
+            "announcementVisible": false
+          },
+          "events": [
+            [
+              "search",
+              ""
+            ],
+            [
+              "blur"
+            ]
+          ]
+        }
+      ]
+    },
+    "Select": {
+      "noData": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "message",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [],
+            "message": "No matches"
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "hide",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "noDataFalse": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "message",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [],
+            "message": "No matches"
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "hide",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "noDataBlank": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "message",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [],
+            "message": "No matches"
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "hide",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "noDataMultiple": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "message",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [],
+            "message": "No matches"
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "hide",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              null
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "pending": [
+        {
+          "step": "click",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "pendingCustom": [
+        {
+          "step": "click",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "pendingMultiple": [
+        {
+          "step": "click",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "pendingControlled": [
+        {
+          "step": "hold",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "release",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "declined": [
+        {
+          "step": "click",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "open",
+              true
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        }
+      ],
+      "filter": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:zz",
+          "focused": true,
+          "query": "zz",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "zz"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "zz"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "zz"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "filterCustom": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:zz",
+          "focused": true,
+          "query": "zz",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "zz"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "zz"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "zz"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "search",
+              ""
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "filterMultiple": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:zz",
+          "focused": true,
+          "query": "zz",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "zz"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "zz"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "zz"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "filterBlur": [
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "blur",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "filterTab": [
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "filterMultipleTab": [
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "filterCustomBlur": [
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "blur",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "pendingBlur": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "blur",
+          "focused": false,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "type:ber",
+          "focused": true,
+          "query": "ber",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "search",
+              "ber"
+            ],
+            [
+              "active",
+              "beryl"
+            ]
+          ]
+        }
+      ],
+      "pendingTab": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "type:ber",
+          "focused": true,
+          "query": "ber",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "search",
+              "ber"
+            ],
+            [
+              "active",
+              "beryl"
+            ]
+          ]
+        }
+      ],
+      "pendingMultipleBlur": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "blur",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "pendingMultipleTab": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "navigate": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              "beryl"
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              "beryl"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              "beryl"
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              "beryl"
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "confirm": [
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              "beryl"
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              "beryl"
+            ],
+            [
+              "change",
+              "beryl"
+            ],
+            [
+              "active",
+              "beryl"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "confirmCustom": [
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              "beryl"
+            ]
+          ]
+        },
+        {
+          "step": "Enter",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              "beryl"
+            ],
+            [
+              "change",
+              "beryl"
+            ],
+            [
+              "active",
+              "beryl"
+            ],
+            [
+              "open",
+              false
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "controlled": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "hold",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "controlledCustom": [
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "hold",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "pendingMultipleCustomTab": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "pendingMultipleKeep": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "search",
+              "be"
+            ],
+            [
+              "open",
+              true
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "filterMultipleKeep": [
+        {
+          "step": "type:z",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "z"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        }
+      ],
+      "dataRemovedMultiple": [
+        {
+          "step": "type:be",
+          "focused": true,
+          "query": "be",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "empty",
+          "focused": true,
+          "query": "be",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        },
+        {
+          "step": "Escape",
+          "focused": true,
+          "query": "",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "active",
+              0
+            ],
+            [
+              "search",
+              "be"
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "blur"
+            ],
+            [
+              "active",
+              "beta"
+            ],
+            [
+              "active",
+              0
+            ],
+            [
+              "open",
+              false
+            ]
+          ]
+        }
+      ],
+      "heldMultipleTab": [
+        {
+          "step": "hold",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
+            ]
+          ]
+        }
+      ],
+      "heldMultipleExit": [
+        {
+          "step": "hold",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "focus",
+          "focused": true,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": []
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "Tab",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "load",
+          "focused": false,
+          "query": "z",
+          "expanded": false,
+          "popup": null,
+          "events": [
+            [
+              "blur"
+            ]
+          ]
+        },
+        {
+          "step": "release",
+          "focused": false,
+          "query": "",
+          "expanded": true,
+          "popup": {
+            "rows": [
+              "Alpha",
+              "Beta",
+              "Beryl"
+            ]
+          },
+          "events": [
+            [
+              "blur"
+            ],
+            [
+              "active",
+              0
             ]
           ]
         }

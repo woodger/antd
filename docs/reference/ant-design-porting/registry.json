@@ -8671,7 +8671,7 @@
             "tests/reference/ant-design-choice-empty-options-reference.json",
             "docs/reference/components/cascader.md"
           ],
-          "note": "Cascader и CascaderPanel сообщают одно имя Cascader; local notFoundContent !== undefined имеет приоритет. Falsy callback выбирает simple small Empty, без callback сохраняется прежний simple Empty. Suppressed local values и native controller не меняются. Two matching React 6.6.8 runs cover 25 profiles and 127 observations for Cascader. An empty filtered menu retains the pending open request through blur and Tab. Typing compares against the previous visibility. The disabled empty row exposes the menu item content class."
+          "note": "Cascader и CascaderPanel сообщают одно имя Cascader; local notFoundContent !== undefined имеет приоритет. Falsy callback выбирает simple small Empty, без callback сохраняется прежний simple Empty. Suppressed local values и native controller не меняются. Two matching React 6.6.8 runs cover 31 profiles and 154 observations for Cascader. An empty filtered menu retains the pending open request through blur and Tab. Typing compares against the previous visibility. The disabled empty row exposes the menu item content class. Releasing a controlled query can remove the focused clear button without another blur notification or close request. Tabbing off the button still reports blur."
         },
         {
           "id": "inherited-variants",
@@ -16637,9 +16637,16 @@
             "tests/browser/fixtures/SelectOpenFixtures.svelte",
             "tests/browser/fixtures/ant-design-select-open-reference.json",
             "tests/browser/select/select-open.spec.ts",
-            "tests/package/select/select-open.ssr.test.ts"
+            "tests/package/select/select-open.ssr.test.ts",
+            "tests/browser/choice-empty-options-driver.ts",
+            "tests/browser/choice-empty-options.spec.ts",
+            "tests/browser/fixtures/ChoiceEmptyOptionsFixture.svelte",
+            "tests/browser/fixtures/choice-empty-options.client.ts",
+            "tests/browser/fixtures/ant-design-choice-empty-options-capture.mjs",
+            "tests/reference/ant-design-choice-empty-options-reference.json",
+            "docs/reference/components/select.md"
           ],
-          "note": "DefaultOpen initial snapshot; explicit open follows owner, onOpenChange request can be rejected or accepted by callback/bind. External/default transitions do not notify or steal focus; controlled handoff to undefined closes. Native preserves input identity, selected values, focus and existing ArrowUp last-option behavior. External single close clears internal search; controlled query remains owned. Disabled clears uncontrolled raw state silently; controlled true can reopen after enable. Null/false/empty-string notFoundContent hides empty popup without discarding raw query/open; zero and arrays remain content. SSR always closed, lazy renderer/getter; client hydrates actual open. Native reset closes bind:open without callbacks. Source 25 client/ReactDOMServer cases, rc-select 1.10.1 useOpen and util 1.14.0 useControlledState studied. With bind:open in multiple mode, ArrowDown restores the query hidden by Escape until blur clears it."
+          "note": "DefaultOpen initial snapshot; explicit open follows owner, onOpenChange request can be rejected or accepted by callback/bind. External/default transitions do not notify or steal focus; controlled handoff to undefined closes. Native preserves input identity, selected values, focus and existing ArrowUp last-option behavior. External single close clears internal search; controlled query remains owned. Disabled clears uncontrolled raw state silently; controlled true can reopen after enable. Null/false/empty-string notFoundContent hides empty popup without discarding raw query/open; zero and arrays remain content. SSR always closed, lazy renderer/getter; client hydrates actual open. Native reset closes bind:open without callbacks. Source 25 client/ReactDOMServer cases, rc-select 1.10.1 useOpen and util 1.14.0 useControlledState studied. With bind:open in multiple mode, ArrowDown restores the query hidden by Escape until blur clears it. Two matching React 6.6.8 runs cover 31 profiles and 154 observations for Select. Tab and blur preserve a pending multiple opening while the popup is hidden for empty results. A local reset can restore the list without another open request. React and Svelte report blur before the resulting activation. The native binding stays open."
         },
         {
           "id": "native-empty-zero-and-close",
@@ -20885,7 +20892,7 @@
             "tests/reference/ant-design-choice-empty-options-reference.json",
             "docs/reference/components/tree-select.md"
           ],
-          "note": "Local notFoundContent !== undefined перекрывает общий renderer. Falsy callback выбирает simple small Empty; отсутствие callback сохраняет native locale text. Native local zero остаётся видимым, в отличие от source popup; свежий baseline закреплён отдельно. Two matching React 6.6.8 runs cover 25 profiles and 127 observations for TreeSelect. Only empty source data suppresses the popup. The open tree announces the active node value, including zero. Multiple blur without a focus destination retains the native detachment check and event order."
+          "note": "Local notFoundContent !== undefined перекрывает общий renderer. Falsy callback выбирает simple small Empty; отсутствие callback сохраняет native locale text. Native local zero остаётся видимым, в отличие от source popup; свежий baseline закреплён отдельно. Two matching React 6.6.8 runs cover 31 profiles and 154 observations for TreeSelect. Only empty source data suppresses the popup. The open tree announces the active node value, including zero. Multiple blur without a focus destination retains the native detachment check and event order."
         },
         {
           "id": "rich-label-search",

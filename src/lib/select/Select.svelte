@@ -713,6 +713,7 @@
   function readBlurState() {
     return {
       tagMode, multiple, search, expanded, reference, disabled: resolvedDisabled, componentInput: Boolean(inputSlot),
+      pendingMultiple: mode === 'multiple' && isOpen && hiddenEmpty,
       deferQueryClose: providedOpen === true && !tagMode && Boolean(search),
       clearSearch: !multiple && Boolean(search)
         && (controlledSearch === undefined || showSearch == null && typeof config.select?.showSearch === 'object')
@@ -1115,9 +1116,13 @@
     }
   }
   function componentPublicBlur(event: FocusEvent) {
-    if (!componentDestroyed && !editorBlurDisabled && !isPopupEvent(event)) {
-      committedPublicBlur?.(event);
+    if (componentDestroyed || editorBlurDisabled || isPopupEvent(event)) {
+      return;
     }
+
+    // Restoring rows can schedule onActive. Reset in the same event as onBlur so it runs first.
+    if (committedBlurState.pendingMultiple && event.target === defaultControl) internalSearch = '';
+    committedPublicBlur?.(event);
   }
   let componentCloseTimer: ReturnType<typeof setTimeout> | undefined;
   let componentCloseChannel: MessageChannel | undefined;
@@ -2214,8 +2219,8 @@
       event.stopPropagation();
       setOpen(false);
     }
-    else if (event.key === 'Tab') {
-      if (wasExpanded || multiple && !expanded) setOpen(false);
+    else if (event.key === 'Tab' && wasExpanded) {
+      setOpen(false);
     }
     else if ((started?.multiple ?? multiple)
       && event.key === 'Backspace'
@@ -2489,7 +2494,7 @@
     const state = committedBlurState;
     const enteredPopup = next instanceof Node && list?.contains(next);
 
-    finishEditorBlurQuery(state);
+    if (!state.pendingMultiple || disabled) finishEditorBlurQuery(state);
     if (!enteredPopup) {
       closeFromNativeBlur(state, 'editor');
     }
@@ -2523,11 +2528,11 @@
   function closeFromNativeBlur(state: typeof committedBlurState, origin: 'editor' | 'popup') {
     if (portal.hasPendingVisibilityClose()) return;
     // A declined opening or an empty result leaves no visible list for blur to close.
-    if (!state.multiple && !state.expanded) {
+    if (!state.expanded) {
       return;
     }
 
-    if (state.expanded && !componentDestroyed) {
+    if (!componentDestroyed) {
       const press = popupPress?.pressRegion(list);
       if (press === 'content') {
         return;
@@ -2947,7 +2952,7 @@
     {...(inputSlot ? componentDOMAttributes(false) : {})}
     {...selectComponentHydrationAttributes(Boolean(inputSlot))}
     onfocusin={inputSlot || onFocus || openOnFocus ? componentFocus : undefined}
-    onfocusout={inputSlot ? componentBlur : onBlur ? componentPublicBlur : undefined}
+    onfocusout={inputSlot ? componentBlur : componentPublicBlur}
     onkeydown={editorRootKeyboard}
     onkeyup={handleKeyUp}
     bind:this={defaultReference}

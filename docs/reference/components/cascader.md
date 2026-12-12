@@ -241,6 +241,10 @@ precedes `onFocus`. Moving focus from the selector into its popup
 reports `onBlur`. Closing on blur is requested when focus leaves both
 the selector and the popup. The editor's native `onfocus` and `onblur`
 run before the corresponding trigger callback.
+Tab can move focus from the editor to the clear button. If the owner
+then releases a controlled query and the button disappears, the restored
+menu stays open without a second `onBlur`. Tabbing out of the button
+while it is still present reports its own blur.
 [Mount comparison](../../../tests/reference/ant-design-dependent-select-editor-focus-observation.json) ·
 [Focus and blur measurements](../../../tests/reference/ant-design-cascader-focus-events-reference.json)
 

@@ -113,6 +113,28 @@ test('Select external open preserves input and focus and clears single search', 
   await expect(page.locator('#select-open-events')).toHaveText('[]');
 });
 
+test('a suppressed multiple list keeps bind:open when Tab clears the query', async ({ page }) => {
+  await page.getByRole('combobox', { name: 'Open sample', exact: true })
+    .selectOption('bound-suppressed');
+  const input = page.getByRole('combobox', { name: 'Open choice', exact: true });
+  const owner = page.locator('#select-open-owner');
+  const requests = page.locator('#select-open-events');
+
+  await input.fill('missing');
+  await expect(owner).toHaveText('true');
+  await expect(requests).toHaveText('[true]');
+  await expect(input).toHaveValue('missing');
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+
+  await input.press('Tab');
+  await expect(page.getByRole('button', { name: 'Reset open choice' })).toBeFocused();
+  await expect(owner).toHaveText('true');
+  await expect(requests).toHaveText('[true]');
+  await expect(input).toHaveValue('');
+  await expect(input).toHaveAttribute('aria-expanded', 'true');
+  await expect(physicalSelectOption(page, { name: 'Alpha', exact: true })).toBeVisible();
+});
+
 test('bound multiple Select restores a hidden query until the editor blurs', async ({ page }) => {
   await page.getByRole('combobox', { name: 'Open sample', exact: true })
     .selectOption('bound-multiple');
