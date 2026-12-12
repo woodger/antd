@@ -16,7 +16,7 @@
     connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin, watchPopupMouseLeave,
     type PopupConnection
   } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { usePopupTriggerEvents } from '../popup/popup-trigger-events.model.svelte';
@@ -127,10 +127,10 @@
   let host = $state<HTMLSpanElement>();
   let anchor = $state<Element>();
   const triggerEvents = usePopupTriggerEvents(() => host, () => dropdownProps, true, true);
-  const triggerClick = triggerEvents.forward(handleClick);
-  const triggerTouch = triggerEvents.forward(handleTouchStart);
-  const triggerFocus = triggerEvents.forward(handleTriggerFocus);
-  const triggerBlur = triggerEvents.forward(handleTriggerBlur);
+  const handleTriggerClick = triggerEvents.forward(handleClick);
+  const handleTriggerTouch = triggerEvents.forward(handleTouchStart);
+  const handleTriggerFocusIn = triggerEvents.forward(handleTriggerFocus);
+  const handleTriggerFocusOut = triggerEvents.forward(handleTriggerBlur);
   let positionAnchor = $state<Element>();
   let popup = $state<HTMLDivElement>();
   let list = $state<HTMLUListElement>();
@@ -1408,9 +1408,9 @@
   onmouseenter={handleMouseReturn} onpointerleave={handleLeave} onmouseleave={handleMouseLeave}
   onmouseover={triggerEvents.deliver} onmouseout={triggerEvents.deliver}
   onmousedown={triggerEvents.deliver}
-  ontouchstart={triggerTouch} onclick={triggerClick}
+  ontouchstart={handleTriggerTouch} onclick={handleTriggerClick}
   oncontextmenucapture={handleContextMenu} oncontextmenu={triggerEvents.deliver}
-  onfocusin={triggerFocus} onfocusout={triggerBlur}
+  onfocusin={handleTriggerFocusIn} onfocusout={handleTriggerFocusOut}
   onkeydown={handleTriggerKeydown}>{@render children()}</span>
 <NoCompactStyle>{#if rendered}
 {#if mask}<PopupMask open={visible} prefix={componentPrefix} {popup} container={portal.getTarget()}
@@ -1442,7 +1442,7 @@
   onpointerenter={event => enterPopup(event.currentTarget, event)}
   onpointerleave={event => leavePopup(event.currentTarget, event)}
   onfocusin={handleFocusin} onfocusout={handleFocusout}
-  onclick={notifyPopupClick}
+  onclick={handlePopupClick}
   onkeydown={customContent ? handlePopupKeydown : undefined}
   onanimationend={popupMotion.end} ontransitionend={popupMotion.end}>
   {#if arrow}<span data-ant-dropdown-arrow class={`${componentPrefix}-arrow`}

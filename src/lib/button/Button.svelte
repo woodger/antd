@@ -259,7 +259,7 @@
     };
   }
 
-  function click(event: MouseEvent) {
+  function handleClick(event: MouseEvent) {
     if (blocked || innerLoading) {
       event.preventDefault();
       return;
@@ -311,7 +311,7 @@
   tabindex={attributes.tabindex}
   class={rootClasses}
   style={rootStyle}
-  onclick={click}>{@render body()}</button>{:else}<a
+  onclick={handleClick}>{@render body()}</button>{:else}<a
   {...linkAttributes}
   {...rootAttributes}
   bind:this={nativeElement}
@@ -321,4 +321,4 @@
   tabindex={blocked ? -1 : 0}
   class={rootClasses}
   style={rootStyle}
-  onclick={click}>{@render body()}</a>{/if}
+  onclick={handleClick}>{@render body()}</a>{/if}

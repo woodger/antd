@@ -16,7 +16,7 @@
   import {
     connectPopup, isPopupFocusWithin, watchPortaledPopupLeave, type PopupConnection
   } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import PopupMask from '../popup/PopupMask.svelte';
   import { usePopupClick } from '../popup/popup-click.model.svelte';
   import { resolvePopupBodyOverride } from '../popup/popup-surface.engine';
@@ -387,7 +387,7 @@
   }}
   onfocusin={event => view?.onFocusIn?.(event)}
   onfocusout={event => view?.onFocusOut?.(event)}
-  onclick={notifyPopupClick}
+  onclick={handlePopupClick}
   onanimationend={motion.end} ontransitionend={motion.end}>
   <span bind:this={background} data-ant-tooltip-unique-background="" aria-hidden="true"
     hidden={motion.direct && !backgroundMotion.renderContent || undefined}

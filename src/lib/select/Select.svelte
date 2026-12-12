@@ -27,7 +27,7 @@
   import { dismissSelectEditorEscape, selectPlatformKeyOffset } from './select-keyboard.dom';
   import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
     from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
@@ -1226,7 +1226,7 @@
   };
   const editorKeydowns = new WeakMap<KeyboardEvent, EditorKeydown>();
   const editorEscapes = new WeakSet<KeyboardEvent>();
-  function editorRootKeyboard(event: KeyboardEvent) {
+  function handleEditorRootKeyDown(event: KeyboardEvent) {
     const started = editorKeydowns.get(event);
     // The document listener also needs to know if Escape started with the editor closed.
     if (event.key !== 'Escape' || started?.expanded !== false) editorKeydowns.delete(event);
@@ -1675,7 +1675,7 @@
     }
   }
 
-  function clearSelection() {
+  function handleClearSelection() {
     if (resolvedDisabled) {
       return;
     }
@@ -1754,12 +1754,12 @@
   }
 
   const clearPresses = new WeakSet<MouseEvent>();
-  function clearMouseDown(event: MouseEvent) {
+  function handleClearMouseDown(event: MouseEvent) {
     event.preventDefault();
     if (inputSlot || onMouseDown) clearPresses.add(event);
   }
 
-  function clearKeyDown(event: KeyboardEvent) {
+  function handleClearKeyDown(event: KeyboardEvent) {
     if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
   }
 
@@ -2988,7 +2988,7 @@
     {...selectComponentHydrationAttributes(Boolean(inputSlot))}
     onfocusin={inputSlot || onFocus || openOnFocus ? componentFocus : undefined}
     onfocusout={inputSlot ? componentBlur : componentPublicBlur}
-    onkeydown={editorRootKeyboard}
+    onkeydown={handleEditorRootKeyDown}
     onkeyup={handleKeyUp}
     bind:this={defaultReference}
     data-ant-select-control data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
@@ -3205,7 +3205,7 @@
         onblur={handleBlur}
         onfocus={handleFocus}
       />{/if}
-    </div>{/if}{#if resolvedSuffix.visible}<span class={['suffix', `${prefix}-suffix`, loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} style={initialSuffixStyle} {...selectStyleAttributes(semantics.styles.suffix)} {@attach selectStyle(() => semantics.styles.suffix)} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if showClear}{@const initialClearStyle = untrack(() => serializeSelectStyle(semantics.styles.clear))}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} style={initialClearStyle} {...selectStyleAttributes(semantics.styles.clear)} {@attach selectStyle(() => semantics.styles.clear)} aria-label={clearIcon.label} onmousedown={clearMouseDown} onkeydown={clearKeyDown} onclick={clearSelection}><RenderContent value={clearIcon.content} /></button>{/if}
+    </div>{/if}{#if resolvedSuffix.visible}<span class={['suffix', `${prefix}-suffix`, loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} style={initialSuffixStyle} {...selectStyleAttributes(semantics.styles.suffix)} {@attach selectStyle(() => semantics.styles.suffix)} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if showClear}{@const initialClearStyle = untrack(() => serializeSelectStyle(semantics.styles.clear))}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} style={initialClearStyle} {...selectStyleAttributes(semantics.styles.clear)} {@attach selectStyle(() => semantics.styles.clear)} aria-label={clearIcon.label} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClearSelection}><RenderContent value={clearIcon.content} /></button>{/if}
   </div>
   {#if !inputSlot && (name ?? field?.name)}
     {#if multiple}
@@ -3228,7 +3228,7 @@
       data-ant-select-component-popup={rootSlot || inputSlot ? '' : undefined}
       data-ant-select-source-popup={Boolean(componentTheme.className) && filtered.length > 0 || undefined}
       data-ant-select-custom-popup={customPopup || undefined}
-      popover="manual" onclick={notifyPopupClick}
+      popover="manual" onclick={handlePopupClick}
       hidden={!popupVisible || !shown}
       dir={direction}
       class={[`popup ${prefix}-dropdown`, componentTheme.className && 'ant-select-css-var',

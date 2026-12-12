@@ -147,7 +147,7 @@ function getLogicalParent(element: Element): Element | undefined {
 }
 
 /** Delivers captured listeners in bubble order at the native surface they share. */
-export function notifyPopupClick(event: MouseEvent) {
+export function handlePopupClick(event: MouseEvent) {
   const surface = event.currentTarget;
   if (!(surface instanceof HTMLElement) || event.cancelBubble) {
     return;

@@ -41,7 +41,7 @@
   import { useCompact } from '../space/space-compact-context';
   import Spin from '../spin/Spin.svelte';
   import { connectPopup, getPopupActiveElement, type PopupConnection } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
   import { createPopupPortalFit } from '../popup/popup-portal-fit.dom';
   import MentionsListbox, {
@@ -862,7 +862,7 @@
       listboxes = listboxes.filter(registered => registered !== menu);
     };
   }
-  function clear() {
+  function handleClear() {
     if (!clearConfig || blocked || readonly || clearConfig.disabled) {
       return;
     }
@@ -929,7 +929,7 @@
   {#if clearConfig && text && !blocked && !readonly}<button data-ant-mentions-clear type="button" class={[
     `${componentPrefix}-clear ${componentPrefix}-clear-icon`, feedback.hasFeedback && `${componentPrefix}-clear-icon-has-suffix`
   ]} aria-label={config.locale.clearText}
-    disabled={clearConfig.disabled} onpointerdown={event => event.preventDefault()} onclick={clear}>
+    disabled={clearConfig.disabled} onpointerdown={event => event.preventDefault()} onclick={handleClear}>
     {#if clearConfig.clearIcon === undefined}
       <FeedbackIcon name="close-circle-filled" />
     {:else}
@@ -1027,7 +1027,7 @@
     {#if renderPopup}
       {@const initialPopupStyle = untrack(popupStyle.initialStyle)}
       <div {...prefixAttributes} {...popupPortalAttributes} bind:this={popup} popover="manual" hidden={!popupShown}
-        onclick={notifyPopupClick}
+        onclick={handlePopupClick}
         class={['popup', `${componentPrefix}-dropdown ant-mentions-css-var`,
           componentTheme.className, semantics.classes.popup, popupClassName, rootClassName,
           alignedPlacement && `${componentPrefix}-dropdown-placement-${alignedPlacement}`,

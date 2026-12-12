@@ -863,7 +863,7 @@
       !popupContainer || popupItemHover.shouldNotify(key, event),
     hover,
     notifyPopupHover,
-    keydown,
+    keydown: handleKeyDown,
     activate: key => {
       active = key;
     },
@@ -874,7 +874,7 @@
     focusItem
   });
 
-  function keydown(event: KeyboardEvent & { currentTarget: EventTarget & HTMLUListElement; }) {
+  function handleKeyDown(event: KeyboardEvent & { currentTarget: EventTarget & HTMLUListElement; }) {
     // Nested portals can share a container. Each event is handled once.
     if (destroyed || handledKeys.has(event)) {
       return;
@@ -967,7 +967,7 @@
       rootClassName,
       semantics.classes.root
     ]}
-  onkeydown={keydown}>
+  onkeydown={handleKeyDown}>
   {#if dropdown && !model.roots.length}<li data-ant-dropdown-empty role="none"
     class={`${componentPrefix}-empty`}>{config.locale.emptyText}</li>
   {:else}<MenuList entries={model.roots} {theme} overflowCount={responsive ? visibleCount : undefined} />{/if}

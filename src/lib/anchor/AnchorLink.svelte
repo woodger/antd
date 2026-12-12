@@ -25,7 +25,7 @@
     const offset = targetOffset;
     return untrack(() => context?.register(link, offset));
   });
-  function click(event: MouseEvent) {
+  function handleClick(event: MouseEvent) {
     // Selection callbacks can synchronously retarget this link before the history write.
     const destination = href;
     const replaceEntry = replace;
@@ -59,7 +59,7 @@
     ]} style={context?.styles.itemTitle}
     data-ant-anchor-link-title
     data-ant-anchor-title-active={context?.activeLink === href || undefined}
-    {href} {target} title={typeof title === 'string' ? title : undefined} onclick={click}>
+    {href} {target} title={typeof title === 'string' ? title : undefined} onclick={handleClick}>
     {#if typeof title === 'function'}{@render title()}
     {:else if Array.isArray(title)}<RenderContent value={title} />
     {:else if typeof title !== 'boolean'}{title ?? ''}{/if}

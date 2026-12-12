@@ -260,7 +260,7 @@
     openedSearch = filterSearch;
   }
 
-  function beforeToggle(event: ToggleEvent) {
+  function handleBeforeToggle(event: ToggleEvent) {
     if (event.newState === 'open') {
       if (blocked) {
         event.preventDefault();
@@ -589,7 +589,7 @@
     aria-label={label}
     aria-labelledby={labelReference}
     dir={config.direction}
-    onbeforetoggle={beforeToggle}
+    onbeforetoggle={handleBeforeToggle}
     onkeydown={handleKeydown}
     onfocusout={handleFocusOut}
   >

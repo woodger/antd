@@ -20,7 +20,7 @@
     connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin,
     watchPortaledPopupLeave
   } from '../popup/popup.dom';
-  import { notifyPopupClick } from '../popup/popup-ownership.dom';
+  import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { connectPopupPortal } from '../popup/popup-portal.dom';
   import { useOverlayMotion } from '../popup/overlay-motion.svelte';
   import { getOverlaySemantics } from '../popup/overlay-semantic.engine';
@@ -385,7 +385,7 @@
       preserveFocus: false,
       onPlacement: () => {},
       onDismiss: reason => {
-        cancelHover();
+        handleCancelHover();
         requestOpen(false);
         if (reason === 'escape' && !open) source.focus({ preventScroll: true });
       }
@@ -406,7 +406,7 @@
   });
   onDestroy(() => {
     mounted = false;
-    cancelHover();
+    handleCancelHover();
     portalMarker?.remove();
   });
 
@@ -546,7 +546,7 @@
   }
 
   /** Discards the pending pointer action when the pointer changes surface or the owner unmounts. */
-  function cancelHover() {
+  function handleCancelHover() {
     if (timer !== undefined) clearTimeout(timer);
     timer = undefined;
   }
@@ -557,7 +557,7 @@
   }
 
   /** Includes separately mounted popup controls in the palette's hover surface. */
-  function leavePalette(event: PointerEvent & { currentTarget: HTMLDivElement }) {
+  function handleLeavePalette(event: PointerEvent & { currentTarget: HTMLDivElement }) {
     const { currentTarget, relatedTarget } = event;
     if (event.pointerType === 'touch' || isPopupFocusWithin(currentTarget, relatedTarget)) {
       return;
@@ -566,17 +566,17 @@
     hover(false);
   }
 
-  function toggleFromTouch(event: TouchEvent) {
+  function handleToggleFromTouch(event: TouchEvent) {
     if (!mounted || props.trigger !== 'hover' || disabled || event.defaultPrevented) {
       return;
     }
 
-    cancelHover();
+    handleCancelHover();
     requestOpen(!open);
   }
 
   function hover(next: boolean) {
-    cancelHover();
+    handleCancelHover();
     if (!mounted || props.trigger !== 'hover') {
       return;
     }
@@ -698,7 +698,7 @@
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`color-picker-prefix:${prefixCls}:${rootPrefix}`} />{/if}{#if popoverCss}<ThemeScopeStyle css={popoverCss} scope={`popover-prefix:${popoverPrefix}`} />{/if}<span bind:this={host} class="ant-popover-trigger" role="presentation"
   onpointerenter={event => hoverFromPointer(event, true)}
-  onpointerleave={event => hoverFromPointer(event, false)} ontouchstart={toggleFromTouch}
+  onpointerleave={event => hoverFromPointer(event, false)} ontouchstart={handleToggleFromTouch}
   onclick={event => {
     if (!event.defaultPrevented && (props.trigger ?? 'click') === 'click') requestOpen(!open);
   }}>{@render triggerContent()}</span>
@@ -711,7 +711,7 @@
   {#if recognizeServerPalette}{@render serverPaletteMarker()}{/if}
   <!-- svelte-ignore a11y_click_events_have_key_events (The panel observes clicks from its controls, which own activation and keyboard handling.) -->
   <div bind:this={popup} id={`ant-color-picker-${id}`} role="dialog" aria-label="Color picker"
-    popover="manual" hidden tabindex="-1" dir={config.direction} onclick={notifyPopupClick}
+    popover="manual" hidden tabindex="-1" dir={config.direction} onclick={handlePopupClick}
     inert={motion.leaving || undefined} data-ant-overlay-motion={motion.zoom}
     data-ant-color-picker-prefix={prefixCls} data-ant-color-picker-root-prefix={rootPrefix}
     class={[popoverPrefix, 'ant-color-picker-css-var', 'color-picker-popup',
@@ -721,7 +721,7 @@
     {@attach popupStyle.attach}
     data-ant-color-theme={config.theme.mode} data-ant-color-primary={config.theme.primary}
     onanimationend={motion.end} ontransitionend={motion.end}
-    onpointerenter={cancelHover} onpointerleave={leavePalette}>
+    onpointerenter={handleCancelHover} onpointerleave={handleLeavePalette}>
     {#if arrow.show}
       <div class={[`${popoverPrefix}-arrow`, popupSlots.classNames.arrow]}
         style={inlineStyleText(arrowStyle, popupSlots.styles.arrow) || undefined}

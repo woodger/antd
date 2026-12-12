@@ -149,7 +149,7 @@
     return { content: graphic, custom: undefined };
   }
 
-  function preview(event?: MouseEvent, currentFile = file) {
+  function handlePreview(event?: MouseEvent, currentFile = file) {
     if (onPreview) {
       event?.preventDefault();
       onPreview(currentFile);
@@ -172,14 +172,14 @@
       handler.call(file.linkProps, event);
     }
 
-    if (!event.defaultPrevented) preview(event);
+    if (!event.defaultPrevented) handlePreview(event);
   }
   let renderActions = $derived.by<UploadItemRenderActions>(() => {
     const currentFile = file;
 
     return {
       download: () => download(currentFile),
-      preview: event => preview(event, currentFile),
+      preview: event => handlePreview(event, currentFile),
       remove: () => onRemove(currentFile)
     };
   });
@@ -323,10 +323,10 @@
   {#if card && row.preview}
     {#if previewHref}
       <a href={previewHref} target="_blank" rel="noopener noreferrer" aria-label={locale.previewFile}
-        title={locale.previewFile} onclick={preview}>{@render previewIcon()}</a>
+        title={locale.previewFile} onclick={handlePreview}>{@render previewIcon()}</a>
     {:else if onPreview}
       <button type="button" data-ant-upload-preview-button aria-label={locale.previewFile}
-        title={locale.previewFile} onclick={() => preview()}>{@render previewIcon()}</button>
+        title={locale.previewFile} onclick={() => handlePreview()}>{@render previewIcon()}</button>
     {/if}
   {/if}
   {#if row.download}
@@ -361,10 +361,10 @@
       ]}>{@render fileIcon()}</div>
     {:else if previewHref}
       <a class={thumbnailClass} href={previewHref} target="_blank" rel="noopener noreferrer"
-        onclick={preview}>{@render thumbnailContent()}</a>
+        onclick={handlePreview}>{@render thumbnailContent()}</a>
     {:else if onPreview}
       <button type="button" class={thumbnailClass} data-ant-upload-preview-button
-        aria-label={file.name} onclick={() => preview()}>{@render thumbnailContent()}</button>
+        aria-label={file.name} onclick={() => handlePreview()}>{@render thumbnailContent()}</button>
     {:else}
       <div class={thumbnailClass}>{@render thumbnailContent()}</div>
     {/if}
