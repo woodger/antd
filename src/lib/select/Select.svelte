@@ -715,6 +715,7 @@
     return {
       tagMode, multiple, search, expanded, reference, disabled: resolvedDisabled, componentInput: Boolean(inputSlot),
       pendingMultiple: mode === 'multiple' && isOpen && hiddenEmpty,
+      hasOpenOwner: providedOpen !== undefined || onOpenChange !== undefined,
       deferQueryClose: providedOpen === true && !tagMode && Boolean(search),
       clearSearch: !multiple && Boolean(search)
         && (controlledSearch === undefined || showSearch == null && typeof config.select?.showSearch === 'object')
@@ -1434,9 +1435,13 @@
     else apply();
   }
 
-  function finishSingleSearchOnClose(componentInput: boolean, notify: typeof searchCallback) {
+  function finishSingleSearchOnClose(
+    componentInput: boolean,
+    notify: typeof searchCallback,
+    checkOwner = true
+  ) {
     // A close request alone does not discard the draft. A later owner close has its own effect.
-    if (!componentDestroyed && providedOpen === true) {
+    if (checkOwner && !componentDestroyed && providedOpen === true) {
       return;
     }
     if (componentInput) {
@@ -1465,7 +1470,8 @@
       publishOpen(next, requested, committedOpenChange);
       if (!next && !state.multiple) {
         const notify = requested && !clearingSelection ? state.clearSearch : undefined;
-        finishSingleSearchOnClose(state.componentInput, notify);
+        // Native blur can run during teardown, when the parent's spread props are already inert.
+        finishSingleSearchOnClose(state.componentInput, notify, state.hasOpenOwner);
       }
       return;
     }

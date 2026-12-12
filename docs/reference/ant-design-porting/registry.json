@@ -5204,12 +5204,14 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/pagination/Pagination.svelte",
+            "src/lib/select/Select.svelte",
+            "src/lib/popup/popup-container.model.svelte.ts",
             "tests/browser/fixtures/PaginationOwnerFixture.svelte",
             "tests/reference/ant-design-pagination-owner-reference.json",
             "tests/browser/pagination/pagination-owner.spec.ts",
             "docs/reference/components/pagination.md"
           ],
-          "note": "Two matching Ant Design 6.6.8 UMD captures with rc-pagination 1.4.0 and rc-select 1.10.1 cover replacement of local and inherited settings, edits to the same Select settings object, and removal from onShowSizeChange with built-in and custom changers. The page notification and delegated Select callbacks use the handlers installed at the action's start. The next selection uses the updated handlers. Svelte preserves the original option and method receiver, publishes its onValueChange in the existing position, and also retains handlers through functional page and pageSize binding updates."
+          "note": "Two matching Ant Design 6.6.8 UMD captures with rc-pagination 1.4.0 and rc-select 1.10.1 cover replacement of local and inherited settings, edits to the same Select settings object, and removal from onShowSizeChange with built-in and custom changers. The page notification and delegated Select callbacks use the handlers installed at the action's start. The next selection uses the updated handlers. Svelte preserves the original option and method receiver, publishes its onValueChange in the existing position, and also retains handlers through functional page and pageSize binding updates. Native blur during synchronous removal uses the last committed popup owner. The focused size editor can be removed with a filtered list without reading a paused parent or interrupting selection callbacks."
         },
         {
           "id": "popup-style",

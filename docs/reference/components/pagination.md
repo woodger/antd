@@ -152,7 +152,9 @@ Each page or size action keeps the callbacks it started with.
 The size and page callbacks complete in order when `onShowSizeChange`
 synchronously updates the owner or removes the pager. The built-in
 size changer also completes its Select callbacks with the selected
-option. Later actions use the updated handlers.
+option. A focused size editor can lose focus during removal, including
+after filtering the options. Its popup closes once and does not read
+the removed pager's styles. Later actions use the updated handlers.
 [Owner change measurements](../../../tests/reference/ant-design-pagination-owner-reference.json)
 
 `showSizeChanger.labelInValue` gives the built-in Select a labeled value.
