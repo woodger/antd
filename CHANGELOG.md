@@ -7,6 +7,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.0]
+
 ### Breaking changes
 
 - Replace `DatePicker.generatePicker(adapter)` with `generatePicker(adapter)` imported from
