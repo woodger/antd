@@ -1,6 +1,6 @@
 <script lang="ts" generics="T = unknown, K extends ListyKey = ListyKey">
-  import '../vendor/list-link-reset.css';
-  import '../vendor/listy.css';
+  import '../style/base.css';
+  import './listy.css';
   import { tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';

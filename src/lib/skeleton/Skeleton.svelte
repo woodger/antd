@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/skeleton.css';
+  import '../style/base.css';
+  import './skeleton.css';
   import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';

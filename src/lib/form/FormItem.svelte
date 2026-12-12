@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './form.css';
   // Registers the field and gathers its metadata, label, and help text. Descendant signals belong
   // to the current registration.
   import { onDestroy, onMount, tick, untrack, type Snippet } from 'svelte';

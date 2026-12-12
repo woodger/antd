@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/typography.css';
+  import '../style/base.css';
+  import './typography.css';
   import { useConfig } from '../config-provider/config-context';
   import { typographySemantics } from './typography-semantic.engine';
   import type { TypographyProps } from './typography.types';

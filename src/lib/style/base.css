@@ -1,9 +1,2 @@
-/* As in the Ant Design runtime, Button styles follow Tour styles and win when specificity ties. */
-@import '../vendor/tour.css';
-@import '../vendor/antd.css';
-@import '../vendor/wave.css';
-@import '../vendor/tooltip.css';
-@import '../popup/overlay-motion.css';
-@import '../vendor/overlay-color.css';
-@import '../vendor/empty.css';
-@import '../vendor/space-compact.css';
+@import '../vendor/antd/shared.css';
+@import '../theme.css';

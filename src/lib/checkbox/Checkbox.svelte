@@ -3,6 +3,9 @@
 </script>
 
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/antd/checkbox.css';
+  import '../vendor/wave.css';
   // Connects the native checkbox state to its group and FormItem. User input reports the new
   // checked state through the callback.
   import { onDestroy, onMount, untrack } from 'svelte';

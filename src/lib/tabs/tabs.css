@@ -1,0 +1,18 @@
+@import '../vendor/antd/tabs.css';
+@import '../vendor/tabs.css';
+@import '../vendor/tabs-editable.css';
+@import '../vendor/tabs-layout.css';
+@import '../vendor/tabs-overflow.css';
+@import '../vendor/tabs-overflow-motion.css';
+
+.ant-tabs-css-var {
+  --ant-tabs-card-bg: var(--ant-color-fill-quaternary);
+  --ant-tabs-ink-bar-color: var(--ant-color-primary);
+  --ant-tabs-item-color: var(--ant-color-text);
+  --ant-tabs-item-selected-color: var(--ant-color-primary);
+  --ant-tabs-item-hover-color: var(--ant-color-primary-hover);
+  --ant-tabs-item-active-color: var(--ant-color-primary-active);
+  --ant-tabs-title-font-size: var(--ant-font-size);
+  --ant-tabs-title-font-size-sm: var(--ant-font-size);
+  --ant-tabs-title-font-size-lg: var(--ant-font-size-lg);
+}

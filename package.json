@@ -41,7 +41,6 @@
     "!dist/**/*.test.*"
   ],
   "sideEffects": [
-    "./dist/index.js",
     "**/*.css"
   ],
   "peerDependencies": {

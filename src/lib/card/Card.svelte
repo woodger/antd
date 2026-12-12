@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/card.css';
+  import '../style/base.css';
+  import './card.css';
   import { onDestroy, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';

@@ -66,7 +66,7 @@ focus, and FormData.
 
 Two rules for Descriptions inside a Table expanded row use the shared Table
 prefix and local Descriptions prefix. The owner namespace isolates adjacent
-scopes. Default copies in descriptions.css and vendor/antd.css are scoped to
+scopes. Default copies in descriptions.css and `vendor/antd/table.css` are scoped to
 the standard owner with zero specificity to preserve a custom namespace.
 Upstream looks only for the shared Descriptions class and misses a local prefix.
 Raw UMD measurements are preserved. The native implementation keeps expanded-row

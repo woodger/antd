@@ -1,4 +1,7 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './input.css';
+  import '../vendor/antd/textarea.css';
   // Emits changes from the multiline editor, clearing, and FormItem. Focus and ref belong to one
   // textarea.
   import { onDestroy, tick, untrack } from 'svelte';

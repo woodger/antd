@@ -1,0 +1,9 @@
+@import '../vendor/antd/upload.css';
+@import '../vendor/upload-link-reset.css';
+@import '../vendor/upload.css';
+
+.ant-upload-css-var {
+  --ant-color-fill-alter: var(--ant-color-fill-quaternary);
+  --ant-upload-actions-color: var(--ant-color-icon, var(--ant-color-text-description));
+  --ant-upload-picture-card-size: calc(var(--ant-control-height-lg) * 2.55);
+}

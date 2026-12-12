@@ -1,6 +1,7 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './transfer.css';
   // The first two actions move items. In one-way mode every action after the first is custom content.
-  import '../vendor/transfer.css';
   import TransferAction from './TransferAction.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { TransferOperationProps } from './transfer.types';

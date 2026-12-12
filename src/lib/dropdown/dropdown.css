@@ -1,0 +1,8 @@
+@import '../vendor/antd/dropdown.css';
+@import '../vendor/dropdown.css';
+@import '../vendor/dropdown-motion.css';
+
+.ant-dropdown-css-var {
+  --ant-control-item-bg-hover: var(--ant-color-fill-tertiary);
+  --ant-dropdown-padding-block: max(2px, calc((var(--ant-control-height) - var(--ant-font-size) * var(--ant-line-height)) / 2));
+}

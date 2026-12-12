@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/qrcode.css';
+  import '../style/base.css';
+  import './qrcode.css';
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { prefixedIconClass } from '../icon/icon-prefix.engine';

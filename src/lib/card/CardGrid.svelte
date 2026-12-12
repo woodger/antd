@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/card.css';
+  import '../style/base.css';
+  import './card.css';
   import type { CardGridProps } from './card.types';
   import { useConfig } from '../config-provider/config-context';
   import { inlineStyleText } from '../style/inline-style-layers.engine';

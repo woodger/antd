@@ -1,7 +1,8 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './radio.css';
+  import './radio-button.css';
   // Forwards the checked value and binding while providing Radio's button option type.
-  import '../vendor/radio.css';
-  import '../vendor/radio-button.css';
   import { onDestroy } from 'svelte';
   import { createBoundValue } from '../bound-value.model.svelte';
   import Radio from './Radio.svelte';

@@ -1,0 +1,28 @@
+@import '../vendor/antd/pagination.css';
+@import '../vendor/pagination.css';
+
+.ant-pagination,
+[data-ant-pagination]:not([data-ant-pagination-source-theme]) {
+  --ant-pagination-item-bg: var(--ant-color-bg-container);
+  --ant-pagination-item-active-bg: var(--ant-color-bg-container);
+  --ant-pagination-item-active-color: var(--ant-color-primary);
+  --ant-pagination-item-active-color-hover: var(--ant-color-primary-hover);
+  --ant-pagination-item-link-bg: var(--ant-color-bg-container);
+  --ant-pagination-item-input-bg: var(--ant-color-bg-container);
+  --ant-pagination-item-active-color-disabled: var(--ant-color-text-disabled);
+  --ant-pagination-item-active-bg-disabled: var(--ant-color-fill);
+  --ant-pagination-item-size: var(--ant-control-height);
+  --ant-pagination-item-size-sm: var(--ant-control-height-sm);
+  --ant-pagination-item-size-lg: var(--ant-control-height-lg);
+  --ant-pagination-input-font-size: var(--ant-font-size);
+  --ant-pagination-input-font-size-sm: var(--ant-font-size);
+  --ant-pagination-input-font-size-lg: var(--ant-font-size-lg);
+  --ant-pagination-addon-bg: var(--ant-color-fill-quaternary);
+  --ant-pagination-active-border-color: var(--ant-color-primary);
+  --ant-pagination-hover-border-color: var(--ant-color-primary-hover);
+  --ant-pagination-hover-bg: var(--ant-color-bg-container);
+  --ant-pagination-active-bg: var(--ant-color-bg-container);
+  --ant-pagination-active-shadow: 0 0 0 2px color-mix(in srgb, var(--ant-color-primary) 15%, transparent);
+  --ant-pagination-error-active-shadow: 0 0 0 2px color-mix(in srgb, var(--ant-color-error) 10%, transparent);
+  --ant-pagination-warning-active-shadow: 0 0 0 2px color-mix(in srgb, var(--ant-color-warning) 10%, transparent);
+}

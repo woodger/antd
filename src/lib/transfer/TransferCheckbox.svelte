@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/antd/checkbox.css';
   import { tick } from 'svelte';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';

@@ -1,5 +1,6 @@
 <script lang="ts" generics="Value extends RadioValue = string">
-  import '../vendor/radio.css';
+  import '../style/base.css';
+  import './radio.css';
   import { onDestroy, untrack } from 'svelte';
   import Radio from './Radio.svelte';
   import RenderContent from '../RenderContent.svelte';

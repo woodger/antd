@@ -1,0 +1,13 @@
+@import '../vendor/antd/input.css';
+
+:is(.ant-input,.ant-input-affix-wrapper,.ant-input-search,[data-ant-input-node],[data-ant-input-affix],[data-ant-input-search-root]) {
+  --ant-input-addon-bg: var(--ant-color-fill-quaternary);
+  --ant-input-active-border-color: var(--ant-color-primary);
+  --ant-input-hover-border-color: var(--ant-color-primary-hover);
+  --ant-input-hover-bg: var(--ant-color-bg-container);
+  --ant-input-active-bg: var(--ant-color-bg-container);
+  --ant-input-active-shadow: 0 0 0 2px color-mix(in srgb, var(--ant-color-primary) 15%, transparent);
+  --ant-input-input-font-size: var(--ant-font-size);
+  --ant-input-input-font-size-sm: var(--ant-font-size);
+  --ant-input-input-font-size-lg: var(--ant-font-size-lg);
+}

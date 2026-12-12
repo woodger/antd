@@ -1,5 +1,6 @@
 <script lang="ts" generics="Params extends Record<string, unknown> = Record<string, unknown>">
-  import '../vendor/breadcrumb.css';
+  import '../style/base.css';
+  import './breadcrumb.css';
   import { useConfig } from '../config-provider/config-context';
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';

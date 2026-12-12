@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/progress.css';
+  import '../style/base.css';
+  import './progress.css';
   import { onMount } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import ProgressCircle from './ProgressCircle.svelte';

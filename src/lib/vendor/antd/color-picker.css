@@ -1,0 +1,37 @@
+/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-steppers.ant-input-number {
+  font-size:var(--ant-font-size-sm);
+  line-height:var(--ant-line-height-sm);
+  padding:0;
+}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-steppers.ant-input-number .ant-input-number-input {
+  padding-inline-start:var(--ant-padding-xxs);
+  padding-inline-end:0;
+}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-steppers.ant-input-number .ant-input-number-actions{width:16px;}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-format-select.ant-select {
+  margin-inline-end:var(--ant-margin-xs);
+  width:auto;
+}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-format-select.ant-select-single {
+  padding:0;
+  border:0;
+  font-size:var(--ant-font-size-sm);
+  line-height:var(--ant-control-height-sm);
+}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-format-select.ant-select-single .ant-select-content{margin-inline-end:var(--ant-margin-xxs);}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-format-select.ant-select-single .ant-select-item-option-content {
+  font-size:var(--ant-font-size-sm);
+  line-height:var(--ant-line-height-sm);
+}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-format-select.ant-select-single .ant-select-dropdown .ant-select-item{min-height:auto;}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-input .ant-color-picker-hex-input.ant-input-affix-wrapper {
+  flex:1;
+  padding:0 var(--ant-padding-xs);
+}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-input .ant-color-picker-hex-input.ant-input-affix-wrapper .ant-input {
+  font-size:var(--ant-font-size-sm);
+  text-transform:uppercase;
+  line-height:calc(var(--ant-control-height-sm) - var(--ant-line-width) * 2);
+}
+.ant-color-picker .ant-color-picker-inner .ant-color-picker-input-container .ant-color-picker-input .ant-color-picker-hex-input.ant-input-affix-wrapper .ant-input-prefix{color:var(--ant-color-text-placeholder);}

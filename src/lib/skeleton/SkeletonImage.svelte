@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/skeleton.css';
+  import '../style/base.css';
+  import './skeleton.css';
   import SkeletonElement from './SkeletonElement.svelte';
   import type { SkeletonImageProps } from './skeleton.types';
 

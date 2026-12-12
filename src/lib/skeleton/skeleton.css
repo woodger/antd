@@ -1,0 +1,8 @@
+@import '../vendor/skeleton.css';
+
+.ant-skeleton-css-var {
+  --ant-skeleton-color: var(--ant-color-fill-secondary);
+  --ant-skeleton-color-gradient-end: var(--ant-color-fill);
+  --ant-skeleton-gradient-from-color: var(--ant-color-fill-secondary);
+  --ant-skeleton-gradient-to-color: var(--ant-color-fill);
+}

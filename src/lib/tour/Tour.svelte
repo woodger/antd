@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './tour.css';
   // Connects the current Tour step, target, and popup. Completion and dismissal notify the owner
   // through separate events.
   import { onDestroy, tick, untrack } from 'svelte';

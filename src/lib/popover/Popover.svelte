@@ -1,7 +1,10 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/popover.css';
+  import '../popup/overlay-motion.css';
+  import '../vendor/overlay-color.css';
   // Manages the Popover trigger and content. Focus, hover, and dismissal use the current open
   // state.
-  import '../vendor/popover.css';
   import PopupContentContext from '../popup/PopupContentContext.svelte';
   import { getAllContexts, onDestroy, onMount, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../style/base.css';
   import '../vendor/statistic.css';
   import { untrack } from 'svelte';
   import Statistic from './Statistic.svelte';

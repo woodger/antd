@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/layout.css';
+  import '../style/base.css';
+  import './layout.css';
   import { onDestroy } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';

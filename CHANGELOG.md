@@ -18,8 +18,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 - Load styles automatically when importing components from `@woodger/antd`, including
   without `ConfigProvider`. Production builds can omit styles for unused components.
-- Expand the CSS templates for custom Grid breakpoints, Button, Input, Select
-  and select popup motion on first use, reducing client JavaScript size.
+- Keep the shared stylesheet out of utility-only builds. Component styles and theme
+  overrides follow the views that use them. The explicit `styles.css` import still
+  includes all components.
+- Generate the repeated Grid column rules from the smallest breakpoint when custom
+  breakpoints or prefixes require them.
 
 ## [0.1.8]
 

@@ -1,9 +1,6 @@
 <script lang="ts">
-  import '../vendor/tabs.css';
-  import '../vendor/tabs-editable.css';
-  import '../vendor/tabs-layout.css';
-  import '../vendor/tabs-overflow.css';
-  import '../vendor/tabs-overflow-motion.css';
+  import '../style/base.css';
+  import './tabs.css';
   import { onDestroy, untrack, type Snippet } from 'svelte';
   import TabsPanel from './TabsPanel.svelte';
   import TabsEditIcon from './TabsEditIcon.svelte';

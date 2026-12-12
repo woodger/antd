@@ -3,6 +3,8 @@
 </script>
 
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/antd/input-password.css';
   // Manages password visibility and delegates editing to Input. The ref points to the same text
   // editor.
   import { onDestroy, untrack } from 'svelte';

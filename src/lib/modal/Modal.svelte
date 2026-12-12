@@ -1,4 +1,6 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './modal.css';
   // Keeps the native dialog until the panel finishes. A named mask can finish its transition after
   // the modal state ends. Loading replaces content independently of visibility.
   import { flushSync, tick, untrack, type Snippet } from 'svelte';

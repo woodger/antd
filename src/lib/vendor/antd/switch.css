@@ -1,0 +1,7 @@
+/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+.ant-switch .ant-switch-loading-icon.anticon {
+  position:relative;
+  top:calc((var(--ant-switch-handle-size) - var(--ant-font-size)) / 2);
+  color:rgba(0, 0, 0, var(--ant-opacity-loading));
+  vertical-align:top;
+}

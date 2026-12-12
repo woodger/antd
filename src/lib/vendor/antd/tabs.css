@@ -1,0 +1,11 @@
+/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+.ant-tabs-rtl .ant-tabs-nav .ant-tabs-tab .anticon {
+  margin-right:0;
+  margin-left:var(--ant-margin-sm);
+}
+.ant-tabs-rtl .ant-tabs-nav .ant-tabs-tab .ant-tabs-tab-remove .anticon{margin:0;}
+.ant-tabs .ant-tabs-tab .ant-tabs-tab-remove .anticon {
+  margin:0;
+  vertical-align:middle;
+}
+.ant-tabs .ant-tabs-tab .anticon:not(:last-child){margin-right:var(--ant-margin-sm);}

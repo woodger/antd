@@ -3,6 +3,8 @@
 </script>
 
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/antd/input-search.css';
   // Adds a search button and event to Input. Search uses the field's current text.
   import Input from './Input.svelte';
   import RenderContent from '../RenderContent.svelte';

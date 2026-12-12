@@ -3,8 +3,8 @@
 </script>
 
 <script lang="ts" generics="Range extends boolean | SliderRangeConfig = false">
-  import '../vendor/slider.css';
-  import '../vendor/slider-range.css';
+  import '../style/base.css';
+  import './slider.css';
   import SliderSingle from './SliderSingle.svelte';
   import SliderRange from './SliderRange.svelte';
   import type { SliderProps, SliderSingleProps, SliderValue } from './slider.types';

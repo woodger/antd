@@ -1,7 +1,9 @@
 <script lang="ts" generics="OptionType extends object = AutoCompleteItem, RootElement extends HTMLElement = HTMLDivElement, EditorElement extends HTMLElement = HTMLInputElement | HTMLTextAreaElement">
+  import '../style/base.css';
+  import '../select/select.css';
+  import '../vendor/tree-select-popup-motion.css';
   // Connects the editor to suggestions, the active row, and backfill. Validates input and emits
   // selection separately from search.
-  import '../vendor/tree-select-popup-motion.css';
   import { autoCompleteMatchesData, autoCompleteNext } from './auto-complete.engine';
   import { onMount, tick, untrack } from 'svelte';
   import { on } from 'svelte/events';

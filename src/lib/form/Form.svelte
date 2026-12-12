@@ -1,4 +1,6 @@
 <script lang="ts" generics="Values extends FormValues">
+  import '../style/base.css';
+  import './form.css';
   import { onDestroy, onMount, tick, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import { provideConfig, useConfig, type ConfigContext } from '../config-provider/config-context';

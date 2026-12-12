@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../style/base.css';
   import '../vendor/spin.css';
   import { onDestroy, onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';

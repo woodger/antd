@@ -1,4 +1,6 @@
 <script lang="ts" generics="Row extends object">
+  import '../style/base.css';
+  import './table.css';
   // Coordinates data, selection, and expansion. Headers, body, and summaries share a column grid.
   // The virtual window limits only body rows.
   import { onDestroy, untrack, type Snippet } from 'svelte';

@@ -1,0 +1,21 @@
+/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+.ant-float-btn.ant-btn.ant-float-btn-progress {
+  border-width:var(--ant-line-width-bold);
+  border-color:transparent;
+  background-image:linear-gradient(var(--ant-btn-bg-color), var(--ant-btn-bg-color)),conic-gradient(var(--ant-color-primary) var(--ant-float-btn-progress, 0turn), var(--ant-color-border-secondary) 0);
+  background-origin:border-box;
+  background-clip:padding-box,border-box;
+}
+.ant-float-btn.ant-btn.ant-float-btn-progress:not(:disabled):not(.ant-btn-disabled):hover {
+  border-color:transparent;
+  background-image:linear-gradient(var(--ant-btn-bg-color-hover), var(--ant-btn-bg-color-hover)),conic-gradient(var(--ant-color-primary) var(--ant-float-btn-progress, 0turn), var(--ant-color-border-secondary) 0);
+}
+.ant-float-btn.ant-btn.ant-float-btn-progress:not(:disabled):not(.ant-btn-disabled):active {
+  border-color:transparent;
+  background-image:linear-gradient(var(--ant-btn-bg-color-active), var(--ant-btn-bg-color-active)),conic-gradient(var(--ant-color-primary) var(--ant-float-btn-progress, 0turn), var(--ant-color-border-secondary) 0);
+}
+.ant-float-btn.ant-btn.ant-float-btn-progress:disabled,.ant-float-btn.ant-btn.ant-float-btn-progress.ant-btn-disabled {
+  border-color:transparent;
+  background-image:linear-gradient(var(--ant-btn-bg-color-disabled), var(--ant-btn-bg-color-disabled)),conic-gradient(var(--ant-color-primary) var(--ant-float-btn-progress, 0turn), var(--ant-color-border-secondary) 0);
+}
+.ant-float-btn.ant-float-btn-icon-only .anticon{font-size:calc(var(--ant-font-size-icon) * 1.5);}

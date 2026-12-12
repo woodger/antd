@@ -737,9 +737,9 @@ path. Optional declarationReplacements change only ordinary rule bodies
 and preserve selectors and keyframes. ExcludeAtRules removes the selected
 at-rule scopes and their children. Steps excludes deprecated descriptionMaxWidth
 containers and has 137 rules. Recipes list removed token declarations.
-The original vendor/antd.css still has no complete recipe. The same old
-declarations are removed there, and disabled Button reads colorBorderDisabled
-with a native colorBorder fallback.
+The original snapshot is split by owner under `vendor/antd/`. These files have
+no complete extraction recipe. They omit the same deprecated declarations.
+Disabled Button reads colorBorderDisabled with a native colorBorder fallback.
 
 ```sh
 npm run cli -- css --list
@@ -822,6 +822,6 @@ browser app. Consumers own their gallery and application scenarios. Each
 repository installs and builds independently of the other's test app.
 
 Deprecated Input and InputNumber addons are excluded from runtime and CSS.
-The original vendor/antd.css removes 48 grouping rules. Mixed selectors lose
+The snapshot under `vendor/antd/` omits 48 grouping rules. Mixed selectors lose
 only old classes and preserve current selectors and declarations.
 Input-number-features excludes the old addon selector and contains 64 rules.

@@ -1,0 +1,8 @@
+@import '../vendor/timeline.css';
+
+.ant-timeline-css-var {
+  --ant-timeline-tail-color: var(--ant-color-split);
+  --ant-timeline-tail-width: var(--ant-line-width-bold);
+  --ant-timeline-dot-border-width: var(--ant-line-width-bold);
+  --ant-timeline-item-padding-bottom: calc(var(--ant-padding) * 1.25);
+}

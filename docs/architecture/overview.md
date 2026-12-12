@@ -33,10 +33,12 @@ The root entry exports component variants independently. Use `InputPassword` and
 and constants remain on their owners. The components returned by `generatePicker`
 share a caller-provided adapter and stay on that factory result.
 
-The root entry imports shared CSS before the components and theme overrides after them.
-Component views import their own styles so a production build can drop unused rules along
-with their owners. Keep the root entry and CSS in `sideEffects` so bundlers retain these
-imports. The full `styles.css` remains available for applications that already load it.
+The root entry re-exports modules without importing CSS. Views import `style/base.css`
+for shared tokens, icons and motion, then the styles for their own markup. A component
+stylesheet can combine the pinned vendor rules with local theme overrides. Views that
+render the same markup share the same stylesheet, even when they use different scripts.
+Keep CSS in `sideEffects` so bundlers retain styles for the views in use. The optional
+`styles.css` entry includes every family for applications that request the full sheet.
 
 Tabs follows upstream's split between Tabs and TabNavList. `Tabs.svelte` owns selection and panels,
 and `TabsNav.svelte` owns headers, the indicator, overflow, and keyboard interaction. The private

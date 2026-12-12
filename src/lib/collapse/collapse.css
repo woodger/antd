@@ -1,0 +1,6 @@
+@import '../vendor/collapse.css';
+
+.ant-collapse-css-var {
+  --ant-collapse-header-bg: var(--ant-color-fill-quaternary);
+  --ant-collapse-content-bg: var(--ant-color-bg-container);
+}

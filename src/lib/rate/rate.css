@@ -1,0 +1,10 @@
+@import '../vendor/rate.css';
+
+.ant-rate-css-var {
+  --ant-rate-star-color: var(--ant-rate-default-star-color, #fadb14);
+  --ant-rate-line-width-focus: min(var(--ant-line-width-focus), var(--ant-line-width));
+  --ant-rate-star-size: calc(var(--ant-control-height) * 0.625);
+  --ant-rate-star-size-sm: calc(var(--ant-control-height-sm) * 0.625);
+  --ant-rate-star-size-lg: calc(var(--ant-control-height-lg) * 0.625);
+  --ant-rate-star-bg: var(--ant-color-fill-secondary);
+}

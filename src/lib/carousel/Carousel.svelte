@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/carousel.css';
+  import '../style/base.css';
+  import './carousel.css';
   import { onMount, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';

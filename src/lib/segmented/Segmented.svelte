@@ -1,4 +1,5 @@
 <script lang="ts" generics="Value extends SegmentedValue = SegmentedValue">
+  import '../style/base.css';
   import '../vendor/segmented.css';
   import { onDestroy, tick, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';

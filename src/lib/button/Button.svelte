@@ -3,6 +3,9 @@
 </script>
 
 <script lang="ts" generics="Href extends string | undefined = undefined">
+  import '../style/base.css';
+  import './button.css';
+  import '../vendor/wave.css';
   // Shares semantic styles across native action and link roots, including loading content.
   import { onMount, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';

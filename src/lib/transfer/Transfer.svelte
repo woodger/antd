@@ -3,9 +3,10 @@
 </script>
 
 <script lang="ts" generics="RecordType extends object = TransferItem">
+  import '../style/base.css';
+  import './transfer.css';
   // Manages selection, search, and transfer between two lists. Each list sees its own view of the
   // current keys.
-  import '../vendor/transfer.css';
   import { onDestroy, untrack } from 'svelte';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';

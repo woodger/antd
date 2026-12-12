@@ -1,8 +1,11 @@
 <script lang="ts">
+  import '../style/base.css';
+  import '../vendor/popover.css';
+  import './color-picker.css';
+  import '../popup/overlay-motion.css';
+  import '../vendor/overlay-color.css';
   // Manages the color value, format, and panel visibility. Editing and completing a selection emit
   // separate events.
-  import '../vendor/popover.css';
-  import '../vendor/color-picker.css';
   import { createRawSnippet, onDestroy, tick, untrack } from 'svelte';
   import { createAttachmentKey } from 'svelte/attachments';
   import RenderContent from '../RenderContent.svelte';

@@ -1,0 +1,4 @@
+/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+.ant-progress .ant-progress-indicator .anticon{font-size:var(--ant-font-size);}
+.ant-progress-circle .ant-progress-indicator .anticon{font-size:var(--ant-progress-circle-icon-font-size);}
+.ant-progress-small.ant-progress-line,.ant-progress-small.ant-progress-line .ant-progress-indicator .anticon{font-size:var(--ant-font-size-sm);}

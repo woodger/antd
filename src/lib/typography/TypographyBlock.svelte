@@ -1,7 +1,8 @@
 <script lang="ts">
+  import '../style/base.css';
+  import './typography.css';
   // Manages text truncation, editing, and expansion. Content size is measured independently of user
   // events.
-  import '../vendor/typography.css';
   import { onDestroy, tick, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { typographySemantics } from './typography-semantic.engine';

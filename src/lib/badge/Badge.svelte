@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../style/base.css';
   import '../vendor/badge.css';
   import '../vendor/badge-custom-count.css';
   import '../vendor/badge-count-digits.css';

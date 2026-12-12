@@ -1,5 +1,6 @@
 <script lang="ts">
-  import '../vendor/timeline.css';
+  import '../style/base.css';
+  import './timeline.css';
   import Steps from '../steps/Steps.svelte';
   import { setStepsComposition } from '../steps/steps-composition-context';
   import { useConfig } from '../config-provider/config-context';

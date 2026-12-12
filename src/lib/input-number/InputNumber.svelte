@@ -6,9 +6,8 @@
 </script>
 
 <script lang="ts" generics="Value extends InputNumberValue = number">
-  import '../vendor/input-number.css';
-  import '../vendor/input-number-features.css';
-  import '../vendor/input-number-compact.css';
+  import '../style/base.css';
+  import './input-number.css';
   import { onDestroy, untrack } from 'svelte';
   import type {
     InputNumberFocusOptions,

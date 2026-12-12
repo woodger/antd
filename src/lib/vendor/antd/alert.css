@@ -1,0 +1,10 @@
+/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+.ant-alert .ant-alert-close-icon .anticon-close {
+  color:var(--ant-color-icon);
+  transition:color var(--ant-motion-duration-mid);
+}
+.ant-alert .ant-alert-close-icon .anticon-close:hover{color:var(--ant-color-icon-hover);}
+.ant-alert .ant-alert-close-icon:disabled .anticon-close {
+  color:inherit;
+  pointer-events:none;
+}
