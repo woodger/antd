@@ -184,18 +184,18 @@ mode defaults. For the standalone time controls, use `TimePicker` and
 
 ## Custom date type
 
-`DatePicker.generatePicker(adapter)` creates a picker family for a
+`generatePicker(adapter)` creates a picker family for a
 `GenerateConfig<DateType>`. The adapter provides calendar operations,
 locale, formatting, and parsing.
 
 ```ts
-import { DatePicker } from '@woodger/antd';
+import { generatePicker } from '@woodger/antd';
 
-const Picker = DatePicker.generatePicker(dateAdapter);
+const Picker = generatePicker(dateAdapter);
 const { WeekPicker, MonthPicker, YearPicker, TimePicker, RangePicker } = Picker;
 ```
 
-`generatePicker` is also a named export. Use `picker="quarter"` on
+Use `picker="quarter"` on
 `Picker` for quarters and `picker="time"` on the family's `Picker`
 or `RangePicker` for time. `value`, `presets`, constraints, and
 callbacks use the adapter's date type. In Svelte templates,

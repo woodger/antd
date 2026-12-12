@@ -26,7 +26,7 @@
 
 <script lang="ts">
   // Transmits opaque dates to the factory and records only observations of the field owner.
-  import { ConfigProvider, DatePicker, enUS, type DatePickerPanelContext } from '@woodger/antd';
+  import { ConfigProvider, generatePicker, enUS, type DatePickerPanelContext } from '@woodger/antd';
   import { opaqueDate, opaquePickerAdapter, readOpaqueDate, type OpaquePickerDate }
     from './opaque-picker-date-adapter';
 
@@ -59,7 +59,7 @@
   let timeSelection = $derived(
     profile === 'open-time-selection' ? hydrationSelection : sourceTimeSelection
   );
-  const Picker = DatePicker.generatePicker(opaquePickerAdapter);
+  const Picker = generatePicker(opaquePickerAdapter);
   const { MonthPicker, RangePicker, TimePicker } = Picker;
   const regularDates: [OpaquePickerDate, OpaquePickerDate] = [
     opaqueDate('2024-06-15T13:10:18Z'), opaqueDate('2024-06-23T14:26:40Z')

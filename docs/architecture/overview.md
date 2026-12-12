@@ -53,7 +53,7 @@ these boundaries on the compiled package.
 | `Form.useForm`, `useFormInstance`, `useWatch`, `FormItem.useStatus` | Form model, subscriptions and context. The field and list components have separate exports. |
 | `Mentions.getMentions`, `Tree.useTree`, `Spin.setDefaultIndicator` | Text parsing, the tree model and the indicator setting, respectively. |
 | `Calendar.generateCalendar` | CalendarCore, also used by the default calendar. |
-| `DatePicker.generatePicker` | The adapter factory creates a family synchronously, including range and time editors. Importing DatePicker therefore retains these editors. |
+| `generatePicker` | The named adapter factory creates a family synchronously. The default DatePicker imports only the single editor. |
 | `Modal.confirm`, status methods and `destroyAll` | Static holder, confirmation actions and cleanup for independently mounted dialogs. |
 | Constants on Cascader, Empty, Table, TreeSelect and Upload | Selection strategies, image identifiers, column markers and upload flags. |
 

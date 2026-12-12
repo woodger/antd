@@ -1,7 +1,7 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
   import { flushSync } from 'svelte';
-  import { ConfigProvider, DatePicker, enUS } from '@woodger/antd';
+  import { ConfigProvider, DatePicker, generatePicker, enUS } from '@woodger/antd';
   import { opaqueDate, opaquePickerAdapter, type OpaquePickerDate } from './opaque-picker-date-adapter';
   import {
     pickerEditorSubmissions, submissionFormat, submissionInitial, submissionReplacement
@@ -12,7 +12,7 @@
   const initial = profile.empty ? null : dayjs(submissionInitial);
   const replacement = dayjs(submissionReplacement);
   const format = submissionFormat(profile);
-  const Generated = DatePicker.generatePicker(opaquePickerAdapter);
+  const Generated = generatePicker(opaquePickerAdapter);
   const theme = { token: { motion: false } };
   let open = $state(profile.visibility === undefined ? undefined : profile.visibility !== 'closed');
   let mounted = $state(true);

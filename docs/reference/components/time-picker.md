@@ -234,7 +234,8 @@ The fixture is `?fixture=time-picker`. [Engine](../../../src/lib/picker/time-pic
 
 Set shared component tokens in components.DatePicker. The DatePicker reference
 covers token updates while the panel is open and the adapter for custom dates.
-Use DatePicker.generatePicker(adapter).TimePicker for a custom date type.
+Import `generatePicker` from `@woodger/antd` and use `generatePicker(adapter).TimePicker`
+for a custom date type.
 [DatePicker reference](./date-picker.md#custom-date-type)
 
 `TimePicker multiple` takes arrays of dates in `value` and `defaultValue`.

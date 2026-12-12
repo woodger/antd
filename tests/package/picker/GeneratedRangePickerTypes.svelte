@@ -6,9 +6,9 @@
 </script>
 
 <script lang="ts">
-  import { DatePicker } from '@woodger/antd';
+  import { generatePicker } from '@woodger/antd';
 
-  const Picker = DatePicker.generatePicker(adapter);
+  const Picker = generatePicker(adapter);
 </script>
 
 <Picker.RangePicker {value} onChange={next => next?.[0]?.getUTCFullYear()} />

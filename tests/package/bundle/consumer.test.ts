@@ -152,12 +152,12 @@ const profiles = [
   {
     name: 'DatePicker',
     app: `<script>import { DatePicker } from '@woodger/antd';</script><DatePicker />`,
-    js: 530_000,
-    gzipJs: 161_000,
+    js: 465_000,
+    gzipJs: 140_000,
     css: 110_000,
     gzipCss: 16_000,
-    includedViews: ['DatePicker'],
-    excludedViews: ['Select', 'Table', 'Calendar'],
+    includedViews: ['DatePicker', 'SinglePicker'],
+    excludedViews: ['RangePicker', 'RangePickerCore', 'TimePicker', 'Select', 'Table', 'Calendar'],
     includedStyles: ['.ant-picker-panel'],
     excludedStyles: ['.ant-select{', '.ant-picker-calendar-css-var']
   },

@@ -1,7 +1,7 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
   import { flushSync } from 'svelte';
-  import { ConfigProvider, DatePicker, RangePicker, TimePicker, TimeRangePicker, enUS }
+  import { ConfigProvider, DatePicker, generatePicker, RangePicker, TimePicker, TimeRangePicker, enUS }
     from '@woodger/antd';
   import { opaqueDate, opaquePickerAdapter, type OpaquePickerDate } from './opaque-picker-date-adapter';
   import {
@@ -15,7 +15,7 @@
   const initial: [Dayjs, Dayjs] = [dayjs(first), dayjs(last)];
   const opaqueInitial: [OpaquePickerDate, OpaquePickerDate] = [opaqueDate(first + 'Z'), opaqueDate(last + 'Z')];
   const adapter = pickerFormatProbeAdapter(opaquePickerAdapter, opaqueDate, recordAttempt);
-  const Generated = DatePicker.generatePicker(adapter);
+  const Generated = generatePicker(adapter);
   const id = { start: 'format-draft-start', end: 'format-draft-end' };
   const events = $state<unknown[][]>([]);
   let format = $state.raw(profile.formats);

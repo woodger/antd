@@ -44,6 +44,7 @@ use it. Props, bindings and snippets stay on the same component.
 | `Card.Meta` | `CardMeta` |
 | `Cascader.Panel` | `CascaderPanel` |
 | `Checkbox.Group` | `CheckboxGroup` |
+| `DatePicker.generatePicker` | `generatePicker` |
 | `DatePicker.WeekPicker` | `WeekPicker` |
 | `DatePicker.MonthPicker` | `MonthPicker` |
 | `DatePicker.YearPicker` | `YearPicker` |

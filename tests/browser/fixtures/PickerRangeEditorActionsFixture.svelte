@@ -1,7 +1,8 @@
 <script lang="ts">
   import dayjs, { type Dayjs } from 'dayjs';
   import { flushSync } from 'svelte';
-  import { ConfigProvider, DatePicker, RangePicker, TimeRangePicker, enUS } from '@woodger/antd';
+  import { ConfigProvider, generatePicker, RangePicker, TimeRangePicker, enUS }
+    from '@woodger/antd';
   import { opaqueDate, opaquePickerAdapter, type OpaquePickerDate } from './opaque-picker-date-adapter';
   import {
     pickerRangeEditorProfiles, rangeEditorDates, rangeEditorFormat
@@ -14,7 +15,7 @@
   const [first, last] = rangeEditorDates(profile);
   const initial: Pair<Dayjs> = [first ? dayjs(first) : null, last ? dayjs(last) : null];
   const replacement: Pair<Dayjs> = [dayjs('2024-06-23T00:00:00Z'), dayjs('2024-06-27T00:00:00Z')];
-  const Generated = DatePicker.generatePicker(opaquePickerAdapter);
+  const Generated = generatePicker(opaquePickerAdapter);
   const id = { start: 'range-edit-start', end: 'range-edit-end' };
   const format = rangeEditorFormat(profile);
   const theme = { token: { motion: false } };

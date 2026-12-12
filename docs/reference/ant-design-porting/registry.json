@@ -10514,7 +10514,7 @@
         },
         {
           "id": "date-adapter-factory",
-          "title": "DatePicker.generatePicker и общий адаптер для даты, времени и диапазона",
+          "title": "Именованный экспорт generatePicker и общий адаптер для даты, времени и диапазона",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [

@@ -9,6 +9,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Breaking changes
 
+- Replace `DatePicker.generatePicker(adapter)` with `generatePicker(adapter)` imported from
+  `@woodger/antd`. The returned family keeps its adapter-bound components.
 - Import component variants directly from `@woodger/antd`. Replace `Input.Password`
   with `InputPassword`, `Form.Item` with `FormItem`, and `Form.Item.useStatus()`
   with `FormItem.useStatus()`. Unused variants can now drop out of a production build.

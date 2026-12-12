@@ -1,6 +1,6 @@
 <script lang="ts">
   // Checks the manual input through the public factory with its own UTC Date adapter.
-  import { ConfigProvider, DatePicker, type GenerateConfig, type RangePickerValue }
+  import { ConfigProvider, generatePicker, type GenerateConfig, type RangePickerValue }
     from '@woodger/antd';
   import dayjs from 'dayjs';
   import customParseFormat from 'dayjs/plugin/customParseFormat.js';
@@ -29,7 +29,7 @@
       }
     }
   };
-  const Picker = DatePicker.generatePicker(adapter);
+  const Picker = generatePicker(adapter);
   const query = new URLSearchParams(globalThis.location?.search);
   const profile = query.get('profile');
   const masked = profile === 'overnight-mask';

@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    ConfigProvider, DatePicker, RangePicker, TimePicker, TimeRangePicker, enUS,
+    ConfigProvider, DatePicker, generatePicker, RangePicker, TimePicker, TimeRangePicker, enUS,
     type RangePickerValue
   } from '@woodger/antd';
   import dayjs, { type Dayjs } from 'dayjs';
@@ -33,7 +33,7 @@
   const rangeView = profile.unpinned ? undefined : defaults;
   const scalarView = profile.unpinned ? undefined : first;
   const theme = { token: { motion: false } };
-  const Generated = DatePicker.generatePicker(opaquePickerAdapter);
+  const Generated = generatePicker(opaquePickerAdapter);
   const opaqueFirst = opaqueDate('2024-06-12T08:00:00Z');
   const opaqueLast = opaqueDate('2024-06-25T16:00:00Z');
   const opaqueDefaults: [OpaquePickerDate, OpaquePickerDate] = [opaqueFirst, opaqueLast];
