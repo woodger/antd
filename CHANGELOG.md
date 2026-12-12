@@ -17,6 +17,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Keep RangePicker's `disabledDate` context when a week selection closes
+  the calendar and avoid premature validation when reopening a masked field.
 - Apply flat Table filters in column order. Each column receives shallow
   copies of the surviving records, so top-level edits in `onFilter` no
   longer modify the source rows.

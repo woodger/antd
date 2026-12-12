@@ -10278,16 +10278,19 @@
         },
         {
           "id": "date-week-prefix-validation",
-          "title": "Single date validation when closing a week-number panel",
+          "title": "Calendar validation when closing and reopening single and range pickers",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/SinglePicker.svelte",
+            "src/lib/picker/RangePickerCore.svelte",
+            "docs/reference/components/range-picker.md",
+            "tests/browser/picker/date-picker-mask.spec.ts",
             "src/lib/picker/DatePickerCalendar.svelte",
             "tests/browser/picker/date-picker-date-week-prefix.spec.ts",
             "tests/browser/fixtures/ant-design-date-picker-date-week-prefix-source-manifest.json"
           ],
-          "note": "Ant Design 6.6.8 retains the open calendar content while the popup closes. The single Svelte editor retains the last displayed panel date while the accepted value and panel events update. An instrumented replay of step 3 observed two validations for 2021-01-10 at midnight on 13038ca2 and zero after retaining the displayed view. Both upstream captures omit that candidate. The strict single and range browser profiles pass against both captures, including the displayed calendar, callback arguments, focus, and reopening."
+          "note": "Ant Design 6.6.8 retains the open calendar content while the popup closes. The single Svelte editor retains the last displayed panel date while the accepted value and panel events update. An instrumented replay of step 3 observed two validations for 2021-01-10 at midnight on 13038ca2 and zero after retaining the displayed view. Both upstream captures omit that candidate. The strict single and range browser profiles pass against both captures, including the displayed calendar, callback arguments, focus, and reopening. RangePicker retains the displayed endpoint, locked boundary and disabledDate reference with the panel. Resetting the interaction after week selection preserves info.from, and pressing a masked field does not revalidate the hidden calendar before opening."
         },
         {
           "id": "numeric-mask",

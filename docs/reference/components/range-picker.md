@@ -151,6 +151,11 @@ including hidden time units. When confirming the end after the start, the
 rules receive the selected start as `from`.
 [Now and Today measurements](../../../tests/reference/ant-design-picker-current-time-reference.json)
 
+While the popup closes, the calendar keeps the displayed endpoint and
+its `disabledDate` context. Selecting a week number preserves `info.from`
+during closing. Pressing a masked field does not revalidate the hidden
+calendar before it opens.
+
 After the final draft update, submission uses the current `onChange`
 and format. If that update removes the picker, a valid pair still reports
 the value and close request with the last available callbacks. Removal
