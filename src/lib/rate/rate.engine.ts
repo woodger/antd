@@ -1,3 +1,7 @@
+// Rate maps pointer and keyboard input into star values. The component owns measurement and
+// controlled state.
+
+// Use the pointer's half of the star and the reading direction for fractional ratings.
 export function getRatePointerValue(
   index: number,
   position: number | undefined,
@@ -14,6 +18,7 @@ export function getRatePointerValue(
   return index + 1 - (half ? 0.5 : 0);
 }
 
+// Translate horizontal keys into rating steps, reversing direction for RTL.
 export function getRateKeyValue(
   value: number | undefined,
   count: number,
@@ -36,6 +41,7 @@ export function getRateKeyValue(
   }
 }
 
+// Describe the star's selected fraction and interaction state with prefixed classes.
 export function getRateStarClass(
   index: number,
   value: number | undefined,

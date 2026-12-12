@@ -1,3 +1,6 @@
+// QR layout converts image geometry to matrix coordinates. Encoding and rendering remain
+// independent of logo placement.
+
 import { QrCode } from './qrcode-code.engine';
 import { QrSegment } from './qrcode-segment.engine';
 import { Ecc } from './qrcode-ecc.engine';
@@ -57,6 +60,7 @@ export function qrCodePath(modules: boolean[][], margin = 0) {
 
 export interface QRCodeExcavation { x: number; y: number; w: number; h: number; }
 
+// Clear modules covered by the image while preserving the original matrix.
 export function excavateQRCode(modules: boolean[][], excavation: QRCodeExcavation) {
   return modules.slice().map((row, y) => {
     if (y < excavation.y || y >= excavation.y + excavation.h) {
@@ -69,6 +73,7 @@ export function excavateQRCode(modules: boolean[][], excavation: QRCodeExcavatio
   });
 }
 
+// Convert image dimensions into QR module coordinates for placement and excavation.
 export function qrCodeImage(
   modules: boolean[][],
   size: number,
@@ -103,6 +108,7 @@ export function qrCodeImage(
   return { x, y, h, w, excavation, opacity, crossOrigin: image.crossOrigin };
 }
 
+// Clamp an explicit margin to whole modules before applying the default.
 export function qrCodeMargin(marginSize?: number) {
   return marginSize != null ? Math.max(Math.floor(marginSize), 0) : 0;
 }
@@ -126,6 +132,7 @@ export function qrCodeDimensions(style?: string) {
   let declaration = '';
   const source = style ?? '';
 
+  // Commit one complete declaration to the QR style map.
   function publish() {
     const colon = declaration.indexOf(':');
     const name = declaration.slice(0, colon).trim().toLowerCase();

@@ -1,3 +1,6 @@
+// BackTop owns one scroll target at a time. Measurements and animation frames must stop when the
+// target changes or the component is destroyed.
+
 import { backTopProgress } from './float-button.engine';
 import { scrollFrame } from '../scroll.engine';
 import type { BackTopTarget } from './float-button.types';
@@ -7,6 +10,7 @@ interface BackTopOptions {
   visibilityHeight: number;
   showProgress: boolean;
 }
+// Keep scroll progress and visibility in sync with the current BackTop target.
 export function createBackTopRuntime(
   view: Window,
   notify: (state: { visible: boolean; progress: number; }) => void
@@ -20,6 +24,7 @@ export function createBackTopRuntime(
   let generation = 0;
   let progress = 0;
   let visible = false;
+  // Read the same scrolling metrics for an element or the owning window.
   function metrics(node: BackTopTarget | null) {
     if (!node) {
       return { top: 0, height: 0, client: 0 };
@@ -34,6 +39,7 @@ export function createBackTopRuntime(
     const element = 'documentElement' in node ? node.documentElement : node;
     return { top: element.scrollTop, height: element.scrollHeight, client: element.clientHeight };
   }
+  // Suppress notifications from a disposed target and unchanged measurements.
   function publish(nextVisible: boolean, nextProgress: number) {
     if (!active) {
       return;
@@ -42,6 +48,7 @@ export function createBackTopRuntime(
     progress = nextProgress;
     notify({ visible, progress });
   }
+  // Derive both visibility and progress from one read of the scroll target.
   function sync() {
     if (!active) {
       return;
@@ -52,6 +59,7 @@ export function createBackTopRuntime(
       options.showProgress ? backTopProgress(state.top, state.height, state.client) : progress
     );
   }
+  // Coalesce scroll events into a single measurement per frame.
   function scheduleScroll() {
     if (active && scrollFrameId === undefined) {
       scrollFrameId = view.requestAnimationFrame(() => {
@@ -60,6 +68,7 @@ export function createBackTopRuntime(
       });
     }
   }
+  // Keep resize work separate from pending scroll measurements.
   function scheduleResize() {
     if (active && options.showProgress && resizeFrameId === undefined) {
       resizeFrameId = view.requestAnimationFrame(() => {
@@ -73,6 +82,7 @@ export function createBackTopRuntime(
       });
     }
   }
+  // Drop queued reads before switching the observed target.
   function cancelMeasurement() {
     if (scrollFrameId !== undefined)
       view.cancelAnimationFrame(scrollFrameId);
@@ -81,6 +91,7 @@ export function createBackTopRuntime(
     scrollFrameId = undefined;
     resizeFrameId = undefined;
   }
+  // Prevent a previous scroll animation from writing the next frame.
   function cancelAnimation() {
     generation++;
     if (animationFrame !== undefined)
@@ -88,6 +99,7 @@ export function createBackTopRuntime(
     animationFrame = undefined;
   }
   return {
+    // Rebind listeners when the configured target changes and refresh its measurements.
     configure(next: BackTopOptions) {
       if (!active) {
         return;
@@ -103,6 +115,7 @@ export function createBackTopRuntime(
         view.addEventListener('resize', scheduleResize);
       sync();
     },
+    // Start a new ascent from the current scroll position.
     scrollToTop(duration: number) {
       if (!active || !options) {
         return;
@@ -114,6 +127,7 @@ export function createBackTopRuntime(
       }
       cancelAnimation();
       const top = metrics(container).top;
+      // Write to the target captured for this animation.
       const scroll = (value: number) => {
         if ('window' in container) {
           container.scrollTo(container.pageXOffset, value);
@@ -130,6 +144,7 @@ export function createBackTopRuntime(
       }
       const started = Date.now();
       const revision = generation;
+      // Interpolate the next position until the requested duration expires.
       const frame = () => {
         if (!active || generation !== revision) {
           return;
@@ -145,6 +160,7 @@ export function createBackTopRuntime(
       };
       animationFrame = view.requestAnimationFrame(frame);
     },
+    // Cancel pending frames and release listeners owned by this instance.
     destroy() {
       active = false;
       cancelMeasurement();

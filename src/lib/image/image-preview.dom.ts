@@ -1,3 +1,6 @@
+// Each preview owns its pointer state. A document-level stack coordinates overlapping dialogs
+// without sharing their image transforms.
+
 import type { ImagePreviewConfig, ImageTransform, ImageTransformAction } from './image.types';
 import {
   fixImagePosition,
@@ -6,6 +9,7 @@ import {
   type ImagePoint
 } from './image-preview.engine';
 
+// Connect the active preview image to its owner window for the lifetime of its gestures.
 export function connectImagePreview(image: HTMLImageElement, options: {
   config: () => ImagePreviewConfig;
   transform: () => ImageTransform;
@@ -18,6 +22,7 @@ export function connectImagePreview(image: HTMLImageElement, options: {
   let start: { x: number; y: number; diffX: number; diffY: number; type: string; } | undefined;
   let previous: [ImagePoint, ImagePoint] | undefined;
   let touchFrame = 0;
+  // Track the pointer's starting position for pan or pinch gestures.
   function down(event: PointerEvent) {
     if (options.config().movable === false || event.button !== 0) {
       return;
@@ -41,6 +46,7 @@ export function connectImagePreview(image: HTMLImageElement, options: {
     image.setPointerCapture(event.pointerId);
     options.moving(true);
   }
+  // Update the transform from the current gesture and its active pointers.
   function move(event: PointerEvent) {
     if (!points.has(event.pointerId)) {
       return;
@@ -63,6 +69,7 @@ export function connectImagePreview(image: HTMLImageElement, options: {
     else if (start)
       options.update({ x: event.clientX - start.diffX, y: event.clientY - start.diffY }, 'move');
   }
+  // Retire the pointer and settle the transform when the gesture ends.
   function end(event: PointerEvent) {
     if (!points.has(event.pointerId)) {
       return;
@@ -104,6 +111,7 @@ export function connectImagePreview(image: HTMLImageElement, options: {
     if (fixed)
       options.update(fixed, 'dragRebound');
   }
+  // Apply wheel zoom relative to the cursor position.
   function wheel(event: WheelEvent) {
     if (options.config().wheel === false || !event.deltaY) {
       return;
@@ -115,6 +123,7 @@ export function connectImagePreview(image: HTMLImageElement, options: {
       { x: event.clientX, y: event.clientY }
     );
   }
+  // Toggle the preview scale around the activated point.
   function doubleClick(event: MouseEvent) {
     const transform = options.transform();
     if (transform.scale !== 1) {
@@ -134,6 +143,7 @@ export function connectImagePreview(image: HTMLImageElement, options: {
   image.addEventListener('pointercancel', end);
   image.addEventListener('wheel', wheel, { passive: false });
   image.addEventListener('dblclick', doubleClick);
+  // Remove the image and window handlers together when the preview changes.
   return () => {
     image.removeEventListener('pointerdown', down);
     image.removeEventListener('pointermove', move);
@@ -149,16 +159,19 @@ export function connectImagePreview(image: HTMLImageElement, options: {
 
 
 const layers = new WeakMap<Document, HTMLDialogElement[]>();
+// Register a preview in its document's stack until the returned cleanup runs.
 export function registerImagePreview(dialog: HTMLDialogElement) {
   const stack = layers.get(dialog.ownerDocument) ?? [];
   stack.push(dialog);
   layers.set(dialog.ownerDocument, stack);
+  // Remove just this dialog from the document's preview stack.
   return () => {
     const index = stack.indexOf(dialog);
     if (index >= 0)
       stack.splice(index, 1);
   };
 }
+// Check which preview owns the top position within this document.
 export function isTopImagePreview(dialog: HTMLDialogElement) {
   const stack = layers.get(dialog.ownerDocument);
   return stack?.at(-1) === dialog;

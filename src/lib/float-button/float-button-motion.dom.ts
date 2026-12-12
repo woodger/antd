@@ -1,8 +1,8 @@
-// Creates a controller of a single DOM node, choosing a fade or menu offset. Animates the
-// visibility of FloatButton or the drop-down list. The audit protects the removal of DOM from the
-// completion of the cancelled care.
+// FloatButton animates one node at a time. Each transition has a revision so a canceled exit
+// cannot remove the node after a subsequent enter.
 import { readMotionDuration } from '../motion/motion-duration.dom';
 
+// Drive the group transition in the node's own window and return its motion controls.
 export function createFloatButtonMotion(
   node: Element,
   menu: boolean,

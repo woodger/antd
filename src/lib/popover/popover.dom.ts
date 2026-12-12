@@ -1,5 +1,9 @@
+// Popover coordinates focus and trigger attributes without taking ownership of the caller's
+// existing accessibility labels.
+
 import { getPopupActiveElement } from '../popup/popup.dom';
 
+// Own the trigger's popup ARIA attributes only while the connection is active.
 export function connectPopoverTrigger(
   element: Element,
   id: string,
@@ -14,6 +18,7 @@ export function connectPopoverTrigger(
   for (const attribute of Object.keys(values))
     previous.set(attribute, element.getAttribute(attribute));
 
+  // Refresh the trigger's owned attributes when the caller changes them.
   function update() {
     for (const [attribute, value] of Object.entries(values)) {
       const current = element.getAttribute(attribute);
@@ -43,6 +48,7 @@ export function connectPopoverTrigger(
     { attributes: true, attributeFilter: ['aria-controls', 'aria-haspopup', 'aria-expanded'] }
   );
 
+  // Stop observing before restoring the caller's original trigger attributes.
   return () => {
     observer.disconnect();
     for (const [attribute, value] of Object.entries(values)) {
@@ -74,6 +80,7 @@ export function connectPopoverTrigger(
   };
 }
 
+// Choose a focus target among the controls rendered inside the popover.
 export function focusPopover(popup: HTMLElement): void {
   const candidates = popup.querySelectorAll<HTMLElement>(
     'button, input, select, textarea, a[href], [tabindex], [contenteditable="true"]'

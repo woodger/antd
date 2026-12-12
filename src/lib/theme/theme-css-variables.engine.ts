@@ -1,3 +1,6 @@
+// CSS variables encode the token and namespace. Unitless tokens and breakpoint values follow
+// their own serialization rules.
+
 import type { AliasToken } from './theme-token.types';
 
 export const unitlessTokens: Partial<Record<keyof AliasToken, boolean>> = {
@@ -27,6 +30,7 @@ const preservedTokens = new Set([
   'screenXXXL', 'screenXXXLMin'
 ]);
 
+// Build a prefixed CSS custom property name from a token key.
 export function tokenToCSSVariable(token: string, prefix = ''): string {
   return `--${prefix ? `${prefix}-` : ''}${token}`
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')

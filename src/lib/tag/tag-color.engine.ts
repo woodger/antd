@@ -1,7 +1,10 @@
+// Tag maps preset and custom colors to the chosen variant without changing provider state.
+
 import { FastColor } from '../color/fast-color.engine';
 import { presetColors } from '../theme/theme-token.types';
 import type { TagProps, TagVariant } from './tag.types';
 
+// Resolve the tag palette with the local variant taking precedence over context.
 export function getTagColor(
   props: Pick<TagProps, 'color' | 'variant'>,
   contextVariant?: TagVariant

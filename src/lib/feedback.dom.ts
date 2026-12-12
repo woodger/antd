@@ -1,8 +1,12 @@
+// Feedback surfaces can remove a focused control or move it outside the host. Track ownership per
+// document and recover focus only when no other control has claimed it.
+
 import { tick } from 'svelte';
 import { focusAfterNotice } from './notice/notice.dom';
 
 const focusable = 'button, input, select, textarea, a[href], summary, iframe, [tabindex], [contenteditable="true"]';
 
+// Exclude detached, disabled and hidden controls from the recovery order.
 function available(node: HTMLElement): boolean {
   return node.isConnected
     && node.tabIndex >= 0
@@ -16,6 +20,7 @@ function available(node: HTMLElement): boolean {
     ).visibility === 'visible';
 }
 
+// Track focus owned by the host or its related surfaces until the connection is released.
 export function connectFeedbackFocus(
   host: HTMLElement,
   isRelated?: (node: HTMLElement) => boolean
@@ -24,6 +29,7 @@ export function connectFeedbackFocus(
   let target: HTMLElement | undefined;
   let neighbors: HTMLElement[] = [];
 
+  // Snapshot neighbors in document order while the focused control is still connected.
   function remember() {
     const focused = document.activeElement;
     if (focused instanceof HTMLElement && (host.contains(focused) || isRelated?.(focused))) {
@@ -48,6 +54,7 @@ export function connectFeedbackFocus(
     }
   }
 
+  // Let an explicit focus move win before looking inside the host or among its neighbors.
   function recover(candidates: HTMLElement[]) {
     if (document.activeElement && document.activeElement !== document.body) {
       return;
@@ -86,6 +93,7 @@ export function connectFeedbackFocus(
     recover(candidates);
   });
   observer.observe(host, { childList: true, subtree: true });
+  // Stop observing immediately and defer recovery until the owner finishes its update.
   return () => {
     document.removeEventListener('focusin', remember);
     observer.disconnect();

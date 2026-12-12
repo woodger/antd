@@ -1,8 +1,11 @@
+// Tag, Avatar and Badge derive their display metrics from the same global token scale.
+
 import type { AliasToken } from './theme-token.types';
 import { AggregationColor } from '../color/color';
 import { FastColor } from '../color/fast-color.engine';
 import { isBrightColor } from '../color-picker/color-picker.engine';
 
+// Derive tag surface colors and padding from the shared fill and text tokens.
 export function prepareTagTokens(token: AliasToken) {
   const fill = new FastColor(token.colorFillTertiary);
   const defaultBg = fill.onBackground(token.colorBgContainer).toHexString();
@@ -16,6 +19,7 @@ export function prepareTagTokens(token: AliasToken) {
   };
 }
 
+// Scale avatar containers and text with the control size variants.
 export function prepareAvatarTokens(token: AliasToken) {
   return {
     containerSize: token.controlHeight,
@@ -33,6 +37,7 @@ export function prepareAvatarTokens(token: AliasToken) {
   };
 }
 
+// Fit the badge indicator to the line box after accounting for its borders.
 export function prepareBadgeTokens(token: AliasToken) {
   return {
     indicatorZIndex: 'auto',

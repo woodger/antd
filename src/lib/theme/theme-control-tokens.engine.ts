@@ -1,3 +1,5 @@
+// InputNumber sizing derives text padding and handle metrics from a single theme snapshot.
+
 import { FastColor } from '../color/fast-color.engine';
 import { AggregationColor } from '../color/color';
 import { isBrightColor } from '../color-picker/color-picker.engine';
@@ -71,6 +73,7 @@ export function prepareInputTokens(token: AliasToken & Partial<InputComponentTok
   const fontSize = token.inputFontSize || token.fontSize;
   const fontSizeSM = token.inputFontSizeSM || fontSize;
   const fontSizeLG = token.inputFontSizeLG || token.fontSizeLG;
+  // Center the text line inside the control after subtracting borders.
   const padding = (height: number, font: number, lineHeight: number, large = false) => {
     const value = ((height - font * lineHeight) / 2) * 10;
     return Math.max((large ? Math.ceil(value) : Math.round(value)) / 10 - token.lineWidth, 0);
@@ -98,6 +101,7 @@ export function prepareInputTokens(token: AliasToken & Partial<InputComponentTok
   };
 }
 
+// Translate handle visibility and control sizing into InputNumber defaults.
 export function prepareInputNumberTokens(token: AliasToken & Partial<InputNumberComponentToken>) {
   const handleVisible = token.handleVisible ?? 'auto';
   const handleWidth = token.controlHeightSM - token.lineWidth * 2;

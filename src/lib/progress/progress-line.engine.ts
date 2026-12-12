@@ -1,3 +1,6 @@
+// Progress line contrast uses the visible stroke color. The component supplies the label and
+// background.
+
 import { FastColor } from '../color/fast-color.engine';
 import type { ProgressGradient, ProgressLineSize, ProgressSuccess } from './progress.types';
 
@@ -22,6 +25,7 @@ export function progressGradient(color: ProgressGradient, rtl: boolean) {
   return `linear-gradient(${direction}, ${colors})`;
 }
 
+// Choose label contrast using the first applicable stroke color.
 export function isProgressColorBright(color: string | string[] | ProgressGradient | undefined) {
   const first = Array.isArray(color) ? color[0] : color;
   if (!first) {

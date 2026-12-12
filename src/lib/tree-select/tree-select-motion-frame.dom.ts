@@ -85,6 +85,7 @@ function nativeTransitions(
   const timing = transitionProperties.slice(1).map(name => list(style.transition[name]));
   const names: string[] = [];
   const values = timing.map(() => [] as string[]);
+  // Identify properties that must stay on the projecting surface.
   const projected = (name: string) => excluded ? excluded.has(name) : properties.includes(name)
     || name === 'margin' || name.startsWith('margin-') || name === 'inset'
     || name.startsWith('inset-') || name === '-webkit-transform';
@@ -124,10 +125,13 @@ function createMotionFrame(popup: HTMLElement) {
   let animationTargets: { key: string; values: Record<string, string> } | undefined;
   const clocks = new Map<string, TransitionClock>();
   const notified = new Set<string>();
+  // Use the document timeline as the common clock for sampled transitions.
   const now = () => Number(document.timeline.currentTime ?? view.performance.now());
+  // Recognize transitions in the proxy's own window.
   const isTransition = (animation: Animation): animation is CSSTransition =>
     animation instanceof view.CSSTransition;
 
+  // Report completion to the owner of the current transition clock.
   function complete(key: string, clock: TransitionClock) {
     const state = getState?.();
     if (!active || clocks.get(key) !== clock || !state?.status
@@ -150,6 +154,7 @@ function createMotionFrame(popup: HTMLElement) {
     });
   }
 
+  // Classify playback relative to the effect's timing boundaries.
   function phase(animation: Animation): TransitionClock['phase'] {
     const timing = animation.effect?.getComputedTiming();
     const delay = timing?.delay ?? 0;
@@ -163,6 +168,7 @@ function createMotionFrame(popup: HTMLElement) {
       ? 'after' : 'active';
   }
 
+  // Ignore idle clocks and notify only when the relevant phase changes.
   function inspect(key: string, clock: TransitionClock) {
     if (clock.animation.playState === 'idle') {
       return;
@@ -172,6 +178,7 @@ function createMotionFrame(popup: HTMLElement) {
     if (clock.phase !== previous && clock.phase !== 'active') complete(key, clock);
   }
 
+  // Replay style stages on the proxy and retain clocks for surviving transitions.
   function sample(proxy: HTMLElement, capture = true) {
     const declarations = new Map([...properties, ...transitionProperties].map(name => [name, {
       value: proxy.style.getPropertyValue(name), priority: proxy.style.getPropertyPriority(name)
@@ -246,6 +253,7 @@ function createMotionFrame(popup: HTMLElement) {
     const origins = new Map<Animation, Stage>();
     let transitions: CSSTransition[] = [];
 
+    // Apply one recorded stage with the requested transition behavior.
     function write(snapshot: SourceStyle, enabled: boolean) {
       for (const property of properties)
         proxy.style.setProperty(property, snapshot.values[property], 'important');
@@ -356,6 +364,7 @@ function createMotionFrame(popup: HTMLElement) {
 
     return {
       style: nativeStyle,
+      // Cancel mirrors and release the resources used to sample this frame.
       destroy() {
         for (const animation of mirrors) animation.cancel();
         for (const animation of proxy.getAnimations()) animation.cancel();
@@ -365,6 +374,7 @@ function createMotionFrame(popup: HTMLElement) {
 
   return {
     sample,
+    // Identify the current projection from its live motion state.
     signature() {
       const state = getState?.();
       const animations = popup.getAnimations().filter(animation => animation instanceof view.CSSAnimation)
@@ -375,6 +385,7 @@ function createMotionFrame(popup: HTMLElement) {
         .map(clock => `${clock.animation.currentTime}:${clock.animation.playState}`);
       return `${state?.revision}:${state?.status}:${state?.step}:${state?.status || progressing ? now() : ''}:${animations.join('|')}:${transitions.join('|')}`;
     },
+    // Keep the frame alive while another consumer needs the same popup.
     retain(
       state: (() => TreeSelectMotionFrameState | undefined) | undefined,
       end: ((detail: TreeSelectMotionTransitionEnd) => void) | undefined
@@ -385,6 +396,7 @@ function createMotionFrame(popup: HTMLElement) {
       release++;
       active = true;
     },
+    // Dispose the shared projection when its last consumer leaves.
     release() {
       if (--leases) {
         return;
@@ -413,6 +425,7 @@ function createMotionFrame(popup: HTMLElement) {
   };
 }
 
+// Reuse the popup's motion frame across updates while its owner retains it.
 export function createTreeSelectMotionFrame(
   popup: HTMLElement,
   getState?: () => TreeSelectMotionFrameState | undefined,
@@ -428,6 +441,7 @@ export function createTreeSelectMotionFrame(
   return {
     sample: frame.sample,
     signature: frame.signature,
+    // Release this consumer at most once.
     destroy() {
       if (released) {
         return;

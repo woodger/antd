@@ -123,16 +123,19 @@ export function mergeSelectStyle(...layers: readonly unknown[]): SelectStyle | u
   }
 }
 
+// Serialize a Select style through the same rules used by option data.
 export function serializeSelectStyle(style: SelectStyle | undefined): string | undefined {
   return serializeSelectDataStyle(style);
 }
 
+// Combine slot classes and style layers without dropping inherited entries.
 export function mergeSelectSemanticMaps(
   context: SelectSemanticMaps,
   local: SelectSemanticMaps,
   contextStyle?: SelectStyle,
   ownStyle?: SelectStyle
 ) {
+  // Join the provider and instance classes without adding empty tokens.
   const join = (before: string | undefined, after: string | undefined) =>
     [before, after].filter(Boolean).join(' ') || undefined;
   const classes: SelectClassNames & { popup: SelectPopupClassNames } = { popup: {} };

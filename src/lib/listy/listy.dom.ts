@@ -1,7 +1,10 @@
+// List scrolling and focus recovery operate on the mounted list. The owner supplies the item order.
+
 import { listyTag } from './listy.engine';
 import type { ListyScrollToConfig } from './listy.types';
 export { measureVirtualListRow as measureListyRow } from '../virtual-list/virtual-list.dom';
 
+// Translate the public scroll request into a position on the current list.
 export function scrollRawListy(
   holder: HTMLDivElement,
   config: ListyScrollToConfig | undefined,
@@ -78,6 +81,7 @@ export function captureListyFocus(root: HTMLDivElement) {
   const selection = focused.isContentEditable ? document.getSelection() : undefined;
   const range = selection?.rangeCount ? selection.getRangeAt(0).cloneRange() : undefined;
 
+  // Recover focus only if the same list still contains the saved control.
   return () => {
     if (!focused.isConnected || !root.contains(focused)
       || document.activeElement !== document.body && document.activeElement !== focused) {

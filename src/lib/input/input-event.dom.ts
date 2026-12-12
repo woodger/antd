@@ -1,3 +1,6 @@
+// Input callbacks need a snapshot of the edited value while the editor keeps its live DOM state.
+
+// Expose the requested value on a cloned event target without editing the live input.
 export function inputChangeEvent<T extends HTMLInputElement | HTMLTextAreaElement>(
   event: Event,
   element: T,
@@ -17,6 +20,7 @@ export function inputChangeEvent<T extends HTMLInputElement | HTMLTextAreaElemen
 
   // Native Event getters require the original receiver, as opposed to React SyntheticEvent.
   return new Proxy(event, {
+    // Present the edited target while retaining native event behavior for other properties.
     get(original, key) {
       if (key === 'target' || key === 'currentTarget') {
         return target;

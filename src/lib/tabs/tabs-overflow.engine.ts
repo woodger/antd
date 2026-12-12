@@ -1,3 +1,6 @@
+// Overflow navigation operates on enabled tabs. DOM focus follows the resolved key in the
+// component.
+
 import type { TabsItem } from './tabs.types';
 
 export interface TabsOffset {
@@ -34,6 +37,7 @@ export function getTabsVisibleRange(
   return start > end ? [0, -1] : [start, end];
 }
 
+// Navigate among enabled overflow items only.
 export function getTabsMoreNavigationKey(
   items: readonly Pick<TabsItem, 'key' | 'disabled'>[],
   key: string | null,

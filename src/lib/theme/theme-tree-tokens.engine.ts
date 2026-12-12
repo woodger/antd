@@ -1,5 +1,8 @@
+// TreeSelect and Tree share node metrics. Tree adds the directory-specific palette.
+
 import type { AliasToken } from './theme-token.types';
 
+// Use the compact control height for the shared tree node defaults.
 export function prepareTreeSelectTokens(token: AliasToken) {
   return {
     titleHeight: token.controlHeightSM,
@@ -12,6 +15,7 @@ export function prepareTreeSelectTokens(token: AliasToken) {
   };
 }
 
+// Extend the shared node metrics with directory selection colors.
 export function prepareTreeTokens(token: AliasToken) {
   return {
     ...prepareTreeSelectTokens(token),

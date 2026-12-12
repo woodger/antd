@@ -1,3 +1,5 @@
+// Descriptions packs cells against one breakpoint snapshot. The renderer owns the table markup.
+
 import { gridResponsiveValue } from '../grid/grid.engine';
 import type { GridScreenMap } from '../grid/grid.types';
 import type { DescriptionsItem, DescriptionsProps } from './descriptions.types';
@@ -8,6 +10,7 @@ export interface ResolvedDescriptionsItem extends Omit<DescriptionsItem, 'span'>
 }
 const defaultColumns = { xxxl: 4, xxl: 3, xl: 3, lg: 3, md: 3, sm: 2, xs: 1 };
 
+// Prefer an explicit column count, then the active breakpoint and finally the default grid.
 export function descriptionsColumn(
   column: DescriptionsProps['column'],
   screens: GridScreenMap
@@ -26,6 +29,7 @@ export function descriptionsColumn(
     ?? 3;
 }
 
+// Resolve responsive spans while keeping filled cells distinct until row packing.
 export function descriptionsItems(
   items: readonly DescriptionsItem[],
   screens: GridScreenMap
@@ -43,6 +47,7 @@ export function descriptionsItems(
   });
 }
 
+// Limit overflowing spans and let the last item occupy any unused columns.
 export function descriptionsRows(
   items: readonly DescriptionsItem[],
   column: number,

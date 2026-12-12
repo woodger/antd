@@ -61,10 +61,12 @@ export interface SelectClearResolution {
   label: string;
 }
 
+// Preserve explicit falsy overrides when resolving icon precedence.
 function firstDefined<Content>(...values: Content[]): Content | undefined {
   return values.find(value => value !== undefined);
 }
 
+// Choose the search affordance from the current input state.
 function searchIcon(config: SearchIconConfig | undefined): RenderEmptyContent {
   if (config === false) {
     return null;
@@ -72,6 +74,7 @@ function searchIcon(config: SearchIconConfig | undefined): RenderEmptyContent {
   return typeof config === 'object' ? config.searchIcon : undefined;
 }
 
+// Keep icon producers distinct from static content until rendering.
 function iconDefinition<Info>(
   own: SelectRenderNode<Info>,
   context: SelectRenderNode<Info>,
@@ -109,6 +112,7 @@ export function resolveSelectSuffixContent(content: RenderEmptyContent): SelectS
   };
 }
 
+// Resolve the suffix from the configured content and current interaction state.
 export function resolveSelectSuffix(
   input: SelectSuffixInput,
   defaults: SelectSuffixDefaults
@@ -155,6 +159,7 @@ export function resolveSelectSuffix(
   };
 }
 
+// Evaluate the menu icon against the option's selection state.
 export function resolveSelectMenuIcon<Value extends string | number>(
   own: SelectRenderNode<SelectMenuItemIconInfo<Value>>,
   context: SelectRenderNode<SelectMenuItemIconInfo<Value>>,
@@ -188,6 +193,7 @@ export function resolveSelectTagRemoveIcon(
   fallbackContent: RenderEmptyContent
 ): SelectIconResolution {
   if (icon && typeof icon === 'object' && 'render' in icon) {
+    // Supply the current option state when the producer is evaluated.
     return resolveRemoveIconDefinition({ producer: true, value: info => icon.render(info) });
   }
 
@@ -209,6 +215,7 @@ export function selectRemoveFallbackClass(prefix: string, className?: string): s
   return buttonClasses.split(/\s+/).map(name => name + '-icon').join(' ');
 }
 
+// Combine local and provider clear settings with the editor's current contents.
 export function resolveSelectClear(
   input: SelectClearInput,
   defaultIcon: RenderEmptyContent,

@@ -8,6 +8,7 @@ export function advanceSpinPercent(percent: number) {
   return percent;
 }
 
+// Translate bounded progress into the dash pattern of the spinner ring.
 export function spinProgress(percent: number) {
   const value = Math.max(Math.min(percent, 100), 0);
   const circumference = 80 * Math.PI;

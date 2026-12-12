@@ -1,3 +1,5 @@
+// Tabs resolves overflow popup placement overrides before handing them to the popup runtime.
+
 import { getDropdownActions } from '../dropdown/dropdown.engine';
 import type { TabsMorePlacements, TabsMoreProps } from './tabs.types';
 
@@ -43,6 +45,7 @@ const placements: TabsMorePlacements = {
   }
 };
 
+// Respect an explicit builtinPlacements override, including a cleared map.
 export function getTabsMorePlacements(more: TabsMoreProps | undefined) {
   return more && Object.hasOwn(more, 'builtinPlacements')
     ? more.builtinPlacements ?? {} : more?.placements ?? placements;

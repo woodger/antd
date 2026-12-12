@@ -1,3 +1,5 @@
+// Space resolves direction, gap and content eligibility. The component owns separator markup.
+
 import type {
   SpaceContent,
   SpaceItem,
@@ -8,6 +10,7 @@ import type {
 
 type SpaceEntry = NonNullable<SpaceProps['items']>[number];
 
+// Prefer an explicit orientation over the layout fallback.
 export function spaceOrientation(
   orientation?: SpaceOrientation,
   vertical?: boolean
@@ -20,6 +23,7 @@ export function spaceOrientation(
   }
   return 'horizontal';
 }
+// Follow child normalization for booleans while keeping renderable scalar content.
 export function spaceHasContent(content: SpaceContent): boolean {
   // React.Children normalizes both booleans in null until inspection isReactRenderable.
   return content !== undefined
@@ -63,6 +67,7 @@ function isEntryGroup(entry: SpaceEntry): entry is readonly SpaceEntry[] {
   return Array.isArray(entry);
 }
 
+// Map horizontal and vertical spacing to column and row gaps.
 export function spaceGap(
   size: SpaceProps['size'] = 'small',
   prefix = 'ant-space'
@@ -73,6 +78,7 @@ export function spaceGap(
   const [horizontal, vertical] = Array.isArray(size) ? size : [size, size];
   const classes: string[] = [];
   const style: { columnGap?: number; rowGap?: number; } = {};
+  // Resolve spacing per axis, including named sizes.
   function axis(value: SpaceSize, direction: 'row' | 'col') {
     if (['small', 'medium', 'large'].includes(String(value))) {
       classes.push(`${prefix}-gap-${direction}-${value}`);

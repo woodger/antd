@@ -20,6 +20,7 @@ export function createNoticeClock(host: HTMLElement): NoticeClock {
   };
 }
 
+// Restore focus only if the dismissed notice owned it.
 export function focusAfterNotice(root: HTMLElement, ownedFocus: boolean) {
   if (!ownedFocus) {
     return;
@@ -169,6 +170,7 @@ export function connectNoticeSurface(
   view.visualViewport?.addEventListener('resize', schedule);
   view.visualViewport?.addEventListener('scroll', schedule);
   update();
+  // Stop surface updates and detach the notice's observers and listeners.
   return () => {
     disposed = true;
     view.cancelAnimationFrame(frame);

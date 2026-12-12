@@ -1,3 +1,6 @@
+// Pagination computes a page window from controlled or local values. Event dispatch belongs to the
+// component.
+
 export interface PaginationState {
   total: number;
   current: number;
@@ -9,12 +12,14 @@ export interface PaginationState {
 export type PaginationJump = 'jump-prev' | 'jump-next';
 export type PaginationItem = number | PaginationJump;
 
+// Use the fallback for values outside the supported integer range.
 function normalizeInteger(value: number, fallback: number, minimum: number): number {
   return Number.isFinite(value)
     ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(minimum, Math.floor(value)))
     : fallback;
 }
 
+// Normalize paging inputs before deriving the current page and available range.
 export function getPaginationState(total: number, current = 1, pageSize = 10): PaginationState {
   const normalizedTotal = normalizeInteger(total, 0, 0);
   const normalizedSize = normalizeInteger(pageSize, 10, 1);
@@ -73,6 +78,7 @@ export function getPaginationItems(
   return items;
 }
 
+// Keep the active size selectable even if it was omitted from the supplied list.
 export function getPageSizeOptions(options: readonly number[], currentSize: number): number[] {
   const valid = options.filter((size) => Number.isSafeInteger(size) && size > 0);
 

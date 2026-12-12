@@ -1,3 +1,6 @@
+// Steps derives layout flags from the supplied content and presentation mode before rendering
+// items.
+
 import type { StepsStatus } from './steps.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
@@ -79,9 +82,11 @@ export function stepsDataItems(
 
   return normalized;
 }
+// Keep empty strings and zero as present step data.
 export function stepsDataHasContent(value: StepsDataContent): boolean {
   return value !== undefined && value !== null;
 }
+// Derive label placement and dot behavior from the active step layout.
 export function stepsLayout(
   type: 'default' | 'dot' | 'inline' | 'navigation' | 'panel' | undefined,
   orientation: 'horizontal' | 'vertical' | undefined,

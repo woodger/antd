@@ -1,3 +1,5 @@
+// Typography observes rendered content and probes native text clipping in the owning document.
+
 export interface TypographySnippetContent {
   text: string;
   plain: boolean;
@@ -9,6 +11,7 @@ export function connectTypographyContent(
   element: HTMLElement,
   publish: (content: TypographySnippetContent) => void
 ) {
+  // Reevaluate the rendered content after the element's children change.
   function update() {
     const nodes = [...element.childNodes].filter(node => node.nodeType !== 8);
     const plain = nodes.every(node => node.nodeType === 3);
@@ -20,9 +23,11 @@ export function connectTypographyContent(
   const observer = Observer ? new Observer(update) : undefined;
   observer?.observe(element, { childList: true, characterData: true, subtree: true });
   update();
+  // Stop watching the previous content element.
   return () => observer?.disconnect();
 }
 
+// Probe native truncation support in the element's owning document.
 export function isTypographyNativeEllipsis(element: HTMLElement) {
   const probe = element.ownerDocument.createElement('em');
   element.appendChild(probe);

@@ -1,11 +1,16 @@
+// Steps tracks the focused control during list updates and releases its observers with the owner.
+
 import { connectFeedbackFocus } from '../feedback.dom';
 import { focusAfterNotice } from '../notice/notice.dom';
 
+// Track focus in the step list across updates to its controls.
 export function connectStepsFocus(root: HTMLElement) {
   const document = root.ownerDocument;
   let focused: HTMLButtonElement | undefined;
   let keys: string[] = [];
+  // Read the live controls after the step list changes.
   const buttons = () => [...root.querySelectorAll<HTMLButtonElement>('[data-ant-step-part="trigger"]')];
+  // Exclude unavailable step buttons from focus recovery.
   const available = (node: HTMLButtonElement) => !node.disabled
     && !node.closest('[inert]')
     && node.getClientRects().length > 0
@@ -13,6 +18,7 @@ export function connectStepsFocus(root: HTMLElement) {
       node
     ).visibility === 'visible';
 
+  // Remember which step owned focus before its control changes.
   function remember() {
     const node = document.activeElement;
     if (node instanceof HTMLButtonElement
@@ -75,6 +81,7 @@ export function connectStepsFocus(root: HTMLElement) {
   );
   // The overall mechanism is responsible for the unmount observer; the above first restores the neighboring step.
   const disconnect = connectFeedbackFocus(root);
+  // Release the list observer and stop tracking focus.
   return () => {
     observer.disconnect();
     document.removeEventListener('focusin', remember);

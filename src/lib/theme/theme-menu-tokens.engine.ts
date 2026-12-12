@@ -1,7 +1,10 @@
+// Menu defaults derive distinct interaction states for the supported color schemes.
+
 import { FastColor } from '../color/fast-color.engine';
 import type { AliasToken } from './theme-token.types';
 import type { MenuComponentToken } from './theme-component-token.types';
 
+// Derive menu states and dimensions from the shared color and control scales.
 export function prepareMenuTokens(token: AliasToken & Partial<MenuComponentToken>) {
   const {
     colorPrimary,

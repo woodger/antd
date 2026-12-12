@@ -9,6 +9,7 @@ export function connectTooltipOpenClass(element: Element, className: string): ()
   const requested = className.split(/\s+/).filter(Boolean);
   const owned = new Set<string>();
 
+  // Reapply requested tokens without removing caller-owned entries.
   function merge() {
     for (const token of requested) {
       if (!element.classList.contains(token)) {
@@ -22,6 +23,7 @@ export function connectTooltipOpenClass(element: Element, className: string): ()
   const observer = new MutationObserver(merge);
   observer.observe(element, { attributes: true, attributeFilter: ['class'] });
 
+  // Disconnect the observer before dropping tokens added by this connection.
   return () => {
     observer.disconnect();
     for (const token of owned) element.classList.remove(token);
@@ -29,11 +31,13 @@ export function connectTooltipOpenClass(element: Element, className: string): ()
   };
 }
 
+// Maintain the tooltip ID alongside the trigger's existing description references.
 export function connectTooltipDescription(element: Element, id: string): () => void {
   // ARIA stores IDREF tokens; gaps in caller id must not loop observer.
   const requested = id.split(/\s+/).filter(Boolean);
   const owned = new Set<string>();
 
+  // Reconcile the tooltip ID with descriptions supplied by other owners.
   function merge() {
     const tokens = (element.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
 
@@ -53,6 +57,7 @@ export function connectTooltipDescription(element: Element, id: string): () => v
   const observer = new MutationObserver(merge);
   observer.observe(element, { attributes: true, attributeFilter: ['aria-describedby'] });
 
+  // Remove only the description tokens added by this tooltip.
   return () => {
     observer.disconnect();
     if (!owned.size) {

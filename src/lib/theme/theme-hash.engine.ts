@@ -1,3 +1,5 @@
+// Theme cache keys combine serialized token content with a caller-provided salt.
+
 import { DerivativeTheme } from './theme-derivative';
 
 /** Murmur2 @emotion/hash 0.8.0: the original by-mask and intentional fallthrough. */
@@ -63,6 +65,7 @@ export function flattenToken(token: object): string {
   return result;
 }
 
+// Include the salt when hashing the flattened theme for cache lookup.
 export function tokenToKey(token: object, salt: string): string {
   return hashTokenString(`${salt}_${flattenToken(token)}`);
 }

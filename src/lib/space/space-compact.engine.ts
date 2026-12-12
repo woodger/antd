@@ -1,7 +1,10 @@
+// Compact spacing uses the visible child order to assign edge classes before rendering.
+
 import type { SpaceCompactContext } from './space-compact-context';
 import type { SpaceCompactProps } from './space-compact.types';
 import { spaceEntries } from './space.engine';
 
+// Derive group edge classes from the child's position in the compact context.
 export function compactClasses(
   prefix: string,
   direction: 'ltr' | 'rtl',
@@ -23,6 +26,7 @@ export function compactClasses(
     ' '
   );
 }
+// Exclude empty entries before assigning the first and last compact positions.
 export function compactEntries(
   items: SpaceCompactProps['items'],
   children?: SpaceCompactProps['children']
