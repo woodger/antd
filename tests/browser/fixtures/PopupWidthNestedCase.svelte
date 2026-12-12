@@ -136,6 +136,12 @@
   export function readGetterCalls() { return getterCalls; }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 <section data-width-case={sample.id} data-width-family={sample.family} data-width-count={sample.count ?? 2}
   data-width-bound={Boolean(control)} bind:this={host}
   style={'font-family:initial;'
@@ -183,9 +189,3 @@
     };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

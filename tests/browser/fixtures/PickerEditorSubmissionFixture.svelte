@@ -85,6 +85,14 @@
   });
 </script>
 
+<style>
+  #submission-next {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+  }
+</style>
+
 <section id="picker-editor-submission-fixture">
   <ConfigProvider locale={enUS} {theme}>
     {#if mounted}
@@ -105,11 +113,3 @@
   <output id="submission-events" hidden>{JSON.stringify(events)}</output>
   <output id="submission-value" hidden>{JSON.stringify(dateText(value))}</output>
 </section>
-
-<style>
-  #submission-next {
-    position: fixed;
-    top: 24px;
-    right: 24px;
-  }
-</style>

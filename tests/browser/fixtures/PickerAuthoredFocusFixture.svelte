@@ -114,6 +114,29 @@
   }
 </script>
 
+<style>
+  :global(body) {
+    margin: 0;
+    padding: 24px;
+  }
+  #probe-outside {
+    display: block;
+    margin-top: 615px;
+  }
+  [data-probe-widgets] {
+    padding: 4px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  [data-probe-widgets] input {
+    width: 46px;
+  }
+  [contenteditable] {
+    min-width: 28px;
+  }
+</style>
+
 {#snippet widgets(zone: 'panel' | 'footer')}
   <section data-probe-widgets={zone} aria-label={zone}>
     <button type="button" id={`probe-${zone}-button`} data-probe-part={`${zone}-button`}
@@ -171,26 +194,3 @@
     <output id="probe-events">{JSON.stringify(events)}</output>
   </main>
 </ConfigProvider>
-
-<style>
-  :global(body) {
-    margin: 0;
-    padding: 24px;
-  }
-  #probe-outside {
-    display: block;
-    margin-top: 615px;
-  }
-  [data-probe-widgets] {
-    padding: 4px;
-    display: flex;
-    gap: 6px;
-    align-items: center;
-  }
-  [data-probe-widgets] input {
-    width: 46px;
-  }
-  [contenteditable] {
-    min-width: 28px;
-  }
-</style>

@@ -8,16 +8,6 @@
   } = $props();
 </script>
 
-{#if typeof editor === 'function'}
-  {@render editor({ attributes, register, range })}
-{:else if editor === 'textarea'}
-  {@const { value, defaultValue, type, size, ...textareaAttributes } = attributes}
-  <textarea {...textareaAttributes} {value} data-picker-editor-size={editorSize}
-    {@attach register}></textarea>
-{:else}
-  <input {...attributes} {@attach register} />
-{/if}
-
 <style>
   textarea {
     box-sizing: border-box;
@@ -60,3 +50,13 @@
     cursor: not-allowed;
   }
 </style>
+
+{#if typeof editor === 'function'}
+  {@render editor({ attributes, register, range })}
+{:else if editor === 'textarea'}
+  {@const { value, defaultValue, type, size, ...textareaAttributes } = attributes}
+  <textarea {...textareaAttributes} {value} data-picker-editor-size={editorSize}
+    {@attach register}></textarea>
+{:else}
+  <input {...attributes} {@attach register} />
+{/if}

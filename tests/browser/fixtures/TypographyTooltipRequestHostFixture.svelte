@@ -73,7 +73,11 @@
       {/if}
       {#if mounted}
         <TypographyText id={ids.trigger} tabindex={0} ellipsis={{ tooltip }}
-          style="display:inline-block;width:120px;vertical-align:middle">{lifecycleText}</TypographyText>
+          style="
+            display:inline-block;
+            width:120px;
+            vertical-align:middle
+          ">{lifecycleText}</TypographyText>
       {/if}
     </div>
   </ConfigProvider>

@@ -28,13 +28,23 @@
     {/each}
   </select>
   <ConfigProvider {theme} affix={{ style: settings.provider }}>
-    <div id="affix-object-scroll" style="position:relative;width:300px;height:190px;overflow:auto"
+    <div id="affix-object-scroll" style="
+      position:relative;
+      width:300px;
+      height:190px;
+      overflow:auto
+    "
       bind:this={scroller}>
       <div style="height:48px"></div>
       <Affix id="affix-object-root" {target} offsetTop={5} style={settings.phases[index].style}
         onChange={value => { changes.push(value); }}>
         <input aria-label="Affix CSS draft" value="Initial draft"
-          style="display:block;width:240px;height:24px;box-sizing:border-box" />
+          style="
+            display:block;
+            width:240px;
+            height:24px;
+            box-sizing:border-box
+          " />
       </Affix>
       <div style="height:300px"></div>
     </div>

@@ -53,6 +53,21 @@
   });
 </script>
 
+<style>
+  .alignment-anchor {
+    position: absolute;
+  }
+  .alignment-host {
+    position: absolute;
+    left: 52px;
+    top: 64px;
+    transform: translate(21px, -16px);
+  }
+  .scroll-space {
+    height: 1200px;
+  }
+</style>
+
 <ConfigProvider direction={sample.providerDirection} popupOverflow={sample.popupOverflow}
   theme={{ token: { motion: false } }}>
   <section id="select-alignment-fixture" data-alignment-step={step}>
@@ -69,18 +84,3 @@
     {#if sample.popupOverflow === 'scroll'}<div class="scroll-space"></div>{/if}
   </section>
 </ConfigProvider>
-
-<style>
-  .alignment-anchor {
-    position: absolute;
-  }
-  .alignment-host {
-    position: absolute;
-    left: 52px;
-    top: 64px;
-    transform: translate(21px, -16px);
-  }
-  .scroll-space {
-    height: 1200px;
-  }
-</style>

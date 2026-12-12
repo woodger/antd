@@ -8,6 +8,13 @@
   let sample = $derived(samples.find(sample => sample.id === selected)!);
 </script>
 
+<style>
+  :global(body) {
+    margin:0;
+    min-height:1600px;
+  }
+</style>
+
 <label id="tree-select-motion-fixture" style={'position:fixed;'
   + 'left:0;'
   + 'top:0;'
@@ -27,10 +34,3 @@
   + 'top:0;'
   + 'height:1600px;'
   + 'width:1px'} aria-hidden="true"></div>
-
-<style>
-  :global(body) {
-    margin:0;
-    min-height:1600px;
-  }
-</style>

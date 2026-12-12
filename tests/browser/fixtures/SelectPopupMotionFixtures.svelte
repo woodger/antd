@@ -45,6 +45,20 @@
   });
 </script>
 
+<style>
+  .motion-anchor {
+    position: absolute;
+    left: 140px;
+    top: 320px;
+    width: 240px;
+  }
+  .motion-popup-host {
+    position: absolute;
+    left: 20px;
+    top: 100px;
+  }
+</style>
+
 <svelte:head>{@html `<style>${treeSelectMotionCss}</style>`}</svelte:head>
 
 {#snippet draft()}
@@ -68,17 +82,3 @@
     <output>{JSON.stringify(requests)}</output>
   </section>
 </ConfigProvider>
-
-<style>
-  .motion-anchor {
-    position: absolute;
-    left: 140px;
-    top: 320px;
-    width: 240px;
-  }
-  .motion-popup-host {
-    position: absolute;
-    left: 20px;
-    top: 100px;
-  }
-</style>

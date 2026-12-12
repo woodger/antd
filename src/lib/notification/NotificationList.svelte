@@ -72,6 +72,16 @@
   }
 </script>
 
+<style>
+  [data-ant-notification-content][data-ant-notification-reverse] { flex-direction: column-reverse; }
+  [data-placement^='top'] > [data-ant-notification-folded] {
+    padding-block-end: var(--ant-svelte-notification-stack-depth);
+  }
+  [data-placement^='bottom'] > [data-ant-notification-folded] {
+    padding-block-start: var(--ant-svelte-notification-stack-depth);
+  }
+</style>
+
 <div data-ant-notification-root data-ant-notification-list
   data-ant-notification-prefix={prefixCls}
   data-ant-notification-root-prefix={rootPrefix}
@@ -101,13 +111,3 @@
     {/each}
   </div>
 </div>
-
-<style>
-  [data-ant-notification-content][data-ant-notification-reverse] { flex-direction: column-reverse; }
-  [data-placement^='top'] > [data-ant-notification-folded] {
-    padding-block-end: var(--ant-svelte-notification-stack-depth);
-  }
-  [data-placement^='bottom'] > [data-ant-notification-folded] {
-    padding-block-start: var(--ant-svelte-notification-stack-depth);
-  }
-</style>

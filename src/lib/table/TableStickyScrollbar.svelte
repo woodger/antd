@@ -43,6 +43,21 @@
   }
 </script>
 
+<style>
+  .sticky-track[aria-hidden] {
+    position: absolute;
+    inset-inline-start: 0;
+    z-index: 5;
+  }
+
+  .sticky-track .sticky-thumb {
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    transition-property: background-color;
+  }
+</style>
+
 <div
   aria-hidden="true"
   class={`${prefix}-sticky-scroll sticky-track`}
@@ -63,18 +78,3 @@
     onlostpointercapture={handleLostPointerCapture}
   ></div>
 </div>
-
-<style>
-  .sticky-track[aria-hidden] {
-    position: absolute;
-    inset-inline-start: 0;
-    z-index: 5;
-  }
-
-  .sticky-track .sticky-thumb {
-    cursor: pointer;
-    touch-action: none;
-    user-select: none;
-    transition-property: background-color;
-  }
-</style>

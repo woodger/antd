@@ -118,6 +118,14 @@
   });
 </script>
 
+<style>
+  #range-edit-next {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+  }
+</style>
+
 {#snippet rangeEditorPanelControl()}
   <button id="range-edit-panel" type="button">Panel control</button>
 {/snippet}
@@ -146,11 +154,3 @@
   <output hidden id="range-edit-model">{JSON.stringify(encode(accepted))}</output>
   <output hidden id="range-edit-events">{JSON.stringify(events)}</output>
 </section>
-
-<style>
-  #range-edit-next {
-    position: fixed;
-    top: 24px;
-    right: 24px;
-  }
-</style>

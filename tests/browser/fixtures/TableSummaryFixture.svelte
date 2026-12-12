@@ -67,6 +67,32 @@
   }));
 </script>
 
+<style>
+  #table-summary-fixture {
+    display: flow-root;
+    min-height: 1800px;
+    padding-inline: 8px;
+  }
+
+  #summary-owner {
+    width: 600px;
+    height: 350px;
+    margin-block-start: 8px;
+    overflow: auto;
+  }
+
+  .summary-table {
+    width: 440px;
+    margin-block-start: 170px;
+  }
+
+  .summary-controls {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
+</style>
+
 {#snippet summaryRows(page: readonly Row[])}
   {@const keys = page.map(row => row.key)}
   {@const total = page.reduce((sum, row) => sum + row.rank, 0)}
@@ -147,29 +173,3 @@
     {/if}
   </div>
 </section>
-
-<style>
-  #table-summary-fixture {
-    display: flow-root;
-    min-height: 1800px;
-    padding-inline: 8px;
-  }
-
-  #summary-owner {
-    width: 600px;
-    height: 350px;
-    margin-block-start: 8px;
-    overflow: auto;
-  }
-
-  .summary-table {
-    width: 440px;
-    margin-block-start: 170px;
-  }
-
-  .summary-controls {
-    position: fixed;
-    inset-block-start: 0;
-    inset-inline-end: 0;
-  }
-</style>

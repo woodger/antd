@@ -51,39 +51,6 @@
   }
 </script>
 
-{#snippet subject()}
-  {#if mounted}<ConfigProvider direction={profile.rtl ? 'rtl' : 'ltr'} {theme}>
-    <Dropdown {menu} {trigger} disabled={profile.disabled} autoFocus={profile.autoFocus}
-      placement={profile.placement} arrow={profile.arrow} align={profile.align}
-      autoAdjustOverflow={profile.autoAdjustOverflow}
-      mouseEnterDelay={profile.mouseEnterDelay ?? 0} mouseLeaveDelay={0} bind:open={getOpen, setOpen}
-      getPopupContainer={profile.portal ? getContainer : undefined}
-      classNames={{ root: 'context-popup' }}
-      styles={profile.minWidth === undefined ? undefined : { root: `min-width:${profile.minWidth}px` }}
-      onOpenChange={(next, info) => events.push(['open', next, info.source])}>
-      <button type="button" id="trigger" disabled={profile.disabled}
-        class:corner={profile.corner} class:centered={profile.centered}
-        oncontextmenu={onContext} onclick={onClick}>Commands</button>
-    </Dropdown>
-  </ConfigProvider>{/if}
-{/snippet}
-
-<div id="dropdown-placement-fixture" data-long-page={!profile.short || undefined}
-  data-scroll-menu={profile.manyItems || undefined}>
-  {#if profile.scrollingAnchor}<section id="scroller">
-    {@render subject()}<div class="filler"></div>
-  </section>{:else}{@render subject()}{/if}
-  <div id="host" class:scrolling={profile.scrollingPortal} bind:this={host}>
-    {#if profile.scrollingPortal}<div class="filler"></div>{/if}
-  </div>
-  <button hidden id="set-owner-open" onclick={() => { owner = true; }}>Open</button>
-  <button hidden id="set-owner-closed" onclick={() => { owner = false; }}>Close</button>
-  <button hidden id="set-trigger-click" onclick={() => { trigger = 'click'; }}>Click trigger</button>
-  <button hidden id="set-trigger-context" onclick={() => { trigger = 'contextMenu'; }}>Context trigger</button>
-  <button hidden id="unmount" onclick={() => { mounted = false; }}>Unmount</button>
-  <output hidden id="placement-events">{JSON.stringify(events)}</output>
-</div>
-
 <style>
   :global(body:has(#dropdown-placement-fixture)) { margin: 0; }
   :global(body:has(#dropdown-placement-fixture[data-long-page])) { min-height: 1400px; }
@@ -125,3 +92,36 @@
   }
   .filler { height: 1000px; }
 </style>
+
+{#snippet subject()}
+  {#if mounted}<ConfigProvider direction={profile.rtl ? 'rtl' : 'ltr'} {theme}>
+    <Dropdown {menu} {trigger} disabled={profile.disabled} autoFocus={profile.autoFocus}
+      placement={profile.placement} arrow={profile.arrow} align={profile.align}
+      autoAdjustOverflow={profile.autoAdjustOverflow}
+      mouseEnterDelay={profile.mouseEnterDelay ?? 0} mouseLeaveDelay={0} bind:open={getOpen, setOpen}
+      getPopupContainer={profile.portal ? getContainer : undefined}
+      classNames={{ root: 'context-popup' }}
+      styles={profile.minWidth === undefined ? undefined : { root: `min-width:${profile.minWidth}px` }}
+      onOpenChange={(next, info) => events.push(['open', next, info.source])}>
+      <button type="button" id="trigger" disabled={profile.disabled}
+        class:corner={profile.corner} class:centered={profile.centered}
+        oncontextmenu={onContext} onclick={onClick}>Commands</button>
+    </Dropdown>
+  </ConfigProvider>{/if}
+{/snippet}
+
+<div id="dropdown-placement-fixture" data-long-page={!profile.short || undefined}
+  data-scroll-menu={profile.manyItems || undefined}>
+  {#if profile.scrollingAnchor}<section id="scroller">
+    {@render subject()}<div class="filler"></div>
+  </section>{:else}{@render subject()}{/if}
+  <div id="host" class:scrolling={profile.scrollingPortal} bind:this={host}>
+    {#if profile.scrollingPortal}<div class="filler"></div>{/if}
+  </div>
+  <button hidden id="set-owner-open" onclick={() => { owner = true; }}>Open</button>
+  <button hidden id="set-owner-closed" onclick={() => { owner = false; }}>Close</button>
+  <button hidden id="set-trigger-click" onclick={() => { trigger = 'click'; }}>Click trigger</button>
+  <button hidden id="set-trigger-context" onclick={() => { trigger = 'contextMenu'; }}>Context trigger</button>
+  <button hidden id="unmount" onclick={() => { mounted = false; }}>Unmount</button>
+  <output hidden id="placement-events">{JSON.stringify(events)}</output>
+</div>

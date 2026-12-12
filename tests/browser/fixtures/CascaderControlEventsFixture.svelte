@@ -51,7 +51,10 @@
     onclick={report('popup-click')}>Popup action</button>
 {/snippet}
 
-<div style="width:240px;margin:32px;">
+<div style="
+  width:240px;
+  margin:32px;
+">
   <Cascader id="cascader-field" class="control-owner" {options} showSearch={profile !== 'readonly'}
     open={profile === 'controlled' ? false : undefined} transitionName=""
     components={profile === 'editor' ? { input: 'textarea' } : undefined}

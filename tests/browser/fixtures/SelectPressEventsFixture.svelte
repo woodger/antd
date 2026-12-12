@@ -74,6 +74,13 @@
   function changeListener() { listener = listener === 'first' ? 'off' : 'second'; }
 </script>
 
+<style>
+  :global(#replacement) {
+    width: 240px;
+    height: 32px;
+  }
+</style>
+
 {#snippet leading()}<span id="leading">Prefix</span>{/snippet}
 {#snippet trailing()}<span id="trailing">Suffix</span>{/snippet}
 {#snippet clearIcon()}<span id="clear-icon">x</span>{/snippet}
@@ -105,10 +112,3 @@
   <button id="change-listener" type="button" onclick={changeListener}>Change listener</button>
 {/if}
 <output id="press-events">{JSON.stringify(events)}</output>
-
-<style>
-  :global(#replacement) {
-    width: 240px;
-    height: 32px;
-  }
-</style>

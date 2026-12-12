@@ -83,7 +83,10 @@
         }} />
       {:else}
         <TypographyText id="outside-press-trigger" tabindex={0}
-          style="display: inline-block; width: 90px;"
+          style="
+            display: inline-block;
+            width: 90px;
+          "
           ellipsis={{ tooltip: { ...options, open, title: body } }}>
           The quick brown fox jumped over a lazy dog that was ready for bed
         </TypographyText>

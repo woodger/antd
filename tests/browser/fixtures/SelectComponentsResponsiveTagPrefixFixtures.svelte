@@ -10,6 +10,15 @@
     return {} as SelectCustomTagPrefixCapture;
   });
 </script>
+
+<style>#select-components-responsive-tag-prefix-fixture {
+    min-height:1px;
+  }
+  :global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
 <section id="select-components-responsive-tag-prefix-fixture">
   <label style={'position:fixed;'
     + 'left:0;'
@@ -29,11 +38,3 @@
     return () => element.removeEventListener('selectcomponentscapture', captured);
   }}></div>
 </section>
-<style>#select-components-responsive-tag-prefix-fixture {
-    min-height:1px;
-  }
-  :global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

@@ -14,7 +14,10 @@
 <button id="back-target-remove" type="button" onclick={() => { mounted = false; }}>Remove BackTop</button>
 <output id="back-target-log" hidden>[]</output>
 {#each ['a', 'b'] as id (id)}
-  <div id={`back-target-${id}`} style="height:100px;overflow:auto">
+  <div id={`back-target-${id}`} style="
+    height:100px;
+    overflow:auto
+  ">
     <div style="height:900px">Scroll area {id}</div>
   </div>
 {/each}

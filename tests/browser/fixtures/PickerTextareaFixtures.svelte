@@ -16,6 +16,16 @@
   const editors = ['input', 'textarea'] as const;
 </script>
 
+<style>
+  .picker-column {
+    box-sizing: border-box;
+    width: 320px;
+    padding: 16px;
+    display: grid;
+    gap: 16px;
+  }
+</style>
+
 <ConfigProvider {prefixCls} {direction} {theme}>
   {#each editors as editor}
     {@const components = { input: editor }}
@@ -27,13 +37,3 @@
     </div>
   {/each}
 </ConfigProvider>
-
-<style>
-  .picker-column {
-    box-sizing: border-box;
-    width: 320px;
-    padding: 16px;
-    display: grid;
-    gap: 16px;
-  }
-</style>

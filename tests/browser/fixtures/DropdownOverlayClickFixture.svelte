@@ -98,6 +98,13 @@
   }
 </script>
 
+<style>
+  .local-content {
+    background: white;
+    padding: 8px;
+  }
+</style>
+
 {#snippet selectPanel()}
   <Select open virtual={false} {options} onChange={handleSelect}
     getPopupContainer={getPortal} style="width:160px" aria-label="Portaled choice" />
@@ -153,10 +160,3 @@
   {/if}
   <output id="overlay-click-events" hidden>{JSON.stringify(events)}</output>
 </ConfigProvider>
-
-<style>
-  .local-content {
-    background: white;
-    padding: 8px;
-  }
-</style>

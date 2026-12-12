@@ -73,7 +73,12 @@
     </div>
     {#if retarget}
       <div class="position-container" bind:this={secondTarget} data-portal="second"
-        style="left:365px;top:220px;overflow:auto;transform:scale(.86,1.14);">
+        style="
+          left:365px;
+          top:220px;
+          overflow:auto;
+          transform:scale(.86,1.14);
+        ">
         <div style="height:560px;"></div>
       </div>
     {/if}

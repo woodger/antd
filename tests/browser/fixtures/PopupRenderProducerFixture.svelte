@@ -61,6 +61,15 @@
   };
 </script>
 
+<style>
+  :global(.popup-producer-tabs) {
+    width: 280px;
+  }
+  :global(.popup-producer-tabs .ant-tabs-tab) {
+    width: 100px;
+  }
+</style>
+
 {#snippet editor()}<input aria-label="Popup draft" defaultValue="Initial draft" />{/snippet}
 {#snippet close()}<button type="button" onclick={() => closeTabs?.()}>Close tabs list</button>{/snippet}
 
@@ -87,12 +96,3 @@
   </ConfigProvider>
   <output data-popup-events>{JSON.stringify(events)}</output>
 </section>
-
-<style>
-  :global(.popup-producer-tabs) {
-    width: 280px;
-  }
-  :global(.popup-producer-tabs .ant-tabs-tab) {
-    width: 100px;
-  }
-</style>

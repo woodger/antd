@@ -171,6 +171,12 @@
   }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 {#snippet wrapped(origin: Snippet)}<div data-surface-popup="wrap" data-surface-omission-wrap
   {@attach node => {
     wrapRef(node);
@@ -213,9 +219,3 @@
     };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

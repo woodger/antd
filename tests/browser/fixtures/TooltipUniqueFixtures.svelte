@@ -46,6 +46,14 @@
   }
 </script>
 
+<style>
+  .triggers {
+    display: flex;
+    gap: 160px;
+    margin: 160px 0 120px 90px;
+  }
+</style>
+
 {#snippet item(id: 'a' | 'b')}
   {#if !removed || id !== 'a'}
     {#snippet title()}<span data-study-content={id}>Payload {id}</span>{/snippet}
@@ -79,14 +87,6 @@
     </Tooltip>
   </ConfigProvider>
 {/snippet}
-
-<style>
-  .triggers {
-    display: flex;
-    gap: 160px;
-    margin: 160px 0 120px 90px;
-  }
-</style>
 
 <section id="tooltip-unique-fixture">
   <label>Unique case <select value={mode} onchange={event => select(event.currentTarget.value)}>

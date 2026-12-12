@@ -33,15 +33,6 @@
   }
 </script>
 
-{#key source}<img {...attributes} data-ant-image-preview-img bind:this={nativeElement}
-  src={source || undefined} style={inlineStyleText(style) || undefined} {@attach attach}
-  onerror={event => {
-    if (event.currentTarget === nativeElement) {
-      failed = true;
-      onerror?.(event);
-    }
-  }} />{/key}
-
 <style>
   [data-ant-image-preview-img] {
     touch-action: none;
@@ -50,3 +41,12 @@
     transition-duration: 0s;
   }
 </style>
+
+{#key source}<img {...attributes} data-ant-image-preview-img bind:this={nativeElement}
+  src={source || undefined} style={inlineStyleText(style) || undefined} {@attach attach}
+  onerror={event => {
+    if (event.currentTarget === nativeElement) {
+      failed = true;
+      onerror?.(event);
+    }
+  }} />{/key}

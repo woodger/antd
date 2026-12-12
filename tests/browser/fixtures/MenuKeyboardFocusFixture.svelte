@@ -40,7 +40,10 @@
   <button type="button">Commands</button>
 {/snippet}
 
-<section id="menu-keyboard-focus-fixture" style="padding: 140px; width: 560px">
+<section id="menu-keyboard-focus-fixture" style="
+  padding: 140px;
+  width: 560px
+">
   <ConfigProvider {theme} direction={profile.rtl ? 'rtl' : 'ltr'}>
     {#if profile.dropdown}
       <Dropdown {menu} open trigger="click" children={trigger} />

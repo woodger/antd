@@ -29,7 +29,10 @@
   <button type="button" onclick={() => { status = 'done'; }}>Mark ready</button>
   <button type="button" onclick={() => { status = 'error'; }}>Restore error</button>
   <button type="button" onclick={() => { mounted = false; }}>Unmount upload</button>
-  <div style="margin:144px 0 0 48px;width:320px">
+  <div style="
+    margin:144px 0 0 48px;
+    width:320px
+  ">
     {#if mounted}
       <ConfigProvider locale={enUS} {theme}
         getPopupContainer={profile === 'default' ? undefined : getGlobalPopupContainer}>

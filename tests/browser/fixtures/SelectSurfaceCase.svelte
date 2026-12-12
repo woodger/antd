@@ -311,6 +311,12 @@
   }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 {#snippet wrapped(origin: Snippet, policy: 'plain' | 'prevent')}
   <div data-surface-popup="wrap"><header data-surface-header>Authored header</header>{@render origin()}<button
     type="button" data-surface-footer onmousedown={footerMouse.get(policy)} onclick={footerClicked}>Footer action</button><input
@@ -357,9 +363,3 @@
     };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

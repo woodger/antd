@@ -224,6 +224,12 @@
   export function readOffsets() { return offsets; }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 {#snippet optionRender(flat: SelectFlattenOption<string>, info: { index: number })}
   <div data-select-virtual-render={info.index} data-select-virtual-key={String(flat.key)}
     style={`height:${selectVirtualChildHeight(info.index)}px;`
@@ -304,9 +310,3 @@
     };
   }}></div>
 </section>
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

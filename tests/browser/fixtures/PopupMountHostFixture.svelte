@@ -162,6 +162,13 @@
   if (untrack(() => notice && open)) untrack(showPopup);
 </script>
 
+<style>
+  :global(.mount-select-root) {
+    width: 180px;
+    height: 32px;
+  }
+</style>
+
 {#snippet content()}
   <input id="mount-draft" aria-label="Popup draft" value="Initial draft" {@attach recordMount} />
 {/snippet}
@@ -244,10 +251,3 @@
     {#if hostPresent && !hostBefore}{@render destinationHost()}{/if}
   </ConfigProvider>
 </section>
-
-<style>
-  :global(.mount-select-root) {
-    width: 180px;
-    height: 32px;
-  }
-</style>

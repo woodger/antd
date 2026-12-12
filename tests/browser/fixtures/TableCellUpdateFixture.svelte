@@ -142,6 +142,11 @@
   }
 </script>
 
+<style>
+  section { width: 400px; }
+  input { max-width: 100%; }
+</style>
+
 {#snippet first(row: Row, index: number, value?: unknown)}
   first/{String(value)}/{index}{#if editor && row.key === 'a'}
     <input aria-label="Cell editor" defaultValue={row.value} />
@@ -164,8 +169,3 @@
   <output aria-label="Compared records" data-action={completed}>{JSON.stringify(comparisons)}</output>
   <output aria-label="Clicked record">{lastClick}</output>
 </section>
-
-<style>
-  section { width: 400px; }
-  input { max-width: 100%; }
-</style>

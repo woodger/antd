@@ -20,15 +20,29 @@
 {#snippet panel(content: Snippet)}
   <div style="position:relative">
     <button type="button" data-scroll-first
-      style="position:absolute;top:2px;left:2px;z-index:1">Top action</button>
+      style="
+        position:absolute;
+        top:2px;
+        left:2px;
+        z-index:1
+      ">Top action</button>
     <button type="button" data-scroll-action onclick={() => actions++}
-      style="position:absolute;bottom:2px;left:2px;z-index:1">Bottom action</button>
+      style="
+        position:absolute;
+        bottom:2px;
+        left:2px;
+        z-index:1
+      ">Bottom action</button>
     {@render content()}
   </div>
 {/snippet}
 
 <ConfigProvider locale={enUS} theme={{ token: { motion: false } }}>
-  <section id="picker-document-scroll-fixture" style="position:absolute;left:520px;top:48px">
+  <section id="picker-document-scroll-fixture" style="
+    position:absolute;
+    left:520px;
+    top:48px
+  ">
     {#if kind === 'range'}
       <RangePicker {...options} id={rangeId} defaultValue={range} />
     {:else if kind === 'time'}
@@ -41,7 +55,15 @@
     {/if}
   </section>
 </ConfigProvider>
-<button type="button" id="picker-scroll-outside" style="position:fixed;top:8px;right:8px">
+<button type="button" id="picker-scroll-outside" style="
+  position:fixed;
+  top:8px;
+  right:8px
+">
   Outside picker
 </button>
-<output id="picker-scroll-actions" style="position:fixed;right:8px;top:40px">{actions}</output>
+<output id="picker-scroll-actions" style="
+  position:fixed;
+  right:8px;
+  top:40px
+">{actions}</output>

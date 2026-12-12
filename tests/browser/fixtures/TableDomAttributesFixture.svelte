@@ -73,6 +73,15 @@
   }
 </script>
 
+<style>
+  section { width: 400px; }
+  input { max-width: 100%; }
+  strong[data-probe-caption] {
+    display: block;
+    padding-block-end: 16px;
+  }
+</style>
+
 {#snippet richCaption()}
   <strong data-probe-caption="rich">{updated ? 'Updated caption' : 'Report caption'}</strong>
 {/snippet}
@@ -112,12 +121,3 @@
   <button type="button" onclick={() => { captionOverride = 'Plain switch'; }}>Use plain caption</button>
   <button type="button" onclick={() => { captionOverride = null; }}>Remove caption</button>
 </section>
-
-<style>
-  section { width: 400px; }
-  input { max-width: 100%; }
-  strong[data-probe-caption] {
-    display: block;
-    padding-block-end: 16px;
-  }
-</style>

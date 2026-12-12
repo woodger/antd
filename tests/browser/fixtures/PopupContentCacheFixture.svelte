@@ -108,6 +108,12 @@
   });
 </script>
 
+<style>
+  .cache-stage {
+    margin: 120px;
+  }
+</style>
+
 {#snippet editor()}
   <input aria-label="Cache draft" defaultValue="Initial draft" />
 {/snippet}
@@ -139,9 +145,3 @@
     {/if}
   </div>
 </ConfigProvider>
-
-<style>
-  .cache-stage {
-    margin: 120px;
-  }
-</style>

@@ -137,24 +137,6 @@
   });
 </script>
 
-{#snippet description()}
-  <span>Tour description</span><label>Tour editable<input value="Draft" /></label>
-{/snippet}
-{#snippet image()}
-  <img alt="Tour cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='20'%3E%3Crect width='80' height='20' fill='%231677ff'/%3E%3C/svg%3E" />
-{/snippet}
-{#snippet icon()}<b>Exit</b>{/snippet}
-{#snippet indicators(index: number, total: number)}<b class="custom-indicators">{index + 1}/{total}</b>{/snippet}
-{#snippet actions(original: import('svelte').Snippet, info: { current: number; total: number; })}
-  <button type="button" onclick={() => {
-    open = false;
-    record('skip');
-  }}>Skip {info.current + 1}</button>{@render original()}
-{/snippet}
-{#snippet panel(info: import('@woodger/antd').TourPanelInfo, index: number)}
-  <div class="custom-panel">Custom panel {index + 1}<button type="button" onclick={info.onNext}>Custom next</button></div>
-{/snippet}
-
 <style>
   .controls {
     display: flex;
@@ -190,6 +172,24 @@
     white-space: nowrap;
   }
 </style>
+
+{#snippet description()}
+  <span>Tour description</span><label>Tour editable<input value="Draft" /></label>
+{/snippet}
+{#snippet image()}
+  <img alt="Tour cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='20'%3E%3Crect width='80' height='20' fill='%231677ff'/%3E%3C/svg%3E" />
+{/snippet}
+{#snippet icon()}<b>Exit</b>{/snippet}
+{#snippet indicators(index: number, total: number)}<b class="custom-indicators">{index + 1}/{total}</b>{/snippet}
+{#snippet actions(original: import('svelte').Snippet, info: { current: number; total: number; })}
+  <button type="button" onclick={() => {
+    open = false;
+    record('skip');
+  }}>Skip {info.current + 1}</button>{@render original()}
+{/snippet}
+{#snippet panel(info: import('@woodger/antd').TourPanelInfo, index: number)}
+  <div class="custom-panel">Custom panel {index + 1}<button type="button" onclick={info.onNext}>Custom next</button></div>
+{/snippet}
 
 <section id="tour-fixture">
   <div class="controls">

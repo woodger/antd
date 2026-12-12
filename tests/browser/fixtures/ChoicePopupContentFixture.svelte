@@ -34,6 +34,18 @@
   });
 </script>
 
+<style>
+  section {
+    margin: 32px;
+    width: 240px;
+  }
+  #content-outside {
+    position: fixed;
+    top: 32px;
+    left: 330px;
+  }
+</style>
+
 {#snippet content(menu: Snippet)}
   {#if profile !== 'replacement'}{@render menu()}{/if}
   <div id="content-background" onclick={() => events.push(['background'])} role="presentation">Details</div>
@@ -63,15 +75,3 @@
 </section>
 <button id="content-outside" type="button" onfocus={() => events.push(['outside-focus'])}>Outside</button>
 <output id="content-events" hidden>{JSON.stringify(events)}</output>
-
-<style>
-  section {
-    margin: 32px;
-    width: 240px;
-  }
-  #content-outside {
-    position: fixed;
-    top: 32px;
-    left: 330px;
-  }
-</style>

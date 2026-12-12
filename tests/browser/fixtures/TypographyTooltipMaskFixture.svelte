@@ -30,7 +30,10 @@
 </script>
 
 <ConfigProvider theme={{ token: { motion: false } }} tooltip={defaults}>
-  <TypographyText id="ellipsis-mask-anchor" tabindex={0} style="display:inline-block;width:95px"
+  <TypographyText id="ellipsis-mask-anchor" tabindex={0} style="
+    display:inline-block;
+    width:95px
+  "
     ellipsis={{ tooltip }}
   >The quick brown fox jumped over a lazy dog that was ready for bed</TypographyText>
 </ConfigProvider>

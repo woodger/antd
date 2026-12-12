@@ -112,6 +112,12 @@
   }
 </script>
 
+<style>:global(body) {
+    margin:0;
+    min-width:2200px;
+    min-height:1800px;
+  }</style>
+
 {#snippet optionRenderer(option: SelectFlattenOption<string, Option>, info: { index: number })}{optionValue(option, info)}{/snippet}
 {#if initial}
   <section data-surface-case={initial.id} data-surface-bound={Boolean(control)} style={'font-family:initial;'
@@ -145,9 +151,3 @@
     return () => node.removeEventListener('closecapture', capturing);
   }}></div>
 {/if}
-
-<style>:global(body) {
-    margin:0;
-    min-width:2200px;
-    min-height:1800px;
-  }</style>

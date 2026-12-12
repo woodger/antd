@@ -15,6 +15,14 @@
   }
 </script>
 
+<style>
+  #tree-select-suffix-container-fixture :global([data-suffix-layout-case]) {
+    position: relative;
+    top: var(--source-host-top, 0px);
+    left: var(--source-host-left, 0px);
+  }
+</style>
+
 <section id="tree-select-suffix-container-fixture">
   <label>TreeSelect suffix container sample<select bind:value={selected}>
     {#each treeSelectSuffixContainerSamples as sample}<option value={sample.id}>{sample.id}</option>{/each}
@@ -32,11 +40,3 @@
     rootIsPublicRef: Boolean(refs?.root && refs.root.closest('[data-suffix-layout-case]')?.querySelector('.ant-select') === refs.root)
   })}</output>
 </section>
-
-<style>
-  #tree-select-suffix-container-fixture :global([data-suffix-layout-case]) {
-    position: relative;
-    top: var(--source-host-top, 0px);
-    left: var(--source-host-left, 0px);
-  }
-</style>

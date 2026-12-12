@@ -20,6 +20,15 @@
   }
 </script>
 
+<style>
+  .alignment-anchor {
+    position: absolute;
+    left: 120px;
+    top: 220px;
+    width: 240px;
+  }
+</style>
+
 <ConfigProvider theme={{ token: { motion: false } }}>
   <section id="cascader-alignment-fixture" data-alignment-changed={changed}>
     <button type="button" onclick={replaceSettings}>Replace alignment</button>
@@ -41,12 +50,3 @@
     </div>
   </section>
 </ConfigProvider>
-
-<style>
-  .alignment-anchor {
-    position: absolute;
-    left: 120px;
-    top: 220px;
-    width: 240px;
-  }
-</style>

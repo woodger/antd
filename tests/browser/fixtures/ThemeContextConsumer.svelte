@@ -7,6 +7,20 @@
   const inputTokens = $derived(current.token.Input as Partial<AliasToken> | undefined);
 </script>
 
+<style>
+  article {
+    margin-block: 12px;
+    padding: 12px;
+    border: 1px solid var(--ant-color-border);
+  }
+  output { display: block; }
+  pre {
+    max-height: 50px;
+    overflow: auto;
+    white-space: pre-wrap;
+  }
+</style>
+
 <article {id}>
   <h3>{id}</h3>
   <Button type="primary" id={`${id}-button`}>{id} primary button</Button>
@@ -21,17 +35,3 @@
   <output aria-label={`${id} component primary`}>{inputTokens?.colorPrimary}</output>
   <pre aria-label={`${id} full tokens`}>{JSON.stringify(current.token)}</pre>
 </article>
-
-<style>
-  article {
-    margin-block: 12px;
-    padding: 12px;
-    border: 1px solid var(--ant-color-border);
-  }
-  output { display: block; }
-  pre {
-    max-height: 50px;
-    overflow: auto;
-    white-space: pre-wrap;
-  }
-</style>

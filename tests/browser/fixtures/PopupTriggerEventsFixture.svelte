@@ -140,7 +140,10 @@
         <Popconfirm {...options('owner')} trigger={actions} title="Popup" children={triggerButton} />
       {:else if profile === 'typography'}
         <TypographyText id="trigger-events-button" tabindex={0}
-          style="display:inline-block; width:150px" children={typographyLabel}
+          style="
+            display:inline-block;
+            width:150px
+          " children={typographyLabel}
           ellipsis={{ tooltip: { ...options('owner'), title: 'Text hint', trigger: actions } }} />
       {:else if profile === 'table-header' || profile === 'table-icon'}
         <Table {columns} dataSource={rows} pagination={false}

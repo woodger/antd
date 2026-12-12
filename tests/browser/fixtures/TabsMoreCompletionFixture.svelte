@@ -85,7 +85,10 @@
     <input id="tabs-more-completion-outside" aria-label="Outside" />
   </div>
   {#if mounted}
-    <Tabs id="tabs-more-completion-tabs" {items} {more} style="width:270px;margin:120px 100px"
+    <Tabs id="tabs-more-completion-tabs" {items} {more} style="
+      width:270px;
+      margin:120px 100px
+    "
       classNames={{ popup: { root: 'tabs-more-completion-popup' } }} />
   {/if}
   <output id="tabs-more-completion-events" hidden>{JSON.stringify(events)}</output>
