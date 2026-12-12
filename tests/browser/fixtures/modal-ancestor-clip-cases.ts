@@ -65,6 +65,20 @@ export const modalAncestorClipCases: readonly ModalAncestorClipCase[] = [
     }
   },
   {
+    name: 'clip-svg-instance-diagonal', width: 280, centered: true, portal: true,
+    maskPoint: [315, 280],
+    frameStyle: 'position:fixed;left:150px;top:115px;width:650px;height:290px;perspective:740px;'
+      + 'clip-path:url(#local-modal-clip)',
+    hostStyle: 'left:15px;top:14px;width:650px;height:290px;transform:rotateY(32deg) rotateX(12deg)',
+    svgClip: roundClipInstance('local-modal', 'ellipse', 'rotate(45 .5 .5)',
+      '--clip-x:.52px;--clip-y:.47px;--clip-rx:.29px;--clip-ry:.11px'),
+    points: [[315, 280], [378, 237], [436, 254], [503, 272], [554, 257], [618, 238], [549, 292]],
+    edit: {
+      target: '#local-modal-use',
+      variables: { '--clip-x': '.39px', '--clip-y': '.56px', '--clip-rx': '.14px', '--clip-ry': '.22px' }
+    }
+  },
+  {
     name: 'clip-overflow', width: 280, centered: true, maskPoint: [125, 145],
     frameStyle: 'position:fixed;left:0;top:0;width:490px;height:420px;overflow:hidden;transform:translateZ(0)',
     hostStyle: 'transform:translateZ(0)',

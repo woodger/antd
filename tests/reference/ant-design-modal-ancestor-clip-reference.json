@@ -124,6 +124,28 @@
       "close": 0
     },
     {
+      "name": "clip-svg-instance-diagonal",
+      "before": [
+        "outside",
+        "outside",
+        "outside",
+        "panel",
+        "outside",
+        "outside",
+        "panel"
+      ],
+      "after": [
+        "mask",
+        "panel",
+        "outside",
+        "panel",
+        "outside",
+        "outside",
+        "outside"
+      ],
+      "close": 0
+    },
+    {
       "name": "clip-overflow",
       "before": [
         "outside",

@@ -364,20 +364,23 @@ an SVG definition update the mask and panel while the same modal stays open.
 For a circle, ellipse, or rectangle reused through SVG `<use>`, Drawer
 measures its used bounds after the instance's CSS variables resolve. The outline
 and its reference box follow changes to the instance as well as to the
-definition. For rounded rectangles, Drawer limits each corner radius to half
-the corresponding side. An inline declaration such as `rx: var(--radius)`
-can take a pixel length from the instance even when its bounds stay fixed.
+definition. Each corner radius is limited to half the corresponding side.
 A circle's equal sides determine its radius even at a 45° rotation.
-An ellipse or rectangle needs two independent measurements to recover both sides.
+For an ellipse or a rectangle at that angle, the bounding box alone can
+hide the difference between the two axes. In Chromium, Drawer measures
+the browser's clip along both axes when a single instance fits inside the
+ancestor's border box. This also accounts for rounded corners set through
+stylesheet rules, including `calc()` and `min()` with instance variables.
 [React measurements of SVG instances](../../../tests/reference/ant-design-drawer-svg-instance-reference.json)
 
 For resources whose outlines are opaque to the Drawer, the browser applies
 the SVG clip when an affine mapping is available. A URL requiring projected
 text outlines or geometry from an external file can still leave the Drawer
-painted outside the author's clip. For corner radii set through stylesheet
-rules or expressions such as `calc()`, the definition's computed value can
-differ from the instance's. An oblique transform can also make the width
-and height of an ellipse or rectangle ambiguous.
+painted outside the author's clip. If the clip combines multiple
+shapes, contains nested clips, extends beyond the border, or the browser
+cannot measure SVG intersections,
+Drawer falls back to the bounds and available style values. In those cases
+a diagonal transform or a computed corner radius can still affect accuracy.
 [CSS masking and clipping](https://www.w3.org/TR/css-masking-1/#clipping-paths) ·
 [React measurements](../../../tests/reference/ant-design-drawer-ancestor-clip-reference.json) ·
 [Browser comparison](../../../tests/browser/drawer/drawer-ancestor-clip.spec.ts)

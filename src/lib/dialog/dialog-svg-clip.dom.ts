@@ -2,7 +2,9 @@
 import type { PopupPlanePoint } from '../popup/popup-plane.engine';
 import type { DialogWindow } from './dialog-clip-plane.dom';
 import { createDialogClipShapeReader } from './dialog-clip-shape.dom';
+import { createInstanceProbe } from './dialog-svg-instance.dom';
 import {
+  dialogClipBounds,
   dialogClipCorners,
   roundedDialogClipCorners,
   sampleDialogClipContours,
@@ -92,7 +94,8 @@ function parseURL(view: DialogWindow, reference: string, base: string) {
 }
 
 /** Projects local geometry while retaining each nested clip's reference box and scope. */
-export function createDialogSVGClipReader(view: DialogWindow) {
+export function createDialogSVGClipReader(view: DialogWindow, dialog: HTMLDialogElement) {
+  let measureInstance: ReturnType<typeof createInstanceProbe>;
   const identity = new view.DOMMatrix();
   let readShape: ReturnType<typeof createDialogClipShapeReader> | undefined;
   const measuredShapes = new WeakMap<Element, {
@@ -104,6 +107,7 @@ export function createDialogSVGClipReader(view: DialogWindow) {
   /** Keeps native affine clipping when every SVG silhouette fits the ancestor's border box. */
   function read(
     resource: SVGClipPathElement,
+    url: string,
     border: DialogClipBox,
     project: ProjectPoint,
     affine: boolean
@@ -130,6 +134,11 @@ export function createDialogSVGClipReader(view: DialogWindow) {
         const nested = readNestedClip(clip, view.getComputedStyle(clip).clipPath, space);
         if (nested === undefined) return;
 
+        // Only an isolated shape exposes its own outline through the complete resource.
+        if (clip === resource && !nested && shapes.length === 1 && !affine) {
+          measureSingleInstance(shapes[0]);
+        }
+
         const outlines: DialogClipOutline[] = [];
         for (const shape of shapes) {
           const outline = readOutline(shape);
@@ -140,6 +149,46 @@ export function createDialogSVGClipReader(view: DialogWindow) {
       }
       finally {
         active.delete(clip);
+      }
+    }
+
+    /** Resolve ambiguous sides and CSS corner expressions in the browser's actual use tree. */
+    function measureSingleInstance(shape: ClipGeometry) {
+      const rectangle = shape.node instanceof view.SVGRectElement;
+      const ambiguousEllipse = shape.node instanceof view.SVGEllipseElement && !shape.instanceBox;
+      if (!rectangle && !ambiguousEllipse) return;
+
+      const use = shape.targets.find(({ element }) => element instanceof view.SVGUseElement);
+      if (!use || !isInvertible(shape.matrix)) return;
+      if (shape.targets.some(({ element }) => view.getComputedStyle(element).clipPath !== 'none')) {
+        return;
+      }
+
+      // The probe has the ancestor's border box. Any truncation would bias the measured radii.
+      const corners = dialogClipCorners(geometryBounds(use.element));
+      const envelope = corners.map(point => mapPoint(use.matrix, point));
+      if (envelope.some(({ x, y }) => x < 0 || y < 0 || x > border.right || y > border.bottom)) {
+        return;
+      }
+
+      const inverse = shape.matrix.inverse();
+      const bounds = shape.instanceBox ?? dialogClipBounds(
+        envelope.map(point => mapPoint(inverse, point))
+      );
+      if (!bounds) return;
+
+      measureInstance ??= createInstanceProbe(view, dialog);
+      const measured = measureInstance?.({
+        url,
+        border,
+        inverse,
+        bounds,
+        rectangle,
+        knownBox: shape.instanceBox
+      });
+      if (measured) {
+        shape.instanceBox = measured.instanceBox;
+        shape.cornerRadius = measured.cornerRadius;
       }
     }
 
@@ -583,7 +632,8 @@ function readInstanceOval({ left, top, right, bottom }: DialogClipBox, matrix: D
   const centerX = left + radiusX;
   const centerY = top + radiusY;
 
-  return sampleDialogClipContours(pointAt);
+  // A rotated ellipse can put a physical hit less than 0.03 CSS pixels inside its edge.
+  return sampleDialogClipContours(pointAt, 1, 0.01);
 
   /** Maps a point on the used fill outline before applying perspective clipping. */
   function pointAt(progress: number) {

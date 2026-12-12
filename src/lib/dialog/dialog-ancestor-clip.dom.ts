@@ -51,9 +51,10 @@ export function findDialogAncestorClips(dialog: HTMLElement, view: DialogWindow)
 /** Composes positioning planes while letting the browser resolve affine CSS and SVG shapes. */
 export function createDialogAncestorClipReader(
   view: DialogWindow,
-  readPlane: ReturnType<typeof createDialogClipPlaneReader>
+  readPlane: ReturnType<typeof createDialogClipPlaneReader>,
+  dialog: HTMLDialogElement
 ) {
-  const readSVGClip = createDialogSVGClipReader(view);
+  const readSVGClip = createDialogSVGClipReader(view, dialog);
   let readShape: ReturnType<typeof createDialogClipShapeReader> | undefined;
   const outlines = new WeakMap<HTMLElement, {
     key: string;
@@ -129,7 +130,7 @@ export function createDialogAncestorClipReader(
         return dialogCSSClipLayer(clip, extent, extent, affine);
       }
 
-      const geometry = resource && readSVGClip(resource, border, project, Boolean(affine));
+      const geometry = resource && readSVGClip(resource, clip.url, border, project, Boolean(affine));
       if (geometry) return geometry;
 
       // An opaque URL can be delegated to an affine SVG element in the browser.

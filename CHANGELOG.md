@@ -9,7 +9,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
-- Apply live geometry from reused SVG circles, ellipses and rounded rectangles to local Drawer and Modal clips.
+- Update local Drawer and Modal clips when reused SVG shapes change, including
+  ellipses and rectangles rotated by 45° and corners styled with CSS variables.
 - Scroll tall Modal panels inside their local container and keep keyboard focus visible.
 - Clip a local Modal's panel and mask at their ancestors and limit backdrop dismissal to the visible mask.
 - Keep the native Modal panel and backdrop aligned with transformed local containers.

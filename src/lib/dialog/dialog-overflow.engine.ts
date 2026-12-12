@@ -53,10 +53,13 @@ export function dialogClipBounds(points: readonly PopupPlanePoint[]): DialogClip
 }
 
 /** Refines curved segments and retains separate contours at discontinuous move commands. */
-export function sampleDialogClipContours(readAt: (progress: number) => PopupPlanePoint, end = 1) {
+export function sampleDialogClipContours(
+  readAt: (progress: number) => PopupPlanePoint,
+  end = 1,
+  curveTolerance = 0.15
+) {
   const sampleIntervals = 16;
   const maxRefinements = 10;
-  const curveTolerance = 0.15;
   const first = readAt(0);
   let contour = [first];
   const contours = [contour];

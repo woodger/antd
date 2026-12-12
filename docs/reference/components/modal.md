@@ -134,7 +134,8 @@ backdrop carries the default mask when the dialog follows the viewport.
 Both mask surfaces keep the same fade as the host changes. Editing a clip
 or scrolling a parent preserves the dialog and its editor. The native focus
 barrier remains active until close. A reused SVG ellipse follows CSS changes
-to its center and radii under perspective.
+to its center and radii under perspective, including at a 45° rotation.
+The [same measurement limits as Drawer](drawer.md) apply to compound clips.
 [React measurements](../../../tests/reference/ant-design-modal-ancestor-clip-reference.json) ·
 [Chromium](../../../tests/browser/modal/modal-ancestor-clip.spec.ts)
 

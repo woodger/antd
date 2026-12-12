@@ -190,7 +190,7 @@ function createLocalLayoutReader(dialog: HTMLDialogElement, view: ModalWindow) {
   const document = dialog.ownerDocument;
   const readClipPlane = createDialogClipPlaneReader(document);
   const readOverflow = createDialogOverflowReader(view, readClipPlane);
-  const readAncestorClips = createDialogAncestorClipReader(view, readClipPlane);
+  const readAncestorClips = createDialogAncestorClipReader(view, readClipPlane, dialog);
   const viewport = document.createElement('div');
   viewport.inert = true;
   viewport.style.cssText = `

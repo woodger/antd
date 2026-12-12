@@ -129,7 +129,7 @@ function createDrawerLayoutProbe(
   const document = dialog.ownerDocument;
   const readClipPlane = createDialogClipPlaneReader(document);
   const readOverflow = createDialogOverflowReader(view, readClipPlane);
-  const readAncestorClips = createDialogAncestorClipReader(view, readClipPlane);
+  const readAncestorClips = createDialogAncestorClipReader(view, readClipPlane, dialog);
   const fixedMarker = document.createElement('i');
   fixedMarker.inert = true;
   fixedMarker.style.cssText = 'all:initial!important;position:fixed!important;'

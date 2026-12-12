@@ -321,6 +321,41 @@ export const drawerAncestorClipCases: readonly DrawerAncestorClipCase[] = [
     points: [[426, 183], [430, 175], [460, 232], [480, 238], [535, 245], [580, 301], [595, 190]]
   },
   {
+    name: 'ancestor-svg-instance-rect-stylesheet',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: '<style>#drawer-portal-shape { rx: calc(var(--corner) * 1.2); '
+      + 'ry: min(var(--vertical), .25px) }</style>' + instanceRectDefinition('translate(0 0)'),
+    instanceUpdate: { '--vertical': '.03px' },
+    size: 238,
+    points: [[426, 183], [430, 175], [460, 232], [480, 238], [535, 245], [580, 301], [595, 190]]
+  },
+  {
+    name: 'ancestor-svg-instance-rect-diagonal',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: instanceRectDefinition('rotate(45 .50 .42)', '', 'rx:calc(var(--corner) / 2)'),
+    instanceUpdate: { '--rect-x': '.25px', '--rect-width': '.21px', '--corner': '.12px' },
+    size: 238,
+    points: [[370, 240], [315, 214], [420, 243], [480, 238], [535, 245], [550, 310], [615, 265]]
+  },
+  {
+    name: 'ancestor-svg-instance-ellipse-diagonal',
+    mode: 'inline',
+    outer: perspectiveWorld,
+    frame: svgPerspectiveFrame,
+    host: tiltedHost,
+    svgClip: roundClipInstance('drawer-portal', 'ellipse', 'rotate(45 .5 .5)',
+      '--clip-x:.52px;--clip-y:.47px;--clip-rx:.29px;--clip-ry:.11px'),
+    instanceUpdate: { '--clip-x': '.39px', '--clip-y': '.56px', '--clip-rx': '.14px', '--clip-ry': '.22px' },
+    size: 238,
+    points: [[378, 237], [319, 240], [436, 254], [515, 272], [554, 257], [618, 238], [549, 292]]
+  },
+  {
     name: 'ancestor-svg-instance-rect-rotated',
     mode: 'inline',
     outer: perspectiveWorld,
