@@ -1278,11 +1278,7 @@
     }
     publishMode(next, date);
   }
-  function selectPanelMode(
-    next: DatePickerMode,
-    date: DateType,
-    event: PanelSnapshot
-  ) {
+  function selectPanelMode(next: DatePickerMode, date: DateType, event: PanelSnapshot) {
     // PickerPanel.triggerModeChange(viewDate) sets the view again before the mode event.
     setDatePanel(date, 'panel', event);
     publishMode(next, picker === 'date' && providedMode === undefined ? panel : date);

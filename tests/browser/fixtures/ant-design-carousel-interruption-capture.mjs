@@ -59,7 +59,10 @@ async function capture(browser, scripts, grouped) {
     const next = page.locator('.slick-next');
 
     if (grouped) {
-      await next.evaluate(button => { button.click(); button.click(); });
+      await next.evaluate(button => {
+        button.click();
+        button.click();
+      });
     }
     else {
       await next.evaluate(button => button.click());

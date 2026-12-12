@@ -25,7 +25,10 @@
     {
       tag: 'a', width: carouselItemWidths[0], class: 'authored-link', style, children: 'Slide link',
       attributes: { 'data-authored-item': 'link', href: '#native-slide-link', tabindex: 2,
-        onclick(event) { event.preventDefault(); events.push('link'); } }
+        onclick(event) {
+          event.preventDefault();
+          events.push('link');
+        } }
     },
     {
       tag: 'input', width: carouselItemWidths[1], class: 'authored-field', style,

@@ -1420,10 +1420,7 @@
       });
     }
   }
-  function blurInput(
-    index: number,
-    event: PickerEditorEvent<FocusEvent>
-  ) {
+  function blurInput(index: number, event: PickerEditorEvent<FocusEvent>) {
     if (editorBecameInactive(index, event.relatedTarget)) restoreInvalidEditorText(index);
 
     if (time) {
@@ -2108,10 +2105,7 @@
       onkeydown: event => keyboard(event, index)
     };
   }
-  function keyboard(
-    event: PickerEditorEvent<KeyboardEvent>,
-    index: number
-  ) {
+  function keyboard(event: PickerEditorEvent<KeyboardEvent>, index: number) {
     const shared = (_event: KeyboardEvent, maskKey?: PickerMaskSharedKey) => {
       return time ? clockEditorKey(time, event, index, maskKey)
         : calendarEditorKey(event, index, maskKey);

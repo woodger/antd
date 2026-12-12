@@ -62,7 +62,10 @@
     model = next;
   }
   function onSearch(next: string) { events.push(['search', next]); }
-  function onOpenChange(next: boolean) { events.push(['open', next]); open = next; }
+  function onOpenChange(next: boolean) {
+    events.push(['open', next]);
+    open = next;
+  }
   const onFocus = (event: FocusEvent) => events.push(['focus', project(event)]);
   function onBlur(event: FocusEvent) {
     const node = (target: EventTarget | null | undefined) => target instanceof Element
@@ -92,12 +95,21 @@
   };
   function connectComposite(context: SelectInputContext<HTMLTextAreaElement>, editor: HTMLTextAreaElement) {
     const handle = { nativeElement: compositeWrapper!, inputElement: editor,
-      focus(...args: [options?: FocusOptions]) { methods.push(['focus', args.map(value)]); editor.focus(...args); },
-      blur(...args: []) { methods.push(['blur', args.map(value)]); editor.blur(...args); } };
+      focus(...args: [options?: FocusOptions]) {
+        methods.push(['focus', args.map(value)]);
+        editor.focus(...args);
+      },
+      blur(...args: []) {
+        methods.push(['blur', args.map(value)]);
+        editor.blur(...args);
+      } };
     const release = context.register(handle);
     inspectRef('composite-register-return', editor, context);
     lifecycle.push({ event: 'composite-attach', tag: compositeWrapper?.tagName, editor: editor.tagName });
-    return () => { lifecycle.push({ event: 'composite-detach' }); release(); };
+    return () => {
+      lifecycle.push({ event: 'composite-detach' });
+      release();
+    };
   }
   let components: SelectComponents<HTMLInputElement, HTMLTextAreaElement> = $derived(
     slot === 'root-string' ? { root: 'input' }

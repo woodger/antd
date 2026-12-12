@@ -39,13 +39,27 @@
   /** Changes the provider or the override while preserving the field instance. */
   function update(command: ProviderSearchCommand) {
     switch (command) {
-      case 'ascending': order = 1; break;
-      case 'local': local = 'filter'; break;
-      case 'inherit': local = 'inherit'; break;
-      case 'no-filter': local = 'off'; break;
-      case 'empty-query': searchValue = ''; break;
-      case 'gold-query': searchValue = 'gold'; break;
-      case 'release': searchValue = undefined; break;
+      case 'ascending':
+        order = 1;
+        break;
+      case 'local':
+        local = 'filter';
+        break;
+      case 'inherit':
+        local = 'inherit';
+        break;
+      case 'no-filter':
+        local = 'off';
+        break;
+      case 'empty-query':
+        searchValue = '';
+        break;
+      case 'gold-query':
+        searchValue = 'gold';
+        break;
+      case 'release':
+        searchValue = undefined;
+        break;
     }
   }
 

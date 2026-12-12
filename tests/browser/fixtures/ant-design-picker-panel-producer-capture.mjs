@@ -63,7 +63,10 @@ async function mount(page, profile) {
       return h(React.Fragment, null,
         h('button', { id: 'panel-producer-open', onClick: () => setOpen(true) }, 'Open'),
         h('button', { id: 'panel-producer-close', onClick: () => setOpen(false) }, 'Close'),
-        h('button', { id: 'panel-producer-update', onClick: () => { revision = 1; setVersion(1); } }, 'Update'),
+        h('button', { id: 'panel-producer-update', onClick: () => {
+          revision = 1;
+          setVersion(1);
+        } }, 'Update'),
         h('button', { id: 'panel-producer-read', onClick: () => {
           document.querySelector('#panel-producer-log').textContent = JSON.stringify([...new Set(calls.splice(0))]);
         } }, 'Read'),

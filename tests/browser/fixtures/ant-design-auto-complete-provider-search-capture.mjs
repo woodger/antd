@@ -71,13 +71,27 @@ async function mount(page, scripts, profile) {
     /** Applies an owner update independently of the field's event handlers. */
     function update(command) {
       switch (command) {
-        case 'ascending': order = 1; break;
-        case 'local': local = 'filter'; break;
-        case 'inherit': local = 'inherit'; break;
-        case 'no-filter': local = 'off'; break;
-        case 'empty-query': searchValue = ''; break;
-        case 'gold-query': searchValue = 'gold'; break;
-        case 'release': searchValue = undefined; break;
+        case 'ascending':
+          order = 1;
+          break;
+        case 'local':
+          local = 'filter';
+          break;
+        case 'inherit':
+          local = 'inherit';
+          break;
+        case 'no-filter':
+          local = 'off';
+          break;
+        case 'empty-query':
+          searchValue = '';
+          break;
+        case 'gold-query':
+          searchValue = 'gold';
+          break;
+        case 'release':
+          searchValue = undefined;
+          break;
       }
       render();
     }

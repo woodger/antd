@@ -31,16 +31,26 @@ async function interact(page: Page, action: string) {
   const [kind, argument] = action.split(':', 2);
   const input = page.getByLabel('Owner editor', { exact: true });
   switch (kind) {
-    case 'focus': await input.focus(); break;
-    case 'fill': await input.fill(argument); break;
-    case 'press': await input.press(argument); break;
+    case 'focus':
+      await input.focus();
+      break;
+    case 'fill':
+      await input.fill(argument);
+      break;
+    case 'press':
+      await input.press(argument);
+      break;
     case 'compose':
       await input.dispatchEvent('compositionstart');
       await input.fill(argument);
       await input.dispatchEvent('compositionend');
       break;
-    case 'clear': await page.locator('#input-owner-fixture .ant-input-clear-icon').click(); break;
-    case 'search': await page.getByRole('button', { name: 'Find', exact: true }).click(); break;
+    case 'clear':
+      await page.locator('#input-owner-fixture .ant-input-clear-icon').click();
+      break;
+    case 'search':
+      await page.getByRole('button', { name: 'Find', exact: true }).click();
+      break;
   }
 }
 

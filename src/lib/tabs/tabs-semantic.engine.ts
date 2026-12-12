@@ -23,10 +23,7 @@ function joinClasses(inherited?: string, local?: string) {
 }
 
 /** Uses the source whole-slot replacement for CSS objects and the existing CSS text cascade. */
-function popupStyle(
-  inherited: TabsSlots<CSSStyle>['popup'],
-  local: TabsSlots<CSSStyle>['popup']
-) {
+function popupStyle(inherited: TabsSlots<CSSStyle>['popup'], local: TabsSlots<CSSStyle>['popup']) {
   if (local && typeof local !== 'string' && Object.hasOwn(local, 'root')) {
     const root = local.root;
     if (typeof root !== 'string') return root;

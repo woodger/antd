@@ -30,7 +30,10 @@ export async function actSelectVirtual(page: Page, action: SelectVirtualAction) 
   else if (action.type === 'key') await editor.press(action.key);
   else if (action.type === 'hover') await popup.locator('.ant-select-item-option-content')
     .filter({ hasText: new RegExp(`^${action.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }).hover();
-  else if (action.type === 'wheel') { await holder.hover(); await page.mouse.wheel(0, action.delta); }
+  else if (action.type === 'wheel') {
+    await holder.hover();
+    await page.mouse.wheel(0, action.delta);
+  }
   else if (action.type === 'scroll') await holder.evaluate((node, top) => { node.scrollTop = top; }, action.top);
   else if (action.type === 'drag') {
     const thumb = popup.locator('[class$="-scrollbar-thumb"]').first();
@@ -43,7 +46,8 @@ export async function actSelectVirtual(page: Page, action: SelectVirtualAction) 
     await page.mouse.move(x, action.to === 'end' ? track.y + track.height - bounds.height / 2
       : track.y + track.height / 2, { steps: 6 });
     await page.mouse.up();
-  } else if (action.type === 'wait') await page.waitForTimeout(action.time);
+  }
+  else if (action.type === 'wait') await page.waitForTimeout(action.time);
   else await page.evaluate(action => {
     document.querySelector('[data-select-virtual-command]')!
       .dispatchEvent(new CustomEvent('virtualupdate', { detail: action }));

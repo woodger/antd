@@ -738,11 +738,7 @@
     else portal.notifyOwner(publish, true);
   }
 
-  function request(
-    next: boolean,
-    delay = 0,
-    source: DropdownOpenChangeInfo['source'] = 'trigger'
-  ) {
+  function request(next: boolean, delay = 0, source: DropdownOpenChangeInfo['source'] = 'trigger') {
     cancelPending();
     const requestAnchor = anchor;
     // The action remains queued if the owner replaces its options before the timer fires.

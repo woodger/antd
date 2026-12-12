@@ -21,7 +21,8 @@ export async function actSelectData(page: Page, action: SelectDataAction) {
   else if (action.type === 'fill') await editor.fill(action.text);
   else if (action.type === 'caret') await editor.evaluate((node, action) => {
     const input = node as HTMLInputElement | HTMLTextAreaElement;
-    input.focus(); input.setSelectionRange(action.start, action.end);
+    input.focus();
+    input.setSelectionRange(action.start, action.end);
   }, action);
   else if (action.type === 'key') await editor.press(action.key);
   else if (action.type === 'clear') await owner.locator('.ant-select-clear').click();
@@ -33,7 +34,8 @@ export async function actSelectData(page: Page, action: SelectDataAction) {
     await row.scrollIntoViewIfNeeded();
     await drainSelectData(page);
     if (action.type === 'choose') await row.click(); else await row.hover();
-  } else await page.evaluate(action => {
+  }
+  else await page.evaluate(action => {
     document.querySelector('[data-select-data-command]')!
       .dispatchEvent(new CustomEvent('dataupdate', { detail: action }));
   }, action);

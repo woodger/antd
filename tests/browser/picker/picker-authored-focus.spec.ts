@@ -41,9 +41,15 @@ async function perform(page: Page, [action, name]: string[]) {
 
   const target = page.locator('#probe-' + name);
   switch (action) {
-    case 'focus': await target.focus(); break;
-    case 'tap': await target.tap(); break;
-    case 'remove': await target.dispatchEvent('click'); break;
+    case 'focus':
+      await target.focus();
+      break;
+    case 'tap':
+      await target.tap();
+      break;
+    case 'remove':
+      await target.dispatchEvent('click');
+      break;
     default: {
       const inner = name.endsWith('-button') || name.endsWith('-tab') ? target.locator('span') : target;
       await inner.click();

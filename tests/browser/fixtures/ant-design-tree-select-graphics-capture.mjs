@@ -116,8 +116,15 @@ async function mount(page, scripts, profile) {
       }, field)));
     }
 
-    document.getElementById('update').onclick = () => { updated = true; render(); };
-    document.getElementById('resolve').onclick = () => { loaded = true; render(); request.resolve(); };
+    document.getElementById('update').onclick = () => {
+      updated = true;
+      render();
+    };
+    document.getElementById('resolve').onclick = () => {
+      loaded = true;
+      render();
+      request.resolve();
+    };
     render();
     return antd.version;
   }, profile);

@@ -3,19 +3,30 @@ export function readDatePickerPresets() {
   const prefix = raw.sample.prefixCls ?? 'ant-picker', refs = raw.current.readRefs();
   const owner = document.querySelector('[data-picker-presets-owner]'), root = refs.root;
   const popups = [...document.querySelectorAll('.' + prefix + '-dropdown')];
-  const ancestors = [...new Set(popups.flatMap(popup => { const result = []; let node = popup.parentElement;
-    while (node && node !== document.body && node !== document.documentElement) { result.push(node); node = node.parentElement; } return result; }))];
+  const ancestors = [...new Set(popups.flatMap(popup => {
+    const result = [];
+    let node = popup.parentElement;
+    while (node && node !== document.body && node !== document.documentElement) {
+      result.push(node);
+      node = node.parentElement;
+    }
+    return result;
+  }))];
   const newPortalAncestors = new Set(ancestors.filter(node => raw.preMountElements && !raw.preMountElements.has(node)));
   raw.pickerProbe ??= { ids: new WeakMap(), next: 0, retained: new Map(), owned: new Map(), ownershipEvidence: new Map(), initial: {} };
   const probe = raw.pickerProbe;
   const identity = node => {
     if (!node) return null;
-    if (!probe.ids.has(node)) { const id = ++probe.next; probe.ids.set(node, id); probe.retained.set(id, node);
+    if (!probe.ids.has(node)) {
+      const id = ++probe.next;
+      probe.ids.set(node, id);
+      probe.retained.set(id, node);
       const withinOwner = Boolean(owner?.contains(node)), withinPopup = popups.some(popup => popup === node || popup.contains(node));
       probe.owned.set(id, withinOwner || withinPopup || newPortalAncestors.has(node));
       probe.ownershipEvidence.set(id, { withinAuthoredOwner: withinOwner, withinPopup, popupAncestor: ancestors.includes(node),
         presentBeforeSourceMount: raw.preMountElements ? raw.preMountElements.has(node) : null,
-        postMountSourcePopupAncestor: newPortalAncestors.has(node) }); }
+        postMountSourcePopupAncestor: newPortalAncestors.has(node) });
+    }
     return probe.ids.get(node);
   };
   const describe = (node, deep = true) => {

@@ -33,7 +33,8 @@ export async function actSelectSurface(page: Page, action: SelectSurfaceAction) 
     await row.scrollIntoViewIfNeeded();
     await drainSelectSurface(page);
     await row.click();
-  } else await page.evaluate(action => document.querySelector('[data-surface-command]')!
+  }
+  else await page.evaluate(action => document.querySelector('[data-surface-command]')!
     .dispatchEvent(new CustomEvent('surfaceupdate', { detail: action })), action);
   await page.mouse.move(0, 0);
 }

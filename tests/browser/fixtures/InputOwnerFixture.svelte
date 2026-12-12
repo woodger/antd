@@ -34,10 +34,18 @@
 
     const next = { ...owner, revision: 1 };
     switch (scenario.update) {
-      case 'text': next.value = 'owner-text'; break;
-      case 'remove': next.mounted = false; break;
-      case 'drop': next.notify = false; break;
-      case 'loading': next.loading = true; break;
+      case 'text':
+        next.value = 'owner-text';
+        break;
+      case 'remove':
+        next.mounted = false;
+        break;
+      case 'drop':
+        next.notify = false;
+        break;
+      case 'loading':
+        next.loading = true;
+        break;
     }
     flushSync(() => { owner = next; });
   }

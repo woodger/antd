@@ -60,12 +60,18 @@ async function mount(page, scripts, profile) {
       const checkable = h(Tag.CheckableTag, {
         id: 'tag-rich-checkable', checked,
         icon: profile.contextClose ? 0 : ['!', [part('i', 'check-icon', 'star'), 0]],
-        onChange: next => { setChecked(next); record(['checked', next]); }
+        onChange: next => {
+          setChecked(next);
+          record(['checked', next]);
+        }
       }, ['Task ', [part('strong', 'check-label', changed ? 'saved' : 'watch'), false, 0]]);
       const group = h(Tag.CheckableTagGroup, {
         id: 'tag-rich-group', multiple: true, value: groupValue,
         options: changed ? [number, queue] : [queue, number],
-        onChange: next => { setGroupValue(next); record(['group', next]); }
+        onChange: next => {
+          setGroupValue(next);
+          record(['group', next]);
+        }
       });
       const edges = h('div', null,
         h(Tag, { 'data-tag-edge': 'zero', classNames, icon: 0 }, 0),

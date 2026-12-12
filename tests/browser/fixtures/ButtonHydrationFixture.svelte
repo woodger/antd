@@ -6,9 +6,7 @@
   let activations = $state<{ tag: string; matchesRef: boolean; }[]>([]);
 
   /** Records native activation and verifies its source from bind:nativeElement. */
-  function activate(event: MouseEvent & {
-    currentTarget: HTMLButtonElement | HTMLAnchorElement;
-  }) {
+  function activate(event: MouseEvent & { currentTarget: HTMLButtonElement | HTMLAnchorElement; }) {
     event.preventDefault();
     const target = event.currentTarget;
     activations.push({ tag: target.localName, matchesRef: target === nativeElement });

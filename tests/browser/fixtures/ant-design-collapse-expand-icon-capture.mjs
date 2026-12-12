@@ -109,7 +109,10 @@ async function mount(page, scripts) {
         h(antd.ConfigProvider, { theme, direction: 'rtl', collapse: { expandIcon: inherited } },
           h(antd.Collapse, { prefixCls: prefix, items, activeKey: keys,
             expandIcon: mode === 'context' ? undefined : expandIcon,
-            onChange(next) { setKeys(next); record(`change:${next.join(',')}`); } })),
+            onChange(next) {
+              setKeys(next);
+              record(`change:${next.join(',')}`);
+            } })),
         h('output', null, JSON.stringify(events)));
     }
 

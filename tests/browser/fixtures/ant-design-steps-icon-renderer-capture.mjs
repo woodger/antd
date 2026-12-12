@@ -69,7 +69,10 @@ async function mount(page) {
         h(antd.ConfigProvider, { theme, direction: 'rtl', steps: provider }, h(antd.Steps, {
           rootClassName: 'comparison-steps', prefixCls: prefix, items, current, initial: 10,
           responsive: false, maxCount: collapsed ? 3 : undefined, type: inline ? 'inline' : 'default',
-          percent: 60, iconRender, onChange: value => { setCurrent(value); record('change', value); },
+          percent: 60, iconRender, onChange: value => {
+            setCurrent(value);
+            record('change', value);
+          },
           classNames: { itemIcon: 'local-icon' }, styles: { itemIcon: { outlineOffset: 3 } }
         })));
     }

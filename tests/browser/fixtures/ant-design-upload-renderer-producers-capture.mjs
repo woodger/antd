@@ -55,7 +55,10 @@ async function mount(page) {
           },
           onDownload: file => record('download:' + file.uid),
           onPreview: file => record('preview:' + file.uid + ':' + file.response?.caption),
-          onRemove: file => { record('remove:' + file.uid); return false; }
+          onRemove: file => {
+            record('remove:' + file.uid);
+            return false;
+          }
         }, h('button', { type: 'button' }, 'Choose file')))));
     }
 

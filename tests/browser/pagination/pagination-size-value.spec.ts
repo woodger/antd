@@ -26,9 +26,15 @@ async function open(page: Page, profile: PaginationSizeValueCase) {
 /** Operates on the native control so focus and popup requests are included. */
 async function act(page: Page, step: string, profile: PaginationSizeValueCase) {
   switch (step) {
-    case 'open': await editor(page).click(); break;
-    case 'search': await editor(page).fill(profile.search ?? ''); break;
-    case 'choose': await page.getByRole('option', { name: profile.choose, exact: true }).click(); break;
+    case 'open':
+      await editor(page).click();
+      break;
+    case 'search':
+      await editor(page).fill(profile.search ?? '');
+      break;
+    case 'choose':
+      await page.getByRole('option', { name: profile.choose, exact: true }).click();
+      break;
     case 'clear': {
       const control = page.locator('.probe-pager .ant-select');
       await control.hover();
@@ -88,9 +94,7 @@ function sizeNotifications(events: SourceFrame['events']) {
 }
 
 /** Compares the numeric pager contract even when the Source callback returns NaN. */
-function expectedFrame(
-  frame: SourceFrame, initial: SourceFrame, profile: PaginationSizeValueCase
-) {
+function expectedFrame(frame: SourceFrame, initial: SourceFrame, profile: PaginationSizeValueCase) {
   const label = frame.label === 'Page Size' ? 'Items per page' : frame.label;
   if (frame.step === 'clear' || frame.step === 'choose' && profile.local === 'mapped-invalid') {
     return {

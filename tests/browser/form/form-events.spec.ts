@@ -24,11 +24,7 @@ async function apply(page: Page, id: string) {
   await page.locator('#' + id).dispatchEvent('click');
 }
 
-async function checkStage(
-  page: Page,
-  stage: Stage,
-  expected: Trace = observation.stages[stage]
-) {
+async function checkStage(page: Page, stage: Stage, expected: Trace = observation.stages[stage]) {
   await expect.poll(async () => withoutAllFields(await readTrace(page)), { message: stage })
     .toEqual(expected);
   await apply(page, 'clear-form-events');

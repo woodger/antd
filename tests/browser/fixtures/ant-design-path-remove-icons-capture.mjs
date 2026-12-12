@@ -23,7 +23,10 @@ function installFixture() {
     { value: 'locked', label: 'Locked', disabled: true }
   ];
   globalThis.readReports = () => ({ calls: [...calls].sort(), events: [...events] });
-  globalThis.resetReports = () => { calls.clear(); events.length = 0; };
+  globalThis.resetReports = () => {
+    calls.clear();
+    events.length = 0;
+  };
 
   /** Records argument shape independently of React's render count. */
   function producer(owner, result) {

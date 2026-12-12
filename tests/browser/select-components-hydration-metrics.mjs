@@ -16,7 +16,10 @@ export function readSelectComponentsHydration() {
   const identity = node => {
     if (!node) return null;
     let id = state.nodeIds.get(node);
-    if (!id) { id = ++state.lastNodeId; state.nodeIds.set(node, id); }
+    if (!id) {
+      id = ++state.lastNodeId;
+      state.nodeIds.set(node, id);
+    }
     return id;
   };
   const node = element => element ? {
@@ -27,7 +30,10 @@ export function readSelectComponentsHydration() {
     textContent: element.textContent,
     selection: 'selectionStart' in element ? [element.selectionStart, element.selectionEnd, element.selectionDirection] : null,
     focused: document.activeElement === element,
-    box: (() => { const rect = element.getBoundingClientRect(); return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }; })()
+    box: (() => {
+      const rect = element.getBoundingClientRect();
+      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+    })()
   } : null;
   return {
     root: node(root), editor: node(field),

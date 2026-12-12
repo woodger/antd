@@ -275,7 +275,10 @@ async function mount(page, scripts, profile) {
       }
 
       return h(antd.ConfigProvider, { theme: { token: { motion: false } } },
-        h('form', { onSubmit: event => { event.preventDefault(); events.push(['submit']); } },
+        h('form', { onSubmit: event => {
+          event.preventDefault();
+          events.push(['submit']);
+        } },
           mounted && h(Picker, {
             id, value, defaultValue: value === undefined ? defaultValue : undefined,
             format: editorFormat, multiple: profile.multiple, preserveInvalidOnBlur: profile.preserve,
@@ -332,12 +335,24 @@ async function recordFrame(page, profile, step) {
   const editor = page.locator(profile.multiple ? '.ant-picker-multiple-input' : `#probe-${field}`);
   switch (action) {
     case 'initial': break;
-    case 'focus': await editor.focus(); break;
-    case 'click': await editor.click(); break;
-    case 'fill': await editor.fill(value); break;
-    case 'key': await editor.press(value); break;
-    case 'outside': await page.locator('#probe-outside').click(); break;
-    case 'holder': await page.locator('.ant-picker-multiple').click(); break;
+    case 'focus':
+      await editor.focus();
+      break;
+    case 'click':
+      await editor.click();
+      break;
+    case 'fill':
+      await editor.fill(value);
+      break;
+    case 'key':
+      await editor.press(value);
+      break;
+    case 'outside':
+      await page.locator('#probe-outside').click();
+      break;
+    case 'holder':
+      await page.locator('.ant-picker-multiple').click();
+      break;
     default: throw new Error(`Unexpected keyboard action ${action}`);
   }
   const frame = await page.evaluate(async validation => {

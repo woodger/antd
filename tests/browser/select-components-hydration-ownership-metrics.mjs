@@ -7,9 +7,14 @@ export function initializeHydrationOwnershipProbe(config) {
   for (const key of config.scenario.environment.owners) {
     let target, host = null;
     if (config.scenario.environment.kind === 'document') {
-      target = document.createElement('div'); target.setAttribute('data-ownership-container', key); document.body.append(target);
-    } else {
-      host = document.createElement('div'); host.setAttribute('data-ownership-host', key); document.body.append(host);
+      target = document.createElement('div');
+      target.setAttribute('data-ownership-container', key);
+      document.body.append(target);
+    }
+    else {
+      host = document.createElement('div');
+      host.setAttribute('data-ownership-host', key);
+      document.body.append(host);
       target = host.attachShadow({ mode: config.scenario.environment.kind === 'shadow-open' ? 'open' : 'closed' });
     }
     target.innerHTML = config.htmlByOwner[key];
@@ -26,7 +31,8 @@ export function describeOwnershipNode(node) {
   const identity = value => {
     if (!value) return null;
     if (!probe.identities.has(value)) {
-      const id = ++probe.nextIdentity; probe.identities.set(value, id);
+      const id = ++probe.nextIdentity;
+      probe.identities.set(value, id);
       probe.retained.set(id, { node: value, ownerKey: value.closest?.('[data-ownership-owner]')?.getAttribute('data-ownership-owner') ?? null });
     }
     return probe.identities.get(value);

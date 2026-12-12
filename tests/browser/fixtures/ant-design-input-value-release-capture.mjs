@@ -60,11 +60,21 @@ async function mount(page, scripts, scenario) {
       /** Replaces owner props or uses the public ref without focusing the command button. */
       function command(event) {
         switch (event.currentTarget.value) {
-          case 'control': setValue('New\nowner'); break;
-          case 'release': setValue(undefined); break;
-          case 'resize': setWidth(220); break;
-          case 'focus': editor.current.focus({ cursor: 'all' }); break;
-          case 'blur': editor.current.blur(); break;
+          case 'control':
+            setValue('New\nowner');
+            break;
+          case 'release':
+            setValue(undefined);
+            break;
+          case 'resize':
+            setWidth(220);
+            break;
+          case 'focus':
+            editor.current.focus({ cursor: 'all' });
+            break;
+          case 'blur':
+            editor.current.blur();
+            break;
           default: throw new Error('Unknown Input action ' + event.currentTarget.value);
         }
       }

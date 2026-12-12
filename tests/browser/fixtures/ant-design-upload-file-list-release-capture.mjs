@@ -69,11 +69,21 @@ async function mount(page, scripts, scenario) {
       function command(event) {
         const [action, name] = event.currentTarget.value.split(':', 2);
         switch (action) {
-          case 'control': setFiles(ownerList); break;
-          case 'release': setFiles(undefined); break;
-          case 'abort': upload.current.upload.abort(); break;
-          case 'progress': requests.get(name).onProgress({ percent: 35 }); break;
-          case 'success': requests.get(name).onSuccess({ ok: true }); break;
+          case 'control':
+            setFiles(ownerList);
+            break;
+          case 'release':
+            setFiles(undefined);
+            break;
+          case 'abort':
+            upload.current.upload.abort();
+            break;
+          case 'progress':
+            requests.get(name).onProgress({ percent: 35 });
+            break;
+          case 'success':
+            requests.get(name).onSuccess({ ok: true });
+            break;
           default: throw new Error('Unknown upload release command ' + action);
         }
       }

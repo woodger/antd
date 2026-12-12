@@ -33,11 +33,21 @@
   /** Applies owner actions or focuses the existing editor via the component's public ref. */
   function command(event: MouseEvent & { currentTarget: HTMLButtonElement; }) {
     switch (event.currentTarget.value) {
-      case 'control': value = 'New\nowner'; break;
-      case 'release': value = undefined; break;
-      case 'resize': width = 220; break;
-      case 'focus': editor?.focus({ cursor: 'all' }); break;
-      case 'blur': editor?.blur(); break;
+      case 'control':
+        value = 'New\nowner';
+        break;
+      case 'release':
+        value = undefined;
+        break;
+      case 'resize':
+        width = 220;
+        break;
+      case 'focus':
+        editor?.focus({ cursor: 'all' });
+        break;
+      case 'blur':
+        editor?.blur();
+        break;
       default: throw new Error('Unknown Input action ' + event.currentTarget.value);
     }
   }

@@ -25,8 +25,12 @@ async function open(page: Page, profile: PickerPanelValueProfile) {
 /** Runs an action against a visible editor, panel control, or picker owner. */
 async function act(page: Page, [action, target]: (string | number)[]) {
   switch (action) {
-    case 'click': await page.locator('#probe-' + target).click(); break;
-    case 'focus': await page.locator('#probe-' + target).focus(); break;
+    case 'click':
+      await page.locator('#probe-' + target).click();
+      break;
+    case 'focus':
+      await page.locator('#probe-' + target).focus();
+      break;
     case 'next': {
       const custom = page.locator('[data-cursor]:visible');
       if (await custom.count()) {

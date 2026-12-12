@@ -17,15 +17,39 @@ it.each(uploadRendererListTypes)('builds the source Upload row before running it
   const files = createUploadRendererFiles();
   const props: UploadProps<Response> = {
     fileList: files, listType, disabled: true,
-    iconRender: { render: (file, kind) => { calls.push([file.uid, 'icon', kind]); return 0; } },
+    iconRender: { render: (file, kind) => {
+      calls.push([file.uid, 'icon', kind]);
+      return 0;
+    } },
     showUploadList: {
-      showRemoveIcon: file => { calls.push([file.uid, 'showRemove']); return true; },
-      removeIcon: { render: file => { calls.push([file.uid, 'remove']); return 0; } },
-      showDownloadIcon: file => { calls.push([file.uid, 'showDownload']); return true; },
-      downloadIcon: { render: file => { calls.push([file.uid, 'download']); return false; } },
-      extra: { render: file => { calls.push([file.uid, 'extra']); return []; } },
-      showPreviewIcon: file => { calls.push([file.uid, 'showPreview']); return true; },
-      previewIcon: { render: file => { calls.push([file.uid, 'preview']); return 0; } }
+      showRemoveIcon: file => {
+        calls.push([file.uid, 'showRemove']);
+        return true;
+      },
+      removeIcon: { render: file => {
+        calls.push([file.uid, 'remove']);
+        return 0;
+      } },
+      showDownloadIcon: file => {
+        calls.push([file.uid, 'showDownload']);
+        return true;
+      },
+      downloadIcon: { render: file => {
+        calls.push([file.uid, 'download']);
+        return false;
+      } },
+      extra: { render: file => {
+        calls.push([file.uid, 'extra']);
+        return [];
+      } },
+      showPreviewIcon: file => {
+        calls.push([file.uid, 'showPreview']);
+        return true;
+      },
+      previewIcon: { render: file => {
+        calls.push([file.uid, 'preview']);
+        return 0;
+      } }
     },
     itemRender: { render(origin, file, list, actions) {
       const original = files.find(item => item.uid === file.uid);

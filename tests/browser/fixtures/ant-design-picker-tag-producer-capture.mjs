@@ -81,7 +81,10 @@ async function captureRemoval(browser, scripts, id) {
           tagRender(info) {
             return [h('button', {
               key: 'remove', type: 'button', 'aria-label': 'Remove selected date', 'data-produced-picker-tag': '',
-              onMouseDown(event) { event.preventDefault(); event.stopPropagation(); }, onClick: info.onClose
+              onMouseDown(event) {
+                event.preventDefault();
+                event.stopPropagation();
+              }, onClick: info.onClose
             }, info.label), [false, 0]];
           },
           onCalendarChange(next, text, info) {

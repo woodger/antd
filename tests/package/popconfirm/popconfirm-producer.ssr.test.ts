@@ -23,8 +23,14 @@ it('keeps the title required and accepts producers for both confirmation section
 for (const sample of reference.server) {
   it(`defers Popconfirm producers in SSR with ${JSON.stringify(sample.options)}`, () => {
     const calls: string[] = [];
-    const title = { render: vi.fn(() => { calls.push('title'); return 'Created title'; }) };
-    const description = { render: vi.fn(() => { calls.push('description'); return 0; }) };
+    const title = { render: vi.fn(() => {
+      calls.push('title');
+      return 'Created title';
+    }) };
+    const description = { render: vi.fn(() => {
+      calls.push('description');
+      return 0;
+    }) };
 
     const { body } = render(Popconfirm, { props: { ...sample.options, title, description,
       children: trigger } });

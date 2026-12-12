@@ -44,14 +44,28 @@ async function open(page: Page, profile: string, native = false) {
 async function act(page: Page, [kind, field, value]: string[]) {
   const editor = page.locator('#probe-' + field);
   switch (kind) {
-    case 'click': await editor.click(); break;
-    case 'focus': await editor.focus(); break;
-    case 'fill': await editor.fill(value); break;
-    case 'key': await page.keyboard.press(value); break;
-    case 'outside': await page.locator('#probe-outside').click(); break;
-    case 'handler': await page.locator('#probe-replace').dispatchEvent('click'); break;
+    case 'click':
+      await editor.click();
+      break;
+    case 'focus':
+      await editor.focus();
+      break;
+    case 'fill':
+      await editor.fill(value);
+      break;
+    case 'key':
+      await page.keyboard.press(value);
+      break;
+    case 'outside':
+      await page.locator('#probe-outside').click();
+      break;
+    case 'handler':
+      await page.locator('#probe-replace').dispatchEvent('click');
+      break;
     case 'mousedown':
-    case 'mouseup': await editor.dispatchEvent(kind, { bubbles: true }); break;
+    case 'mouseup':
+      await editor.dispatchEvent(kind, { bubbles: true });
+      break;
     case 'initial': break;
     default: throw new Error('Unexpected picker keyboard action: ' + kind);
   }

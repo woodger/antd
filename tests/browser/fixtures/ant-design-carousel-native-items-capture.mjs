@@ -33,7 +33,10 @@ async function mount(page) {
         className: `authored-${key}`, style: { width: widths[index], paddingInlineStart: 5 } }));
       const slides = [
         h('a', { ...items[0], href: '#native-slide-link', tabIndex: 2,
-          onClick(event) { event.preventDefault(); record('link'); } }, 'Slide link'),
+          onClick(event) {
+            event.preventDefault();
+            record('link');
+          } }, 'Slide link'),
         h('input', { ...items[1], 'aria-label': 'Slide field', type: 'text', tabIndex: 3,
           defaultValue: changed ? 'New field' : 'Field seed', ref: trackField }),
         h(CustomRoot, { ...items[2], tabIndex: 4, onAction: () => record('custom') }, 'Custom action'),

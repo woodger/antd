@@ -25,7 +25,8 @@ export async function actPopupWidth(page: Page, action: PopupWidthAction) {
       if (target) (node as HTMLElement).dataset.widthActive = target;
     }, action.target);
     await (await field(page, action.target)).click();
-  } else if (action.type === 'outside') await page.locator('[data-width-outside]').click();
+  }
+  else if (action.type === 'outside') await page.locator('[data-width-outside]').click();
   else if (['width', 'anchor', 'open', 'outer'].includes(action.type)) await page.locator('[data-width-command]')
     .evaluate((node, detail) => node.dispatchEvent(new CustomEvent('widthupdate', { detail })), action);
   else if (action.type === 'fill') await (await field(page)).fill(action.text);
@@ -36,7 +37,8 @@ export async function actPopupWidth(page: Page, action: PopupWidthAction) {
   else if (action.type === 'wheel') {
     await page.locator('.ant-select-dropdown:visible').first().hover();
     await page.mouse.wheel(0, action.delta);
-  } else if (action.type === 'expand') await page.locator('.ant-cascader-menu-item-content')
+  }
+  else if (action.type === 'expand') await page.locator('.ant-cascader-menu-item-content')
     .filter({ hasText: /^Parent$/ }).first().click();
   else throw Error(`Unknown popup width action: ${JSON.stringify(action)}`);
   await page.mouse.move(0, 0);

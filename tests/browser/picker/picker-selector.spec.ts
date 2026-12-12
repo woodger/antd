@@ -35,9 +35,15 @@ function control(page: Page, name: string) {
 async function act(page: Page, [action, name]: string[]) {
   switch (action) {
     case 'initial': return;
-    case 'up': await page.mouse.up(); return;
-    case 'replace': await page.locator('#probe-replace').dispatchEvent('click'); return;
-    case 'key': await page.keyboard.press(name); return;
+    case 'up':
+      await page.mouse.up();
+      return;
+    case 'replace':
+      await page.locator('#probe-replace').dispatchEvent('click');
+      return;
+    case 'key':
+      await page.keyboard.press(name);
+      return;
   }
 
   const target = control(page, name);

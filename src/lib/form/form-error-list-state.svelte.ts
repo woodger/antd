@@ -8,9 +8,7 @@ import {
 type ErrorListMessages = NonNullable<FormErrorListProps['errors']>;
 
 /** Clears after 10 ms. Connected fields can expose nonempty messages in the current update. */
-export function useDelayedFormMessages(
-  read: () => ErrorListMessages, deferNonempty: boolean
-) {
+export function useDelayedFormMessages(read: () => ErrorListMessages, deferNonempty: boolean) {
   let retained = $state.raw<ErrorListMessages>(deferNonempty ? untrack(read) : []);
 
   $effect(() => {

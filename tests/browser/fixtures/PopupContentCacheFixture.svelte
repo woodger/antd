@@ -27,15 +27,34 @@
   /** Applies batched owner changes without interacting with the popup. */
   function update(action: string) {
     switch (action) {
-      case 'edit': revise(); break;
-      case 'open': open = true; break;
-      case 'close': open = false; break;
-      case 'close-edit': revise(); open = false; break;
-      case 'replace': replaced = true; break;
-      case 'fresh': fresh = true; break;
-      case 'cached': fresh = false; break;
-      case 'force': forced = true; break;
-      case 'unforce': forced = false; break;
+      case 'edit':
+        revise();
+        break;
+      case 'open':
+        open = true;
+        break;
+      case 'close':
+        open = false;
+        break;
+      case 'close-edit':
+        revise();
+        open = false;
+        break;
+      case 'replace':
+        replaced = true;
+        break;
+      case 'fresh':
+        fresh = true;
+        break;
+      case 'cached':
+        fresh = false;
+        break;
+      case 'force':
+        forced = true;
+        break;
+      case 'unforce':
+        forced = false;
+        break;
     }
   }
 

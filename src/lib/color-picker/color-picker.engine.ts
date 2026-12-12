@@ -105,11 +105,7 @@ export function fillPickerColor(
 }
 
 // Converts palette coordinates to the raw color, before it is wrapped for each callback.
-export function calculatePickerColor(
-  color: AggregationColor,
-  x: number,
-  y: number
-): ColorCore {
+export function calculatePickerColor(color: AggregationColor, x: number, y: number): ColorCore {
   const hsb = color.toHsb();
   const candidate = new ColorCore({
     h: hsb.h,

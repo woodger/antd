@@ -53,12 +53,7 @@ async function readForm(page: Page) {
   );
 }
 
-async function edit(
-  page: Page,
-  input: Locator,
-  action: string,
-  profile: PickerComponentsProfile
-) {
+async function edit(page: Page, input: Locator, action: string, profile: PickerComponentsProfile) {
   switch (action) {
     case 'start':
       await input.click();
