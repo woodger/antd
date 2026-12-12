@@ -17,6 +17,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Report the requested Checkbox state after an external reset. Cancelling
+  a Table filter draft no longer prevents the next click from selecting it.
 - Keep RangePicker's `disabledDate` context when a week selection closes
   the calendar and avoid premature validation when reopening a masked field.
 - Apply flat Table filters in column order. Each column receives shallow

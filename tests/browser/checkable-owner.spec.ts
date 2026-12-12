@@ -31,6 +31,26 @@ for (const profile of checkableOwnerProfiles) {
   });
 }
 
+test('Checkbox reports the next toggle after its owner resets a draft', async ({ page }) => {
+  await page.goto('/select-components-hydration.html?profile=checkbox-controlled');
+  await page.addScriptTag({ type: 'module', url: clientUrl });
+  const control = page.getByRole('checkbox', { name: 'Primary choice', exact: true });
+  const owner = page.getByLabel('Checkable owner');
+
+  await control.press('Space');
+  await owner.selectOption('on');
+  await expect(control).toBeChecked();
+  await owner.selectOption('off');
+  await expect(control).not.toBeChecked();
+
+  await control.click();
+
+  await expect(page.locator('#checkable-owner-events'))
+    .toHaveText('[["primary",true],["primary",true]]');
+  await expect(page.locator('#checkable-owner-requests')).toHaveText('[true,true]');
+  await expect(control).not.toBeChecked();
+});
+
 for (const profile of ['checkbox-controlled', 'radio-controlled', 'radio-button-controlled'] as const) {
   const kind = profile === 'checkbox-controlled' ? 'checkbox' : 'radio';
   test(`${profile} retains a supplied value across reset and restores its default once released`, async ({ page }) => {

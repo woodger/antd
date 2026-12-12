@@ -9140,7 +9140,7 @@
             "tests/browser/checkable-owner.spec.ts",
             "docs/reference/components/checkbox.md"
           ],
-          "note": "Repeated Ant Design 6.6.8 measurements capture requested checked state, FormData, and input identity across unrelated prop changes, rejection and control release. Svelte also covers rejected function bindings, native reset, and a click before strict hydration."
+          "note": "Repeated Ant Design 6.6.8 measurements capture requested checked state, FormData, and input identity across unrelated prop changes, rejection and control release. Svelte also covers rejected function bindings, native reset, and a click before strict hydration. After an external reset, onCheckedChange reports the same requested state as onChange; the supplied checked value still controls the input."
         },
         {
           "id": "native-boundary",
